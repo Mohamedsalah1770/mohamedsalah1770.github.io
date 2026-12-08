@@ -1308,6 +1308,7 @@ code[data-arw]{display:inline-block;line-height:2;direction:ltr;text-align:left}
 .fc-pearl-ul li{margin:3px 0}
 .fc-pearl-src{margin-top:10px;border-top:1px solid var(--border-color);padding-top:8px;font-size:.76rem;line-height:1.6;color:var(--text-muted)}
 .fc-pearl-src strong{color:var(--text-primary);font-weight:600}
+.punct-tight{margin-inline-start:-.3em}
 /* open reading rhythm */
 .tab-panel p,.tab-panel .callout,.tab-panel td,.tab-panel th{line-height:2.0 !important}
 .tab-panel li{line-height:2.0 !important;margin-bottom:.85em !important}
@@ -1599,8 +1600,11 @@ function hl(t){
       return '<bdi dir="ltr" class="hl math-pill">' + esc(p.slice(1,-1)).replace(/(\d)\s*-\s*(\d)/g, '$1\u2013$2') + '</bdi>';
     return esc(p).replace(HL_RE, function(m, num, lat){
       if (num) return '<bdi dir="ltr" class="hl math-pill">' + m.replace(/(\d)\s*-\s*(\d)/g, '$1\u2013$2') + '</bdi>';
-      var clean = m.indexOf(' ') < 0 ? m.replace(/-/g, '\u2011') : m;
-      return '<bdi dir="ltr" class="' + _pillCls(m) + '">' + clean + '</bdi>';
+      var _tr = /([.,;:!?،؛»)\]]+)$/.exec(m);
+      var _tail = _tr ? _tr[1] : '';
+      var mm = _tail ? m.slice(0, m.length - _tail.length) : m;
+      var clean = mm.indexOf(' ') < 0 ? mm.replace(/-/g, '\u2011') : mm;
+      return '<bdi dir="ltr" class="' + _pillCls(mm) + '">' + clean + '</bdi>' + (_tail ? '\u2060<span class="punct-tight">' + esc(_tail) + '</span>' : '');
     });
   }).join('').replace(/\u0002([^\u0003]*)\u0003/g, function(_, inner){
     return ' <bdi dir="ltr" class="' + _pillCls(inner) + '">' + esc(inner) + '</bdi> ';

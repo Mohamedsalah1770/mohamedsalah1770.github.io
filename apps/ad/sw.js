@@ -1,7 +1,7 @@
-// Service worker for /apps/ad/. Cache salah-ad-v4.
-const CACHE = 'salah-ad-v4';
-const PREV = 'salah-ad-v3';
-const OLDER = 'salah-ad-v2';
+// Service worker for /apps/ad/. Cache salah-ad-v5.
+const CACHE = 'salah-ad-v5';
+const PREV = 'salah-ad-v4';
+const OLDER = 'salah-ad-v3';
 const START = '/apps/ad/';
 const SHELL = ['/apps/ad/', '/apps/ad/manifest.webmanifest', '/apps/ad/icons/icon-192.png', '/apps/ad/icons/icon-512.png'];
 self.addEventListener('install', e => {
