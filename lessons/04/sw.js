@@ -1,0 +1,29 @@
+// Service worker for lesson 04 only. Scope: /lessons/04/
+const CACHE = 'salah-lesson-04-v1';
+const SHELL = ['/lessons/04/', '/lessons/04/manifest.webmanifest', '/lessons/04/icons/icon-192.png', '/lessons/04/icons/icon-512.png'];
+self.addEventListener('install', e => {
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
+});
+self.addEventListener('activate', e => { e.waitUntil(self.clients.claim()); });
+self.addEventListener('fetch', e => {
+  const r = e.request;
+  if (r.method !== 'GET') return;
+  const u = new URL(r.url);
+  if (u.origin !== location.origin || !u.pathname.startsWith('/lessons/04/')) return;
+  e.respondWith(caches.open(CACHE).then(async c => {
+    const hit = await c.match(r, { ignoreSearch: true });
+    if (hit) {
+      fetch(r).then(res => { if (res && res.ok) c.put(r, res.clone()); }).catch(() => {});
+      return hit;
+    }
+    try {
+      const res = await fetch(r);
+      if (res && res.ok) c.put(r, res.clone());
+      return res;
+    } catch (err) {
+      const page = await c.match('/lessons/04/');
+      if (page) return page;
+      throw err;
+    }
+  }));
+});
