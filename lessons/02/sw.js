@@ -1,6 +1,6 @@
-// Service worker for /lessons/02/. Cache salah-lesson-02-v3.
-const CACHE = 'salah-lesson-02-v3';
-const PREV = 'salah-lesson-02-v2';
+// Service worker for /lessons/02/. Cache salah-lesson-02-v4.
+const CACHE = 'salah-lesson-02-v4';
+const PREV = 'salah-lesson-02-v3';
 const START = '/lessons/02/';
 const SHELL = ['/lessons/02/', '/lessons/02/manifest.webmanifest', '/lessons/02/icons/icon-192.png', '/lessons/02/icons/icon-512.png'];
 self.addEventListener('install', e => {
