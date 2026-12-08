@@ -2313,7 +2313,11 @@ function hl0(t){
     });
     return esc(_q).replace(HL_RE, function(m, num, lat){
       const core = m.replace(/\s+$/, ''), sp = m.slice(core.length);
-      return num ? '<bdi dir="ltr" class="tw">' + core + '</bdi>' + sp : '<bdi dir="ltr" class="tw">' + m + '</bdi>';
+      const _tr = /([.,;:!?،؛»)\]]+)$/.exec(m);
+      const _tail = _tr ? _tr[1] : '';
+      const _mm = _tail ? m.slice(0, m.length - _tail.length) : m;
+      const _lat = _mm ? '<bdi dir="ltr" class="tw">' + _mm + '</bdi>' + (_tail ? '\u2060<span class="punct-tight">' + _tail + '</span>' : '') : _tail;
+      return num ? '<bdi dir="ltr" class="tw">' + core + '</bdi>' + sp : _lat;
     }).replace(/\uE000/g, '<bdi dir="ltr" class="gl">(').replace(/\uE001/g, '<bdi dir="ltr" class="gl gl-long">( ').replace(/\uE002/g, ')</bdi>');
   }).join('');
 }
@@ -4134,6 +4138,7 @@ main{max-width:980px;margin:0 auto}
 .fca{unicode-bidi:isolate;direction:rtl;text-align:right;font-size:16px;line-height:1.95}
 .hl{color:inherit;box-decoration-break:clone}
 .tw{font-weight:600}
+.punct-tight{margin-inline-start:-.3em}
 .axis-line{margin:2px 0 14px;padding:10px 14px;border-inline-start:3px solid var(--accent);background:var(--src-bg);border-radius:8px;font-size:15.5px;line-height:1.95}
 table td,table th{font-size:15px;line-height:1.9}
 table td .ar-inline{font-size:15.5px}
