@@ -6890,5 +6890,94 @@ th,td{overflow-wrap:break-word}
 <style id="lgate-fix3">
 html body .en-term.en-term,html body .tag.tag,html body .src-chip.src-chip,html body .tw.tw,html body .neuro-pair.neuro-pair,html body .pill.pill,html body .paren-ltr.paren-ltr{white-space:normal!important;max-width:100%!important;overflow-wrap:break-word!important}
 </style>
+<style id="np-css">.np-g,.np-t{white-space:nowrap}</style>
+<script id="np-bind">
+(function(){
+ var SEL='bdi[dir="ltr"],[dir="ltr"],.tw,.hl,.en-term,.math-pill,.generic-pill,.pill';
+ var WJ='\u2060';
+ function lastWord(el,nx){
+  try{
+   var t=el.lastChild;
+   if(!t||t.nodeType!==3||el.children.length)return false;
+   if(/pill/i.test(String(el.className||'')))return false;
+   var v=t.nodeValue,m=/(\S+)$/.exec(v);
+   if(!m||m[1].length>24)return false;
+   var ch=nx.nodeValue.charAt(0);
+   t.nodeValue=v.slice(0,m.index);
+   nx.nodeValue=nx.nodeValue.slice(1);
+   var sp=document.createElement('span');sp.className='np-t';
+   sp.appendChild(document.createTextNode(m[1]+ch));
+   el.appendChild(sp);
+   return true;
+  }catch(e){return false;}
+ }
+ function mk(el,pre,post,ltr){
+  var w=document.createElement(ltr?'bdi':'span');
+  if(ltr)w.setAttribute('dir','ltr');
+  w.className='np-g';
+  el.parentNode.insertBefore(w,el);
+  if(pre)w.appendChild(document.createTextNode(pre));
+  w.appendChild(el);
+  if(post)w.appendChild(document.createTextNode(post));
+  try{var vw=document.documentElement.clientWidth||390;
+      var lim=Math.min((w.parentElement?w.parentElement.clientWidth:vw)-2, vw*0.6);
+      if(lim>0&&w.getBoundingClientRect().width>lim){
+        w.style.whiteSpace='normal';
+        w.insertBefore(document.createTextNode(WJ),el);
+        w.insertBefore(document.createTextNode(WJ),el.nextSibling);
+      }}catch(e){}
+ }
+ function bind(root){
+  var els=root.querySelectorAll?root.querySelectorAll(SEL):[];
+  for(var i=0;i<els.length;i++){
+   var el=els[i];
+   if(!el.parentNode)continue;
+   if((el.parentNode.className||'')==='np-g')continue;
+   if((el.textContent||'').length>400)continue;
+   var pv=el.previousSibling,nx=el.nextSibling,preP='',postP='',pre='',post='';
+   if(pv&&pv.nodeType===3){var m=/([\s\u00A0]*)([\(\[])$/.exec(pv.nodeValue);if(m)preP=m[2];}
+   if(nx&&nx.nodeType===3){var n=/^([\)\]])/.exec(nx.nodeValue);if(n)postP=n[1];}
+   if(!preP&&!postP){
+    if(pv&&pv.nodeType===3){var m2=/([\s\u00A0]*)([.,;:!?،؛«])$/.exec(pv.nodeValue);if(m2)pre=m2[2];}
+    if(nx&&nx.nodeType===3){var n2=/^([.,;:!?،؛»])/.exec(nx.nodeValue);if(n2)post=n2[1];}
+   }
+   if(preP||postP){
+    if(preP){pv.nodeValue=pv.nodeValue.slice(0,pv.nodeValue.length-1);el.insertBefore(document.createTextNode(preP),el.firstChild);}
+    if(postP){nx.nodeValue=nx.nodeValue.slice(1);el.appendChild(document.createTextNode(postP));}
+   }else if(pre||post){
+    if(post&&!pre&&lastWord(el,nx))continue;
+    if(pre)pv.nodeValue=pv.nodeValue.slice(0,pv.nodeValue.length-1);
+    if(post)nx.nodeValue=nx.nodeValue.slice(1);
+    mk(el,pre,post,false);
+   }
+  }
+ }
+ function relax(){
+  try{
+   var de=document.documentElement,guard=0;
+   while(de.scrollWidth>de.clientWidth+1&&guard++<300){
+    var gs=[].slice.call(document.querySelectorAll('.np-g'));
+    var g=null;
+    for(var i=0;i<gs.length;i++){if(getComputedStyle(gs[i]).whiteSpace==='nowrap'){g=gs[i];break;}}
+    if(!g)break;
+    g.style.whiteSpace='normal';
+    var el=g.querySelector('bdi,[dir="ltr"],.tw,.pill,.en-term,.math-pill,.generic-pill');
+    if(el){
+     if(!(g.firstChild&&g.firstChild.nodeType===3&&g.firstChild.nodeValue.indexOf(WJ)>=0))g.insertBefore(document.createTextNode(WJ),el);
+     if(!(el.nextSibling&&el.nextSibling.nodeType===3))g.insertBefore(document.createTextNode(WJ),el.nextSibling);
+    }
+   }
+  }catch(e){}
+ }
+ function run(){try{bind(document);}catch(e){}try{relax();}catch(e){}}
+ run();
+ try{if(typeof window.fcRedraw==='function'&&!window.fcRedraw.__np){var _o=window.fcRedraw;var _w=function(){var r=_o.apply(this,arguments);run();return r;};_w.__np=1;window.fcRedraw=_w;}}catch(e){}
+ window.__npBind=run;
+ var t=null;
+ try{new MutationObserver(function(){if(t)return;t=setTimeout(function(){t=null;run();},80);}).observe(document.body,{childList:true,subtree:true});}catch(e){}
+ document.addEventListener('click',function(){setTimeout(run,60);},true);
+})();
+</script>
+
 </body>
 </html>
