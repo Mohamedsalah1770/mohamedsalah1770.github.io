@@ -6400,5 +6400,53 @@ th,td{overflow-wrap:break-word}
 <style id="lgate-fix3">
 html body .en-term.en-term,html body .tag.tag,html body .src-chip.src-chip,html body .tw.tw,html body .neuro-pair.neuro-pair,html body .pill.pill,html body .paren-ltr.paren-ltr{white-space:normal!important;max-width:100%!important;overflow-wrap:break-word!important}
 </style>
+<style id="np-css">.np-g{white-space:nowrap}</style>
+<script id="np-bind">
+(function(){
+ var SEL='span.en-term,span.math-pill,span.generic-pill,span.pill,bdi[dir="ltr"],span.ltr,span.tw';
+ var PA='.,;:!?،؛»)]', PB='.,;:!?،؛«([';
+ function mk(el,pre,post,ltr){
+  var w=document.createElement(ltr?'bdi':'span');
+  if(ltr)w.setAttribute('dir','ltr');
+  w.className='np-g';
+  el.parentNode.insertBefore(w,el);
+  if(pre)w.appendChild(document.createTextNode(pre));
+  w.appendChild(el);
+  if(post)w.appendChild(document.createTextNode(post));
+  return w;
+ }
+ function bind(root){
+  var els=root.querySelectorAll?root.querySelectorAll(SEL):[];
+  for(var i=0;i<els.length;i++){var el=els[i];
+   if(!el.parentNode||(el.parentNode.className||'')==='np-g')continue;
+   var pv=el.previousSibling,nx=el.nextSibling;
+   var pre='',post='',preP='',postP='';
+   if(pv&&pv.nodeType===3){
+     var a=pv.nodeValue, m=/([\s\u00A0]*)([\(\[.,;:!?،؛«])$/.exec(a);
+     if(m){ if('(['.indexOf(m[2])>=0) preP=m[2]; else pre=m[2]; }
+   }
+   if(nx&&nx.nodeType===3){
+     var b=nx.nodeValue, n=/^([\)\]]|[.,;:!?،؛»])/.exec(b);
+     if(n){ if(')]'.indexOf(n[1])>=0) postP=n[1]; else post=n[1]; }
+   }
+   if(preP||postP){
+     if(pv&&preP)pv.nodeValue=pv.nodeValue.slice(0,pv.nodeValue.length-1);
+     if(nx&&postP)nx.nodeValue=nx.nodeValue.slice(1);
+     mk(el,preP,postP,true);
+   } else if(pre||post){
+     if(pv&&pre)pv.nodeValue=pv.nodeValue.slice(0,pv.nodeValue.length-1);
+     if(nx&&post)nx.nodeValue=nx.nodeValue.slice(1);
+     mk(el,pre,post,false);
+   }
+  }
+ }
+ function run(){try{bind(document);}catch(e){}}
+ run();
+ var t=null;
+ try{new MutationObserver(function(){if(t)return;t=setTimeout(function(){t=null;run();},80);}).observe(document.body,{childList:true,subtree:true});}catch(e){}
+ document.addEventListener('click',function(){setTimeout(run,60);},true);
+})();
+</script>
+
 </body>
 </html>
