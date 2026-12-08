@@ -1458,7 +1458,7 @@ html body .view-tab.active{font-weight:800!important}
 <link rel="manifest" href="/apps/ad/manifest.webmanifest">
 <meta name="theme-color" content="#0c081a">
 <link rel="apple-touch-icon" href="/apps/ad/icons/icon-180.png">
-<script>(function(){if(!("serviceWorker" in navigator))return;addEventListener("load",function(){navigator.serviceWorker.register("/apps/ad/sw.js",{scope:"/apps/ad/"}).catch(function(){});});})();</script>
+<script>(function(){if(!("serviceWorker" in navigator))return;addEventListener("load",function(){navigator.serviceWorker.register("/apps/ad/sw.js",{scope:"/apps/ad/"}).then(function(r){try{r.update();}catch(e){}}).catch(function(){});});})();</script>
 </head>
 <script id="ar-plural">
 function arN(n, f, arabicDigits){
@@ -9984,10 +9984,10 @@ function css(){
     '.pbq .pb .pbl{white-space:nowrap}' +
     '.pbq .pb.pbs{display:block;white-space:normal;text-align:center;margin:.15em auto;line-height:1.5}' +
     '.pbq .pb.pbs .pba{display:block;text-align:center;white-space:normal}' +
-    '.pbq .pb.pbs .pbl{display:block;text-align:center;white-space:nowrap;line-height:1.45}' +
-    '.pbq .pb.pbs .pbl.pbw{white-space:normal}' +
+    '.pbq .pb.pbs .pbl{display:block;text-align:center;white-space:normal;overflow-wrap:break-word;line-height:1.45}' +
     'header.app-header,html body header.app-header .hd-hero{overflow:hidden!important;position:relative!important}' +
-    '.nbt{white-space:nowrap;display:inline-block}.nbt>bdi,.nbt>span.hl{margin-left:0!important}' +
+    '.nbt{white-space:normal;display:inline-block;max-width:100%}.nbt>bdi,.nbt>span.hl{margin-left:0!important}' +
+    '.fc-one .fc-bwrap{overflow-x:auto!important;-webkit-overflow-scrolling:touch}' +
     '.nbw{white-space:nowrap}.nbw.nbo{white-space:normal}' +
     '.fc-one.card:not([onclick]){cursor:default!important}';
   document.head.appendChild(s);
@@ -10041,11 +10041,9 @@ function fit(q){
   var w = q.clientWidth - 2;
   [].forEach.call(q.querySelectorAll('.pb'), function(pb){ pb.classList.remove('pbs'); });
   [].forEach.call(q.querySelectorAll('.pb'), function(pb){
-    if (pb.getBoundingClientRect().width > w) pb.classList.add('pbs');
+    if (pb.scrollWidth > w || pb.getBoundingClientRect().width > w) pb.classList.add('pbs');
   });
-  [].forEach.call(q.querySelectorAll('.pb.pbs .pbl'), function(l){
-    l.classList.remove('pbw'); if (l.scrollWidth > w) l.classList.add('pbw');
-  });
+
 }
 function glue(q){
   if (q.getAttribute('data-nb') === '1') return;

@@ -2994,10 +2994,18 @@ table.myth td:last-child{color:var(--success);font-weight:700}
 .rev-same{font-size:.72rem;color:var(--text-secondary, #7a736a)}
 .rev-cat{display:inline-block;font-size:.78rem;font-weight:800;color:var(--text-secondary, #7a736a)}
 </style>
+<style id="lgate-fix">
+/* term-unit gate fix: a term unit may never be wider than the box it sits in */
+.tag,.src-chip,.en-term,.tw,.neuro-pair,.pill,.src-badge{white-space:normal!important;max-width:100%!important;overflow-wrap:break-word!important}
+.micro-card,.card,.callout{overflow-x:auto!important}
+.table-wrap,.dxw-tablewrap{overflow-x:auto!important;max-width:100%!important}
+table{max-width:100%!important}
+th,td{overflow-wrap:break-word}
+</style>
 <link rel="manifest" href="/lessons/04/manifest.webmanifest">
 <meta name="theme-color" content="#07130f">
 <link rel="apple-touch-icon" href="/lessons/04/icons/icon-180.png">
-<script>(function(){if(!("serviceWorker" in navigator))return;addEventListener("load",function(){navigator.serviceWorker.register("/lessons/04/sw.js",{scope:"/lessons/04/"}).catch(function(){});});})();</script>
+<script>(function(){if(!("serviceWorker" in navigator))return;addEventListener("load",function(){navigator.serviceWorker.register("/lessons/04/sw.js",{scope:"/lessons/04/"}).then(function(r){try{r.update();}catch(e){}}).catch(function(){});});})();</script>
 </head>
 <body>
   <header class="app-header">
@@ -6039,5 +6047,17 @@ table.dxw-table tr:last-child td { border-bottom: 0; }
 
 </script>
 <!-- DXJS:end -->
+<style id="lgate-fix2">
+.tag,.src-chip,.en-term,.tw,.neuro-pair,.pill,.src-badge,.paren-ltr{white-space:normal!important;max-width:100%!important;overflow-wrap:break-word!important}
+.micro-card,.card,.callout{overflow-x:auto!important;min-width:0!important}
+.table-wrap,.dxw-tablewrap{overflow-x:auto!important;max-width:100%!important}
+table{max-width:100%!important}
+th,td{overflow-wrap:break-word}
+.grid-2,.grid-3,.two-col,.rx-pad,.rx-drug-box,.cheat-sheet-box{min-width:0!important;max-width:100%!important}
+@media (max-width:700px){.grid-2,.grid-3,.two-col{grid-template-columns:1fr!important;display:block!important}}
+</style>
+<style id="lgate-fix3">
+html body .en-term.en-term,html body .tag.tag,html body .src-chip.src-chip,html body .tw.tw,html body .neuro-pair.neuro-pair,html body .pill.pill,html body .paren-ltr.paren-ltr{white-space:normal!important;max-width:100%!important;overflow-wrap:break-word!important}
+</style>
 </body>
 </html>

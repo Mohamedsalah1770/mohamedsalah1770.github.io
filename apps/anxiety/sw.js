@@ -1,16 +1,36 @@
-// Service worker for anxiety only. Scope: /apps/anxiety/
-const CACHE = 'salah-anxiety-v1';
+// Service worker for /apps/anxiety/. Cache salah-anxiety-v2.
+const CACHE = 'salah-anxiety-v2';
+const PREV = 'salah-anxiety-v1';
+const START = '/apps/anxiety/';
 const SHELL = ['/apps/anxiety/', '/apps/anxiety/manifest.webmanifest', '/apps/anxiety/icons/icon-192.png', '/apps/anxiety/icons/icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });
-self.addEventListener('activate', e => { e.waitUntil(self.clients.claim()); });
+self.addEventListener('activate', e => {
+  e.waitUntil((async () => {
+    if (PREV) await caches.delete(PREV);
+    await self.clients.claim();
+  })());
+});
 self.addEventListener('fetch', e => {
   const r = e.request;
   if (r.method !== 'GET') return;
   const u = new URL(r.url);
-  if (u.origin !== location.origin || !u.pathname.startsWith('/apps/anxiety/')) return;
-  e.respondWith(caches.open(CACHE).then(async c => {
+  if (u.origin !== location.origin || !u.pathname.startsWith(START)) return;
+  const isDoc = r.mode === 'navigate' || (r.headers.get('accept') || '').includes('text/html');
+  e.respondWith((async () => {
+    const c = await caches.open(CACHE);
+    if (isDoc) {
+      try {
+        const res = await fetch(r);
+        if (res && res.ok) c.put(r, res.clone());
+        return res;
+      } catch (err) {
+        const hit = (await c.match(r, { ignoreSearch: true })) || (await c.match(START));
+        if (hit) return hit;
+        throw err;
+      }
+    }
     const hit = await c.match(r, { ignoreSearch: true });
     if (hit) {
       fetch(r).then(res => { if (res && res.ok) c.put(r, res.clone()); }).catch(() => {});
@@ -21,9 +41,9 @@ self.addEventListener('fetch', e => {
       if (res && res.ok) c.put(r, res.clone());
       return res;
     } catch (err) {
-      const page = await c.match('/apps/anxiety/');
+      const page = await c.match(START);
       if (page) return page;
       throw err;
     }
-  }));
+  })());
 });
