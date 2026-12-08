@@ -2345,7 +2345,7 @@ function deckStats(ids){
 function cardIdsOf(drugId){ var F = DATA.FCARDS || {}; return (F[drugId] || []).map(function(c, i){ return 'd|' + drugId + '|' + i + '|' + c.cat; }); }
 function idsOfDrugs(list){ return list.reduce(function(a, id){ return a.concat(cardIdsOf(id)); }, []); }
 function chipMark(ids){ var s = deckStats(ids); if (!s.total) return '';
-  return s.done ? ' <span class="fc-ok">\u2713</span>' : ' <span class="fc-n">' + arNum(s.ans) + '/' + arNum(s.total) + '</span>'; }
+  return s.done ? ' <span class="fc-ok">\u2713</span>' : ' <span class="fc-n">شفت ' + arNum(s.ans) + ' من ' + arNum(s.total) + '</span>'; }
 function fcResetDeck(){ FLASH_FORCE = false; var ids = flashList().map(function(c){ return c.id; });
   ids.forEach(function(id){ delete FSTORE.cards[id]; }); fSave(); FLASH_ONLY = null; FLASH_REV = false; FLASH_IDX = 0; fcRedraw(); }
 function fcRedoMissed(){ FLASH_FORCE = false; FLASH_ONLY = 'missed'; FLASH_IDX = 0; FLASH_REV = false; fcRedraw(); }
@@ -2459,8 +2459,13 @@ function dueCards(){
   return allCards().filter(c => { const st = FSTORE.cards[c.id]; return !st || (st.due || 0) <= now; })
     .sort((x, y) => ((FSTORE.cards[x.id] || {}).due || 0) - ((FSTORE.cards[y.id] || {}).due || 0));
 }
+function inScopeCard(c){
+  var did = String(c.id).split('|')[1] || '';
+  if (FLASH_DRUG !== 'all') return did === FLASH_DRUG;
+  return SEC_OF(did) === FLASH_SEC && (FLASH_CLS === 'all' || CLASS_OF[did] === FLASH_CLS);
+}
 function flashListRaw(){
-  if (FLASH_MODE === 'due') return dueCards();
+  if (FLASH_MODE === 'due') return dueCards().filter(inScopeCard);
   if (FLASH_MODE === 'extra') return extraCards();
   if (FLASH_MODE === 'algo') return algoCards();
   const F = DATA.FCARDS || {};
@@ -2513,7 +2518,7 @@ function flashStage(){
   const c = list[FLASH_IDX], st = fCard(c.id);
   const box = st.seen ? ` · مرة ${arNum(st.seen)}` : '';
   return `<div class="fc-stage">
-    <div class="fc-counter">بطاقة <b>${arNum(FLASH_IDX + 1)}</b> من ${arNum(CMP.counter("flash:" + FLASH_MODE + ":" + FLASH_DRUG + ":" + FLASH_SEC + ":" + FLASH_CLS, list.length))}${box}</div>
+    <div class="fc-counter">بطاقة <b>${arNum(FLASH_IDX + 1)}</b> من <bdi class="fc-tot" dir="ltr">${arNum((FLASH_MODE === 'due' || FLASH_ONLY) ? list.length : CMP.counter("flash:" + FLASH_MODE + ":" + FLASH_DRUG + ":" + FLASH_SEC + ":" + FLASH_CLS, list.length))}</bdi>${box}</div>
     <div class="fc-one card"${FLASH_REV ? '' : ' onclick="fcFlip()"'}>
       ${pathHTML(c.path)}
       <p class="fcq">${hlq(c.q)}</p>
@@ -2619,7 +2624,7 @@ function flashHTML(){
   const stats = fStats();
   const deckPills = ['core', 'adv'].map(s =>
     `<button class="fc-pill ${FLASH_SEC === s && FLASH_MODE === 'drug' ? 'active' : ''}" onclick="fcSet({sec:'${s}',cls:'all',drug:'all'})">${s === 'core' ? 'الديك الأساسي' : 'ديك الحديثة والمتقدمة'} (${arNum(cnt(secIds(s)))})${chipMark(idsOfDrugs(secIds(s)))}</button>`).join('')
-    + `<button class="fc-pill ${FLASH_MODE === 'due' ? 'active' : ''}" onclick="fcDue()">المستحق للمراجعة <span id="fcducount">(${arNum(stats.due)})</span></button>`
+    + `<button class="fc-pill ${FLASH_MODE === 'due' ? 'active' : ''}" onclick="fcDue()">المستحق للمراجعة <span id="fcducount">(${arNum(dueCards().filter(inScopeCard).length)})</span></button>`
     + `<button class="fc-pill ${FLASH_MODE === 'extra' ? 'active' : ''}" onclick="fcSetExtra()">أدوية خارج قائمتك (${arNum((DATA.EXTRACARDS || []).reduce((n, x) => n + x.cards.length, 0))})</button>`;
   const clsInSec = CLS_DEF.filter(c => secIds(FLASH_SEC).some(id => CLASS_OF[id] === c.id));
   const clsCount = c => cnt(secIds(FLASH_SEC).filter(id => CLASS_OF[id] === c));
@@ -4645,7 +4650,8 @@ ul.clean-list li{margin:4px 0}
 .hero-banner.compact p{display:none}
 
 .fc-stage{max-width:min(820px,100%);margin:0 auto;box-sizing:border-box}
-.fc-counter{text-align:center;font-weight:800;font-size:15px;color:var(--src);margin:8px 0 12px}
+.fc-counter{text-align:center;font-weight:900;font-size:19px;letter-spacing:.2px;color:var(--src);margin:10px 0 14px}
+.fc-counter .fc-tot{font-size:21px;letter-spacing:.14em;color:var(--ink);vertical-align:-1px}
 .fc-one{cursor:pointer;min-height:320px;display:flex;flex-direction:column;padding:26px 30px}
 .fc-one .fcq{font-size:22px;line-height:1.85;font-weight:700;margin:6px 0 0}
 .fc-ans{margin-top:18px;border-top:1px dashed var(--line);padding-top:16px}
@@ -6982,7 +6988,8 @@ table.ck-table2 td.ck-rate{font-size:14px !important}
 .typechip{font-size:14px !important}
 .fc-stats{font-size:14.5px !important}
 .fc-mini{font-size:14.5px !important}
-.fc-counter{font-size:16px !important}
+.fc-counter{font-size:19px !important}
+.fc-counter .fc-tot{font-size:21px !important}
 .fc-hint{font-size:15px !important}
 .fc-btn{font-size:17.5px !important}
 .fc-filter-bar .fc-pill{font-size:14.5px !important}
