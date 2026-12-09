@@ -61,7 +61,8 @@ section.topic{margin:22px 0 0;scroll-margin-top:150px}
 .tcard{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--bd);border-radius:var(--r);
   padding:14px;margin:0 0 14px;box-shadow:0 18px 40px -28px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.05)}
 .tcard h3{margin:0 0 4px;font-size:16px;font-weight:800;color:#fff;line-height:1.5;overflow-wrap:anywhere}
-.tmeta{margin:0 0 10px;color:var(--mut2);font-size:11.5px;line-height:1.6;overflow-wrap:anywhere}
+.tmeta{margin:0 0 10px;color:var(--mut);font-size:12.5px;line-height:1.6;overflow-wrap:anywhere}
+.tmeta b{color:#cfe0f4;font-weight:800}
 .tacts{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
 .btn{border:1px solid var(--bd2);background:#0b1727;color:var(--tx);border-radius:10px;padding:8px 12px;
   font:inherit;font-size:12.5px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
@@ -90,7 +91,10 @@ footer b{color:var(--mut)}
 #bv.light{background:#f7fbff;color:#0a1424}
 #bvbar{display:flex;align-items:center;gap:6px;padding:8px 10px;flex-wrap:wrap;border-bottom:1px solid var(--bd)}
 #bv.light #bvbar{border-bottom-color:#d3e2f2}
-#bvttl{flex:1 1 200px;min-width:110px;font-weight:900;font-size:12.5px;line-height:1.4;max-height:2.8em;overflow:hidden}
+#bvtbox{flex:1 1 200px;min-width:110px;display:flex;flex-direction:column;gap:1px}
+#bvttl{font-weight:900;font-size:12.5px;line-height:1.4;max-height:2.8em;overflow:hidden}
+#bvsrc{font-weight:700;font-size:10.5px;line-height:1.4;color:var(--mut2);max-height:2.8em;overflow:hidden}
+#bv.light #bvsrc{color:#4b6382}
 #bv .btn{font-size:12px;padding:7px 10px}
 #bv.light .btn{background:#eaf3ff;border-color:#c3d9ef;color:#0a1424}
 #bv.light .btn.p{background:#0e7490;border-color:#0e7490;color:#fff}
@@ -142,7 +146,7 @@ footer b{color:var(--mut)}
 
 <div id="bv" role="dialog" aria-modal="true" aria-label="عرض كبير للجدول">
   <div id="bvbar">
-    <span id="bvttl"></span>
+    <span id="bvtbox"><span id="bvttl"></span><span id="bvsrc"></span></span>
     <button class="btn" id="bvpart" hidden>أجزاء</button>
     <button class="btn" id="bvzo">A+</button>
     <button class="btn" id="bvzm">A−</button>
@@ -217,7 +221,7 @@ var D = {"topics": [{"id": "quick", "name": "الفروق السريعة", "colo
     var t=D.tables[id];
     var h='<article class="tcard" id="card-'+id+'">';
     h+='<h3>'+latinWrap(t.title)+'</h3>';
-    h+='<p class="tmeta">'+latinWrap(t.src)+'</p>';
+    h+='<p class="tmeta"><b>المصدر:</b> '+latinWrap(t.src)+'</p>';
     h+='<div class="tacts"><button class="btn p" data-act="big" data-id="'+id+'">عرض كبير</button>';
     h+='<button class="btn" data-act="png" data-id="'+id+'">نزّل صورة</button></div>';
     h+='<div class="tscroll'+(t.cols.length>3?' wide':'')+'">'+tableHTML(t)+'</div>';
@@ -273,6 +277,7 @@ var D = {"topics": [{"id": "quick", "name": "الفروق السريعة", "colo
     t.rows.forEach(function(r){ h+='<tr>'; idx.forEach(function(i){ h+='<td'+(i===t.diff?' class="dc"':'')+'>'+latinWrap(r[i]||'')+'</td>'; }); h+='</tr>'; });
     stage.innerHTML=h+'</tbody></table>';
     document.getElementById('bvttl').textContent=t.title+(BV.parts>1?(' — جزء '+(BV.part+1)+' من '+BV.parts):'');
+    document.getElementById('bvsrc').textContent='المصدر: '+t.src;
     document.getElementById('bvpart').hidden=BV.parts<=1;
     stage.style.setProperty('--fs',BV.fs+'px');
     view.scrollTop=0;
