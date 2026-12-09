@@ -309,8 +309,9 @@ for (const extra of meta.extra || []) {
   });
 }
 
-// كاتيجوري كل لينك
-for (const it of items) if (!it._cat) it._cat = categoryOf(it.href);
+// كاتيجوري كل لينك — وأي لينك متثبّت في meta.catOf بياخد كاتيجوريته منه
+const CAT_OF = meta.catOf || {};
+for (const it of items) if (!it._cat) it._cat = CAT_OF[it.href] || categoryOf(it.href);
 
 // استثناءات من meta.json: لينك بيتشال من كاتيجوري معينة بس (مثلاً كارت درس
 // مالوش لازمة يظهر في تاب درايف، لأن التاب ده سكاشن).

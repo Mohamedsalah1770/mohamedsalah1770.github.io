@@ -71,7 +71,18 @@ if (fs.existsSync(linksPath)) {
   }
 }
 
-// ---------- 3) HTTP check ----------
+// ---------- 3) كل لينك في links.json لازم يكون ظاهر في index.html ----------
+// (تاب اللينكات اتفك وكل حاجة اتوزعت على الرئيسية — ممنوع لينك يضيع)
+if (data) {
+  const targets = new Set();
+  for (const mm of html.matchAll(/href="([^"]+)"/g)) targets.add(mm[1]);
+  for (const c of data.cats) for (const it of c.items) {
+    if (!it.href) continue;
+    if (!targets.has(it.href)) add('B3','error', 'index.html', `لينك في links.json مش موجود على الرئيسية: ${it.href}`);
+  }
+}
+
+// ---------- 4) HTTP check ----------
 const urls = [];
 if (data) for (const c of data.cats) for (const it of c.items) if (/^https?:/.test(it.href || '')) urls.push(it.href);
 for (const mm of html.matchAll(/href="(https?:[^"]+)"/g)) urls.push(mm[1]);
