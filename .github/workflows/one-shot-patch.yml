@@ -2,7 +2,11 @@ name: one-shot patch (content updates tab)
 
 # بيشغّل scripts/one-shot-patch.py مرة واحدة: يكتب سكربتات التاب، يعدّل الرئيسية
 # وsw.js وسكربتات الفحص، يشيل الملفات الغلط، ويولّد content-updates.json.
-# بعد ما يخلص، بيشيل نفسه هو والسكربت من الريبو في نفس الـ commit.
+#
+# ملفات الـ workflow بتتعمل من واجهة GitHub مش من هنا: الـ GITHUB_TOKEN بتاع
+# Actions مش مسموح له يكتب جوه .github/workflows/ خالص، فأي commit فيه ملف
+# workflow بيترفض كله. عشان كده الـ commit هنا بيشيل content-updates.yml قبل
+# الـ add، وبيبطّل يمسح one-shot-patch.yml نفسه (ده كمان بيتعمل من الواجهة).
 
 on:
   push:
@@ -35,7 +39,8 @@ jobs:
           git config user.name "patch-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git rm -q scripts/one-shot-patch.py
-          git rm -q .github/workflows/one-shot-patch.yml
+          # الـ token مش بيقدر يكتب workflow files — الملف ده بيتعمل من الواجهة
+          rm -f .github/workflows/content-updates.yml
           git add -A
           git status --short
           git commit -m "content updates tab: what changed inside each lesson and app (from git history)"
