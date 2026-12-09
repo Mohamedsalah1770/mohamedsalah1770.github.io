@@ -120,9 +120,54 @@ bdi{direction:ltr;unicode-bidi:isolate}
 .sub-pill:active{transform:translateY(1px)}
 .sub-pill:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .subpanel{margin:0}
+/* ---------- شريط «دلوقتي» — آخر اللي بيحصل على الموقع، بيتحرك زي شريط البورصة ---------- */
+.live{position:sticky;top:0;z-index:60;display:flex;align-items:stretch;height:38px;line-height:38px;
+  background:linear-gradient(180deg,#101d30,#0c1626);border-bottom:1px solid var(--bd);
+  box-shadow:0 8px 18px -16px rgba(0,0,0,.95);color:#cfe0f2;font-size:12.5px;overflow:hidden}
+.live-badge{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;padding:0 11px;font-weight:800;font-size:11.5px;
+  color:#8ff0cd;background:rgba(52,211,153,.10);border-inline-end:1px solid var(--bd);white-space:nowrap}
+.live-badge .live-dot{width:7px;height:7px;border-radius:var(--r-pill);background:var(--acc);flex:0 0 auto}
+.live.is-run .live-badge .live-dot{animation:live-pulse 1.6s ease-in-out infinite}
+.live.is-run .live-badge{color:#b6f7de;background:rgba(52,211,153,.17)}
+.live-vp{flex:1 1 auto;min-width:0;overflow:hidden;position:relative}
+.live-track{display:flex;align-items:center;white-space:nowrap;direction:rtl;will-change:transform;
+  animation:live-scroll 70s linear infinite}
+.live-track.paused{animation-play-state:paused}
+.live-copy{display:flex;align-items:center;flex:0 0 auto}
+.live-seg{display:inline-flex;align-items:center;gap:6px;padding:0 13px;white-space:nowrap;
+  border-inline-start:1px solid rgba(34,48,74,.9)}
+.live-copy>.live-seg:first-child{border-inline-start:0}
+.live-seg .k{color:#8fa3ba;font-weight:700;font-size:11.5px}
+.live-seg .v{color:#e8eef7;font-weight:700}
+.live-seg .t{color:#93a7bd;font-size:11.5px}
+.live-seg .t bdi{font-size:11px}
+.live-dot-s{width:6px;height:6px;border-radius:var(--r-pill);flex:0 0 auto;display:inline-block}
+.d-ok{background:var(--acc)}.d-bad{background:var(--bad)}.d-warn{background:var(--warn)}
+.d-run{background:var(--blue);animation:live-pulse 1.4s ease-in-out infinite}
+.d-mut{background:#5b6b82}.d-blue{background:var(--blue)}
+@keyframes live-scroll{from{transform:translateX(0)}to{transform:translateX(50%)}}
+@keyframes live-pulse{0%,100%{opacity:1}50%{opacity:.35}}
+@media (max-width:460px){
+  .live{height:34px;line-height:34px;font-size:12px}
+  .live-badge{padding:0 9px;font-size:11px;gap:5px}
+  .live-seg{padding:0 10px;gap:5px}
+}
+@media (prefers-reduced-motion:reduce){
+  .live-track{animation:none!important;transform:none!important}
+  .live-vp{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .live-vp::-webkit-scrollbar{display:none}
+  .live-badge .live-dot,.d-run{animation:none!important}
+}
 </style>
 </head>
 <body>
+
+<div class="live" id="live" role="group" aria-label="شريط دلوقتي — آخر اللي بيحصل على الموقع، بيتحدّث كل دقيقتين">
+  <span class="live-badge"><span class="live-dot"></span>دلوقتي</span>
+  <div class="live-vp" id="live-vp">
+    <div class="live-track" id="live-track"><span class="live-copy"><span class="live-seg"><span class="t">بيقرا من جيت هاب…</span></span></span></div>
+  </div>
+</div>
 
 <div class="wrap">
   <header class="hero">
@@ -718,6 +763,281 @@ bdi{direction:ltr;unicode-bidi:isolate}
     .catch(fail);
 })();
 </script>
+<script>
+/* شريط «دلوقتي»
+   بيقرا reports/live.json (ملف بيتولّد من git و GitHub Actions) + سؤال واحد للـGitHub API:
+   فيه حاجة شغالة دلوقتي؟ الحد من غير توكن ٦٠ طلب في الساعة لكل IP، عشان كده السؤال مرة
+   كل دقيقتين والرد بيتخزن في sessionStorage. لو الـAPI وقع أو وصل للحد، الشريط بيرجع
+   للملف المحفوظ بهدوء، وشارة «شغال دلوقتي» ما بتطلعش من كاش ولا من بيانات قديمة. */
+(function(){
+  var root=document.getElementById('live'), vp=document.getElementById('live-vp'), track=document.getElementById('live-track');
+  if(!root||!vp||!track) return;
+  var OWNER='Mohamedsalah1770', NAME='mohamedsalah1770.github.io';
+  var TTL=120000, CACHE='live-strip-v1';
+  var RUNNING=['in_progress','queued','waiting','requested','pending'];
+  var ARD='٠١٢٣٤٥٦٧٨٩';
+  var MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  var CONC={'success':'نجحت','failure':'فشلت','timed_out':'اتأخرت','cancelled':'اتلغت','action_required':'محتاجة تدخّل','skipped':'اتخطّت','stale':'قديمة'};
+  var FMT=null;
+  try{ FMT=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}); }catch(e){}
+
+  function ar(n){return String(n).replace(/[0-9]/g,function(x){return ARD[+x];});}
+  function esc(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+  function num(n){return '<span class="num">'+ar(n)+'</span>';}
+  function cut(t,n){ t=String(t==null?'':t); return t.length>n? t.slice(0,n-1)+'…' : t; }
+
+  // أي وقت جاي من GitHub (UTC) بيتحوّل لتوقيت القاهرة هنا
+  function cairo(iso){
+    var t=Date.parse(iso); if(isNaN(t)) return null;
+    var d=new Date(t);
+    if(!FMT){ return {date:d.toISOString().slice(0,10),time:d.toISOString().slice(11,16)}; }
+    var p={}; FMT.formatToParts(d).forEach(function(x){p[x.type]=x.value;});
+    var h=String(+p.hour%24); if(h.length<2) h='0'+h;
+    return {date:p.year+'-'+p.month+'-'+p.day,time:h+':'+p.minute};
+  }
+  function timeAr(hm){
+    if(!hm) return '';
+    var q=String(hm).split(':'),H=+q[0],M=+q[1];
+    if(isNaN(H)||isNaN(M)) return '';
+    var h12=H%12===0?12:H%12, part=H<12?'صباحًا':H<13?'ظهرًا':H<18?'عصرًا':'مساءً';
+    return ar(h12)+':'+ar((M<10?'0':'')+M)+' '+part;
+  }
+  function dayAr(ds){
+    var q=String(ds||'').split('-'); if(q.length<3) return '';
+    return ar(+q[2])+' '+MONTHS[+q[1]-1];
+  }
+  function shiftDay(ds,n){ var t=Date.parse(ds+'T00:00:00Z'); return isNaN(t)?'':new Date(t+n*86400000).toISOString().slice(0,10); }
+  function todayCairo(){ var c=cairo(new Date().toISOString()); return c?c.date:''; }
+  function whenAr(c,today){ if(!c||!c.time) return ''; var t=timeAr(c.time); return c.date===today?t:(dayAr(c.date)+' · '+t); }
+
+  function normRun(w){
+    var st=w.run_started_at||w.created_at||'', up=w.updated_at||'';
+    var stamp=(w.status==='completed'?(up||st):(st||up));
+    var c=cairo(stamp)||{date:'',time:''};
+    return {id:w.id,name:w.name||'',status:w.status||'',conclusion:w.conclusion||'',date:c.date,time:c.time,iso:stamp};
+  }
+  function snapRun(r){
+    var c=cairo(r.at)||{date:'',time:''};
+    return {id:r.id,name:r.name||'',status:r.status||'',conclusion:r.conclusion||'',date:c.date,time:c.time,iso:r.at};
+  }
+  function isRun(r){ return RUNNING.indexOf(r.status)>-1; }
+  function isDone(r){ return r.status==='completed'&&!!r.conclusion; }
+  function pickDeploy(list){
+    var pages=list.filter(function(r){return /pages build and deployment/i.test(r.name);});
+    if(!pages.length) return null;
+    for(var i=0;i<pages.length;i++){ if(pages[i].conclusion&&pages[i].conclusion!=='cancelled') return pages[i]; }
+    return pages[0];
+  }
+  function counts(s,today){
+    var days=(s&&s.counts&&s.counts.days)||[];
+    if(!days.length||!today) return null;
+    var by={},i; for(i=0;i<days.length;i++) by[days[i].date]=+days[i].count||0;
+    var week=0; for(i=0;i<7;i++) week+=(by[shiftDay(today,-i)]||0);
+    return {today:by[today]||0,week:week};
+  }
+  function runLabel(r){
+    if(/pages build and deployment/i.test(r.name||'')) return 'النشر على الموقع';
+    return '<bdi>'+esc(r.name||'شغلانة')+'</bdi>';
+  }
+  // الخط الزمني: أسطر عربية مكتوبة بإيد (محتوى الدروس والتطبيقات) + نتايج الشغلانات
+  function timeline(m,today){
+    var evs=[], s=m.snap||{}, i;
+    var chg=(s.changes||[]).slice(0,4);
+    chg.forEach(function(c){
+      var t=Date.parse(c.at); if(isNaN(t)||!c.line) return;
+      var cc=cairo(c.at)||{};
+      evs.push({t:t,time:whenAr(cc,today),tone:'d-blue',html:esc(c.line)});
+    });
+    if(!chg.length){
+      (s.commits||[]).forEach(function(c){
+        if(c.bot) return;
+        var t=Date.parse(c.at); if(isNaN(t)) return;
+        var cc=cairo(c.at)||{};
+        evs.push({t:t,time:whenAr(cc,today),tone:'d-blue',html:c.ar?esc(c.ar):'<bdi>'+esc(c.subject)+'</bdi>'});
+      });
+    }
+    var rn=[];
+    m.runs.forEach(function(r){
+      if(!isDone(r)) return;
+      var t=Date.parse(r.iso); if(isNaN(t)) return;
+      var ok=r.conclusion==='success';
+      rn.push({t:t,time:whenAr({date:r.date,time:r.time},today),tone:ok?'d-ok':'d-bad',html:runLabel(r)+' '+(ok?'نجحت':(CONC[r.conclusion]||esc(r.conclusion)))});
+    });
+    evs=evs.concat(rn.slice(0,3));
+    if(evs.length<4){
+      (s.commits||[]).forEach(function(c){
+        if(!c.bot) return;
+        var t=Date.parse(c.at); if(isNaN(t)) return;
+        var cc=cairo(c.at)||{};
+        evs.push({t:t,time:whenAr(cc,today),tone:'d-mut',html:'تحديث تلقائي للملفات المولّدة'});
+      });
+    }
+    evs.sort(function(a,b){return b.t-a.t;});
+    return evs.slice(0,6);
+  }
+
+  function seg(tone,html){ return '<span class="live-seg">'+(tone?'<span class="live-dot-s '+tone+'"></span>':'')+html+'</span>'; }
+
+  function buildSegs(m){
+    var s=m.snap||{}, out=[], today=todayCairo(), i;
+
+    // ١) فيه حاجة شغالة دلوقتي؟ — الشارة بتطلع بس من رد جديد من GitHub في اللحظة دي
+    var running=m.live?m.runs.filter(isRun):[];
+    if(running.length){
+      out.push(seg('d-run','<span class="k">شغال دلوقتي</span><span class="v">'+runLabel(running[0])+'</span>'+
+        '<span class="t">بدأت '+timeAr(running[0].time)+'</span>'+(running.length>1?'<span class="t">+'+num(running.length-1)+'</span>':'')));
+    } else {
+      var done=null;
+      for(i=0;i<m.runs.length;i++){ if(isDone(m.runs[i])){ done=m.runs[i]; break; } }
+      if(done){
+        var ok=done.conclusion==='success';
+        out.push(seg(ok?'d-ok':'d-bad','<span class="k">آخر شغلانة</span><span class="v">'+runLabel(done)+'</span>'+
+          '<span class="t">'+(CONC[done.conclusion]||esc(done.conclusion))+' · '+whenAr({date:done.date,time:done.time},today)+'</span>'));
+      } else {
+        out.push(seg('d-mut','<span class="k">مش متأكد إن فيه حاجة شغالة دلوقتي</span>'));
+      }
+    }
+
+    // ٢) آخر تعديل حقيقي — كوميتات التوليد التلقائي مش تعديل حد عمله
+    var h=s.head;
+    if(h){
+      var txt=h.ar?esc(h.ar):(h.bot?'تحديث تلقائي للملفات المولّدة':'<bdi>'+esc(cut(h.subject,64))+'</bdi>');
+      out.push(seg('d-blue','<span class="k">آخر تعديل</span><span class="v">'+txt+'</span><span class="t">'+whenAr(cairo(h.at),today)+'</span>'));
+    }
+
+    // ٣) آخر نشر
+    var d=m.deploy;
+    if(d){
+      var ok2=!!d.ok;
+      out.push(seg(ok2?'d-ok':'d-bad','<span class="k">آخر نشر</span><span class="v">'+(ok2?'نجح':(CONC[d.conclusion]||'فشل'))+'</span><span class="t">'+whenAr(cairo(d.at),today)+'</span>'));
+    }
+
+    // ٤) النسخة الاحتياطية
+    var b=s.backup;
+    if(b){
+      out.push(seg(b.ok?'d-ok':'d-bad','<span class="k">النسخة الاحتياطية</span><span class="v">'+(b.ok?'نجحت':'فشلت')+'</span>'+
+        '<span class="t">'+whenAr(cairo(b.at),today)+(b.size?' · <bdi>'+esc(b.size)+'</bdi>':'')+'</span>'));
+    }
+
+    // ٥) العدّادات — «النهاردة» بتتصفّر لوحدها بعد نص الليل بتوقيت القاهرة
+    var cnt=counts(s,today);
+    if(cnt){
+      out.push(seg('d-blue','<span class="k">النهاردة</span><span class="v">'+num(cnt.today)+'</span><span class="t">كوميت</span>'+
+        '<span class="k">· آخر ٧ أيام</span><span class="v">'+num(cnt.week)+'</span>'));
+    }
+
+    // ٦) خط زمني بيتحرك لآخر الأحداث
+    timeline(m,today).forEach(function(e){
+      out.push(seg(e.tone,'<span class="t">'+timeAr(e.time)+'</span><span class="v">'+e.html+'</span>'));
+    });
+
+    // ٧) الشريط ده محدَّث إمتى — ولو الملف المحفوظ قديم، بنقول الأرقام بتاعته من إمتى
+    var fresh=m.live?'الشريط محدَّث':'بيانات محفوظة', extra='';
+    var gen=s.generated_at?cairo(s.generated_at):null;
+    if(gen){
+      var ageMin=Math.round((Date.now()-Date.parse(s.generated_at))/60000);
+      if(!(ageMin<=60)) extra='<span class="k">· العدّادات وآخر تعديل محفوظين من</span><span class="t">'+whenAr(gen,today)+'</span>';
+    }
+    out.push(seg('d-mut','<span class="k">'+fresh+'</span><span class="t">'+timeAr(m.atTime)+'</span>'+extra));
+    return out;
+  }
+
+  var animEl=null, timer=null, lastAt=0;
+
+  function fit(){
+    var first=track.firstChild; if(!first) return;
+    var cw=first.getBoundingClientRect().width, vw=vp.clientWidth;
+    if(!cw||!vw) return;
+    var n=Math.max(2,Math.ceil(vw/cw)+1), html=first.outerHTML, all='', i;
+    for(i=0;i<n;i++) all+=html;
+    track.innerHTML=all;
+    for(i=1;i<track.children.length;i++) track.children[i].setAttribute('aria-hidden','true');
+    if(2*cw<=vw){ track.style.animation='none'; return; }
+    track.style.animation='';
+    if(!animEl){ animEl=document.createElement('style'); document.head.appendChild(animEl); }
+    // المسافة بالبكسل مش بالنسبة المئوية: العرض الحقيقي هو عرض نسخة واحدة،
+    // والـtrack نفسه عرضه عرض الشاشة (النسخ بتطلع برّه)، فـ50% كانت هتطلع مسافة غلط.
+    animEl.textContent='@keyframes live-scroll{from{transform:translateX(0)}to{transform:translateX('+Math.round(cw)+'px)}}';
+    track.style.animationDuration=Math.max(18,Math.round(cw/68))+'s';
+  }
+
+  function render(m){
+    track.innerHTML='<span class="live-copy">'+buildSegs(m).join('')+'</span>';
+    root.classList.toggle('is-run',!!(m.live&&m.runs.some(isRun)));
+    fit();
+  }
+
+  function model(snap,runs,live,at){
+    var c=cairo(new Date(at||Date.now()).toISOString())||{};
+    var m={snap:snap||null,runs:[],live:!!live,deploy:null,atTime:c.time||''};
+    if(runs&&runs.length) m.runs=runs;
+    else if(snap&&snap.runs&&snap.runs.length) m.runs=snap.runs.map(snapRun);
+    m.deploy=(snap&&snap.deploy)?snap.deploy:null;
+    var fromList=pickDeploy(m.runs);
+    if(fromList) m.deploy={at:fromList.iso,ok:fromList.conclusion==='success',conclusion:fromList.conclusion};
+    return m;
+  }
+
+  function readCache(){ try{ var v=JSON.parse(sessionStorage.getItem(CACHE)||'null'); if(v&&v.at&&(v.snap||v.runs)) return v; }catch(e){} return null; }
+  function writeCache(v){ try{ sessionStorage.setItem(CACHE,JSON.stringify(v)); }catch(e){} }
+
+  function fetchRuns(){
+    var url='https://api.github.com/repos/'+OWNER+'/'+NAME+'/actions/runs?per_page=12';
+    return fetch(url,{cache:'no-store',headers:{accept:'application/vnd.github+json'}}).then(function(r){
+      if(r.status===403||r.status===429){
+        var reset=+r.headers.get('x-ratelimit-reset');
+        var wait=reset?Math.max(300000,reset*1000-Date.now()+20000):900000;
+        return {ok:false,rate:true,wait:wait,list:null};
+      }
+      if(!r.ok) return {ok:false,list:null};
+      return r.json().then(function(d){ return {ok:true,list:(d.workflow_runs||[]).map(normRun)}; });
+    }).catch(function(){ return {ok:false,list:null}; });
+  }
+
+  function poll(){
+    clearTimeout(timer);
+    if(document.hidden) return;
+    var snapP=fetch('/reports/live.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;});
+    Promise.all([snapP,fetchRuns()]).then(function(res){
+      var snap=res[0], rr=res[1], prev=readCache();
+      if(!snap&&prev&&prev.snap) snap=prev.snap;
+      var list=(rr&&rr.ok&&rr.list)?rr.list:(prev&&prev.runs?prev.runs:null);
+      if(!snap&&!list){ root.hidden=true; return; }
+      var at=Date.now();
+      lastAt=at;
+      writeCache({at:at,snap:snap,runs:list});
+      render(model(snap,list,!!(rr&&rr.ok),at));
+      schedule(rr&&rr.rate?rr.wait:TTL);
+    }).catch(function(){ root.hidden=true; });
+  }
+  function schedule(ms){ clearTimeout(timer); timer=setTimeout(poll,Math.max(30000,ms||TTL)); }
+
+  root.addEventListener('mouseenter',function(){ track.classList.add('paused'); });
+  root.addEventListener('mouseleave',function(){ track.classList.remove('paused'); });
+  vp.addEventListener('click',function(){ track.classList.toggle('paused'); });
+  addEventListener('resize',function(){ fit(); });
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ fit(); }).catch(function(){});
+
+  document.addEventListener('visibilitychange',function(){
+    if(document.hidden){ clearTimeout(timer); track.classList.add('paused'); return; }
+    track.classList.remove('paused');
+    var age=Date.now()-(lastAt||0);
+    if(age>=TTL) poll(); else schedule(TTL-age);
+  });
+
+  // أول حاجة: ارسم فورًا من الكاش لو موجود (من غير شارة «شغال دلوقتي»)،
+  // وبعدها اسأل الشبكة بس لو الكاش عدّى الدقيقتين.
+  var cached=readCache();
+  if(cached){
+    render(model(cached.snap,cached.runs,false,cached.at));
+    var age0=Date.now()-cached.at;
+    if(age0>=TTL) poll(); else schedule(TTL-age0);
+  } else {
+    poll();
+  }
+})();
+</script>
+
 <script>(function(){if(!("serviceWorker" in navigator))return;addEventListener("load",function(){navigator.serviceWorker.register("/sw.js",{scope:"/"}).then(function(r){try{r.update();}catch(e){}}).catch(function(){});});})();</script>
 </body>
 </html>
