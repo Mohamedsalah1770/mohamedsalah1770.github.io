@@ -67,5 +67,6 @@ s = s.replace(
   /(<a class="tab" href="#updates">[\s\S]*?<span class="n">)[^<]*(<\/span>)/,
   `$1${ar(entries.length)}$2`
 );
+s = s.replace(/(<span class="n" id="chg-n-tab">)[^<]*(<\/span>)/, `$1${ar(entries.length)}$2`);
 fs.writeFileSync(p, s, 'utf8');
 console.log(`changelog: ${entries.length} تحديث — الرئيسية اتحدّثت`);

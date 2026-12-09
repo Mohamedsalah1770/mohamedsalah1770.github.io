@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { buildStatus, cairo } from './build-status.mjs';
+import { checkContentUpdates } from './check-content-updates.mjs';
 
 const root = process.cwd();
 const problems = [];
@@ -180,6 +181,12 @@ if (st) {
   if (!html.includes('href="#reports"')) add('B5', 'error', 'index.html', 'تاب التقارير مش في شريط التابات');
   if (!html.includes('/reports/status.json')) add('B5', 'error', 'index.html', 'الصفحة مش بتقرا reports/status.json');
 }
+
+// ---------- 8) تاب «جوه الدروس والتطبيقات»: كل درس وتطبيق ليه سطر، والبيانات مش أقدم من المحتوى ----------
+if (!html.includes('data-sub="content-upd"')) add('B6', 'error', 'index.html', 'تاب «جوه الدروس والتطبيقات» مش موجود في تاب آخر التحديثات');
+if (!html.includes('/content-updates.json')) add('B6', 'error', 'index.html', 'الصفحة مش بتقرا content-updates.json');
+if (!html.includes('id="cu-list"')) add('B6', 'error', 'index.html', 'مفيش مكان بيتعرض فيه تحديثات المحتوى (cu-list)');
+for (const pr of checkContentUpdates(root)) add(pr.test, pr.sev, pr.where, pr.msg);
 
 // ---------- report ----------
 const lines = [];

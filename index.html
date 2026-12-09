@@ -97,6 +97,9 @@ bdi{direction:ltr;unicode-bidi:isolate}
 .empty-name{flex:1 1 100%;min-width:0;overflow-wrap:anywhere;line-height:1.7}
 .empty .pill{flex:0 0 auto}
 .none{margin:10px 2px;color:var(--mut);font-size:12.5px}
+.cu .rt{font-weight:400;color:#dfe8f4}
+.cu .rt b{font-weight:800;color:#fff}
+.cu-note{margin:12px 2px 0;color:var(--mut);font-size:12px;line-height:1.7}
 .reps{display:flex;flex-direction:column;gap:0}
 .rep{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;padding:11px 2px;border-bottom:1px dashed rgba(34,48,74,.95);font-size:13.5px;line-height:1.75}
 .rep:last-child{border-bottom:0}
@@ -265,7 +268,18 @@ bdi{direction:ltr;unicode-bidi:isolate}
 
   <section class="sec" id="updates">
     <h2 class="sec-h">آخر التحديثات <span class="en">Updates</span></h2>
-    <p class="sec-sub">كل اللي اتغير على الموقع — أحدث الأول. السجل كله في ملف واحد (changelog.json) وبيتحدّث مع كل تعديل.</p>
+    <p class="sec-sub">تابعين: «جوه الدروس والتطبيقات» — آخر تعديل في كل درس وكل تطبيق، واتعمل فيه إيه؛ و«كل الموقع» — سجل كل التعديلات. أحدث الأول، والتواريخ من تاريخ الريبو نفسه.</p>
+    <div class="subs">
+      <button class="sub-pill is-on" type="button" data-sub="content-upd" aria-selected="true">جوه الدروس والتطبيقات <span class="n" id="cu-n-tab">٠</span></button>
+      <button class="sub-pill" type="button" data-sub="site-upd" aria-selected="false">كل الموقع <span class="n" id="chg-n-tab">٣٥</span></button>
+    </div>
+    <div class="subpanel" data-sub="content-upd">
+      <div class="reps" id="cu-list">
+        <div class="item rep" data-s="بيانات التحديثات بتتحمّل"><span class="dot dot-mut"></span><span class="rt">بيتجمّع من الريبو…</span></div>
+      </div>
+      <p class="cu-note" id="cu-note">كل سطر متولّد من تاريخ git للمسار نفسه — مفيش تاريخ ولا كلام مكتوب بإيد.</p>
+    </div>
+    <div class="subpanel" data-sub="site-upd" hidden>
     <div class="cards" id="changelog-list">
 <!--CHANGELOG:START-->
 <div class="item chg" data-s="سطر «مفيش نتيجة في القسم ده» كان بيظهر تحت تاب «آخر التحديثات» وقسم «الموقع» من غير سبب — بقى بيظهر بس في الأقسام اللي فيها تابات فرعية. إصلاح ٩ ديسمبر ٢٠٢٦ · ١١:٣١ مساءً"><span class="card-top"><span class="pill pill-blue">إصلاح</span><span class="sz">٩ ديسمبر ٢٠٢٦ · ١١:٣١ مساءً</span></span><span class="card-h">سطر «مفيش نتيجة في القسم ده» كان بيظهر تحت تاب «آخر التحديثات» وقسم «الموقع» من غير سبب — بقى بيظهر بس في الأقسام اللي فيها تابات فرعية.</span></div>
@@ -304,6 +318,7 @@ bdi{direction:ltr;unicode-bidi:isolate}
 <div class="item chg" data-s="التطبيقات التلاتة بقت صفحات قابلة للتثبيت، كل واحد بفولدره وأيقونته ومانيفسته. إضافة ٨ ديسمبر ٢٠٢٦ · ١٠:٥٣ مساءً"><span class="card-top"><span class="pill pill-teal">إضافة</span><span class="sz">٨ ديسمبر ٢٠٢٦ · ١٠:٥٣ مساءً</span></span><span class="card-h">التطبيقات التلاتة بقت صفحات قابلة للتثبيت، كل واحد بفولدره وأيقونته ومانيفسته.</span></div>
 <div class="item chg" data-s="الصفحة الرئيسية (الداشبورد) اتبنت: الأدوية والدروس والأدوات والمراجع في مكان واحد بخانة بحث. إضافة ٨ ديسمبر ٢٠٢٦ · ١٠:١٠ مساءً"><span class="card-top"><span class="pill pill-teal">إضافة</span><span class="sz">٨ ديسمبر ٢٠٢٦ · ١٠:١٠ مساءً</span></span><span class="card-h">الصفحة الرئيسية (الداشبورد) اتبنت: الأدوية والدروس والأدوات والمراجع في مكان واحد بخانة بحث.</span></div>
 <!--CHANGELOG:END-->
+    </div>
     </div>
     <p class="none" hidden>مفيش نتيجة في القسم ده.</p>
   </section>
@@ -472,7 +487,58 @@ bdi{direction:ltr;unicode-bidi:isolate}
     box.innerHTML=out.join('');
     var n=document.querySelector('.tab[href="#updates"] .n');
     if(n) n.textContent=ar(list.length);
+    var n2=document.getElementById('chg-n-tab');
+    if(n2) n2.textContent=ar(list.length);
   }).catch(function(){});
+})();
+</script>
+
+
+<script>
+(function(){
+  var box=document.getElementById('cu-list');
+  if(!box) return;
+  var MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  var ARD='٠١٢٣٤٥٦٧٨٩', FRESH=7;
+  function ar(n){return String(n).replace(/[0-9]/g,function(x){return ARD[+x];});}
+  function esc(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+  function dateAr(iso){var q=String(iso).split('-');if(q.length<3)return String(iso);return ar(+q[2])+' '+MONTHS[+q[1]-1]+' '+ar(q[0]);}
+  function timeAr(t){if(!t)return '';var q=String(t).split(':'),H=+q[0],M=+q[1];if(isNaN(H)||isNaN(M))return '';
+    var h12=H%12===0?12:H%12, part=H<12?'صباحًا':H<13?'ظهرًا':H<18?'عصرًا':'مساءً';
+    return ar(h12)+':'+ar((M<10?'0':'')+M)+' '+part;}
+  function daysSince(iso){var t=Date.parse(iso);if(isNaN(t))return Infinity;return (Date.now()-t)/86400000;}
+  function head(t){return '<div class="item rep rep-h" data-s="'+esc(t)+'">'+esc(t)+'</div>';}
+  function row(it){
+    var when=dateAr(it.date)+(it.time?' · '+timeAr(it.time):'');
+    var fresh=daysSince(it.at)<=FRESH;
+    var st=fresh?'<span class="pill pill-teal">بيتحدّث</span>':'<span class="pill pill-mut">ثابت</span>';
+    var wide=it.wide?'<span class="pill pill-mut">تعديل على الموقع كله</span>':'';
+    return '<div class="item rep cu" data-s="'+esc(it.name+' '+it.line+' '+(fresh?'بيتحدّث':'ثابت')+' '+when)+'">'
+      +'<span class="dot '+(fresh?'dot-teal':'dot-mut')+'"></span>'
+      +'<span class="rt"><b>'+esc(it.name)+'</b> — <bdi>'+esc(it.line)+'</bdi> '+st+wide+'</span>'
+      +'<span class="sz">'+when+'</span></div>';
+  }
+  function fail(){
+    box.innerHTML='<div class="item rep" data-s="التحديثات مش راضية تتحمّل"><span class="dot dot-bad"></span><span class="rt">التحديثات مش راضية تتحمّل — افتح الصفحة تاني.</span></div>';
+  }
+  function draw(d){
+    var items=(d&&d.items)||[];
+    if(!items.length) return false;
+    var out=[], L=items.filter(function(x){return x.kind==='lesson';}), A=items.filter(function(x){return x.kind==='app';});
+    if(L.length){out.push(head('الدروس'));L.forEach(function(x){out.push(row(x));});}
+    if(A.length){out.push(head('التطبيقات'));A.forEach(function(x){out.push(row(x));});}
+    box.innerHTML=out.join('');
+    var n=document.getElementById('cu-n-tab'); if(n) n.textContent=ar(items.length);
+    var note=document.getElementById('cu-note'), g=d.generated_cairo;
+    if(note&&g) note.textContent='كل سطر متولّد من تاريخ git للمسار نفسه — مفيش تاريخ ولا كلام مكتوب بإيد. آخر توليد للبيانات: '+dateAr(g.date)+(g.time?' · '+timeAr(g.time):'')+' بتوقيت القاهرة.';
+    var q=document.getElementById('q');
+    if(q&&q.value) q.dispatchEvent(new Event('input'));
+    return true;
+  }
+  fetch('/content-updates.json',{cache:'no-store'})
+    .then(function(r){return r.ok?r.json():null;})
+    .then(function(d){ if(!draw(d)) fail(); })
+    .catch(fail);
 })();
 </script>
 
