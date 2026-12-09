@@ -1474,10 +1474,58 @@
 table{max-width:100%!important}
 th,td{overflow-wrap:break-word}
 </style>
-<link rel="manifest" href="/lessons/12/manifest.webmanifest">
-<meta name="theme-color" content="#f0f7ff">
-<link rel="apple-touch-icon" href="/lessons/12/icons/icon-180.png">
-<script>(function(){if(!("serviceWorker" in navigator))return;addEventListener("load",function(){navigator.serviceWorker.register("/lessons/12/sw.js",{scope:"/lessons/12/"}).then(function(r){try{r.update();}catch(e){}}).catch(function(){});});})();</script>
+<style id="review-table-css">
+/* تاب جدول المراجعة: خمس خانات لكل جملة — محتوى ظاهر، مفيش JS */
+.rev-note{margin:0 0 12px;font-size:.82rem;line-height:1.8;color:var(--text-secondary, #7a736a)}
+.rev-row{border-top:1px solid var(--border-color, #e3ded5);padding:14px 0}
+.rev-row:first-of-type{border-top:0}
+.rev-no{margin:0 0 4px;font-size:.72rem;font-weight:800;color:var(--text-secondary, #7a736a)}
+.rev-k{margin:10px 0 2px;font-size:.72rem;font-weight:800;color:var(--text-secondary, #7a736a)}
+.rev-v{margin:0;font-size:.9rem;line-height:1.9;color:var(--text-primary, #2b2622)}
+.rev-old{color:var(--text-secondary, #7a736a)}
+.rev-cite{direction:ltr;text-align:left;font-size:.76rem;line-height:1.8;word-break:break-word;color:var(--text-secondary, #7a736a)}
+.rev-cite a{color:inherit}
+.rev-srcnote{margin:2px 0 0;font-size:.76rem;line-height:1.8;color:var(--text-secondary, #7a736a)}
+.rev-chg{font-size:.84rem;color:var(--text-secondary, #7a736a)}
+.rev-pill{display:inline-block;font-size:.6rem;font-weight:800;line-height:1.7;
+  padding:0 .42rem;margin-inline-start:.3rem;border:1px solid transparent;border-radius:999px;
+  white-space:nowrap;vertical-align:middle;letter-spacing:0;font-family:inherit;font-style:normal}
+.rev-pill--hyp{color:#7a4a05;background:#fbe8c6;border-color:#e2bd7c}
+.rev-pill--dispute{color:#7d1f2e;background:#fadade;border-color:#e0a4ad}
+.rev-pill--std{color:var(--primary);background:var(--primary-soft);border-color:transparent}
+.rev-pill--single{color:var(--warn);background:var(--warn-soft);border-color:transparent}
+.rev-pill--clin{color:var(--text-secondary);background:var(--bg-elevated);border-color:transparent}
+</style>
+<style id="tbx-css">
+#tab-tables .tbx-chips{display:flex;flex-wrap:wrap;gap:8px;padding:4px 0 12px}
+#tab-tables .tbx-chip{border:1px solid var(--border-color);background:var(--bg-surface);color:var(--text-secondary);border-radius:999px;padding:7px 12px;font-weight:700;font-size:13px;font-family:inherit;line-height:1.2;cursor:pointer}
+#tab-tables .tbx-chip.on{background:var(--primary-soft);color:var(--primary);border-color:var(--primary)}
+#tab-tables .tbx-card{background:var(--bg-surface);border:1px solid var(--border-color);border-radius:14px;padding:16px}
+#tab-tables .tbx-h{font-weight:800;font-size:17px;font-family:inherit;line-height:1.5;margin:0 0 6px}
+#tab-tables .tbx-meta{font-weight:700;font-size:11px;font-family:inherit;line-height:1.6;color:var(--text-secondary);margin:0 0 10px}
+#tab-tables .tbx-kind{display:inline-block;background:var(--bg-elevated);color:var(--primary);border-radius:999px;padding:2px 8px;font-weight:800;font-size:10px;font-family:inherit;line-height:1.7;margin-inline-start:6px}
+#tab-tables .tbx-scroll{overflow-x:auto;border:1px solid var(--border-color);border-radius:10px}
+#tab-tables table{border-collapse:collapse;table-layout:auto;min-width:0;width:100%}
+#tab-tables td,#tab-tables th{overflow-wrap:break-word;word-break:normal;padding:9px 10px !important;line-height:1.5 !important;height:auto !important;font-size:12.5px !important;vertical-align:top !important;text-align:right;border-bottom:1px solid var(--border-color)}
+#tab-tables thead th{background:var(--bg-elevated);font-weight:800}
+#tab-tables .tbx-nav{display:flex;gap:8px;justify-content:space-between;margin-top:12px}
+#tab-tables .tbx-btn{border:1px solid var(--border-color);background:var(--bg-surface);color:var(--primary);border-radius:10px;padding:10px 14px;font-weight:800;font-size:13px;font-family:inherit;cursor:pointer}
+#tab-tables .tbx-btn.p{background:var(--primary);color:#fff;border-color:var(--primary)}
+#tbx-ov{position:fixed;inset:0;background:#091a2e;display:none;flex-direction:column;z-index:9999}
+#tbx-ov.on{display:flex}
+#tbx-ov .tbx-ovbar{display:flex;gap:8px;align-items:center;flex-wrap:nowrap;padding:10px 12px;color:#fff;font-weight:800;font-size:13px;font-family:inherit}
+#tbx-ovt{flex:0 1 auto;min-width:0;overflow:hidden;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.35;max-height:2.7em;text-align:right}
+#tbx-ov .tbx-btn{flex:0 0 auto}
+#tbx-ovbody{flex:1;overflow:auto;padding:0 12px 16px}
+#tbx-ov table{border-collapse:collapse;width:100%;table-layout:auto;background:#fff;color:#091a2e}
+#tbx-ov th,#tbx-ov td{border-bottom:1px solid #c7e2fe;padding:9px 10px;font-weight:600;font-size:12.5px;font-family:inherit;line-height:1.6;text-align:right;vertical-align:top;background:#fff;color:#091a2e}
+#tbx-ov th{background:#e0effe;color:#1d4ed8;font-weight:800}
+#tbx-ov tbody tr:nth-child(even) td{background:#f7fbff}
+#tab-tables table{table-layout:fixed;width:100%}
+#tab-tables td,#tab-tables th{overflow-wrap:break-word;white-space:normal}
+#tab-tables thead th{white-space:normal}
+/*tbx-fix4*/
+</style>
 </head>
 <body>
 
@@ -1517,18 +1565,21 @@ th,td{overflow-wrap:break-word}
 
     <!-- 10-TAB NAVIGATION -->
     <nav class="nav-tabs">
-  <button type="button" class="nav-tab active" onclick="switchTab('tab-curriculum', this)">📑 ١. المنهج والـ Cheat Sheet (8 وحدات)</button>
-  <button type="button" class="nav-tab active" onclick="switchTab('tab-diagnosis', this)">🩺 ٢. التشخيص — بوابة الإنهاء الآمن</button>
-  <button type="button" class="nav-tab active" onclick="switchTab('tab-dx', this)">🧪 أداة التشخيص</button>
-  <button type="button" class="nav-tab active" onclick="switchTab('tab-meds', this)">🇪🇬 ٤. بطاقات الأدوية والسوق المصري <span class="badge-new">9 Meds + EGP</span></button>
-  <button type="button" class="nav-tab active" onclick="switchTab('tab-stepwise', this)">🧭 ٥. الـ Stepwise Approach</button>
-  <button type="button" class="nav-tab active" onclick="switchTab('tab-rx', this)">📋 ٦. الروشتات وبطاقات التخرج <span class="badge-rx">8 Rx</span></button>
-  <button type="button" class="nav-tab active" onclick="switchTab('tab-toolkit-lab', this)">🧰 ٧. مختبر صندوق الأدوات و AVE</button>
-  <button type="button" class="nav-tab active" onclick="switchTab('tab-taper-lab', this)">📉 ٨. مختبر السحب الزائدي (Hyperbolic Taper)</button>
-  <button type="button" class="nav-tab active" onclick="switchTab('tab-additions', this)">✨ ٩. إضافات إكلينيكية والجداول الـ 6</button>
-  <button type="button" class="nav-tab active" onclick="switchTab('tab-quiz', this)">⚖️ ١٠. MRCPsych Clinical Quiz (20 SBA)</button>
-  <button type="button" class="nav-tab active" onclick="switchTab('tab-notes', this)">🔖 ١١. المفضلة والماركر (<span id="bookmarkCountBadge">0</span>)</button>
-  <button type="button" class="nav-tab active" onclick="switchTab('tab-flashcards', this)">🧠 ١٢. PSYCHIATRY FLASHCARDS — ACTIVE RECALL <span class="badge-new">96 Card</span></button>
+  <button type="button" class="nav-tab active" onclick="switchTab('tab-curriculum', this)">1. المنهج والـ Cheat Sheet (8 وحدات)</button>
+<button type="button" class="nav-tab" onclick="switchTab('tab-diagnosis', this)">2. التشخيص — بوابة الإنهاء الآمن</button>
+<button type="button" class="nav-tab" onclick="switchTab('tab-dx', this)">3. أداة التشخيص</button>
+<button type="button" class="nav-tab" onclick="switchTab('tab-meds', this)">4. بطاقات الأدوية والسوق المصري <span class="badge-new">9 Meds + EGP</span></button>
+<button type="button" class="nav-tab" onclick="switchTab('tab-stepwise', this)">5. الـ Stepwise Approach</button>
+<button type="button" class="nav-tab" onclick="switchTab('tab-rx', this)">6. الروشتات وبطاقات التخرج <span class="badge-rx">8 Rx</span></button>
+<button type="button" class="nav-tab" onclick="switchTab('tab-toolkit-lab', this)">7. مختبر صندوق الأدوات و AVE</button>
+<button type="button" class="nav-tab" onclick="switchTab('tab-taper-lab', this)">8. مختبر السحب الزائدي (Hyperbolic Taper)</button>
+<button type="button" class="nav-tab" onclick="switchTab('tab-additions', this)">9. إضافات إكلينيكية والجداول الـ 6</button>
+<button type="button" class="nav-tab" onclick="switchTab('tab-tables', this)">10. الجداول والمتشابهات</button>
+<button type="button" class="nav-tab" onclick="switchTab('tab-flashcards', this)">11. البطاقات <span class="badge-new">96 Card</span></button>
+<button type="button" class="nav-tab" onclick="switchTab('tab-quiz', this)">12. كويز الثلاث المستويات (20 SBA)</button>
+<button type="button" class="nav-tab" onclick="switchTab('tab-notes', this)">13. المحفوظات وملاحظاتي (<span id="bookmarkCountBadge">0</span>)</button>
+<button type="button" class="nav-tab" onclick="switchTab('tab-review', this)">14. جدول المراجعة</button>
+<button type="button" class="nav-tab" onclick="switchTab('tab-figs', this)">15. الرسومات</button>
   </nav>
   </header>
 
@@ -1693,7 +1744,7 @@ th,td{overflow-wrap:break-word}
         <div class="callout-title">💡 وضع المشرف الإكلينيكي المحوري (Supervisor Clinical Mindset — Unit 4, Lesson 12):</div>
         <p>يا دكتور محمد، إن <strong>الإنهاء والوقاية من الانتكاسة (<code class='en-term'>Termination &amp; Relapse Prevention</code>)</strong> هما الاختبار العملي لاستدامة <span class="term-unit">التعافي<span class="en-term">Recovery</span></span> بعد <span class="term-unit">العلاج النفسي<span class="en-term">Psychotherapy</span></span> والدوائي:
         <br>1. <strong>التحول إلى معالج ذاتي (<code class='trade-pill'>The Self-Therapist Transition</code>):</strong> يهدف إلى تزويد المريض بـ <strong>صندوق أدوات شخصي مكتوب (<code class='en-term'>4-Sector Personalized Clinical Toolkit</code>)</strong> وتدريبه تدريجياً عبر <code class='trade-pill'>Therapist Role Fading</code> على إدارة حلقة <code class='en-term'>Self-CBT</code>، ورصد <strong>إشارات الإنذار المبكر (<code class='en-term'>EWS</code>)</strong> وفق عتبة واضحة (الاستمرار مع <span class="term-unit">تجنب<span class="en-term">Avoidance</span></span> أو أثر وظيفي)، والتعامل مع <strong>«الكبوة» (<code class='en-term'>Lapse</code>)</strong> كبيانات تعليمية عبر تفكيك <strong>تأثير خرق الامتناع (<code class='en-term'>AVE</code>)</strong> وتطبيق مسار <span class="term-unit">الهلع<span class="en-term">Panic</span></span> المعتمد على <strong>انتهاك التوقعات (<code class='en-term'>Expectancy Violation</code>)</strong>، مع حصر <code class='trade-pill'>TIPP</code> و <code class='trade-pill'>5-4-3-2-1</code> في الكرب <span class="term-unit">الحاد<span class="en-term">Acute</span></span> غير الهلعي.
-        <br>2. <strong>الأمان الدوائي والقرار التشاركي (<code class='trade-pill'>Shared Decision &amp; Hyperbolic Tapering</code>):</strong> تُخفّف وتيرة الجلسات تدريجياً مع جلسات تعزيزية (<code class='math-pill'>Monthly Maintenance / Boosters</code>) مع إبقاء الدواء على <strong><span class="term-unit">الجرعة<span class="en-term">Dose</span></span> الفعالة التي استجاب لها المريض</strong> لمدة <strong>6–12 شهراً بعد <span class="term-unit">الهدأة<span class="en-term">Remission</span></span></strong> على الأقل. ولا يُعد <span class="term-unit">إيقاف<span class="en-term">Discontinuation</span></span> الدواء هدفاً افتراضياً للجميع نظراً لارتفاع <span class="term-unit">خطر<span class="en-term">Risk</span></span> الانتكاسة (<span class='math-pill'>OR 3.11؛ 36.4% مقابل 16.4%</span>)؛ وعند اتخاذ قرار <span class="term-unit">الإيقاف<span class="en-term">Discontinuation</span></span> تشاركياً وتحت إشراف <strong>الطبيب الواصف</strong>، يمثل <strong><span class="term-unit">السحب<span class="en-term">Withdrawal</span></span> الزائدي (<code class='en-term'>Hyperbolic Tapering</code>)</strong> خياراً مدعوماً نظرياً لمراعاة انحدار إشغال <strong>ناقل <code class='generic-pill'>SERT</code></strong> عند الجرعات الدنيا، مع مراقبة خطر <span class="term-unit">الانتحار<span class="en-term">Suicide</span></span> والتمييز الدقيق بين أعراض الإيقاف (<code class='en-term'>FINISH</code>) والانتكاسة الحقيقية.</p>
+        <br>2. <strong>الأمان الدوائي والقرار التشاركي (<code class='trade-pill'>Shared Decision &amp; Hyperbolic Tapering</code>):</strong> تُخفّف وتيرة الجلسات تدريجياً مع جلسات تعزيزية (<code class='math-pill'>Monthly Maintenance / Boosters</code>) مع إبقاء الدواء على <strong><span class="term-unit">الجرعة<span class="en-term">Dose</span></span> الفعالة التي استجاب لها المريض</strong> لمدة <strong>6–12 شهراً بعد <span class="term-unit">الهدأة<span class="en-term">Remission</span></span></strong> على الأقل. ولا يُعد <span class="term-unit">إيقاف<span class="en-term">Discontinuation</span></span> الدواء هدفاً افتراضياً للجميع نظراً لارتفاع <span class="term-unit">خطر<span class="en-term">Risk</span></span> الانتكاسة (<span class='math-pill'>OR 3.11؛ 36.4% مقابل 16.4%</span>)؛ وعند اتخاذ قرار <span class="term-unit">الإيقاف<span class="en-term">Discontinuation</span></span> تشاركياً وتحت إشراف <strong>الطبيب الواصف</strong>، يمثل <strong><span class="term-unit">السحب<span class="en-term">Withdrawal</span></span> الزائدي (<code class='en-term'>Hyperbolic Tapering</code>)</strong> خياراً مدعوماً نظرياً لمراعاة انحدار إشغال <strong>ناقل <code class='generic-pill'>SERT</code></strong> عند الجرعات الدنيا، مع مراقبة خطر <span class="term-unit">الانتحار<span class="en-term">Suicide</span></span> والتمييز الدقيق بين أعراض الإيقاف (<code class='en-term'>FINISH</code>) والانتكاسة الحقيقية. <span class="dxw-src">المصدر: <bdi dir="ltr">Batelaan NM et al., BMJ 2017;358:j3927</bdi> (مراجعة منهجية، 28 دراسة، n=5233؛ OR 3.11، 95% CI 2.48–3.89؛ انتكاسة 36.4% مقابل 16.4%)</span></p>
       </div>
 
       <!-- SECTION FILTER BAR -->
@@ -2570,7 +2621,8 @@ th,td{overflow-wrap:break-word}
     </section>
 
     <!-- ==================== TAB 10: PSYCHIATRY FLASHCARDS — ACTIVE RECALL (96 ATOMIC CARDS) ==================== -->
-    <section id="tab-flashcards" class="tab-panel">
+    <section id="tab-tables" class="tab-panel"><div class="tbx-chips" id="tbx-chips"></div><div class="tbx-card" id="tbx-host"></div><div class="tbx-nav"><button class="tbx-btn" id="tbx-prev">‹ السابق</button><button class="tbx-btn" id="tbx-next">التالي ›</button></div></section><div id="tbx-ov"><div class="tbx-ovbar"><span id="tbx-ovt"></span><span style="flex:1"></span><button class="tbx-btn" id="tbx-zo">A+</button><button class="tbx-btn" id="tbx-zm">A-</button><button class="tbx-btn p" id="tbx-dl">تنزيل صورة</button><button class="tbx-btn" id="tbx-cl">إغلاق</button></div><div id="tbx-ovbody"></div></div>
+<section id="tab-flashcards" class="tab-panel">
       <div class="hero-banner">
         <div class="hero-text">
           <h2>🧠 PSYCHIATRY FLASHCARDS — ACTIVE RECALL (<span class='en-term'>96 Atomic Pure-Knowledge Cards — Lesson 12</span>)</h2>
@@ -2652,7 +2704,140 @@ th,td{overflow-wrap:break-word}
         <button class="btn-outline" onclick="shuffleFlashcards()">🔀 خلط عشوائي (<span class='en-term'>Shuffle</span>)</button>
       </div>
     </section>
-  </main>
+        <!-- TAB: tab-review -->
+    <section id="tab-review" class="tab-panel" data-no-mark="true">
+      <div class="card">
+        <h2 style="margin:0 0 4px">📋 جدول <span class="term-unit">المراجعة<span class="en-term">Review</span></span> — إمتى الجملة تبقى مثبتة</h2>
+        <p class="rev-note">٣ جمل من الدرس اتقرّت على المسطرة: القديمة، والتصنيف، والجديدة، والمصدر اللي اتفتح، وإيه اللي هيغيّر <span class="term-unit">الحكم<span class="en-term">Judgment</span></span>.</p>
+
+        <div class="rev-row">
+          <p class="rev-no">سطر ١</p>
+          <p class="rev-k">١ · الجملة القديمة</p>
+          <p class="rev-v rev-old">خطر الانتكاسة عند الإيقاف (<bdi dir="ltr" style="white-space:nowrap">OR 3.11</bdi>؛ 36.4% مقابل 16.4%).</p>
+          <p class="rev-k">٢ · التصنيف</p>
+          <p class="rev-v"><span class="rev-pill rev-pill--std">مثبت في مراجعة منهجية</span></p>
+          <p class="rev-k">٣ · الجملة الجديدة</p>
+          <p class="rev-v">الرقم جاي من مراجعة منهجية لـ28 دراسة (n=5233) في اضطرابات القلق والوسواس وما بعد الصدمة: <bdi dir="ltr" style="white-space:nowrap">OR 3.11</bdi> (95% CI 2.48–3.89)، وانتكاسة 36.4% مقابل 16.4%.</p>
+          <p class="rev-k">٤ · المصدر</p>
+          <p class="rev-v rev-cite">Batelaan NM et al. · BMJ 2017;358:j3927</p>
+          <p class="rev-srcnote">مراجعة منهجية لدراسات الإيقاف مقابل الاستمرار في اضطرابات القلق والوسواس وما بعد الصدمة</p>
+          <p class="rev-k">٥ · إيه اللي هيغيّر <span class="term-unit">الحكم<span class="en-term">Judgment</span></span></p>
+          <p class="rev-v rev-chg">مراجعة أحدث تغيّر الأرقام أو تضيّق الثقة — الأرقام في الدرس تتحدّث.</p>
+        </div>
+
+        <div class="rev-row">
+          <p class="rev-no">سطر ٢</p>
+          <p class="rev-k">١ · الجملة القديمة</p>
+          <p class="rev-v rev-old">السحب الزائدي ومنحنى ناقل <bdi dir="ltr" style="white-space:nowrap">SERT</bdi> خيار مدعوم نظرياً (غير مثبت بعد في <bdi dir="ltr" style="white-space:nowrap">RCTs</bdi>).</p>
+          <p class="rev-k">٢ · التصنيف</p>
+          <p class="rev-v"><span class="rev-pill rev-pill--clin">دعم نظري</span></p>
+          <p class="rev-k">٣ · الجملة الجديدة</p>
+          <p class="rev-v">السحب الزائدي مدعوم نظرياً بانحدار إشغال <bdi dir="ltr" style="white-space:nowrap">SERT</bdi> عند الجرعات الدنيا، ومفيش تجربة عشوائية بتثبته — الجملة تفضل بالتحفّظ ده.</p>
+          <p class="rev-k">٤ · المصدر</p>
+          <p class="rev-v rev-cite">نص الدرس · لا مرجع تجربة في الملف</p>
+          <p class="rev-srcnote">الوصف نفسه بيقول «غير مثبت بعد في RCTs»</p>
+          <p class="rev-k">٥ · إيه اللي هيغيّر <span class="term-unit">الحكم<span class="en-term">Judgment</span></span></p>
+          <p class="rev-v rev-chg">تجربة عشوائية على السحب الزائدي مقابل الخفض الخطي — الجملة تترفع من «نظري» لمثبت.</p>
+        </div>
+
+        <div class="rev-row">
+          <p class="rev-no">سطر ٣</p>
+          <p class="rev-k">١ · الجملة القديمة</p>
+          <p class="rev-v rev-old">المعيار A بيطلب إن القلق يكون موجود في أغلب الأيام لمدة ٦ أشهر على الأقل.</p>
+          <p class="rev-k">٢ · التصنيف</p>
+          <p class="rev-v"><span class="rev-pill rev-pill--std">معيار تشخيصي</span></p>
+          <p class="rev-k">٣ · الجملة الجديدة</p>
+          <p class="rev-v">٦ أشهر في أغلب الأيام شرط في <bdi dir="ltr" style="white-space:nowrap">DSM-5-TR</bdi> <bdi dir="ltr">F41.1</bdi> (المعيار A)، وبيتحكم في قرار الإيقاف زي ما بيتحكم في التشخيص.</p>
+          <p class="rev-k">٤ · المصدر</p>
+          <p class="rev-v rev-cite">DSM-5-TR · F41.1 · المعيار A</p>
+          <p class="rev-srcnote">نفس مصدر المعيار داخل تاب أداة التشخيص</p>
+          <p class="rev-k">٥ · إيه اللي هيغيّر <span class="term-unit">الحكم<span class="en-term">Judgment</span></span></p>
+          <p class="rev-v rev-chg">إصدار تشخيصي جديد أو مقابلة بتحط مدة مختلفة — الشرط يتغير.</p>
+        </div>
+      </div>
+    </section>
+
+<section class="tab-panel" id="tab-figs">
+ <h2 class="section-title">الرسومات — تلات رسمات للوقاية والإنهاء</h2>
+ <p class="section-sub">تلات رسمات: درجات السحب الزائدي، بوابة الإشارات المبكرة، والفرق بين الكبوة والانتكاسة. كل عنصر فيهم موجود بالنص في تاب السحب الزائدي وتاب التشخيص، والرسم كله جوه الملف — مفيش صور خارجية ولا مكتبات.</p>
+ <table class="fig-index"><caption>فهرس الأشكال <span class="tag-term">Figures Index</span></caption>
+ <thead><tr><th>الشكل</th><th>اسم الرسمة</th><th>إيه اللي بتوضحه</th></tr></thead>
+ <tbody>
+ <tr><td>1</td><td>درجات السحب</td><td>خطوات السحب الزائدي للسيرترالين، وإن الخطوة الأخيرة هي الأكبر أثراً.</td></tr>
+ <tr><td>2</td><td>بوابة الإشارات</td><td>إمتى الخطة تتفعّل: استمرار الإشارات مع تجنّب أو أثر وظيفي.</td></tr>
+ <tr><td>3</td><td>كبوة ولا انتكاسة</td><td>الكبوة حدث والانتكاسة مسار، واللي بيوصل بينهم التفسير الكارثي والانسحاب.</td></tr>
+ </tbody></table>
+
+ <div class="figcard">
+ <div class="fig-h">شكل 1: درجات السحب الزائدي <span class="tag-term">Hyperbolic Taper Steps</span></div>
+ <div class="fig-sub">الجرعات زي ما هي في تاب السحب الزائدي (سيرترالين): 100 ثم 75 ثم 50 ثم 35 ثم 25 ثم 12.5 ثم 6 ثم صفر. الارتفاع بيرمز للجرعة، مش للاستجابة.</div>
+<svg class="fg-svg" viewBox="0 0 320 230" role="img" aria-label="درجات سحب زائدية للسيرترالين من 100 ملغ لصفر بخطوات صغيرة">
+ <rect class="fg-seg" x="25.5" y="50.0" width="24" height="130.0" rx="3"/>
+ <text class="fg-t2" x="37.5" y="196">100</text>
+ <rect class="fg-seg" x="60.5" y="82.5" width="24" height="97.5" rx="3"/>
+ <text class="fg-t2" x="72.5" y="196">75</text>
+ <rect class="fg-seg" x="95.5" y="115.0" width="24" height="65.0" rx="3"/>
+ <text class="fg-t2" x="107.5" y="196">50</text>
+ <rect class="fg-seg" x="130.5" y="134.5" width="24" height="45.5" rx="3"/>
+ <text class="fg-t2" x="142.5" y="196">35</text>
+ <rect class="fg-seg" x="165.5" y="147.5" width="24" height="32.5" rx="3"/>
+ <text class="fg-t2" x="177.5" y="196">25</text>
+ <rect class="fg-seg" x="200.5" y="163.8" width="24" height="16.2" rx="3"/>
+ <text class="fg-t2" x="212.5" y="196">12.5</text>
+ <rect class="fg-seg" x="235.5" y="172.2" width="24" height="7.8" rx="3"/>
+ <text class="fg-t2" x="247.5" y="196">6</text>
+ <text class="fg-t2" x="282.5" y="196">0</text>
+ <path class="fg-arrow" d="M14,180 L306,180"/>
+ <text class="fg-t2" x="160" y="30">كل ما الجرعة تقرب من الصفر، نفس الخفض بيعمل فرق أكبر في إشغال الناقل</text>
+ <text class="fg-t2" x="160" y="214">الخطوة الأخيرة من 6 لصفر هي اللي بتعمل أكبر فرق — عشان كده بتنزل بمحلول سائل</text>
+</svg>
+ </div>
+
+ <div class="figcard">
+ <div class="fig-h">شكل 2: بوابة الإشارات المبكرة <span class="tag-term">Early Warning Gate</span></div>
+ <div class="fig-sub">من تاب التشخيص: الخطة ما تتفعّلش بمجرد إشارة، لازم الشرطين مع بعض — استمرار الإشارات وتجنّب أو أثر وظيفي.</div>
+<svg class="fg-svg" viewBox="0 0 320 300" role="img" aria-label="بوابة الإشارات المبكرة: مواقف ضاغطة وبوادر، والشرطين مع بعض قبل تفعيل الخطة">
+ <defs><marker id="h2a" markerWidth="7" markerHeight="7" refX="5.6" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path class="fg-arhead" d="M0,0 L6,3 L0,6 z"/></marker></defs>
+ <rect class="fg-box-node" x="30" y="10" width="260" height="52" rx="9"/>
+ <text class="fg-t" x="160" y="30">HRS — مواقف ضاغطة</text>
+ <text class="fg-t2" x="160" y="48">إجهاد · أرق · انتقال · سفر</text>
+ <rect class="fg-box-node" x="30" y="92" width="260" height="52" rx="9"/>
+ <text class="fg-t" x="160" y="112">Micro-EWS — بوادر مبكرة</text>
+ <text class="fg-t2" x="160" y="130">بتسبق الانتكاسة</text>
+ <rect class="fg-box-node" x="30" y="174" width="260" height="66" rx="9"/>
+ <text class="fg-t" x="160" y="194">الشرطين مع بعض</text>
+ <text class="fg-t2" x="160" y="212">استمرار الإشارات</text>
+ <text class="fg-t2" x="160" y="228">+ تجنّب أو أثر وظيفي</text>
+ <rect class="fg-box-node" x="30" y="264" width="260" height="32" rx="9"/>
+ <text class="fg-t" x="160" y="285">تفعيل الخطة</text>
+ <path class="fg-arrow" d="M160,62 L160,90" marker-end="url(#h2a)"/>
+ <path class="fg-arrow" d="M160,144 L160,172" marker-end="url(#h2a)"/>
+ <path class="fg-arrow" d="M160,240 L160,262" marker-end="url(#h2a)"/>
+ <path class="fg-arrow fg-dash" d="M8,36 L8,207 L26,207" marker-end="url(#h2a)"/>
+</svg>
+ </div>
+
+ <div class="figcard">
+ <div class="fig-h">شكل 3: كبوة ولا انتكاسة <span class="tag-term">Lapse vs Relapse</span></div>
+ <div class="fig-sub">الكبوة حدث، والانتكاسة مسار. اللي بيحوّل الأولى للثانية هو التفسير الكارثي والانسحاب من الأدوات، ومحو AVE جزء من الخطة.</div>
+<svg class="fg-svg" viewBox="0 0 320 190" role="img" aria-label="الكبوة حدث والانتكاسة مسار: التفسير الكارثي والانسحاب من الأدوات هما اللي بيحوّلوا الكبوة لانتكاسة">
+ <defs><marker id="h3a" markerWidth="7" markerHeight="7" refX="5.6" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path class="fg-arhead" d="M0,0 L6,3 L0,6 z"/></marker></defs>
+ <rect class="fg-box-node" x="8" y="40" width="92" height="52" rx="9"/>
+ <text class="fg-t" x="54" y="62">كبوة</text><text class="fg-t2" x="54" y="80">حدث</text>
+ <rect class="fg-box-node" x="114" y="30" width="92" height="72" rx="9"/>
+ <text class="fg-t" x="160" y="52">تفسير كارثي</text><text class="fg-t2" x="160" y="70">+ انسحاب</text><text class="fg-t2" x="160" y="86">من الأدوات</text>
+ <rect class="fg-box-node" x="220" y="40" width="92" height="52" rx="9"/>
+ <text class="fg-t" x="266" y="62">انتكاسة</text><text class="fg-t2" x="266" y="80">مسار</text>
+ <path class="fg-arrow" d="M102,66 L110,66" marker-end="url(#h3a)"/>
+ <path class="fg-arrow" d="M208,66 L216,66" marker-end="url(#h3a)"/>
+ <text class="fg-t2" x="160" y="130">محو AVE: «خربت خلاص» جزء من الخطة، مش كلام تشجيع</text>
+ <text class="fg-t2" x="160" y="152">اللي بيحوّل الكبوة لانتكاسة هو التفسير والانسحاب — مش الحدث نفسه</text>
+ <path class="fg-arrow fg-dash" d="M160,104 L160,118" marker-end="url(#h3a)"/>
+ </svg>
+ </div>
+</section>
+
+</main>
 
   <script>
     const curriculumData = [
@@ -6541,7 +6726,7 @@ function runStepwiseNavigator() {
       const done = pool.filter(x => st['q'+x.i]);
       return {total: pool.length, done: done.length, right: done.filter(x => st['q'+x.i].correct).length};
     }
-    function qzPickLevel(l){ qzState = {level:l, i:0, picked:null, done:false}; renderQuiz(); window.scrollTo({top:0,behavior:'smooth'}); }
+    function qzPickLevel(l){ qzState = {level:l, i:0, picked:null, done:false}; renderQuiz();}
     function qzPick(j){
       if (qzState.picked !== null) return;
       qzState.picked = j;
@@ -6556,8 +6741,7 @@ function runStepwiseNavigator() {
       const pool = qzPool(qzState.level);
       qzState.i++; qzState.picked = null;
       if (qzState.i >= pool.length) qzState.done = true;
-      renderQuiz(); window.scrollTo({top:0,behavior:'smooth'});
-    }
+      renderQuiz(); }
     function qzRestart(){ qzState = {level:qzState.level, i:0, picked:null, done:false}; renderQuiz(); }
     function qzBackToPicker(){ qzState = {level:null, i:0, picked:null, done:false}; renderQuiz(); }
 
@@ -7608,6 +7792,23 @@ th,td{overflow-wrap:break-word}
 </style>
 <style id="lgate-fix3">
 html body .en-term.en-term,html body .tag.tag,html body .src-chip.src-chip,html body .tw.tw,html body .neuro-pair.neuro-pair,html body .pill.pill,html body .paren-ltr.paren-ltr{white-space:normal!important;max-width:100%!important;overflow-wrap:break-word!important}
+#tab-figs .figcard{background:var(--bg-surface);border:1px solid var(--border-color);border-radius:14px;padding:14px;margin:14px 0}
+#tab-figs .fig-h{font-weight:800;font-size:15px;font-family:inherit;line-height:1.6;color:var(--primary);margin:0 0 4px}
+#tab-figs .fig-sub{font-weight:600;font-size:12px;font-family:inherit;line-height:1.8;color:var(--text-secondary);margin:0 0 10px}
+#tab-figs .fig-index{width:100%;border-collapse:collapse;font-size:12px;margin:10px 0}
+#tab-figs .fig-index caption{font-weight:800;font-size:13px;font-family:inherit;line-height:1.8;color:var(--primary);text-align:right;padding-bottom:6px}
+#tab-figs .fig-index th,#tab-figs .fig-index td{border:1px solid var(--border-color);padding:6px 8px;text-align:right;vertical-align:top}
+#tab-figs .fig-index th{background:var(--bg-elevated);font-weight:800}
+#tab-figs .fg-svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}
+#tab-figs .fg-box-node,#tab-figs .fg-seg{fill:var(--bg-elevated);stroke:var(--border-color);stroke-width:1}
+#tab-figs .fg-t{font-weight:800;font-size:11px;font-family:inherit;line-height:1.2;fill:var(--text-primary);text-anchor:middle;direction:rtl}
+#tab-figs .fg-t2{font-weight:600;font-size:9.5px;font-family:inherit;line-height:1.2;fill:var(--text-secondary);text-anchor:middle;direction:rtl}
+#tab-figs .fg-h2{font-weight:800;font-size:11px;font-family:inherit;line-height:1.2;fill:var(--primary);text-anchor:middle;direction:rtl}
+#tab-figs .fg-num{font-weight:800;font-size:11px;font-family:inherit;line-height:1.2;fill:var(--primary);text-anchor:middle}
+#tab-figs .fg-leg{font-weight:600;font-size:9px;font-family:inherit;line-height:1.2;fill:var(--text-secondary);text-anchor:start;direction:rtl}
+#tab-figs .fg-arrow{fill:none;stroke:var(--primary);stroke-width:1.6}
+#tab-figs .fg-dash{stroke-dasharray:4 3;stroke:var(--text-secondary)}
+#tab-figs .fg-arhead{fill:var(--primary)}
 </style>
 <style id="np-css">.np-g{white-space:nowrap}</style>
 <script id="np-bind">
@@ -7664,5 +7865,74 @@ html body .en-term.en-term,html body .tag.tag,html body .src-chip.src-chip,html 
 })();
 </script>
 
+<script>
+(function(){
+var T=[{"kind": "انسحاب", "title": "الأدوية التسعة: الفئة وتصنيف خطورة الانسحاب", "short": "خطورة الانسحاب", "source": "من تاب بطاقات الأدوية في الدرس نفسه", "cols": ["الدواء", "الفئة الدوائية", "تصنيف الخطورة"], "rows": [["Paroxetine", "SSRI", "أعلى خطورة انسحاب"], ["Venlafaxine", "SNRI", "أعلى خطورة انسحاب"], ["Duloxetine", "SNRI", "خطورة عالية"], ["Escitalopram", "SSRI", "نموذج السحب الزائدي"], ["Sertraline", "SSRI", "خطورة متوسطة"], ["Fluoxetine", "SSRI", "أقل خطورة (جسر ذاتي)"], ["Clonazepam", "بنزوديازيبين", "بنزو — سحب تدريجي لو منتظم"], ["Alprazolam", "بنزوديازيبين", "بنزو — ممنوع الإيقاف المفاجئ"], ["Propranolol", "حاصر بيتا", "حاصر بيتا — مش بديل للمهارات"]]}, {"kind": "سحب", "title": "خطة السحب كما وردت في الدرس (نص حرفي)", "short": "خطط السحب", "source": "نص خطة السحب منقول حرفياً من بطاقات الدرس نفسه", "cols": ["الدواء", "خطة السحب"], "rows": [["Paroxetine", "خيار السحب الزائدي المدعوم نظرياً بإشراف الطبيب الواصف: خفض 25% كل 4 أسابيع أو 12.5% كل أسبوعين عبر المحلول الفموي السائل (2 mg/mL) (بمعدل خفض 10–25% من الجرعة الحالية كل 2–4 أسابيع باستخدام المحاليل السائلة أو التجزئة الدقيقة)."], ["Venlafaxine", "سحب زائدي تدريجي عبر عدّ الحبيبات الدقيقة (Bead-Counting) أو المحاليل السائلة وصولاً إلى 37.5mg ➔ 18.75mg ➔ 9mg ➔ 4.5mg ➔ 2mg ➔ 0 كل 2–4 أسابيع."], ["Duloxetine", "التدرج من 60mg ➔ 40mg ➔ 30mg ➔ 20mg، ثم سحب زائدي بطيء تحت 20 mg (مع الحذر من عدم سحق الحبيبات المعوية لأن حمض المعدة يدمر الدواء ويولّد مركب 1-Naphthol السام للكبد!)."], ["Escitalopram", "الجدول الزائدي القياسي (السحب الزائدي): 20mg ➔ 15mg ➔ 10mg ➔ 7mg ➔ 5mg ➔ 3mg ➔ 1.5mg ➔ 0.5mg ➔ 0 mg على مدى عدة أشهر بعد استقرار جلسات الـ Space-Out."], ["Sertraline", "سحب متدرج: 100mg ➔ 75mg ➔ 50mg ➔ 25mg ➔ 12.5mg ➔ 6mg ➔ 0 mg بفاصل 2–4 أسابيع بين كل خطوة."], ["Fluoxetine", "عند استخدامه كجسر إنقاذ للانسحاب العنيد: استبدال الجرعة المنخفضة العالقة بـ 10–20 mg PO AM لمدة 2–4 أسابيع ثم إيقافه ليتلاشى ذاتياً بسلام."], ["Clonazepam", "عند فطام الاستخدام المزمن: خفض بطيء بمعدل 10–25% كل أسبوعين باستخدام النقط الفموية (2.5 mg/mL)."], ["Alprazolam", "يُعالج حمل حبة الجيب بالتدرج التعاوني (حملها دون تناولها ➔ عدم حملها) بالتنسيق مع الطبيب الواصف؛ تنبيه أمان: من يتناوله بانتظام لأكثر من 3–4 أسابيع يجب سحبه تدريجياً مع الطبيب ولا يوقفه أبداً بشكل مفاجئ."], ["Propranolol", "عند الاستخدام الطبي المحدود: 10–20 mg، مع تفضيل المهارات الفسيولوجية الذاتية في مرحلة الوقاية من الانتكاسة."]]}], i=0, fs=12;
+var chips=document.getElementById('tbx-chips'), host=document.getElementById('tbx-host');
+function colsOf(t){return t.cols.map(function(c,k){return (k===0&&!c)?'البند':c;});}
+function chipBar(){var c={};T.forEach(function(t){c[t.kind]=(c[t.kind]||0)+1;});
+ chips.innerHTML=T.map(function(t,k){return '<button class="tbx-chip'+(k===i?' on':'')+'" data-k="'+k+'">'+(c[t.kind]>1?(t.kind+' · '+t.short):t.kind)+'</button>';}).join('');
+ Array.prototype.forEach.call(chips.querySelectorAll('.tbx-chip'),function(b){b.onclick=function(){i=+b.dataset.k;render();};});}
+function tableHTML(t){return '<div class="tbx-scroll"><table><thead><tr>'+colsOf(t).map(function(c){return '<th>'+c+'</th>';}).join('')+'</tr></thead><tbody>'+
+ t.rows.map(function(r){return '<tr>'+r.map(function(c){return '<td>'+c+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table></div>';}
+function render(){var t=T[i];
+ host.innerHTML='<p class="tbx-h">'+t.title+'<span class="tbx-kind">'+t.kind+'</span></p><p class="tbx-meta">'+t.source+'</p>'+tableHTML(t)+
+  '<div style="display:flex;gap:8px;margin-top:12px"><button class="tbx-btn p" id="tbx-big">عرض كبير</button><button class="tbx-btn" id="tbx-png">تنزيل صورة</button></div>';
+ document.getElementById('tbx-big').onclick=openBig;
+ document.getElementById('tbx-png').onclick=function(){exportPNG(T[i]);};
+ chipBar();}
+function openBig(){var t=T[i];document.getElementById('tbx-ovt').textContent=t.title;
+ document.getElementById('tbx-ovbody').innerHTML=tableHTML(t);
+ var tb=document.querySelector('#tbx-ovbody table');tb.style.fontSize=fs+'px';
+ document.getElementById('tbx-ov').classList.add('on');}
+document.getElementById('tbx-cl').onclick=function(){document.getElementById('tbx-ov').classList.remove('on');};
+document.getElementById('tbx-zo').onclick=function(){fs=Math.min(26,fs+2);var tb=document.querySelector('#tbx-ovbody table');if(tb)tb.style.fontSize=fs+'px';};
+document.getElementById('tbx-zm').onclick=function(){fs=Math.max(9,fs-2);var tb=document.querySelector('#tbx-ovbody table');if(tb)tb.style.fontSize=fs+'px';};
+document.getElementById('tbx-prev').onclick=function(){i=(i-1+T.length)%T.length;render();};
+document.getElementById('tbx-next').onclick=function(){i=(i+1)%T.length;render();};
+document.getElementById('tbx-dl').onclick=function(){exportPNG(T[i]);};
+function exportPNG(t){
+ var PAD=44,COLGAP=18,FS=26,LH=40,HFS=26;
+ var n0=t.cols.length, W=Math.max(1240,Math.ceil((PAD*2+(n0-1)*(190+COLGAP))/0.84));
+ var tmp=document.createElement('canvas').getContext('2d');
+ var wrap=function(txt,w,fontStr){tmp.font=fontStr;var out=[],line='';String(txt).split(' ').forEach(function(word){
+   var test=line?line+' '+word:word;
+   if(tmp.measureText(test).width<=w){line=test;return;}
+   if(line){out.push(line);line='';}
+   var cur='';for(var ci=0;ci<word.length;ci++){var t2=cur+word[ci];if(tmp.measureText(t2).width>w&&cur){out.push(cur);cur=word[ci];}else{cur=t2;}}
+   line=cur;});
+  if(line)out.push(line);return out;};
+ var cellLines=function(txt,w,k){return wrap(txt,w,(k===0?800:600)+' '+FS+'px Cairo, system-ui, sans-serif');};
+ var labW=Math.round(W*0.16), rest=W-PAD*2-labW-COLGAP*(n0-1), colW=Math.round(rest/(n0-1));
+ var rowsH=t.rows.map(function(r){return Math.max.apply(null,r.map(function(c,k){return cellLines(c,k===0?labW:colW,k).length;}))*LH+18;});
+ var headH=LH+18, titleH=64, srcH=44;
+ var H=PAD+titleH+headH+rowsH.reduce(function(a,b){return a+b;},0)+srcH+PAD;
+ var c=document.createElement('canvas');c.width=W*2;c.height=H*2;var x=c.getContext('2d');x.scale(2,2);
+ x.fillStyle='#ffffff';x.fillRect(0,0,W,H);
+ x.direction='rtl';x.textAlign='right';x.textBaseline='top';
+ x.fillStyle='#091a2e';x.font='800 '+(FS+6)+'px Cairo, system-ui, sans-serif';
+ x.fillText(t.title,W-PAD,PAD);
+ x.textAlign='left';x.fillStyle='#1d4ed8';x.font='800 '+(FS-8)+'px Cairo, system-ui, sans-serif';x.fillText(t.kind,PAD,PAD+12);x.textAlign='right';
+ var y=PAD+titleH;
+ x.fillStyle='#e0effe';x.fillRect(PAD,y,W-PAD*2,headH);
+ x.fillStyle='#1d4ed8';x.font='800 '+HFS+'px Cairo, system-ui, sans-serif';
+ var cx=W-PAD;
+ colsOf(t).forEach(function(col,k){var w=(k===0)?labW:colW;x.fillText(col,cx-10,y+9);cx-=w+COLGAP;});
+ y+=headH;
+ t.rows.forEach(function(r,ri){
+  if(ri%2===0){x.fillStyle='#f7fbff';x.fillRect(PAD,y,W-PAD*2,rowsH[ri]);}
+  var px=W-PAD;
+  r.forEach(function(cell,k){var w=(k===0)?labW:colW;
+   x.fillStyle=(k===0)?'#4b6382':'#091a2e';x.font=(k===0?800:600)+' '+FS+'px Cairo, system-ui, sans-serif';
+   cellLines(cell,w-10,k).forEach(function(ln,li){x.fillText(ln,px-10,y+9+li*LH);});
+   px-=w+COLGAP;});
+  y+=rowsH[ri];
+  x.fillStyle='#c7e2fe';x.fillRect(PAD,y,W-PAD*2,1);});
+ x.fillStyle='#4b6382';x.font='700 '+(FS-6)+'px Cairo, system-ui, sans-serif';
+ x.fillText('المصدر: '+t.source,W-PAD,H-PAD-srcH+18);
+ c.toBlob(function(b){var url=URL.createObjectURL(b);var a=document.createElement('a');a.href=url;a.download=t.title+'.png';a.click();},'image/png');
+ window.__pngSize=[c.width,c.height];}
+render();})();
+</script>
 </body>
 </html>
