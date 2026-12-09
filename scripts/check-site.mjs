@@ -2,6 +2,7 @@
 // فحص الموقع قبل أي push: كروت بدون روابط، لينكات ميتة، كروت في القسم الغلط، أعداد غلط، HTML مكسور.
 import fs from 'node:fs';
 import path from 'node:path';
+import { buildStatus, cairo } from './build-status.mjs';
 
 const root = process.cwd();
 const problems = [];
@@ -13,12 +14,14 @@ function read(p) { return fs.readFileSync(path.join(root, p), 'utf8'); }
 const html = read('index.html');
 const cardRe = /<(a|div)\b[^>]*class="[^"]*\bcard\b[^"]*"[^>]*>/g;
 let m, cards = 0, noHref = [];
+const hrefName = new Map(); // لينك → اسم الكارت اللي عليه
 while ((m = cardRe.exec(html))) {
   cards++;
   const tag = m[0];
   const isA = m[1] === 'a';
   const href = (tag.match(/href="([^"]*)"/) || [])[1];
   const name = (html.slice(m.index, m.index + 900).match(/class="card-h">([^<]*)</) || [])[1] || '(بلا اسم)';
+  if (href && name) hrefName.set(href, name);
   if (isA && !href) add('B1','error', 'index.html', `كارت <a> بدون href: ${name}`);
   if (!isA) {
     // a div card is only OK if it is a plain text card; report for review
@@ -117,19 +120,68 @@ for (const mm of html.matchAll(/href="(https?:[^"]+)"/g)) urls.push(mm[1]);
 const uniq = [...new Set(urls)];
 const skipHosts = /files\.instinct\.com|drive\.google\.com|docs\.google\.com|youtube\.com|youtu\.be/;
 let bad = 0;
+const brokenLinks = [];
 await Promise.all(uniq.map(async (u) => {
+  const nm = hrefName.get(u) || '';
   try {
     const r = await fetch(u, { method: 'GET', redirect: 'follow', headers: { 'user-agent': 'Mozilla/5.0 check-site' } });
-    if (!r.ok) { bad++; add('B2','error', 'HTTP', `${r.status} → ${u}`); }
+    if (!r.ok) { bad++; brokenLinks.push({ name: nm, url: u, status: String(r.status) }); add('B2','error', 'HTTP', `${r.status} → ${u}`); }
   } catch (e) {
     if (skipHosts.test(u)) { add('B2','warn', 'HTTP', `تعذر الفحص (محتاج متصفح/تسجيل دخول) → ${u}`); }
-    else { bad++; add('B2','error', 'HTTP', `فشل الاتصال → ${u}`); }
+    else { bad++; brokenLinks.push({ name: nm, url: u, status: 'فشل الاتصال' }); add('B2','error', 'HTTP', `فشل الاتصال → ${u}`); }
   }
 }));
 
-// ---------- report ----------
+// ---------- 6) تسجيل الفحص في reports/checks.json وبناء reports/status.json ----------
 const errs = problems.filter(p => p.sev === 'error');
 const warns = problems.filter(p => p.sev === 'warn');
+const nowIso = cairo(new Date()).iso;
+const checksFile = path.join(root, 'reports/checks.json');
+let checksData = { entries: [] };
+try { checksData = JSON.parse(fs.readFileSync(checksFile, 'utf8')); } catch { /* أول مرة */ }
+const prevEntries = (checksData.entries || []).filter(e => e && e.at);
+const prevLast = prevEntries.slice().sort((a, b) => Date.parse(b.at) - Date.parse(a.at))[0] || null;
+const prevGapH = prevLast ? (Date.now() - Date.parse(prevLast.at)) / 3600000 : null;
+checksData.note = 'سجل الفحوص الآلية للموقع — أحدث الأول. بيتكتب لوحده من scripts/check-site.mjs كل مرة بيشتغل (مفيش كتابة بإيد).';
+checksData.entries = [{
+  at: nowIso,
+  ok: errs.length === 0,
+  cards,
+  links: uniq.length,
+  errors: errs.length,
+  warnings: warns.length,
+  broken: brokenLinks,
+}, ...prevEntries].slice(0, 300);
+fs.mkdirSync(path.join(root, 'reports'), { recursive: true });
+fs.writeFileSync(checksFile, JSON.stringify(checksData, null, 2) + '\n');
+buildStatus(root);
+
+// ---------- 7) تاب «التقارير»: الملف سليم، والصفحة متوصلة بيه، والبيانات مش قديمة ----------
+const statusFile = path.join(root, 'reports/status.json');
+let st = null;
+try { st = JSON.parse(fs.readFileSync(statusFile, 'utf8')); }
+catch { add('B5', 'error', 'reports/status.json', 'الملف مش موجود أو مش JSON سليم — شغّل node scripts/build-status.mjs'); }
+if (st) {
+  if (!st.generated_at || isNaN(Date.parse(st.generated_at))) add('B5', 'error', 'reports/status.json', 'مفيش وقت بناء صحيح (generated_at)');
+  for (const k of ['site', 'work', 'backup']) if (!st[k]) add('B5', 'error', 'reports/status.json', `قسم ناقص: ${k}`);
+  if (!Array.isArray(st.days) || st.days.length !== 7) add('B5', 'error', 'reports/status.json', 'أيام آخر ٧ أيام مش مضبوطة');
+  if (!st.site || !st.site.last) add('B5', 'error', 'reports/status.json', 'مفيش ولا فحص مسجّل في site.last');
+  if (!st.backup || !Array.isArray(st.backup.days) || !st.backup.days.length) add('B5', 'error', 'reports/status.json', 'سجل النسخ الاحتياطي ناقص');
+  if (st.site && st.site.last && Math.abs(Date.parse(st.site.last.at) - Date.parse(nowIso)) > 300000) {
+    add('B5', 'error', 'reports/status.json', 'site.last مش من الفحص الحالي — status.json قديم، التاب هيبان ببيانات غلط');
+  }
+  if (prevGapH !== null && prevGapH > 26) {
+    add('B5', 'warn', 'reports/checks.json', `الفحص الليلي واقف — آخر فحص كان قبل ${Math.round(prevGapH)} ساعة`);
+  }
+  for (const sub of ['health', 'worklog', 'backup-log']) {
+    if (!html.includes(`data-sub="${sub}"`)) add('B5', 'error', 'index.html', `تاب فرعي ناقص في التقارير: ${sub}`);
+  }
+  if (!html.includes('id="reports"')) add('B5', 'error', 'index.html', 'مفيش قسم التقارير في الصفحة');
+  if (!html.includes('href="#reports"')) add('B5', 'error', 'index.html', 'تاب التقارير مش في شريط التابات');
+  if (!html.includes('/reports/status.json')) add('B5', 'error', 'index.html', 'الصفحة مش بتقرا reports/status.json');
+}
+
+// ---------- report ----------
 const lines = [];
 lines.push(`# تقرير فحص الموقع — ${new Date().toISOString().slice(0, 16).replace('T', ' ')}`);
 lines.push(`كروت: ${cards} · لينكات: ${uniq.length} · أخطاء: ${errs.length} · تحذيرات: ${warns.length}`);

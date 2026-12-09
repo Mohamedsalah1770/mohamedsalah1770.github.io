@@ -11,7 +11,7 @@
 <style>
 :root{
   --bg:#0b1220;--card:#111c2e;--tx:#e8eef7;--mut:#9fb0c6;--acc:#34d399;--bd:#22304a;
-  --blue:#60a5fa;--purple:#a78bfa;--warn:#fbbf24;
+  --blue:#60a5fa;--purple:#a78bfa;--warn:#fbbf24;--bad:#f87171;
   --r-card:14px;--r-row:10px;--r-field:8px;--r-pill:999px;
   --lift:0 4px 12px -4px rgba(0,0,0,.7),0 30px 64px -30px rgba(0,0,0,.95);
   --press:0 1px 2px -1px rgba(0,0,0,.45),0 3px 8px -6px rgba(0,0,0,.75);
@@ -34,6 +34,8 @@ bdi{direction:ltr;unicode-bidi:isolate}
 .dot-blue{background:var(--blue)}
 .dot-teal{background:var(--acc)}
 .dot-warn{background:var(--warn)}
+.dot-bad{background:var(--bad)}
+.dot-mut{background:#5b6b82}
 .search-row{margin:16px 0 4px}
 #q{width:100%;height:48px;border:1px solid var(--bd);border-radius:var(--r-field);background:#0a1524;color:var(--tx);font:inherit;font-size:16px;padding:0 14px}
 #q::placeholder{color:#7f90a6}
@@ -88,12 +90,22 @@ bdi{direction:ltr;unicode-bidi:isolate}
 .pill-teal{background:rgba(52,211,153,.18);color:#6ee7b7}
 .pill-warn{background:rgba(251,191,36,.18);color:#fcd34d}
 .pill-mut{background:rgba(159,176,198,.16);color:#c3d0e0}
+.pill-bad{background:rgba(248,113,113,.18);color:#fca5a5}
 .sz{color:var(--mut);font-size:12px}
 .empty{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;padding:8px 2px;border-bottom:1px dashed rgba(34,48,74,.95);
   color:var(--mut);font-size:12.5px;text-decoration:none}
 .empty-name{flex:1 1 100%;min-width:0;overflow-wrap:anywhere;line-height:1.7}
 .empty .pill{flex:0 0 auto}
 .none{margin:10px 2px;color:var(--mut);font-size:12.5px}
+.reps{display:flex;flex-direction:column;gap:0}
+.rep{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;padding:11px 2px;border-bottom:1px dashed rgba(34,48,74,.95);font-size:13.5px;line-height:1.75}
+.rep:last-child{border-bottom:0}
+.rep .rt{flex:1 1 60%;min-width:0;overflow-wrap:anywhere;color:#dfe8f4}
+.rep .sz{flex:0 0 auto;margin-inline-start:auto;color:var(--mut);font-size:12px}
+.rep .rt b{color:#fff;font-weight:800}
+.rep.is-top{border-bottom:1px solid var(--bd);padding-bottom:13px;margin-bottom:2px}
+.rep.is-top .rt{font-weight:800;color:#fff}
+.rep-h{display:flex;align-items:baseline;margin:16px 2px 2px;color:var(--mut);font-size:12px;font-weight:700;border-bottom:0;padding:0}
 .chg{background:linear-gradient(180deg,#16273f,#111c2e);border:1px solid var(--bd);border-radius:var(--r-card);padding:18px 20px;box-shadow:var(--hair),var(--lift)}
 .chg .card-h{font-size:15.5px}
 .foot{margin-top:34px;padding-top:14px;border-top:1px solid var(--bd);color:var(--mut);font-size:12px;line-height:1.9;overflow-wrap:anywhere}
@@ -112,7 +124,7 @@ bdi{direction:ltr;unicode-bidi:isolate}
 <div class="wrap">
   <header class="hero">
     <h1>Salah Psych</h1>
-    <p class="sub">كل حاجة في مكان واحد — ست تابات كبيرة، وتحت كل واحدة تفاصيلها. خانة بحث واحدة فوق.</p>
+    <p class="sub">كل حاجة في مكان واحد — سبع تابات كبيرة، وتحت كل واحدة تفاصيلها. خانة بحث واحدة فوق.</p>
     <p class="meta">٩ ديسمبر ٢٠٢٦ · عربي، وكل مصطلح طبي جنبه الإنجليزي · ملف واحد يشتغل من غير نت</p>
   </header>
 
@@ -125,10 +137,11 @@ bdi{direction:ltr;unicode-bidi:isolate}
   <ul class="tabs">
     <li><a class="tab" href="#content"><span class="dot dot-blue"></span>المحتوى <span class="n">٢٨</span></a></li>
     <li><a class="tab" href="#tools"><span class="dot dot-teal"></span>الأدوات <span class="n">٣</span></a></li>
-    <li><a class="tab" href="#work"><span class="dot dot-warn"></span>حاجات تبع الشغل <span class="n">٥</span></a></li>
+    <li><a class="tab" href="#work"><span class="dot dot-warn"></span>حاجات تبع الشغل <span class="n">٤</span></a></li>
     <li><a class="tab" href="#refs"><span class="dot dot-warn"></span>المراجع <span class="n">٤</span></a></li>
     <li><a class="tab" href="#site"><span class="dot dot-purple"></span>الموقع <span class="n">٢</span></a></li>
-    <li><a class="tab" href="#updates"><span class="dot dot-teal"></span>آخر التحديثات <span class="n">٣٣</span></a></li>
+    <li><a class="tab" href="#updates"><span class="dot dot-teal"></span>آخر التحديثات <span class="n">٣٤</span></a></li>
+    <li><a class="tab" href="#reports"><span class="dot dot-blue"></span>التقارير <span class="n" id="rep-n-tab">٠</span></a></li>
   </ul>
 
   <section class="sec" id="content">
@@ -193,12 +206,11 @@ bdi{direction:ltr;unicode-bidi:isolate}
 
   <section class="sec" id="work">
     <h2 class="sec-h">حاجات تبع الشغل <span class="en">Work Stuff</span></h2>
-    <p class="sec-sub">ملفات وقواعد الشغل: البنود اللي الموقع ماشي عليها، النسخ الاحتياطي، وتقارير الفحص — مش مراجع خارجية.</p>
+    <p class="sec-sub">ملفات وقواعد الشغل: البنود اللي الموقع ماشي عليها، وقواعد الشغل، والنسخ الاحتياطي — مش مراجع خارجية. تقارير الفحص بقت تاب كبير لوحده فوق.</p>
     <div class="subs">
       <button class="sub-pill is-on" type="button" data-sub="clauses" aria-selected="true">البنود <span class="n">٣</span></button>
       <button class="sub-pill" type="button" data-sub="rules" aria-selected="false">قواعد الشغل</button>
       <button class="sub-pill" type="button" data-sub="backup" aria-selected="false">النسخ الاحتياطي <span class="n">١</span></button>
-      <button class="sub-pill" type="button" data-sub="reports" aria-selected="false">تقارير <span class="n">١</span></button>
     </div>
     <div class="subpanel" data-sub="clauses" hidden>
 <div class="cards">
@@ -213,11 +225,6 @@ bdi{direction:ltr;unicode-bidi:isolate}
     <div class="subpanel" data-sub="backup" hidden>
 <div class="cards">
 <a class="card item" href="/apps/data.html" data-s="نسخة احتياطية ومزامنة Backup &amp; device sync تنزيل واستيراد ملف ربط جهاز جديد بكود قصير بيانات المرضى مش بتطلع من الجهاز صفحة على الموقع"><span class="card-top"><span class="pill pill-teal">صفحة</span></span><span class="card-h">نسخة احتياطية ومزامنة</span><span class="card-en"><bdi>Backup &amp; device sync</bdi></span><span class="chips"><span class="chip">تنزيل واستيراد ملف</span><span class="chip">ربط جهاز جديد بكود قصير</span><span class="chip">بيانات المرضى مش بتطلع من الجهاز</span></span><span class="src">صفحة على الموقع</span></a>
-</div>
-    </div>
-    <div class="subpanel" data-sub="reports" hidden>
-<div class="cards">
-<a class="card item" href="/reports/check-latest.md" data-s="آخر فحص للموقع Site check report كروت ووصلات وروابط بيتحدّث مع كل تعديل ملف نصي في الريبو — تقرير الفحص الآلي"><span class="card-top"><span class="pill pill-teal">تقرير</span></span><span class="card-h">آخر فحص للموقع</span><span class="card-en"><bdi>Site check report</bdi></span><span class="chips"><span class="chip">كروت ووصلات وروابط</span><span class="chip">بيتحدّث مع كل تعديل</span></span><span class="src">ملف نصي في الريبو — تقرير الفحص الآلي</span></a>
 </div>
     </div>
     <p class="none" hidden>مفيش نتيجة في القسم ده.</p>
@@ -261,6 +268,7 @@ bdi{direction:ltr;unicode-bidi:isolate}
     <p class="sec-sub">كل اللي اتغير على الموقع — أحدث الأول. السجل كله في ملف واحد (changelog.json) وبيتحدّث مع كل تعديل.</p>
     <div class="cards" id="changelog-list">
 <!--CHANGELOG:START-->
+<div class="item chg" data-s="تاب «التقارير» بقى تاب كبير لوحده بثلاث تابات فرعية: حالة الموقع (شغال ولا لأ، آخر فحص، اللينكات المكسورة)، والشغل (اللي اتعدل النهارده، الناقص بالاسم، حالة كل تطبيق وحجمه، واللينكات المكسورة بأسماء كروتها)، والنسخ الاحتياطي (كل يوم في آخر ٧ أيام: اتعملت ولا لأ، وقتها، مكانها، حجمها) — وكل الأرقام بتتجمّع لوحدها من الفحص الليلي والنسخة اليومية، مش مكتوبة بإيد. إضافة ٩ ديسمبر ٢٠٢٦ · ١١:٢٨ مساءً"><span class="card-top"><span class="pill pill-teal">إضافة</span><span class="sz">٩ ديسمبر ٢٠٢٦ · ١١:٢٨ مساءً</span></span><span class="card-h">تاب «التقارير» بقى تاب كبير لوحده بثلاث تابات فرعية: حالة الموقع (شغال ولا لأ، آخر فحص، اللينكات المكسورة)، والشغل (اللي اتعدل النهارده، الناقص بالاسم، حالة كل تطبيق وحجمه، واللينكات المكسورة بأسماء كروتها)، والنسخ الاحتياطي (كل يوم في آخر ٧ أيام: اتعملت ولا لأ، وقتها، مكانها، حجمها) — وكل الأرقام بتتجمّع لوحدها من الفحص الليلي والنسخة اليومية، مش مكتوبة بإيد.</span></div>
 <div class="item chg" data-s="كل تحديث بقى جنبه الوقت (١٢ ساعة بالعربي) — أوقات التحديثات القديمة اتجابت من توقيتات الكوميتات الحقيقية، والجديد بيتسجل وقت ما يتضاف. إضافة ٩ ديسمبر ٢٠٢٦ · ١١:١٨ مساءً"><span class="card-top"><span class="pill pill-teal">إضافة</span><span class="sz">٩ ديسمبر ٢٠٢٦ · ١١:١٨ مساءً</span></span><span class="card-h">كل تحديث بقى جنبه الوقت (١٢ ساعة بالعربي) — أوقات التحديثات القديمة اتجابت من توقيتات الكوميتات الحقيقية، والجديد بيتسجل وقت ما يتضاف.</span></div>
 <div class="item chg" data-s="تاب «آخر التحديثات» — السجل اللي بتقراه دلوقتي، وبيتحدّث مع كل شغل جديد. إضافة ٩ ديسمبر ٢٠٢٦ · ١١:١٢ مساءً"><span class="card-top"><span class="pill pill-teal">إضافة</span><span class="sz">٩ ديسمبر ٢٠٢٦ · ١١:١٢ مساءً</span></span><span class="card-h">تاب «آخر التحديثات» — السجل اللي بتقراه دلوقتي، وبيتحدّث مع كل شغل جديد.</span></div>
 <div class="item chg" data-s="كارت «آخر فحص للموقع» في حاجات تبع الشغل › تقارير — بيفتح تقرير الفحص الآلي اللي بيتحدّث مع كل تعديل. إضافة ٩ ديسمبر ٢٠٢٦ · ١١:٠١ مساءً"><span class="card-top"><span class="pill pill-teal">إضافة</span><span class="sz">٩ ديسمبر ٢٠٢٦ · ١١:٠١ مساءً</span></span><span class="card-h">كارت «آخر فحص للموقع» في حاجات تبع الشغل › تقارير — بيفتح تقرير الفحص الآلي اللي بيتحدّث مع كل تعديل.</span></div>
@@ -295,6 +303,29 @@ bdi{direction:ltr;unicode-bidi:isolate}
 <div class="item chg" data-s="التطبيقات التلاتة بقت صفحات قابلة للتثبيت، كل واحد بفولدره وأيقونته ومانيفسته. إضافة ٨ ديسمبر ٢٠٢٦ · ١٠:٥٣ مساءً"><span class="card-top"><span class="pill pill-teal">إضافة</span><span class="sz">٨ ديسمبر ٢٠٢٦ · ١٠:٥٣ مساءً</span></span><span class="card-h">التطبيقات التلاتة بقت صفحات قابلة للتثبيت، كل واحد بفولدره وأيقونته ومانيفسته.</span></div>
 <div class="item chg" data-s="الصفحة الرئيسية (الداشبورد) اتبنت: الأدوية والدروس والأدوات والمراجع في مكان واحد بخانة بحث. إضافة ٨ ديسمبر ٢٠٢٦ · ١٠:١٠ مساءً"><span class="card-top"><span class="pill pill-teal">إضافة</span><span class="sz">٨ ديسمبر ٢٠٢٦ · ١٠:١٠ مساءً</span></span><span class="card-h">الصفحة الرئيسية (الداشبورد) اتبنت: الأدوية والدروس والأدوات والمراجع في مكان واحد بخانة بحث.</span></div>
 <!--CHANGELOG:END-->
+    </div>
+    <p class="none" hidden>مفيش نتيجة في القسم ده.</p>
+  </section>
+
+  <section class="sec" id="reports">
+    <h2 class="sec-h">التقارير <span class="en">Reports</span></h2>
+    <p class="sec-sub">حالة الموقع والشغل والنسخ الاحتياطي — آخر ٧ أيام، سطر واحد لكل حاجة. أخضر تمام · أصفر لسه ناقص · أحمر محتاج وقفة. الأرقام بتتجمّع لوحدها من الفحص الليلي والنسخة اليومية، مش مكتوبة بإيد.</p>
+    <div class="subs">
+      <button class="sub-pill is-on" type="button" data-sub="health" aria-selected="true">حالة الموقع <span class="n" id="rep-n-health">٠</span></button>
+      <button class="sub-pill" type="button" data-sub="worklog" aria-selected="false">الشغل <span class="n" id="rep-n-work">٠</span></button>
+      <button class="sub-pill" type="button" data-sub="backup-log" aria-selected="false">النسخ الاحتياطي <span class="n" id="rep-n-backup">٠</span></button>
+    </div>
+    <div class="subpanel" data-sub="health" hidden>
+      <div class="reps" id="rep-health"></div>
+      <div class="cards" style="margin-top:16px">
+<a class="card item" href="/reports/check-latest.md" data-s="آخر فحص للموقع Site check report التقرير الكامل للفحص الآلي — كروت ووصلات وروابط، ملف نصي في الريبو"><span class="card-top"><span class="pill pill-teal">تقرير</span></span><span class="card-h">آخر فحص للموقع — التقرير الكامل</span><span class="card-en"><bdi>Site check report</bdi></span><span class="chips"><span class="chip">التفاصيل الكاملة</span><span class="chip">بيتحدّث مع كل فحص</span></span><span class="src">ملف نصي في الريبو — اللي فوق ملخص منه</span></a>
+      </div>
+    </div>
+    <div class="subpanel" data-sub="worklog" hidden>
+      <div class="reps" id="rep-work"></div>
+    </div>
+    <div class="subpanel" data-sub="backup-log" hidden>
+      <div class="reps" id="rep-backup"></div>
     </div>
     <p class="none" hidden>مفيش نتيجة في القسم ده.</p>
   </section>
@@ -444,6 +475,182 @@ bdi{direction:ltr;unicode-bidi:isolate}
 })();
 </script>
 
+
+<script>
+(function(){
+  var hBox=document.getElementById('rep-health'), wBox=document.getElementById('rep-work'), bBox=document.getElementById('rep-backup');
+  if(!hBox||!wBox||!bBox) return;
+  var ARD='٠١٢٣٤٥٦٧٨٩', STALE=26;
+  function ar(n){return String(n).replace(/[0-9]/g,function(x){return ARD[+x];});}
+  function esc(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+  var MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  function dateAr(iso){var q=String(iso).split('-');if(q.length<3)return String(iso);return ar(+q[2])+' '+MONTHS[+q[1]-1]+' '+ar(q[0]);}
+  function timeAr(t){if(!t)return '';var q=String(t).split(':'),H=+q[0],M=+q[1];if(isNaN(H)||isNaN(M))return '';
+    var h12=H%12===0?12:H%12, part=H<12?'صباحًا':H<13?'ظهرًا':H<18?'عصرًا':'مساءً';
+    return ar(h12)+':'+ar((M<10?'0':'')+M)+' '+part;}
+  function hm(iso){return String(iso||'').length>10?String(iso).slice(11,16):'';}
+  function atAr(iso){if(!iso)return '';var t=hm(iso);return dateAr(String(iso).slice(0,10))+(t?' · '+timeAr(t):'');}
+  function hoursSince(iso){var t=Date.parse(iso);if(isNaN(t))return Infinity;return (Date.now()-t)/3600000;}
+  function plain(h){return String(h).replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();}
+  function sizeAr(b){b=+b||0;if(!b)return '';
+    if(b>=1048576) return ar((b/1048576).toFixed(1))+' ميجا';
+    return ar(Math.round(b/1024))+' كيلو';}
+  function row(kind,html,when,top){
+    return '<div class="item rep'+(top?' is-top':'')+'" data-s="'+esc(plain(html)+' '+(when||''))+'">'
+      +'<span class="dot '+kind+'"></span><span class="rt">'+html+'</span>'
+      +(when?'<span class="sz">'+esc(when)+'</span>':'')+'</div>';
+  }
+  function head(t){return '<div class="item rep rep-h" data-s="'+esc(t)+'">'+esc(t)+'</div>';}
+  function setN(id,n){var e=document.getElementById(id);if(e)e.textContent=ar(n);}
+
+  // ---------- حالة الموقع ----------
+  function health(d){
+    var s=d.site||{}, last=s.last, out=[], bad=0;
+    if(!last){ out.push(row('dot-bad','مفيش فحص مسجّل للموقع لسه.','',true)); bad++; }
+    else{
+      var when=atAr(last.at), age=hoursSince(last.at);
+      if(age>STALE){ out.push(row('dot-bad','الفحص واقف — آخر فحص '+when+'، يعني قبل '+ar(Math.round(age))+' ساعة.','',true)); bad++; }
+      else if(last.ok){ out.push(row('dot-teal','الموقع شغال. آخر فحص '+when+'.','',true)); }
+      else { out.push(row('dot-bad','الموقع فيه مشاكل. آخر فحص '+when+'.','',true)); bad++; }
+      var broken=(last.broken||[]).length, errs=last.errors||0, warns=last.warnings||0;
+      out.push(row(broken?'dot-bad':'dot-teal','لينكات مكسورة: '+ar(broken)+' من '+ar(last.links||0)+'.',''));
+      out.push(row(errs?'dot-bad':(warns?'dot-warn':'dot-teal'),'أخطاء: '+ar(errs)+' · تحذيرات: '+ar(warns)+'.',''));
+    }
+    var days=s.days||[];
+    if(days.length){
+      out.push(head('آخر ٧ أيام'));
+      var logged=days.filter(function(x){return !(x.ok===null&&x.before_log);});
+      var skipped=days.length-logged.length;
+      logged.forEach(function(x){
+        var label=dateAr(x.date);
+        if(x.ok===null||x.ok===undefined){ out.push(row('dot-bad',label+' — مفيش فحص.','')); bad++; }
+        else if(x.ok){ out.push(row('dot-teal',label+' — سليم.','')); }
+        else { out.push(row('dot-bad',label+' — فيه '+ar(x.errors||0)+' خطأ'+(x.broken?' و'+ar(x.broken)+' لينك مكسور':'')+'.','')); bad++; }
+      });
+      if(skipped&&logged.length) out.push(row('dot-mut','قبل '+dateAr(logged[logged.length-1].date)+' مفيش سجل فحص.',''));
+    }
+    return {html:out.join(''),bad:bad};
+  }
+
+  // ---------- الشغل ----------
+  function work(d){
+    var w=d.work||{}, s=d.site||{}, t=w.today||{date:'',count:0,entries:[]}, out=[], pend=0, bad=0;
+    var PILL={'إضافة':'pill-teal','إصلاح':'pill-blue','تنظيم':'pill-purple'};
+    if(t.count>0) out.push(row('dot-teal','النهارده: '+ar(t.count)+' تعديل على الموقع.','',true));
+    else out.push(row('dot-warn','مفيش تعديلات على الموقع النهارده.','',true));
+    var entries=t.entries||[], shown=entries.slice(0,6);
+    shown.forEach(function(e){
+      out.push('<div class="item rep" data-s="'+esc(e.ar+' '+e.kind+' '+(e.time||''))+'">'
+        +'<span class="pill '+(PILL[e.kind]||'pill-teal')+'">'+esc(e.kind)+'</span>'
+        +'<span class="rt">'+esc(e.ar)+'</span>'
+        +(e.time?'<span class="sz">'+timeAr(e.time)+'</span>':'')+'</div>');
+    });
+    if(entries.length>shown.length) out.push(row('dot-mut','و'+ar(entries.length-shown.length)+' تعديل كمان النهارده — كلهم في تاب «آخر التحديثات».',''));
+
+    out.push(head('آخر ٧ أيام'));
+    (w.days||[]).forEach(function(x){
+      if(x.date===t.date) return;
+      out.push(row(x.count?'dot-teal':'dot-warn',dateAr(x.date)+' — '+(x.count?ar(x.count)+' تعديل':'مفيش تعديل'),''));
+    });
+
+    // التطبيقات: سطر لكل تطبيق
+    out.push(head('التطبيقات'));
+    (w.apps||[]).forEach(function(a){
+      var bits=[];
+      if(a.modified) bits.push('آخر تعديل '+atAr(a.modified));
+      if(a.bytes) bits.push('<bdi>'+sizeAr(a.bytes)+'</bdi>');
+      bits.push(a.installable?'يتثبت على الموبايل':'مش بيتثبت');
+      out.push(row(a.installable?'dot-teal':'dot-warn','<b>'+esc(a.name)+'</b> · '+bits.join(' · ')+'.',''));
+      if(!a.installable) pend++;
+    });
+
+    // الدروس
+    out.push(head('الدروس'));
+    out.push(row('dot-teal','دروس على الموقع: '+ar(w.lessons||0)+'.',''));
+    if((w.missing_lessons||[]).length){
+      out.push(row('dot-warn','ناقص من الدروس: '+w.missing_lessons.map(function(x){return ar(esc(x));}).join('، ')+'.',''));
+      pend++;
+    }
+
+    // الناقص بالاسم
+    out.push(head('الناقص'));
+    if((w.missing_sections||[]).length){
+      out.push(row('dot-warn','ناقص '+ar(w.missing_sections.length)+' قسم لسه من غير درس: '+w.missing_sections.map(esc).join('، ')+'.',''));
+      pend++;
+    } else {
+      out.push(row('dot-teal','كل الأقسام ليها درس على الموقع.',''));
+    }
+
+    // اللينكات المكسورة بالاسم
+    out.push(head('لينكات مكسورة'));
+    var broken=(s.last&&s.last.broken)||[];
+    if(!broken.length){
+      out.push(row('dot-teal','مفيش ولا لينك مكسور'+(s.last&&s.last.links?' — '+ar(s.last.links)+' لينك اتفحصوا':'')+'.',''));
+    } else {
+      broken.forEach(function(b){
+        var nm=b.name?esc(b.name):'<bdi>'+esc(b.url||'')+'</bdi>';
+        var st=b.status?(' — <bdi>'+esc(b.status)+'</bdi>'):'';
+        var u=b.name&&b.url?' <bdi>'+esc(b.url)+'</bdi>':'';
+        out.push(row('dot-bad',nm+st+u,''));
+      });
+      bad+=broken.length;
+    }
+    return {html:out.join(''),pend:pend,bad:bad};
+  }
+
+  // ---------- النسخ الاحتياطي ----------
+  function backup(d){
+    var b=d.backup||{}, days=b.days||[], todayKey=(d.days||[])[0], out=[], bad=0, last=b.last;
+    if(!last){ out.push(row('dot-bad','مفيش نسخة احتياطية مسجّلة خالص.','',true)); bad++; }
+    else{
+      var okToday=last.ok && last.date===todayKey;
+      if(okToday) out.push(row('dot-teal','نسخة النهارده اتعملت '+timeAr(hm(last.at))+'.','',true));
+      else if(!last.ok){ out.push(row('dot-bad','نسخة النهارده فشلت'+(last.note?' — '+esc(last.note):'')+'.','',true)); bad++; }
+      else { out.push(row('dot-bad','مفيش نسخة احتياطية للنهارده. آخر نسخة كانت '+dateAr(last.date)+'.','',true)); bad++; }
+      if(last.where) out.push(row(last.ok?'dot-teal':'dot-bad','مكانها: '+esc(last.where)+(last.size?' · <bdi>'+esc(last.size)+'</bdi>':''),''));
+    }
+    if(b.last_ok) out.push(row('dot-teal','آخر نسخة ناجحة: '+atAr(b.last_ok.at)+(b.last_ok.size?' · <bdi>'+esc(b.last_ok.size)+'</bdi>':''),''));
+    else if(last) out.push(row('dot-bad','مفيش ولا نسخة ناجحة في السجل.',''));
+    if(days.length){
+      var blog=days.filter(function(x){return !(x.ok===null&&x.before_log);});
+      var bskip=days.length-blog.length;
+      if(blog.length) out.push(head('آخر ٧ أيام'));
+      blog.forEach(function(x){
+        var label=dateAr(x.date);
+        if(x.ok===null||x.ok===undefined){
+          out.push(row('dot-bad',label+' — مفيش نسخة.','')); bad++;
+        } else if(x.ok){
+          out.push(row('dot-teal',label+' — اتعملت'+(x.size?' · <bdi>'+esc(x.size)+'</bdi>':''),timeAr(hm(x.at))));
+        } else {
+          out.push(row('dot-bad',label+' — فشلت'+(x.note?' — '+esc(x.note):''),timeAr(hm(x.at))));
+        }
+      });
+      if(bskip&&blog.length) out.push(row('dot-mut','قبل '+dateAr(blog[blog.length-1].date)+' مفيش سجل نسخ.',''));
+      if(blog.length) out.push(row(b.ok_days>=blog.length?'dot-teal':(b.ok_days?'dot-warn':'dot-bad'),'آخر ٧ أيام: '+ar(b.ok_days||0)+' من '+ar(blog.length)+' نسخة.',''));
+      else out.push(row('dot-mut','لسه مفيش سجل نسخ — السجل بيبدأ من أول نسخة تتعمل.',''));
+    }
+    return {html:out.join(''),bad:bad};
+  }
+
+  function fail(){
+    var msg=row('dot-bad','مش قادر أقرا ملف التقارير دلوقتي — البيانات مش متأكدة، حاول تحدّث الصفحة.','',true);
+    hBox.innerHTML=msg; wBox.innerHTML=msg; bBox.innerHTML=msg;
+  }
+
+  fetch('/reports/status.json',{cache:'no-store'})
+    .then(function(r){return r.ok?r.json():null;})
+    .then(function(d){
+      if(!d||!d.generated_at){ fail(); return; }
+      var h=health(d), w=work(d), b=backup(d);
+      hBox.innerHTML=h.html; wBox.innerHTML=w.html; bBox.innerHTML=b.html;
+      setN('rep-n-health',h.bad); setN('rep-n-work',w.pend+w.bad); setN('rep-n-backup',b.bad);
+      setN('rep-n-tab',h.bad+b.bad+w.bad);
+      var q=document.getElementById('q');
+      if(q&&q.value){ try{ q.dispatchEvent(new Event('input')); }catch(e){} }
+    })
+    .catch(fail);
+})();
+</script>
 <script>(function(){if(!("serviceWorker" in navigator))return;addEventListener("load",function(){navigator.serviceWorker.register("/sw.js",{scope:"/"}).then(function(r){try{r.update();}catch(e){}}).catch(function(){});});})();</script>
 </body>
 </html>
