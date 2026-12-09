@@ -21,6 +21,28 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+/*
+  scripts/check-content-updates.mjs
+  ---------------------------------
+  فحص تاب «جوه الدروس والتطبيقات» قبل النشر: بيتأكد إن البيانات في
+  content-updates.json مطابقة للمحتوى اللي بتوصفه، عشان التاب ما يبقاش قديم في الهدوء.
+
+  بيفشل (exit 1) لو:
+    - درس أو تطبيق موجود في الريبو ومش ليه سطر في الملف
+    - سطر في الملف بيشاور على مسار مش موجود
+    - وقت آخر تعديل في الملف أقدم من آخر كوميت حقيقي على المسار (يعني البيانات قديمة)
+    - الملف مش JSON سليم، أو من غير generated_at، أو الأعداد مش مطابقة
+
+  وبيطلّع تحذير (من غير فشل) لو سطر عنوانه مش عربي — السطر بيظهر للمستخدم زي ما هو.
+
+  التشغيل:  node scripts/check-content-updates.mjs
+  وكمان بيتنادى من scripts/check-site.mjs.
+*/
+
+import fs from 'node:fs';
+import path from 'node:path';
+import { execSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 
 function git(root, args) {
   try {
@@ -92,7 +114,26 @@ export function checkContentUpdates(root) {
   for (const p of want) {
     const it = byPath.get(p);
     if (!it || !it.at) continue;
-    const last = git(root, `log -1 --date=iso-strict --format=%cd -- "${p}"`);
+    // نفس قاعدة المولّد: آخر كوميت محتوى (جوه الصفحة أو صفحات الدروس/التطبيقات بس)،
+    // ولو مفيش، آخر كوميت لمس المسار خالص
+    const scan = git(root, 'log -400 --date=iso-strict --format=%x01%cd --name-only');
+    let last = '';
+    let lastAny = '';
+    let ownWhen = '';
+    let contentWhen = '';
+    for (const chunk of scan.split('\u0001').slice(1)) {
+      const lines = chunk.split('\n').filter((l) => l.trim() !== '');
+      if (!lines.length) continue;
+      const when = lines[0].trim();
+      const files = lines.slice(1);
+      if (!files.some((f) => f === `${p}/index.html` || f.startsWith(`${p}/`))) continue;
+      if (!lastAny) lastAny = when;
+      const own = files.every((f) => f === `${p}/index.html` || f.startsWith(`${p}/`));
+      const cont = files.every((f) => /^(lessons|apps)\/[^/]+\//.test(f));
+      if (own && !ownWhen) ownWhen = when;
+      if (cont && !contentWhen) contentWhen = when;
+    }
+    last = ownWhen || contentWhen || lastAny;
     if (!last) continue;
     const a = Date.parse(it.at);
     const b = Date.parse(last);
