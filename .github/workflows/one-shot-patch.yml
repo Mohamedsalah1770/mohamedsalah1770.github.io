@@ -1,0 +1,41 @@
+name: one-shot patch (content updates tab)
+
+# بيشغّل scripts/one-shot-patch.py مرة واحدة: يكتب سكربتات التاب، يعدّل الرئيسية
+# وsw.js وسكربتات الفحص، يشيل الملفات الغلط، ويولّد content-updates.json.
+# بعد ما يخلص، بيشيل نفسه هو والسكربت من الريبو في نفس الـ commit.
+
+on:
+  push:
+    paths:
+      - 'scripts/one-shot-patch.py'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Apply patch
+        run: python3 scripts/one-shot-patch.py
+      - name: Generate content-updates.json
+        run: node scripts/build-content-updates.mjs
+      - name: Check it
+        run: node scripts/check-content-updates.mjs
+      - name: Commit
+        run: |
+          git config user.name "patch-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q scripts/one-shot-patch.py
+          git rm -q .github/workflows/one-shot-patch.yml
+          git add -A
+          git status --short
+          git commit -m "content updates tab: what changed inside each lesson and app (from git history)"
+          git push
