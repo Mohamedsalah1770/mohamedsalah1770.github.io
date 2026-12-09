@@ -2725,10 +2725,36 @@ code,.en-term,.ltr,span[dir="ltr"],bdi{unicode-bidi:isolate}
 table{max-width:100%!important}
 th,td{overflow-wrap:break-word}
 </style>
-<link rel="manifest" href="/lessons/01/manifest.webmanifest">
-<meta name="theme-color" content="#120a0c">
-<link rel="apple-touch-icon" href="/lessons/01/icons/icon-180.png">
-<script>(function(){if(!("serviceWorker" in navigator))return;addEventListener("load",function(){navigator.serviceWorker.register("/lessons/01/sw.js",{scope:"/lessons/01/"}).then(function(r){try{r.update();}catch(e){}}).catch(function(){});});})();</script>
+<style id="tbx-css">
+#tab-tables .tbx-chips{display:flex;flex-wrap:wrap;gap:8px;padding:4px 0 12px}
+#tab-tables .tbx-chip{border:1px solid var(--border-color);background:var(--bg-surface);color:var(--text-secondary);border-radius:999px;padding:7px 12px;font:700 13px/1.2 inherit;cursor:pointer}
+#tab-tables .tbx-chip.on{background:var(--primary-soft);color:var(--primary);border-color:var(--primary)}
+#tab-tables .tbx-card{background:var(--bg-surface);border:1px solid var(--border-color);border-radius:14px;padding:16px}
+#tab-tables .tbx-h{font:800 17px/1.5 inherit;margin:0 0 6px}
+#tab-tables .tbx-meta{font:700 11px/1.6 inherit;color:var(--text-secondary);margin:0 0 10px}
+#tab-tables .tbx-kind{display:inline-block;background:var(--bg-elevated);color:var(--primary);border-radius:999px;padding:2px 8px;font:800 10px/1.7 inherit;margin-inline-start:6px}
+#tab-tables .tbx-scroll{overflow-x:auto;border:1px solid var(--border-color);border-radius:10px}
+#tab-tables table{border-collapse:collapse;table-layout:auto;min-width:0;width:100%}
+#tab-tables td,#tab-tables th{overflow-wrap:break-word;word-break:normal;padding:9px 10px !important;line-height:1.5 !important;height:auto !important;font-size:12.5px !important;vertical-align:top !important;text-align:right;border-bottom:1px solid var(--border-color)}
+#tab-tables thead th{background:var(--bg-elevated);font-weight:800}
+#tab-tables .tbx-nav{display:flex;gap:8px;justify-content:space-between;margin-top:12px}
+#tab-tables .tbx-btn{border:1px solid var(--border-color);background:var(--bg-surface);color:var(--primary);border-radius:10px;padding:10px 14px;font:800 13px inherit;cursor:pointer}
+#tab-tables .tbx-btn.p{background:var(--primary);color:#fff;border-color:var(--primary)}
+#tbx-ov{position:fixed;inset:0;background:#091a2e;display:none;flex-direction:column;z-index:9999}
+#tbx-ov.on{display:flex}
+#tbx-ov .tbx-ovbar{display:flex;gap:8px;align-items:center;flex-wrap:nowrap;padding:10px 12px;color:#fff;font:800 13px inherit}
+#tbx-ovt{flex:0 1 auto;min-width:0;overflow:hidden;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.35;max-height:2.7em;text-align:right}
+#tbx-ov .tbx-btn{flex:0 0 auto}
+#tbx-ovbody{flex:1;overflow:auto;padding:0 12px 16px}
+#tbx-ov table{border-collapse:collapse;width:100%;table-layout:auto;background:#fff;color:#091a2e}
+#tbx-ov th,#tbx-ov td{border-bottom:1px solid #c7e2fe;padding:9px 10px;font:600 12.5px/1.6 inherit;text-align:right;vertical-align:top;background:#fff;color:#091a2e}
+#tbx-ov th{background:#e0effe;color:#1d4ed8;font-weight:800}
+#tbx-ov tbody tr:nth-child(even) td{background:#f7fbff}
+#tab-tables table{table-layout:fixed;width:100%}
+#tab-tables td,#tab-tables th{overflow-wrap:break-word;white-space:normal}
+#tab-tables thead th{white-space:normal}
+/*tbx-fix4*/
+</style>
 </head>
 <body>
 
@@ -2767,18 +2793,20 @@ th,td{overflow-wrap:break-word}
 
     <!-- 11-TAB HORIZONTAL NAVIGATION (ALL ORIGINAL TABS PRESERVED + EGYPT MEDS + FLASHCARDS) -->
     <nav class="nav-bar">
-  <button type="button" class="nav-tab active" onclick="switchTab('tab-curriculum', this)">📑 ١. المنهج والملخص وخريطة التعلم (11 وحدة)</button>
-  <button type="button" class="nav-tab active" onclick="switchTab('tab-diagnosis', this)">🩺 ٢. التشخيص — المعايير والفروق</button>
-  <button type="button" class="nav-tab active" onclick="switchTab('tab-dx', this)">🧪 أداة التشخيص</button>
-  <button type="button" class="nav-tab active" onclick="switchTab('tab-atlas-ledoux', this)">🧠 ٤. أطلس الدماغ والمساران السريع والبطيء</button>
-  <button type="button" class="nav-tab active" onclick="switchTab('tab-neurochem', this)">⚗️ ٥. مختبر المستقبلات والكيمياء</button>
-  <button type="button" class="nav-tab active" onclick="switchTab('tab-circuits', this)">⚡ ٦. الهلع <bdi dir="ltr">(Brainstem)</bdi> مقابل الاجترار <bdi dir="ltr">(CSTC)</bdi></button>
-  <button type="button" class="nav-tab active" onclick="switchTab('tab-additions', this)">✨ ٧. إضافات هامة مكملة</button>
-  <button type="button" class="nav-tab active" onclick="switchTab('tab-egypt-meds', this)">🇪🇬 ٨. الأدوية في السوق المصري <span class="badge-new">18 دواء</span></button>
-  <button type="button" class="nav-tab active" onclick="switchTab('tab-quiz', this)">🩺 ٩. اختبار MRCPsych SBA <span class="badge-new">34 سؤال</span></button>
-  <button type="button" class="nav-tab active" onclick="switchTab('tab-notes', this)">🔖 ١٠. المفضلة وملاحظاتي والماركر (<span id="bookmarkCount">0</span>)</button>
-  <button type="button" class="nav-tab active" onclick="switchTab('tab-flashcards', this)">🧠 ١١. PSYCHIATRY FLASHCARDS <span class="badge-new">60</span></button>
-  <button type="button" class="nav-tab active" onclick="switchTab('tab-review', this)">📋 ١٢. جدول المراجعة</button>
+  <button type="button" class="nav-tab active" onclick="switchTab('tab-curriculum', this)">1. المنهج والملخص وخريطة التعلم (11 وحدة)</button>
+<button type="button" class="nav-tab" onclick="switchTab('tab-diagnosis', this)">2. التشخيص — المعايير والفروق</button>
+<button type="button" class="nav-tab" onclick="switchTab('tab-dx', this)">3. أداة التشخيص</button>
+<button type="button" class="nav-tab" onclick="switchTab('tab-egypt-meds', this)">4. الأدوية في السوق المصري 18 دواء</button>
+<button type="button" class="nav-tab" onclick="switchTab('tab-atlas-ledoux', this)">5. أطلس الدماغ والمساران السريع والبطيء</button>
+<button type="button" class="nav-tab" onclick="switchTab('tab-neurochem', this)">6. مختبر المستقبلات والكيمياء</button>
+<button type="button" class="nav-tab" onclick="switchTab('tab-circuits', this)">7. الهلع (Brainstem) مقابل الاجترار (CSTC)</button>
+<button type="button" class="nav-tab" onclick="switchTab('tab-figs', this)">8. الرسومات</button>
+      <button type="button" class="nav-tab" onclick="switchTab('tab-additions', this)">9. إضافات هامة مكملة</button>
+<button type="button" class="nav-tab" onclick="switchTab('tab-tables', this)">10. الجداول والمتشابهات</button>
+<button type="button" class="nav-tab" onclick="switchTab('tab-flashcards', this)">11. البطاقات 60</button>
+<button type="button" class="nav-tab" onclick="switchTab('tab-quiz', this)">12. كويز الثلاث مستويات 34</button>
+<button type="button" class="nav-tab" onclick="switchTab('tab-notes', this)">13. المحفوظات وملاحظاتي</button>
+<button type="button" class="nav-tab" onclick="switchTab('tab-review', this)">14. جدول المراجعة</button>
   </nav>
   </header>
 
@@ -3337,7 +3365,111 @@ th,td{overflow-wrap:break-word}
     </section>
 
     <!-- TAB 5: HIGH-YIELD MISSING ADDITIONS -->
-    <section id="tab-additions" class="tab-panel">
+    <section class="tab-panel" id="tab-figs">
+ <h2 class="section-title">الرسومات — تلات رسمات بتلخّص بيولوجيا القلق في الدرس</h2>
+ <p class="section-sub">تلات رسمات: المسار السريع والبطيء للخوف المشروط، محور HPA والتغذية الراجعة السلبية، ودائرة الهلع الجذعية مقابل حلقة CSTC. كل عنصر جوه الرسمة اسمه موجود بالنص في تاباته الأصلية، والرسم كله جوه الملف — مفيش صور خارجية ولا مكتبات، ومفيش أرقام أو نسب مخترعة.</p>
+ <table class="fig-index"><caption>فهرس الأشكال <span class="tag-term">Figures Index</span></caption>
+ <thead><tr><th>الشكل</th><th>اسم الرسمة</th><th>إيه اللي بتوضحه</th></tr></thead>
+ <tbody>
+ <tr><td>1</td><td>المسار السريع والبطيء</td><td>إزاي المنبه بيوصل للوزة مرتين: مرة مباشرة من الثالاموس ومرة عبر القشرة، وإزاي ITC بتقفل مخرج CeA.</td></tr>
+ <tr><td>2</td><td>محور HPA</td><td>CRH ثم ACTH ثم كورتيزول، والرجوع السلبي على الحصين والوطاء.</td></tr>
+ <tr><td>3</td><td>الهلع الجذعي مقابل CSTC</td><td>أربع أنوية بتطلّع نوبة الهلع جسمياً، مقابل حلقة CSTC كنموذج تعليمي للاجترار.</td></tr>
+ </tbody></table>
+
+ <div class="figcard">
+ <div class="fig-h">شكل 1: المسار السريع والبطيء للخوف المشروط <span class="tag-term">Low Road / High Road</span></div>
+ <div class="fig-sub">المنبه المشروط بيوصل للـ LA من الثالاموس على طول (سريع وخشن)، وبيوصل تاني عبر القشرة للـ BLA (أبطأ وأدق). الاتنين بيصبّوا في CeA، وITC هي بوابة التثبيط اللي بتبنيها تجربة CS-No US.</div>
+ <svg class="fg-svg" viewBox="0 0 320 372" role="img" aria-label="مخطط المسار السريع من الثالاموس للوزة الجانبية ثم النواة المركزية، والمسار البطيء عبر القشرة والنواة القاعدية الجانبية، ومخرجاته، وتثبيط ITC">
+ <defs><marker id="f1a" markerWidth="7" markerHeight="7" refX="5.6" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path class="fg-arhead" d="M0,0 L6,3 L0,6 z"/></marker></defs>
+ <rect class="fg-box-node" x="100" y="8" width="120" height="34" rx="9"/>
+ <text class="fg-t" x="160" y="30">منبه مشروط <tspan class="fg-en">CS</tspan></text>
+ <rect class="fg-box-node" x="100" y="62" width="120" height="34" rx="9"/>
+ <text class="fg-t" x="160" y="84">ثالاموس</text>
+ <rect class="fg-box-node" x="4" y="122" width="146" height="46" rx="9"/>
+ <text class="fg-t" x="77" y="141">LA — المسار السريع</text>
+ <text class="fg-t2" x="77" y="159">مباشر · خشن · أسرع</text>
+ <rect class="fg-box-node" x="170" y="122" width="146" height="46" rx="9"/>
+ <text class="fg-t" x="243" y="141">قشرة ثم BLA</text>
+ <text class="fg-t2" x="243" y="159">المسار البطيء · أدق</text>
+ <rect class="fg-box-node" x="92" y="196" width="136" height="38" rx="9"/>
+ <text class="fg-t" x="160" y="220"><tspan class="fg-num">CeA</tspan> النواة المركزية</text>
+ <rect class="fg-box-node" x="80" y="262" width="160" height="42" rx="9"/>
+ <text class="fg-t" x="160" y="281">مخرجات الخوف</text>
+ <text class="fg-t2" x="160" y="297">PAG · LC</text>
+ <rect class="fg-box-node" x="46" y="330" width="228" height="36" rx="9"/>
+ <text class="fg-t" x="160" y="353">ITC — بوابة التثبيط (CS-No US)</text>
+ <path class="fg-arrow" d="M160,42 L160,60" marker-end="url(#f1a)"/>
+ <path class="fg-arrow" d="M150,96 L90,120" marker-end="url(#f1a)"/>
+ <path class="fg-arrow" d="M170,96 L230,120" marker-end="url(#f1a)"/>
+ <path class="fg-arrow" d="M90,168 L140,194" marker-end="url(#f1a)"/>
+ <path class="fg-arrow" d="M230,168 L180,194" marker-end="url(#f1a)"/>
+ <path class="fg-arrow" d="M160,234 L160,260" marker-end="url(#f1a)"/>
+ <path class="fg-arrow fg-dash" d="M160,330 L160,236" marker-end="url(#f1a)"/>
+ </svg>
+ </div>
+
+ <div class="figcard">
+ <div class="fig-h">شكل 2: محور HPA والتغذية الراجعة السلبية <span class="tag-term">HPA Axis</span></div>
+ <div class="fig-sub">الوطاء بيفرز CRH، اللي بيحرّض النخامية على ACTH، واللي بيحرّض الكظر على الكورتيزول. الكورتيزول بيرجع على الحصين والوطاء ويقفل الحلقة (تغذية راجعة سلبية).</div>
+ <svg class="fg-svg" viewBox="0 0 320 300" role="img" aria-label="محور HPA: الوطاء ثم النخامية ثم الكظر ثم الكورتيزول، وسهم تغذية راجعة سلبية على الحصين والوطاء">
+ <defs><marker id="f2a" markerWidth="7" markerHeight="7" refX="5.6" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path class="fg-arhead" d="M0,0 L6,3 L0,6 z"/></marker></defs>
+ <rect class="fg-box-node" x="96" y="10" width="128" height="36" rx="9"/>
+ <text class="fg-t" x="160" y="33">الوطاء <tspan class="fg-en">CRH</tspan></text>
+ <rect class="fg-box-node" x="96" y="72" width="128" height="36" rx="9"/>
+ <text class="fg-t" x="160" y="95">النخامية <tspan class="fg-en">ACTH</tspan></text>
+ <rect class="fg-box-node" x="96" y="134" width="128" height="36" rx="9"/>
+ <text class="fg-t" x="160" y="157">الكظر</text>
+ <rect class="fg-box-node" x="80" y="196" width="160" height="38" rx="9"/>
+ <text class="fg-t" x="160" y="220">كورتيزول</text>
+ <rect class="fg-box-node" x="4" y="256" width="140" height="34" rx="9"/>
+ <text class="fg-t" x="74" y="278">الحصين</text>
+ <path class="fg-arrow" d="M160,46 L160,70" marker-end="url(#f2a)"/>
+ <path class="fg-arrow" d="M160,108 L160,132" marker-end="url(#f2a)"/>
+ <path class="fg-arrow" d="M160,170 L160,194" marker-end="url(#f2a)"/>
+ <path class="fg-arrow fg-dash" d="M74,256 L74,28 L94,28" marker-end="url(#f2a)"/>
+ <text class="fg-t2" x="150" y="248">تغذية راجعة سلبية</text>
+ </svg>
+ </div>
+
+ <div class="figcard">
+ <div class="fig-h">شكل 3: دائرة الهلع الجذعية مقابل حلقة CSTC <span class="tag-term">Brainstem Panic vs CSTC</span></div>
+ <div class="fig-sub">الشمال: مسار النوبة الجسمية من CeA لخمس محطات لحد أعراض القلب والضغط. اليمين: حلقة CSTC كنموذج تعليمي للاجترار — قشرة، مخطط، مهاد، وترجع للقشرة.</div>
+ <svg class="fg-svg" viewBox="0 0 320 322" role="img" aria-label="مقارنة بين مسار الهلع الجذعي من CeA إلى LC وPBN وdlPAG وRVLM، وحلقة CSTC بين القشرة والمخطط والمهاد">
+ <defs><marker id="f3a" markerWidth="7" markerHeight="7" refX="5.6" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path class="fg-arhead" d="M0,0 L6,3 L0,6 z"/></marker></defs>
+ <text class="fg-h2" x="80" y="14">دائرة الهلع الجذعية</text>
+ <text class="fg-h2" x="240" y="14">حلقة CSTC</text>
+ <rect class="fg-box-node" x="6" y="26" width="148" height="32" rx="8"/>
+ <text class="fg-t" x="80" y="47"><tspan class="fg-num">CeA</tspan> إشارة الخطر</text>
+ <rect class="fg-box-node" x="6" y="80" width="148" height="32" rx="8"/>
+ <text class="fg-t" x="80" y="101"><tspan class="fg-num">LC</tspan> نورأدرينالين</text>
+ <rect class="fg-box-node" x="6" y="134" width="148" height="46" rx="8"/>
+ <text class="fg-t" x="80" y="153">PBN / Pre-Bötzinger</text>
+ <text class="fg-t2" x="80" y="170">فرط تهوية ونقص CO₂</text>
+ <rect class="fg-box-node" x="6" y="202" width="148" height="32" rx="8"/>
+ <text class="fg-t" x="80" y="223"><tspan class="fg-num">dlPAG</tspan> استجابة دفاعية</text>
+ <rect class="fg-box-node" x="6" y="256" width="148" height="46" rx="8"/>
+ <text class="fg-t" x="80" y="275"><tspan class="fg-num">RVLM</tspan> ضغط وقلب</text>
+ <text class="fg-t2" x="80" y="292">الأعراض الجسمية</text>
+ <path class="fg-arrow" d="M80,58 L80,78" marker-end="url(#f3a)"/>
+ <path class="fg-arrow" d="M80,112 L80,132" marker-end="url(#f3a)"/>
+ <path class="fg-arrow" d="M80,180 L80,200" marker-end="url(#f3a)"/>
+ <path class="fg-arrow" d="M80,234 L80,254" marker-end="url(#f3a)"/>
+ <rect class="fg-box-node" x="166" y="26" width="148" height="36" rx="8"/>
+ <text class="fg-t" x="240" y="49">القشرة الجبهية</text>
+ <rect class="fg-box-node" x="166" y="96" width="148" height="36" rx="8"/>
+ <text class="fg-t" x="240" y="119">المخطط <tspan class="fg-en">Striatum</tspan></text>
+ <rect class="fg-box-node" x="166" y="166" width="148" height="36" rx="8"/>
+ <text class="fg-t" x="240" y="189">المهاد <tspan class="fg-en">Thalamus</tspan></text>
+ <rect class="fg-box-node" x="166" y="236" width="148" height="36" rx="8"/>
+ <text class="fg-t" x="240" y="259">اجترار <tspan class="fg-en">Rumination</tspan></text>
+ <path class="fg-arrow" d="M240,62 L240,94" marker-end="url(#f3a)"/>
+ <path class="fg-arrow" d="M240,132 L240,164" marker-end="url(#f3a)"/>
+ <path class="fg-arrow" d="M240,202 L240,234" marker-end="url(#f3a)"/>
+ <path class="fg-arrow fg-dash" d="M314,254 L314,44 L316,44" marker-end="url(#f3a)"/>
+ </svg>
+ </div>
+</section>
+<section id="tab-additions" class="tab-panel">
       <div class="hero-banner">
         <div class="hero-text">
           <h2>✨ إضافات نيوروبيولوجية هامة مكملة للمرجع <bdi dir="ltr">(High-Yield Neurobiology Additions)</bdi></h2>
@@ -3566,7 +3698,8 @@ th,td{overflow-wrap:break-word}
 
 
     <!-- TAB 9 (FINAL TAB): PSYCHIATRY FLASHCARDS — ACTIVE RECALL -->
-    <section id="tab-flashcards" class="tab-panel" data-no-mark="true">
+    <section id="tab-tables" class="tab-panel"><div class="tbx-chips" id="tbx-chips"></div><div class="tbx-card" id="tbx-host"></div><div class="tbx-nav"><button class="tbx-btn" id="tbx-prev">‹ السابق</button><button class="tbx-btn" id="tbx-next">التالي ›</button></div></section><div id="tbx-ov"><div class="tbx-ovbar"><span id="tbx-ovt"></span><span style="flex:1"></span><button class="tbx-btn" id="tbx-zo">A+</button><button class="tbx-btn" id="tbx-zm">A-</button><button class="tbx-btn p" id="tbx-dl">تنزيل صورة</button><button class="tbx-btn" id="tbx-cl">إغلاق</button></div><div id="tbx-ovbody"></div></div>
+<section id="tab-flashcards" class="tab-panel" data-no-mark="true">
       <div class="hero-banner">
         <div class="hero-text">
           <h2>🧠 PSYCHIATRY FLASHCARDS — ACTIVE RECALL (الاستدعاء النشط المرتبط بمحتوى الدرس)</h2>
@@ -6422,7 +6555,6 @@ th,td{overflow-wrap:break-word}
       qzPaintSwitch();
       qzEl("qz-start").style.display = "none"; qzEl("qz-result").style.display = "none"; qzEl("qz-quiz").style.display = "block";
       qzRender();
-      qzEl("tab-quiz").scrollIntoView({ behavior: "smooth", block: "start" });
     }
     function qzRender() {
       const q = QZ_BANK[qzOrder[qzIdx]];
@@ -6462,7 +6594,6 @@ th,td{overflow-wrap:break-word}
       qzEl("qz-after").appendChild(v); qzEl("qz-after").appendChild(f);
       qzEl("qz-nextBtn").textContent = (qzIdx + 1 === qzOrder.length) ? "🏁 عرض النتيجة" : "السؤال التالي ⬅";
       qzEl("qz-nextrow").style.display = "block";
-      v.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
     function qzShowResult() {
       qzEl("qz-quiz").style.display = "none";
@@ -6489,7 +6620,6 @@ th,td{overflow-wrap:break-word}
       const r = qzEl("qz-result"); r.innerHTML = h; r.style.display = "block";
       qzEl("qz-againBtn").addEventListener("click", () => startLessonQuiz());
       qzEl("qz-homeBtn").addEventListener("click", () => { r.style.display = "none"; qzEl("qz-start").style.display = "block"; });
-      qzEl("tab-quiz").scrollIntoView({ behavior: "smooth", block: "start" });
     }
     function renderQuiz() {
       const w = qzEl("qz-lvlswitch");
@@ -6497,7 +6627,7 @@ th,td{overflow-wrap:break-word}
       document.querySelectorAll("#qz-lvlpick .qz-lvlcard").forEach(b => b.addEventListener("click", () => startLessonQuiz(b.dataset.lv)));
       Object.keys(QZ_LV).forEach(lv => { const b = document.createElement("button"); b.type = "button"; b.className = "qz-lvlbtn"; b.dataset.lv = lv; b.textContent = QZ_LV[lv]; b.addEventListener("click", () => startLessonQuiz(lv)); w.appendChild(b); });
       qzEl("qz-hintBtn").addEventListener("click", () => { const q = QZ_BANK[qzOrder[qzIdx]]; qzEl("qz-hintBox").innerHTML = "💡 " + qzChip(q.hint); qzEl("qz-hintBox").style.display = "block"; qzEl("qz-hintBtn").disabled = true; });
-      qzEl("qz-nextBtn").addEventListener("click", () => { if (qzIdx + 1 === qzOrder.length) qzShowResult(); else { qzIdx++; qzRender(); qzEl("tab-quiz").scrollIntoView({ behavior: "smooth", block: "start" }); } });
+      qzEl("qz-nextBtn").addEventListener("click", () => { if (qzIdx + 1 === qzOrder.length) qzShowResult(); else { qzIdx++; qzRender();} });
     }
 
 
@@ -8913,25 +9043,55 @@ html body .pearl-box .en-term.en-term,html body strong .en-term.en-term{white-sp
 <style id="lgate-fix5">
 html body .generic-pill.generic-pill,html body .math-pill.math-pill,html body .hl.hl{white-space:normal!important;max-width:100%!important;overflow-wrap:anywhere!important}
 </style>
-<style id="np-css">.np-g,.np-t{white-space:nowrap}</style>
+<style id="np-css">.np-g,.np-t{white-space:nowrap}
+/*tbx-figs1*/
+#tab-figs .figcard{background:var(--bg-surface);border:1px solid var(--border-color);border-radius:14px;padding:14px;margin:14px 0}
+#tab-figs .fig-h{font:800 15px/1.6 inherit;color:var(--primary);margin:0 0 4px}
+#tab-figs .fig-sub{font:600 12px/1.8 inherit;color:var(--text-secondary);margin:0 0 10px}
+#tab-figs .fig-index{width:100%;border-collapse:collapse;font-size:12px;margin:10px 0}
+#tab-figs .fig-index caption{font:800 13px/1.8 inherit;color:var(--primary);text-align:right;padding-bottom:6px}
+#tab-figs .fig-index th,#tab-figs .fig-index td{border:1px solid var(--border-color);padding:6px 8px;text-align:right;vertical-align:top}
+#tab-figs .fig-index th{background:var(--bg-elevated);font-weight:800}
+#tab-figs .fg-svg{display:block;width:100%;max-width:100%;height:auto}
+#tab-figs .fg-box-node{fill:var(--bg-elevated);stroke:var(--border-color);stroke-width:1}
+#tab-figs .fg-t{font:800 11px/1.2 inherit;fill:var(--text-primary);text-anchor:middle;direction:rtl}
+#tab-figs .fg-t2{font:600 9.5px/1.2 inherit;fill:var(--text-secondary);text-anchor:middle;direction:rtl}
+#tab-figs .fg-h2{font:800 10px/1.2 inherit;fill:var(--primary);text-anchor:middle;direction:rtl}
+#tab-figs .fg-num{font-weight:900;fill:var(--primary)}
+#tab-figs .fg-en{font:700 9px/1.2 inherit;fill:var(--text-secondary);direction:ltr}
+#tab-figs .fg-arrow{fill:none;stroke:var(--primary);stroke-width:1.6}
+#tab-figs .fg-dash{stroke-dasharray:4 3;stroke:var(--text-secondary)}
+#tab-figs .fg-arhead{fill:var(--primary)}
+</style>
 <script id="np-bind">
 (function(){
  var SEL='bdi[dir="ltr"],[dir="ltr"],.tw,.hl,.en-term,.math-pill,.generic-pill,.pill';
  var WJ='\u2060';
  function lastWord(el,nx){
   try{
-   var t=el.lastChild;
-   if(!t||t.nodeType!==3||el.children.length)return false;
-   if(/pill/i.test(String(el.className||'')))return false;
-   var v=t.nodeValue,m=/(\S+)$/.exec(v);
-   if(!m||m[1].length>24)return false;
+   if(!nx||nx.nodeType!==3||!nx.nodeValue.length)return false;
    var ch=nx.nodeValue.charAt(0);
-   t.nodeValue=v.slice(0,m.index);
-   nx.nodeValue=nx.nodeValue.slice(1);
-   var sp=document.createElement('span');sp.className='np-t';
-   sp.appendChild(document.createTextNode(m[1]+ch));
-   el.appendChild(sp);
-   return true;
+   if('.,;:!?،؛'.indexOf(ch)<0)return false;
+   var t=el.lastChild;
+   if(t&&t.nodeType===3){
+    var v=t.nodeValue,m=/(\S+)$/.exec(v);
+    if(!m||m[1].length>24)return false;
+    t.nodeValue=v.slice(0,m.index);
+    nx.nodeValue=nx.nodeValue.slice(1);
+    var sp=document.createElement('span');sp.className='np-t';
+    sp.appendChild(document.createTextNode(m[1]+ch));
+    el.appendChild(sp);
+    return true;
+   }
+   var le=el.lastElementChild;
+   if(le&&le.getBoundingClientRect&&le.getBoundingClientRect().width<220){
+    nx.nodeValue=nx.nodeValue.slice(1);
+    var sp2=document.createElement('span');sp2.className='np-t';
+    el.insertBefore(sp2,le);sp2.appendChild(le);
+    sp2.appendChild(document.createTextNode(ch));
+    return true;
+   }
+   return false;
   }catch(e){return false;}
  }
  function mk(el,pre,post,ltr){
@@ -8958,7 +9118,7 @@ html body .generic-pill.generic-pill,html body .math-pill.math-pill,html body .h
    if((el.parentNode.className||'')==='np-g')continue;
    if((el.textContent||'').length>400)continue;
    var pv=el.previousSibling,nx=el.nextSibling,preP='',postP='',pre='',post='';
-   if(pv&&pv.nodeType===3){var m=/([\s\u00A0]*)([\(\[])$/.exec(pv.nodeValue);if(m)preP=m[2];}
+   if(pv&&pv.nodeType===3){var m=/([\s\u00A0]*)([\(\[~])$/.exec(pv.nodeValue);if(m)preP=m[2];}
    if(nx&&nx.nodeType===3){var n=/^([\)\]])/.exec(nx.nodeValue);if(n)postP=n[1];}
    if(!preP&&!postP){
     if(pv&&pv.nodeType===3){var m2=/([\s\u00A0]*)([.,;:!?،؛«])$/.exec(pv.nodeValue);if(m2)pre=m2[2];}
@@ -8967,6 +9127,8 @@ html body .generic-pill.generic-pill,html body .math-pill.math-pill,html body .h
    if(preP||postP){
     if(preP){pv.nodeValue=pv.nodeValue.slice(0,pv.nodeValue.length-1);el.insertBefore(document.createTextNode(preP),el.firstChild);}
     if(postP){nx.nodeValue=nx.nodeValue.slice(1);el.appendChild(document.createTextNode(postP));}
+    var nx2=el.nextSibling;
+    if(nx2&&nx2.nodeType===3)lastWord(el,nx2);
    }else if(pre||post){
     if(post&&!pre&&lastWord(el,nx))continue;
     if(pre)pv.nodeValue=pv.nodeValue.slice(0,pv.nodeValue.length-1);
@@ -9002,5 +9164,74 @@ html body .generic-pill.generic-pill,html body .math-pill.math-pill,html body .h
 })();
 </script>
 
+<script>
+(function(){
+var T=[{"kind": "أدوية", "title": "الأدوية الـ18: الفئة وحالة التحقق من المرجع", "short": "الأدوية والفئات", "source": "من تاب الأدوية في السوق المصري بالدرس نفسه", "cols": ["الدواء", "الفئة", "حالة التحقق"], "rows": [["Escitalopram", "SSRI", "مطابق للمرجع"], ["Sertraline", "SSRI", "مطابق للمرجع"], ["Paroxetine", "SSRI", "مطابق للمرجع"], ["Venlafaxine", "SNRI", "مطابق للمرجع"], ["Duloxetine", "SNRI", "مطابق للمرجع"], ["Pregabalin", "α2δ", "مطابق للمرجع"], ["Buspirone", "مساعد", "مطابق للمرجع"], ["Mirtazapine", "إضافي", "مطابق للمرجع"], ["Agomelatine", "إضافي", "مطابق للمرجع"], ["Clonazepam", "بنزوديازيبين", "مطابق للمرجع"], ["Alprazolam", "بنزوديازيبين", "مطابق للمرجع"], ["Diazepam", "بنزوديازيبين", "مطابق للمرجع"], ["Propranolol", "مساعد", "مطابق للمرجع"], ["Clonidine", "مساعد", "مطابق مع ملاحظة"], ["Aripiprazole", "مضاد ذهان", "مطابق للمرجع"], ["Guanfacine", "مساعد", "مش في المرجع"], ["Bupropion", "إضافي", "مطابق للمرجع"], ["D-Cycloserine (DCS)", "إضافي", "مش في المرجع"]]}, {"kind": "جرعات", "title": "الجرعة كما وردت في الدرس (نص حرفي)", "short": "الجرعات", "source": "نص الجرعة منقول حرفياً من بطاقات الدرس نفسه", "cols": ["الدواء", "الجرعة"], "rows": [["Escitalopram", "بروتوكول (Start Low, Go Slow): البدء بـ 5 mg/day لأسبوع عند الحساسية للتنشيط، ثم 10 mg/day لنحو 4 أسابيع قبل الرفع؛ والمدى 10–20 mg/day (الحد الأقصى 20 mg، و10 mg فوق 65 سنة أو مع قصور كبدي). مدة العلاج 12 شهراً على الأقل بعد الاستجابة ثم إيقاف تدريجي. وهو معتمد في القلق العام والاكتئاب وليس معتمداً من FDA لاضطراب الهلع."], ["Sertraline", "البدء بـ 25 mg/day بعد الطعام لأسبوع، ثم 50 mg/day، والرفع تدريجياً كل 1–2 أسبوع بحسب التحمل إلى 100–200 mg/day (الحد الأقصى 200 mg/day). ومدة العلاج 12 شهراً على الأقل بعد الاستجابة، والإرشادات تتراوح بين 6 و24 شهراً، ثم إيقاف تدريجي بنحو درجة جرعة كل شهر."], ["Paroxetine", "في حالات الهلع الحساسة: البدء بـ 5–10 mg/day (أو 12.5 mg CR) ثم الرفع التدريجي بمعدل 10 mg كل 1–2 أسبوع حتى 20–40 mg/day، والحد الأقصى 60 mg/day (أو 25–62.5 mg CR). ويُلاحظ أنه الأعلى بين الـ SSRIs في الأعراض الانسحابية، وأنه يُتجنب في الحمل عند وجود بديل."], ["Venlafaxine", "البدء بجرعة منخفضة 37.5 mg XR يومياً لمدة أسبوع لمنع التنشيط الأدرينالي الأولي (Jitteriness)، ثم 75 mg، ثم الرفع إلى 150–225 mg/day XR؛ ويظهر الأثر النورأدريني بوضوح عند 150 mg ويصبح حصر (NET) فعلياً قرب 225 mg، مع مراقبة ضغط الدم والأعراض الانسحابية عند التوقف."], ["Duloxetine", "البدء بـ 30 mg/day لمدة 1–2 أسبوع، ثم 60 mg/day وهو الجرعة المعتادة (والحد الأقصى 120 mg/day)؛ وحصر (NET) عند 60 mg جزئي ويزداد بالرفع، مع مراقبة ضغط الدم."], ["Pregabalin", "خط ثانٍ في القلق العام (غير معتمد من FDA لهذا الغرض): 150–600 mg/day مقسمة على جرعتين أو ثلاث، بدءاً من 150 mg/day؛ يُعدل عند CrCl أقل من 60 mL/min، ويُسحب تدريجياً على أسبوع على الأقل."], ["Buspirone", "15–30 mg/day (وحتى 60 mg/day في GAD) مقسمة على جرعتين أو ثلاث يومياً؛ لا يعمل كمسكن فوري (PRN)."], ["Mirtazapine", "البداية المرخصة 15 mg عند النوم (و7.5 mg أقل من المرخص)، وتُزاد إلى 30–45 mg كمضاد اكتئاب (antidepressant)؛ ويُستخدم خياراً مساعداً (adjunct) عند الغثيان أو الأرق، دون دليل على أنه يمنع أعراض بداية الـ SSRIs."], ["Agomelatine", "25 mg عند النوم، وتُزاد إلى 50 mg بعد أسبوعين عند عدم الاستجابة الكافية (وهذا هو نطاق القلق العام (GAD)). غير معتمد في الولايات المتحدة، ويحتاج متابعة إنزيمات الكبد (liver enzymes)، ويُمنع في القصور الكبدي (hepatic impairment) ومع مثبطات CYP1A2 القوية."]]}], i=0, fs=12;
+var chips=document.getElementById('tbx-chips'), host=document.getElementById('tbx-host');
+function colsOf(t){return t.cols.map(function(c,k){return (k===0&&!c)?'البند':c;});}
+function chipBar(){var c={};T.forEach(function(t){c[t.kind]=(c[t.kind]||0)+1;});
+ chips.innerHTML=T.map(function(t,k){return '<button class="tbx-chip'+(k===i?' on':'')+'" data-k="'+k+'">'+(c[t.kind]>1?(t.kind+' · '+t.short):t.kind)+'</button>';}).join('');
+ Array.prototype.forEach.call(chips.querySelectorAll('.tbx-chip'),function(b){b.onclick=function(){i=+b.dataset.k;render();};});}
+function tableHTML(t){return '<div class="tbx-scroll"><table><thead><tr>'+colsOf(t).map(function(c){return '<th>'+c+'</th>';}).join('')+'</tr></thead><tbody>'+
+ t.rows.map(function(r){return '<tr>'+r.map(function(c){return '<td>'+c+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table></div>';}
+function render(){var t=T[i];
+ host.innerHTML='<p class="tbx-h">'+t.title+'<span class="tbx-kind">'+t.kind+'</span></p><p class="tbx-meta">'+t.source+'</p>'+tableHTML(t)+
+  '<div style="display:flex;gap:8px;margin-top:12px"><button class="tbx-btn p" id="tbx-big">عرض كبير</button><button class="tbx-btn" id="tbx-png">تنزيل صورة</button></div>';
+ document.getElementById('tbx-big').onclick=openBig;
+ document.getElementById('tbx-png').onclick=function(){exportPNG(T[i]);};
+ chipBar();}
+function openBig(){var t=T[i];document.getElementById('tbx-ovt').textContent=t.title;
+ document.getElementById('tbx-ovbody').innerHTML=tableHTML(t);
+ var tb=document.querySelector('#tbx-ovbody table');tb.style.fontSize=fs+'px';
+ document.getElementById('tbx-ov').classList.add('on');}
+document.getElementById('tbx-cl').onclick=function(){document.getElementById('tbx-ov').classList.remove('on');};
+document.getElementById('tbx-zo').onclick=function(){fs=Math.min(26,fs+2);var tb=document.querySelector('#tbx-ovbody table');if(tb)tb.style.fontSize=fs+'px';};
+document.getElementById('tbx-zm').onclick=function(){fs=Math.max(9,fs-2);var tb=document.querySelector('#tbx-ovbody table');if(tb)tb.style.fontSize=fs+'px';};
+document.getElementById('tbx-prev').onclick=function(){i=(i-1+T.length)%T.length;render();};
+document.getElementById('tbx-next').onclick=function(){i=(i+1)%T.length;render();};
+document.getElementById('tbx-dl').onclick=function(){exportPNG(T[i]);};
+function exportPNG(t){
+ var PAD=44,COLGAP=18,FS=26,LH=40,HFS=26;
+ var n0=t.cols.length, W=Math.max(1240,Math.ceil((PAD*2+(n0-1)*(190+COLGAP))/0.84));
+ var tmp=document.createElement('canvas').getContext('2d');
+ var wrap=function(txt,w,fontStr){tmp.font=fontStr;var out=[],line='';String(txt).split(' ').forEach(function(word){
+   var test=line?line+' '+word:word;
+   if(tmp.measureText(test).width<=w){line=test;return;}
+   if(line){out.push(line);line='';}
+   var cur='';for(var ci=0;ci<word.length;ci++){var t2=cur+word[ci];if(tmp.measureText(t2).width>w&&cur){out.push(cur);cur=word[ci];}else{cur=t2;}}
+   line=cur;});
+  if(line)out.push(line);return out;};
+ var cellLines=function(txt,w,k){return wrap(txt,w,(k===0?800:600)+' '+FS+'px Cairo, system-ui, sans-serif');};
+ var labW=Math.round(W*0.16), rest=W-PAD*2-labW-COLGAP*(n0-1), colW=Math.round(rest/(n0-1));
+ var rowsH=t.rows.map(function(r){return Math.max.apply(null,r.map(function(c,k){return cellLines(c,k===0?labW:colW,k).length;}))*LH+18;});
+ var headH=LH+18, titleH=64, srcH=44;
+ var H=PAD+titleH+headH+rowsH.reduce(function(a,b){return a+b;},0)+srcH+PAD;
+ var c=document.createElement('canvas');c.width=W*2;c.height=H*2;var x=c.getContext('2d');x.scale(2,2);
+ x.fillStyle='#ffffff';x.fillRect(0,0,W,H);
+ x.direction='rtl';x.textAlign='right';x.textBaseline='top';
+ x.fillStyle='#091a2e';x.font='800 '+(FS+6)+'px Cairo, system-ui, sans-serif';
+ x.fillText(t.title,W-PAD,PAD);
+ x.textAlign='left';x.fillStyle='#1d4ed8';x.font='800 '+(FS-8)+'px Cairo, system-ui, sans-serif';x.fillText(t.kind,PAD,PAD+12);x.textAlign='right';
+ var y=PAD+titleH;
+ x.fillStyle='#e0effe';x.fillRect(PAD,y,W-PAD*2,headH);
+ x.fillStyle='#1d4ed8';x.font='800 '+HFS+'px Cairo, system-ui, sans-serif';
+ var cx=W-PAD;
+ colsOf(t).forEach(function(col,k){var w=(k===0)?labW:colW;x.fillText(col,cx-10,y+9);cx-=w+COLGAP;});
+ y+=headH;
+ t.rows.forEach(function(r,ri){
+  if(ri%2===0){x.fillStyle='#f7fbff';x.fillRect(PAD,y,W-PAD*2,rowsH[ri]);}
+  var px=W-PAD;
+  r.forEach(function(cell,k){var w=(k===0)?labW:colW;
+   x.fillStyle=(k===0)?'#4b6382':'#091a2e';x.font=(k===0?800:600)+' '+FS+'px Cairo, system-ui, sans-serif';
+   cellLines(cell,w-10,k).forEach(function(ln,li){x.fillText(ln,px-10,y+9+li*LH);});
+   px-=w+COLGAP;});
+  y+=rowsH[ri];
+  x.fillStyle='#c7e2fe';x.fillRect(PAD,y,W-PAD*2,1);});
+ x.fillStyle='#4b6382';x.font='700 '+(FS-6)+'px Cairo, system-ui, sans-serif';
+ x.fillText('المصدر: '+t.source,W-PAD,H-PAD-srcH+18);
+ c.toBlob(function(b){var url=URL.createObjectURL(b);var a=document.createElement('a');a.href=url;a.download=t.title+'.png';a.click();},'image/png');
+ window.__pngSize=[c.width,c.height];}
+render();})();
+</script>
 </body>
 </html>
