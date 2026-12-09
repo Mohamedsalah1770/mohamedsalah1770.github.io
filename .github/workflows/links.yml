@@ -28,22 +28,19 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Apply persistent Drive exclusions to the References tab
-        run: node scripts/apply-drive-exclusions.mjs
-
       - name: Regenerate links/links.json
         run: node links/build.mjs
 
       - name: Commit if changed
         run: |
-          if git diff --quiet -- links/links.json index.html; then
-            echo "links.json up to date"
+          if git diff --quiet -- links/links.json; then
+            echo 'links.json up to date'
             exit 0
           fi
-          git config user.name "links-bot"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add links/links.json index.html
-          git commit -m "links: regenerate (auto)"
+          git config user.name 'links-bot'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add links/links.json
+          git commit -m 'links: regenerate (auto)'
           # ممكن يكون فيه workflow تاني بيـ push في نفس اللحظة — بنجرّب تاني بدل ما الشغلانة تفشل
           for i in 1 2 3; do
             if git push; then exit 0; fi
