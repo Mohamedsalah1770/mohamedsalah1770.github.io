@@ -123,6 +123,21 @@ function parseDashboard(html) {
   return { cards, groups, order };
 }
 
+// مجموعات الدروس: كل <div class="group"> في الداشبورد = اضطراب، وكروته هما دروسه
+function groupsOf(html) {
+  const map = new Map();
+  for (const chunk of html.split('<div class="group">').slice(1)) {
+    const head = chunk.match(/<h3 class="grp-h">([\s\S]*?)<\/h3>/);
+    if (!head) continue;
+    const en = strip((head[1].match(/<bdi>([\s\S]*?)<\/bdi>/) || [])[1]);
+    const ar = strip((head[1].match(/class="grp-ar">([\s\S]*?)<\/span>/) || [])[1]);
+    const re = /<a class="card item" href="([^"]+)"/g;
+    let m;
+    while ((m = re.exec(chunk))) map.set(m[1], { ar, en });
+  }
+  return map;
+}
+
 /* ---------------------------------------------------------------- discovery */
 
 const SKIP_DIRS = new Set(['.git', 'node_modules', 'links', 'icons', '.github']);
@@ -188,7 +203,9 @@ function arDate(iso) {
 /* -------------------------------------------------------------------- build */
 
 const meta = JSON.parse(read('links/meta.json') || '{}');
-const dash = parseDashboard(read('index.html'));
+const dashHtml = read('index.html');
+const dash = parseDashboard(dashHtml);
+const grpByHref = groupsOf(dashHtml);
 const pages = walk('').filter((f) => f !== 'links/index.html');
 const items = [];
 
@@ -209,6 +226,7 @@ for (const file of pages) {
 
   // صفحة في فولدر: تاريخ الفولدر كله · ملف لوحده: تاريخ الملف نفسه
   const st = statsFor(file.endsWith('/index.html') ? file.slice(0, file.lastIndexOf('/')) : file);
+  const grp = grpByHref.get(route) || null;
   const numMatch = name.match(/^\s*(\d+)\s*\./);
   const short = route.startsWith('/lessons/') && numMatch ? `درس ${ar(+numMatch[1])}` : name;
   items.push({
@@ -221,6 +239,7 @@ for (const file of pages) {
     badge: badgeFor(st),
     ext: false,
     commits: st.commits,
+    ...(grp ? { grp } : {}),
   });
 }
 
