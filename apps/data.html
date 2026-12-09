@@ -17,18 +17,43 @@ h2{font-size:16px;margin:0 0 10px}
 button{font:inherit;border-radius:10px;border:1px solid var(--bd);background:#1b2942;color:var(--tx);padding:10px 16px;cursor:pointer}
 button.p{background:var(--acc);color:#052e21;border-color:var(--acc);font-weight:700}
 button.d{border-color:var(--danger);color:var(--danger)}
+button:disabled{opacity:.5;cursor:default}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .k{font-family:ui-monospace,monospace;font-size:13px;color:var(--mut);direction:ltr;text-align:left}
 .note{color:var(--warn);font-size:13px;margin-top:10px}
 #msg{font-size:14px;margin-top:10px;min-height:1.4em}
 #list{margin:10px 0 0;padding:0;list-style:none;font-size:13px}
 #list li{padding:3px 0;border-bottom:1px solid var(--bd)}
+#cstate{font-size:14px;margin-bottom:10px}
+#cstate b{color:var(--acc)}
+#cstate.err b{color:var(--danger)}
+#codebox{display:none;gap:10px;align-items:center;margin:6px 0 4px}
+#codeval{font-family:ui-monospace,monospace;font-size:22px;letter-spacing:2px;direction:ltr;background:#0b1220;border:1px dashed var(--bd);border-radius:10px;padding:6px 12px;color:var(--tx)}
+input#joincode{font:inherit;font-family:ui-monospace,monospace;direction:ltr;text-align:center;letter-spacing:2px;text-transform:uppercase;background:#0b1220;border:1px solid var(--bd);border-radius:10px;color:var(--tx);padding:10px 12px;width:200px}
+label.tog{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mut);margin-top:12px}
 </style>
 </head>
 <body>
 <main>
   <h1>نسخة احتياطية للتطبيقات</h1>
   <p class="sub">التقدم والإعدادات المشتركة بين التطبيقات التلاتة. بيانات المرضى مش داخلة هنا خالص.</p>
+
+  <div class="card">
+    <h2>مزامنة بين الأجهزة</h2>
+    <p class="sub">كود واحد بتكتبه مرة واحدة على كل جهاز، وبعدها الإعدادات والتقدم بيتزامنوا لوحدهم.</p>
+    <div id="cstate"><b>بيتحمّل…</b></div>
+    <div class="row" id="codebox"><span id="codeval">—</span><button id="copy">نسخ الكود</button></div>
+    <div class="row" style="margin-top:6px">
+      <button class="p" id="mk">أنشئ كود على الجهاز ده</button>
+      <button class="d" id="rot">كود جديد</button>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <input id="joincode" maxlength="14" placeholder="الكود" inputmode="latin">
+      <button id="join">اربط الجهاز</button>
+    </div>
+    <label class="tog"><input type="checkbox" id="notes"> شارك الملاحظات الحرة بين الأجهزة كمان</label>
+    <div class="note">«كود جديد» بيلغي القديم، وأي جهاز تاني عليه الكود القديم بيبطّل يستقبل أو يبعت.</div>
+  </div>
 
   <div class="card">
     <h2>تصدير</h2>
@@ -74,6 +99,57 @@ document.getElementById('file').onchange = function(e){
 };
 document.getElementById('doMerge').onclick = function(){ if(!picked) return; var r = MH.importObject(picked,'merge'); say('اتضاف ' + r.written + ' مفتاح. أعد تحميل التطبيقات.'); };
 document.getElementById('doReplace').onclick = function(){ if(!picked) return; if(!confirm('هيستبدل كل اللي على الجهاز باللي في الملف. متأكد؟')) return; var r = MH.importObject(picked,'replace'); say('اتستبدل ' + r.written + ' مفتاح. أعد تحميل التطبيقات.'); };
+
+/* ---- المزامنة السحابية ---- */
+var cstate = document.getElementById('cstate');
+var codebox = document.getElementById('codebox');
+var codeval = document.getElementById('codeval');
+var mk = document.getElementById('mk'), rot = document.getElementById('rot'), joinBtn = document.getElementById('join');
+var jc = document.getElementById('joincode'), notes = document.getElementById('notes');
+notes.checked = MH.notesShared();
+notes.onchange = function(){ MH.setNotesShared(notes.checked); };
+
+function busy(on){ mk.disabled = on; rot.disabled = on; joinBtn.disabled = on; }
+
+function render(s){
+  if (!s) { cstate.className=''; cstate.innerHTML = '<b>بيتحمّل…</b>'; return; }
+  var label = { on: 'متوصل', off: 'مش متوصل', connecting: 'بيتصل…', error: 'مشكلة' }[s.state] || s.state;
+  cstate.className = s.state === 'error' ? 'err' : '';
+  cstate.innerHTML = 'الحالة: <b>' + label + '</b>' + (s.msg ? ' · ' + s.msg : '');
+  var c = s.code;
+  codebox.style.display = c ? 'flex' : 'none';
+  if (c) codeval.textContent = c;
+  busy(!!s.busy);
+  rot.style.display = c ? '' : 'none';
+  mk.style.display = c ? 'none' : '';
+}
+window.addEventListener('mh:cloud', function(e){ render(e.detail); });
+if (window.MHCloud) render(MHCloud.status());
+else setTimeout(function(){ if (window.MHCloud) render(MHCloud.status()); }, 1200);
+
+mk.onclick = function(){
+  busy(true);
+  MHCloud.create().then(function(){ render(MHCloud.status()); say('اتكريت الكود. اكتبه على الجهاز التاني.'); })
+    .catch(function(){ render(MHCloud.status()); });
+};
+joinBtn.onclick = function(){
+  var c = jc.value.trim();
+  if (!c) { say('اكتب الكود الأول.'); return; }
+  busy(true);
+  MHCloud.join(c).then(function(){ jc.value=''; render(MHCloud.status()); say('الجهاز اتوصل.'); })
+    .catch(function(){ render(MHCloud.status()); });
+};
+rot.onclick = function(){
+  if (!confirm('هيعمل كود جديد ويلغي القديم. الأجهزة التانية لازم تكتب الكود الجديد. كمّل؟')) return;
+  busy(true);
+  MHCloud.rotate().then(function(){ render(MHCloud.status()); say('بقى فيه كود جديد.'); })
+    .catch(function(){ render(MHCloud.status()); });
+};
+document.getElementById('copy').onclick = function(){
+  var t = codeval.textContent;
+  if (navigator.clipboard) navigator.clipboard.writeText(t).then(function(){ say('اتنسخ.'); }, function(){ say(t); });
+  else say(t);
+};
 </script>
 </body>
 </html>
