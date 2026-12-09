@@ -40,19 +40,20 @@ label.tog{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mut
 
   <div class="card">
     <h2>مزامنة بين الأجهزة</h2>
-    <p class="sub">كود واحد بتكتبه مرة واحدة على كل جهاز، وبعدها الإعدادات والتقدم بيتزامنوا لوحدهم.</p>
+    <p class="sub">الجهاز الأول بيعمل خزنة، وبعدين بتطلّع كود ربط قصير (بيشتغل 10 دقايق ومرة واحدة) وتكتبه على الجهاز التاني.</p>
     <div id="cstate"><b>بيتحمّل…</b></div>
-    <div class="row" id="codebox"><span id="codeval">—</span><button id="copy">نسخ الكود</button></div>
+    <div class="row" id="codebox"><span id="codeval">—</span><button id="copy">نسخ الكود</button><span class="k" id="pairnote"></span></div>
     <div class="row" style="margin-top:6px">
-      <button class="p" id="mk">أنشئ كود على الجهاز ده</button>
-      <button class="d" id="rot">كود جديد</button>
+      <button class="p" id="mk">أنشئ خزنة على الجهاز ده</button>
+      <button class="p" id="pair">كود ربط لجهاز جديد</button>
+      <button class="d" id="rot">فك كل الأجهزة التانية</button>
     </div>
     <div class="row" style="margin-top:10px">
-      <input id="joincode" maxlength="14" placeholder="الكود" inputmode="latin">
+      <input id="joincode" maxlength="12" placeholder="كود الربط" inputmode="latin" autocomplete="off">
       <button id="join">اربط الجهاز</button>
     </div>
     <label class="tog"><input type="checkbox" id="notes"> شارك الملاحظات الحرة بين الأجهزة كمان</label>
-    <div class="note">«كود جديد» بيلغي القديم، وأي جهاز تاني عليه الكود القديم بيبطّل يستقبل أو يبعت.</div>
+    <div class="note">«فك كل الأجهزة التانية» بينقل البيانات لخزنة جديدة ويمسح القديمة، وأي جهاز تاني بيبطّل يستقبل أو يبعت وبيحتاج كود ربط جديد.</div>
   </div>
 
   <div class="card">
@@ -104,23 +105,36 @@ document.getElementById('doReplace').onclick = function(){ if(!picked) return; i
 var cstate = document.getElementById('cstate');
 var codebox = document.getElementById('codebox');
 var codeval = document.getElementById('codeval');
+var pairBtn = document.getElementById('pair');
 var mk = document.getElementById('mk'), rot = document.getElementById('rot'), joinBtn = document.getElementById('join');
 var jc = document.getElementById('joincode'), notes = document.getElementById('notes');
 notes.checked = MH.notesShared();
 notes.onchange = function(){ MH.setNotesShared(notes.checked); };
 
-function busy(on){ mk.disabled = on; rot.disabled = on; joinBtn.disabled = on; }
+function busy(on){ mk.disabled = on; rot.disabled = on; joinBtn.disabled = on; pairBtn.disabled = on; }
+var pairTimer = null;
+function showPair(p){
+  clearInterval(pairTimer);
+  codebox.style.display = 'flex'; codeval.textContent = p.code;
+  var note = document.getElementById('pairnote');
+  function tick(){
+    var left = Math.max(0, Math.round((p.expiresAt - Date.now())/1000));
+    note.textContent = left ? 'بيخلص بعد ' + Math.floor(left/60) + ':' + String(left%60).padStart(2,'0') + ' · يتستخدم مرة واحدة' : 'الكود خلص. اطلع كود جديد.';
+    if (!left) { clearInterval(pairTimer); codebox.style.display = 'none'; }
+  }
+  tick(); pairTimer = setInterval(tick, 1000);
+}
 
 function render(s){
   if (!s) { cstate.className=''; cstate.innerHTML = '<b>بيتحمّل…</b>'; return; }
   var label = { on: 'متوصل', off: 'مش متوصل', connecting: 'بيتصل…', error: 'مشكلة' }[s.state] || s.state;
   cstate.className = s.state === 'error' ? 'err' : '';
   cstate.innerHTML = 'الحالة: <b>' + label + '</b>' + (s.msg ? ' · ' + s.msg : '');
-  var c = s.code;
-  codebox.style.display = c ? 'flex' : 'none';
-  if (c) codeval.textContent = c;
+  var c = s.hasVault;
+  if (!c) { clearInterval(pairTimer); codebox.style.display = 'none'; }
   busy(!!s.busy);
   rot.style.display = c ? '' : 'none';
+  pairBtn.style.display = c ? '' : 'none';
   mk.style.display = c ? 'none' : '';
 }
 window.addEventListener('mh:cloud', function(e){ render(e.detail); });
@@ -129,7 +143,7 @@ else setTimeout(function(){ if (window.MHCloud) render(MHCloud.status()); }, 120
 
 mk.onclick = function(){
   busy(true);
-  MHCloud.create().then(function(){ render(MHCloud.status()); say('اتكريت الكود. اكتبه على الجهاز التاني.'); })
+  MHCloud.create().then(function(){ render(MHCloud.status()); say('اتعملت الخزنة. دوس «كود ربط لجهاز جديد» لما تجهّز الجهاز التاني.'); })
     .catch(function(){ render(MHCloud.status()); });
 };
 joinBtn.onclick = function(){
@@ -139,10 +153,15 @@ joinBtn.onclick = function(){
   MHCloud.join(c).then(function(){ jc.value=''; render(MHCloud.status()); say('الجهاز اتوصل.'); })
     .catch(function(){ render(MHCloud.status()); });
 };
-rot.onclick = function(){
-  if (!confirm('هيعمل كود جديد ويلغي القديم. الأجهزة التانية لازم تكتب الكود الجديد. كمّل؟')) return;
+pairBtn.onclick = function(){
   busy(true);
-  MHCloud.rotate().then(function(){ render(MHCloud.status()); say('بقى فيه كود جديد.'); })
+  MHCloud.pairCode().then(function(p){ render(MHCloud.status()); showPair(p); say('اكتب الكود على الجهاز التاني خلال 10 دقايق.'); })
+    .catch(function(){ render(MHCloud.status()); });
+};
+rot.onclick = function(){
+  if (!confirm('هينقل البيانات لخزنة جديدة ويمسح القديمة. كل الأجهزة التانية هتتفصل ولازم تتربط تاني بكود جديد. كمّل؟')) return;
+  busy(true);
+  MHCloud.rotate().then(function(){ render(MHCloud.status()); say('اتفصلت الأجهزة التانية. اطلع كود ربط لو عايز تربط جهاز.'); })
     .catch(function(){ render(MHCloud.status()); });
 };
 document.getElementById('copy').onclick = function(){

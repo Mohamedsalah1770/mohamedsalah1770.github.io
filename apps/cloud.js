@@ -13,7 +13,10 @@
   };
   var SDK = 'https://www.gstatic.com/firebasejs/10.12.2/';
   var HOME = 'mh:home';           /* الكود المحفوظ على الجهاز */
-  var CODE_LEN = 10;
+  var CODE_LEN = 10;               /* طول كود الخزنة القديم (للتوافق) */
+  var KEY_LEN = 24;                /* مفتاح الخزنة الجديد: عشوائي وطويل، مش بيتكتب */
+  var LINK_LEN = 8;                /* كود الربط القصير */
+  var LINK_TTL = 10 * 60 * 1000;   /* صلاحية كود الربط: 10 دقايق */
   var ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; /* من غير 0/O و1/I */
 
   var st = { state: 'off', code: null, uid: null, msg: 'مش متوصل', busy: false };
@@ -26,7 +29,7 @@
     try { window.dispatchEvent(new CustomEvent('mh:cloud', { detail: status() })); } catch (e) {}
   }
   function status() {
-    return { state: st.state, code: st.code, uid: st.uid, msg: st.msg, busy: st.busy };
+    return { state: st.state, hasVault: !!st.code, uid: st.uid, msg: st.msg, busy: st.busy };
   }
   function home() {
     try { return localStorage.getItem(HOME) || null; } catch (e) { return null; }
@@ -34,14 +37,17 @@
   function setHome(c) {
     try { if (c) localStorage.setItem(HOME, c); else localStorage.removeItem(HOME); } catch (e) {}
   }
-  function newCode() {
-    var out = '';
-    var buf = new Uint8Array(CODE_LEN);
-    if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(buf);
-    else for (var i = 0; i < CODE_LEN; i++) buf[i] = Math.floor(Math.random() * 256);
-    for (var j = 0; j < CODE_LEN; j++) out += ALPHABET[buf[j] % ALPHABET.length];
+  function rnd(len) {
+    /* crypto بس، مفيش Math.random كبديل: لو مش متاح نرفض */
+    if (!(window.crypto && window.crypto.getRandomValues)) throw new Error('المتصفح مش بيدعم توليد عشوائي آمن');
+    var out = '', buf = new Uint8Array(len);
+    window.crypto.getRandomValues(buf);
+    for (var j = 0; j < len; j++) out += ALPHABET[buf[j] % ALPHABET.length];   /* 256 = 8*32 فمفيش انحياز */
     return out;
   }
+  function newKey() { return rnd(KEY_LEN); }
+  function newLinkCode() { return rnd(LINK_LEN); }
+  function validKey(c) { return c && (c.length === KEY_LEN || c.length === CODE_LEN); }
   function cleanCode(v) {
     return String(v || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
   }
@@ -71,6 +77,9 @@
       api = {
         db: db, auth: auth,
         ref: function (code) { return dbM.doc(db, 'vaults', code); },
+        linkRef: function (code) { return dbM.doc(db, 'links', code); },
+        deleteDoc: dbM.deleteDoc, serverTimestamp: dbM.serverTimestamp,
+        Timestamp: dbM.Timestamp,
         doc: dbM.doc, getDoc: dbM.getDoc, setDoc: dbM.setDoc,
         updateDoc: dbM.updateDoc, arrayUnion: dbM.arrayUnion,
         onSnapshot: dbM.onSnapshot, deleteField: dbM.deleteField
@@ -147,8 +156,8 @@
     if (st.busy) return Promise.reject(new Error('busy'));
     st.busy = true; emit();
     return boot().then(function () {
-      var code = newCode();
-      return api.setDoc(api.ref(code), { members: [st.uid], data: {}, createdAt: Date.now(), v: 1 })
+      var code = newKey();
+      return api.setDoc(api.ref(code), { owner: st.uid, members: [st.uid], data: {}, createdAt: Date.now(), v: 1 })
         .then(function () {
           setHome(code);
           attach(code);
@@ -164,27 +173,30 @@
     });
   }
 
+  /* ربط جهاز جديد: كود قصير، 10 دقايق، مرة واحدة. بيرجع مفتاح الخزنة وبيتحفظ على الجهاز. */
   function join(code) {
     var c = cleanCode(code);
-    if (c.length !== CODE_LEN) return Promise.reject(new Error('الكود لازم ' + CODE_LEN + ' خانات'));
+    if (c.length !== LINK_LEN) return Promise.reject(new Error('كود الربط لازم ' + LINK_LEN + ' خانات'));
     if (st.busy) return Promise.reject(new Error('busy'));
     st.busy = true; emit();
+    var vid = null;
     return boot().then(function () {
-      return api.getDoc(api.ref(c)).then(function (snap) {
-        if (!snap.exists()) throw new Error('الكود مش موجود');
-        var d = snap.data() || {};
-        var mem = d.members || [];
-        if (mem.indexOf(st.uid) < 0) {
-          return api.updateDoc(api.ref(c), { members: api.arrayUnion(st.uid) });
-        }
-      }).then(function () {
-        setHome(c);
-        attach(c);
-        st.busy = false;
-        st.state = 'on'; st.msg = 'اتوصل بالكود'; emit();
-        pushLocal(true);
-        return c;
-      });
+      return api.getDoc(api.linkRef(c));
+    }).then(function (snap) {
+      if (!snap.exists()) throw new Error('الكود غلط أو خلص أو اتستخدم');
+      vid = (snap.data() || {}).vault;
+      if (!validKey(vid)) throw new Error('الكود غلط');
+      /* نضيف نفسنا للخزنة بنفس الكود، وبعدين نحرق الكود */
+      return api.updateDoc(api.ref(vid), { members: api.arrayUnion(st.uid), joinCode: c });
+    }).then(function () {
+      return api.updateDoc(api.linkRef(c), { usedBy: st.uid, usedAt: Date.now() }).catch(function () {});
+    }).then(function () {
+      setHome(vid);
+      attach(vid);
+      st.busy = false;
+      st.state = 'on'; st.msg = 'اتوصل'; emit();
+      pushLocal(true);
+      return true;
     }).catch(function (err) {
       st.busy = false; st.state = 'error';
       st.msg = 'الربط فشل: ' + (err && err.code ? err.code : err.message || 'خطأ');
@@ -192,25 +204,47 @@
     });
   }
 
-  /* كود جديد: بيقفل القديم على باقي الأجهزة ويكريت خزنة جديدة */
+  /* المالك بس: يطلع كود ربط جديد لجهاز تاني. بيرجع { code, expiresAt } */
+  function pairCode() {
+    if (!st.code) return Promise.reject(new Error('مفيش خزنة'));
+    if (st.busy) return Promise.reject(new Error('busy'));
+    st.busy = true; emit();
+    return boot().then(function () {
+      var code = newLinkCode();
+      var exp = Date.now() + LINK_TTL;
+      return api.setDoc(api.linkRef(code), {
+        vault: st.code, owner: st.uid, createdAt: api.Timestamp.now(),
+        expiresAt: api.Timestamp.fromMillis(exp), usedBy: null
+      }).then(function () { st.busy = false; emit(); return { code: code, expiresAt: exp }; });
+    }).catch(function (err) {
+      st.busy = false; st.state = 'error';
+      st.msg = 'مش قادر أعمل كود ربط: ' + (err && err.code ? err.code : err.message || 'خطأ');
+      emit(); throw err;
+    });
+  }
+
+  /* مفتاح جديد: بينقل البيانات لخزنة جديدة وبيمسح القديمة، فأي جهاز قديم بيفقد الوصول */
   function rotate() {
     var old = home();
     if (st.busy) return Promise.reject(new Error('busy'));
     st.busy = true; emit();
     return boot().then(function () {
-      var pre = old ? api.updateDoc(api.ref(old), { members: [st.uid] }).catch(function () {}) : Promise.resolve();
-      return pre.then(function () {
-        var code = newCode();
-        var data = local();
-        return api.setDoc(api.ref(code), { members: [st.uid], data: data, createdAt: Date.now(), v: 1 })
-          .then(function () {
-            if (unsub) { try { unsub(); } catch (e) {} unsub = null; }
-            setHome(code);
-            attach(code);
-            st.busy = false; st.state = 'on'; st.msg = 'كود جديد'; emit();
-            return code;
-          });
-      });
+      var code = newKey();
+      var data = local();
+      return api.setDoc(api.ref(code), { owner: st.uid, members: [st.uid], data: data, createdAt: Date.now(), v: 1 })
+        .then(function () {
+          if (unsub) { try { unsub(); } catch (e) {} unsub = null; }
+          setHome(code);
+          attach(code);
+          /* الخزنة القديمة: نشيل الأعضاء الأول (لو الحذف اترفض) وبعدين نمسحها */
+          if (!old) return null;
+          return api.updateDoc(api.ref(old), { members: [st.uid] }).catch(function () {})
+            .then(function () { return api.deleteDoc(api.ref(old)); }).catch(function () {});
+        })
+        .then(function () {
+          st.busy = false; st.state = 'on'; st.msg = 'مفتاح جديد'; emit();
+          return code;
+        });
     }).catch(function (err) {
       st.busy = false; st.state = 'error';
       st.msg = 'مش قادر أعمل كود جديد: ' + (err && err.code ? err.code : err.message || 'خطأ');
@@ -225,8 +259,9 @@
   }
 
   window.MHCloud = {
-    status: status, create: create, join: join, rotate: rotate, detach: detach,
-    code: function () { return st.code || home(); }
+    status: status, create: create, join: join, pairCode: pairCode, rotate: rotate, detach: detach,
+    /* مفتاح الخزنة ما بيتعرضش ولا بيتنسخ: بيتخزن على الجهاز بس */
+    hasVault: function () { return !!(st.code || home()); }
   };
 
   window.addEventListener('mh:local', function (e) {
@@ -235,7 +270,7 @@
 
   /* لو فيه كود محفوظ، نوصل تلقائي */
   var saved = home();
-  if (saved && saved.length === CODE_LEN) {
+  if (validKey(saved)) {
     st.code = saved; st.state = 'connecting'; st.msg = 'بيتصل...'; emit();
     boot().then(function () { attach(saved); }).catch(function (err) {
       st.state = 'error'; st.msg = 'مش قادر أوصل: ' + (err && err.code ? err.code : err.message || 'خطأ'); emit();
