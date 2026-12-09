@@ -60,6 +60,67 @@ function cardNames() {
     html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
   } catch {
     return map;
+/*
+  scripts/build-content-updates.mjs
+  ---------------------------------
+  بيبني content-updates.json — تاب «جوه الدروس والتطبيقات» في الرئيسية.
+
+  لكل درس (lessons/<رقم>/index.html) وكل تطبيق (apps/<اسم>/index.html):
+    - آخر تعديل: التاريخ والساعة بتوقيت القاهرة، من تاريخ git الحقيقي للمسار نفسه
+    - سطر واحد: عنوان الكوميت اللي عدّل المسار ده (يعني «اتعمل فيه إيه»)
+    - لو آخر كوميت كان تعديل على الموقع كله (لمس ٥ صفحات محتوى أو أكتر)
+      بيتعلّم كده، عشان يبان إن ده مش تعديل خاص بالصفحة لوحدها
+    - عدد التعديلات على المسار
+
+  مفيش تاريخ ولا كلام مكتوب بإيد — كله من git. عشان كده الملف ده بيتولّد،
+  ومحدش بيعدّله. اللي عايز يغيّر السطر اللي بيظهر: يكتب عنوان كوميت واضح بالعربي.
+
+  التشغيل:  node scripts/build-content-updates.mjs
+  في GitHub Actions بيشتغل لوحده على كل push (شوف .github/workflows/content-updates.yml)،
+  وبعده node scripts/check-content-updates.mjs بيتأكد إن مفيش درس ولا تطبيق ناقص
+  وإن البيانات مش أقدم من المحتوى اللي بتوصفه.
+*/
+
+import fs from 'node:fs';
+import path from 'node:path';
+import { execSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const OUT = path.join(ROOT, 'content-updates.json');
+const WINDOW = 400; // آخر كام كوميت نقرأهم عشان نلاقي آخر تعديل خاص بكل صفحة
+const WIDE_MIN = 5; // كوميت لمس كام صفحة محتوى يبقى «تعديل على الموقع كله»
+
+// لوحة الرئيسية هي مصدر الأسماء العربية — نفس اللي بيتعرض في الكروت
+const strip = (s) =>
+  String(s || '')
+    .replace(/<[^>]+>/g, '')
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#x27;|&#39;/g, "'")
+    .replace(/&nbsp;/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+function git(args) {
+  try {
+    return execSync(`git ${args}`, { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+  } catch {
+    return '';
+  }
+}
+
+// ---------------------------------------------------------------- الأسماء
+
+function cardNames() {
+  const map = new Map();
+  let html = '';
+  try {
+    html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  } catch {
+    return map;
   }
   const re = /<a class="card item" href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g;
   let m;
@@ -153,6 +214,31 @@ function touchedPaths(files, paths) {
   return hit;
 }
 
+// كوميت «جوه الدرس» = كل الملفات اللي اتغيرت فيه جوه مجلد الدرس نفسه بس
+function isOwnCommit(files, p) {
+  if (!files.length) return false;
+  return files.every((f) => f === `${p}/index.html` || f.startsWith(`${p}/`));
+}
+
+// كوميت «محتوى» = كل الملفات اللي اتغيرت صفحات دروس/تطبيقات بس —
+// مش الصفحة الرئيسية ولا sw.js ولا السكربتات ولا الخطوط ولا الـ workflows
+function isContentCommit(files) {
+  if (!files.length) return false;
+  return files.every((f) => /^(lessons|apps)\/[^/]+\//.test(f));
+}
+
+const ARD = '٠١٢٣٤٥٦٧٨٩';
+const arN = (n) => String(n).replace(/[0-9]/g, (x) => ARD[+x]);
+const hasArabic = (s) => /[\u0600-\u06FF]/.test(String(s || ''));
+
+// عنوان الكوميت بالإنجليزي ما يتعرضش لوحده — بنكتب سطر عربي من عدد الملفات اللي اتغيرت
+function arabicLine(files, p) {
+  const n = files.filter((f) => f === `${p}/index.html` || f.startsWith(`${p}/`)).length || 1;
+  if (n === 1) return 'تعديل في ملف واحد جوه الصفحة';
+  if (n === 2) return 'تعديل في ملفين جوه الصفحة';
+  return `تعديل في ${arN(n)} ملفات جوه الصفحة`;
+}
+
 // ---------------------------------------------------------------- البناء
 
 const names = cardNames();
@@ -163,12 +249,20 @@ const commits = recentCommits();
 const items = [];
 for (const d of dirs) {
   const touching = [];
+  const own = [];
+  const content = [];
   for (const c of commits) {
     const hit = touchedPaths(c.files, paths);
-    if (hit.has(d.path)) touching.push({ ...c, pages: hit.size });
+    if (!hit.has(d.path)) continue;
+    const rec = { ...c, pages: hit.size };
+    touching.push(rec);
+    if (isOwnCommit(c.files, d.path)) own.push(rec);
+    if (isContentCommit(c.files)) content.push(rec);
   }
   if (!touching.length) continue; // لسه مفيش تاريخ — الفحص بيرصد الحالة دي
-  const last = touching[0];
+  // آخر تعديل جوه الدرس نفسه؛ ولو مفيش، آخر كوميت لمس المسار (وده تعديل على الموقع كله)
+  const scope = own.length ? 'own' : content.length ? 'content' : 'site';
+  const last = own.length ? own[0] : content.length ? content[0] : touching[0];
   const count = +(git(`rev-list --count HEAD -- "${d.path}"`).trim() || 0);
   const info = names.get(d.href) || {};
   const lp = cairo(new Date(last.when));
@@ -182,10 +276,12 @@ for (const d of dirs) {
     at: last.when,
     date: lp.date,
     time: lp.time,
-    line: cleanLine(last.msg),
+    line: hasArabic(cleanLine(last.msg)) ? cleanLine(last.msg) : arabicLine(last.files, d.path),
+    raw: cleanLine(last.msg),
+    scope,
     sha: last.sha.slice(0, 7),
     commits: count,
-    wide: last.pages >= WIDE_MIN,
+    wide: scope === 'site' && last.pages >= WIDE_MIN,
     touched: last.pages,
   });
 }
