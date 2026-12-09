@@ -1,65 +1,3 @@
-#!/usr/bin/env node
-/*
-  scripts/build-content-updates.mjs
-  ---------------------------------
-  بيبني content-updates.json — تاب «جوه الدروس والتطبيقات» في الرئيسية.
-
-  لكل درس (lessons/<رقم>/index.html) وكل تطبيق (apps/<اسم>/index.html):
-    - آخر تعديل: التاريخ والساعة بتوقيت القاهرة، من تاريخ git الحقيقي للمسار نفسه
-    - سطر واحد: عنوان الكوميت اللي عدّل المسار ده (يعني «اتعمل فيه إيه»)
-    - لو آخر كوميت كان تعديل على الموقع كله (لمس ٥ صفحات محتوى أو أكتر)
-      بيتعلّم كده، عشان يبان إن ده مش تعديل خاص بالصفحة لوحدها
-    - عدد التعديلات على المسار
-
-  مفيش تاريخ ولا كلام مكتوب بإيد — كله من git. عشان كده الملف ده بيتولّد،
-  ومحدش بيعدّله. اللي عايز يغيّر السطر اللي بيظهر: يكتب عنوان كوميت واضح بالعربي.
-
-  التشغيل:  node scripts/build-content-updates.mjs
-  في GitHub Actions بيشتغل لوحده على كل push (شوف .github/workflows/content-updates.yml)،
-  وبعده node scripts/check-content-updates.mjs بيتأكد إن مفيش درس ولا تطبيق ناقص
-  وإن البيانات مش أقدم من المحتوى اللي بتوصفه.
-*/
-
-import fs from 'node:fs';
-import path from 'node:path';
-import { execSync } from 'node:child_process';
-import { fileURLToPath } from 'node:url';
-
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const OUT = path.join(ROOT, 'content-updates.json');
-const WINDOW = 400; // آخر كام كوميت نقرأهم عشان نلاقي آخر تعديل خاص بكل صفحة
-const WIDE_MIN = 5; // كوميت لمس كام صفحة محتوى يبقى «تعديل على الموقع كله»
-
-// لوحة الرئيسية هي مصدر الأسماء العربية — نفس اللي بيتعرض في الكروت
-const strip = (s) =>
-  String(s || '')
-    .replace(/<[^>]+>/g, '')
-    .replace(/&amp;/g, '&')
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&quot;/g, '"')
-    .replace(/&#x27;|&#39;/g, "'")
-    .replace(/&nbsp;/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-
-function git(args) {
-  try {
-    return execSync(`git ${args}`, { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
-  } catch {
-    return '';
-  }
-}
-
-// ---------------------------------------------------------------- الأسماء
-
-function cardNames() {
-  const map = new Map();
-  let html = '';
-  try {
-    html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-  } catch {
-    return map;
 /*
   scripts/build-content-updates.mjs
   ---------------------------------
@@ -239,6 +177,18 @@ function arabicLine(files, p) {
   return `تعديل في ${arN(n)} ملفات جوه الصفحة`;
 }
 
+// اسم التطبيق من صفحته نفسها (عنوان <title> من غير «— ٢٨ دواء» في الآخر)،
+// مش من ليبل الكارت القديم على الرئيسية
+function appOwnName(dir) {
+  try {
+    const html = fs.readFileSync(path.join(ROOT, dir, 'index.html'), 'utf8');
+    const t = strip((html.match(/<title>([\s\S]*?)<\/title>/) || [])[1]);
+    return t.replace(/\s*[—–]\s*[^—–]*$/, '').trim();
+  } catch {
+    return '';
+  }
+}
+
 // ---------------------------------------------------------------- البناء
 
 const names = cardNames();
@@ -265,13 +215,14 @@ for (const d of dirs) {
   const last = own.length ? own[0] : content.length ? content[0] : touching[0];
   const count = +(git(`rev-list --count HEAD -- "${d.path}"`).trim() || 0);
   const info = names.get(d.href) || {};
+  const ownName = d.kind === 'app' ? appOwnName(d.path) : '';
   const lp = cairo(new Date(last.when));
 
   items.push({
     href: d.href,
     path: d.path,
     kind: d.kind,
-    name: info.name || d.path,
+    name: ownName || info.name || d.path,
     en: info.en || '',
     at: last.when,
     date: lp.date,
