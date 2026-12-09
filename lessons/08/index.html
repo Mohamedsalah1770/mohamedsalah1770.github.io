@@ -7302,7 +7302,8 @@ render();})();
 </script>
 <style>/*tbx-fit6*/
 #tab-tables td,#tab-tables th{padding-left:6px !important;padding-right:6px !important;overflow-wrap:break-word;word-break:normal;hyphens:none}
-</style><script id="fc-srs-js">
+</style>
+<script id="fc-srs-js">
 (function(){
   var KEY='fc_srs_v1|'+location.pathname;
   var INT=[0,1,3,7,16,35];
@@ -7320,6 +7321,11 @@ render();})();
         return {all:function(){return flashcardsData;}, deck:function(){return fcFiltered;}, setDeck:function(a){fcFiltered=a;},
                 idx:function(){return fcIndex;}, setIdx:function(i){fcIndex=i;}, render:function(){renderFlashcard();},
                 key:function(c){return String(c&&c.q||'');}};
+      }
+      if (typeof flashcardsData!=='undefined' && typeof renderFlashcard==='function' && typeof activeFlashcards!=='undefined'){
+        return {all:function(){return flashcardsData;}, deck:function(){return activeFlashcards;}, setDeck:function(a){activeFlashcards=a;},
+                idx:function(){return fcIndex;}, setIdx:function(i){fcIndex=i;}, render:function(){renderFlashcard();},
+                key:function(c){return String((c&&(c.id||c.q))||'');}};
       }
       if (typeof flashcardsMasterData!=='undefined' && typeof renderCurrentFlashcard==='function' && typeof fcDeck!=='undefined'){
         return {all:function(){return flashcardsMasterData;}, deck:function(){return fcDeck;}, setDeck:function(a){fcDeck=a;},
@@ -7345,7 +7351,7 @@ render();})();
   function buildBar(){
     if(document.getElementById('fcSrsBar')) return;
     var panel=document.getElementById('tab-flashcards'); if(!panel) return;
-    var anchor=panel.querySelector('.flashcard-stage')||panel.querySelector('.fc-studio')||panel.querySelector('#fcCard3D')||panel.querySelector('#fcActionBar')||panel.querySelector('.fc-bar');
+    var anchor=panel.querySelector('.flashcard-stage')||panel.querySelector('.fc-studio')||panel.querySelector('#fcCard3D')||panel.querySelector('#fcActionBar')||panel.querySelector('.fc-bar')||panel.querySelector('#fcCardEl');
     if(!anchor) return;
     var d=document.createElement('div'); d.id='fcSrsBar';
     d.innerHTML='<button type="button" class="btn-primary" id="fcSrsStart">ابدأ مراجعة النهاردة (<span id="fcSrsDueN">0</span>)</button>'
@@ -7388,7 +7394,7 @@ render();})();
     var card=a.deck()[a.idx()];
     var el=document.getElementById('fcSrsBadge');
     if(!el){
-      var face=document.getElementById('fcFrontFace')||document.querySelector('#tab-flashcards .flashcard-front')||document.querySelector('#tab-flashcards .fc-scene')||document.querySelector('#tab-flashcards .flashcard-face');
+      var face=document.getElementById('fcFrontFace')||document.querySelector('#tab-flashcards .flashcard-front')||document.querySelector('#tab-flashcards .fc-scene')||document.querySelector('#tab-flashcards .flashcard-face')||document.getElementById('fcFrontText');
       if(!face) return;
       el=document.createElement('span'); el.id='fcSrsBadge'; el.className='tag';
       el.style.cssText='border-color:var(--primary);color:var(--primary);display:inline-block;margin:0 0 8px';
