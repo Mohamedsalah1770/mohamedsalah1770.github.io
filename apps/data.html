@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>نسخة احتياطية — التطبيقات</title>
+<style>
+:root{--bg:#0b1220;--card:#111c2e;--tx:#e8eef7;--mut:#9fb0c6;--acc:#34d399;--bd:#22304a;--warn:#fbbf24;--danger:#f87171}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.7 system-ui,"Segoe UI",Tahoma,sans-serif;padding:20px}
+main{max-width:620px;margin:0 auto}
+h1{font-size:22px;margin:0 0 6px}
+p.sub{color:var(--mut);margin:0 0 20px;font-size:14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-bottom:14px}
+h2{font-size:16px;margin:0 0 10px}
+button{font:inherit;border-radius:10px;border:1px solid var(--bd);background:#1b2942;color:var(--tx);padding:10px 16px;cursor:pointer}
+button.p{background:var(--acc);color:#052e21;border-color:var(--acc);font-weight:700}
+button.d{border-color:var(--danger);color:var(--danger)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.k{font-family:ui-monospace,monospace;font-size:13px;color:var(--mut);direction:ltr;text-align:left}
+.note{color:var(--warn);font-size:13px;margin-top:10px}
+#msg{font-size:14px;margin-top:10px;min-height:1.4em}
+#list{margin:10px 0 0;padding:0;list-style:none;font-size:13px}
+#list li{padding:3px 0;border-bottom:1px solid var(--bd)}
+</style>
+</head>
+<body>
+<main>
+  <h1>نسخة احتياطية للتطبيقات</h1>
+  <p class="sub">التقدم والإعدادات المشتركة بين التطبيقات التلاتة. بيانات المرضى مش داخلة هنا خالص.</p>
+
+  <div class="card">
+    <h2>تصدير</h2>
+    <p class="sub">بينزّل ملف JSON فيه كل اللي اتسجل في التطبيقات على الجهاز ده.</p>
+    <div class="row"><button class="p" id="exp">تنزيل الملف</button><span class="k" id="expinfo"></span></div>
+  </div>
+
+  <div class="card">
+    <h2>استيراد</h2>
+    <p class="sub">اختار ملف النسخة. هتشوف اللي جواه قبل ما يتكتب، وفيه نسخة أمان بتتاخد تلقائي.</p>
+    <div class="row"><input type="file" id="file" accept="application/json,.json"></div>
+    <ul id="list"></ul>
+    <div class="row" id="acts" style="display:none">
+      <button class="p" id="doMerge">ضيف اللي مش موجود</button>
+      <button class="d" id="doReplace">استبدل الكل</button>
+    </div>
+    <div id="msg"></div>
+  </div>
+</main>
+<script src="/sync.js"></script>
+<script>
+var picked = null;
+var msg = document.getElementById('msg');
+function say(t){ msg.textContent = t; }
+document.getElementById('exp').onclick = function(){
+  var name = MH.exportFile();
+  document.getElementById('expinfo').textContent = name;
+  say('اتنزل الملف.');
+};
+document.getElementById('file').onchange = function(e){
+  var f = e.target.files[0]; if (!f) return;
+  var r = new FileReader();
+  r.onload = function(){
+    try { picked = JSON.parse(r.result); } catch (err) { say('الملف مش JSON صالح.'); return; }
+    var p = MH.preview(picked);
+    if (!p.ok) { say(p.reason); document.getElementById('acts').style.display='none'; return; }
+    var ul = document.getElementById('list'); ul.innerHTML = '';
+    p.keys.forEach(function(k){ var li = document.createElement('li'); li.innerHTML = '<span class="k">'+k+'</span>'; ul.appendChild(li); });
+    document.getElementById('acts').style.display = 'flex';
+    say('الملف فيه ' + p.count + ' مفتاح · اتصدّر ' + (p.exported_at || 'مش معروف'));
+  };
+  r.readAsText(f);
+};
+document.getElementById('doMerge').onclick = function(){ if(!picked) return; var r = MH.importObject(picked,'merge'); say('اتضاف ' + r.written + ' مفتاح. أعد تحميل التطبيقات.'); };
+document.getElementById('doReplace').onclick = function(){ if(!picked) return; if(!confirm('هيستبدل كل اللي على الجهاز باللي في الملف. متأكد؟')) return; var r = MH.importObject(picked,'replace'); say('اتستبدل ' + r.written + ' مفتاح. أعد تحميل التطبيقات.'); };
+</script>
+</body>
+</html>
