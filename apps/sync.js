@@ -13,6 +13,11 @@
   ]);
   var EXPORT_PREFIX = ['dxw:'];
   var NEVER = /^(patient|patients|scales|visit|visits)/i;
+  /* الملاحظات الحرة (تظليل/كتابة حرة في تطبيق AD) محلية افتراضيًا،
+     ومابتطلعش على السحابة غير لما المستخدم يفعّلها بنفسه */
+  var NOTES_KEY = 'ad_hl_v1', NOTES_FLAG = 'mh:notes';
+  function notesOn() { try { return localStorage.getItem(NOTES_FLAG) === '1'; } catch (e) { return false; } }
+  function shared(k) { return SYNCED.indexOf(k) >= 0 || (k === NOTES_KEY && notesOn()); }
 
   function read() {
     try { return JSON.parse(localStorage.getItem(MIRROR) || '{}') || {}; } catch (e) { return {}; }
@@ -69,7 +74,10 @@
     Storage.prototype.setItem = function (k, v) {
       if (this === window.localStorage && ANXIETY && k === K_OLD) k = K_NEW;
       protoSet.call(this, k, v);
-      if (this === window.localStorage && SYNCED.indexOf(k) >= 0) publish(k, v);
+      if (this === window.localStorage && shared(k)) {
+        publish(k, v);
+        try { window.dispatchEvent(new CustomEvent('mh:local', { detail: { key: k } })); } catch (e) {}
+      }
     };
     Storage.prototype.setItem.__mhPatched = true;
   }
@@ -97,6 +105,17 @@
 
   window.MH = {
     version: 1,
+    notesShared: notesOn,
+    setNotesShared: function (on) {
+      try {
+        if (on) localStorage.setItem(NOTES_FLAG, '1'); else localStorage.removeItem(NOTES_FLAG);
+      } catch (e) {}
+      if (on) {
+        var v = localStorage.getItem(NOTES_KEY);
+        if (v != null) { publish(NOTES_KEY, v); try { window.dispatchEvent(new CustomEvent('mh:local', { detail: { key: NOTES_KEY } })); } catch (e) {} }
+      }
+      return notesOn();
+    },
     keys: SYNCED.slice(),
     refresh: pull,
     exportObject: function () {
@@ -140,5 +159,31 @@
     }
   };
 
+  /* the cloud layer applies remote values through this, then the apps re-read */
+  window.MH_APPLY = function (key, val, t) {
+    if (!allowed(key)) return false;
+    var m = read();
+    if (m[key] && m[key].t && m[key].t >= t) return false;
+    m[key] = { v: val == null ? null : String(val), t: t || Date.now() };
+    write(m);
+    applied[key] = m[key].t;
+    if (val == null) localStorage.removeItem(key); else protoSet.call(localStorage, key, String(val));
+    return true;
+  };
+  window.MH_STATE = function () {
+    var m = read(), out = {};
+    Object.keys(m).forEach(function (k) { if (allowed(k) && (SYNCED.indexOf(k) >= 0 || k === NOTES_KEY)) out[k] = m[k]; });
+    return out;
+  };
+
   seed(); pull();
+  /* السحابة بتتحمّل لوحدها من sync.js، فمش محتاجة تعديل في التطبيقات */
+  (function () {
+    if (window.__mhCloudTag) return;
+    window.__mhCloudTag = true;
+    var s = document.createElement('script');
+    s.src = '/apps/cloud.js';
+    s.async = true;
+    (document.head || document.documentElement).appendChild(s);
+  })();
 })();
