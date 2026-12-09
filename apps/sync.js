@@ -58,18 +58,42 @@
 
   window.addEventListener('storage', function (e) { if (e.key === MIRROR) pull(); });
 
+  var ANXIETY = location.pathname.indexOf('/apps/anxiety/') === 0;
+  var K_OLD = 'eg-antipsych-qb-v1', K_NEW = 'eg-anxiety-qb-v1';
+
   /* keep writes made by this app's own code in the mirror.
      Patch the prototype, never the localStorage object itself: assigning
      localStorage.setItem would store a real key called "setItem". */
   var protoSet = Storage.prototype.setItem;
   if (!protoSet.__mhPatched) {
     Storage.prototype.setItem = function (k, v) {
+      if (this === window.localStorage && ANXIETY && k === K_OLD) k = K_NEW;
       protoSet.call(this, k, v);
       if (this === window.localStorage && SYNCED.indexOf(k) >= 0) publish(k, v);
     };
     Storage.prototype.setItem.__mhPatched = true;
   }
   var rawSet = function (k, v) { protoSet.call(localStorage, k, v); };
+
+  /* The anxiety app used to write its quiz progress into the antipsychotics
+     app's key (eg-antipsych-qb-v1), so one overwrote the other. On the anxiety
+     app we redirect that key to its own, and migrate the old value once. */
+  if (ANXIETY) {
+    var protoGet = Storage.prototype.getItem;
+    if (!protoGet.__mhGet) {
+      Storage.prototype.getItem = function (k) {
+        if (this === window.localStorage && k === K_OLD) k = K_NEW;
+        return protoGet.call(this, k);
+      };
+      Storage.prototype.getItem.__mhGet = true;
+    }
+    try {
+      if (protoGet.call(localStorage, K_NEW) == null) {
+        var prev = protoGet.call(localStorage, K_OLD);
+        if (prev != null) protoSet.call(localStorage, K_NEW, prev);
+      }
+    } catch (e) {}
+  }
 
   window.MH = {
     version: 1,
