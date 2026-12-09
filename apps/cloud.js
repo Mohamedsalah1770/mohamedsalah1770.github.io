@@ -96,7 +96,9 @@
         if (apply(k, e.v == null ? null : e.v, e.t)) n++;
       });
       st.state = 'on'; st.msg = n ? 'اتزامن ' + n + ' مفتاح' : 'متزامن'; emit();
-      pushLocal(true);   /* اللي على الجهاز ده ولسه مش مرفوع */
+      /* لو اللقطة جاية من كتابتنا إحنا، مانرفعش تاني (كان بيعمل لوب كتابة مالوش آخر) */
+      if (snap.metadata && snap.metadata.hasPendingWrites) return;
+      pushNewer(data);   /* بس المفاتيح اللي على الجهاز ده أحدث من السحابة */
     }, function (err) {
       st.state = 'error';
       st.msg = 'مش قادر أوصل: ' + (err && err.code ? err.code : 'خطأ');
@@ -120,6 +122,18 @@
     if (!any) return;
     var payload = { data: batch, updatedAt: Date.now(), by: st.uid };
     api.setDoc(api.ref(st.code), payload, { merge: true }).catch(function (err) {
+      st.msg = 'الرفع اتأجل: ' + (err && err.code ? err.code : 'خطأ'); emit();
+    });
+  }
+  function pushNewer(remote) {
+    if (!api || !st.code || !st.uid) return;
+    var loc = local(), batch = {}, any = false;
+    Object.keys(loc).forEach(function (k) {
+      var e = loc[k] || {}, r = remote && remote[k];
+      if (!r || (e.t || 0) > (r.t || 0)) { batch[k] = { v: e.v == null ? null : e.v, t: e.t || Date.now() }; any = true; }
+    });
+    if (!any) return;
+    api.setDoc(api.ref(st.code), { data: batch, updatedAt: Date.now(), by: st.uid }, { merge: true }).catch(function (err) {
       st.msg = 'الرفع اتأجل: ' + (err && err.code ? err.code : 'خطأ'); emit();
     });
   }

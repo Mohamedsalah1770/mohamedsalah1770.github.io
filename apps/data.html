@@ -91,7 +91,7 @@ document.getElementById('file').onchange = function(e){
     var p = MH.preview(picked);
     if (!p.ok) { say(p.reason); document.getElementById('acts').style.display='none'; return; }
     var ul = document.getElementById('list'); ul.innerHTML = '';
-    p.keys.forEach(function(k){ var li = document.createElement('li'); li.innerHTML = '<span class="k">'+k+'</span>'; ul.appendChild(li); });
+    p.keys.forEach(function(k){ var li = document.createElement('li'); var sp = document.createElement('span'); sp.className = 'k'; sp.textContent = k; li.appendChild(sp); ul.appendChild(li); });
     document.getElementById('acts').style.display = 'flex';
     say('الملف فيه ' + p.count + ' مفتاح · اتصدّر ' + (p.exported_at || 'مش معروف'));
   };
