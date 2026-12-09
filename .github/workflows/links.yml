@@ -1,0 +1,44 @@
+name: links
+
+# بيولّد links/links.json من الريبو نفسه على كل push، عشان أي درس أو تطبيق جديد
+# يظهر في تاب «اللينكات» لوحده من غير ما حد يعدّل لستة بإيده.
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'links/links.json'   # الـ commit بتاع التوليد نفسه ما يشغّلش الشغلانة تاني
+
+permissions:
+  contents: write
+
+concurrency:
+  group: links
+  cancel-in-progress: true
+
+jobs:
+  regen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0        # محتاجين التاريخ كامل عشان الشارات وقسم «اللي اتغير»
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Regenerate links/links.json
+        run: node links/build.mjs
+
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- links/links.json; then
+            echo "links.json up to date"
+            exit 0
+          fi
+          git config user.name "links-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add links/links.json
+          git commit -m "links: regenerate (auto)"
+          git push
