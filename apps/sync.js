@@ -1,0 +1,120 @@
+/* MH shared sync — same-origin store for the three apps.
+   No server, no accounts. Patient/scales keys are never read, written or exported. */
+(function () {
+  var MIRROR = 'mh:v1';
+  var BACKUP = 'mh:v1:backup';
+  /* live cross-app: settings + the بنود picks. Same value in every app. */
+  var SYNCED = ['app_theme_v1', 'app_mode_v1', 'egpick_v1', 'crit-pick-v1'];
+  /* per-app progress: never shared live (different content), but it does travel
+     in the backup file so a new device keeps it. */
+  var EXPORT_KEYS = SYNCED.concat([
+    'egdx_v1', 'eg-psy-flash-v1', 'eg-antipsych-flash-v1', 'eg-app3-flash-v1',
+    'eg-antidep-qb-v1', 'eg-antipsych-qb-v1', 'eg-anxiety-qb-v1'
+  ]);
+  var EXPORT_PREFIX = ['dxw:'];
+  var NEVER = /^(patient|patients|scales|visit|visits)/i;
+
+  function read() {
+    try { return JSON.parse(localStorage.getItem(MIRROR) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function write(o) {
+    try { localStorage.setItem(MIRROR, JSON.stringify(o)); return true; } catch (e) { return false; }
+  }
+  function allowed(k) { return !NEVER.test(k); }
+
+  /* publish a local key into the mirror */
+  function publish(k, val) {
+    if (!allowed(k)) return;
+    var m = read();
+    m[k] = { v: val == null ? null : String(val), t: Date.now() };
+    write(m);
+  }
+
+  /* adopt mirror values that are newer than what this page already applied */
+  var applied = {};
+  function pull() {
+    var m = read(), changed = [];
+    SYNCED.forEach(function (k) {
+      if (!allowed(k)) return;
+      var e = m[k];
+      if (!e || e.v == null) return;
+      if (applied[k] === e.t) return;
+      applied[k] = e.t;
+      if (localStorage.getItem(k) !== e.v) { localStorage.setItem(k, e.v); changed.push(k); }
+    });
+    return changed;
+  }
+
+  /* seed the mirror from whatever this app already has stored */
+  function seed() {
+    var m = read(), dirty = false;
+    SYNCED.forEach(function (k) {
+      if (!allowed(k)) return;
+      var v = localStorage.getItem(k);
+      if (v != null && !m[k]) { m[k] = { v: v, t: Date.now() }; dirty = true; }
+    });
+    if (dirty) write(m);
+  }
+
+  window.addEventListener('storage', function (e) { if (e.key === MIRROR) pull(); });
+
+  /* keep writes made by this app's own code in the mirror.
+     Patch the prototype, never the localStorage object itself: assigning
+     localStorage.setItem would store a real key called "setItem". */
+  var protoSet = Storage.prototype.setItem;
+  if (!protoSet.__mhPatched) {
+    Storage.prototype.setItem = function (k, v) {
+      protoSet.call(this, k, v);
+      if (this === window.localStorage && SYNCED.indexOf(k) >= 0) publish(k, v);
+    };
+    Storage.prototype.setItem.__mhPatched = true;
+  }
+  var rawSet = function (k, v) { protoSet.call(localStorage, k, v); };
+
+  window.MH = {
+    version: 1,
+    keys: SYNCED.slice(),
+    refresh: pull,
+    exportObject: function () {
+      var out = { app: 'salah-psych', schema: 1, exported_at: new Date().toISOString(), data: {} };
+      var m = read();
+      var all = EXPORT_KEYS.concat(Object.keys(m));
+      for (var i = 0; i < localStorage.length; i++) {
+        var lk = localStorage.key(i);
+        if (EXPORT_PREFIX.some(function (p) { return lk.indexOf(p) === 0; })) all.push(lk);
+      }
+      all.forEach(function (k) {
+        if (!allowed(k)) return;
+        var v = localStorage.getItem(k);
+        if (v == null && m[k]) v = m[k].v;
+        if (v != null && !(k in out.data)) out.data[k] = v;
+      });
+      return out;
+    },
+    exportFile: function () {
+      var o = this.exportObject();
+      var d = new Date(), name = 'salah-psych-' + d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0') + '.json';
+      var b = new Blob([JSON.stringify(o, null, 2)], { type: 'application/json' });
+      var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; a.click();
+      return name;
+    },
+    preview: function (obj) {
+      if (!obj || obj.schema !== 1 || !obj.data) return { ok: false, reason: 'مش ملف نسخة احتياطية من التطبيقات' };
+      var keys = Object.keys(obj.data).filter(allowed);
+      return { ok: true, count: keys.length, keys: keys, exported_at: obj.exported_at || '' };
+    },
+    importObject: function (obj, mode) {
+      var p = this.preview(obj);
+      if (!p.ok) return p;
+      var bk = {};
+      Object.keys(obj.data).forEach(function (k) {
+        if (!allowed(k)) return;
+        if (mode === 'replace' || localStorage.getItem(k) == null) { bk[k] = localStorage.getItem(k); localStorage.setItem(k, obj.data[k]); }
+      });
+      rawSet(BACKUP, JSON.stringify({ at: Date.now(), keys: bk }));
+      return { ok: true, written: p.count, mode: mode || 'merge' };
+    }
+  };
+
+  seed(); pull();
+})();
