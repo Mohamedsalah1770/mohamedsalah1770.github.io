@@ -9,9 +9,11 @@ on:
     branches: [main]
     paths-ignore:
       - 'content-updates.json'   # الـ commit بتاع التوليد نفسه ما يشغّلش الشغلانة تاني
+      - 'reports/live.json'      # نفس الكلام — شريط «دلوقتي» بيتولّد هنا برضه
 
 permissions:
   contents: write
+  actions: read                # شريط «دلوقتي» بيقرا آخر الشغلانات اللي اشتغلت
 
 concurrency:
   group: content-updates
@@ -35,15 +37,21 @@ jobs:
       - name: Check every lesson and app has an entry and the data is not older than the content
         run: node scripts/check-content-updates.mjs
 
+      # شريط «دلوقتي» — الكوميتات والعدّادات وآخر نشر وآخر نسخة، من git وActions API
+      - name: Regenerate reports/live.json
+        run: node scripts/build-live.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
       - name: Commit if changed
         run: |
-          if git diff --quiet -- content-updates.json; then
-            echo "content-updates.json up to date"
+          if git diff --quiet -- content-updates.json reports/live.json; then
+            echo "content-updates.json و reports/live.json محدَّثين"
             exit 0
           fi
           git config user.name "content-updates-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add content-updates.json
+          git add content-updates.json reports/live.json
           git commit -m "content-updates: regenerate (auto)"
           # ممكن يكون فيه workflow تاني بيـ push في نفس اللحظة — بنجرّب تاني بدل ما الشغلانة تفشل
           for i in 1 2 3; do
