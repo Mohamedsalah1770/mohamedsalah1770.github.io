@@ -4,10 +4,11 @@
   var MIRROR = 'mh:v1';
   var BACKUP = 'mh:v1:backup';
   /* live cross-app: settings + the بنود picks. Same value in every app. */
-  var SYNCED = ['app_theme_v1', 'app_mode_v1', 'egpick_v1', 'crit-pick-v1'];
+  var SYNCED = ['app_mode_v1', 'egpick_v1', 'crit-pick-v1', 'ad_size'];
   /* per-app progress: never shared live (different content), but it does travel
      in the backup file so a new device keeps it. */
   var EXPORT_KEYS = SYNCED.concat([
+    'app_theme_v1:ad', 'app_theme_v1:antipsychotics', 'app_theme_v1:anxiety',
     'egdx_v1', 'eg-psy-flash-v1', 'eg-antipsych-flash-v1', 'eg-app3-flash-v1',
     'eg-antidep-qb-v1', 'eg-antipsych-qb-v1', 'eg-anxiety-qb-v1'
   ]);
@@ -63,6 +64,18 @@
 
   window.addEventListener('storage', function (e) { if (e.key === MIRROR) pull(); });
 
+  /* الثيم لكل تطبيق لوحده: نفس مفتاح التطبيقات بيتحوّل لمفتاح خاص بكل تطبيق */
+  var APP = location.pathname.indexOf('/apps/ad/') === 0 ? 'ad'
+    : location.pathname.indexOf('/apps/anxiety/') === 0 ? 'anxiety'
+    : location.pathname.indexOf('/apps/antipsychotics/') === 0 ? 'antipsychotics' : '';
+  var THEME_KEY = 'app_theme_v1';
+  function themeKey() { return THEME_KEY + ':' + (APP || 'other'); }
+  function mapKey(k) {
+    if (k === THEME_KEY) return themeKey();
+    if (APP === 'ad' && k === 'ad_mode') return 'app_mode_v1'; /* الوضع فاتح/غامق مشترك */
+    return k;
+  }
+
   var ANXIETY = location.pathname.indexOf('/apps/anxiety/') === 0;
   var K_OLD = 'eg-antipsych-qb-v1', K_NEW = 'eg-anxiety-qb-v1';
 
@@ -72,6 +85,7 @@
   var protoSet = Storage.prototype.setItem;
   if (!protoSet.__mhPatched) {
     Storage.prototype.setItem = function (k, v) {
+      if (this === window.localStorage) k = mapKey(k);
       if (this === window.localStorage && ANXIETY && k === K_OLD) k = K_NEW;
       protoSet.call(this, k, v);
       if (this === window.localStorage && shared(k)) {
@@ -86,11 +100,26 @@
   /* The anxiety app used to write its quiz progress into the antipsychotics
      app's key (eg-antipsych-qb-v1), so one overwrote the other. On the anxiety
      app we redirect that key to its own, and migrate the old value once. */
+  var protoGet = Storage.prototype.getItem;
+  if (!protoGet.__mhMap) {
+    Storage.prototype.getItem = function (k) {
+      if (this === window.localStorage) k = mapKey(k);
+      return protoGet.call(this, k);
+    };
+    Storage.prototype.getItem.__mhMap = true;
+  }
+  /* ترحيل مرة واحدة: الثيم القديم المشترك يتنسخ لمفتاح التطبيق */
+  try {
+    if (protoGet.call(localStorage, themeKey()) == null) {
+      var oldTheme = protoGet.call(localStorage, THEME_KEY);
+      if (oldTheme != null) protoSet.call(localStorage, themeKey(), oldTheme);
+    }
+  } catch (e) {}
+
   if (ANXIETY) {
-    var protoGet = Storage.prototype.getItem;
     if (!protoGet.__mhGet) {
       Storage.prototype.getItem = function (k) {
-        if (this === window.localStorage && k === K_OLD) k = K_NEW;
+        if (this === window.localStorage) { k = mapKey(k); if (k === K_OLD) k = K_NEW; }
         return protoGet.call(this, k);
       };
       Storage.prototype.getItem.__mhGet = true;
@@ -161,7 +190,7 @@
 
   /* the cloud layer applies remote values through this, then the apps re-read */
   window.MH_APPLY = function (key, val, t) {
-    if (!allowed(key)) return false;
+    if (!allowed(key) || !shared(key)) return false;
     var m = read();
     if (m[key] && m[key].t && m[key].t >= t) return false;
     m[key] = { v: val == null ? null : String(val), t: t || Date.now() };
