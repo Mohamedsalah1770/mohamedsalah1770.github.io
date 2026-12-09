@@ -216,3 +216,37 @@
     (document.head || document.documentElement).appendChild(s);
   })();
 })();
+
+/* رجوع للرئيسية: شريط ثابت فوق كل صفحة تطبيق أو نسخة احتياطية (بند ١٥) */
+(function () {
+  if (location.pathname === '/' || location.pathname === '/index.html') return;
+  function add() {
+    if (document.getElementById('home-back')) return;
+    var a = document.createElement('a');
+    a.id = 'home-back';
+    a.href = '/';
+    a.textContent = '\u2192 رجوع للرئيسية';
+    a.setAttribute('aria-label', 'رجوع للصفحة الرئيسية');
+    a.style.cssText = 'position:fixed;top:10px;inset-inline-start:12px;z-index:9999;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px;border-radius:999px;background:rgba(13,23,39,.92);color:#e8eff9;border:1px solid #24405f;font:600 14px/1.2 Cairo,system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.35);backdrop-filter:blur(6px)';
+    document.body.appendChild(a);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', add); else add();
+})();
+
+/* بند ٥٠: شرايط الفلاتر والتبويبات تتسكرول أفقي بدل ما تطلع برّه الشاشة */
+(function () {
+  var css = '.chip-scroll-fix{overflow-x:auto!important;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:thin;max-width:100%}';
+  function add() {
+    var st = document.createElement('style'); st.id = 'chip-scroll-fix'; st.textContent = css;
+    document.head.appendChild(st);
+    var seen = [];
+    var chips = document.querySelectorAll('[class*="chip"],[class*="tab"]');
+    for (var i = 0; i < chips.length; i++) {
+      var el = chips[i], p = el.parentElement;
+      if (!p || seen.indexOf(p) > -1) continue;
+      if (p.scrollWidth > p.clientWidth + 2) { p.classList.add('chip-scroll-fix'); seen.push(p); }
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', add); else add();
+  window.addEventListener('load', add);
+})();
