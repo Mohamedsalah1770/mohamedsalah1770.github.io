@@ -1381,10 +1381,133 @@ table.dxw-table tr:last-child td { border-bottom: 0; }
 table{max-width:100%!important}
 th,td{overflow-wrap:break-word}
 </style>
-<link rel="manifest" href="/lessons/08/manifest.webmanifest">
-<meta name="theme-color" content="#f0f7ff">
-<link rel="apple-touch-icon" href="/lessons/08/icons/icon-180.png">
-<script>(function(){if(!("serviceWorker" in navigator))return;addEventListener("load",function(){navigator.serviceWorker.register("/lessons/08/sw.js",{scope:"/lessons/08/"}).then(function(r){try{r.update();}catch(e){}}).catch(function(){});});})();</script>
+<style id="review-table-css">
+/* تاب جدول المراجعة: خمس خانات لكل جملة — محتوى ظاهر، مفيش JS */
+.rev-note{margin:0 0 12px;font-size:.82rem;line-height:1.8;color:var(--text-secondary, #7a736a)}
+.rev-row{border-top:1px solid var(--border-color, #e3ded5);padding:14px 0}
+.rev-row:first-of-type{border-top:0}
+.rev-no{margin:0 0 4px;font-size:.72rem;font-weight:800;color:var(--text-secondary, #7a736a)}
+.rev-k{margin:10px 0 2px;font-size:.72rem;font-weight:800;color:var(--text-secondary, #7a736a)}
+.rev-v{margin:0;font-size:.9rem;line-height:1.9;color:var(--text-primary, #2b2622)}
+.rev-old{color:var(--text-secondary, #7a736a)}
+.rev-cite{direction:ltr;text-align:left;font-size:.76rem;line-height:1.8;word-break:break-word;color:var(--text-secondary, #7a736a)}
+.rev-cite a{color:inherit}
+.rev-srcnote{margin:2px 0 0;font-size:.76rem;line-height:1.8;color:var(--text-secondary, #7a736a)}
+.rev-chg{font-size:.84rem;color:var(--text-secondary, #7a736a)}
+.rev-pill{display:inline-block;font-size:.6rem;font-weight:800;line-height:1.7;
+  padding:0 .42rem;margin-inline-start:.3rem;border:1px solid transparent;border-radius:999px;
+  white-space:nowrap;vertical-align:middle;letter-spacing:0;font-family:inherit;font-style:normal}
+.rev-pill--hyp{color:#7a4a05;background:#fbe8c6;border-color:#e2bd7c}
+.rev-pill--dispute{color:#7d1f2e;background:#fadade;border-color:#e0a4ad}
+.rev-pill--std{color:var(--primary);background:var(--primary-soft);border-color:transparent}
+.rev-pill--single{color:var(--warn);background:var(--warn-soft);border-color:transparent}
+.rev-pill--clin{color:var(--text-secondary);background:var(--bg-elevated);border-color:transparent}
+</style>
+<style id="figs-tab-css">
+/* ===== تاب الرسومات: SVG مرسومة بالكود، نفس ثيم الملف، مفيش صور خارجية ===== */
+#tab-figs .figcard{margin-bottom:16px}
+#tab-figs .fig-h{font-size:1rem !important}
+.fg-svg{display:block;width:100%;max-width:100%;height:auto;margin:6px auto 6px;direction:rtl}
+.fg-svg text{font-family:inherit;dominant-baseline:middle}
+.fg-box{fill:var(--bg-elevated);stroke:var(--border-color);stroke-width:1.2}
+.fg-box-root{fill:var(--bg-elevated);stroke:var(--border-strong);stroke-width:1.6}
+.fg-box-node{fill:var(--bg-elevated);stroke:var(--border-strong);stroke-width:1.4}
+.fg-t{fill:var(--text-primary);font-size:12.5px;font-weight:800;text-anchor:middle}
+.fg-t2{fill:var(--text-secondary);font-size:11px;font-weight:600;text-anchor:middle}
+.fg-t3{fill:var(--text-muted);font-size:10.5px;font-weight:700;text-anchor:middle;letter-spacing:.4px;direction:ltr}
+.fg-ttl{fill:var(--text-primary);font-size:14px;font-weight:800;text-anchor:middle}
+.fg-sub{fill:var(--text-secondary);font-size:11.5px;font-weight:600;text-anchor:middle}
+.fg-name{fill:var(--text-primary);font-size:13px;font-weight:800;text-anchor:start}
+.fg-crit{fill:var(--text-secondary);font-size:11.5px;font-weight:600;text-anchor:start}
+.fg-en{fill:var(--text-muted);font-size:10.5px;font-weight:700;text-anchor:start;letter-spacing:.4px;direction:ltr}
+.fg-num{fill:var(--primary);font-weight:900}
+.fg-arrow{fill:none;stroke:var(--primary);stroke-width:1.7;stroke-linecap:round}
+.fg-arrow-d{fill:none;stroke:var(--accent);stroke-width:1.7;stroke-dasharray:5 4;stroke-linecap:round}
+.fg-guide{fill:none;stroke:var(--border-strong);stroke-width:1.1;stroke-dasharray:3 6;opacity:.45}
+.fg-trunk{fill:none;stroke:var(--border-strong);stroke-width:1.4}
+.fg-joint{fill:var(--border-strong)}
+.fg-arhead{fill:var(--primary)}
+.fg-arhead-d{fill:var(--accent)}
+</style>
+<style id="figs-tab-css">
+/* ===== تاب الألجوريزم: خريطة قرار + تكبير + كروت مصادر ===== */
+.alg-zoom{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 0 10px}
+.alg-zbtn{font:inherit;font-size:15px;font-weight:800;min-height:44px;min-width:44px;padding:6px 14px;
+  border-radius:999px;border:1px solid var(--border-color);background:var(--bg-elevated);
+  color:var(--text-primary);cursor:pointer;line-height:1}
+.alg-zbtn:active{transform:scale(.96)}
+.alg-zlvl{font-size:12.5px;font-weight:800;color:var(--text-muted);letter-spacing:.3px}
+#tab-alg .figcard{padding:10px}
+:root{--term-bg:var(--primary-soft);--term-fg:var(--primary);--abbr-bg:var(--accent-soft);--abbr-fg:var(--accent)}
+.tag-abbr{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.72rem;font-weight:800;white-space:nowrap;direction:ltr;unicode-bidi:isolate;background:var(--abbr-bg,var(--accent-soft));color:var(--abbr-fg,var(--accent));vertical-align:middle}
+.tag-term{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.75rem;font-weight:800;white-space:nowrap;direction:ltr;unicode-bidi:isolate;background:var(--term-bg,var(--primary-soft));color:var(--term-fg,var(--primary));vertical-align:middle}
+.alg-stage{overflow:auto;overflow-y:hidden;background:var(--bg-main);border:1px solid var(--border-color);
+  border-radius:12px;padding:4px;-webkit-overflow-scrolling:touch}
+.alg-svg{display:block;margin:0 auto;transition:width .16s ease}
+.alg-svg text{font-family:inherit;dominant-baseline:middle}
+.fg-r{direction:rtl}
+#algSvg text.fg-r{text-anchor:start}
+#algSvg text.fg-ttl{font-size:15px}
+#algSvg text.fg-t2{font-size:11.5px}
+#algSvg .fg-ltr{direction:ltr;unicode-bidi:isolate}
+.fg-src{fill:var(--text-muted);font-size:10.5px;font-weight:700;text-anchor:start;direction:ltr;letter-spacing:.2px}
+.fg-cond{fill:var(--accent);font-size:12px;font-weight:800;text-anchor:start;direction:rtl}
+.alg-cards{display:grid;gap:12px;margin-top:4px}
+.alg-card{background:var(--bg-surface);border:1px solid var(--border-color);border-radius:var(--radius-md);padding:14px}
+.alg-card-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 8px;padding:0 0 8px;
+  border-bottom:1px solid var(--border-color)}
+.alg-num{width:26px;height:26px;border-radius:50%;background:var(--primary);color:#fff;
+  display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex:0 0 auto}
+.alg-card-t{flex:1 1 auto;min-width:0;font-weight:800;font-size:1rem;color:var(--text-primary);line-height:1.6}
+.alg-src{font-size:.68rem;font-weight:800;color:var(--accent);background:var(--accent-soft);
+  border:1px solid var(--accent);border-radius:999px;padding:2px 9px;white-space:nowrap;direction:ltr;line-height:1.7}
+.alg-card p{margin:0 0 8px;font-size:.9rem;line-height:1.95;color:var(--text-secondary)}
+.alg-card p:last-child{margin-bottom:0}
+.alg-card ul{margin:6px 0 0;padding-inline-start:20px;font-size:.88rem;line-height:1.95;color:var(--text-secondary)}
+.alg-card li{margin:0 0 6px}
+.alg-card li:last-child{margin-bottom:0}
+@media(max-width:400px){
+  .alg-zbtn{min-width:48px;font-size:14px;padding:6px 10px}
+  .alg-card{padding:12px}
+}
+</style><style id="fig-ref-css">
+.fig-ref{font:700 11.5px/1.7 inherit;color:var(--text-secondary);margin:6px 0 0;padding-inline-start:10px;border-inline-start:3px solid var(--primary)}
+.fig-index{width:100%;border-collapse:collapse;margin:14px 0 18px;font:600 12.5px/1.6 inherit}
+.fig-index caption{text-align:right;font:800 13px/1.6 inherit;color:var(--primary);padding:0 0 6px}
+.fig-index th,.fig-index td{border:1px solid var(--border-color);padding:8px 10px;text-align:right;vertical-align:top}
+.fig-index th{background:var(--bg-elevated);font-weight:800}
+.fig-index td:first-child{width:64px;text-align:center;font-weight:800;color:var(--primary)}
+</style>
+<style id="tbx-css">
+#tab-tables .tbx-chips{display:flex;flex-wrap:wrap;gap:8px;padding:4px 0 12px}
+#tab-tables .tbx-chip{border:1px solid var(--border-color);background:var(--bg-surface);color:var(--text-secondary);border-radius:999px;padding:7px 12px;font:700 13px/1.2 inherit;cursor:pointer}
+#tab-tables .tbx-chip.on{background:var(--primary-soft);color:var(--primary);border-color:var(--primary)}
+#tab-tables .tbx-card{background:var(--bg-surface);border:1px solid var(--border-color);border-radius:14px;padding:16px}
+#tab-tables .tbx-h{font:800 17px/1.5 inherit;margin:0 0 6px}
+#tab-tables .tbx-meta{font:700 11px/1.6 inherit;color:var(--text-secondary);margin:0 0 10px}
+#tab-tables .tbx-kind{display:inline-block;background:var(--bg-elevated);color:var(--primary);border-radius:999px;padding:2px 8px;font:800 10px/1.7 inherit;margin-inline-start:6px}
+#tab-tables .tbx-scroll{overflow-x:auto;border:1px solid var(--border-color);border-radius:10px}
+#tab-tables table{border-collapse:collapse;table-layout:auto;min-width:0;width:100%}
+#tab-tables td,#tab-tables th{overflow-wrap:break-word;word-break:normal;padding:9px 10px !important;line-height:1.5 !important;height:auto !important;font-size:12.5px !important;vertical-align:top !important;text-align:right;border-bottom:1px solid var(--border-color)}
+#tab-tables thead th{background:var(--bg-elevated);font-weight:800}
+#tab-tables .tbx-nav{display:flex;gap:8px;justify-content:space-between;margin-top:12px}
+#tab-tables .tbx-btn{border:1px solid var(--border-color);background:var(--bg-surface);color:var(--primary);border-radius:10px;padding:10px 14px;font:800 13px inherit;cursor:pointer}
+#tab-tables .tbx-btn.p{background:var(--primary);color:#fff;border-color:var(--primary)}
+#tbx-ov{position:fixed;inset:0;background:#091a2e;display:none;flex-direction:column;z-index:9999}
+#tbx-ov.on{display:flex}
+#tbx-ov .tbx-ovbar{display:flex;gap:8px;align-items:center;flex-wrap:nowrap;padding:10px 12px;color:#fff;font:800 13px inherit}
+#tbx-ovt{flex:0 1 auto;min-width:0;overflow:hidden;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.35;max-height:2.7em;text-align:right}
+#tbx-ov .tbx-btn{flex:0 0 auto}
+#tbx-ovbody{flex:1;overflow:auto;padding:0 12px 16px}
+#tbx-ov table{border-collapse:collapse;width:100%;table-layout:auto;background:#fff;color:#091a2e}
+#tbx-ov th,#tbx-ov td{border-bottom:1px solid #c7e2fe;padding:9px 10px;font:600 12.5px/1.6 inherit;text-align:right;vertical-align:top;background:#fff;color:#091a2e}
+#tbx-ov th{background:#e0effe;color:#1d4ed8;font-weight:800}
+#tbx-ov tbody tr:nth-child(even) td{background:#f7fbff}
+#tab-tables table{table-layout:fixed;width:100%}
+#tab-tables td,#tab-tables th{overflow-wrap:break-word;white-space:normal}
+#tab-tables thead th{white-space:normal}
+/*tbx-fix4*/
+</style>
 </head>
 <body>
 
@@ -1423,18 +1546,21 @@ th,td{overflow-wrap:break-word}
 
     <!-- 10-TAB NAVIGATION -->
     <nav class="nav-tabs">
-  <button type="button" class="nav-tab active" onclick="switchTab('tab-curriculum', this)">📑 ١. المنهج والـ Cheat Sheet (9 وحدات)</button>
-  <button type="button" class="nav-tab active" onclick="switchTab('tab-diagnosis', this)">🩺 التشخيص — المعايير والتفريق</button>
-  <button type="button" class="nav-tab active" onclick="switchTab('tab-dx', this)">🧪 أداة التشخيص</button>
-  <button type="button" class="nav-tab active" onclick="switchTab('tab-meds', this)">🇪🇬 ٤. بطاقات الأدوية والسوق المصري <span class="badge-new">12 Meds + EGP</span></button>
-  <button type="button" class="nav-tab active" onclick="switchTab('tab-stepwise', this)">🧭 ٥. الـ Stepwise Approach</button>
-  <button type="button" class="nav-tab active" onclick="switchTab('tab-rx', this)">📋 ٦. الروشتات الجاهزة <span class="badge-rx">8 Rx</span></button>
-  <button type="button" class="nav-tab active" onclick="switchTab('tab-bii-lab', this)">🩸 ٧. مختبر BII والشد التطبيقي</button>
-  <button type="button" class="nav-tab active" onclick="switchTab('tab-exposure-lab', this)">🪜 ٨. استوديو التعرض والفرز</button>
-  <button type="button" class="nav-tab active" onclick="switchTab('tab-additions', this)">✨ ٩. إضافات إكلينيكية و USMLE</button>
-  <button type="button" class="nav-tab active" onclick="switchTab('tab-quiz', this)">⚖️ ١٠. MRCPsych Clinical Quiz (20 SBA)</button>
-  <button type="button" class="nav-tab active" onclick="switchTab('tab-notes', this)">🔖 ١١. المفضلة والماركر (<span id="bookmarkCountBadge">0</span>)</button>
-  <button type="button" class="nav-tab active" onclick="switchTab('tab-flashcards', this)">🧠 ١٢. PSYCHIATRY FLASHCARDS — ACTIVE RECALL <span class="badge-new">150 Card</span></button>
+  <button type="button" class="nav-tab active" onclick="switchTab('tab-curriculum', this)">1. المنهج والـ Cheat Sheet (9 وحدات)</button>
+      <button type="button" class="nav-tab" onclick="switchTab('tab-diagnosis', this)">2. التشخيص — المعايير والتفريق</button>
+      <button type="button" class="nav-tab" onclick="switchTab('tab-dx', this)">3. أداة التشخيص</button>
+      <button type="button" class="nav-tab" onclick="switchTab('tab-meds', this)">4. بطاقات الأدوية والسوق المصري 12 Meds + EGP</button>
+      <button type="button" class="nav-tab" onclick="switchTab('tab-stepwise', this)">5. الـ Stepwise Approach</button>
+      <button type="button" class="nav-tab" onclick="switchTab('tab-rx', this)">6. الروشتات الجاهزة 8 Rx</button>
+      <button type="button" class="nav-tab" onclick="switchTab('tab-bii-lab', this)">7. مختبر BII والشد التطبيقي</button>
+      <button type="button" class="nav-tab" onclick="switchTab('tab-tables', this)">8. الجداول والمتشابهات</button>
+      <button type="button" class="nav-tab" onclick="switchTab('tab-flashcards', this)">9. البطاقات 150</button>
+      <button type="button" class="nav-tab" onclick="switchTab('tab-quiz', this)">10. كويز الثلاث مستويات 20</button>
+      <button type="button" class="nav-tab" onclick="switchTab('tab-notes', this)">11. المحفوظات وملاحظاتي</button>
+      <button type="button" class="nav-tab" onclick="switchTab('tab-review', this)">12. جدول المراجعة</button>
+      <button type="button" class="nav-tab" onclick="switchTab('tab-figs', this)">13. الرسومات</button>
+      <button type="button" class="nav-tab" onclick="switchTab('tab-exposure-lab', this)">14. استوديو التعرض والفرز</button>
+      <button type="button" class="nav-tab" onclick="switchTab('tab-additions', this)">15. إضافات إكلينيكية و USMLE</button>
   </nav>
   </header>
 
@@ -1609,7 +1735,8 @@ th,td{overflow-wrap:break-word}
 
       <div id="curriculumContainer"></div>
     </section>
-<section id="tab-diagnosis" class="tab-panel"><div class="dxw" id="dxw-root"><div class="dxw-h">التشخيص — معايير المخاوف المحددة وشدة القلق المصاحب</div><div class="dxw-sub">التاب ده بيطبّق معايير المخاوف المحددة (<bdi dir="ltr">F40.2</bdi>) ويحدد النوع الفرعي، ويقيس شدة القلق المصاحب بـ<bdi dir="ltr">BAI</bdi> — لأن مقاييس الخوف النوعية (<bdi dir="ltr">SPQ</bdi> و<bdi dir="ltr">FSQ</bdi>) مالهاش حدود مقطعية منشورة.</div><div class="dxw-card"><h3>المخاوف المحددة <span class="en-term">Specific Phobia</span> — <bdi dir="ltr">F40.2</bdi></h3><div class="dxw-crit"><div class="dxw-crit-h">المعيار <bdi dir="ltr">A</bdi></div><p>خوف أو قلق واضح من شيء أو موقف محدد (طيران، مرتفعات، حيوانات، حقن أو دم، أماكن مغلقة).</p><span class="dxw-src">المصدر: <bdi dir="ltr">DSM-5-TR</bdi> <bdi dir="ltr">F40.2</bdi> · <bdi dir="ltr">SCID-5-CV</bdi> <bdi dir="ltr">F40.2</bdi></span></div><div class="dxw-crit"><div class="dxw-crit-h">المعيار <bdi dir="ltr">B</bdi></div><p>المثير بيولّد الخوف أو القلق فوراً تقريباً، أو بيُتوقَّع قبل المواجهة.</p><span class="dxw-src">المصدر: <bdi dir="ltr">DSM-5-TR</bdi> <bdi dir="ltr">F40.2</bdi></span></div><div class="dxw-crit"><div class="dxw-crit-h">المعيار <bdi dir="ltr">C</bdi></div><p>المثير بيتُجنَّب فعلياً، أو بيتُتحمَّل بقلق شديد.</p><span class="dxw-src">المصدر: <bdi dir="ltr">DSM-5-TR</bdi> <bdi dir="ltr">F40.2</bdi></span></div><div class="dxw-crit"><div class="dxw-crit-h">المعيار <bdi dir="ltr">D</bdi></div><p>الخوف مفرط أو غير متناسب مع الخطر الفعلي ومع السياق الثقافي.</p><span class="dxw-src">المصدر: <bdi dir="ltr">DSM-5-TR</bdi> <bdi dir="ltr">F40.2</bdi></span></div><div class="dxw-crit"><div class="dxw-crit-h">المعيار <bdi dir="ltr">E</bdi></div><p>الخوف مستمر لمدة ٦ أشهر أو أكثر.</p><span class="dxw-src">المصدر: <bdi dir="ltr">DSM-5-TR</bdi> <bdi dir="ltr">F40.2</bdi></span></div><div class="dxw-crit"><div class="dxw-crit-h">المعيار <bdi dir="ltr">F</bdi></div><p>فيه ضيق واضح أو خلل إكلينيكي في الشغل أو الحياة الاجتماعية.</p><span class="dxw-src">المصدر: <bdi dir="ltr">DSM-5-TR</bdi> <bdi dir="ltr">F40.2</bdi></span></div><div class="dxw-crit"><div class="dxw-crit-h">المعيار <bdi dir="ltr">G</bdi></div><p>مش مفسَّر بشكل أفضل باضطراب نفسي آخر (رهاب اجتماعي، هلع، وسواس قهري).</p><span class="dxw-src">المصدر: <bdi dir="ltr">DSM-5-TR</bdi> <bdi dir="ltr">F40.2</bdi></span></div><div class="dxw-crit"><div class="dxw-crit-h">المدة <span class="en-term">Duration</span></div><p>المعيار <bdi dir="ltr">E</bdi> بيطلب إن الخوف مستمر ٦ أشهر أو أكثر.</p><span class="dxw-src">المصدر: <bdi dir="ltr">DSM-5-TR</bdi> <bdi dir="ltr">F40.2</bdi></span></div></div><div class="dxw-card"><h3>شجرة القرار: نوع الخوف وشدته</h3><div class="dxtree"><div class="dxtree-node"><div class="dxtree-lvl">محطة ١</div><div class="dxtree-q">الخوف من مثير محدد واحد؟</div><div class="dxtree-a"><span>أيوه → كمّل معايير <bdi dir="ltr">SP</bdi></span><span>لأ → راجع الرهاب الاجتماعي أو الهلع</span></div></div><div class="dxtree-node"><div class="dxtree-lvl">محطة ٢</div><div class="dxtree-q">المثير إيه؟</div><div class="dxtree-a"><span>حيوان → <bdi dir="ltr">Animal</bdi></span><span>مرتفعات/عواصف/ماء → <bdi dir="ltr">Natural</bdi> <bdi dir="ltr">environment</bdi></span><span>دم/حقن/إصابة → <bdi dir="ltr">Blood-Injection-Injury</bdi></span><span>طيران/مصعد/أماكن مغلقة → <bdi dir="ltr">Situational</bdi></span><span>أي حاجة تانية → <bdi dir="ltr">Other</bdi></span></div></div><div class="dxtree-node"><div class="dxtree-lvl">محطة ٣</div><div class="dxtree-q">فيه إغماء أو هبوط في النوع الدم والحقن؟</div><div class="dxtree-a"><span>أيوه → النوع الحادّ (<bdi dir="ltr">vasovagal</bdi>) وبيتطلب تعرض تطبيقي مختلف (<bdi dir="ltr">applied</bdi> <bdi dir="ltr">tension</bdi>)</span></div></div><div class="dxtree-node"><div class="dxtree-lvl">محطة ٤</div><div class="dxtree-q">الخوف ٦ أشهر أو أكثر + ضيق أو خلل وظيفي؟</div><div class="dxtree-a"><span>أيوه → المعايير <bdi dir="ltr">E</bdi> و<bdi dir="ltr">F</bdi> متحققة</span><span>لأ → خوف عادي مش اضطراب</span></div></div><div class="dxtree-node"><div class="dxtree-lvl">محطة ٥</div><div class="dxtree-q">الخوف مفرط وغير متناسب مع الخطر الفعلي؟</div><div class="dxtree-a"><span>أيوه → المعيار <bdi dir="ltr">D</bdi></span><span>لأ → راجع التقييم: خوف متناسب مش اضطراب</span></div></div><div class="dxtree-node"><div class="dxtree-lvl">محطة ٦</div><div class="dxtree-q"><bdi dir="ltr">BAI</bdi> ١٦ أو أكثر؟</div><div class="dxtree-a"><span>قلق شديد مصاحب: ابدأ بالتعرض + تقييم الحاجة لدواء مؤقت</span></div></div></div></div><div class="dxw-card"><h3>جدول التفريق <span class="en-term">Differential</span></h3><div class="dxw-tablewrap"><table class="dxw-table"><thead><tr><th>البديل</th><th>العلامة الفارقة</th><th>اللي يحسمها</th></tr></thead><tbody><tr><td>مخاوف محددة <span class="en-term">Specific Phobia</span></td><td>مثير واحد محدد · القلق بيظهر بس قدام المثير</td><td>الفحص السريري والمقابلة التشخيصية</td></tr><tr><td>الرهاب الاجتماعي <span class="en-term">Social Anxiety Disorder</span></td><td>القلق مرتبط بالفحص الاجتماعي بس · بيزيد مع وجود ناس</td><td>الفحص السريري والمقابلة التشخيصية</td></tr><tr><td>اضطراب الهلع <span class="en-term">Panic Disorder</span></td><td>نوبات مفاجئة غير متوقعة · شهر من الخوف من التكرار</td><td>الفحص السريري والمقابلة التشخيصية</td></tr><tr><td>الوسواس القهري <span class="en-term">OCD</span></td><td>أفكار متكررة مقتحمة · طقوس أو أفعال قهرية</td><td>الفحص السريري والمقابلة التشخيصية</td></tr><tr><td>قلق المرض (<bdi dir="ltr">Illness</bdi> <bdi dir="ltr">Anxiety</bdi>) <span class="en-term">Illness Anxiety Disorder</span></td><td>الخوف من المرض نفسه مش من الأعراض · فحوص متكررة أو تجنّب كامل للطب</td><td>الفحص السريري والمقابلة التشخيصية</td></tr><tr><td>فرط نشاط الغدة الدرقية <span class="en-term">Hyperthyroidism</span></td><td>فقد وزن مع زيادة شهية · رجفة وتعرّق مستمر مش نوبي · <bdi dir="ltr">TSH</bdi> منخفض</td><td>الفحص السريري والمقابلة التشخيصية</td></tr></tbody></table></div><span class="dxw-src">المصدر: <bdi dir="ltr">DSM-5-TR</bdi> (التفريق بين اضطرابات القلق واضطرابات الأعراض الجسدية) · <bdi dir="ltr">Maudsley</bdi> <bdi dir="ltr">Prescribing</bdi> <bdi dir="ltr">Guidelines</bdi> <bdi dir="ltr">14</bdi><bdi dir="ltr">th</bdi> <bdi dir="ltr">ed.</bdi> · <bdi dir="ltr">NICE</bdi> <bdi dir="ltr">CG113</bdi></span></div><div class="dxw-card"><h3>مقياس الشدة: <span class="en-term">BAI</span></h3><p><bdi dir="ltr">Beck</bdi> <bdi dir="ltr">Anxiety</bdi> <bdi dir="ltr">Inventory</bdi> — ٢١ بند، كل بند من ٠ لـ ٣، والمجموع من ٠ لـ ٦٣.</p><p><bdi dir="ltr">SPQ</bdi> (٤٣ بند) و<bdi dir="ltr">FSQ</bdi> (١٨ بند) بيقيسوا الخوف النوعي لكن مفيش لهم حدود مقطعية منشورة، فمكانش ينفع يتحط رقم على الشاشة من غير مصدر. <bdi dir="ltr">BAI</bdi> هو المقياس اللي ليه حدود منشورة من دليل المقياس نفسه، وبيقيس الشدة العامة اللي بتحدد قرار العلاج جنب شدة الخوف النوعي.</p><div class="dxw-tablewrap"><table class="dxw-table"><thead><tr><th>المجموع</th><th>التفسير</th></tr></thead><tbody><tr><td><bdi dir="ltr">٠–٧</bdi></td><td>حد أدنى <span class="en-term">Minimal</span></td></tr><tr><td><bdi dir="ltr">٨–١٥</bdi></td><td>قلق خفيف <span class="en-term">Mild</span></td></tr><tr><td><bdi dir="ltr">١٦–٢٥</bdi></td><td>قلق متوسط <span class="en-term">Moderate</span></td></tr><tr><td><bdi dir="ltr">٢٦–٦٣</bdi></td><td>قلق شديد <span class="en-term">Severe</span></td></tr></tbody></table></div><span class="dxw-src">المصدر: <bdi dir="ltr">Beck</bdi> <bdi dir="ltr">AT</bdi> & <bdi dir="ltr">Steer</bdi> <bdi dir="ltr">RA</bdi>, <bdi dir="ltr">Beck</bdi> <bdi dir="ltr">Anxiety</bdi> <bdi dir="ltr">Inventory</bdi> <bdi dir="ltr">Manual</bdi>, <bdi dir="ltr">Psychological</bdi> <bdi dir="ltr">Corp.</bdi> <bdi dir="ltr">1993</bdi> (<bdi dir="ltr">0</bdi>-<bdi dir="ltr">7</bdi> <bdi dir="ltr">minimal</bdi>, <bdi dir="ltr">8</bdi>-<bdi dir="ltr">15</bdi> <bdi dir="ltr">mild</bdi>, <bdi dir="ltr">16</bdi>-<bdi dir="ltr">25</bdi> <bdi dir="ltr">moderate</bdi>, <bdi dir="ltr">26</bdi>-<bdi dir="ltr">63</bdi> <bdi dir="ltr">severe</bdi>)</span><span class="dxw-src">الحدود المقطعية من دليل المقياس: ٨ و١٦ و٢٦ (<bdi dir="ltr">Beck</bdi> & <bdi dir="ltr">Steer</bdi>, <bdi dir="ltr">BAI</bdi> <bdi dir="ltr">Manual</bdi> <bdi dir="ltr">1993</bdi>).</span></div><div class="dxw-card"><h3>الأنواع الفرعية الخمسة</h3><ul class="dxw-ul"><li>حيوان (<span class="en-term">Animal</span>)</li><li>البيئة الطبيعية (<span class="en-term">Natural environment</span>)</li><li>الدم والحقن والإصابة (<span class="en-term">Blood-Injection-Injury</span>) — وبيصاحبه إغماء في أغلب الحالات</li><li>موقفي (<span class="en-term">Situational</span>)</li><li>آخر (<span class="en-term">Other</span>) — زي الخوف من الاختناق أو القيء</li></ul><span class="dxw-src">المصدر: DSM-5-TR F40.2</span></div><div class="dxw-card"><h3>مقاييس الخوف النوعية</h3><p>SPQ (٤٣ بند) وFSQ (١٨ بند) وMBI بتقيس الخوف النوعي وبتتحسّن بسرعة بعد جلسة تعرض واحدة — مناسبة للمتابعة، لكن مفيش لهم حدود مقطعية منشورة، فالأداة دي بتستخدم BAI لشدة القلق المصاحب وبتسجّل درجة الخوف النوعي في التاب المكتوب.</p><span class="dxw-src">المصدر: الدرس الثامن (قسم المقاييس السريرية) · Connor et al. 2000 لحد SPIN المقارن</span></div></div></section>
+<section id="tab-diagnosis" class="tab-panel"><div class="dxw" id="dxw-root"><div class="dxw-h">التشخيص — معايير المخاوف المحددة وشدة القلق المصاحب</div><div class="dxw-sub">التاب ده بيطبّق معايير المخاوف المحددة (<bdi dir="ltr">F40.2</bdi>) ويحدد النوع الفرعي، ويقيس شدة القلق المصاحب بـ<bdi dir="ltr">BAI</bdi> — لأن مقاييس الخوف النوعية (<bdi dir="ltr">SPQ</bdi> و<bdi dir="ltr">FSQ</bdi>) مالهاش حدود مقطعية منشورة.</div><div class="dxw-card"><h3>المخاوف المحددة <span class="en-term">Specific Phobia</span> — <bdi dir="ltr">F40.2</bdi></h3><div class="dxw-crit"><div class="dxw-crit-h">المعيار <bdi dir="ltr">A</bdi></div><p>خوف أو قلق واضح من شيء أو موقف محدد (طيران، مرتفعات، حيوانات، حقن أو دم، أماكن مغلقة).</p>
+      <p class="fig-ref">شكل 3 — خريطة الفروق التشخيصية (تحت تاب الرسومات).</p><span class="dxw-src">المصدر: <bdi dir="ltr">DSM-5-TR</bdi> <bdi dir="ltr">F40.2</bdi> · <bdi dir="ltr">SCID-5-CV</bdi> <bdi dir="ltr">F40.2</bdi></span></div><div class="dxw-crit"><div class="dxw-crit-h">المعيار <bdi dir="ltr">B</bdi></div><p>المثير بيولّد الخوف أو القلق فوراً تقريباً، أو بيُتوقَّع قبل المواجهة.</p><span class="dxw-src">المصدر: <bdi dir="ltr">DSM-5-TR</bdi> <bdi dir="ltr">F40.2</bdi></span></div><div class="dxw-crit"><div class="dxw-crit-h">المعيار <bdi dir="ltr">C</bdi></div><p>المثير بيتُجنَّب فعلياً، أو بيتُتحمَّل بقلق شديد.</p><span class="dxw-src">المصدر: <bdi dir="ltr">DSM-5-TR</bdi> <bdi dir="ltr">F40.2</bdi></span></div><div class="dxw-crit"><div class="dxw-crit-h">المعيار <bdi dir="ltr">D</bdi></div><p>الخوف مفرط أو غير متناسب مع الخطر الفعلي ومع السياق الثقافي.</p><span class="dxw-src">المصدر: <bdi dir="ltr">DSM-5-TR</bdi> <bdi dir="ltr">F40.2</bdi></span></div><div class="dxw-crit"><div class="dxw-crit-h">المعيار <bdi dir="ltr">E</bdi></div><p>الخوف مستمر لمدة ٦ أشهر أو أكثر.</p><span class="dxw-src">المصدر: <bdi dir="ltr">DSM-5-TR</bdi> <bdi dir="ltr">F40.2</bdi></span></div><div class="dxw-crit"><div class="dxw-crit-h">المعيار <bdi dir="ltr">F</bdi></div><p>فيه ضيق واضح أو خلل إكلينيكي في الشغل أو الحياة الاجتماعية.</p><span class="dxw-src">المصدر: <bdi dir="ltr">DSM-5-TR</bdi> <bdi dir="ltr">F40.2</bdi></span></div><div class="dxw-crit"><div class="dxw-crit-h">المعيار <bdi dir="ltr">G</bdi></div><p>مش مفسَّر بشكل أفضل باضطراب نفسي آخر (رهاب اجتماعي، هلع، وسواس قهري).</p><span class="dxw-src">المصدر: <bdi dir="ltr">DSM-5-TR</bdi> <bdi dir="ltr">F40.2</bdi></span></div><div class="dxw-crit"><div class="dxw-crit-h">المدة <span class="en-term">Duration</span></div><p>المعيار <bdi dir="ltr">E</bdi> بيطلب إن الخوف مستمر ٦ أشهر أو أكثر.</p><span class="dxw-src">المصدر: <bdi dir="ltr">DSM-5-TR</bdi> <bdi dir="ltr">F40.2</bdi></span></div></div><div class="dxw-card"><h3>شجرة القرار: نوع الخوف وشدته</h3><div class="dxtree"><div class="dxtree-node"><div class="dxtree-lvl">محطة ١</div><div class="dxtree-q">الخوف من مثير محدد واحد؟</div><div class="dxtree-a"><span>أيوه → كمّل معايير <bdi dir="ltr">SP</bdi></span><span>لأ → راجع الرهاب الاجتماعي أو الهلع</span></div></div><div class="dxtree-node"><div class="dxtree-lvl">محطة ٢</div><div class="dxtree-q">المثير إيه؟</div><div class="dxtree-a"><span>حيوان → <bdi dir="ltr">Animal</bdi></span><span>مرتفعات/عواصف/ماء → <bdi dir="ltr">Natural</bdi> <bdi dir="ltr">environment</bdi></span><span>دم/حقن/إصابة → <bdi dir="ltr">Blood-Injection-Injury</bdi></span><span>طيران/مصعد/أماكن مغلقة → <bdi dir="ltr">Situational</bdi></span><span>أي حاجة تانية → <bdi dir="ltr">Other</bdi></span></div></div><div class="dxtree-node"><div class="dxtree-lvl">محطة ٣</div><div class="dxtree-q">فيه إغماء أو هبوط في النوع الدم والحقن؟</div><div class="dxtree-a"><span>أيوه → النوع الحادّ (<bdi dir="ltr">vasovagal</bdi>) وبيتطلب تعرض تطبيقي مختلف (<bdi dir="ltr">applied</bdi> <bdi dir="ltr">tension</bdi>)</span></div></div><div class="dxtree-node"><div class="dxtree-lvl">محطة ٤</div><div class="dxtree-q">الخوف ٦ أشهر أو أكثر + ضيق أو خلل وظيفي؟</div><div class="dxtree-a"><span>أيوه → المعايير <bdi dir="ltr">E</bdi> و<bdi dir="ltr">F</bdi> متحققة</span><span>لأ → خوف عادي مش اضطراب</span></div></div><div class="dxtree-node"><div class="dxtree-lvl">محطة ٥</div><div class="dxtree-q">الخوف مفرط وغير متناسب مع الخطر الفعلي؟</div><div class="dxtree-a"><span>أيوه → المعيار <bdi dir="ltr">D</bdi></span><span>لأ → راجع التقييم: خوف متناسب مش اضطراب</span></div></div><div class="dxtree-node"><div class="dxtree-lvl">محطة ٦</div><div class="dxtree-q"><bdi dir="ltr">BAI</bdi> ١٦ أو أكثر؟</div><div class="dxtree-a"><span>قلق شديد مصاحب: ابدأ بالتعرض + تقييم الحاجة لدواء مؤقت</span></div></div></div></div><div class="dxw-card"><h3>جدول التفريق <span class="en-term">Differential</span></h3><div class="dxw-tablewrap"><table class="dxw-table"><thead><tr><th>البديل</th><th>العلامة الفارقة</th><th>اللي يحسمها</th></tr></thead><tbody><tr><td>مخاوف محددة <span class="en-term">Specific Phobia</span></td><td>مثير واحد محدد · القلق بيظهر بس قدام المثير</td><td>الفحص السريري والمقابلة التشخيصية</td></tr><tr><td>الرهاب الاجتماعي <span class="en-term">Social Anxiety Disorder</span></td><td>القلق مرتبط بالفحص الاجتماعي بس · بيزيد مع وجود ناس</td><td>الفحص السريري والمقابلة التشخيصية</td></tr><tr><td>اضطراب الهلع <span class="en-term">Panic Disorder</span></td><td>نوبات مفاجئة غير متوقعة · شهر من الخوف من التكرار</td><td>الفحص السريري والمقابلة التشخيصية</td></tr><tr><td>الوسواس القهري <span class="en-term">OCD</span></td><td>أفكار متكررة مقتحمة · طقوس أو أفعال قهرية</td><td>الفحص السريري والمقابلة التشخيصية</td></tr><tr><td>قلق المرض (<bdi dir="ltr">Illness</bdi> <bdi dir="ltr">Anxiety</bdi>) <span class="en-term">Illness Anxiety Disorder</span></td><td>الخوف من المرض نفسه مش من الأعراض · فحوص متكررة أو تجنّب كامل للطب</td><td>الفحص السريري والمقابلة التشخيصية</td></tr><tr><td>فرط نشاط الغدة الدرقية <span class="en-term">Hyperthyroidism</span></td><td>فقد وزن مع زيادة شهية · رجفة وتعرّق مستمر مش نوبي · <bdi dir="ltr">TSH</bdi> منخفض</td><td>الفحص السريري والمقابلة التشخيصية</td></tr></tbody></table></div><span class="dxw-src">المصدر: <bdi dir="ltr">DSM-5-TR</bdi> (التفريق بين اضطرابات القلق واضطرابات الأعراض الجسدية) · <bdi dir="ltr">Maudsley</bdi> <bdi dir="ltr">Prescribing</bdi> <bdi dir="ltr">Guidelines</bdi> <bdi dir="ltr">14</bdi><bdi dir="ltr">th</bdi> <bdi dir="ltr">ed.</bdi> · <bdi dir="ltr">NICE</bdi> <bdi dir="ltr">CG113</bdi></span></div><div class="dxw-card"><h3>مقياس الشدة: <span class="en-term">BAI</span></h3><p><bdi dir="ltr">Beck</bdi> <bdi dir="ltr">Anxiety</bdi> <bdi dir="ltr">Inventory</bdi> — ٢١ بند، كل بند من ٠ لـ ٣، والمجموع من ٠ لـ ٦٣.</p><p><bdi dir="ltr">SPQ</bdi> (٤٣ بند) و<bdi dir="ltr">FSQ</bdi> (١٨ بند) بيقيسوا الخوف النوعي لكن مفيش لهم حدود مقطعية منشورة، فمكانش ينفع يتحط رقم على الشاشة من غير مصدر. <bdi dir="ltr">BAI</bdi> هو المقياس اللي ليه حدود منشورة من دليل المقياس نفسه، وبيقيس الشدة العامة اللي بتحدد قرار العلاج جنب شدة الخوف النوعي.</p><div class="dxw-tablewrap"><table class="dxw-table"><thead><tr><th>المجموع</th><th>التفسير</th></tr></thead><tbody><tr><td><bdi dir="ltr">٠–٧</bdi></td><td>حد أدنى <span class="en-term">Minimal</span></td></tr><tr><td><bdi dir="ltr">٨–١٥</bdi></td><td>قلق خفيف <span class="en-term">Mild</span></td></tr><tr><td><bdi dir="ltr">١٦–٢٥</bdi></td><td>قلق متوسط <span class="en-term">Moderate</span></td></tr><tr><td><bdi dir="ltr">٢٦–٦٣</bdi></td><td>قلق شديد <span class="en-term">Severe</span></td></tr></tbody></table></div><span class="dxw-src">المصدر: <bdi dir="ltr">Beck</bdi> <bdi dir="ltr">AT</bdi> & <bdi dir="ltr">Steer</bdi> <bdi dir="ltr">RA</bdi>, <bdi dir="ltr">Beck</bdi> <bdi dir="ltr">Anxiety</bdi> <bdi dir="ltr">Inventory</bdi> <bdi dir="ltr">Manual</bdi>, <bdi dir="ltr">Psychological</bdi> <bdi dir="ltr">Corp.</bdi> <bdi dir="ltr">1993</bdi> (<bdi dir="ltr">0</bdi>-<bdi dir="ltr">7</bdi> <bdi dir="ltr">minimal</bdi>, <bdi dir="ltr">8</bdi>-<bdi dir="ltr">15</bdi> <bdi dir="ltr">mild</bdi>, <bdi dir="ltr">16</bdi>-<bdi dir="ltr">25</bdi> <bdi dir="ltr">moderate</bdi>, <bdi dir="ltr">26</bdi>-<bdi dir="ltr">63</bdi> <bdi dir="ltr">severe</bdi>)</span><span class="dxw-src">الحدود المقطعية من دليل المقياس: ٨ و١٦ و٢٦ (<bdi dir="ltr">Beck</bdi> & <bdi dir="ltr">Steer</bdi>, <bdi dir="ltr">BAI</bdi> <bdi dir="ltr">Manual</bdi> <bdi dir="ltr">1993</bdi>).</span></div><div class="dxw-card"><h3>الأنواع الفرعية الخمسة</h3><ul class="dxw-ul"><li>حيوان (<span class="en-term">Animal</span>)</li><li>البيئة الطبيعية (<span class="en-term">Natural environment</span>)</li><li>الدم والحقن والإصابة (<span class="en-term">Blood-Injection-Injury</span>) — وبيصاحبه إغماء في أغلب الحالات</li><li>موقفي (<span class="en-term">Situational</span>)</li><li>آخر (<span class="en-term">Other</span>) — زي الخوف من الاختناق أو القيء</li></ul><span class="dxw-src">المصدر: DSM-5-TR F40.2</span></div><div class="dxw-card"><h3>مقاييس الخوف النوعية</h3><p>SPQ (٤٣ بند) وFSQ (١٨ بند) وMBI بتقيس الخوف النوعي وبتتحسّن بسرعة بعد جلسة تعرض واحدة — مناسبة للمتابعة، لكن مفيش لهم حدود مقطعية منشورة، فالأداة دي بتستخدم BAI لشدة القلق المصاحب وبتسجّل درجة الخوف النوعي في التاب المكتوب.</p><span class="dxw-src">المصدر: الدرس الثامن (قسم المقاييس السريرية) · Connor et al. 2000 لحد SPIN المقارن</span></div></div></section>
 <section id="tab-dx" class="tab-panel"><div id="dx-root"></div></section>
 
         <!-- ==================== TAB 2: MEDICATION CARDS & EGYPTIAN MARKET DATABASE ==================== -->
@@ -2412,7 +2539,8 @@ th,td{overflow-wrap:break-word}
     </section>
 
     <!-- ==================== TAB 10: PSYCHIATRY FLASHCARDS — ACTIVE RECALL (150 ATOMIC CARDS) ==================== -->
-    <section id="tab-flashcards" class="tab-panel">
+    <section id="tab-tables" class="tab-panel"><div class="tbx-chips" id="tbx-chips"></div><div class="tbx-card" id="tbx-host"></div><div class="tbx-nav"><button class="tbx-btn" id="tbx-prev">‹ السابق</button><button class="tbx-btn" id="tbx-next">التالي ›</button></div></section><div id="tbx-ov"><div class="tbx-ovbar"><span id="tbx-ovt"></span><span style="flex:1"></span><button class="tbx-btn" id="tbx-zo">A+</button><button class="tbx-btn" id="tbx-zm">A-</button><button class="tbx-btn p" id="tbx-dl">تنزيل صورة</button><button class="tbx-btn" id="tbx-cl">إغلاق</button></div><div id="tbx-ovbody"></div></div>
+<section id="tab-flashcards" class="tab-panel">
       <div class="hero-banner">
         <div class="hero-text">
           <h2>🧠 PSYCHIATRY FLASHCARDS — ACTIVE RECALL (<span class='en-term'>150 Atomic Pure-Knowledge Cards — Lesson 8 Complete</span>)</h2>
@@ -2496,7 +2624,114 @@ th,td{overflow-wrap:break-word}
       </div>
     </section>
 
-  </main>
+        <!-- TAB: tab-review -->
+    <section id="tab-review" class="tab-panel" data-no-mark="true">
+      <div class="card">
+        <h2 style="margin:0 0 4px">📋 جدول <span class="term-unit">المراجعة<span class="en-term">Review</span></span> — إمتى الجملة تبقى مثبتة</h2>
+        <p class="rev-note">٣ جمل من الدرس اتقرّت على المسطرة: القديمة، والتصنيف، والجديدة، والمصدر اللي اتفتح، وإيه اللي هيغيّر <span class="term-unit">الحكم<span class="en-term">Judgment</span></span>.</p>
+
+        <div class="rev-row">
+          <p class="rev-no">سطر ١</p>
+          <p class="rev-k">١ · الجملة القديمة</p>
+          <p class="rev-v rev-old">الخوف مستمر لمدة ٦ أشهر أو أكثر.</p>
+          <p class="rev-k">٢ · التصنيف</p>
+          <p class="rev-v"><span class="rev-pill rev-pill--std">معيار تشخيصي</span></p>
+          <p class="rev-k">٣ · الجملة الجديدة</p>
+          <p class="rev-v">المعيار E في <bdi dir="ltr" style="white-space:nowrap">DSM-5-TR</bdi> <bdi dir="ltr">F40.2</bdi> بيطلب إن الخوف مستمر ٦ أشهر أو أكثر، وده شرط تشخيصي مش تقدير إكلينيكي.</p>
+          <p class="rev-k">٤ · المصدر</p>
+          <p class="rev-v rev-cite">DSM-5-TR · F40.2 · المعيار E</p>
+          <p class="rev-srcnote">نفس مصدر المعيار داخل تاب أداة التشخيص</p>
+          <p class="rev-k">٥ · إيه اللي هيغيّر <span class="term-unit">الحكم<span class="en-term">Judgment</span></span></p>
+          <p class="rev-v rev-chg">إصدار تشخيصي جديد أو مقابلة بتحط مدة مختلفة، أو مراجعة بتوضح إن المدة مش بتفرّق بين المصابين وغيرهم — تنزّل الشرط من معيار لوصف.</p>
+        </div>
+
+        <div class="rev-row">
+          <p class="rev-no">سطر ٢</p>
+          <p class="rev-k">١ · الجملة القديمة</p>
+          <p class="rev-v rev-old">الحدود المقطعية من دليل المقياس: ٨ و١٦ و٢٦ (<bdi dir="ltr" style="white-space:nowrap">Beck &amp; Steer, BAI Manual 1993</bdi>).</p>
+          <p class="rev-k">٢ · التصنيف</p>
+          <p class="rev-v"><span class="rev-pill rev-pill--single">حدود من دليل المقياس</span></p>
+          <p class="rev-k">٣ · الجملة الجديدة</p>
+          <p class="rev-v">الحدود ٨ و١٦ و٢٦ جاية من دليل المقياس نفسه، وبتتقري كدرجات شدة على <bdi dir="ltr" style="white-space:nowrap">BAI</bdi> مش كتشخيص.</p>
+          <p class="rev-k">٤ · المصدر</p>
+          <p class="rev-v rev-cite">Beck AT &amp; Steer RA, Beck Anxiety Inventory Manual, Psychological Corp. 1993</p>
+          <p class="rev-srcnote">نفس السطر اللي تحت مقاييس الشدة في تاب أداة التشخيص</p>
+          <p class="rev-k">٥ · إيه اللي هيغيّر <span class="term-unit">الحكم<span class="en-term">Judgment</span></span></p>
+          <p class="rev-v rev-chg">دليل أو تحقق جديد بحدود مختلفة، أو نسخة معرّبة من <bdi dir="ltr" style="white-space:nowrap">BAI</bdi> بحدود تانية — الأرقام في الدرس تتغيّر.</p>
+        </div>
+
+        <div class="rev-row">
+          <p class="rev-no">سطر ٣</p>
+          <p class="rev-k">١ · الجملة القديمة</p>
+          <p class="rev-v rev-old">الدم والحقن والإصابة (<bdi dir="ltr" style="white-space:nowrap">Blood-Injection-Injury</bdi>) — وبيصاحبه إغماء في أغلب الحالات.</p>
+          <p class="rev-k">٢ · التصنيف</p>
+          <p class="rev-v"><span class="rev-pill rev-pill--clin">وصف إكلينيكي بلا سطر مصدر</span></p>
+          <p class="rev-k">٣ · الجملة الجديدة</p>
+          <p class="rev-v">الإغماء في نوع الدم والحقن وصف إكلينيكي شائع؛ <bdi dir="ltr" style="white-space:nowrap">DSM-5-TR</bdi> بيسرد النوع بس، ومفيش في الدرس سطر مصدر للنسبة دي.</p>
+          <p class="rev-k">٤ · المصدر</p>
+          <p class="rev-v rev-cite">DSM-5-TR · F40.2</p>
+          <p class="rev-srcnote">سطر المصدر في الدرس بيغطي سرد الأنواع الفرعية، مش النسبة</p>
+          <p class="rev-k">٥ · إيه اللي هيغيّر <span class="term-unit">الحكم<span class="en-term">Judgment</span></span></p>
+          <p class="rev-v rev-chg">مراجعة بتحسب نسبة الإغماء في النوع ده — النسبة تتكتب بمصدرها، أو تتشال لو طلعت قليلة.</p>
+        </div>
+      </div>
+    </section>
+
+<section class="tab-panel" id="tab-figs">
+ <h2 class="section-title">الرسومات — الميكانيزم والفروق في رسمات</h2>
+ <p class="section-sub">رسمة واحدة بتلخّص خريطة الفروق التشخيصية اللي في الدرس. كل عنصر جوه الرسمة موجود بالنص في تاباته الأصلية، والرسم كله جوه الملف — مفيش صور خارجية ولا مكتبات.</p>
+ <table class="fig-index"><caption>فهرس الأشكال <span class="tag-term">Figures Index</span></caption>
+ <thead><tr><th>الشكل</th><th>اسم الرسمة</th><th>إيه اللي بتوضحه</th></tr></thead>
+ <tbody><tr><td>3</td><td>خريطة الفروق التشخيصية</td><td>كل فرع بمعيار فاصل واحد: قلق عام، هلع، رهاب اجتماعي، وسواس، ما بعد صدمة، اكتئاب، عضوي.</td></tr></tbody></table>
+<div class="figcard">
+ <div class="fig-h"> شكل 3: خريطة <span class="term-unit">الفروق<span class="en-term">Differentiators</span></span> التشخيصية <span class="tag-term">Differential Map</span></div>
+ <div class="fig-sub">من الهم نفسه لأسفل: كل فرع بمعيار فاصل واحد قصير، من جدول <span class="term-unit">الفروق<span class="en-term">Differentiators</span></span> في تاب التشخيص.</div>
+ <svg class="fg-svg" viewBox="0 0 320 592" role="img" aria-label="خريطة فروق: قلق وهم ثم سبعة فروع بمعيار فاصل لكل فرع">
+ <rect class="fg-box-root" x="8" y="8" width="304" height="68" rx="14"/>
+ <text class="fg-ttl" x="160" y="29">قلق وهم مستمر</text>
+ <text class="fg-sub" x="160" y="56">اسأل الأول: الهم بيحوم على إيه؟</text>
+ <path class="fg-trunk" d="M 296 76 L 296 553"/>
+ <rect class="fg-box" x="6" y="88" width="262" height="66" rx="12"/>
+ <text class="fg-name" x="254" y="106">قلق عام</text>
+ <text class="fg-en" x="16" y="106">GAD</text>
+ <text class="fg-crit" x="254" y="136">موزّع على مجالات، ٦ شهور، وصعب تتحكم فيه</text>
+ <path class="fg-trunk" d="M 296 121 L 268 121"/><circle class="fg-joint" cx="296" cy="121" r="3"/>
+ <rect class="fg-box" x="6" y="160" width="262" height="66" rx="12"/>
+ <text class="fg-name" x="254" y="178">اضطراب الهلع</text>
+ <text class="fg-en" x="16" y="178">Panic disorder</text>
+ <text class="fg-crit" x="254" y="208">نوبات غير متوقعة + شهر قلق من نوبة جاية</text>
+ <path class="fg-trunk" d="M 296 193 L 268 193"/><circle class="fg-joint" cx="296" cy="193" r="3"/>
+ <rect class="fg-box" x="6" y="232" width="262" height="66" rx="12"/>
+ <text class="fg-name" x="254" y="250">رهاب اجتماعي</text>
+ <text class="fg-en" x="16" y="250">Social anxiety</text>
+ <text class="fg-crit" x="254" y="280">الهم بيقف لما الشخص لوحده</text>
+ <path class="fg-trunk" d="M 296 265 L 268 265"/><circle class="fg-joint" cx="296" cy="265" r="3"/>
+ <rect class="fg-box" x="6" y="304" width="262" height="66" rx="12"/>
+ <text class="fg-name" x="254" y="322">وسواس قهري</text>
+ <text class="fg-en" x="16" y="322">OCD</text>
+ <text class="fg-crit" x="254" y="352">أفكار اقتحامية غريبة + أفعال قهرية</text>
+ <path class="fg-trunk" d="M 296 337 L 268 337"/><circle class="fg-joint" cx="296" cy="337" r="3"/>
+ <rect class="fg-box" x="6" y="376" width="262" height="66" rx="12"/>
+ <text class="fg-name" x="254" y="394">ما بعد الصدمة</text>
+ <text class="fg-en" x="16" y="394">PTSD</text>
+ <text class="fg-crit" x="254" y="424">الهم مربوط بالصدمة وبعدها زمنياً</text>
+ <path class="fg-trunk" d="M 296 409 L 268 409"/><circle class="fg-joint" cx="296" cy="409" r="3"/>
+ <rect class="fg-box" x="6" y="448" width="262" height="66" rx="12"/>
+ <text class="fg-name" x="254" y="466">اكتئاب</text>
+ <text class="fg-en" x="16" y="466">MDD</text>
+ <text class="fg-crit" x="254" y="496">مزاج منخفض أو فقدان متعة أسبوعين أو أكتر</text>
+ <path class="fg-trunk" d="M 296 481 L 268 481"/><circle class="fg-joint" cx="296" cy="481" r="3"/>
+ <rect class="fg-box" x="6" y="520" width="262" height="66" rx="12"/>
+ <text class="fg-name" x="254" y="538">عضوي أو مادة</text>
+ <text class="fg-en" x="16" y="538">Organic cause</text>
+ <text class="fg-crit" x="254" y="568">تحاليل الغدة + تاريخ كافيين ودوا</text>
+ <path class="fg-trunk" d="M 296 553 L 268 553"/><circle class="fg-joint" cx="296" cy="553" r="3"/>
+ </svg>
+ <div class="fig-note"> الفرق بيتحدد من محتوى الهم الأول: كل فرع هنا ليه علامة فاصلة واحدة من جدول الفروق، واللي بيلبّس مع <span class="term-unit">القلق العام<span class="en-term">Generalized Anxiety</span></span> مكتوب جنبه في نفس التاب.</div>
+ </div>
+ 
+ </section>
+</main>
 
   <script>
     // ==================== MASTER CURRICULUM DATA (9 MICRO-SECTIONS — LESSON 8) ====================
@@ -6897,18 +7132,29 @@ html body .en-term.en-term,html body .tag.tag,html body .src-chip.src-chip,html 
  var WJ='\u2060';
  function lastWord(el,nx){
   try{
-   var t=el.lastChild;
-   if(!t||t.nodeType!==3||el.children.length)return false;
-   if(/pill/i.test(String(el.className||'')))return false;
-   var v=t.nodeValue,m=/(\S+)$/.exec(v);
-   if(!m||m[1].length>24)return false;
+   if(!nx||nx.nodeType!==3||!nx.nodeValue.length)return false;
    var ch=nx.nodeValue.charAt(0);
-   t.nodeValue=v.slice(0,m.index);
-   nx.nodeValue=nx.nodeValue.slice(1);
-   var sp=document.createElement('span');sp.className='np-t';
-   sp.appendChild(document.createTextNode(m[1]+ch));
-   el.appendChild(sp);
-   return true;
+   if('.,;:!?،؛'.indexOf(ch)<0)return false;
+   var t=el.lastChild;
+   if(t&&t.nodeType===3){
+    var v=t.nodeValue,m=/(\S+)$/.exec(v);
+    if(!m||m[1].length>24)return false;
+    t.nodeValue=v.slice(0,m.index);
+    nx.nodeValue=nx.nodeValue.slice(1);
+    var sp=document.createElement('span');sp.className='np-t';
+    sp.appendChild(document.createTextNode(m[1]+ch));
+    el.appendChild(sp);
+    return true;
+   }
+   var le=el.lastElementChild;
+   if(le&&le.getBoundingClientRect&&le.getBoundingClientRect().width<220){
+    nx.nodeValue=nx.nodeValue.slice(1);
+    var sp2=document.createElement('span');sp2.className='np-t';
+    el.insertBefore(sp2,le);sp2.appendChild(le);
+    sp2.appendChild(document.createTextNode(ch));
+    return true;
+   }
+   return false;
   }catch(e){return false;}
  }
  function mk(el,pre,post,ltr){
@@ -6935,7 +7181,7 @@ html body .en-term.en-term,html body .tag.tag,html body .src-chip.src-chip,html 
    if((el.parentNode.className||'')==='np-g')continue;
    if((el.textContent||'').length>400)continue;
    var pv=el.previousSibling,nx=el.nextSibling,preP='',postP='',pre='',post='';
-   if(pv&&pv.nodeType===3){var m=/([\s\u00A0]*)([\(\[])$/.exec(pv.nodeValue);if(m)preP=m[2];}
+   if(pv&&pv.nodeType===3){var m=/([\s\u00A0]*)([\(\[~])$/.exec(pv.nodeValue);if(m)preP=m[2];}
    if(nx&&nx.nodeType===3){var n=/^([\)\]])/.exec(nx.nodeValue);if(n)postP=n[1];}
    if(!preP&&!postP){
     if(pv&&pv.nodeType===3){var m2=/([\s\u00A0]*)([.,;:!?،؛«])$/.exec(pv.nodeValue);if(m2)pre=m2[2];}
@@ -6944,6 +7190,8 @@ html body .en-term.en-term,html body .tag.tag,html body .src-chip.src-chip,html 
    if(preP||postP){
     if(preP){pv.nodeValue=pv.nodeValue.slice(0,pv.nodeValue.length-1);el.insertBefore(document.createTextNode(preP),el.firstChild);}
     if(postP){nx.nodeValue=nx.nodeValue.slice(1);el.appendChild(document.createTextNode(postP));}
+    var nx2=el.nextSibling;
+    if(nx2&&nx2.nodeType===3)lastWord(el,nx2);
    }else if(pre||post){
     if(post&&!pre&&lastWord(el,nx))continue;
     if(pre)pv.nodeValue=pv.nodeValue.slice(0,pv.nodeValue.length-1);
@@ -6979,5 +7227,74 @@ html body .en-term.en-term,html body .tag.tag,html body .src-chip.src-chip,html 
 })();
 </script>
 
+<script>
+(function(){
+var T=[{"kind": "أدوية", "title": "الأدوية الـ12 ودورها في المخاوف المحددة", "short": "الأدوية والأدوار", "source": "من تاب بطاقات الأدوية في الدرس نفسه", "cols": ["الدواء", "الدور في الخطة"], "rows": [["Escitalopram", "SSRI — خط أول"], ["Sertraline", "SSRI — خط أول"], ["Paroxetine", "SSRI — خط أول"], ["Fluoxetine", "SSRI — خط أول"], ["Mirtazapine", "مضاد اكتئاب — مساعد"], ["Alprazolam", "بنزوديازيبين — جسر مؤقت"], ["Clonazepam", "بنزوديازيبين — جسر مؤقت"], ["Bromazepam", "بنزوديازيبين — جسر مؤقت"], ["Lorazepam", "بنزوديازيبين — جسر مؤقت"], ["Propranolol", "حاصر بيتا — مش روتيني"], ["D-Cycloserine (DCS)", "محفز NMDA — تدعيم التعرض"], ["Lidocaine 2.5% + Prilocaine 2.5%", "مخدر موضعي قبل الوخز"]]}, {"kind": "جرعات", "title": "الجرعة كما وردت في الدرس (نص حرفي)", "short": "الجرعات", "source": "نص الجرعة منقول حرفياً من بطاقات الدرس نفسه", "cols": ["الدواء", "الجرعة"], "rows": [["Escitalopram", "البدء بـ Low Starting Dose (5 mg PO AM لمدة 7 days) لتجنب الـ Initial Activation / Jitteriness عبر 5-HT2C، ثم الـ Titration إلى 10 mg/day (Max Dose 20 mg/day؛ وفي الـ Elderly &gt;65 yrs الحد الأقصى 10 mg/day)."], ["Sertraline", "البدء بـ 25 mg PO AM مع الطعام (With Meals) لمدة 7 days، ثم الـ Titration إلى 50 mg/day (Therapeutic Range: 50–200 mg/day)."], ["Paroxetine", "الجرعة الممتدة CR 12.5 mg/day لأسبوع ثم 25–37.5 mg/day (أو Immediate Release IR 10–40 mg/day)."], ["Fluoxetine", "البدء بـ 10–20 mg PO AM، مع Up-Titration تدريجي حتى 40–80 mg/day في حالات OCD."], ["Mirtazapine", "البدء بـ 15 mg PO HS (At Bedtime) — لاحظ أن الـ Sedation أشد عند الجرعات المنخفضة (7.5–15 mg) بسبب غلبة H1 Blockade قبل أن يوازنها الـ Noradrenergic Activation في الجرعات الأعلى (Range: 15–45 mg/day)."], ["Alprazolam", "للـ Urgent Bridge: 0.25–0.5 mg PO قبل الموقف بـ ~60 min (Elderly &gt;65y / Hepatic: 0.25 mg؛ يُفضل تجنبه بالمسنين). الحد اليومي بالنشرة 4 mg/day مقسماً؛ صرف كمية محدودة تغطي الذهاب والعودة فقط."], ["Clonazepam", "في التداخل الهلعي القصير: 0.25–0.5 mg PO BID (يُطبق عليه Gradual Taper بمجرد استقرار الـ SSRI وقبل بدء جلسات Intensive Exposure)."], ["Bromazepam", "الجرعة المألوفة سريرياً: 1.5–3 mg (يُوقف قبل جلسات التعرض بـ 5 Half-Lives لضمان خلو المستقبلات)."], ["Lorazepam", "Urgent Bridge: 0.5–1 mg PO قبل الموقف بـ ≥60 min (ذروة أبطأ؛ 0.5 mg في Elderly &gt;65y / Hepatic مع تفضيل تجنبه بالمسنين؛ الحد اليومي بالنشرة 10 mg/day). صرف كمية محدودة تغطي الذهاب والعودة فقط."], ["Propranolol", "غير موصى به روتينياً للفوبيا المحددة (جرعة قلق الأداء 10–40 mg PO قبل 60 دقيقة)."], ["D-Cycloserine (DCS)", "50 mg PO Single Intermittent Dose قبل جلسة التعرض بـ 60 min (يُتجنب الـ Daily Dosing لتفادي NMDA Tachyphylaxis)."], ["Lidocaine 2.5% + Prilocaine 2.5%", "دهن Thick Occlusive Layer (2.5 g) فوق موضع الوريد تحت Occlusive Dressing قبل الوخز بـ 60 min (أو Lidocaine 4% قبل 30–60 min)."]]}], i=0, fs=12;
+var chips=document.getElementById('tbx-chips'), host=document.getElementById('tbx-host');
+function colsOf(t){return t.cols.map(function(c,k){return (k===0&&!c)?'البند':c;});}
+function chipBar(){var c={};T.forEach(function(t){c[t.kind]=(c[t.kind]||0)+1;});
+ chips.innerHTML=T.map(function(t,k){return '<button class="tbx-chip'+(k===i?' on':'')+'" data-k="'+k+'">'+(c[t.kind]>1?(t.kind+' · '+t.short):t.kind)+'</button>';}).join('');
+ Array.prototype.forEach.call(chips.querySelectorAll('.tbx-chip'),function(b){b.onclick=function(){i=+b.dataset.k;render();};});}
+function tableHTML(t){return '<div class="tbx-scroll"><table><thead><tr>'+colsOf(t).map(function(c){return '<th>'+c+'</th>';}).join('')+'</tr></thead><tbody>'+
+ t.rows.map(function(r){return '<tr>'+r.map(function(c){return '<td>'+c+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table></div>';}
+function render(){var t=T[i];
+ host.innerHTML='<p class="tbx-h">'+t.title+'<span class="tbx-kind">'+t.kind+'</span></p><p class="tbx-meta">'+t.source+'</p>'+tableHTML(t)+
+  '<div style="display:flex;gap:8px;margin-top:12px"><button class="tbx-btn p" id="tbx-big">عرض كبير</button><button class="tbx-btn" id="tbx-png">تنزيل صورة</button></div>';
+ document.getElementById('tbx-big').onclick=openBig;
+ document.getElementById('tbx-png').onclick=function(){exportPNG(T[i]);};
+ chipBar();}
+function openBig(){var t=T[i];document.getElementById('tbx-ovt').textContent=t.title;
+ document.getElementById('tbx-ovbody').innerHTML=tableHTML(t);
+ var tb=document.querySelector('#tbx-ovbody table');tb.style.fontSize=fs+'px';
+ document.getElementById('tbx-ov').classList.add('on');}
+document.getElementById('tbx-cl').onclick=function(){document.getElementById('tbx-ov').classList.remove('on');};
+document.getElementById('tbx-zo').onclick=function(){fs=Math.min(26,fs+2);var tb=document.querySelector('#tbx-ovbody table');if(tb)tb.style.fontSize=fs+'px';};
+document.getElementById('tbx-zm').onclick=function(){fs=Math.max(9,fs-2);var tb=document.querySelector('#tbx-ovbody table');if(tb)tb.style.fontSize=fs+'px';};
+document.getElementById('tbx-prev').onclick=function(){i=(i-1+T.length)%T.length;render();};
+document.getElementById('tbx-next').onclick=function(){i=(i+1)%T.length;render();};
+document.getElementById('tbx-dl').onclick=function(){exportPNG(T[i]);};
+function exportPNG(t){
+ var PAD=44,COLGAP=18,FS=26,LH=40,HFS=26;
+ var n0=t.cols.length, W=Math.max(1240,Math.ceil((PAD*2+(n0-1)*(190+COLGAP))/0.84));
+ var tmp=document.createElement('canvas').getContext('2d');
+ var wrap=function(txt,w,fontStr){tmp.font=fontStr;var out=[],line='';String(txt).split(' ').forEach(function(word){
+   var test=line?line+' '+word:word;
+   if(tmp.measureText(test).width<=w){line=test;return;}
+   if(line){out.push(line);line='';}
+   var cur='';for(var ci=0;ci<word.length;ci++){var t2=cur+word[ci];if(tmp.measureText(t2).width>w&&cur){out.push(cur);cur=word[ci];}else{cur=t2;}}
+   line=cur;});
+  if(line)out.push(line);return out;};
+ var cellLines=function(txt,w,k){return wrap(txt,w,(k===0?800:600)+' '+FS+'px Cairo, system-ui, sans-serif');};
+ var labW=Math.round(W*0.16), rest=W-PAD*2-labW-COLGAP*(n0-1), colW=Math.round(rest/(n0-1));
+ var rowsH=t.rows.map(function(r){return Math.max.apply(null,r.map(function(c,k){return cellLines(c,k===0?labW:colW,k).length;}))*LH+18;});
+ var headH=LH+18, titleH=64, srcH=44;
+ var H=PAD+titleH+headH+rowsH.reduce(function(a,b){return a+b;},0)+srcH+PAD;
+ var c=document.createElement('canvas');c.width=W*2;c.height=H*2;var x=c.getContext('2d');x.scale(2,2);
+ x.fillStyle='#ffffff';x.fillRect(0,0,W,H);
+ x.direction='rtl';x.textAlign='right';x.textBaseline='top';
+ x.fillStyle='#091a2e';x.font='800 '+(FS+6)+'px Cairo, system-ui, sans-serif';
+ x.fillText(t.title,W-PAD,PAD);
+ x.textAlign='left';x.fillStyle='#1d4ed8';x.font='800 '+(FS-8)+'px Cairo, system-ui, sans-serif';x.fillText(t.kind,PAD,PAD+12);x.textAlign='right';
+ var y=PAD+titleH;
+ x.fillStyle='#e0effe';x.fillRect(PAD,y,W-PAD*2,headH);
+ x.fillStyle='#1d4ed8';x.font='800 '+HFS+'px Cairo, system-ui, sans-serif';
+ var cx=W-PAD;
+ colsOf(t).forEach(function(col,k){var w=(k===0)?labW:colW;x.fillText(col,cx-10,y+9);cx-=w+COLGAP;});
+ y+=headH;
+ t.rows.forEach(function(r,ri){
+  if(ri%2===0){x.fillStyle='#f7fbff';x.fillRect(PAD,y,W-PAD*2,rowsH[ri]);}
+  var px=W-PAD;
+  r.forEach(function(cell,k){var w=(k===0)?labW:colW;
+   x.fillStyle=(k===0)?'#4b6382':'#091a2e';x.font=(k===0?800:600)+' '+FS+'px Cairo, system-ui, sans-serif';
+   cellLines(cell,w-10,k).forEach(function(ln,li){x.fillText(ln,px-10,y+9+li*LH);});
+   px-=w+COLGAP;});
+  y+=rowsH[ri];
+  x.fillStyle='#c7e2fe';x.fillRect(PAD,y,W-PAD*2,1);});
+ x.fillStyle='#4b6382';x.font='700 '+(FS-6)+'px Cairo, system-ui, sans-serif';
+ x.fillText('المصدر: '+t.source,W-PAD,H-PAD-srcH+18);
+ c.toBlob(function(b){var url=URL.createObjectURL(b);var a=document.createElement('a');a.href=url;a.download=t.title+'.png';a.click();},'image/png');
+ window.__pngSize=[c.width,c.height];}
+render();})();
+</script>
 </body>
 </html>

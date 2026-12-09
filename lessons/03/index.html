@@ -3124,10 +3124,111 @@ table.myth td:last-child{color:var(--success);font-weight:700}
 table{max-width:100%!important}
 th,td{overflow-wrap:break-word}
 </style>
-<link rel="manifest" href="/lessons/03/manifest.webmanifest">
-<meta name="theme-color" content="#07130f">
-<link rel="apple-touch-icon" href="/lessons/03/icons/icon-180.png">
-<script>(function(){if(!("serviceWorker" in navigator))return;addEventListener("load",function(){navigator.serviceWorker.register("/lessons/03/sw.js",{scope:"/lessons/03/"}).then(function(r){try{r.update();}catch(e){}}).catch(function(){});});})();</script>
+<style id="figs-tab-css">
+/* ===== تاب الرسومات: SVG مرسومة بالكود، نفس ثيم الملف، مفيش صور خارجية ===== */
+#tab-figs .figcard{margin-bottom:16px}
+#tab-figs .fig-h{font-size:1rem !important}
+.fg-svg{display:block;width:100%;max-width:100%;height:auto;margin:6px auto 6px;direction:rtl}
+.fg-svg text{font-family:inherit;dominant-baseline:middle}
+.fg-box{fill:var(--bg-elevated);stroke:var(--border-color);stroke-width:1.2}
+.fg-box-root{fill:var(--bg-elevated);stroke:var(--border-strong);stroke-width:1.6}
+.fg-box-node{fill:var(--bg-elevated);stroke:var(--border-strong);stroke-width:1.4}
+.fg-t{fill:var(--text-primary);font-size:12.5px;font-weight:800;text-anchor:middle}
+.fg-t2{fill:var(--text-secondary);font-size:11px;font-weight:600;text-anchor:middle}
+.fg-t3{fill:var(--text-muted);font-size:10.5px;font-weight:700;text-anchor:middle;letter-spacing:.4px;direction:ltr}
+.fg-ttl{fill:var(--text-primary);font-size:14px;font-weight:800;text-anchor:middle}
+.fg-sub{fill:var(--text-secondary);font-size:11.5px;font-weight:600;text-anchor:middle}
+.fg-name{fill:var(--text-primary);font-size:13px;font-weight:800;text-anchor:start}
+.fg-crit{fill:var(--text-secondary);font-size:11.5px;font-weight:600;text-anchor:start}
+.fg-en{fill:var(--text-muted);font-size:10.5px;font-weight:700;text-anchor:start;letter-spacing:.4px;direction:ltr}
+.fg-num{fill:var(--primary);font-weight:900}
+.fg-arrow{fill:none;stroke:var(--primary);stroke-width:1.7;stroke-linecap:round}
+.fg-arrow-d{fill:none;stroke:var(--accent);stroke-width:1.7;stroke-dasharray:5 4;stroke-linecap:round}
+.fg-guide{fill:none;stroke:var(--border-strong);stroke-width:1.1;stroke-dasharray:3 6;opacity:.45}
+.fg-trunk{fill:none;stroke:var(--border-strong);stroke-width:1.4}
+.fg-joint{fill:var(--border-strong)}
+.fg-arhead{fill:var(--primary)}
+.fg-arhead-d{fill:var(--accent)}
+</style>
+<style id="figs-tab-css">
+/* ===== تاب الألجوريزم: خريطة قرار + تكبير + كروت مصادر ===== */
+.alg-zoom{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 0 10px}
+.alg-zbtn{font:inherit;font-size:15px;font-weight:800;min-height:44px;min-width:44px;padding:6px 14px;
+  border-radius:999px;border:1px solid var(--border-color);background:var(--bg-elevated);
+  color:var(--text-primary);cursor:pointer;line-height:1}
+.alg-zbtn:active{transform:scale(.96)}
+.alg-zlvl{font-size:12.5px;font-weight:800;color:var(--text-muted);letter-spacing:.3px}
+#tab-alg .figcard{padding:10px}
+:root{--term-bg:var(--primary-soft);--term-fg:var(--primary);--abbr-bg:var(--accent-soft);--abbr-fg:var(--accent)}
+.tag-abbr{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.72rem;font-weight:800;white-space:nowrap;direction:ltr;unicode-bidi:isolate;background:var(--abbr-bg,var(--accent-soft));color:var(--abbr-fg,var(--accent));vertical-align:middle}
+.tag-term{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.75rem;font-weight:800;white-space:nowrap;direction:ltr;unicode-bidi:isolate;background:var(--term-bg,var(--primary-soft));color:var(--term-fg,var(--primary));vertical-align:middle}
+.alg-stage{overflow:auto;overflow-y:hidden;background:var(--bg-main);border:1px solid var(--border-color);
+  border-radius:12px;padding:4px;-webkit-overflow-scrolling:touch}
+.alg-svg{display:block;margin:0 auto;transition:width .16s ease}
+.alg-svg text{font-family:inherit;dominant-baseline:middle}
+.fg-r{direction:rtl}
+#algSvg text.fg-r{text-anchor:start}
+#algSvg text.fg-ttl{font-size:15px}
+#algSvg text.fg-t2{font-size:11.5px}
+#algSvg .fg-ltr{direction:ltr;unicode-bidi:isolate}
+.fg-src{fill:var(--text-muted);font-size:10.5px;font-weight:700;text-anchor:start;direction:ltr;letter-spacing:.2px}
+.fg-cond{fill:var(--accent);font-size:12px;font-weight:800;text-anchor:start;direction:rtl}
+.alg-cards{display:grid;gap:12px;margin-top:4px}
+.alg-card{background:var(--bg-surface);border:1px solid var(--border-color);border-radius:var(--radius-md);padding:14px}
+.alg-card-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 8px;padding:0 0 8px;
+  border-bottom:1px solid var(--border-color)}
+.alg-num{width:26px;height:26px;border-radius:50%;background:var(--primary);color:#fff;
+  display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex:0 0 auto}
+.alg-card-t{flex:1 1 auto;min-width:0;font-weight:800;font-size:1rem;color:var(--text-primary);line-height:1.6}
+.alg-src{font-size:.68rem;font-weight:800;color:var(--accent);background:var(--accent-soft);
+  border:1px solid var(--accent);border-radius:999px;padding:2px 9px;white-space:nowrap;direction:ltr;line-height:1.7}
+.alg-card p{margin:0 0 8px;font-size:.9rem;line-height:1.95;color:var(--text-secondary)}
+.alg-card p:last-child{margin-bottom:0}
+.alg-card ul{margin:6px 0 0;padding-inline-start:20px;font-size:.88rem;line-height:1.95;color:var(--text-secondary)}
+.alg-card li{margin:0 0 6px}
+.alg-card li:last-child{margin-bottom:0}
+@media(max-width:400px){
+  .alg-zbtn{min-width:48px;font-size:14px;padding:6px 10px}
+  .alg-card{padding:12px}
+}
+</style><style id="fig-ref-css">
+.fig-ref{font:700 11.5px/1.7 inherit;color:var(--text-secondary);margin:6px 0 0;padding-inline-start:10px;border-inline-start:3px solid var(--primary)}
+.fig-index{width:100%;border-collapse:collapse;margin:14px 0 18px;font:600 12.5px/1.6 inherit}
+.fig-index caption{text-align:right;font:800 13px/1.6 inherit;color:var(--primary);padding:0 0 6px}
+.fig-index th,.fig-index td{border:1px solid var(--border-color);padding:8px 10px;text-align:right;vertical-align:top}
+.fig-index th{background:var(--bg-elevated);font-weight:800}
+.fig-index td:first-child{width:64px;text-align:center;font-weight:800;color:var(--primary)}
+</style>
+<style id="tbx-css">
+#tab-tables .tbx-chips{display:flex;flex-wrap:wrap;gap:8px;padding:4px 0 12px}
+#tab-tables .tbx-chip{border:1px solid var(--border-color);background:var(--bg-surface);color:var(--text-secondary);border-radius:999px;padding:7px 12px;font:700 13px/1.2 inherit;cursor:pointer}
+#tab-tables .tbx-chip.on{background:var(--primary-soft);color:var(--primary);border-color:var(--primary)}
+#tab-tables .tbx-card{background:var(--bg-surface);border:1px solid var(--border-color);border-radius:14px;padding:16px}
+#tab-tables .tbx-h{font:800 17px/1.5 inherit;margin:0 0 6px}
+#tab-tables .tbx-meta{font:700 11px/1.6 inherit;color:var(--text-secondary);margin:0 0 10px}
+#tab-tables .tbx-kind{display:inline-block;background:var(--bg-elevated);color:var(--primary);border-radius:999px;padding:2px 8px;font:800 10px/1.7 inherit;margin-inline-start:6px}
+#tab-tables .tbx-scroll{overflow-x:auto;border:1px solid var(--border-color);border-radius:10px}
+#tab-tables table{border-collapse:collapse;table-layout:auto;min-width:0;width:100%}
+#tab-tables td,#tab-tables th{overflow-wrap:break-word;word-break:normal;padding:9px 10px !important;line-height:1.5 !important;height:auto !important;font-size:12.5px !important;vertical-align:top !important;text-align:right;border-bottom:1px solid var(--border-color)}
+#tab-tables thead th{background:var(--bg-elevated);font-weight:800}
+#tab-tables .tbx-nav{display:flex;gap:8px;justify-content:space-between;margin-top:12px}
+#tab-tables .tbx-btn{border:1px solid var(--border-color);background:var(--bg-surface);color:var(--primary);border-radius:10px;padding:10px 14px;font:800 13px inherit;cursor:pointer}
+#tab-tables .tbx-btn.p{background:var(--primary);color:#fff;border-color:var(--primary)}
+#tbx-ov{position:fixed;inset:0;background:#091a2e;display:none;flex-direction:column;z-index:9999}
+#tbx-ov.on{display:flex}
+#tbx-ov .tbx-ovbar{display:flex;gap:8px;align-items:center;flex-wrap:nowrap;padding:10px 12px;color:#fff;font:800 13px inherit}
+#tbx-ovt{flex:0 1 auto;min-width:0;overflow:hidden;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.35;max-height:2.7em;text-align:right}
+#tbx-ov .tbx-btn{flex:0 0 auto}
+#tbx-ovbody{flex:1;overflow:auto;padding:0 12px 16px}
+#tbx-ov table{border-collapse:collapse;width:100%;table-layout:auto;background:#fff;color:#091a2e}
+#tbx-ov th,#tbx-ov td{border-bottom:1px solid #c7e2fe;padding:9px 10px;font:600 12.5px/1.6 inherit;text-align:right;vertical-align:top;background:#fff;color:#091a2e}
+#tbx-ov th{background:#e0effe;color:#1d4ed8;font-weight:800}
+#tbx-ov tbody tr:nth-child(even) td{background:#f7fbff}
+#tab-tables table{table-layout:fixed;width:100%}
+#tab-tables td,#tab-tables th{overflow-wrap:anywhere;white-space:normal;word-break:break-word}
+#tab-tables thead th{white-space:normal}
+/*tbx-fix4*/
+</style>
 </head>
 <body>
   <header class="app-header">
@@ -3161,18 +3262,20 @@ th,td{overflow-wrap:break-word}
     </div>
 
     <nav class="nav-bar">
-  <button type="button" class="nav-tab active" onclick="switchTab('tab-curriculum', this)">📑 ١. المنهج والـ <bdi dir="ltr">Cheat Sheet</bdi></button>
-  <button type="button" class="nav-tab active" onclick="switchTab('tab-diagnosis', this)">🩺 ٢. التشخيص — الفلترة واختيار المسار</button>
-  <button type="button" class="nav-tab active" onclick="switchTab('tab-dx', this)">🧪 أداة التشخيص</button>
-  <button type="button" class="nav-tab active" onclick="switchTab('tab-meds', this)">🇪🇬 ٤. بطاقات الأدوية والسوق المصري <span class="badge-new">13</span></button>
-  <button type="button" class="nav-tab active" onclick="switchTab('tab-neuro-atlas', this)">🧠 ٥. أطلس الشبكات الثلاث والبطارية</button>
-  <button type="button" class="nav-tab active" onclick="switchTab('tab-avoidance-triad', this)">🛡️ ٦. مختبر التجنب وفطيرة بيك</button>
-  <button type="button" class="nav-tab active" onclick="switchTab('tab-up-act-studio', this)">🧘 ٧. استوديو <bdi dir="ltr">UP &amp; ACT</bdi></button>
-  <button type="button" class="nav-tab active" onclick="switchTab('tab-additions', this)">✨ ٨. إضافات 9 مراجع</button>
-  <button type="button" class="nav-tab active" onclick="switchTab('tab-quiz', this)">🩺 ٩. كويز <bdi dir="ltr">MRCPsych</bdi> <span class="badge-new">28</span></button>
-  <button type="button" class="nav-tab active" onclick="switchTab('tab-notes', this)">🔖 ١٠. المحفوظات وملاحظاتي</button>
-  <button type="button" class="nav-tab active" onclick="switchTab('tab-flashcards', this)">🧠 ١١. البطاقات <span class="badge-new">100</span></button>
-  <button type="button" class="nav-tab active" onclick="switchTab('tab-review', this)">📋 ١٢. جدول المراجعة</button>
+  <button type="button" class="nav-tab active" onclick="switchTab('tab-curriculum', this)">1. المنهج والـ <bdi dir="ltr">Cheat Sheet</bdi></button>
+      <button type="button" class="nav-tab" onclick="switchTab('tab-diagnosis', this)">2. التشخيص — الفلترة واختيار المسار</button>
+      <button type="button" class="nav-tab" onclick="switchTab('tab-dx', this)">3. أداة التشخيص</button>
+      <button type="button" class="nav-tab" onclick="switchTab('tab-meds', this)">4. بطاقات الأدوية والسوق المصري <span class="badge-new">13</span></button>
+      <button type="button" class="nav-tab" onclick="switchTab('tab-neuro-atlas', this)">5. أطلس الشبكات الثلاث والبطارية</button>
+      <button type="button" class="nav-tab" onclick="switchTab('tab-avoidance-triad', this)">6. مختبر التجنب وفطيرة بيك</button>
+      <button type="button" class="nav-tab" onclick="switchTab('tab-up-act-studio', this)">7. استوديو <bdi dir="ltr">UP &amp; ACT</bdi></button>
+      <button type="button" class="nav-tab" onclick="switchTab('tab-tables', this)">8. الجداول والمتشابهات</button>
+      <button type="button" class="nav-tab" onclick="switchTab('tab-flashcards', this)">9. البطاقات <span class="badge-new">100</span></button>
+      <button type="button" class="nav-tab" onclick="switchTab('tab-quiz', this)">10. كويز الثلاث المستويات <span class="badge-new">28</span></button>
+      <button type="button" class="nav-tab" onclick="switchTab('tab-notes', this)">11. المحفوظات وملاحظاتي</button>
+      <button type="button" class="nav-tab" onclick="switchTab('tab-review', this)">12. جدول المراجعة</button>
+      <button type="button" class="nav-tab" onclick="switchTab('tab-figs', this)">13. الرسومات</button>
+      <button type="button" class="nav-tab" onclick="switchTab('tab-additions', this)">14. إضافات 9 مراجع</button>
   </nav>
   </header>
 
@@ -3681,7 +3784,8 @@ th,td{overflow-wrap:break-word}
       </div>
     </section>
 
-    <section id="tab-flashcards" class="tab-panel" data-no-mark="true">
+    <section id="tab-tables" class="tab-panel"><div class="tbx-chips" id="tbx-chips"></div><div class="tbx-card" id="tbx-host"></div><div class="tbx-nav"><button class="tbx-btn" id="tbx-prev">‹ السابق</button><button class="tbx-btn" id="tbx-next">التالي ›</button></div></section><div id="tbx-ov"><div class="tbx-ovbar"><span id="tbx-ovt"></span><span style="flex:1"></span><button class="tbx-btn" id="tbx-zo">A+</button><button class="tbx-btn" id="tbx-zm">A-</button><button class="tbx-btn p" id="tbx-dl">تنزيل صورة</button><button class="tbx-btn" id="tbx-cl">إغلاق</button></div><div id="tbx-ovbody"></div></div>
+<section id="tab-flashcards" class="tab-panel" data-no-mark="true">
       <div class="hero-banner">
         <div class="hero-text">
           <h2>🧠 بطاقات الاستدعاء النشط — الدرس الثالث: المحرك النفسي المشترك</h2>
@@ -3807,6 +3911,51 @@ th,td{overflow-wrap:break-word}
         </div>
       </div>
     </section>
+<section class="tab-panel" id="tab-figs">
+ <h2 class="section-title">الرسومات — الميكانيزم والفروق في رسمات</h2>
+ <p class="section-sub">رسمة واحدة بتلخّص نموذج CBT اللي في الدرس. كل عنصر جوه الرسمة موجود بالنص في تاباته الأصلية، والرسم كله جوه الملف — مفيش صور خارجية ولا مكتبات.</p>
+ <table class="fig-index"><caption>فهرس الأشكال <span class="tag-term">Figures Index</span></caption>
+ <thead><tr><th>الشكل</th><th>اسم الرسمة</th><th>إيه اللي بتوضحه</th></tr></thead>
+ <tbody><tr><td>2</td><td>نموذج CBT للقلق</td><td>من الموقف الغامض للتفسير الكارثي للإحساس الجسمي للسلوك، وإزاي الحلقة بتعيد نفسها.</td></tr></tbody></table>
+<div class="figcard">
+ <div class="fig-h"> شكل 2: نموذج CBT للقلق <span class="tag-term">CBT Model of Anxiety</span></div>
+ <div class="fig-sub">الموقف بيتفسّر تفسير كارثي، فيطلع إحساس جسمي، فيدخل السلوك (تجنّب أو تحقق)، فالنتيجة ترجّع التفسير تاني.</div>
+ <svg class="fg-svg" viewBox="0 0 320 414" role="img" aria-label="نموذج CBT: موقف ثم تفسير ثم احساس جسمي ثم سلوك ثم نتيجة ثم رجوع للتفسير">
+ <defs>
+ <marker id="fg-ar2" markerWidth="7" markerHeight="7" refX="5.6" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path class="fg-arhead" d="M0,0 L6,3 L0,6 z"/></marker>
+ <marker id="fg-ar2d" markerWidth="7" markerHeight="7" refX="5.6" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path class="fg-arhead-d" d="M0,0 L6,3 L0,6 z"/></marker>
+ </defs>
+ <rect class="fg-box-node" x="174" y="6" width="138" height="84" rx="12"/>
+ <text class="fg-t" x="243" y="25">موقف</text>
+ <text class="fg-t3" x="243" y="50">situation</text>
+ <text class="fg-t2" x="243" y="74">غامض أو غير مؤكد</text>
+ <rect class="fg-box-node" x="12" y="6" width="138" height="84" rx="12"/>
+ <text class="fg-t" x="81" y="25">تفسير</text>
+ <text class="fg-t3" x="81" y="50">interpretation</text>
+ <text class="fg-t2" x="81" y="74">كارثي ومبالغة في الاحتمال</text>
+ <path class="fg-arrow" d="M 173 48 L 156 48" marker-end="url(#fg-ar2)"/>
+ <path class="fg-arrow" d="M 81 91 L 81 110" marker-end="url(#fg-ar2)"/>
+ <rect class="fg-box-node" x="12" y="112" width="300" height="84" rx="12"/>
+ <text class="fg-t" x="162" y="131">إحساس جسمي</text>
+ <text class="fg-t3" x="162" y="156">body sensation</text>
+ <text class="fg-t2" x="162" y="180">شد عضلي · خفقان · ارتجاف</text>
+ <path class="fg-arrow" d="M 162 197 L 162 216" marker-end="url(#fg-ar2)"/>
+ <rect class="fg-box-node" x="12" y="218" width="300" height="84" rx="12"/>
+ <text class="fg-t" x="162" y="237">سلوك</text>
+ <text class="fg-t3" x="162" y="262">behaviour</text>
+ <text class="fg-t2" x="162" y="286">تجنّب أو تحقق وطمأنة متكررة</text>
+ <path class="fg-arrow" d="M 162 303 L 162 322" marker-end="url(#fg-ar2)"/>
+ <rect class="fg-box-node" x="12" y="324" width="300" height="84" rx="12"/>
+ <text class="fg-t" x="162" y="343">نتيجة</text>
+ <text class="fg-t3" x="162" y="368">outcome</text>
+ <text class="fg-t2" x="162" y="392">ارتياح لحظي ثم يتسع الهم</text>
+ <path class="fg-arrow-d" d="M 12 366 L 4 366 L 4 48 L 11 48" marker-end="url(#fg-ar2d)"/>
+ </svg>
+ <div class="fig-note"> الخط المتقطع هو الحلقة المفرغة: إعادة الهيكلة المعرفية بتستهدف التفسير الكارثي، والتعرض للايقين وتقليل الطمأنة والتحقق بيستهدفوا <span class="term-unit">السلوك<span class="en-term">Behaviour</span></span>.</div>
+ </div>
+
+ 
+ </section>
 </main>
 
 <script>
@@ -4056,7 +4205,6 @@ function startLessonQuiz(lv) {
       qzPaintSwitch();
       qzEl("qz-start").style.display = "none"; qzEl("qz-result").style.display = "none"; qzEl("qz-quiz").style.display = "block";
       qzRender();
-      qzEl("tab-quiz").scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
 function qzRender() {
@@ -4098,7 +4246,6 @@ function qzAnswer(i) {
       qzEl("qz-after").appendChild(v); qzEl("qz-after").appendChild(f);
       qzEl("qz-nextBtn").textContent = (qzIdx + 1 === qzOrder.length) ? "🏁 عرض النتيجة" : "السؤال التالي ⬅";
       qzEl("qz-nextrow").style.display = "block";
-      v.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
 
 function qzShowResult() {
@@ -4126,7 +4273,6 @@ function qzShowResult() {
       const r = qzEl("qz-result"); r.innerHTML = h; r.style.display = "block";
       qzEl("qz-againBtn").addEventListener("click", () => startLessonQuiz());
       qzEl("qz-homeBtn").addEventListener("click", () => { r.style.display = "none"; qzEl("qz-start").style.display = "block"; });
-      qzEl("tab-quiz").scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
 function initFlashcardsUI() {
@@ -6197,5 +6343,74 @@ html body .en-term.en-term,html body .tag.tag,html body .src-chip.src-chip,html 
 })();
 </script>
 
+<script>
+(function(){
+var T=[{"kind": "تجنب", "title": "أنماط التجنب الأربعة: الأساس العصبي والمصيدة والتصحيح", "short": "أنماط التجنب", "source": "من تاب مختبر التجنب في الدرس نفسه", "cols": ["النمط", "الأساس العصبي", "المصيدة الشائعة", "التصحيح"], "rows": [["التعلم التثبيطي", "CS←US خوف، ثم CS←لا US أمان (Craske & Barlow)", "قياس النجاح بهبوط القلق (Habituation)", "كسر التوقع وتنويع السياقات"], ["فرط الاستثارة الجلوتامية", "حلقة قشرة–جسم–مخطط (CSTC)", "تفسير التحسن الدوائي كدليل على حل المشكلة", "استبدل الدواء بمهارة تنظيم محددة"], ["قمع الأفكار وأثر الارتداد", "محاولة الكبح ترفع التواتر (White Bear)", "تعليم المريض «لا تفكر في الكارثة»", "استبدل القمع بالفك المعرفي"], ["سلوكيات الأمان", "سلوكيات خفية: طمأنة، فحص النبض", "اعتبارها غير مؤثرة لأن المريض لا يذكرها", "اجردها وازلها تدريجياً من التعرض"]]}, {"kind": "سلوك", "title": "السلوك المدفوع بالانفعال وعكسه", "short": "سلوك الانفعال EDB", "source": "من تاب مختبر التجنب في الدرس نفسه", "cols": ["الانفعال", "الميل السلوكي", "السلوك العكسي", "التعديل"], "rows": [["الخوف والهلع", "انكماش، هروب سريع، حمل مهدئ", "ابقَ 20 دقيقة بلا مهدئ", "UP Mod 5 + 7"], ["الحزن والاكتئاب", "تمدد في السرير، انعزال", "نشاط معاكس 10 دقائق + تواصل", "UP Mod 5"], ["الغضب والاندفاع", "صراخ، هجوم لفظي حاد", "سحب منظم 90 ثانية ثم جملة واحدة", "UP Mod 3 + 5"], ["القلق العام والاجترار", "فحص قهري، قياس النبض، تشتيت", "أوقف الفحص 24 ساعة", "UP Mod 4 + 7"]]}], i=0, fs=12;
+var chips=document.getElementById('tbx-chips'), host=document.getElementById('tbx-host');
+function colsOf(t){return t.cols.map(function(c,k){return (k===0&&!c)?'البند':c;});}
+function chipBar(){var c={};T.forEach(function(t){c[t.kind]=(c[t.kind]||0)+1;});
+ chips.innerHTML=T.map(function(t,k){return '<button class="tbx-chip'+(k===i?' on':'')+'" data-k="'+k+'">'+(c[t.kind]>1?(t.kind+' · '+t.short):t.kind)+'</button>';}).join('');
+ Array.prototype.forEach.call(chips.querySelectorAll('.tbx-chip'),function(b){b.onclick=function(){i=+b.dataset.k;render();};});}
+function tableHTML(t){return '<div class="tbx-scroll"><table><thead><tr>'+colsOf(t).map(function(c){return '<th>'+c+'</th>';}).join('')+'</tr></thead><tbody>'+
+ t.rows.map(function(r){return '<tr>'+r.map(function(c){return '<td>'+c+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table></div>';}
+function render(){var t=T[i];
+ host.innerHTML='<p class="tbx-h">'+t.title+'<span class="tbx-kind">'+t.kind+'</span></p><p class="tbx-meta">'+t.source+'</p>'+tableHTML(t)+
+  '<div style="display:flex;gap:8px;margin-top:12px"><button class="tbx-btn p" id="tbx-big">عرض كبير</button><button class="tbx-btn" id="tbx-png">تنزيل صورة</button></div>';
+ document.getElementById('tbx-big').onclick=openBig;
+ document.getElementById('tbx-png').onclick=function(){exportPNG(T[i]);};
+ chipBar();}
+function openBig(){var t=T[i];document.getElementById('tbx-ovt').textContent=t.title;
+ document.getElementById('tbx-ovbody').innerHTML=tableHTML(t);
+ var tb=document.querySelector('#tbx-ovbody table');tb.style.fontSize=fs+'px';
+ document.getElementById('tbx-ov').classList.add('on');}
+document.getElementById('tbx-cl').onclick=function(){document.getElementById('tbx-ov').classList.remove('on');};
+document.getElementById('tbx-zo').onclick=function(){fs=Math.min(26,fs+2);var tb=document.querySelector('#tbx-ovbody table');if(tb)tb.style.fontSize=fs+'px';};
+document.getElementById('tbx-zm').onclick=function(){fs=Math.max(9,fs-2);var tb=document.querySelector('#tbx-ovbody table');if(tb)tb.style.fontSize=fs+'px';};
+document.getElementById('tbx-prev').onclick=function(){i=(i-1+T.length)%T.length;render();};
+document.getElementById('tbx-next').onclick=function(){i=(i+1)%T.length;render();};
+document.getElementById('tbx-dl').onclick=function(){exportPNG(T[i]);};
+function exportPNG(t){
+ var PAD=44,COLGAP=18,FS=26,LH=40,HFS=26;
+ var n0=t.cols.length, W=Math.max(1240,Math.ceil((PAD*2+(n0-1)*(190+COLGAP))/0.84));
+ var tmp=document.createElement('canvas').getContext('2d');
+ var wrap=function(txt,w,fontStr){tmp.font=fontStr;var out=[],line='';String(txt).split(' ').forEach(function(word){
+   var test=line?line+' '+word:word;
+   if(tmp.measureText(test).width<=w){line=test;return;}
+   if(line){out.push(line);line='';}
+   var cur='';for(var ci=0;ci<word.length;ci++){var t2=cur+word[ci];if(tmp.measureText(t2).width>w&&cur){out.push(cur);cur=word[ci];}else{cur=t2;}}
+   line=cur;});
+  if(line)out.push(line);return out;};
+ var cellLines=function(txt,w,k){return wrap(txt,w,(k===0?800:600)+' '+FS+'px Cairo, system-ui, sans-serif');};
+ var labW=Math.round(W*0.16), rest=W-PAD*2-labW-COLGAP*(n0-1), colW=Math.round(rest/(n0-1));
+ var rowsH=t.rows.map(function(r){return Math.max.apply(null,r.map(function(c,k){return cellLines(c,k===0?labW:colW,k).length;}))*LH+18;});
+ var headH=LH+18, titleH=64, srcH=44;
+ var H=PAD+titleH+headH+rowsH.reduce(function(a,b){return a+b;},0)+srcH+PAD;
+ var c=document.createElement('canvas');c.width=W*2;c.height=H*2;var x=c.getContext('2d');x.scale(2,2);
+ x.fillStyle='#ffffff';x.fillRect(0,0,W,H);
+ x.direction='rtl';x.textAlign='right';x.textBaseline='top';
+ x.fillStyle='#091a2e';x.font='800 '+(FS+6)+'px Cairo, system-ui, sans-serif';
+ x.fillText(t.title,W-PAD,PAD);
+ x.textAlign='left';x.fillStyle='#1d4ed8';x.font='800 '+(FS-8)+'px Cairo, system-ui, sans-serif';x.fillText(t.kind,PAD,PAD+12);x.textAlign='right';
+ var y=PAD+titleH;
+ x.fillStyle='#e0effe';x.fillRect(PAD,y,W-PAD*2,headH);
+ x.fillStyle='#1d4ed8';x.font='800 '+HFS+'px Cairo, system-ui, sans-serif';
+ var cx=W-PAD;
+ colsOf(t).forEach(function(col,k){var w=(k===0)?labW:colW;x.fillText(col,cx-10,y+9);cx-=w+COLGAP;});
+ y+=headH;
+ t.rows.forEach(function(r,ri){
+  if(ri%2===0){x.fillStyle='#f7fbff';x.fillRect(PAD,y,W-PAD*2,rowsH[ri]);}
+  var px=W-PAD;
+  r.forEach(function(cell,k){var w=(k===0)?labW:colW;
+   x.fillStyle=(k===0)?'#4b6382':'#091a2e';x.font=(k===0?800:600)+' '+FS+'px Cairo, system-ui, sans-serif';
+   cellLines(cell,w-10,k).forEach(function(ln,li){x.fillText(ln,px-10,y+9+li*LH);});
+   px-=w+COLGAP;});
+  y+=rowsH[ri];
+  x.fillStyle='#c7e2fe';x.fillRect(PAD,y,W-PAD*2,1);});
+ x.fillStyle='#4b6382';x.font='700 '+(FS-6)+'px Cairo, system-ui, sans-serif';
+ x.fillText('المصدر: '+t.source,W-PAD,H-PAD-srcH+18);
+ c.toBlob(function(b){var url=URL.createObjectURL(b);var a=document.createElement('a');a.href=url;a.download=t.title+'.png';a.click();},'image/png');
+ window.__pngSize=[c.width,c.height];}
+render();})();
+</script>
 </body>
 </html>
