@@ -8,6 +8,7 @@ on:
   push:
     paths:
       - 'scripts/one-shot-patch.py'
+      - '.github/workflows/one-shot-patch.yml'
   workflow_dispatch:
 
 permissions:
@@ -38,4 +39,10 @@ jobs:
           git add -A
           git status --short
           git commit -m "content updates tab: what changed inside each lesson and app (from git history)"
-          git push
+          # ممكن يكون فيه workflow تاني (links) بيـ push في نفس اللحظة — بنجرّب تاني بدل ما الشغلانة تفشل
+          for i in 1 2 3 4 5; do
+            if git push; then exit 0; fi
+            sleep 6
+            git pull --rebase --autostash origin main
+          done
+          exit 1
