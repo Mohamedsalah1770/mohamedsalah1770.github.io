@@ -99,6 +99,9 @@ if (fs.existsSync(path.join(root, 'changelog.json'))) {
       if (!/^\d{4}-\d{2}-\d{2}$/.test(e.date || '')) add('B4','error', 'changelog.json', `تاريخ غلط: ${JSON.stringify(e.date)}`);
       if (!e.ar || !String(e.ar).trim()) add('B4','error', 'changelog.json', `تحديث بدون وصف (${e.date})`);
       if (!kinds.includes(e.kind)) add('B4','error', 'changelog.json', `نوع مش معروف (${e.kind}) — استخدم: ${kinds.join(' / ')}`);
+      if (e.time !== undefined && e.time !== '' && !/^([01]\d|2[0-3]):[0-5]\d$/.test(e.time)) {
+        add('B4','error', 'changelog.json', `وقت غلط (${e.time}) — لازم HH:MM 24 ساعة أو من غير وقت خالص`);
+      }
       if (e.date > prev) add('B4','warn', 'changelog.json', `الترتيب مش أحدث الأول عند ${e.date}`);
       prev = e.date;
     }

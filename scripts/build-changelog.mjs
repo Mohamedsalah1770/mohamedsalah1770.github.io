@@ -25,13 +25,29 @@ function dateAr(iso) {
   return `${ar(d)} ${MONTHS[m - 1]} ${ar(y)}`;
 }
 
+// "23:14" → "١١:١٤ مساءً" (12 ساعة بالعربي)
+function timeAr(t) {
+  if (!t) return '';
+  const [H, M] = String(t).split(':').map(Number);
+  if (isNaN(H) || isNaN(M)) return '';
+  const h12 = H % 12 === 0 ? 12 : H % 12;
+  const part = H < 12 ? 'صباحًا' : H < 13 ? 'ظهرًا' : H < 18 ? 'عصرًا' : 'مساءً';
+  return `${ar(h12)}:${ar(String(M).padStart(2, '0'))} ${part}`;
+}
+
+function whenAr(e) {
+  const d = dateAr(e.date);
+  const t = timeAr(e.time);
+  return t ? `${d} · ${t}` : d;
+}
+
 function item(e) {
   const kind = KIND[e.kind] || 'pill-teal';
-  const when = dateAr(e.date);
+  const when = whenAr(e);
   const ds = `${e.ar} ${e.kind} ${when}`;
   return (
     `<div class="item chg" data-s="${esc(ds)}"><span class="card-top"><span class="pill ${kind}">${esc(e.kind)}</span>` +
-    `<span class="sz num">${when}</span></span><span class="card-h">${esc(e.ar)}</span></div>`
+    `<span class="sz">${when}</span></span><span class="card-h">${esc(e.ar)}</span></div>`
   );
 }
 
