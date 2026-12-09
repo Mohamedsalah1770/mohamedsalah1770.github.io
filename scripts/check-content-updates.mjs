@@ -1,26 +1,3 @@
-#!/usr/bin/env node
-/*
-  scripts/check-content-updates.mjs
-  ---------------------------------
-  فحص تاب «جوه الدروس والتطبيقات» قبل النشر: بيتأكد إن البيانات في
-  content-updates.json مطابقة للمحتوى اللي بتوصفه، عشان التاب ما يبقاش قديم في الهدوء.
-
-  بيفشل (exit 1) لو:
-    - درس أو تطبيق موجود في الريبو ومش ليه سطر في الملف
-    - سطر في الملف بيشاور على مسار مش موجود
-    - وقت آخر تعديل في الملف أقدم من آخر كوميت حقيقي على المسار (يعني البيانات قديمة)
-    - الملف مش JSON سليم، أو من غير generated_at، أو الأعداد مش مطابقة
-
-  وبيطلّع تحذير (من غير فشل) لو سطر عنوانه مش عربي — السطر بيظهر للمستخدم زي ما هو.
-
-  التشغيل:  node scripts/check-content-updates.mjs
-  وكمان بيتنادى من scripts/check-site.mjs.
-*/
-
-import fs from 'node:fs';
-import path from 'node:path';
-import { execSync } from 'node:child_process';
-import { fileURLToPath } from 'node:url';
 /*
   scripts/check-content-updates.mjs
   ---------------------------------
