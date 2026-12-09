@@ -2,10 +2,11 @@
 // التطبيقات والدروس عندهم service workers بتاعتهم على scopes أضيق، فبنقسّم هنا:
 // - أي صفحة أو links.json: نت الأول دايمًا (عشان تاب اللينكات ما يوريش نسخة قديمة)، والكاش بس لو النت وقع.
 // - أيقونات وملفات ثابتة: كاش الأول مع تحديث في الخلفية.
-const CACHE = 'salah-hub-v2';
+const CACHE = 'salah-hub-v3';
 const SHELL = [
   '/',
   '/links/links.json',
+  '/changelog.json',
   '/manifest.webmanifest',
   '/icons/icon-180.png',
   '/icons/icon-192.png',
@@ -40,7 +41,7 @@ self.addEventListener('fetch', (e) => {
   if (OTHERS.some((p) => u.pathname.startsWith(p))) return;
 
   const isDoc = r.mode === 'navigate' || (r.headers.get('accept') || '').includes('text/html');
-  const isData = u.pathname === '/links/links.json';
+  const isData = u.pathname === '/links/links.json' || u.pathname === '/changelog.json';
 
   e.respondWith(
     (async () => {

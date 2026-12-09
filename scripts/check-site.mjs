@@ -82,7 +82,32 @@ if (data) {
   }
 }
 
-// ---------- 4) HTTP check ----------
+// ---------- 4) سجل التحديثات: JSON سليم، وكل عنصر بتاريخ ووصف، وأحدث الأول ----------
+if (fs.existsSync(path.join(root, 'changelog.json'))) {
+  let cl = null;
+  try {
+    cl = JSON.parse(read('changelog.json'));
+  } catch (e) {
+    add('B4','error', 'changelog.json', 'الملف مش JSON سليم');
+  }
+  if (cl) {
+    const list = cl.entries || [];
+    if (!list.length) add('B4','error', 'changelog.json', 'مفيش أي تحديث في السجل');
+    const kinds = ['إضافة', 'إصلاح', 'تنظيم'];
+    let prev = '9999-99-99';
+    for (const e of list) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(e.date || '')) add('B4','error', 'changelog.json', `تاريخ غلط: ${JSON.stringify(e.date)}`);
+      if (!e.ar || !String(e.ar).trim()) add('B4','error', 'changelog.json', `تحديث بدون وصف (${e.date})`);
+      if (!kinds.includes(e.kind)) add('B4','error', 'changelog.json', `نوع مش معروف (${e.kind}) — استخدم: ${kinds.join(' / ')}`);
+      if (e.date > prev) add('B4','warn', 'changelog.json', `الترتيب مش أحدث الأول عند ${e.date}`);
+      prev = e.date;
+    }
+    const shown = (html.match(/class="item chg"/g) || []).length - 1; // واحد منهم جوه الـscript
+    if (shown !== list.length) add('B4','error', 'index.html', `السجل فيه ${list.length} تحديث والرئيسية بتبين ${shown} — شغّل node scripts/build-changelog.mjs`);
+  }
+}
+
+// ---------- 5) HTTP check ----------
 const urls = [];
 if (data) for (const c of data.cats) for (const it of c.items) if (/^https?:/.test(it.href || '')) urls.push(it.href);
 for (const mm of html.matchAll(/href="(https?:[^"]+)"/g)) urls.push(mm[1]);
