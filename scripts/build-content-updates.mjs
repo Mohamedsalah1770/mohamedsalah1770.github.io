@@ -10,8 +10,9 @@
       بيتعلّم كده، عشان يبان إن ده مش تعديل خاص بالصفحة لوحدها
     - عدد التعديلات على المسار
 
-  مفيش تاريخ ولا كلام مكتوب بإيد — كله من git. عشان كده الملف ده بيتولّد،
-  ومحدش بيعدّله. اللي عايز يغيّر السطر اللي بيظهر: يكتب عنوان كوميت واضح بالعربي.
+  التاريخ من git نفسه — مفيش تاريخ مكتوب بإيد. والسطر بيتولّد من عنوان الكوميت،
+  إلا المسارات اللي عنوان الكوميت بتاعها مش بيوصّف التغيير: سطرها مكتوب بإيد من
+  الكوميت نفسه في content-updates-lines.json (المفتاح: المسار@أول ٧ حروف من الكوميت).
 
   التشغيل:  node scripts/build-content-updates.mjs
   في GitHub Actions بيشتغل لوحده على كل push (شوف .github/workflows/content-updates.yml)،
@@ -189,6 +190,26 @@ function appOwnName(dir) {
   }
 }
 
+// ---------------------------------------------------------------- أسطر مكتوبة بإيد
+
+// بعض الكوميتات عنوانها مش بيقول اتعمل إيه (عنوان إنجليزي أو عام زي «Wire sync layer»)،
+// فالسطر بيتكتب بإيد من الفرق اللي في الكوميت نفسه في content-updates-lines.json.
+// المفتاح «المسار@أول ٧ حروف من الكوميت»: لو المسار اتغيّر تاني المفتاح ما يطابقش،
+// والسطر يرجع يتولّد من عنوان الكوميت الجديد — يعني مفيش سطر قديم بيفضل معلّق.
+const HAND = (() => {
+  const out = new Map();
+  try {
+    const j = JSON.parse(fs.readFileSync(path.join(ROOT, 'content-updates-lines.json'), 'utf8'));
+    for (const [k, v] of Object.entries(j)) {
+      if (k.startsWith('_')) continue;
+      if (typeof v === 'string' && v.trim()) out.set(k, v.trim());
+    }
+  } catch {
+    /* الملف مش موجود — مفيش أسطر مكتوبة بإيد */
+  }
+  return out;
+})();
+
 // ---------------------------------------------------------------- البناء
 
 const names = cardNames();
@@ -227,7 +248,9 @@ for (const d of dirs) {
     at: last.when,
     date: lp.date,
     time: lp.time,
-    line: hasArabic(cleanLine(last.msg)) ? cleanLine(last.msg) : arabicLine(last.files, d.path),
+    line:
+      HAND.get(`${d.path}@${last.sha.slice(0, 7)}`) ||
+      (hasArabic(cleanLine(last.msg)) ? cleanLine(last.msg) : arabicLine(last.files, d.path)),
     raw: cleanLine(last.msg),
     scope,
     sha: last.sha.slice(0, 7),
