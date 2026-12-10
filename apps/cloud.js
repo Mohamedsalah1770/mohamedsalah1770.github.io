@@ -35,7 +35,8 @@
     try { window.dispatchEvent(new CustomEvent('mh:cloud', { detail: status() })); } catch (e) {}
   }
   function status() {
-    return { state: st.state, hasVault: !!st.code, uid: st.uid, msg: st.msg, busy: st.busy, diag: st.diag || '' };
+    return { state: st.state, hasVault: !!st.code, uid: st.uid, msg: st.msg, busy: st.busy,
+             diag: (st.diag || '') + (st.uid ? '' : ' · uid=none') };
   }
   function codeOf(err) {
     return (err && (err.code || err.message)) || 'خطأ';
@@ -127,6 +128,7 @@
         linkRef: function (code) { return dbM.doc(db, 'links', code); },
         deleteDoc: dbM.deleteDoc, serverTimestamp: dbM.serverTimestamp,
         Timestamp: dbM.Timestamp,
+        signInAnon: authM.signInAnonymously,
         doc: dbM.doc, getDoc: dbM.getDoc, setDoc: dbM.setDoc,
         updateDoc: dbM.updateDoc, arrayUnion: dbM.arrayUnion,
         onSnapshot: dbM.onSnapshot, deleteField: dbM.deleteField
@@ -170,6 +172,16 @@
       if (!snap.exists()) { st.state = 'off'; st.msg = 'الكود مش موجود'; emit(); return; }
       var d = snap.data() || {};
       var data = d.data || {};
+      /* خزنة من الجيل القديم (من غير members): مفيش جهاز جديد يقدر ينضم ليها،
+         فبنقولها للمالك على طول بدل ما التاني يفضل يفشل في الربط */
+      var mem = d.members;
+      if (fromSaved && (!mem || !mem.length || mem.indexOf(st.uid) < 0)) {
+        st.state = 'error';
+        st.msg = 'الخزنة دي قديمة ومش بتقبل أجهزة جديدة. دوس «أنشئ خزنة على الجهاز ده» — بياناتك هتتنقل لخزنة جديدة، وبعدها اطلع كود ربط.';
+        st.diag = 'vault-legacy';
+        emit();
+        return;
+      }
       var n = 0;
       Object.keys(data).forEach(function (k) {
         var e = data[k] || {};
@@ -230,7 +242,7 @@
   function create() {
     if (st.busy) return Promise.reject(new Error('busy'));
     setBusy(true); emit();
-    return boot().then(function () {
+    return withFreshSession(function () { return boot(); }).then(function () {
       var code = newKey();
       return api.setDoc(api.ref(code), { owner: st.uid, members: [st.uid], data: {}, createdAt: Date.now(), v: 1 })
         .then(function () {
@@ -257,7 +269,7 @@
     if (st.busy) return Promise.reject(new Error('busy'));
     setBusy(true); emit();
     var vid = null;
-    return boot().then(function () {
+    return withFreshSession(function () { return boot(); }).then(function () {
       return api.getDoc(api.linkRef(c));
     }).then(function (snap) {
       if (!snap.exists()) throw new Error('الكود غلط أو خلص أو اتستخدم');
@@ -340,6 +352,22 @@
     if (unsub) { try { unsub(); } catch (e) {} unsub = null; }
     setHome(null);
     st.code = null; st.state = 'off'; st.msg = 'مش متوصل'; emit();
+  }
+
+  /* جلسة مجهولة جديدة: بنستخدمها بس في العمليات اللي بتعمل خزنة أو بتنضم ليها،
+     لأن الهوية بتتغير ومينفعش نعملها لجهاز عنده عضوية قائمة */
+  function freshSession() {
+    return boot().then(function () {
+      return api.auth.signOut().catch(function () {});
+    }).then(function () {
+      return api.signInAnon(api.auth);
+    }).then(function (cred) { st.uid = cred.user.uid; return st.uid; });
+  }
+  function withFreshSession(fn) {
+    return fn().catch(function (err) {
+      if (!err || err.code !== 'permission-denied') throw err;
+      return freshSession().then(fn);
+    });
   }
 
   function reconnect() {
