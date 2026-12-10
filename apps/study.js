@@ -157,7 +157,7 @@
   function ensureStrips() {
     var all = document.getElementById('stp-all');
     if (!all) {
-      var hero = document.querySelector('.ophtho-hero-header') || document.querySelector('.hero');
+      var hero = document.querySelector('.ophtho-hero-header') || document.querySelector('.hero') || document.querySelector('.hd-hero') || document.querySelector('header.app-header') || document.querySelector('.app-header');
       if (hero && hero.parentNode) {
         all = document.createElement('div');
         all.id = 'stp-all';
