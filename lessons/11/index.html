@@ -7310,14 +7310,15 @@ code,.en-term,.ltr,span[dir="ltr"],bdi{unicode-bidi:isolate}
 <script id="ex-pillnorm">
 (function () {
   var SKIP = 'en-term, .term-unit, .en-pill, code, bdi, .nb, .chain-label, .atlas-node, script, style, textarea, input, .nav-tab, [role=tab], [role=tablist], .tab-btn, .tabs, header, .app-header';
-  var RE = /\(([A-Za-z][A-Za-z0-9 &\/'\u2019\-\.\,\%:]{0,70})\)/g;
-  function ok(inner) {
-    if (!inner) return false;
-    if (/\s{2,}/.test(inner)) return false;
-    if ((inner.match(/[A-Za-z]+/g) || []).length > 8) return false;
-    if (/\.\s/.test(inner)) return false;
-    return true;
+  var AR = /[\u0600-\u06FF]/;
+  var RE = /\(([^()]{1,90})\)/g;
+  function isNumeric(s){
+    if (!/[A-Za-z]{2,}/.test(s)) return true;
+    var words = (s.match(/[A-Za-z][A-Za-z0-9\-'\u2019]*/g) || []);
+    if (/^\s*\d/.test(s) && words.length < 2) return true;
+    return false;
   }
+  function isSentence(s){ return /\.\s*$/.test(s.trim()); }
   function run() {
     var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
       acceptNode: function (n) {
@@ -7327,8 +7328,7 @@ code,.en-term,.ltr,span[dir="ltr"],bdi{unicode-bidi:isolate}
         return NodeFilter.FILTER_ACCEPT;
       }
     });
-    var nodes = [];
-    var n;
+    var nodes = []; var n;
     while ((n = walker.nextNode())) nodes.push(n);
     var made = 0;
     nodes.forEach(function (node) {
@@ -7337,10 +7337,21 @@ code,.en-term,.ltr,span[dir="ltr"],bdi{unicode-bidi:isolate}
       var m, pieces = [], last = 0, changed = false;
       while ((m = RE.exec(text))) {
         var inner = m[1];
-        if (!ok(inner)) continue;
+        if (isNumeric(inner) || isSentence(inner)) continue;
         changed = true;
-        pieces.push({ t: 'txt', v: text.slice(last, m.index + 1) });
-        pieces.push({ t: 'pill', v: inner });
+        var before = text.slice(last, m.index + 1);
+        pieces.push({ t: 'txt', v: before });
+        if (AR.test(inner)) {
+          // mixed: split Latin runs into pills, Arabic stays plain
+          var parts = inner.split(/([A-Za-z][A-Za-z0-9 &\/'\u2019\-\.\,\%:\+]*)/);
+          parts.forEach(function (p2) {
+            if (!p2) return;
+            if (/^[A-Za-z]/.test(p2) && /[A-Za-z]{2,}/.test(p2)) { pieces.push({ t: 'pill', v: p2.replace(/\s+$/,'') }); if (/\s$/.test(p2)) pieces.push({t:'txt',v:' '}); }
+            else pieces.push({ t: 'txt', v: p2 });
+          });
+        } else {
+          pieces.push({ t: 'pill', v: inner.trim() });
+        }
         pieces.push({ t: 'txt', v: ')' });
         last = m.index + m[0].length;
       }
@@ -7348,9 +7359,8 @@ code,.en-term,.ltr,span[dir="ltr"],bdi{unicode-bidi:isolate}
       pieces.push({ t: 'txt', v: text.slice(last) });
       var frag = document.createDocumentFragment();
       pieces.forEach(function (p) {
-        if (p.t === 'txt') {
-          if (p.v) frag.appendChild(document.createTextNode(p.v));
-        } else {
+        if (p.t === 'txt') { if (p.v) frag.appendChild(document.createTextNode(p.v)); }
+        else {
           var sp = document.createElement('span');
           sp.className = 'en-term';
           sp.textContent = p.v;
@@ -7371,13 +7381,9 @@ code,.en-term,.ltr,span[dir="ltr"],bdi{unicode-bidi:isolate}
   function boot() {
     setTimeout(run, 150);
     document.addEventListener('click', schedule, true);
-    try {
-      new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true, characterData: true });
-    } catch (e) {}
+    try { new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true, characterData: true }); } catch (e) {}
   }
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', boot);
-  } else { boot(); }
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', boot); } else { boot(); }
 })();
 
 </script>
@@ -7502,4 +7508,4 @@ code,.en-term,.ltr,span[dir="ltr"],bdi{unicode-bidi:isolate}
 </script>
 <style id="ex-hdrfix">header.app-header{ padding-top:54px; }</style>
 </body>
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           </html>
+  </html>
