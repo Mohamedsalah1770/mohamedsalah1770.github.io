@@ -6,6 +6,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>مضاد الذهان ومثبتات المزاج — ٢٥ دواء</title>
+<script id="ad-version">window.AD_VERSION='v1';</script>
 <style>
 
         /* ==========================================================================
@@ -2431,7 +2432,81 @@ header,.app-header,.hd-hero,.view-tabs,.view-tabs-bar,.hdr-tools,.topbar,.tabs,.
     <div class="hdr-dx">الفصام Schizophrenia · الاضطراب الفصامي الوجداني · الاضطراب الذهاني الحاد والعابر · اضطراب الضلالات · ثنائي القطب Bipolar disorder النوع الأول · ثنائي القطب النوع الثاني</div>
   </div>
   <button class="dark-mode-switch-btn" id="themeBtn" type="button">🌙 Dark</button>
+  <span class="ad-ver" id="adVer" title="إصدار الملف" aria-label="إصدار الملف"></span>
 </header>
+
+<style id="ad-ver-style">
+#adVer.ad-ver{
+  position:absolute; top:14px; left:22px; z-index:6;
+  display:inline-flex; align-items:center; justify-content:center;
+  font-family:inherit; font-size:.7rem; font-weight:800; line-height:1;
+  padding:5px 9px; border-radius:999px; cursor:default; user-select:none;
+  border:1px solid var(--border-color); background:var(--bg-elevated);
+  color:var(--text-secondary); opacity:.7; letter-spacing:.02em;
+}
+#adVer.ad-ver:empty{display:none}
+</style>
+<script id="ad-update-guard">
+(function(){
+  var VER = (typeof window.AD_VERSION === 'string' && window.AD_VERSION) ? window.AD_VERSION : 'v1';
+  var KEY = 'adVer:antipsychotics:' + VER;
+
+  /* رقم الإصدار ظاهر في الهيدر — نفس المصدر الوحيد للنسخة */
+  function label(){
+    try {
+      var el = document.getElementById('adVer');
+      if (el){ el.textContent = VER; el.title = 'إصدار الملف: ' + VER; }
+    } catch(e){}
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', label);
+  else label();
+  label();
+
+  try { if (location.protocol.indexOf('http') !== 0) return; } catch(e){ return; }
+
+  function num(v){ var m = String(v || '').match(/(\d+)/); return m ? parseInt(m[1], 10) : 0; }
+
+  function killCaches(){
+    try {
+      if (!window.caches) return Promise.resolve();
+      return caches.keys().then(function(ks){
+        return Promise.all(ks.filter(function(k){ return /^salah-antipsychotics-/.test(k); })
+          .map(function(k){ return caches.delete(k); }));
+      }).catch(function(){});
+    } catch(e){ return Promise.resolve(); }
+  }
+
+  /* 1) الصفحة اتفتحت من كاش قديم؟ نجيب نسخة من الشبكة ونقارن رقم الإصدار */
+  try {
+    if (!sessionStorage.getItem(KEY)){
+      fetch(location.pathname + location.search, { cache: 'no-store', credentials: 'same-origin' })
+        .then(function(r){ return r && r.ok ? r.text() : null; })
+        .then(function(t){
+          if (!t) return;
+          var m = t.match(/AD_VERSION\s*=\s*'([^']+)'/);
+          if (!m) return;                       /* السيرفر لسه على نسخة قديمة من غير رقم */
+          if (m[1] === VER) return;             /* نفس اللي شغالة */
+          if (num(m[1]) <= num(VER)) return;    /* مش أحدث — بلاش نرجع لورا */
+          sessionStorage.setItem(KEY, '1');
+          killCaches().then(function(){ location.reload(); });
+        }).catch(function(){});
+    }
+  } catch(e){}
+
+  /* 2) سيرفس وركر جديد خد السيطرة → ريفريش مرة واحدة بس */
+  try {
+    if ('serviceWorker' in navigator && navigator.serviceWorker.controller){
+      var reloaded = false;
+      navigator.serviceWorker.addEventListener('controllerchange', function(){
+        if (reloaded) return;
+        reloaded = true;
+        try { sessionStorage.setItem(KEY, '1'); } catch(e){}
+        try { location.reload(); } catch(e){}
+      });
+    }
+  } catch(e){}
+})();
+</script>
 
 <nav class="view-tabs" id="tabs">
   <button class="view-tab active" data-view="cards">بطاقات الأدوية</button>
