@@ -7278,5 +7278,40 @@ code,.en-term,.ltr,span[dir="ltr"],bdi{unicode-bidi:isolate}
   try{ new MutationObserver(function(){ if(t)return; t=setTimeout(function(){t=null;pass();},250); }).observe(document.body,{childList:true,subtree:true}); }catch(e){}
 })();
 </script>
+<script id="ex-chipmark">
+(function () {
+  function run() {
+    var btns = [].slice.call(document.querySelectorAll('button.nav-tab'));
+    if (!btns.length) return;
+    var tops = {};
+    btns.forEach(function (b) { tops[Math.round(b.getBoundingClientRect().top)] = 1; });
+    var multiRow = Object.keys(tops).length > 1;
+    var bot = multiRow ? '2px' : '8px';
+    btns.forEach(function (b) {
+      if (b.querySelector('.ex-chip-mark')) return;
+      var m = (b.getAttribute('onclick') || '').match(/switchTab\(\s*['"]([^'"]+)['"]/);
+      if (!m) return;
+      var panel = document.getElementById(m[1]);
+      if (!panel) return;
+      var n = panel.querySelectorAll('.ex-chip-btn').length;
+      if (!n) return;
+      if (getComputedStyle(b).position === 'static') b.style.position = 'relative';
+      var mark = document.createElement('span');
+      mark.className = 'ex-chip-mark';
+      mark.setAttribute('aria-hidden', 'false');
+      mark.setAttribute('role', 'img');
+      mark.setAttribute('aria-label', n + ' اشرح');
+      mark.setAttribute('title', n + ' أزرار اشرح في هذا التاب');
+      mark.setAttribute('data-n', n);
+      mark.style.cssText = 'position:absolute;bottom:'+bot+';left:50%;transform:translateX(-50%);width:0;height:0;border-left:3.5px solid transparent;border-right:3.5px solid transparent;border-top:4px solid var(--success,#22c55e);pointer-events:none;';
+      b.appendChild(mark);
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { setTimeout(run, 80); setTimeout(run, 500); });
+  } else { setTimeout(run, 80); setTimeout(run, 500); }
+})();
+
+</script>
 </body>
   </html>
