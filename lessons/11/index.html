@@ -7339,15 +7339,18 @@ code,.en-term,.ltr,span[dir="ltr"],bdi{unicode-bidi:isolate}
         var inner = m[1];
         if (isNumeric(inner) || isSentence(inner)) continue;
         changed = true;
-        var before = text.slice(last, m.index + 1);
+        var before = text.slice(last, m.index);
         pieces.push({ t: 'txt', v: before });
+        pieces.push({ t: 'txt', v: '(' });
         if (AR.test(inner)) {
-          // mixed: split Latin runs into pills, Arabic stays plain
           var parts = inner.split(/([A-Za-z][A-Za-z0-9 &\/'\u2019\-\.\,\%:\+]*)/);
           parts.forEach(function (p2) {
             if (!p2) return;
-            if (/^[A-Za-z]/.test(p2) && /[A-Za-z]{2,}/.test(p2)) { pieces.push({ t: 'pill', v: p2.replace(/\s+$/,'') }); if (/\s$/.test(p2)) pieces.push({t:'txt',v:' '}); }
-            else pieces.push({ t: 'txt', v: p2 });
+            if (/^[A-Za-z]/.test(p2) && /[A-Za-z]{2,}/.test(p2)) {
+              var trail = /\s$/.test(p2);
+              pieces.push({ t: 'pill', v: p2.replace(/\s+$/, '') });
+              if (trail) pieces.push({ t: 'txt', v: ' ' });
+            } else { pieces.push({ t: 'txt', v: p2 }); }
           });
         } else {
           pieces.push({ t: 'pill', v: inner.trim() });
@@ -7357,6 +7360,7 @@ code,.en-term,.ltr,span[dir="ltr"],bdi{unicode-bidi:isolate}
       }
       if (!changed) return;
       pieces.push({ t: 'txt', v: text.slice(last) });
+
       var frag = document.createDocumentFragment();
       pieces.forEach(function (p) {
         if (p.t === 'txt') { if (p.v) frag.appendChild(document.createTextNode(p.v)); }
@@ -7389,11 +7393,11 @@ code,.en-term,.ltr,span[dir="ltr"],bdi{unicode-bidi:isolate}
 </script>
 <script id="ex-termgloss">
 (function(){
-  var TERMS = [["حلقة القلق والتعزيز السلبي", "Anxiety Cycle & Negative Reinforcement"], ["صياغة الحالة المعرفية السلوكية", "Cognitive-Behavioural Case Formulation"], ["التصدع (انسحابي/مواجهي)", "Alliance Rupture (Withdrawal / Confrontation)"], ["الخريطة التشخيصية وفحص الأمان", "Diagnostic Map & Safety Screening"], ["بروتوكول تحويل الشكوى لهدف", "Complaint-to-Goal Protocol"], ["رصد التأثيرات الجانبية السوماتية", "Somatic Side-Effect Monitoring"], ["خطة السلامة ذات الخطوات الست", "Six-Step Safety Plan"], ["التثقيف الدوائي المدمج", "Integrated Medication Education"], ["حظر البنزوديازيبينات الميدانية", "In-Vivo Benzodiazepine Ban"], ["حظر التخدير البنزوديازيبيني أثناء الواجب الميداني", "Benzodiazepine Anaesthesia Ban During Homework"], ["حظر التهدئة البنزوديازيبينية الطارئة", "Ban on Emergency Benzodiazepine Rescue"], ["التفكيك المعرفي والفسيولوجي للتهديد", "Cognitive & Physiological Threat Deconstruction"], ["كسر حلقة الأمان", "Breaking the Safety-Behaviour Loop"], ["الرفض السلوكي الصارم لدروع الأمان", "Firm Behavioural Refusal of Safety Behaviours"], ["تأطير نافذة التحمل والتشفير القشري", "Window of Tolerance & Cortical Encoding Framing"], ["إدارة نوبة الاستثارة وتجريد الأمان", "Arousal Management & Safety-Signal Stripping"], ["النوبات الاختلاجية الانسحابية والهذيان", "Withdrawal Seizures & Delirium"], ["سحب تناسبي", "Proportional Taper"], ["منحنى السحب التناسبي", "Proportional Taper Curve"], ["أعراض انسحاب قد تشمل نوبات اختلاجية", "Withdrawal Symptoms incl. Seizures"], ["دواء خاضع للرقابة", "Controlled Drug"], ["طويل المفعول", "Long-Acting"], ["نشوة (~4% مقابل 1% دواء وهمي)", "Euphoria (4% vs 1% Placebo)"], ["مراقبة الأفكار الانتحارية", "Suicidal-Ideation Monitoring"], ["فحص طبي مسبق قبل التعرض الحسي الداخلي", "Medical Screen Before Interoceptive Exposure"], ["التنفس من قشّة ضيقة", "Straw Breathing"], ["الدوران على الكرسي المتحرك", "Chair Spinning"], ["التجربة السلوكية المعدلة", "Modified Behavioural Experiment"], ["الميكانيزم الفسيولوجي والسلوكي", "Physiological & Behavioural Mechanism"], ["الأثر النيوروبيولوجي", "Neurobiological Effect"], ["الأثر العصبي", "Neural Effect"], ["التعامل مع الاسترسال السردي", "Handling Narrative Venting"], ["التأطير الهيكلي الموجز", "Brief Structural Framing"], ["استخلاص الرسالة المحورية", "Core-Message Extraction"], ["التجسير", "Bridging"], ["الترسانة العلاجية المدمجة", "Integrated Treatment Arsenal"], ["المبدأ القياسي (السحب التناسبي/القطعي الزائد)", "Standard Principle (Proportional / Hyperbolic Taper)"], ["تسارع قلبي مباغت", "Sudden Tachycardia"], ["ارتعاش في الأطراف", "Tremor"], ["توجس دائم من الموت", "Fear of Dying"], ["امتناعه عن الذهاب للعمل", "Avoidance / Occupational Impairment"], ["فرط نشاط الغدة الدرقية المحاكي", "Hyperthyroidism Mimic"], ["إحالة لطبيب الغدد الصماء", "Endocrinology Referral"], ["الإغماء الوعائي", "Vasovagal Syncope"], ["التسرع القلبي", "Tachycardia"], ["تسرع قلبي عاصف", "Tachycardia"], ["النغزات الصدرية", "Precordial Pain"], ["الاختناق السوماتي", "Somatic Choking"], ["الدوار المحيطي", "Peripheral Vertigo"], ["فقدان الوعي", "Loss of Consciousness"], ["أعراضاً غير نمطية", "Atypical Symptoms"], ["التلعثم", "Stuttering"], ["الأرق", "Insomnia"], ["خلل جنسي", "Sexual Dysfunction"], ["خطر نزيف", "Bleeding Risk"], ["طقس أمان", "Safety Ritual"], ["طقوس الأمان", "Safety Rituals"], ["سلوكيات الأمان", "Safety Behaviours"], ["التعزيز السلبي", "Negative Reinforcement"], ["التقييم الكارثي", "Catastrophic Appraisal"], ["الاستثارة السوماتية", "Somatic Arousal"], ["الإنذار الكاذب", "False Alarm"], ["التفريغ السمبثاوي", "Sympathetic Discharge"], ["الفص الجبهي", "Prefrontal Cortex"], ["القوس الانعكاسي", "Reflex Arc"], ["التجنب الميداني", "In-Vivo Avoidance"], ["الاستبعاد العضوي", "Organic Rule-Out"], ["المحاكيات العضوية", "Medical Mimics"], ["تصدع التحالف", "Alliance Rupture"], ["التصدع الانسحابي", "Withdrawal Rupture"], ["التحالف", "Therapeutic Alliance"], ["سحب المهدئات", "Benzodiazepine Taper"], ["حبة الجيب", "Pocket Pill"], ["الفحص الدوائي", "Medication Check"], ["مقاييس الشدة", "Severity Scales"], ["الالتزام العلاجي", "Treatment Adherence"], ["التسكين", "Symptom Suppression"], ["مسح تعاطي المواد", "Substance Use Screening"], ["الكرَب", "Distress"], ["فقدان السيطرة", "Loss of Control"], ["الخوف من الجنون", "Fear of Going Mad"], ["التردد", "Ambivalence"], ["صمود تجنبي جازم", "Entrenched Avoidant Stance"], ["قوس القلق التفاعلي", "Anxiety Reflex Arc"], ["لطبيب الغدد الصماء", "Endocrinology Referral"], ["اختناق سوماتي", "Somatic Choking"], ["دوار محيطي", "Peripheral Vertigo"], ["صمود تجنبي", "Entrenched Avoidant Stance"], ["المبدأ القياسي", "Standard Principle"]];
+  var TERMS = [["حلقة القلق والتعزيز السلبي", "Anxiety Cycle \u0026 Negative Reinforcement"], ["صياغة الحالة المعرفية السلوكية", "Cognitive-Behavioural Case Formulation"], ["التصدع (انسحابي/مواجهي)", "Alliance Rupture (Withdrawal / Confrontation)"], ["الخريطة التشخيصية وفحص الأمان", "Diagnostic Map \u0026 Safety Screening"], ["بروتوكول تحويل الشكوى لهدف", "Complaint-to-Goal Protocol"], ["رصد التأثيرات الجانبية السوماتية", "Somatic Side-Effect Monitoring"], ["خطة السلامة ذات الخطوات الست", "Six-Step Safety Plan"], ["التثقيف الدوائي المدمج", "Integrated Medication Education"], ["حظر البنزوديازيبينات الميدانية", "In-Vivo Benzodiazepine Ban"], ["حظر التخدير البنزوديازيبيني أثناء الواجب الميداني", "Benzodiazepine Anaesthesia Ban During Homework"], ["حظر التهدئة البنزوديازيبينية الطارئة", "Ban on Emergency Benzodiazepine Rescue"], ["التفكيك المعرفي والفسيولوجي للتهديد", "Cognitive \u0026 Physiological Threat Deconstruction"], ["كسر حلقة الأمان", "Breaking the Safety-Behaviour Loop"], ["الرفض السلوكي الصارم لدروع الأمان", "Firm Behavioural Refusal of Safety Behaviours"], ["تأطير نافذة التحمل والتشفير القشري", "Window of Tolerance \u0026 Cortical Encoding Framing"], ["إدارة نوبة الاستثارة وتجريد الأمان", "Arousal Management \u0026 Safety-Signal Stripping"], ["النوبات الاختلاجية الانسحابية والهذيان", "Withdrawal Seizures \u0026 Delirium"], ["سحب تناسبي", "Proportional Taper"], ["منحنى السحب التناسبي", "Proportional Taper Curve"], ["أعراض انسحاب قد تشمل نوبات اختلاجية", "Withdrawal Symptoms incl. Seizures"], ["دواء خاضع للرقابة", "Controlled Drug"], ["طويل المفعول", "Long-Acting"], ["نشوة (~4% مقابل 1% دواء وهمي)", "Euphoria (4% vs 1% Placebo)"], ["مراقبة الأفكار الانتحارية", "Suicidal-Ideation Monitoring"], ["فحص طبي مسبق قبل التعرض الحسي الداخلي", "Medical Screen Before Interoceptive Exposure"], ["التنفس من قشّة ضيقة", "Straw Breathing"], ["الدوران على الكرسي المتحرك", "Chair Spinning"], ["التجربة السلوكية المعدلة", "Modified Behavioural Experiment"], ["الميكانيزم الفسيولوجي والسلوكي", "Physiological \u0026 Behavioural Mechanism"], ["الأثر النيوروبيولوجي", "Neurobiological Effect"], ["الأثر العصبي", "Neural Effect"], ["التعامل مع الاسترسال السردي", "Handling Narrative Venting"], ["التأطير الهيكلي الموجز", "Brief Structural Framing"], ["استخلاص الرسالة المحورية", "Core-Message Extraction"], ["التجسير", "Bridging"], ["الترسانة العلاجية المدمجة", "Integrated Treatment Arsenal"], ["المبدأ القياسي (السحب التناسبي/القطعي الزائد)", "Standard Principle (Proportional / Hyperbolic Taper)"], ["تسارع قلبي مباغت", "Sudden Tachycardia"], ["ارتعاش في الأطراف", "Tremor"], ["توجس دائم من الموت", "Fear of Dying"], ["امتناعه عن الذهاب للعمل", "Avoidance / Occupational Impairment"], ["فرط نشاط الغدة الدرقية المحاكي", "Hyperthyroidism Mimic"], ["إحالة لطبيب الغدد الصماء", "Endocrinology Referral"], ["الإغماء الوعائي", "Vasovagal Syncope"], ["التسرع القلبي", "Tachycardia"], ["تسرع قلبي عاصف", "Tachycardia"], ["النغزات الصدرية", "Precordial Pain"], ["الاختناق السوماتي", "Somatic Choking"], ["الدوار المحيطي", "Peripheral Vertigo"], ["فقدان الوعي", "Loss of Consciousness"], ["أعراضاً غير نمطية", "Atypical Symptoms"], ["التلعثم", "Stuttering"], ["الأرق", "Insomnia"], ["خلل جنسي", "Sexual Dysfunction"], ["خطر نزيف", "Bleeding Risk"], ["طقس أمان", "Safety Ritual"], ["طقوس الأمان", "Safety Rituals"], ["سلوكيات الأمان", "Safety Behaviours"], ["التعزيز السلبي", "Negative Reinforcement"], ["التقييم الكارثي", "Catastrophic Appraisal"], ["الاستثارة السوماتية", "Somatic Arousal"], ["الإنذار الكاذب", "False Alarm"], ["التفريغ السمبثاوي", "Sympathetic Discharge"], ["الفص الجبهي", "Prefrontal Cortex"], ["القوس الانعكاسي", "Reflex Arc"], ["التجنب الميداني", "In-Vivo Avoidance"], ["الاستبعاد العضوي", "Organic Rule-Out"], ["المحاكيات العضوية", "Medical Mimics"], ["تصدع التحالف", "Alliance Rupture"], ["التصدع الانسحابي", "Withdrawal Rupture"], ["التحالف", "Therapeutic Alliance"], ["سحب المهدئات", "Benzodiazepine Taper"], ["حبة الجيب", "Pocket Pill"], ["الفحص الدوائي", "Medication Check"], ["مقاييس الشدة", "Severity Scales"], ["الالتزام العلاجي", "Treatment Adherence"], ["التسكين", "Symptom Suppression"], ["مسح تعاطي المواد", "Substance Use Screening"], ["الكرَب", "Distress"], ["فقدان السيطرة", "Loss of Control"], ["الخوف من الجنون", "Fear of Going Mad"], ["التردد", "Ambivalence"], ["صمود تجنبي جازم", "Entrenched Avoidant Stance"], ["قوس القلق التفاعلي", "Anxiety Reflex Arc"], ["لطبيب الغدد الصماء", "Endocrinology Referral"], ["اختناق سوماتي", "Somatic Choking"], ["دوار محيطي", "Peripheral Vertigo"], ["صمود تجنبي", "Entrenched Avoidant Stance"], ["المبدأ القياسي", "Standard Principle"]];
   var SKIP = '.en-term, .term-unit, .en-pill, code, bdi, .ex-wrap, .ex-body, script, style, textarea, input, .ex-chip-btn, .nav-tab, [role=tab], [role=tablist], .tab-btn, .tabs, header, .app-header, button, a';
   var GSEEN = {}; var made = 0;
   function esc(s){ return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'); }
-  function near(node, txt, idx, len){
+  function near(node, txt, idx, len, en){
     var after = txt.slice(idx+len, idx+len+60);
     var before = txt.slice(Math.max(0, idx-20), idx);
     if (/[A-Za-z]/.test(after) || /[A-Za-z]/.test(before)) return true;
@@ -7404,6 +7408,7 @@ code,.en-term,.ltr,span[dir="ltr"],bdi{unicode-bidi:isolate}
       if (at >= 0){
         var tail = all.slice(at, at + len + 70);
         if (/[A-Za-z]{3,}/.test(tail)) return true;
+        if (en && all.indexOf(en) >= 0) return true;
       }
       blk = blk.parentElement;
     }
@@ -7432,7 +7437,7 @@ code,.en-term,.ltr,span[dir="ltr"],bdi{unicode-bidi:isolate}
           var m = re.exec(text);
           if (!m) continue;
           var at = m.index + m[1].length;
-          if (near(node, text, at, ar.length)) { GSEEN[ar] = 1; continue; }
+          if (near(node, text, at, ar.length, en)) { GSEEN[ar] = 1; continue; }
           hits.push({ at: at, len: ar.length, en: en, ar: ar });
           GSEEN[ar] = 1;
         }
@@ -7442,8 +7447,11 @@ code,.en-term,.ltr,span[dir="ltr"],bdi{unicode-bidi:isolate}
         hits.forEach(function(h){
           if (h.at < last) return;
           frag.appendChild(document.createTextNode(text.slice(last, h.at + h.len)));
+          frag.appendChild(document.createTextNode(' ('));
           var sp = document.createElement('span'); sp.className = 'en-term'; sp.textContent = h.en;
-          frag.appendChild(sp); last = h.at + h.len; made++;
+          frag.appendChild(sp);
+          frag.appendChild(document.createTextNode(')'));
+          last = h.at + h.len; made++;
         });
         frag.appendChild(document.createTextNode(text.slice(last)));
         node.parentNode.replaceChild(frag, node);
@@ -7508,4 +7516,4 @@ code,.en-term,.ltr,span[dir="ltr"],bdi{unicode-bidi:isolate}
 </script>
 <style id="ex-hdrfix">header.app-header{ padding-top:54px; }</style>
 </body>
-  </html>
+                </html>
