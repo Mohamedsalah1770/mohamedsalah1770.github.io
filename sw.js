@@ -19,6 +19,7 @@ const SHELL = [
 const OTHERS = ['/apps/', '/lessons/'];
 
 // بصمة النسخة: بنحطها في الصفحة نفسها عشان نقدر نشوف من الدوم أي نسخة شغالة على الجهاز
+const GUARD = '<script>try{(function(){function go(){try{var r=document.getElementById("live");if(!r)return;var y=0,raf=0;function now(){raf=0;var d=r.getBoundingClientRect().top,ny=y-d;if(Math.abs(ny)<0.5)ny=0;if(Math.abs(ny-y)>0.5){y=ny;r.style.transform=ny?"translateY("+ny+"px)":"";}window.__pinDebug={top:Math.round(d*10)/10,applied:y,at:Date.now()};}function q(){if(!raf)raf=requestAnimationFrame(now);}document.addEventListener("scroll",q,{passive:true,capture:true});addEventListener("resize",q);addEventListener("orientationchange",function(){y=0;r.style.transform="";setTimeout(q,150);setTimeout(q,600);});if(window.visualViewport){visualViewport.addEventListener("resize",q);visualViewport.addEventListener("scroll",q);}q();}catch(e){window.__pinDebug={error:String(e)};}}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();})()}catch(e){}</script>';
 const STAMP = '<script>document.documentElement.setAttribute("data-build","' + BUILD + '");</script>';
 
 async function stampDoc(res) {
@@ -29,7 +30,7 @@ async function stampDoc(res) {
     const text = await res.text();
     const m = text.match(/<head[^>]*>/i);
     const at = m ? m.index + m[0].length : 0;
-    const out = text.slice(0, at) + STAMP + text.slice(at);
+    const out = text.slice(0, at) + STAMP + GUARD + text.slice(at);
     const h = new Headers(res.headers);
     h.delete('content-length');
     h.delete('content-encoding');
