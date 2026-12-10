@@ -467,4 +467,15 @@
     setTimeout(go, 300);
     setTimeout(go, 1200);
   }
+
+  /* بعض الصفحات بتبني الهيدر متأخر: بنعيد المحاولة شوية لحد ما الشريط الكلي يلاقي مكانه */
+  (function retryStrips() {
+    if (!APP) return;
+    var n = 0;
+    var t = setInterval(function () {
+      n++;
+      try { updateBars(); } catch (e) {}
+      if (document.getElementById('stp-all') || n > 30) clearInterval(t);
+    }, 400);
+  })();
 })();
