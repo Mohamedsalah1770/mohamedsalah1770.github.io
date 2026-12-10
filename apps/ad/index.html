@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>مضادات الاكتئاب — ٣٠ دواء</title>
-<script id="ad-version">window.AD_VERSION='v5';</script>
+<script id="ad-version">window.AD_VERSION='v9';</script>
 <style>
 
         /* ==========================================================================
@@ -11064,7 +11064,7 @@ main#app{ padding-bottom:calc(78px + env(safe-area-inset-bottom, 0px)) !importan
 </style>
 <script id="ad-update-guard">
 (function(){
-  var VER = (typeof window.AD_VERSION === 'string' && window.AD_VERSION) ? window.AD_VERSION : 'v5';
+  var VER = (typeof window.AD_VERSION === 'string' && window.AD_VERSION) ? window.AD_VERSION : 'v9';
 
   /* رقم الإصدار ظاهر في الهيدر — نفس المصدر الوحيد للنسخة */
   function label(){
@@ -11134,5 +11134,283 @@ main#app{ padding-bottom:calc(78px + env(safe-area-inset-bottom, 0px)) !importan
   box-sizing:border-box !important;
 }
 </style>
+<script id="ad-sim-page">
+/* ===== v6: صفحة «المتشابهات» — كل جداول التفريق الموجودة في بيانات التطبيق في مكان واحد ===== */
+(function(){
+  if (window.__simPage) return;
+  window.__simPage = 1;
+  if (typeof DATA === 'undefined') return;
+
+  var esc = function(t){ return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
+  var arN = function(n){ try { return (typeof dxAr==='function')?dxAr(n):String(n); } catch(e){ return String(n); } };
+  function norm(t){
+    return String(t||'').replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي')
+      .replace(/ئ/g,'ي').replace(/ؤ/g,'و').replace(/ة/g,'ه').replace(/[\u2019\u2018'`]/g,'').replace(/\s+/g,' ').toLowerCase().trim();
+  }
+  function drugName(id){
+    var d = null;
+    try { d = DRUGS.filter(function(x){ return x.id===id; })[0]; } catch(e){}
+    return d ? (d.name || id) : id;
+  }
+  function drugAr(id){ try { return (window.ALIAS_AR && ALIAS_AR[id]) || ''; } catch(e){ return ''; } }
+
+  var SECTIONS = [];
+  function addSection(key, title, note, rows, cols){
+    if (!rows.length) return;
+    SECTIONS.push({key:key, title:title, note:note||'', rows:rows, cols:cols});
+  }
+
+  /* 1) فروق داخل الصنف: عمر النصف والجرعة وأهم تفاعل من بيانات كل دوا */
+  (function(){
+    var rows=[];
+    try {
+      var byClass={};
+      DRUGS.forEach(function(d){
+        var c=(typeof CLASS_OF!=='undefined'&&CLASS_OF[d.id])||'other';
+        (byClass[c]=byClass[c]||[]).push(d);
+      });
+      Object.keys(byClass).forEach(function(c){
+        byClass[c].forEach(function(d){
+          rows.push({cls:c, cells:[
+            '<bdi class="num" dir="ltr">'+esc(d.name||d.id)+'</bdi>',
+            '<bdi class="num" dir="ltr">'+esc(d.halfLife||'—')+'</bdi>',
+            '<bdi class="num" dir="ltr">'+esc((d.minDose||'')+(d.ceiling?(' → '+d.ceiling):''))+'</bdi>',
+            esc(d.keyInteraction||'—')
+          ], drug:d.id});
+        });
+      });
+    } catch(e){}
+    addSection('dose','فروق الجرعة وعمر النصف وأهم تفاعل','صف لكل دوا، مرتب بالفئة. من حقول كل دوا في الملف نفسه.',rows,['الدوا','عمر النصف','الجرعة','أهم تفاعل']);
+  })();
+
+  /* 2) القصور الكلوي والكبدي */
+  (function(){
+    var rows=[];
+    try {
+      Object.keys(DATA.REN_HEP||{}).forEach(function(id){
+        var txt=String(DATA.REN_HEP[id]||'');
+        var renal='', hepatic='';
+        var mk=txt.split(/كبدي\s*:/);
+        if (mk.length>1){ renal=mk[0].replace(/كلوي\s*:/,'').trim(); hepatic=mk.slice(1).join('كبدي:').trim(); }
+        else renal=txt.replace(/كلوي\s*:/,'').trim();
+        rows.push({cls:'', cells:['<bdi class="num" dir="ltr">'+esc(drugName(id))+'</bdi>', esc(renal||'—'), esc(hepatic||'—')], drug:id});
+      });
+    } catch(e){}
+    addSection('renhep','القصور الكلوي والكبدي','كل دوا: اللي بيتغير في الكلى واللي بيتغير في الكبد، من جدول الملف.',rows,['الدوا','قصور كلوي','قصور كبدي']);
+  })();
+
+  /* 3) التفاعلات الخطيرة */
+  (function(){
+    var rows=[];
+    try {
+      (DATA.INTERACTIONS||[]).forEach(function(x){
+        rows.push({cls:'', cells:[esc(x.a||''), esc(x.b||''), esc(x.mech||''), esc(x.mgmt||''), '<bdi class="num" dir="ltr">'+esc(x.src||'')+'</bdi>'], drug:''});
+      });
+    } catch(e){}
+    addSection('inter','التفاعلات الخطيرة','كل تفاعل: الطرفين، الميكانيزم، والتدبير.',rows,['أ','ب','الميكانيزم','التدبير','المصدر']);
+  })();
+
+  /* 4) الأيض والإنزيمات */
+  (function(){
+    var rows=[];
+    try {
+      (DATA.CYP||[]).forEach(function(x){
+        rows.push({cls:'', cells:['<bdi class="num" dir="ltr">'+esc(x.drug||'')+'</bdi>', '<bdi class="num" dir="ltr">'+esc(x.metab||'—')+'</bdi>', '<bdi class="num" dir="ltr">'+esc(x.inhib||'—')+'</bdi>'], drug:''});
+      });
+    } catch(e){}
+    addSection('cyp','الأيض والإنزيمات','مين بيتكسر عن طريق إيه، ومين بيثبط إيه.',rows,['الدوا','الإنزيمات','التثبيط']);
+  })();
+
+  /* 5) الأعراض الجانبية اللي بتتشابه أسماؤها: مين بيعمل إيه والسبب */
+  (function(){
+    var rows=[];
+    try {
+      var side=null;
+      (DATA.PICK||[]).forEach(function(st){ if(st && st.id==='side') side=st; });
+      if (side && side.opts){
+        side.opts.forEach(function(o){
+          var ids=Object.keys(o.drop||{});
+          ids.forEach(function(id){
+            rows.push({cls:o.t||o.id, cells:[esc(o.t||o.id),'<bdi class="num" dir="ltr">'+esc(drugName(id))+'</bdi>', esc(o.drop[id])], drug:id});
+          });
+        });
+      }
+    } catch(e){}
+    addSection('sides','الأعراض الجانبية المتشابهة','لكل عرض: الأدوية اللي بتعمله والسبب من الملف.',rows,['العرض','الدوا','السبب']);
+  })();
+
+  /* ---- الواجهة ---- */
+  var style=document.createElement('style'); style.id='sim-css';
+  style.textContent = [
+    '#simView{display:none;max-width:1180px;margin:0 auto;padding:10px 14px 80px}',
+    '#simView.on{display:block}',
+    '#simHead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}',
+    '#simHead h2{font-size:1.05rem;margin:0;font-weight:800}',
+    '#simQ{flex:1 1 220px;min-width:0;padding:10px 13px;border-radius:12px;border:1px solid var(--border-color);background:var(--bg-surface);color:inherit;font:inherit;font-size:.92rem}',
+    '#simCount{font-size:.8rem;color:var(--text-muted);font-weight:700}',
+    '.sim-sec{margin:14px 0 0;border:1px solid var(--border-color);border-radius:14px;background:var(--bg-surface);overflow:hidden}',
+    '.sim-sec>h3{margin:0;padding:11px 13px;font-size:.92rem;font-weight:800;background:var(--primary-soft);border-bottom:1px solid var(--border-color)}',
+    '.sim-sec>p{margin:0;padding:8px 13px;font-size:.76rem;color:var(--text-muted);line-height:1.7;border-bottom:1px dashed var(--border-color)}',
+    '.sim-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}',
+    '.sim-sec table{width:100%;min-width:700px;border-collapse:collapse;font-size:.82rem}',
+    '.sim-sec th,.sim-sec td{padding:8px 10px;border-bottom:1px solid var(--border-color);text-align:right;vertical-align:top;line-height:1.7}',
+    '#simView{overflow-x:hidden}',
+    '.sim-sec th{font-weight:800;color:var(--text-secondary);font-size:.76rem;white-space:nowrap!important;word-break:keep-all!important}',
+    '.sim-sec tr:last-child td{border-bottom:0}',
+    '.sim-sec bdi{unicode-bidi:isolate;direction:ltr;overflow-wrap:anywhere;word-break:break-word}',
+    '.sim-sec bdi.num{white-space:nowrap!important;word-break:keep-all!important;overflow-wrap:normal!important}',
+    '.sim-open{font:inherit;font-size:.72rem;font-weight:800;line-height:1.7;cursor:pointer;padding:3px 12px;border-radius:999px;border:1px solid var(--primary);background:transparent;color:var(--primary);margin-inline-start:6px;white-space:nowrap}',
+    '.sim-empty{padding:14px;font-size:.86rem;color:var(--text-muted)}',
+    '.sim-flash{outline:3px solid var(--primary);outline-offset:4px;border-radius:12px;transition:outline .2s}',
+    '@media(max-width:600px){#simView{padding:8px 10px 90px}'
+      + '.sim-wrap{overflow-x:visible}'
+      + '.sim-sec table{display:block;width:100%;min-width:0;font-size:.84rem}'
+      + '.sim-sec thead{display:none}'
+      + '.sim-sec tbody{display:block}'
+      + '.sim-sec tr{display:block;padding:11px 12px;border-bottom:1px solid var(--border-color)}'
+      + '.sim-sec tr:last-child{border-bottom:0}'
+      + '.sim-sec td{display:block;padding:3px 0;border:0!important;line-height:1.75;text-align:right}'
+      + '.sim-sec td::before{content:attr(data-label);display:inline;font-size:.72rem;font-weight:800;color:var(--text-muted);margin-inline-end:6px}'
+      + '.sim-sec td:last-child::before{display:block;margin:0 0 2px}'
+      + '.sim-sec td:first-child{padding:0 0 7px;font-size:.95rem;font-weight:800}'
+      + '.sim-sec td:first-child::before{content:none}'
+      + '.sim-sec td:first-child .sim-open{float:left;margin:0}'
+      + '}'
+  ].join('\n');
+  document.head.appendChild(style);
+
+  var view=document.createElement('section'); view.id='simView';
+  view.innerHTML = '<div id="simHead"><h2>المتشابهات</h2>'
+    + '<input id="simQ" type="search" placeholder="دوّر: اسم دوا، عرض، أو كلمة" autocomplete="off" spellcheck="false">'
+    + '<span id="simCount"></span></div><div id="simBody"></div>';
+  document.body.insertBefore(view, document.getElementById('adNavBar')||null);
+
+  /* زر التاب: يتحط في شريط التابات قبل «الأسئلة» لو موجود */
+  var tabsBar=document.querySelector('.view-tabs');
+  var simBtn=null;
+  if (tabsBar){
+    simBtn=document.createElement('button');
+    simBtn.className='view-tab'; simBtn.id='simTab'; simBtn.type='button'; simBtn.textContent='المتشابهات'; simBtn.setAttribute('data-view','similar');
+    var anchor=tabsBar.querySelector('[data-view="quiz"]')||tabsBar.querySelector('[data-view="calc"]');
+    if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(simBtn, anchor);
+    else tabsBar.appendChild(simBtn);
+  }
+
+  function renderBody(q){
+    var nq=norm(q), total=0, html='';
+    SECTIONS.forEach(function(sec){
+      var rows=sec.rows.filter(function(r){
+        if (!nq) return true;
+        var blob=norm(r.cells.join(' ')+' '+(r.cls||''));
+        return blob.indexOf(nq)>=0;
+      });
+      if (!rows.length) return;
+      total+=rows.length;
+      html += '<section class="sim-sec"><h3>'+esc(sec.title)+'</h3>'+(sec.note?'<p>'+esc(sec.note)+'</p>':'')
+        + '<div class="sim-wrap"><table><thead><tr>'+sec.cols.map(function(c){return '<th>'+esc(c)+'</th>';}).join('')+'</tr></thead><tbody>'
+        + rows.map(function(r){
+            var cells=r.cells.slice();
+            if (r.drug){
+              var label=drugName(r.drug);
+              cells[0]=cells[0]+'<button type="button" class="sim-open" data-drug="'+esc(r.drug)+'">افتح</button>';
+            }
+            return '<tr>'+cells.map(function(c,i){return '<td data-label="'+esc(sec.cols[i]||'')+'">'+c+'</td>';}).join('')+'</tr>';
+          }).join('')
+        + '</tbody></table></div></section>';
+    });
+    document.getElementById('simBody').innerHTML = html || '<div class="sim-empty">مفيش حاجة مطابقة للبحث ده.</div>';
+    document.getElementById('simCount').textContent = total ? (arN(total)+' سطر') : '';
+  }
+
+  var tabsEl=document.querySelector('.view-tabs');
+  function open(){
+    view.classList.add('on');
+    var app=document.getElementById('app'); if (app) app.style.display='none';
+    if (tabsEl) tabsEl.style.display='none';
+    if (simBtn) simBtn.classList.add('active');
+    renderBody(document.getElementById('simQ').value||'');
+    try { window.scrollTo(0,0); } catch(e){}
+  }
+  function close(){
+    view.classList.remove('on');
+    var app=document.getElementById('app'); if (app) app.style.display='';
+    if (tabsEl) tabsEl.style.display='';
+    if (simBtn) simBtn.classList.remove('active');
+  }
+  window.__simOpen=open;
+
+  if (simBtn) simBtn.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); open(); }, true);
+  if (simBtn) simBtn.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); });
+  /* أي تاب تاني يقفل الصفحة ويرجّع المحتوى */
+  Array.prototype.forEach.call(document.querySelectorAll('.view-tab'), function(b){
+    if (b.id==='simTab') return;
+    b.addEventListener('click', function(){ if (view.classList.contains('on')) close(); }, true);
+  });
+  document.addEventListener('input', function(e){
+    if (e.target && e.target.id==='simQ') renderBody(e.target.value);
+  });
+  document.addEventListener('click', function(e){
+    var b=e.target && e.target.closest ? e.target.closest('.sim-open') : null;
+    if (!b) return;
+    var id=b.getAttribute('data-drug');
+    var name=drugName(id);
+    close();
+    var cardsTab=document.querySelector('.view-tab[data-view="cards"]');
+    if (cardsTab) cardsTab.click();
+    function findDrug(){
+      var nodes=[].slice.call(document.querySelectorAll('#app *')).filter(function(el){
+        return el.children.length===0 && String(el.textContent).trim().toLowerCase().indexOf(String(name).toLowerCase())===0;
+      });
+      return nodes[0];
+    }
+    setTimeout(function(){
+      try {
+        var el=findDrug();
+        if (!el){
+          var cls=(typeof CLASS_OF!=='undefined'&&CLASS_OF[id])||'';
+          var chip=null;
+          [].slice.call(document.querySelectorAll('#app button,#app [data-cls]')).some(function(b){
+            if (cls && b.getAttribute && b.getAttribute('data-cls')===cls){ chip=b; return true; }
+            return false;
+          });
+          if (!chip){
+            [].slice.call(document.querySelectorAll('#app button')).some(function(b){
+              var t=String(b.textContent||'').toLowerCase();
+              if (cls && t.indexOf(cls.toLowerCase())===0){ chip=b; return true; }
+              return false;
+            });
+          }
+          if (chip) chip.click();
+          setTimeout(function(){
+            try { var e2=findDrug(); if (e2){ var c2=e2.closest('.card')||e2.parentElement; c2.scrollIntoView({block:'center'}); c2.classList.add('sim-flash'); setTimeout(function(){c2.classList.remove('sim-flash');},2200);} } catch(x){}
+          }, 700);
+          return;
+        }
+        if (!el){ return; }
+        var card=el.closest('.card')||el.parentElement;
+        card.scrollIntoView({block:'center'});
+        card.classList.add('sim-flash');
+        setTimeout(function(){ card.classList.remove('sim-flash'); }, 2200);
+      } catch(err){}
+    }, 350);
+  });
+  /* زر في شريط التنقل السفلي عشان الصفحة توصل من أي تاب */
+  (function(){
+    var nav=document.getElementById('adNavBar');
+    if (!nav) return;
+    var btn=document.createElement('button');
+    btn.type='button'; btn.id='adNavSim'; btn.className='ad-nav-btn';
+    btn.textContent='المتشابهات';
+    btn.addEventListener('click', function(e){ e.preventDefault(); open(); });
+    var idx=nav.querySelector('#adNavHome');
+    if (idx && idx.parentNode) idx.parentNode.insertBefore(btn, idx.nextSibling);
+    else nav.appendChild(btn);
+  })();
+
+  /* حالة أولية */
+  try { renderBody(''); } catch(e){}
+})();
+
+</script>
 </body>
 </html>
