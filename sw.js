@@ -1,25 +1,66 @@
-// Service worker للهَب على /. Cache salah-hub-v1.
-// التطبيقات والدروس عندهم service workers بتاعتهم على scopes أضيق، فبنقسّم هنا:
-// - أي صفحة أو ملف بيانات (links.json / changelog.json / reports/status.json): نت الأول دايمًا (عشان التابات ما توريش نسخة قديمة)، والكاش بس لو النت وقع.
-// - أيقونات وملفات ثابتة: كاش الأول مع تحديث في الخلفية.
-const CACHE = 'salah-hub-v6';
+// Service worker للهَب على /. نسخة الكاش salah-hub-v7-pin2.
+// القواعد:
+// - أي صفحة (navigation): نت بس، ومفيش رجوع للكاش خالص — عشان ما تفتحش نسخة قديمة أبدًا.
+// - أي ملف بيانات (links.json / changelog.json / content-updates.json / reports/*.json): نت الأول، والكاش بس لو النت وقع.
+// - الأيقونات والملفات الثابتة: كاش الأول مع تحديث في الخلفية.
+// - التثبيت بيكاش كل ملف لوحده: أي 404 في ملف واحد ما يوقفش تفعيل الـ worker الجديد.
+const BUILD = 'v7-pin2';
+const CACHE = 'salah-hub-' + BUILD;
 const SHELL = [
-  '/',
   '/links/links.json',
   '/changelog.json',
   '/content-updates.json',
   '/reports/live.json',
+  '/reports/status.json',
   '/manifest.webmanifest',
-  '/icons/icon-180.png',
-  '/icons/icon-192.png',
-  '/icons/icon-512.png',
+  '/icons/icon.svg',
 ];
 // دي مساحات مش بتاعتنا — التطبيقات والدروس بيحكموا نفسهم
 const OTHERS = ['/apps/', '/lessons/'];
 
+// بصمة النسخة: بنحطها في الصفحة نفسها عشان نقدر نشوف من الدوم أي نسخة شغالة على الجهاز
+const STAMP = '<script>document.documentElement.setAttribute("data-build","' + BUILD + '");</script>';
+
+async function stampDoc(res) {
+  try {
+    if (!res || !res.ok) return res;
+    const ct = res.headers.get('content-type') || '';
+    if (!ct.includes('text/html')) return res;
+    const text = await res.text();
+    const m = text.match(/<head[^>]*>/i);
+    const at = m ? m.index + m[0].length : 0;
+    const out = text.slice(0, at) + STAMP + text.slice(at);
+    const h = new Headers(res.headers);
+    h.delete('content-length');
+    h.delete('content-encoding');
+    return new Response(out, { status: res.status, statusText: res.statusText, headers: h });
+  } catch (err) {
+    return res;
+  }
+}
+
+const OFFLINE =
+  '<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8">' +
+  '<meta name="viewport" content="width=device-width,initial-scale=1"><title>مفيش نت</title>' +
+  '<body style="background:#0b1220;color:#e6edf7;font:16px/1.6 system-ui,sans-serif;padding:2rem;text-align:center">' +
+  '<p>مفيش نت دلوقتي. جرّب تاني أول ما الاتصال يرجع.</p></body></html>';
+
 self.addEventListener('install', (e) => {
   e.waitUntil(
-    caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())
+    (async () => {
+      const c = await caches.open(CACHE);
+      await Promise.all(
+        SHELL.map(async (u) => {
+          try {
+            const res = await fetch(new Request(u, { cache: 'reload' }));
+            if (res && res.ok) await c.put(u, res.clone());
+          } catch (err) {
+            /* ملف واحد بايظ ما يمنعش التفعيل */
+          }
+        })
+      );
+      await self.skipWaiting();
+    })()
   );
 });
 
@@ -43,6 +84,24 @@ self.addEventListener('fetch', (e) => {
   if (OTHERS.some((p) => u.pathname.startsWith(p))) return;
 
   const isDoc = r.mode === 'navigate' || (r.headers.get('accept') || '').includes('text/html');
+
+  if (isDoc) {
+    // نت بس — مفيش نسخة قديمة من الكاش
+    e.respondWith(
+      (async () => {
+        try {
+          return await stampDoc(await fetch(new Request(r, { cache: 'no-store' })));
+        } catch (err) {
+          return new Response(OFFLINE, {
+            status: 503,
+            headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' },
+          });
+        }
+      })()
+    );
+    return;
+  }
+
   const isData =
     u.pathname === '/links/links.json' ||
     u.pathname === '/changelog.json' ||
@@ -53,7 +112,7 @@ self.addEventListener('fetch', (e) => {
   e.respondWith(
     (async () => {
       const c = await caches.open(CACHE);
-      if (isDoc || isData) {
+      if (isData) {
         try {
           const res = await fetch(r, { cache: 'no-store' });
           if (res && res.ok) c.put(r, res.clone());
@@ -67,7 +126,9 @@ self.addEventListener('fetch', (e) => {
       const hit = await c.match(r, { ignoreSearch: true });
       if (hit) {
         fetch(r)
-          .then((res) => { if (res && res.ok) c.put(r, res.clone()); })
+          .then((res) => {
+            if (res && res.ok) c.put(r, res.clone());
+          })
           .catch(() => {});
         return hit;
       }
@@ -76,4 +137,10 @@ self.addEventListener('fetch', (e) => {
       return res;
     })()
   );
+});
+
+self.addEventListener('message', (e) => {
+  if (e.data && e.data.type === 'build' && e.source) {
+    e.source.postMessage({ type: 'build', build: BUILD });
+  }
 });
