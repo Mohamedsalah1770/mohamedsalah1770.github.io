@@ -243,7 +243,8 @@
         });
     }).catch(function (err) {
       setBusy(false); st.state = 'error';
-      st.msg = 'مش قادر أكريت كود: ' + (err && err.code ? err.code : err.message || 'خطأ');
+      st.msg = 'مش قادر أكريت كود: ' + codeOf(err);
+      st.diag = 'create:' + codeOf(err);
       emit(); throw err;
     });
   }
@@ -260,8 +261,12 @@
       return api.getDoc(api.linkRef(c));
     }).then(function (snap) {
       if (!snap.exists()) throw new Error('الكود غلط أو خلص أو اتستخدم');
-      vid = (snap.data() || {}).vault;
+      var d = snap.data() || {};
+      vid = d.vault;
       if (!validKey(vid)) throw new Error('الكود غلط');
+      if (d.usedBy) throw new Error('الكود اتستخدم قبل كده — اطلع كود ربط جديد');
+      var exp = (d.expiresAt && d.expiresAt.toMillis) ? d.expiresAt.toMillis() : 0;
+      if (exp && exp < Date.now()) throw new Error('الكود خلص — صلاحيته 10 دقايق، اطلع كود جديد');
       /* نضيف نفسنا للخزنة بنفس الكود، وبعدين نحرق الكود */
       return api.updateDoc(api.ref(vid), { members: api.arrayUnion(st.uid), joinCode: c });
     }).then(function () {
@@ -270,12 +275,13 @@
       setHome(vid);
       attach(vid);
       setBusy(false);
-      st.state = 'on'; st.msg = 'اتوصل'; emit();
+      st.state = 'on'; st.msg = 'اتوصل'; st.diag = ''; emit();
       pushLocal(true);
       return true;
     }).catch(function (err) {
       setBusy(false); st.state = 'error';
-      st.msg = 'الربط فشل: ' + (err && err.code ? err.code : err.message || 'خطأ');
+      st.msg = 'الربط فشل: ' + codeOf(err);
+      st.diag = 'join:' + codeOf(err);
       emit(); throw err;
     });
   }
@@ -294,7 +300,8 @@
       }).then(function () { setBusy(false); emit(); return { code: code, expiresAt: exp }; });
     }).catch(function (err) {
       setBusy(false); st.state = 'error';
-      st.msg = 'مش قادر أعمل كود ربط: ' + (err && err.code ? err.code : err.message || 'خطأ');
+      st.msg = 'مش قادر أعمل كود ربط: ' + codeOf(err);
+      st.diag = 'pair:' + codeOf(err);
       emit(); throw err;
     });
   }
@@ -323,7 +330,8 @@
         });
     }).catch(function (err) {
       setBusy(false); st.state = 'error';
-      st.msg = 'مش قادر أعمل كود جديد: ' + (err && err.code ? err.code : err.message || 'خطأ');
+      st.msg = 'مش قادر أعمل كود جديد: ' + codeOf(err);
+      st.diag = 'rotate:' + codeOf(err);
       emit(); throw err;
     });
   }

@@ -211,7 +211,7 @@
     if (window.__mhCloudTag) return;
     window.__mhCloudTag = true;
     var s = document.createElement('script');
-    s.src = '/apps/cloud.js';
+    s.src = '/apps/cloud.js?v=3';
     s.async = true;
     (document.head || document.documentElement).appendChild(s);
   })();
