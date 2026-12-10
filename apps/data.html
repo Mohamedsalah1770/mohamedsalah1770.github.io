@@ -42,11 +42,13 @@ label.tog{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mut
     <h2>مزامنة بين الأجهزة</h2>
     <p class="sub">الجهاز الأول بيعمل خزنة، وبعدين بتطلّع كود ربط قصير (بيشتغل 10 دقايق ومرة واحدة) وتكتبه على الجهاز التاني.</p>
     <div id="cstate"><b>بيتحمّل…</b></div>
+    <div class="k" id="diag"></div>
     <div class="row" id="codebox"><span id="codeval">—</span><button id="copy">نسخ الكود</button><span class="k" id="pairnote"></span></div>
     <div class="row" style="margin-top:6px">
       <button class="p" id="mk">أنشئ خزنة على الجهاز ده</button>
       <button class="p" id="pair">كود ربط لجهاز جديد</button>
       <button class="d" id="rot">فك كل الأجهزة التانية</button>
+      <button id="retry">جرّب تاني</button>
     </div>
     <div class="row" style="margin-top:10px">
       <input id="joincode" maxlength="12" placeholder="كود الربط" inputmode="latin" autocomplete="off">
@@ -54,6 +56,7 @@ label.tog{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mut
     </div>
     <label class="tog"><input type="checkbox" id="notes"> شارك الملاحظات الحرة بين الأجهزة كمان</label>
     <div class="note">«فك كل الأجهزة التانية» بينقل البيانات لخزنة جديدة ويمسح القديمة، وأي جهاز تاني بيبطّل يستقبل أو يبعت وبيحتاج كود ربط جديد.</div>
+    <div class="note">لو الحالة فضلت واقفة على «بيتصل…» دقيقة كاملة: حدّث الصفحة، وافتحها في كروم بدل المتصفح اللي جوه تيليجرام.</div>
   </div>
 
   <div class="card">
@@ -107,11 +110,12 @@ var codebox = document.getElementById('codebox');
 var codeval = document.getElementById('codeval');
 var pairBtn = document.getElementById('pair');
 var mk = document.getElementById('mk'), rot = document.getElementById('rot'), joinBtn = document.getElementById('join');
+var retry = document.getElementById('retry'), diag = document.getElementById('diag');
 var jc = document.getElementById('joincode'), notes = document.getElementById('notes');
 notes.checked = MH.notesShared();
 notes.onchange = function(){ MH.setNotesShared(notes.checked); };
 
-function busy(on){ mk.disabled = on; rot.disabled = on; joinBtn.disabled = on; pairBtn.disabled = on; }
+function busy(on){ mk.disabled = on; rot.disabled = on; joinBtn.disabled = on; pairBtn.disabled = on; retry.disabled = on; }
 var pairTimer = null;
 function showPair(p){
   clearInterval(pairTimer);
@@ -130,16 +134,29 @@ function render(s){
   var label = { on: 'متوصل', off: 'مش متوصل', connecting: 'بيتصل…', error: 'مشكلة' }[s.state] || s.state;
   cstate.className = s.state === 'error' ? 'err' : '';
   cstate.innerHTML = 'الحالة: <b>' + label + '</b>' + (s.msg ? ' · ' + s.msg : '');
-  var c = s.hasVault;
+  var c = s.hasVault, bad = s.state === 'error';
   if (!c) { clearInterval(pairTimer); codebox.style.display = 'none'; }
   busy(!!s.busy);
-  rot.style.display = c ? '' : 'none';
-  pairBtn.style.display = c ? '' : 'none';
-  mk.style.display = c ? 'none' : '';
+  rot.style.display = (c && !bad) ? '' : 'none';
+  pairBtn.style.display = (c && !bad) ? '' : 'none';
+  mk.style.display = (c && !bad) ? 'none' : '';
+  retry.style.display = bad ? '' : 'none';
+  diag.textContent = s.diag ? 'تشخيص: ' + s.diag : '';
 }
 window.addEventListener('mh:cloud', function(e){ render(e.detail); });
 if (window.MHCloud) render(MHCloud.status());
 else setTimeout(function(){ if (window.MHCloud) render(MHCloud.status()); }, 1200);
+setTimeout(function(){
+  if (window.MHCloud) return;
+  cstate.className = 'err';
+  cstate.innerHTML = 'الحالة: <b>المزامنة مش اتحمّلت</b> · حدّث الصفحة، ولو فضلت كده افتحها في كروم';
+}, 8000);
+
+retry.onclick = function(){
+  busy(true);
+  MHCloud.reconnect().then(function(){ render(MHCloud.status()); })
+    .catch(function(){ render(MHCloud.status()); });
+};
 
 mk.onclick = function(){
   busy(true);

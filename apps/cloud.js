@@ -18,8 +18,12 @@
   var LINK_LEN = 8;                /* كود الربط القصير */
   var LINK_TTL = 10 * 60 * 1000;   /* صلاحية كود الربط: 10 دقايق */
   var ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; /* من غير 0/O و1/I */
+  var BOOT_MS = 15000;             /* أقصى وقت للاتصال بالسحابة قبل ما نعلن إنه واقف */
+  var WATCH_MS = 20000;            /* أقصى وقت من غير أي رد بعد ما نطلب الخزنة */
+  var BUSY_MS = 45000;             /* سقف لأي عملية: مفيش زرار يفضل مقفول للأبد */
+  var DEAD = 'mh:home:dead';       /* كود خزنة مش متاحة: بنحفظه للمرجع بس */
 
-  var st = { state: 'off', code: null, uid: null, msg: 'مش متوصل', busy: false };
+  var st = { state: 'off', code: null, uid: null, msg: 'مش متوصل', busy: false, diag: '' };
   var api = null;                 /* { db, doc, getDoc, setDoc, updateDoc, arrayUnion, onSnapshot } */
   var unsub = null;
   var pending = {};               /* مفاتيح محلية مستنية ترفع */
@@ -29,7 +33,38 @@
     try { window.dispatchEvent(new CustomEvent('mh:cloud', { detail: status() })); } catch (e) {}
   }
   function status() {
-    return { state: st.state, hasVault: !!st.code, uid: st.uid, msg: st.msg, busy: st.busy };
+    return { state: st.state, hasVault: !!st.code, uid: st.uid, msg: st.msg, busy: st.busy, diag: st.diag || '' };
+  }
+  function codeOf(err) {
+    return (err && (err.code || err.message)) || 'خطأ';
+  }
+  /* كل عملية ليها سقف وقت: مفيش «بيتصل...» للأبد ومفيش زرار بيفضل مقفول */
+  var busyTimer = null;
+  function setBusy(on) {
+    st.busy = !!on;
+    clearTimeout(busyTimer);
+    if (!on) return;
+    busyTimer = setTimeout(function () {
+      if (!st.busy) return;
+      setBusy(false);
+      st.state = 'error';
+      st.msg = 'العملية واقفة من غير رد — جرّب تاني';
+      st.diag = 'busy-timeout';
+      emit();
+    }, BUSY_MS);
+  }
+  function guard(p, ms, what) {
+    return new Promise(function (res, rej) {
+      var done = false;
+      var t = setTimeout(function () {
+        if (done) return; done = true;
+        var e = new Error(what + ' واقف من غير رد');
+        e.code = 'timeout';
+        rej(e);
+      }, ms);
+      p.then(function (v) { if (done) return; done = true; clearTimeout(t); res(v); },
+             function (e) { if (done) return; done = true; clearTimeout(t); rej(e); });
+    });
   }
   function home() {
     try { return localStorage.getItem(HOME) || null; } catch (e) { return null; }
@@ -59,8 +94,18 @@
     return false;
   }
 
+  var bootP = null;
   function boot() {
     if (api) return Promise.resolve(api);
+    if (!bootP) {
+      bootP = guard(realBoot(), BOOT_MS, 'الاتصال بالسحابة').catch(function (err) {
+        bootP = null;      /* نسيب فرصة لمحاولة تانية بدل ما نفضل معلّقين */
+        throw err;
+      });
+    }
+    return bootP;
+  }
+  function realBoot() {
     return Promise.all([
       import(SDK + 'firebase-app.js'),
       import(SDK + 'firebase-auth.js'),
@@ -91,11 +136,35 @@
     });
   }
 
-  function attach(code) {
+  var attachTimer = null;
+  /* خزنة قديمة/مش متاحة: بنسيب بيانات الجهاز مكانها وبنسيب الكود القديم للمرجع،
+     وبنسيب المستخدم يعمل خزنة جديدة بدل ما الصفحة تفضل بتلف عليه للأبد */
+  function dropDead(why) {
+    var old = st.code || home();
+    try { if (old) localStorage.setItem(DEAD, old); } catch (e) {}
     if (unsub) { try { unsub(); } catch (e) {} unsub = null; }
+    clearTimeout(attachTimer);
+    setHome(null);
+    st.code = null; st.state = 'off';
+    st.msg = 'الخزنة القديمة مش متاحة (' + why + '). بياناتك على الجهاز زي ما هي — دوس «أنشئ خزنة على الجهاز ده» وهيتم نقلها لخزنة جديدة.';
+    st.diag = 'vault-dead:' + why;
+    emit();
+  }
+  function attach(code, fromSaved) {
+    if (unsub) { try { unsub(); } catch (e) {} unsub = null; }
+    clearTimeout(attachTimer);
     st.code = code;
     var ref = api.ref(code);
+    var answered = false;
+    attachTimer = setTimeout(function () {
+      if (answered || st.code !== code) return;
+      st.state = 'error';
+      st.msg = 'السحابة مش بترد — جرّب تاني';
+      st.diag = 'snapshot-timeout';
+      emit();
+    }, WATCH_MS);
     unsub = api.onSnapshot(ref, function (snap) {
+      answered = true; clearTimeout(attachTimer);
       if (!snap.exists()) { st.state = 'off'; st.msg = 'الكود مش موجود'; emit(); return; }
       var d = snap.data() || {};
       var data = d.data || {};
@@ -104,13 +173,17 @@
         var e = data[k] || {};
         if (apply(k, e.v == null ? null : e.v, e.t)) n++;
       });
-      st.state = 'on'; st.msg = n ? 'اتزامن ' + n + ' مفتاح' : 'متزامن'; emit();
+      st.state = 'on'; st.msg = n ? 'اتزامن ' + n + ' مفتاح' : 'متزامن'; st.diag = ''; emit();
       /* لو اللقطة جاية من كتابتنا إحنا، مانرفعش تاني (كان بيعمل لوب كتابة مالوش آخر) */
       if (snap.metadata && snap.metadata.hasPendingWrites) return;
       pushNewer(data);   /* بس المفاتيح اللي على الجهاز ده أحدث من السحابة */
     }, function (err) {
+      answered = true; clearTimeout(attachTimer);
+      var c = (err && err.code) || 'خطأ';
+      st.diag = 'snapshot:' + c;
+      if (fromSaved && (c === 'permission-denied' || c === 'not-found')) { dropDead(c); return; }
       st.state = 'error';
-      st.msg = 'مش قادر أوصل: ' + (err && err.code ? err.code : 'خطأ');
+      st.msg = 'مش قادر أوصل: ' + c;
       emit();
     });
   }
@@ -154,20 +227,20 @@
 
   function create() {
     if (st.busy) return Promise.reject(new Error('busy'));
-    st.busy = true; emit();
+    setBusy(true); emit();
     return boot().then(function () {
       var code = newKey();
       return api.setDoc(api.ref(code), { owner: st.uid, members: [st.uid], data: {}, createdAt: Date.now(), v: 1 })
         .then(function () {
           setHome(code);
           attach(code);
-          st.busy = false;
+          setBusy(false);
           st.state = 'on'; st.msg = 'الكود اتكريت'; emit();
           pushLocal(true);
           return code;
         });
     }).catch(function (err) {
-      st.busy = false; st.state = 'error';
+      setBusy(false); st.state = 'error';
       st.msg = 'مش قادر أكريت كود: ' + (err && err.code ? err.code : err.message || 'خطأ');
       emit(); throw err;
     });
@@ -176,9 +249,10 @@
   /* ربط جهاز جديد: كود قصير، 10 دقايق، مرة واحدة. بيرجع مفتاح الخزنة وبيتحفظ على الجهاز. */
   function join(code) {
     var c = cleanCode(code);
+    if (c.length === CODE_LEN) return Promise.reject(new Error('الكود القديم (10 خانات) مابقاش بيشتغل. اطلع «كود ربط لجهاز جديد» (8 خانات) من الجهاز اللي عليه الخزنة.'));
     if (c.length !== LINK_LEN) return Promise.reject(new Error('كود الربط لازم ' + LINK_LEN + ' خانات'));
     if (st.busy) return Promise.reject(new Error('busy'));
-    st.busy = true; emit();
+    setBusy(true); emit();
     var vid = null;
     return boot().then(function () {
       return api.getDoc(api.linkRef(c));
@@ -193,12 +267,12 @@
     }).then(function () {
       setHome(vid);
       attach(vid);
-      st.busy = false;
+      setBusy(false);
       st.state = 'on'; st.msg = 'اتوصل'; emit();
       pushLocal(true);
       return true;
     }).catch(function (err) {
-      st.busy = false; st.state = 'error';
+      setBusy(false); st.state = 'error';
       st.msg = 'الربط فشل: ' + (err && err.code ? err.code : err.message || 'خطأ');
       emit(); throw err;
     });
@@ -208,16 +282,16 @@
   function pairCode() {
     if (!st.code) return Promise.reject(new Error('مفيش خزنة'));
     if (st.busy) return Promise.reject(new Error('busy'));
-    st.busy = true; emit();
+    setBusy(true); emit();
     return boot().then(function () {
       var code = newLinkCode();
       var exp = Date.now() + LINK_TTL;
       return api.setDoc(api.linkRef(code), {
         vault: st.code, owner: st.uid, createdAt: api.Timestamp.now(),
         expiresAt: api.Timestamp.fromMillis(exp), usedBy: null
-      }).then(function () { st.busy = false; emit(); return { code: code, expiresAt: exp }; });
+      }).then(function () { setBusy(false); emit(); return { code: code, expiresAt: exp }; });
     }).catch(function (err) {
-      st.busy = false; st.state = 'error';
+      setBusy(false); st.state = 'error';
       st.msg = 'مش قادر أعمل كود ربط: ' + (err && err.code ? err.code : err.message || 'خطأ');
       emit(); throw err;
     });
@@ -227,7 +301,7 @@
   function rotate() {
     var old = home();
     if (st.busy) return Promise.reject(new Error('busy'));
-    st.busy = true; emit();
+    setBusy(true); emit();
     return boot().then(function () {
       var code = newKey();
       var data = local();
@@ -242,11 +316,11 @@
             .then(function () { return api.deleteDoc(api.ref(old)); }).catch(function () {});
         })
         .then(function () {
-          st.busy = false; st.state = 'on'; st.msg = 'مفتاح جديد'; emit();
+          setBusy(false); st.state = 'on'; st.msg = 'مفتاح جديد'; emit();
           return code;
         });
     }).catch(function (err) {
-      st.busy = false; st.state = 'error';
+      setBusy(false); st.state = 'error';
       st.msg = 'مش قادر أعمل كود جديد: ' + (err && err.code ? err.code : err.message || 'خطأ');
       emit(); throw err;
     });
@@ -258,8 +332,19 @@
     st.code = null; st.state = 'off'; st.msg = 'مش متوصل'; emit();
   }
 
+  function reconnect() {
+    var saved = home();
+    if (!validKey(saved)) { st.code = null; st.state = 'off'; st.msg = 'مفيش خزنة على الجهاز'; st.diag = ''; emit(); return Promise.resolve(false); }
+    st.code = saved; st.state = 'connecting'; st.msg = 'بيتصل...'; st.diag = ''; emit();
+    return boot().then(function () { attach(saved, true); return true; })
+      .catch(function (err) {
+        st.state = 'error'; st.msg = 'مش قادر أوصل: ' + codeOf(err); st.diag = 'boot:' + codeOf(err); emit();
+        throw err;
+      });
+  }
+
   window.MHCloud = {
-    status: status, create: create, join: join, pairCode: pairCode, rotate: rotate, detach: detach,
+    status: status, create: create, join: join, pairCode: pairCode, rotate: rotate, detach: detach, reconnect: reconnect,
     /* مفتاح الخزنة ما بيتعرضش ولا بيتنسخ: بيتخزن على الجهاز بس */
     hasVault: function () { return !!(st.code || home()); }
   };
@@ -268,14 +353,12 @@
     if (e && e.detail && e.detail.key) queue(e.detail.key);
   });
 
-  /* لو فيه كود محفوظ، نوصل تلقائي */
+  /* لو فيه كود محفوظ، نوصل تلقائي — بس بسقف وقت، مش للأبد */
   var saved = home();
   if (validKey(saved)) {
-    st.code = saved; st.state = 'connecting'; st.msg = 'بيتصل...'; emit();
-    boot().then(function () { attach(saved); }).catch(function (err) {
-      st.state = 'error'; st.msg = 'مش قادر أوصل: ' + (err && err.code ? err.code : err.message || 'خطأ'); emit();
-    });
+    reconnect().catch(function () {});
   } else {
+    if (saved) setHome(null);
     emit();
   }
 })();
