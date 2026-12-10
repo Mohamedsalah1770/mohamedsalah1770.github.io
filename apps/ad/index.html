@@ -2631,8 +2631,41 @@ function fcSet(o){
   (function(){ var l = flashList(); for (var i = 0; i < l.length; i++){ var s = FSTORE.cards[l[i].id]; if (!s || !s.seen){ FLASH_IDX = i; break; } } })();
   fcRender(flashHTML()); fSavePos();
 }
+/* الإحصاء بيتحسب على ديك المراجعة بتاع النهاردة: الكروت المستحقة + اللي اتجاوب عليها النهاردة.
+   الكارت اللي بيتجاوب عليه بيخرج من «المستحق» على طول، فلو حسبنا على الطابور الفاضل كان
+   العداد بيرجع صفر بعد كل إجابة («شوفتها» و«أعرفها» يقفوا مكانهم مهما راجع).
+   الحسبة مشتقة من حالة الكروت نفسها، فبتفضل صح بعد الريلود وبتوصل من جهاز تاني مع المزامنة. */
+function fcSameDay(t){
+  if (!t) return false;
+  var a = new Date(t), b = new Date();
+  return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+}
+function fcStatsIds(){
+  var cur = flashList().map(function(c){ return c.id; });
+  if (FLASH_MODE !== 'due' && !FLASH_ONLY) return cur;   /* ديك ثابت: الطابور مش بيقصر */
+  var have = {}, out = [];
+  cur.forEach(function(id){ if (!have[id]) { have[id] = 1; out.push(id); } });
+  allCards().forEach(function(c){
+    if (have[c.id]) return;
+    var st = FSTORE.cards[c.id];
+    if (st && fcSameDay(st.last) && inScopeCard(c)) { have[c.id] = 1; out.push(c.id); }
+  });
+  return out;
+}
+/* تقدّم وصل من جهاز تاني (أو من تاب تاني): نقراه من التخزين من غير ريلود للصفحة */
+function fcReloadFromStore(){
+  try {
+    var raw = localStorage.getItem(FKEY); if (!raw) return;
+    var j = JSON.parse(raw);
+    if (j && j.cards){ FSTORE.cards = j.cards; FSTORE.pos = j.pos || FSTORE.pos; }
+    window._FC_SNAP = null; window._FC_KEY = null;
+    var st = document.getElementById('fcstats'); if (st) st.innerHTML = statsHTML();
+    if (document.getElementById('fcstage')) fcRedraw();
+  } catch (e) {}
+}
+window.addEventListener('mh:flash', function(e){ if (!e || !e.detail || e.detail.key === FKEY) fcReloadFromStore(); });
 function statsHTML(){
-  const ids = flashList().map(function(c){ return c.id; });
+  const ids = fcSessionIds();
   let seen = 0, known = 0, unsure = 0, forgot = 0, due = 0;
   const now = Date.now();
   ids.forEach(function(id){ const c = FSTORE.cards[id];

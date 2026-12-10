@@ -4,7 +4,13 @@
   var MIRROR = 'mh:v1';
   var BACKUP = 'mh:v1:backup';
   /* live cross-app: settings + the بنود picks. Same value in every app. */
-  var SYNCED = ['app_mode_v1', 'egpick_v1', 'crit-pick-v1', 'ad_size'];
+  /* تقدّم الفلاش كاردس بيتزامن زي الإعدادات: حالة كل كارت هي الحقيقة، وعداد المراجعة
+     على أي جهاز بيقرا منها، فالشغل بيمشي معاه من جهاز لجهاز. */
+  var SYNCED = ['app_mode_v1', 'egpick_v1', 'crit-pick-v1', 'ad_size',
+    'eg-psy-flash-v1', 'eg-antipsych-flash-v1', 'eg-app3-flash-v1'];
+  /* مفاتيح التقدم دي بتتدمج كارت بكارت بدل ما تتستبدل: جهاز لسه ما شافش شغل التاني
+     مكانش المفروض يمسح اللي اتجاوب عليه. */
+  var MERGE_FLASH = {'eg-psy-flash-v1': 1, 'eg-antipsych-flash-v1': 1, 'eg-app3-flash-v1': 1};
   /* per-app progress: never shared live (different content), but it does travel
      in the backup file so a new device keeps it. */
   var EXPORT_KEYS = SYNCED.concat([
@@ -27,6 +33,29 @@
     try { localStorage.setItem(MIRROR, JSON.stringify(o)); return true; } catch (e) { return false; }
   }
   function allowed(k) { return !NEVER.test(k); }
+
+  function flashObj(v) { try { var j = JSON.parse(v); return (j && j.cards) ? j : null; } catch (e) { return null; } }
+  /* دمج حالة الكروت: كل كارت بياخد نسخته الأحدث (last)، ومفيش كارت بيضيع */
+  function mergeFlash(aStr, bStr) {
+    var a = flashObj(aStr), b = flashObj(bStr);
+    if (!a) return bStr;
+    if (!b) return aStr;
+    var pick = {}, ids = {};
+    [a.cards, b.cards].forEach(function (src) {
+      Object.keys(src || {}).forEach(function (id) {
+        ids[id] = 1;
+        var c = src[id] || {}, p = pick[id];
+        if (!p || (c.last || 0) > (p.last || 0)) pick[id] = c;
+      });
+    });
+    var out = { v: 1, cards: {} };
+    Object.keys(ids).sort().forEach(function (id) { out.cards[id] = pick[id]; });
+    var pa = a.pos == null ? null : a.pos, pb = b.pos == null ? null : b.pos;
+    if (pa == null) out.pos = pb;
+    else if (pb == null) out.pos = pa;
+    else out.pos = JSON.stringify(pa) <= JSON.stringify(pb) ? pa : pb;   /* نفس النتيجة على كل الأجهزة */
+    return JSON.stringify(out);
+  }
 
   /* publish a local key into the mirror */
   function publish(k, val) {
@@ -89,7 +118,7 @@
       if (this === window.localStorage && ANXIETY && k === K_OLD) k = K_NEW;
       protoSet.call(this, k, v);
       if (this === window.localStorage && shared(k)) {
-        publish(k, v);
+        publish(k, MERGE_FLASH[k] ? mergeFlash((read()[k] || {}).v, v) : v);
         try { window.dispatchEvent(new CustomEvent('mh:local', { detail: { key: k } })); } catch (e) {}
       }
     };
@@ -192,11 +221,21 @@
   window.MH_APPLY = function (key, val, t) {
     if (!allowed(key) || !shared(key)) return false;
     var m = read();
-    if (m[key] && m[key].t && m[key].t >= t) return false;
-    m[key] = { v: val == null ? null : String(val), t: t || Date.now() };
+    var v = val == null ? null : String(val);
+    if (MERGE_FLASH[key]) {
+      /* دمج مش استبدال: القيمة الجاية ممكن تكون من جهاز لسه ما شافش شغل الجهاز ده */
+      if (v == null) return false;
+      var mine = protoGet.call(localStorage, key);
+      v = mergeFlash(mine, v);
+      if (mine === v) { if (m[key]) applied[key] = m[key].t; return false; }
+    } else if (m[key] && m[key].t && m[key].t >= t) return false;
+    m[key] = { v: v, t: t || Date.now() };
     write(m);
     applied[key] = m[key].t;
-    if (val == null) localStorage.removeItem(key); else protoSet.call(localStorage, key, String(val));
+    if (v == null) localStorage.removeItem(key); else protoSet.call(localStorage, key, v);
+    if (MERGE_FLASH[key]) {
+      try { window.dispatchEvent(new CustomEvent('mh:flash', { detail: { key: key } })); } catch (e) {}
+    }
     return true;
   };
   window.MH_STATE = function () {
