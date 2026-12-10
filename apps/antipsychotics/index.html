@@ -3411,6 +3411,12 @@ function fcSameDay(t){
   var a = new Date(t), b = new Date();
   return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
 }
+/* نفس تصفية الديك اللي flashListRaw بيستخدمها، من غير ما نلمس حاجة تانية */
+function fcInScope(c){
+  var did = String(c.id).split('|')[1] || '';
+  if (FLASH_DRUG !== 'all') return did === FLASH_DRUG;
+  return SEC_OF(did) === FLASH_SEC && (FLASH_CLS === 'all' || CLASS_OF[did] === FLASH_CLS);
+}
 function fcStatsIds(){
   var cur = flashList().map(function(c){ return c.id; });
   if (FLASH_MODE !== 'due' && !FLASH_ONLY) return cur;   /* ديك ثابت: الطابور مش بيقصر */
@@ -3419,7 +3425,7 @@ function fcStatsIds(){
   allCards().forEach(function(c){
     if (have[c.id]) return;
     var st = FSTORE.cards[c.id];
-    if (st && fcSameDay(st.last) && inScopeCard(c)) { have[c.id] = 1; out.push(c.id); }
+    if (st && fcSameDay(st.last) && fcInScope(c)) { have[c.id] = 1; out.push(c.id); }
   });
   return out;
 }
