@@ -2874,7 +2874,7 @@ section.tab-panel > h2.section-title bdi,section.tab-panel > h2.section-title .e
     <div class="ophtho-hero-inner">
       <div class="q-seal-cover"></div>
       <div class="hero-badges">
-        <span class="ver-chip hero-ver" id="app-version" title="رقم إصدار الملف وتاريخ آخر تحديث">الإصدار <bdi dir="ltr">v2.3.1</bdi> · ١٠ ديسمبر ٢٠٢٦</span>
+        <span class="ver-chip hero-ver" id="app-version" title="رقم إصدار الملف وتاريخ آخر تحديث">الإصدار <bdi dir="ltr">v2.3.2</bdi> · ١٠ ديسمبر ٢٠٢٦</span>
         <span class="hero-badge">UNIT 1 • LESSON 1 • ANXIETY NEUROBIOLOGY &amp; NEUROCHEMISTRY</span>
         <span class="hero-badge">LA/BLA/CeA • FAST & SLOW PATHWAYS • CSTC • EXTENDED AMYGDALA</span>
         <span class="hero-badge">AMYGDALA <bdi dir="ltr">(LA/BLA/CeA)</bdi> • CSTC WORRY LOOP • HPA CORTISOL AXIS</span>
@@ -10104,7 +10104,7 @@ render();})();
 </script>
 
 
-<!-- ===== AD FACE v2.3.1: قشرة تطبيق مضادات الاكتئاب (v9) — ألوان، هيدر، تابات، كروت، حجم خط ===== -->
+<!-- ===== AD FACE v2.3.2: قشرة تطبيق مضادات الاكتئاب (v9) — ألوان، هيدر، تابات، كروت، حجم خط ===== -->
 <style id="ad-face">
 /* ---- 1) لوحة ألوان تطبيق الاكتئاب (الوضع الليلي) ---- */
 html[data-theme="gaba"][data-mode="dark"],html[data-theme="gaba"]{
@@ -10252,7 +10252,7 @@ header.app-header .nav-tab .badge-new{
 </style>
 <script id="ad-face-js">
 (function(){
-  window.AD_VERSION = 'v2.3.1';
+  window.AD_VERSION = 'v2.3.2';
   var KEY='l01_font_size', DEF=18, MIN=14, MAX=24;
 
   function chip(){
@@ -10285,7 +10285,7 @@ header.app-header .nav-tab .badge-new{
 })();
 </script>
 
-<!-- ===== v2.3.1: الشيت المكثّف (Master One-Page Cheat Sheet) بلوك واحد بينسد ويفتح ===== -->
+<!-- ===== v2.3.2: الشيت المكثّف (Master One-Page Cheat Sheet) بلوك واحد بينسد ويفتح ===== -->
 <style id="cs-collapse">
 #master-cheat-sheet .pe-section-header{
   display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;
@@ -10341,7 +10341,7 @@ header.app-header .nav-tab .badge-new{
 })();
 </script>
 
-<!-- ===== L01 explain layer v2.3.1 ===== -->
+<!-- ===== L01 explain layer v2.3.2 ===== -->
 <div id="explain-layer" aria-hidden="true" style="display:none"></div>
 <style id="ex-css">
 #explain-layer{display:none}
@@ -10431,5 +10431,131 @@ header.app-header .nav-tab .badge-new{
 })();
 </script>
 <!-- ===== end L01 explain layer ===== -->
+
+<!-- ===== v2.3.2: collapsible figure cards + lesson roadmap ===== -->
+<style id="fig-collapse-css">
+.figcard .fig-h.fig-h-btn{width:100%;box-sizing:border-box;background:transparent;border:0;padding:10px 2px;
+ min-height:44px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;
+ flex-wrap:nowrap;text-align:right;border-radius:10px;padding:10px 6px}
+.figcard .fig-h.fig-h-btn:hover{background:var(--bg-elevated)}
+.figcard .fig-h.fig-h-btn:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.figcard .fig-h.fig-h-btn b{flex:1 1 auto;min-width:0}
+.figcard .fig-chev{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
+ width:24px;height:24px;border-radius:50%;background:var(--primary-soft);color:var(--primary);
+ font-size:14px;line-height:1;opacity:1;transition:transform .18s ease}
+.figcard .fig-h.fig-h-btn[aria-expanded="true"] .fig-chev{transform:rotate(180deg)}
+.figcard .fig-body{display:block}
+.figcard .fig-body.fig-closed{display:none !important}
+/* micro card header: keep the Micro pill beside the checkbox at the right edge */
+.micro-header-left{justify-content:flex-start}
+.micro-header-left > .micro-code{margin:0;flex:0 0 auto}
+.micro-header-left > div{flex:1 1 100%;min-width:0}
+#lesson-roadmap-journey .rm-body{display:block}
+#lesson-roadmap-journey .rm-body.rm-closed{display:none !important}
+#lesson-roadmap-journey > .rm-head-btn{cursor:pointer;min-height:44px;border-radius:10px;padding:4px 6px;
+ box-sizing:border-box;width:100%}
+#lesson-roadmap-journey > .rm-head-btn:hover{background:var(--bg-elevated)}
+#lesson-roadmap-journey > .rm-head-btn:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+#lesson-roadmap-journey .rm-chev{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
+ width:24px;height:24px;border-radius:50%;background:var(--primary-soft);color:var(--primary);
+ font-size:14px;line-height:1;opacity:1;transition:transform .18s ease;margin-inline-start:6px}
+#lesson-roadmap-journey > .rm-head-btn[aria-expanded="true"] .rm-chev{transform:rotate(180deg)}
+@media print{
+ .figcard .fig-body.fig-closed{display:block !important}
+ #lesson-roadmap-journey .rm-body.rm-closed{display:block !important}
+}
+</style>
+<script id="fig-collapse-js">
+(function(){
+  var seq = 0;
+  function wire(btn, body, closedCls){
+    btn.addEventListener('click', function(){
+      var y = window.pageYOffset;
+      var open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+      if(open){ body.classList.add(closedCls); } else { body.classList.remove(closedCls); }
+      if(window.pageYOffset !== y){
+        try{ window.scrollTo({top:y,left:window.pageXOffset,behavior:'instant'}); }catch(e){}
+        if(window.pageYOffset !== y){ window.scrollTo(0, y); }
+      }
+    });
+  }
+  function chevron(cls){
+    var c = document.createElement('span');
+    c.className = cls;
+    c.setAttribute('aria-hidden','true');
+    c.textContent = '\u2304';
+    return c;
+  }
+  function buildFigures(){
+    var sel = '#tab-curriculum > .figcard, #tab-circuits > .figcard, #tab-neurochem > .figcard';
+    Array.prototype.forEach.call(document.querySelectorAll(sel), function(card){
+      if(card.getAttribute('data-fig-ready')) return;
+      var head = card.querySelector('.fig-h');
+      if(!head) return;
+      card.setAttribute('data-fig-ready','1');
+      seq++;
+      var id = 'figbody-' + seq;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'fig-h fig-h-btn';
+      btn.setAttribute('aria-expanded','false');
+      btn.setAttribute('aria-controls', id);
+      while(head.firstChild){ btn.appendChild(head.firstChild); }
+      btn.appendChild(chevron('fig-chev'));
+      head.parentNode.replaceChild(btn, head);
+      var body = document.createElement('div');
+      body.className = 'fig-body fig-closed';
+      body.id = id;
+      Array.prototype.slice.call(card.children).forEach(function(el){
+        if(el !== btn) body.appendChild(el);
+      });
+      card.appendChild(body);
+      wire(btn, body, 'fig-closed');
+    });
+  }
+  function buildRoadmap(){
+    var sec = document.getElementById('lesson-roadmap-journey');
+    if(!sec || sec.getAttribute('data-rm-ready')) return;
+    var head = sec.firstElementChild;
+    if(!head) return;
+    sec.setAttribute('data-rm-ready','1');
+    var body = document.createElement('div');
+    body.className = 'rm-body rm-closed';
+    body.id = 'rm-body-1';
+    Array.prototype.slice.call(sec.children).forEach(function(el){
+      if(el !== head) body.appendChild(el);
+    });
+    sec.appendChild(body);
+    head.classList.add('rm-head-btn');
+    head.setAttribute('role','button');
+    head.setAttribute('tabindex','0');
+    head.setAttribute('aria-expanded','false');
+    head.setAttribute('aria-controls','rm-body-1');
+    head.appendChild(chevron('rm-chev'));
+    head.addEventListener('keydown', function(e){
+      if(e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar'){
+        e.preventDefault();
+        head.click();
+      }
+    });
+    wire(head, body, 'rm-closed');
+  }
+  function pass(){ buildFigures(); buildRoadmap(); }
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', function(){ pass(); setTimeout(pass,120); setTimeout(pass,600); });
+  } else { pass(); setTimeout(pass,120); setTimeout(pass,600); }
+  window.addEventListener('load', function(){ pass(); setTimeout(pass,300); });
+  try{
+    var mo = new MutationObserver(function(){
+      if(document.querySelector('#tab-curriculum > .figcard:not([data-fig-ready]), #tab-circuits > .figcard:not([data-fig-ready]), #tab-neurochem > .figcard:not([data-fig-ready])') ||
+         (document.getElementById('lesson-roadmap-journey') && !document.getElementById('lesson-roadmap-journey').getAttribute('data-rm-ready'))) pass();
+    });
+    mo.observe(document.documentElement, {childList:true, subtree:true});
+    setTimeout(function(){ try{ mo.disconnect(); }catch(e){} }, 15000);
+  }catch(e){}
+})();
+</script>
+<!-- ===== end collapsible figure cards + roadmap ===== -->
 </body>
 </html>
