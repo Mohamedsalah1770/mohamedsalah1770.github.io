@@ -8962,6 +8962,7 @@ body .view-tab.active,body .sub-tab.active,body .fc-pill.active,body .cls-chip.a
       var el=els[i];
       if(el.closest(OVERLAY))continue;
       if(el.closest(INNER))continue;
+      if(el.id==='fcstats')continue;   /* شريط العداد مثبت عن قصد، مش تصميم زايد */
       var cs;try{cs=getComputedStyle(el);}catch(e){continue;}
       if(cs.position==='sticky'||cs.position==='fixed'){
         setImp(el,'position','static');
