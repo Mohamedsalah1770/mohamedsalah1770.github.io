@@ -2,6 +2,8 @@
    بيقرأ ويكتب مفاتيح sync.js المسموحة بس. بيانات المرضى مش بتوصل هنا خالص. */
 (function () {
   'use strict';
+  /* لو الملف اتحمّل مرتين (سكربت ثابت + تحميل sync.js) نعمل نسخة واحدة بس */
+  if (window.MHCloud) return;
 
   var CFG = {
     apiKey: 'AIzaSyDwIczLJiUO25SzJCtPK2UdNRXmljvizYk',
