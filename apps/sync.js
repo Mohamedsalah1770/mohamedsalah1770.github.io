@@ -7,16 +7,21 @@
   /* تقدّم الفلاش كاردس بيتزامن زي الإعدادات: حالة كل كارت هي الحقيقة، وعداد المراجعة
      على أي جهاز بيقرا منها، فالشغل بيمشي معاه من جهاز لجهاز. */
   var SYNCED = ['app_mode_v1', 'egpick_v1', 'crit-pick-v1', 'ad_size',
-    'eg-psy-flash-v1', 'eg-antipsych-flash-v1', 'eg-app3-flash-v1'];
+    'eg-psy-flash-v1', 'eg-antipsych-flash-v1', 'eg-app3-flash-v1',
+    /* تقدّم المذاكرة: علامة الصح على كل كارد — بيتزامن وبيتدمج زي الفلاش كاردس */
+    'eg-psy-study-v1', 'eg-antipsych-study-v1', 'eg-app3-study-v1',
+    'eg-psy-study-sum-v1', 'eg-antipsych-study-sum-v1', 'eg-app3-study-sum-v1'];
   /* مفاتيح التقدم دي بتتدمج كارت بكارت بدل ما تتستبدل: جهاز لسه ما شافش شغل التاني
      مكانش المفروض يمسح اللي اتجاوب عليه. */
-  var MERGE_FLASH = {'eg-psy-flash-v1': 1, 'eg-antipsych-flash-v1': 1, 'eg-app3-flash-v1': 1};
+  var MERGE_FLASH = {'eg-psy-flash-v1': 1, 'eg-antipsych-flash-v1': 1, 'eg-app3-flash-v1': 1,
+    'eg-psy-study-v1': 1, 'eg-antipsych-study-v1': 1, 'eg-app3-study-v1': 1};
   /* per-app progress: never shared live (different content), but it does travel
      in the backup file so a new device keeps it. */
   var EXPORT_KEYS = SYNCED.concat([
     'app_theme_v1:ad', 'app_theme_v1:antipsychotics', 'app_theme_v1:anxiety',
     'egdx_v1', 'eg-psy-flash-v1', 'eg-antipsych-flash-v1', 'eg-app3-flash-v1',
-    'eg-antidep-qb-v1', 'eg-antipsych-qb-v1', 'eg-anxiety-qb-v1'
+    'eg-antidep-qb-v1', 'eg-antipsych-qb-v1', 'eg-anxiety-qb-v1',
+    'eg-psy-study-v1', 'eg-antipsych-study-v1', 'eg-app3-study-v1'
   ]);
   var EXPORT_PREFIX = ['dxw:'];
   var NEVER = /^(patient|patients|scales|visit|visits)/i;
@@ -303,4 +308,15 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', add); else add();
   window.addEventListener('load', add);
+})();
+
+/* تقدّم المذاكرة: طبقة علامة الصح والبروجرس بارس. بتتحمّل من هنا عشان كل التطبيقات
+   تاخدها من غير أي تعديل جوه ملفاتها. */
+(function () {
+  if (window.__stpLoader) return;
+  window.__stpLoader = true;
+  var s = document.createElement('script');
+  s.src = '/apps/study.js?v=1';
+  s.async = false;
+  (document.head || document.documentElement).appendChild(s);
 })();
