@@ -213,6 +213,12 @@
 
   function updateBars() {
     var s = ensureStrips();
+    /* الإجماليات من الداتا كل مرة: السكربت بيشتغل قبل ما التطبيق يعرّف ALGOS وغيره */
+    Object.keys(VIEWS).forEach(function (k) {
+      if (VIEWS[k].dom) return;
+      var t = VIEWS[k].tot ? VIEWS[k].tot() : 0;
+      if (t) TOT[k] = t;
+    });
     var v = curView(), pv = perView(), o = load();
     var dAll = 0, tAll = 0;
     Object.keys(pv).forEach(function (k) { dAll += pv[k].d; tAll += pv[k].t; });
