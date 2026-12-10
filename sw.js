@@ -4,7 +4,7 @@
 // - أي ملف بيانات (links.json / changelog.json / content-updates.json / reports/*.json): نت الأول، والكاش بس لو النت وقع.
 // - الأيقونات والملفات الثابتة: كاش الأول مع تحديث في الخلفية.
 // - التثبيت بيكاش كل ملف لوحده: أي 404 في ملف واحد ما يوقفش تفعيل الـ worker الجديد.
-const BUILD = 'v8-fixed';
+const BUILD = 'v9-sync-net';
 const CACHE = 'salah-hub-' + BUILD;
 const SHELL = [
   '/links/links.json',
@@ -88,7 +88,8 @@ self.addEventListener('fetch', (e) => {
   if (r.method !== 'GET') return;
   const u = new URL(r.url);
   if (u.origin !== location.origin) return;
-  if (OTHERS.some((p) => u.pathname.startsWith(p))) return;
+  const isSync = u.pathname === '/sync.js' || u.pathname === '/apps/sync.js' || u.pathname === '/apps/study.js';
+  if (!isSync && OTHERS.some((p) => u.pathname.startsWith(p))) return;
 
   const isDoc = r.mode === 'navigate' || (r.headers.get('accept') || '').includes('text/html');
 
@@ -110,6 +111,9 @@ self.addEventListener('fetch', (e) => {
   }
 
   const isData =
+    u.pathname === '/sync.js' ||
+    u.pathname === '/apps/sync.js' ||
+    u.pathname === '/apps/study.js' ||
     u.pathname === '/links/links.json' ||
     u.pathname === '/changelog.json' ||
     u.pathname === '/content-updates.json' ||
