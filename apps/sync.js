@@ -35,6 +35,19 @@
   function allowed(k) { return !NEVER.test(k); }
 
   function flashObj(v) { try { var j = JSON.parse(v); return (j && j.cards) ? j : null; } catch (e) { return null; } }
+  /* مقارنة الكروت نفسها بس (من غير pos): ترتيب المفاتيح مش مهم، والفروق في pos
+     مش سبب كافي لكتابة ولا لريپينت */
+  function flashSame(x, y) {
+    var a = flashObj(x), b = flashObj(y);
+    if (!a || !b) return false;
+    var ka = Object.keys(a.cards).sort(), kb = Object.keys(b.cards).sort();
+    if (ka.length !== kb.length) return false;
+    for (var i = 0; i < ka.length; i++) {
+      if (ka[i] !== kb[i]) return false;
+      if (JSON.stringify(a.cards[ka[i]]) !== JSON.stringify(b.cards[kb[i]])) return false;
+    }
+    return true;
+  }
   /* دمج حالة الكروت: كل كارت بياخد نسخته الأحدث (last)، ومفيش كارت بيضيع */
   function mergeFlash(aStr, bStr) {
     var a = flashObj(aStr), b = flashObj(bStr);
@@ -227,7 +240,9 @@
       if (v == null) return false;
       var mine = protoGet.call(localStorage, key);
       v = mergeFlash(mine, v);
-      if (mine === v) { if (m[key]) applied[key] = m[key].t; return false; }
+      if (flashSame(mine, v)) { if (m[key]) applied[key] = m[key].t; return false; }  /* نفس الكروت: مفيش كتابة ولا ريپينت */
+      var mo = flashObj(mine), vo = flashObj(v);
+      if (mo && mo.pos != null && vo) { vo.pos = mo.pos; v = JSON.stringify(vo); }   /* pos يفضل بتاع الجهاز ده */
     } else if (m[key] && m[key].t && m[key].t >= t) return false;
     m[key] = { v: v, t: t || Date.now() };
     write(m);
