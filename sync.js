@@ -1,1 +1,1 @@
-<script src="/apps/sync.js?v=9"></script>
+(function(){var a=['/apps/sync.js?v=9','/apps/scrollfix.js?v=1'],i=0;function n(){if(i<a.length){var e=document.createElement('script');e.src=a[i++];e.onload=n;document.head.appendChild(e);}}n();})();
