@@ -4041,11 +4041,36 @@ function homeHTML(){
 const PKK = 'egpick_v1';
 function pkLoad(){
   try { const s = JSON.parse(localStorage.getItem(PKK) || 'null');
-    if (s && s.v === 1 && s.a && typeof s.step === 'number') return s; } catch(e){}
-  return {v:1, a:{}, step:0, open:false};
+    if (s && s.v === 1 && s.a && typeof s.step === 'number') { if (!s.relax) s.relax = {}; return s; } } catch(e){}
+  return {v:1, a:{}, step:0, open:false, relax:{}};
 }
 let PK = pkLoad();
 function pkSave(){ try { localStorage.setItem(PKK, JSON.stringify(PK)); } catch(e){} }
+/* كل إعادة رسم في الپيكر كانت بتنادي render('pick') اللي بينتهي بـ window.scrollTo(0,0)،
+   فكل إجابة كانت بترمي الصفحة لأولها. pkRender بتتولى السكرول بدل render:
+   نفس الخطوة تفضل في نفس مكانها على الشاشة، والخطوة الجديدة تتحط في أول الشاشة. */
+function pkRender(mode){
+  var stepEl = function(){ return document.querySelector('#app .pk-step'); };
+  var before = stepEl();
+  var off = before ? before.getBoundingClientRect().top : null;
+  var y0 = window.scrollY || document.documentElement.scrollTop || 0;
+  render('pick', true);
+  var after = stepEl() || (mode === 'step' ? document.querySelector('#app .pk-res') : null);
+  var place = function(){
+    var max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    var y = y0;
+    if (after && mode !== 'page'){
+      var top = after.getBoundingClientRect().top + (window.scrollY || document.documentElement.scrollTop || 0);
+      y = (mode === 'step' || off === null) ? top - 8 : top - off;
+    }
+    var de = document.documentElement, prevSB = de.style.scrollBehavior;
+    de.style.scrollBehavior = 'auto';   /* html{scroll-behavior:smooth} خلي السكرول فوري بدل ما يتحرك */
+    window.scrollTo(0, Math.max(0, Math.min(y, max)));
+    de.style.scrollBehavior = prevSB;
+  };
+  place();
+  requestAnimationFrame(place);
+}
 function pkAns(sid, oid, multi){
   const st = (DATA.PICK || []).filter(x => x.id === sid)[0];
   const op = st ? st.opts.filter(x => x.id === oid)[0] : null;
@@ -4060,27 +4085,49 @@ function pkAns(sid, oid, multi){
     PK.a[sid] = cur;
   }
   else { PK.a[sid] = (cur[0] === oid) ? [] : [oid]; }
-  pkSave(); render('pick');
+  pkSave(); pkRender();
 }
-function pkNext(){ PK.step = Math.min(DATA.PICK.length, PK.step + 1); pkSave(); render('pick'); }
-function pkBack(){ PK.step = Math.max(0, PK.step - 1); pkSave(); render('pick'); }
-function pkReset(){ PK = {v:1, a:{}, step:0, open:false}; pkSave(); render('pick'); }
-function pkOpen(){ PK.open = !PK.open; pkSave(); render('pick'); }
+function pkNext(){ PK.step = Math.min(pkQs().length, PK.step + 1); pkSave(); pkRender('step'); }
+function pkBack(){ PK.step = Math.max(0, PK.step - 1); pkSave(); pkRender('step'); }
+function pkReset(){ PK = {v:1, a:{}, step:0, open:false, relax:{}}; pkSave(); render('pick'); }
+function pkOpen(){ PK.open = !PK.open; pkSave(); pkRender('page'); }
+function pkMatters(o){ return Object.keys(o.drop || {}).length > 0 || Object.keys(o.score || {}).length > 0; }
+function pkQs(){ return (DATA.PICK || []).filter(st => st.opts.some(pkMatters)); }
+function pkIsLine(o){ return !pkMatters(o) && !!o.warn; }
+function pkRelax(sid, oid){
+  const k = sid + '|' + oid;
+  if (!PK.relax) PK.relax = {};
+  if (PK.relax[k]) delete PK.relax[k]; else PK.relax[k] = 1;
+  pkSave(); pkRender('page');
+}
+/* التحفظ مش بيشيل دوا من القائمة — بيترتب بس. كل دوا ليه ترتيب:
+   الأقل تحفظات الأول، وبعدين الأعلى في الـscore. التحفظ الصريح (اللي جاي من
+   اختيار فيه stop) بيتحط في الآخر ومبيتخففش. */
 function pkCalc(){
-  const all = DRUGS.map(d => d.id), viol = {}, score = {}, applied = [];
+  const all = DRUGS.map(d => d.id), viol = {}, score = {}, applied = [], relaxed = [];
   all.forEach(id => { viol[id] = []; score[id] = 0; });
   DATA.PICK.forEach(st => {
     const ans = PK.a[st.id] || [];
     st.opts.forEach(o => {
       if (ans.indexOf(o.id) < 0) return;
-      applied.push({st:st, o:o});
-      Object.keys(o.drop || {}).forEach(id => { if (viol[id]) viol[id].push({why:o.drop[id], pg:o.pg, ot:o.t}); });
+      const rel = !!((PK.relax || {})[st.id + '|' + o.id]);
+      applied.push({st:st, o:o, rel:rel});
+      if (rel) relaxed.push({st:st, o:o});
+      else Object.keys(o.drop || {}).forEach(id => {
+        if (viol[id]) viol[id].push({why:o.drop[id], pg:o.pg, ot:o.t, sid:st.id, oid:o.id, hard:!!o.stop, ids:Object.keys(o.drop || {})});
+      });
       Object.keys(o.score || {}).forEach(id => { if (score[id] !== undefined) score[id] += o.score[id]; });
     });
   });
-  const rem = all.filter(id => viol[id].length === 0)
-    .sort((a,b) => score[b] - score[a] || all.indexOf(a) - all.indexOf(b));
-  return {all:all, viol:viol, score:score, rem:rem, applied:applied};
+  const ranked = all.map((id, i) => ({
+    id: id, idx: i, score: score[id],
+    hard: viol[id].filter(v => v.hard),
+    soft: viol[id].filter(v => !v.hard)
+  })).sort((a, b) => (a.hard.length ? 1 : 0) - (b.hard.length ? 1 : 0)
+                 || a.soft.length - b.soft.length
+                 || b.score - a.score
+                 || a.idx - b.idx);
+  return {all:all, viol:viol, score:score, ranked:ranked, applied:applied, relaxed:relaxed};
 }
 function pkWhy(id, C){
   const out = [];
@@ -4093,16 +4140,6 @@ function pkWhy(id, C){
   const seen = {};
   return out.filter(x => { if (seen[x.t]) return false; seen[x.t] = 1; return true; });
 }
-function pkGroups(C){
-  const g = {};
-  C.all.forEach(id => {
-    const v = C.viol[id]; if (!v.length) return;
-    const k = v[0].why;
-    if (!g[k]) g[k] = {why:k, pg:v[0].pg, n:0, names:[]};
-    g[k].n++; g[k].names.push(drugById(id).name);
-  });
-  return Object.keys(g).map(k => g[k]).sort((a,b) => b.n - a.n);
-}
 const pkPg = pgs => 'مودزلي ص. ' + pgs.join('، ');
 function pkChip(id){
   const cls = CLASS_OF[id] || '', sec = SEC_OF(id);
@@ -4111,41 +4148,40 @@ function pkChip(id){
   return `<button class="pk-chip" onclick='navGo({"sec":"${sec}","cls":"${cls}","drug":"${id}"})'>${esc(drugById(id).name)}${sub}</button>`;
 }
 function pickHTML(){
-  const C = pkCalc(), P = DATA.PICK, done = PK.step >= P.length;
-  const N = C.rem.length, TOT = C.all.length;
+  const C = pkCalc(), Q = pkQs(), done = PK.step >= Q.length;
+  const B0 = C.ranked[0], TOT = C.all.length;
+  const N = C.ranked.filter(r => (r.hard.length ? 1 : 0) === (B0.hard.length ? 1 : 0) && r.soft.length === B0.soft.length && r.score === B0.score).length;
   const pct = Math.round((N / TOT) * 100);
   const top = `<div class="card pk-top">
     <div class="card-header"><div>
       <div class="card-title">اختيار الدواء داخل الكلاس</div>
-      <span class="card-subtitle">${done ? 'النتيجة' : 'خطوة ' + dxAr(PK.step + 1) + ' من ' + dxAr(P.length)} · مضادات الاكتئاب</span></div>
+      <span class="card-subtitle">${done ? 'الترتيب' : 'خطوة ' + dxAr(PK.step + 1) + ' من ' + dxAr(Q.length)} · مضادات الاكتئاب</span></div>
       <div class="dx-topbtns"><button class="dx-mini danger" onclick="pkReset()">واضح</button></div></div>
-    <div class="pk-count"><span class="pk-num">فضل ${dxAr(N)}</span><span class="pk-of">من ${dxAr(TOT)} دوا</span></div>
+    <div class="pk-count"><span class="pk-num">أقرب ${dxAr(N)}</span><span class="pk-of">من ${dxAr(TOT)} دوا</span></div>
     <div class="dx-prog pk-prog"><span style="width:${pct}%"></span></div>
-    ${done && N ? `<div class="pk-note2">اللي فضل ${dxAr(N)}، ودي أقرب ${dxAr(Math.min(2,N))} لتحفظاتك.</div>` : ''}</div>`;
+    ${done ? `<div class="pk-note2">الترتيب من الأقرب للأبعد، والأول عليه «الأنسب».</div>` : ''}</div>`;
 
   const chips = `<div class="card pk-list">
-    <div class="pk-list-h">الأدوية اللي لسه في القائمة (${dxAr(N)})</div>
-    <div class="pk-grid">${C.rem.length ? C.rem.map(pkChip).join('') : '<span class="pk-empty">مفيش دوا فاضل — شوف التحفظات تحت.</span>'}</div>
-    ${C.rem.length < TOT ? `<button class="pk-toggle" onclick="pkOpen()">${PK.open ? 'اقفل' : 'شوف اللي اتشال'} (${dxAr(TOT - N)})</button>` : ''}
-    ${PK.open && C.rem.length < TOT ? `<div class="pk-dropped">${pkGroups(C).map(g => `<div class="pk-drow">
-        <div class="pk-dwhy">${qInline(g.why)}<span class="pk-pg">${pkPg(g.pg)}</span></div>
-        <div class="pk-dnames">${g.names.map(n => `<span class="pk-dname">${esc(n)}</span>`).join('')}</div></div>`).join('')}</div>` : ''}
+    <div class="pk-list-h">الأدوية في الترتيب (${dxAr(TOT)})</div>
+    <div class="pk-grid">${C.ranked.map(r => pkChip(r.id)).join('')}</div>
   </div>`;
 
   if (done) return top + chips + pkResultHTML(C);
-  const st = P[PK.step], ans = PK.a[st.id] || [];
-  const opts = st.opts.map(o => {
+  const st = Q[PK.step], ans = PK.a[st.id] || [];
+  const btns = st.opts.filter(o => !pkIsLine(o));
+  const opts = btns.map(o => {
     const on = ans.indexOf(o.id) >= 0;
     return `<button class="pk-opt ${on ? 'on' : ''}" onclick="pkAns('${st.id}','${o.id}',${st.multi})">
       <span class="pk-opt-t">${qInline(o.t)}</span><span class="pk-pg">${pkPg(o.pg)}</span></button>`;
   }).join('');
-  const answered = st.opts.filter(o => ans.indexOf(o.id) >= 0);
+  const lines = st.opts.filter(pkIsLine).map(o => `<div class="pk-warn">${qInline(o.warn)}</div>`).join('');
+  const answered = btns.filter(o => ans.indexOf(o.id) >= 0);
   const sum = answered.map(o => {
     const ids = Object.keys(o.drop || {});
     const warn = o.warn ? `<div class="pk-warn">${qInline(o.warn)}</div>` : '';
     const pgS = (o.pg && o.pg.length) ? `<span class="pk-pg">${pkPg(o.pg)}</span>` : '';
-    if (!ids.length) return `<div class="pk-stepsum">${warn}<div class="pk-sh">${o.none ? qInline(o.none) : '«' + qInline(o.t) + '» مابتشيلش دوا — بس بتغيّر الترتيب.'}</div><div class="pk-swhy">${qInline(o.why)}${pgS}</div></div>`;
-    return `<div class="pk-stepsum">${warn}<div class="pk-sh">«${qInline(o.t)}» شالت ${dxAr(ids.length)} دوا:</div>
+    if (!ids.length) return `<div class="pk-stepsum">${warn}<div class="pk-sh">${o.none ? qInline(o.none) : '«' + qInline(o.t) + '» مابتضيفش تحفظ — بس بتغيّر الترتيب.'}</div><div class="pk-swhy">${qInline(o.why)}${pgS}</div></div>`;
+    return `<div class="pk-stepsum">${warn}<div class="pk-sh">«${qInline(o.t)}» بتحط تحفظ على ${dxAr(ids.length)} دوا:</div>
       <div class="pk-snames">${ids.map(i => `<span class="pk-dname">${esc(drugById(i).name)}</span>`).join('')}</div>
       <div class="pk-swhy">${qInline(o.why)}<span class="pk-pg">${pkPg(o.pg)}</span></div></div>`;
   }).join('');
@@ -4154,37 +4190,57 @@ function pickHTML(){
       <div class="card-title">${dxAr(PK.step + 1)}. ${qInline(st.t)}</div>
       <span class="card-subtitle">${qInline(st.q)}</span></div></div>
     <div class="pk-opts">${opts}</div>
+    ${lines}
     ${sum}
     <div class="pk-btns">${PK.step > 0 ? '<button class="dx-mini" onclick="pkBack()">رجوع</button>' : ''}
-      <button class="dx-mini pk-go" onclick="pkNext()">${PK.step === P.length - 1 ? 'النتيجة' : 'التالي'}</button></div></div>`;
+      <button class="dx-mini pk-go" onclick="pkNext()">${PK.step === Q.length - 1 ? 'النتيجة' : 'التالي'}</button></div></div>`;
   return top + chips + stepCard;
 }
+function pkRelaxHTML(v){
+  const names = (v.ids || []).map(id => drugById(id).name);
+  const show = names.slice(0, 3).map(n => '<bdi dir="ltr">' + esc(n) + '</bdi>').join('، ')
+    + (names.length > 3 ? ' و' + dxAr(names.length - 3) + ' كمان' : '');
+  return `<button class="pk-relax" onclick="pkRelax('${v.sid}','${v.oid}')">
+    <span class="pk-relax-h">خفّف تحفظ «${qInline(v.ot)}»</span>
+    <span class="pk-relax-b">يبقى متاح: ${show}<span class="pk-pg">${pkPg(v.pg)}</span></span></button>`;
+}
+function pkRowHTML(r, n){
+  const v = r.soft[0];
+  return `<div class="pk-drow">
+    <div class="pk-dwhy">${dxAr(n)}. ${esc(drugById(r.id).name)} — ${v ? esc(v.why) : 'مفيش تحفظ من اختياراتك.'}</div>
+    ${v ? `<div class="pk-dnames"><button class="dx-mini" onclick="pkRelax('${v.sid}','${v.oid}')">خفّف تحفظ «${esc(v.ot)}»</button></div>` : ''}</div>`;
+}
 function pkResultHTML(C){
-  const P = DATA.PICK;
-  const anyAns = P.some(st => (PK.a[st.id] || []).length);
-  const pick = C.rem.slice(0, 2);
-  const groups = pkGroups(C);
-  const stop = C.applied.filter(a => a.o.stop).map(a => a.o.stop)[0];
-  let head = '';
-  if (!pick.length){
-    head = `<div class="card pk-res"><div class="card-title">مفيش دوا مناسب بالتحفظات دي</div>
-      <p class="pk-why">${stop ? qInline(stop) : 'التحفظات اللي اخترتها بتشيل كل مضادات الاكتئاب في القائمة.'}</p>
-      <p class="pk-note">أقرب حاجة: راجع التحفظات واحد واحد، أو ابدأ من <button class="pk-link" onclick="pkReset()">الأول</button>.</p></div>`;
-  }
-  const cards = pick.map((id, i) => {
-    const cls = CLASS_OF[id] || '', sec = SEC_OF[id];
-    const whys = pkWhy(id, C).map(w => `<div class="pk-why">${qInline(w.t)}<span class="pk-pg">${pkPg(w.pg)}</span></div>`).join('');
+  const clean = C.ranked.filter(r => !r.hard.length);
+  const hard = C.ranked.filter(r => r.hard.length);
+  const cards = clean.slice(0, 3), rows = clean.slice(3);
+  const stopTxt = C.applied.filter(a => !a.rel && a.o.stop).map(a => a.o.stop)[0] || '';
+  const head = cards.length ? '' : `<div class="card pk-res">
+      <div class="pk-lbl">كل الأدوية في القائمة عليها تحفظ صريح في الحالة دي</div>
+      ${stopTxt ? `<p class="pk-why">${qInline(stopTxt)}</p>` : ''}
+      <p class="pk-note">الترتيب تحت كامل، وكل دوا جنبه التحفظ اللي عليه.</p></div>`;
+  const cardHTML = cards.map((r, i) => {
+    const cls = CLASS_OF[r.id] || '', sec = SEC_OF(r.id);
+    const badge = i === 0 ? ' <span class="pk-best">الأنسب</span>' : (i === 1 ? ' <span class="pk-alt">البديل القريب</span>' : '');
+    const fits = pkWhy(r.id, C).map(w => `<div class="pk-why">${qInline(w.t)}<span class="pk-pg">${pkPg(w.pg)}</span></div>`).join('');
+    const brk = r.soft.length
+      ? r.soft.map(v => `<div class="pk-why">${qInline(v.why)}<span class="pk-pg">${pkPg(v.pg)}</span></div>`).join('')
+      : `<div class="pk-why pk-ok">مفيش تحفظ من اختياراتك.</div>`;
     return `<div class="card pk-res">
       <div class="card-header"><div>
-        <div class="card-title"><bdi dir="ltr">${esc(drugById(id).name)}</bdi>${i === 0 ? '' : ' <span class="pk-alt">البديل القريب</span>'}</div>
+        <div class="card-title"><bdi dir="ltr">${esc(drugById(r.id).name)}</bdi>${badge}</div>
         <span class="card-subtitle">${esc(CLS_AR[cls] || '')}</span></div></div>
-      <div class="pk-lbl">ليه هو الأفضل هنا</div>${whys}
-      <div class="pk-btns"><button class="dx-mini pk-go" onclick='navGo({"sec":"${sec}","cls":"${cls}","drug":"${id}"})'>افتح بطاقة الدواء</button></div></div>`;
+      <div class="pk-lbl">بيوافق إيه</div>${fits}
+      <div class="pk-lbl">بيكسر إيه</div>${brk}
+      ${r.soft.map(pkRelaxHTML).join('')}
+      <div class="pk-btns"><button class="dx-mini pk-go" onclick='navGo({"sec":"${sec}","cls":"${cls}","drug":"${r.id}"})'>افتح بطاقة الدواء</button></div></div>`;
   }).join('');
-  const drop = groups.length ? `<div class="card pk-res pk-alldrop"><div class="pk-lbl">ليه الباقي اتشال</div>
-    ${groups.map(g => `<div class="pk-drow"><div class="pk-dwhy">${qInline(g.why)}<span class="pk-pg">${pkPg(g.pg)}</span></div>
-      <div class="pk-dnames">${g.names.map(n => `<span class="pk-dname">${esc(n)}</span>`).join('')}</div></div>`).join('')}</div>` : '';
-  return head + cards + drop;
+  const rowsHTML = rows.length ? `<div class="card pk-res"><div class="pk-lbl">باقي الترتيب (${dxAr(rows.length)})</div>
+    ${rows.map((r, i) => pkRowHTML(r, i + 4)).join('')}</div>` : '';
+  const hardHTML = hard.length ? `<div class="card pk-res pk-contra"><div class="pk-lbl">ممنوع في الحالة دي (${dxAr(hard.length)})</div>
+    ${hard.map(r => `<div class="pk-drow">
+      <div class="pk-dwhy">${esc(drugById(r.id).name)} — ${esc(r.hard[0].why)}</div></div>`).join('')}</div>` : '';
+  return head + cardHTML + rowsHTML + hardHTML;
 }
 
 const VIEWS = {home: homeHTML, cards: cardsView, compare: compareHTML, algo: algoHTML,
@@ -4402,10 +4458,10 @@ function tblStack(){
 }
 window.addEventListener('resize', function(){ tblStack(); sepAll(); bdiWrap(); });
 
-function render(v){
+function render(v, keepScroll){
   document.getElementById('app').innerHTML = VIEWS[v]();
   document.querySelectorAll('.view-tab').forEach(b => b.classList.toggle('active', b.dataset.view === v));
-  window.scrollTo(0,0);
+  if (!keepScroll) window.scrollTo(0,0);
   try { tblStack(); sepAll(); bdiWrap(); } catch (e) {}
 }
 document.getElementById('tabs').addEventListener('click', e => { const b = e.target.closest('.view-tab'); if (b) render(b.dataset.view); });
@@ -5019,6 +5075,13 @@ ul.clean-list li{margin:4px 0}
 .pk-link{font:inherit;font-size:13px;border:0;background:transparent;color:var(--accent);text-decoration:underline;cursor:pointer}
 .pk-note2{font-size:12.5px;opacity:.75;margin-top:6px}
 .pk-alt{font-size:11.5px;font-weight:600;opacity:.65;padding:2px 7px;border-radius:6px;background:rgba(127,127,127,.15)}
+/* ranked picker: badge, relax button, ranked rows, contraindicated block */
+.pk-best{font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:6px;background:var(--accent);color:#fff;margin-inline-start:7px;display:inline-block;vertical-align:middle}
+.pk-ok{opacity:.72}
+.pk-relax{display:block;width:100%;text-align:start;font:inherit;font-size:13px;line-height:1.5;margin:6px 0 0;padding:9px 11px;border-radius:10px;border:1px dashed var(--accent);background:rgba(127,127,127,.08);color:inherit;cursor:pointer}
+.pk-relax-h{display:block;font-weight:700;color:var(--accent)}
+.pk-relax-b{display:block;font-size:12.5px;margin-top:3px;opacity:.85}
+.pk-contra{border-color:rgba(200,60,60,.42)}
 .pk-dwhy bdi.term,.pk-swhy bdi.term,.pk-why bdi.term{display:inline-block;direction:ltr;text-align:right;font-style:italic;opacity:.9}
 
 @media(max-width:760px){.view-tab{font-size:12.5px;padding:8px 12px}}
