@@ -7802,5 +7802,250 @@ render();})();
   [300,900,1800,3000].forEach(function(t){ setTimeout(function(){ try{ boot(); }catch(e){} }, t); });
 })();
 </script>
+
+<!-- ===== term sweep layer (English glosses in parentheses + explain chips) ===== -->
+<style id="tsw-css">
+.ex-wrap{display:block;margin:8px 0 2px;direction:rtl;text-align:right}
+.ex-chip-btn{display:inline-flex;align-items:center;gap:6px;font-family:inherit;font-size:12.5px;font-weight:700;
+ line-height:1.7;padding:4px 12px;border-radius:999px;cursor:pointer;
+ color:var(--primary);background:var(--primary-soft);border:1px solid var(--primary);
+ opacity:.95;transition:opacity .15s ease,transform .15s ease}
+.ex-chip-btn:hover{opacity:1}
+.ex-chip-btn:active{transform:scale(.97)}
+.ex-chip-btn:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.ex-chip-btn .ex-car{display:inline-block;font-size:10px;line-height:1;transition:transform .18s ease;opacity:.85}
+.ex-chip-btn[aria-expanded="true"] .ex-car{transform:rotate(180deg)}
+.ex-body{display:none;margin:8px 0 12px;padding:10px 13px;border-radius:12px;
+ background:var(--bg-elevated);border:1px solid var(--border-color);border-inline-start:3px solid var(--primary)}
+.ex-body.ex-open{display:block}
+.ex-line{display:block;font-size:.9rem;line-height:1.95;color:var(--text-secondary);margin:0 0 5px}
+.ex-line:last-child{margin-bottom:0}
+.ex-line .ex-ltr{unicode-bidi:isolate;display:inline}
+@media (max-width:430px){
+ .ex-chip-btn{font-size:12.5px;padding:5px 12px}
+ .ex-line{font-size:.86rem;line-height:1.9}
+ .ex-body{padding:9px 11px;margin:7px 0 10px}
+}
+</style>
+<script id="tsw-data">window.__TSW__ = {"gloss": [["المحور الوطائي النخامي الكظري", "HPA Axis"], ["المخططات اللاتكيفية المبكرة", "Early Maladaptive Schemas"], ["العلاج المعرفي السلوكي", "Cognitive Behavioural Therapy"], ["فرط نشاط الغدة الدرقية", "Hyperthyroidism"], ["الإساءة في الاستخدام", "Misuse"], ["اضطراب ما بعد الصدمة", "Post-Traumatic Stress Disorder"], ["نقطة تقييم الاستجابة", "Response Checkpoint"], ["سلّم التدرج الدوائي", "Dose Ladder"], ["انقطاع النفس النومي", "Sleep Apnea"], ["متلازمة السيروتونين", "Serotonin Syndrome"], ["التداخلات الدوائية", "Drug Interactions"], ["اضطراب القلق العام", "Generalized Anxiety Disorder"], ["الأفكار الانتحارية", "Suicidal Ideation"], ["الوظائف التنفيذية", "Executive Functions"], ["الجرعة الابتدائية", "Starting Dose"], ["عدم تحمل اللايقين", "Intolerance of Uncertainty"], ["الرنين المغناطيسي", "MRI"], ["الالتزام الدوائي", "Adherence"], ["المتابعة الأيضية", "Metabolic Monitoring"], ["التشخيص التفريقي", "Differential Diagnosis"], ["الرهاب الاجتماعي", "Social Phobia"], ["الاندماج المعرفي", "Cognitive Fusion"], ["التجربة السلوكية", "Behavioural Experiment"], ["خطة منع الانتكاس", "Relapse Prevention Plan"], ["العلامات الحيوية", "Vital Signs"], ["الاستيقاظ المبكر", "Early Waking"], ["الكفاية الجرعية", "Dose Adequacy"], ["النواة المركزية", "Central Nucleus"], ["القشرة الحزامية", "Cingulate Cortex"], ["النواة الجانبية", "Lateral Nucleus"], ["المرونة النفسية", "Psychological Flexibility"], ["الآثار الجانبية", "Side Effects"], ["مضادات الاكتئاب", "Antidepressants"], ["التعلم التثبيطي", "Inhibitory Learning"], ["الانصمام الرئوي", "Pulmonary Embolism"], ["القلق الاجتماعي", "Social Anxiety"], ["الأعراض الجسدية", "Somatic Symptoms"], ["الاستخدام الضار", "Harmful Use"], ["اللوزة الدماغية", "Amygdala"], ["الجرعة العلاجية", "Therapeutic Dose"], ["التدرج الدوائي", "Dose Ladder"], ["التململ الحركي", "Akathisia"], ["الوالد المعاقب", "Punitive Parent"], ["الوالد المطالب", "Demanding Parent"], ["القلق المستعصي", "Refractory Anxiety"], ["العلاج الدوائي", "Pharmacotherapy"], ["الوسواس القهري", "Obsessive-Compulsive Disorder"], ["النورأدرينالين", "Noradrenaline"], ["التثقيف النفسي", "Psychoeducation"], ["اضطراب الشخصية", "Personality Disorder"], ["السحب التدريجي", "Tapering"], ["التعطل الوظيفي", "Functional Impairment"], ["العلاج السلوكي", "Behavioural Therapy"], ["العلاج بالتعرض", "Exposure Therapy"], ["التاريخ المرضي", "History"], ["الجسر العاطفي", "Affect Bridge"], ["إعادة الصياغة", "Reframing"], ["القصور الكلوي", "Renal Impairment"], ["الفشل العلاجي", "Treatment Failure"], ["الخوف المشروط", "Conditioned Fear"], ["محور HPA Axis", "HPA"], ["مضادات الذهان", "Antipsychotics"], ["الفعل الملتزم", "Committed Action"], ["فرط الاستثارة", "Hyperarousal"], ["انتهاك التوقع", "Expectancy Violation"], ["مضاد الاكتئاب", "Antidepressant"], ["الثنائي القطب", "Bipolar"], ["الجرعة القصوى", "Maximum Dose"], ["العلاج النفسي", "Psychotherapy"], ["مثبتات المزاج", "Mood Stabilizers"], ["القلق العابر", "State Anxiety"], ["حوار الكراسي", "Chair Work"], ["البالغ الصحي", "Healthy Adult"], ["تثبيط التنفس", "Respiratory Depression"], ["اضطراب الهلع", "Panic Disorder"], ["منع الانتكاس", "Relapse Prevention"], ["وحاصرات بيتا", "Beta Blockers"], ["نوبات الهلع", "Panic Attacks"], ["السيروتونين", "Serotonin"], ["الفص الجبهي", "Frontal Lobe"], ["القلق العام", "Generalized Anxiety"], ["تسارع النبض", "Tachycardia"], ["مضاد اكتئاب", "Antidepressant"], ["ثنائي القطب", "Bipolar"], ["الخط الثاني", "Second Line"], ["الخط الثالث", "Third Line"], ["عوامل الخطر", "Risk Factors"], ["حاصرات بيتا", "Beta Blockers"], ["الفص الصدغي", "Temporal Lobe"], ["رهاب الساحة", "Agoraphobia"], ["إيذاء الذات", "Self-Harm"], ["مضاد الذهان", "Antipsychotic"], ["الخط التاني", "Second Line"], ["إيذاء النفس", "Self-Harm"], ["حل المشكلات", "Problem Solving"], ["الكورتيزول", "Cortisol"], ["نوبة الهلع", "Panic Attack"], ["جذع الدماغ", "Brainstem"], ["فرط التنفس", "Hyperventilation"], ["الخط الأول", "First Line"], ["تحت القشري", "Subcortical"], ["نقطة القطع", "Cut-off"], ["الاستجابة", "Response"], ["نوبات هلع", "Panic Attacks"], ["الدوبامين", "Dopamine"], ["نصف العمر", "Half-life"], ["كبار السن", "Older Adults"], ["وقت القلق", "Worry Time"], ["الانقطاع", "Discontinuation"], ["المقاومة", "Refractoriness"], ["المخططات", "Schemas"], ["الاجترار", "Rumination"], ["سكر الدم", "Blood Glucose"], ["الاكتئاب", "Depression"], ["الانسحاب", "Withdrawal"], ["الاعتماد", "Dependence"], ["الانتكاس", "Relapse"], ["نوبة هلع", "Panic Attack"], ["الارتجاف", "Tremor"], ["الانتحار", "Suicide"], ["الانطفاء", "Extinction"], ["محور HPA", "HPA Axis"], ["التدعيم", "Augmentation"], ["الطمأنة", "Reassurance"], ["الغثيان", "Nausea"], ["الوسواس", "Obsession"], ["الإدمان", "Addiction"], ["الخفقان", "Palpitations"], ["التثبيط", "Inhibition"], ["الوهمي", "Placebo"], ["التعرض", "Exposure"], ["اللوزة", "Amygdala"], ["التجنب", "Avoidance"], ["الرهاب", "Phobia"], ["الصدمة", "Trauma"], ["التعرق", "Sweating"], ["الذهان", "Psychosis"], ["التحمل", "Tolerance"], ["الهدأة", "Remission"], ["الهلع", "Panic"], ["القلق", "Anxiety"], ["الأرق", "Insomnia"], ["الهوس", "Mania"]], "chips": [{"id": "ex10-1", "anchor": "يُمنع تماماً بدء", "lines": ["القاعدة الصارمة: ممنوع بدء تلات أدوية مع بعض كخط أول (Stepwise Sequential Pharmacotherapy).", "بنأكد التشخيص والالتزام (Adherence) الأول، وبعدها جرعة كافية من SSRI أو SNRI داخل المدى المرخّص مع مراقبة 4–6 أسابيع."]}, {"id": "ex10-2", "anchor": "التململ الحركي الداخلي", "lines": ["التململ الحركي (Akathisia) من مضادات الذهان غير النمطية (SGAs) بيتقري غلط كزيادة قلق، فتزيد الجرعة فيزيد العرض.", "الإدارة: تقليل الجرعة أو إيقافها، وبروبرانولول 30–80 مجم/يوم (ممنوع في الربو)، والبديل ميرتازابين."]}, {"id": "ex10-3", "anchor": "الميزان العلمي الدقيق", "lines": ["مضادات الذهان غير النمطية مش متفوقة عموماً على الوهمي (Placebo) في تدعيم (Augmentation) القلق العام المقاوم: 5 تجارب و912 مريض، مع ارتفاع الانقطاع (RR 1.43).", "عشان كده بتتناقش في الحالات الشديدة بس، مش كخط روتيني."]}, {"id": "ex10-4", "anchor": "دعوة الجسر العاطفي غير الإيحائية", "lines": ["الجسر العاطفي (Affect Bridge) بيوصل للإحساس الحالي بذكرى قديمة من غير إيحاء: المريض يركّز على الشد في صدره، والمعالج يسأل سؤال مفتوح.", "من غير فرض سن معينة، ولو مفيش ذكرى حاضرة بنشتغل على الصورة الحالية."]}, {"id": "ex10-5", "anchor": "محاكي مقارنة الخيارات الدوائية", "lines": ["المحاكي بيمشي التسلسل: SSRI أو SNRI داخل المدى المرخّص، بعدها تبديل أو بوسبيرون أو بريجابالين، بعدها SGA من الخط التالت بشكل انتقائي.", "ومعاه حاسبة أمان كلوية وتداخلات (Interactions) لبريجابالين."]}, {"id": "ex10-6", "anchor": "تلات رسمات", "lines": ["التلات رسمات: بوابة التشخيص قبل كلمة «مقاومة»، السلّم الدوائي المتدرّج، وحوار الكراسي التلاتة في علاج المخططات (Schema Therapy).", "كل عنصر فيهم موجود بالنص في تابواته الأصلية، والرسم جوه الملف."]}], "fixes": []};</script>
+<script id="tsw-layer">/* ==== term-sweep layer: parentheses around English terms, missing English
+   glosses, and «اشرح» explanation chips. Added by Instinct; additive only. ==== */
+(function () {
+  var P = window.__TSW__ || { chips: [], gloss: [] };
+  var CHIP_LABEL = 'اشرح';
+
+  function isLatin(s) { return /[A-Za-z]/.test(s || ''); }
+  function isArabic(ch) { return /[\u0621-\u064A]/.test(ch || ''); }
+
+  function skipNode(n) {
+    var el = n.parentElement;
+    if (!el) return true;
+    if (el.closest('script,style,noscript,button,input,select,textarea,code,bdi,svg,.en-term,.math-pill,.generic-pill,.trade-pill,.tag,.pill,.term-unit,.ex-wrap,.np-g,.chain-label,.nb,.atlas-node')) return true;
+    var block = el.closest('p,li,td,th,div,h1,h2,h3,h4,h5,h6');
+    if (block && (block.textContent || '').replace(/\s+/g, ' ').trim().length < 25) return true;
+    return false;
+  }
+
+  function textAfter(node, end, win) {
+    var s = node.nodeValue.slice(end, end + win);
+    var n = node.nextSibling, guard = 0;
+    while (s.length < win && n && guard++ < 6) {
+      if (n.nodeType === 3) s += n.nodeValue;
+      else if (n.nodeType === 1) s += (n.textContent || '');
+      n = n.nextSibling;
+    }
+    return s;
+  }
+
+  /* --- 1. add missing English glosses, first occurrence per panel --- */
+  function glossPanel(panel) {
+    if (!panel || !P.gloss || !P.gloss.length) return 0;
+    var made = 0;
+    P.gloss.forEach(function (pair) {
+      var ar = pair[0], en = pair[1];
+      var w = document.createTreeWalker(panel, NodeFilter.SHOW_TEXT, {
+        acceptNode: function (n) {
+          if (!n.nodeValue || n.nodeValue.indexOf(ar) < 0) return NodeFilter.FILTER_REJECT;
+          if (skipNode(n)) return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      });
+      var n;
+      while ((n = w.nextNode())) {
+        var i = n.nodeValue.indexOf(ar);
+        if (i > 0 && isArabic(n.nodeValue.charAt(i - 1))) continue;
+        if (isArabic(n.nodeValue.charAt(i + ar.length))) continue;
+        if (isLatin(textAfter(n, i + ar.length, 70))) continue;
+        var scope = (n.parentElement && n.parentElement.closest('.fc-face, .qz-card, .rev-row')) || panel;
+        if (scope.querySelector('[data-tsg="' + ar + '"]')) { if (scope === panel) return; else continue; }
+        var before = n.nodeValue.slice(0, i);
+        var rest = n.nodeValue.slice(i + ar.length);
+        var span = document.createElement('span');
+        span.className = 'en-term';
+        span.setAttribute('data-tsg', ar);
+        span.textContent = en;
+        var parent = n.parentNode, ref = n.nextSibling;
+        n.nodeValue = before + ar;
+        parent.insertBefore(document.createTextNode(' ('), ref);
+        parent.insertBefore(span, ref);
+        parent.insertBefore(document.createTextNode(')'), ref);
+        parent.insertBefore(document.createTextNode(rest), ref);
+        made++;
+        return;
+      }
+    });
+    return made;
+  }
+
+  /* --- 2. parentheses around English pills that lack them --- */
+  function parens(root) {
+    var els = root.querySelectorAll('.en-term:not([data-tsp])');
+    var made = 0;
+    Array.prototype.forEach.call(els, function (el) {
+      if (el.closest('.ex-wrap')) return;
+      el.setAttribute('data-tsp', '1');
+      var prev = el.previousSibling, next = el.nextSibling;
+      var pv = prev && prev.nodeType === 3 ? prev.nodeValue : '';
+      var nv = next && next.nodeType === 3 ? next.nodeValue : '';
+      if (/[\(\u0028]\s*$/.test(pv)) return;
+      if (/^\s*[\)\u0029]/.test(nv)) return;
+      var p = el.parentNode, ref = el.nextSibling;
+      p.insertBefore(document.createTextNode(' ('), el);
+      p.insertBefore(document.createTextNode(')'), ref);
+      made++;
+    });
+    return made;
+  }
+
+  /* --- 3. «اشرح» chips --- */
+  /* keep Latin runs (and their parentheses) from breaking the Arabic flow */
+  function appendBidi(host, text) {
+    var re = /\([^)]*[A-Za-z][^)]*\)/g;
+    var last = 0, m;
+    while ((m = re.exec(text))) {
+      if (m.index > last) host.appendChild(document.createTextNode(text.slice(last, m.index)));
+      var b = document.createElement('bdi');
+      b.setAttribute('dir', 'ltr');
+      b.className = 'ex-ltr';
+      b.textContent = m[0];
+      host.appendChild(b);
+      last = m.index + m[0].length;
+    }
+    if (last < text.length) host.appendChild(document.createTextNode(text.slice(last)));
+  }
+
+  function chipEl(c) {
+    var wrap = document.createElement('span');
+    wrap.className = 'ex-wrap';
+    wrap.setAttribute('data-exc', c.id);
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'ex-chip-btn';
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-controls', 'exb-' + c.id);
+    var lbl = document.createElement('span');
+    lbl.textContent = CHIP_LABEL;
+    var car = document.createElement('span');
+    car.className = 'ex-car';
+    car.setAttribute('aria-hidden', 'true');
+    car.textContent = '\u25be';
+    btn.appendChild(lbl); btn.appendChild(car);
+    var body = document.createElement('span');
+    body.className = 'ex-body';
+    body.id = 'exb-' + c.id;
+    c.lines.forEach(function (t) {
+      var d = document.createElement('span');
+      d.className = 'ex-line';
+      appendBidi(d, t);
+      body.appendChild(d);
+    });
+    btn.addEventListener('click', function (ev) {
+      ev.stopPropagation();
+      var y = window.pageYOffset;
+      var open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+      if (open) body.classList.remove('ex-open'); else body.classList.add('ex-open');
+      if (window.pageYOffset !== y) {
+        var prev = document.documentElement.style.scrollBehavior;
+        document.documentElement.style.scrollBehavior = 'auto';
+        window.scrollTo(window.pageXOffset, y);
+        document.documentElement.style.scrollBehavior = prev;
+        if (window.pageYOffset !== y) window.scrollTo(0, y);
+      }
+    });
+    wrap.appendChild(btn); wrap.appendChild(body);
+    return wrap;
+  }
+
+  function placeChips(panel) {
+    if (!panel || !P.chips || !P.chips.length) return 0;
+    var made = 0;
+    P.chips.forEach(function (c) {
+      if (panel.querySelector('[data-exc="' + c.id + '"]')) return;
+      var outer = (panel.closest && panel.closest('.tab-panel')) || panel;
+      var allP = document.querySelectorAll('.tab-panel');
+      var target = null;
+      for (var z = 1; z < allP.length; z++) {
+        if (allP[z].textContent.indexOf(c.anchor) >= 0) { target = allP[z]; break; }
+      }
+      if (!target) target = allP[0] || outer;
+      if (target !== outer && !target.contains(outer) && !outer.contains(target)) return;
+      var all = panel.querySelectorAll('p,li,td,th,div,h1,h2,h3,h4,h5,h6');
+      var best = null, bestLen = 1e9;
+      for (var i = 0; i < all.length; i++) {
+        var e = all[i];
+        if (e.querySelector('.ex-wrap')) continue;
+        if (e.textContent.indexOf(c.anchor) < 0) continue;
+        var L = e.textContent.length;
+        if (L < bestLen) { best = e; bestLen = L; }
+      }
+      if (!best) return;
+      var host = best.closest('p,li,td,th') || best;
+      if (!host || !host.parentNode) return;
+      var wrap = chipEl(c);
+      if (host.parentNode) host.parentNode.insertBefore(wrap, host.nextSibling);
+      made++;
+    });
+    return made;
+  }
+
+  function panels() {
+    var out = [];
+    Array.prototype.forEach.call(document.querySelectorAll('.tab-panel'), function (p) {
+      var visible = p.offsetParent !== null || p.classList.contains('active') || !p.hasAttribute('hidden');
+      if (visible) out.push(p);
+    });
+    return out;
+  }
+
+  var busy = false;
+  function run() {
+    if (busy) return;
+    busy = true;
+    try {
+      var ps = panels();
+      for (var i = 0; i < ps.length; i++) {
+        glossPanel(ps[i]);
+        placeChips(ps[i]);
+      }
+    } finally { busy = false; }
+  }
+
+  var timer = null;
+  function schedule() {
+    if (timer) return;
+    timer = setTimeout(function () { timer = null; run(); }, 120);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', schedule);
+  else schedule();
+  window.addEventListener('load', schedule);
+  document.addEventListener('click', schedule, true);
+  try {
+    var mo = new MutationObserver(function () { schedule(); });
+    mo.observe(document.body, { childList: true, subtree: true });
+  } catch (e) {}
+})();
+</script>
 </body>
-</html>
+                                                                                                            </html>
