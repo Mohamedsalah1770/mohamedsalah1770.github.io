@@ -2583,6 +2583,7 @@ function fcRedraw(){ window.FC_LOCK = Date.now() + 450;
     if (_c) _c.style.animation = 'v2Flip .44s cubic-bezier(.32,.72,.28,1) both';
   }
   const st = document.getElementById('fcstats'); if (st) st.innerHTML = statsHTML();
+  try { fcPinMeasure(); fcPinTick(); } catch (e) {}
   const db = document.getElementById('fcduebtn'); if (db) db.textContent = '(' + arNum(fStats().due) + ')';
   const dc = document.getElementById('fcducount'); if (dc) dc.textContent = '(' + arNum(fStats().due) + ')';
   fcRefreshBar(); try { bdiWrap(); } catch (e) {} fSavePos();
@@ -2624,7 +2625,7 @@ function fcRender(html){
     var max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
     window.scrollTo(0, Math.min(y, max));
   };
-  requestAnimationFrame(function(){ restore(); requestAnimationFrame(restore); });
+  requestAnimationFrame(function(){ restore(); try { fcPinMeasure(); fcPinTick(); } catch (e) {} requestAnimationFrame(restore); });
 }
 function fcSet(o){
   if (o.sec !== undefined) FLASH_SEC = o.sec;
@@ -2658,6 +2659,39 @@ function fcStatsIds(){
 /* تقدّم وصل من جهاز تاني (أو من تاب تاني): نقراه من التخزين من غير ريلود للصفحة.
    الريپينت ده قراية بس: مفيش fSavePos ولا كتابة، عشان ما يبقاش فيه رفع بيجرّ رفع تاني،
    وبيرسم بس لو الأرقام أو البطاقة اتغيّرت فعلاً. */
+/* شريط العداد يفضل مثبت فوق وهو بيتنقل بين الكروت.
+   sticky هي الأساس، وفي حارس بيقيس مكانه الحقيقي ويصلّح بالـtranslateY لو الـsticky
+   ما اشتغلتش (أصل متحوّل/containing block في المتصفح). الشريط في مساره الطبيعي،
+   فطوله محجوز ومش بيغطي أول كارت. */
+var FCBAR = {docTop: null, on: false};
+function fcPinMeasure(){
+  var bar = document.getElementById('fcstats'); if (!bar) return;
+  var prev = bar.style.transform; bar.style.transform = '';
+  FCBAR.docTop = bar.getBoundingClientRect().top + (window.scrollY || document.documentElement.scrollTop || 0);
+  bar.style.transform = prev;
+  FCBAR.on = true;
+}
+function fcPinTick(){
+  var bar = document.getElementById('fcstats');
+  if (!bar) { FCBAR.on = false; return; }
+  if (!FCBAR.on || FCBAR.docTop == null) fcPinMeasure();
+  var y = window.scrollY || document.documentElement.scrollTop || 0;
+  if (FCBAR.docTop == null || y < FCBAR.docTop - 1) { if (bar.style.transform) bar.style.transform = ''; return; }
+  var top = bar.getBoundingClientRect().top;
+  if (Math.abs(top) < 0.5) { if (bar.style.transform) bar.style.transform = ''; return; }
+  bar.style.transform = 'translateY(' + (-top) + 'px)';
+}
+(function fcPinWire(){
+  var opts = {passive: true, capture: true};
+  document.addEventListener('scroll', fcPinTick, opts);
+  window.addEventListener('resize', function(){ fcPinMeasure(); fcPinTick(); }, opts);
+  window.addEventListener('orientationchange', function(){ setTimeout(function(){ fcPinMeasure(); fcPinTick(); }, 250); });
+  if (window.visualViewport){
+    window.visualViewport.addEventListener('resize', function(){ fcPinMeasure(); fcPinTick(); }, opts);
+    window.visualViewport.addEventListener('scroll', fcPinTick, opts);
+  }
+  window.addEventListener('load', function(){ fcPinMeasure(); fcPinTick(); });
+})();
 function fcReloadFromStore(){
   try {
     var raw = localStorage.getItem(FKEY); if (!raw) return;
@@ -4720,7 +4754,7 @@ ul.clean-list li{margin:4px 0}
 .fc-row:last-child{margin-bottom:0}
 .drug-head .card-title{font-size:22px}
 
-.fc-stats{display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:13.5px;color:var(--src);border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--panel);margin-bottom:12px}
+.fc-stats{display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:13.5px;color:var(--src);border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--panel);margin-bottom:12px;position:sticky;top:0;z-index:45;box-shadow:0 6px 18px rgba(0,0,0,.28)}
 .fc-stats b{color:inherit;font-weight:800}
 .fc-io{margin-inline-start:auto;display:flex;gap:8px}
 .fc-mini{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 12px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;color:inherit}
