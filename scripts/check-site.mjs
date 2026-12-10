@@ -2,6 +2,8 @@
 // فحص الموقع قبل أي push: كروت بدون روابط، لينكات ميتة، كروت في القسم الغلط، أعداد غلط، HTML مكسور.
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
+import { execFileSync } from 'node:child_process';
 import { buildStatus, cairo } from './build-status.mjs';
 import { checkContentUpdates } from './check-content-updates.mjs';
 
@@ -13,6 +15,19 @@ function read(p) { return fs.readFileSync(path.join(root, p), 'utf8'); }
 
 // ---------- 1) cards in index.html ----------
 const html = read('index.html');
+
+// ---------- 0) the repository root must remain the hub, never an app upload ----------
+const rootProblems = [];
+const rootBytes = fs.statSync(path.join(root, 'index.html')).size;
+const rootTitle = (html.match(/<title>\s*([^<]*?)\s*<\/title>/i) || [])[1]?.trim() || '';
+if (rootTitle !== 'Salah Psych') rootProblems.push(`title expected "Salah Psych", got ${JSON.stringify(rootTitle)}`);
+if (rootBytes !== 128945) rootProblems.push(`root index.html size expected 128945 bytes, got ${rootBytes}`);
+for (const href of ['/apps/ad/', '/apps/antipsychotics/', '/apps/anxiety/', '/lessons/similar/', '/links/clauses/']) {
+  const escaped = href.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  if (!new RegExp(`\\bhref=[\"']${escaped}[\"']`).test(html)) rootProblems.push(`missing hub link ${href}`);
+}
+for (const problem of rootProblems) add('B7', 'error', 'index.html', `Hub regression: ${problem}`);
+
 const cardRe = /<(a|div)\b[^>]*class="[^"]*\bcard\b[^"]*"[^>]*>/g;
 let m, cards = 0, noHref = [];
 const hrefName = new Map(); // لينك → اسم الكارت اللي عليه
@@ -133,6 +148,28 @@ await Promise.all(uniq.map(async (u) => {
   }
 }));
 
+// ---------- 5b) app version/integrity assertions ----------
+const baselineFile = path.join(root, 'scripts/app-version-baselines.json');
+let appBaselines = {};
+try { appBaselines = JSON.parse(fs.readFileSync(baselineFile, 'utf8')); }
+catch { add('B9', 'error', 'scripts/app-version-baselines.json', 'App integrity baseline is missing or invalid JSON'); }
+const adHtml = read('apps/ad/index.html');
+const adBytes = fs.statSync(path.join(root, 'apps/ad/index.html')).size;
+const adVersion = (adHtml.match(/window\.AD_VERSION\s*=\s*['\"]([^'\"]+)['\"]/i) || [])[1] || '';
+const expectedAdVersion = appBaselines.ad?.expected_version;
+if (!expectedAdVersion) add('B8', 'error', 'scripts/app-version-baselines.json', 'Expected antidepressants app version is missing');
+else if (adVersion !== expectedAdVersion) add('B8', 'error', 'apps/ad/index.html', `Antidepressants version regression: expected AD_VERSION ${expectedAdVersion}, got ${adVersion || 'missing'}`);
+if (adBytes < 1500000) add('B8', 'error', 'apps/ad/index.html', `Antidepressants file is too small (${adBytes} bytes; minimum 1500000)`);
+if (!/id=['\"]adVer['\"]/.test(adHtml)) add('B8', 'error', 'apps/ad/index.html', 'Antidepressants version chip element #adVer is missing');
+
+for (const app of ['antipsychotics', 'anxiety']) {
+  const appPath = `apps/${app}/index.html`;
+  const digest = crypto.createHash('sha256').update(fs.readFileSync(path.join(root, appPath))).digest('hex');
+  const expected = appBaselines[app];
+  if (!expected) add('B9', 'error', appPath, 'App SHA-256 baseline is missing');
+  else if (digest !== expected.sha256) add('B9', 'error', appPath, `Unexpected app bytes: SHA-256 ${digest}, expected baseline ${expected.sha256}`);
+}
+
 // ---------- 6) تسجيل الفحص في reports/checks.json وبناء reports/status.json ----------
 const errs = problems.filter(p => p.sev === 'error');
 const warns = problems.filter(p => p.sev === 'warn');
@@ -190,6 +227,12 @@ for (const pr of checkContentUpdates(root)) add(pr.test, pr.sev, pr.where, pr.ms
 
 // ---------- report ----------
 const lines = [];
+if (rootProblems.length) {
+  let rootCommit = 'غير معروف';
+  try { rootCommit = execFileSync('git', ['log', '-1', '--format=%H %s', '--', 'index.html'], { cwd: root, encoding: 'utf8' }).trim() || rootCommit; }
+  catch { /* no git metadata in an exported copy */ }
+  lines.push(`REGRESSION: الصفحة الرئيسية فقدت حالة الـhub (${rootProblems.join('; ')}). آخر commit غيّر index.html: ${rootCommit}`);
+}
 lines.push(`# تقرير فحص الموقع — ${new Date().toISOString().slice(0, 16).replace('T', ' ')}`);
 lines.push(`كروت: ${cards} · لينكات: ${uniq.length} · أخطاء: ${errs.length} · تحذيرات: ${warns.length}`);
 for (const p of [...errs, ...warns]) lines.push(`- [${p.sev}] ${p.where}: ${p.msg}`);
