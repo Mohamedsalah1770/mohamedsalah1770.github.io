@@ -7397,6 +7397,30 @@ code,.en-term,.ltr,span[dir="ltr"],bdi{unicode-bidi:isolate}
         if (t.charAt(t.length - 1) === '(') { post = '(' + post; t = t.slice(0, -1); continue; }
         break;
       }
+      // C: never glue a pill to an Arabic letter
+      var pv0 = el.previousSibling;
+      if (pv0 && pv0.nodeType === 3 && /[\u0600-\u06FF]$/.test(pv0.nodeValue)) pv0.nodeValue += ' ';
+      // B: if an Arabic bracket is still open before this pill, the pill drops its own brackets
+      var tt = el.textContent || '';
+      if (tt.length > 2 && tt.charAt(0) === '(' && tt.charAt(tt.length - 1) === ')') {
+        var acc = '', nb = el.previousSibling, guard2 = 0;
+        while (nb && guard2 < 12) { acc = (nb.nodeType === 3 ? nb.nodeValue : (nb.textContent || '')) + acc; nb = nb.previousSibling; guard2++; }
+        var op = (acc.match(/\(/g) || []).length, cl2 = (acc.match(/\)/g) || []).length;
+        if (op <= cl2) {
+          var blk = el.parentElement, hops = 0;
+          while (blk && hops < 3) {
+            var bt = blk.textContent || '';
+            var at = bt.indexOf(tt);
+            if (at > 0) {
+              var pre2 = bt.slice(Math.max(0, at - 160), at);
+              var o2 = (pre2.match(/\(/g) || []).length, c2 = (pre2.match(/\)/g) || []).length;
+              if (o2 > c2) { op = o2; cl2 = c2; break; }
+            }
+            blk = blk.parentElement; hops++;
+          }
+        }
+        if (op > cl2) { el.textContent = tt.slice(1, -1); }
+      }
       if (!pre && !post) {
         var nb0 = el.nextSibling;
         if (nb0 && nb0.nodeType === 1 && nb0.classList && nb0.classList.contains('en-term')) el.parentNode.insertBefore(document.createTextNode(' '), nb0);
