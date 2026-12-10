@@ -7397,9 +7397,18 @@ code,.en-term,.ltr,span[dir="ltr"],bdi{unicode-bidi:isolate}
         if (t.charAt(t.length - 1) === '(') { post = '(' + post; t = t.slice(0, -1); continue; }
         break;
       }
-      // C: never glue a pill to an Arabic letter
-      var pv0 = el.previousSibling;
-      if (pv0 && pv0.nodeType === 3 && /[\u0600-\u06FF]$/.test(pv0.nodeValue)) pv0.nodeValue += ' ';
+      // C: never glue a pill to an Arabic letter (works across <br>, <strong> and wrappers)
+      var acc0 = '', nb0 = el.previousSibling, g0 = 0;
+      while (nb0 && g0 < 6) {
+        var sv = (nb0.nodeType === 3 ? nb0.nodeValue : (nb0.textContent || ''));
+        if (sv) { acc0 = sv + acc0; if (/[^\s]/.test(sv.slice(-1))) break; }
+        nb0 = nb0.previousSibling; g0++;
+      }
+      if (/[\u0600-\u06FF]$/.test(acc0)) {
+        if (nb0 && nb0.nodeType === 3) nb0.nodeValue += ' ';
+        else el.parentNode.insertBefore(document.createTextNode(' '), el);
+      }
+      if (!(el.textContent || '').trim()) { if (el.parentNode) el.parentNode.removeChild(el); return; }
       // B: if an Arabic bracket is still open before this pill, the pill drops its own brackets
       var tt = el.textContent || '';
       if (tt.length > 2 && tt.charAt(0) === '(' && tt.charAt(tt.length - 1) === ')') {
