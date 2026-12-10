@@ -316,7 +316,7 @@
   if (window.__stpLoader) return;
   window.__stpLoader = true;
   var s = document.createElement('script');
-  s.src = '/apps/study.js?v=1';
+  s.src = '/apps/study.js?v=2';
   s.async = false;
   (document.head || document.documentElement).appendChild(s);
 })();
