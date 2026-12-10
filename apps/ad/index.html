@@ -2682,7 +2682,7 @@ function statsHTML(){
   ids.forEach(function(id){ const c = FSTORE.cards[id];
     if (!c){ due++; return; }
     seen++;
-    if (fcSameDay(c.lastKindAt)) {
+    if (fcSameDay(c.lastKindAt || c.last)) {   /* إجابات قديمة اتسجلت قبل ما نضيف وقت التقييم */
       if (c.lastKind === 'known') known++;
       else if (c.lastKind === 'unsure') unsure++;
       else if (c.lastKind === 'forgot') forgot++;
