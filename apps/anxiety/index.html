@@ -3294,6 +3294,13 @@ function fcPinTick(){
 })();
 /* تقدّم وصل من جهاز تاني (أو من تاب تاني): نقراه من التخزين من غير ريلود للصفحة.
    الريپينت ده قراية بس: مفيش fSavePos ولا كتابة، وبيرسم بس لو الأرقام أو البطاقة اتغيّرت فعلاً. */
+/* مقارنة نصية متسامحة مع تحويل الأرقام اللي بيحصل بعد الرسم (٠ تصير 0)،
+   عشان الپول المتكرر ما يعيدش رسم الشريط من غير ما الأرقام نفسها تتغير. */
+function fcNormTxt(s){
+  return String(s || '').replace(/[\u0660-\u0669]/g, function(c){ return String('٠١٢٣٤٥٦٧٨٩'.indexOf(c)); })
+    .replace(/\s+/g, ' ').trim();
+}
+function fcSameTxt(a, b){ return fcNormTxt(a) === fcNormTxt(b); }
 function fcReloadFromStore(){
   try {
     var raw = localStorage.getItem(FKEY); if (!raw) return;
@@ -3302,9 +3309,11 @@ function fcReloadFromStore(){
     FSTORE.cards = j.cards;
     window._FC_SNAP = null; window._FC_KEY = null;
     var st = document.getElementById('fcstats');
-    if (st) { var html = statsHTML(); if (st.innerHTML !== html) st.innerHTML = html; }
+    if (st) { var html = statsHTML(); var t1 = document.createElement('div'); t1.innerHTML = html;
+      if (!fcSameTxt(t1.textContent, st.textContent)) st.innerHTML = html; }
     var el = document.getElementById('fcstage');
-    if (el) { var sh = flashStage(); if (el.innerHTML !== sh) el.innerHTML = sh; }
+    if (el) { var sh = flashStage(); var t2 = document.createElement('div'); t2.innerHTML = sh;
+      if (!fcSameTxt(t2.textContent, el.textContent)) el.innerHTML = sh; }
     try { bdiWrap(); } catch (e) {}
     try { fcPinMeasure(); fcPinTick(); } catch (e) {}
   } catch (e) {}
