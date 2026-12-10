@@ -5,6 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>مضادات الاكتئاب — ٣٠ دواء</title>
+<script id="ad-version">window.AD_VERSION='v2';</script>
 <style>
 
         /* ==========================================================================
@@ -1464,7 +1465,7 @@ html body .view-tab.active{font-weight:800!important}
 <link rel="manifest" href="/apps/ad/manifest.webmanifest">
 <meta name="theme-color" content="#0c081a">
 <link rel="apple-touch-icon" href="/apps/ad/icons/icon-180.png">
-<script>(function(){if(!("serviceWorker" in navigator))return;addEventListener("load",function(){navigator.serviceWorker.register("/apps/ad/sw.js",{scope:"/apps/ad/"}).then(function(r){try{r.update();}catch(e){}}).catch(function(){});});})();</script>
+<script>(function(){if(!("serviceWorker" in navigator))return;addEventListener("load",function(){navigator.serviceWorker.register("/apps/ad/sw.js?v=8",{scope:"/apps/ad/"}).then(function(r){try{r.update();}catch(e){}}).catch(function(){});});})();</script>
 </head>
 <script id="ar-plural">
 function arN(n, f, arabicDigits){
@@ -1504,6 +1505,7 @@ var AR_F = {fasl:['فصل','فصلان','فصول','فصلاً'], dawa:['دوا�
       <span class="util-divider" aria-hidden="true"></span>
       <button type="button" class="hb tool-btn" id="hlBtn" aria-expanded="false" aria-pressed="false">🖍️ تظليل</button>
       <button type="button" class="hb tool-btn" id="idxBtn" aria-expanded="false" aria-controls="sideIndex">☰ الفهرس</button>
+      <span class="ad-ver" id="adVer" title="إصدار الملف" aria-label="إصدار الملف"></span>
     </div>
   </div>
 
@@ -4145,7 +4147,7 @@ function pkChip(id){
   const cls = CLASS_OF[id] || '', sec = SEC_OF(id);
   const r = wpRows({id: id});
   const sub = r.length ? `<span class="pk-sub">${esc(r[0][0])}</span>` : '';
-  return `<button class="pk-chip" onclick='navGo({"sec":"${sec}","cls":"${cls}","drug":"${id}"})'>${esc(drugById(id).name)}${sub}</button>`;
+  return `<button class="pk-chip" data-pk="${id}" onclick='navGo({"sec":"${sec}","cls":"${cls}","drug":"${id}"})'>${esc(drugById(id).name)}${sub}</button>`;
 }
 function pickHTML(){
   const C = pkCalc(), Q = pkQs(), done = PK.step >= Q.length;
@@ -4206,7 +4208,7 @@ function pkRelaxHTML(v){
 }
 function pkRowHTML(r, n){
   const v = r.soft[0];
-  return `<div class="pk-drow">
+  return `<div class="pk-drow" data-pk="${r.id}">
     <div class="pk-dwhy">${dxAr(n)}. ${esc(drugById(r.id).name)} — ${v ? esc(v.why) : 'مفيش تحفظ من اختياراتك.'}</div>
     ${v ? `<div class="pk-dnames"><button class="dx-mini" onclick="pkRelax('${v.sid}','${v.oid}')">خفّف تحفظ «${esc(v.ot)}»</button></div>` : ''}</div>`;
 }
@@ -4226,7 +4228,7 @@ function pkResultHTML(C){
     const brk = r.soft.length
       ? r.soft.map(v => `<div class="pk-why">${qInline(v.why)}<span class="pk-pg">${pkPg(v.pg)}</span></div>`).join('')
       : `<div class="pk-why pk-ok">مفيش تحفظ من اختياراتك.</div>`;
-    return `<div class="card pk-res">
+    return `<div class="card pk-res" data-pk="${r.id}">
       <div class="card-header"><div>
         <div class="card-title"><bdi dir="ltr">${esc(drugById(r.id).name)}</bdi>${badge}</div>
         <span class="card-subtitle">${esc(CLS_AR[cls] || '')}</span></div></div>
@@ -4238,7 +4240,7 @@ function pkResultHTML(C){
   const rowsHTML = rows.length ? `<div class="card pk-res"><div class="pk-lbl">باقي الترتيب (${dxAr(rows.length)})</div>
     ${rows.map((r, i) => pkRowHTML(r, i + 4)).join('')}</div>` : '';
   const hardHTML = hard.length ? `<div class="card pk-res pk-contra"><div class="pk-lbl">ممنوع في الحالة دي (${dxAr(hard.length)})</div>
-    ${hard.map(r => `<div class="pk-drow">
+    ${hard.map(r => `<div class="pk-drow" data-pk="${r.id}">
       <div class="pk-dwhy">${esc(drugById(r.id).name)} — ${esc(r.hard[0].why)}</div></div>`).join('')}</div>` : '';
   return head + cardHTML + rowsHTML + hardHTML;
 }
@@ -9026,6 +9028,7 @@ body .view-tab.active,body .sub-tab.active,body .fc-pill.active,body .cls-chip.a
       if(el.closest(OVERLAY))continue;
       if(el.closest(INNER))continue;
       if(el.id==='fcstats')continue;   /* شريط العداد مثبت عن قصد، مش تصميم زايد */
+      if(el.closest('#adNavBar'))continue;   /* شريط التنقّل ثابت عن قصد */
       var cs;try{cs=getComputedStyle(el);}catch(e){continue;}
       if(cs.position==='sticky'||cs.position==='fixed'){
         setImp(el,'position','static');
@@ -10351,6 +10354,687 @@ window.__pairbind = {run: run};
  var t=null;
  try{new MutationObserver(function(){if(t)return;t=setTimeout(function(){t=null;run();},80);}).observe(document.body,{childList:true,subtree:true});}catch(e){}
  document.addEventListener('click',function(){setTimeout(run,60);},true);
+})();
+</script>
+
+<!-- ===== AD NAV: شريط تنقّل ثابت في كل التابات (رجوع · حالة جديدة · الفهرس) ===== -->
+<style id="ad-nav-style">
+#adNavBar{
+  position:fixed; inset-inline:0; bottom:0; z-index:240;
+  display:flex; justify-content:center; align-items:center;
+  padding:8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
+  background:var(--bg-surface); border-top:1.5px solid var(--border-color);
+  box-shadow:0 -10px 26px -16px rgba(0,0,0,.65);
+}
+#adNavBar .ad-nav-in{
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  width:100%; max-width:620px;
+}
+#adNavBar .ad-nav-btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  flex:0 1 auto; min-height:42px; box-sizing:border-box; padding:0 16px;
+  border-radius:14px; border:1px solid var(--border-color);
+  background:var(--bg-elevated); color:var(--text-primary);
+  font-family:inherit; font-size:.84rem; font-weight:800; line-height:1; cursor:pointer;
+  transition:background .15s ease, border-color .15s ease, transform .1s ease, opacity .15s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+#adNavBar .ad-nav-btn:hover{ background:var(--primary-soft); border-color:var(--primary); }
+#adNavBar .ad-nav-btn:active{ transform:scale(.97); }
+#adNavBar .ad-nav-btn.primary{
+  flex:1 1 auto; max-width:230px;
+  background:var(--primary); color:#fff; border-color:transparent;
+}
+#adNavBar .ad-nav-btn.primary:hover{ background:var(--primary-hover, var(--primary)); color:#fff; }
+#adNavBar .ad-nav-btn[disabled]{ opacity:.42; cursor:default; }
+#adNavBar .ad-nav-btn[disabled]:hover{ background:var(--bg-elevated); border-color:var(--border-color); }
+#adNavBar svg{ width:15px; height:15px; display:block; flex:0 0 auto; }
+main#app{ padding-bottom:calc(78px + env(safe-area-inset-bottom, 0px)) !important; }
+#appToast{ bottom:calc(78px + env(safe-area-inset-bottom, 0px)) !important; }
+.mk-toast-container{ bottom:calc(82px + env(safe-area-inset-bottom, 0px)) !important; }
+@media (max-width:430px){
+  #adNavBar{ padding:7px 8px calc(7px + env(safe-area-inset-bottom, 0px)); }
+  #adNavBar .ad-nav-in{ gap:6px; }
+  #adNavBar .ad-nav-btn{ min-height:40px; padding:0 12px; font-size:.78rem; }
+  #adNavBar .ad-nav-btn.primary{ max-width:none; }
+}
+@media print{
+  #adNavBar{ display:none !important; }
+  main#app{ padding-bottom:0 !important; }
+}
+</style>
+<div id="adNavBar" class="no-print" role="navigation" aria-label="تنقّل بين الحالات والتابات">
+  <div class="ad-nav-in">
+    <button type="button" id="adNavBack" class="ad-nav-btn" title="ارجع للتاب اللي قبله">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>رجوع</span>
+    </button>
+    <button type="button" id="adNavNew" class="ad-nav-btn primary" title="ابدأ حالة جديدة من الأول">حالة جديدة</button>
+    <button type="button" id="adNavHome" class="ad-nav-btn" title="الفهرس الرئيسي">الفهرس</button>
+  </div>
+</div>
+<script id="ad-nav-script">
+(function(){
+  if (window.__adNav) return;
+  window.__adNav = 1;
+
+  var hist = [];
+  var cur = 'home';
+  function viewNow(){
+    try { if (typeof activeViewId === 'function') { var v = activeViewId(); if (v) return v; } } catch(e){}
+    return cur;
+  }
+  cur = viewNow();
+
+  /* تتبّع التابات اللي اتفتحت، عشان «رجوع» يرجع للي كان قبله */
+  var _render = window.render;
+  if (typeof _render === 'function'){
+    window.render = function(v, keepScroll){
+      if (typeof v === 'string'){
+        if (v !== cur){ hist.push(cur); if (hist.length > 60) hist.shift(); }
+        cur = v;
+      }
+      var r = _render.apply(this, arguments);
+      try { syncBar(); } catch(e){}
+      return r;
+    };
+  }
+
+  function toast(msg, type){
+    try { if (typeof window.showToast === 'function') window.showToast(msg, type); } catch(e){}
+  }
+  function toTop(){
+    try {
+      var de = document.documentElement, prev = de.style.scrollBehavior;
+      de.style.scrollBehavior = 'auto';
+      window.scrollTo(0, 0);
+      de.style.scrollBehavior = prev;
+    } catch(e){ try { window.scrollTo(0,0); } catch(e2){} }
+  }
+  function syncBar(){
+    var b = document.getElementById('adNavBack');
+    if (!b) return;
+    var has = hist.length > 0;
+    b.disabled = !has;
+    b.setAttribute('aria-disabled', has ? 'false' : 'true');
+  }
+
+  function goBack(){
+    var target = null;
+    while (hist.length){
+      var v = hist.pop();
+      if (v && v !== cur){ target = v; break; }
+    }
+    if (!target) target = 'home';
+    window.render(target);
+    toTop();
+  }
+
+  function goHome(){ window.render('home'); toTop(); }
+
+  function newCase(){
+    var v = cur;
+
+    /* حاسبة السحب: نفس التاب، حقول فاضية، ومفيش نتيجة قديمة */
+    if (v === 'calc'){
+      window.render('calc');
+      var dose = document.getElementById('adDose');
+      var resp = document.getElementById('adResp');
+      var out  = document.getElementById('adOut');
+      if (out) out.innerHTML = '';
+      if (dose) dose.value = '';
+      if (resp) resp.value = '';
+      toTop();
+      if (dose) { try { dose.focus({ preventScroll: true }); } catch(e){ dose.focus(); } }
+      toast('حالة جديدة — اكتب الدوا والجرعة');
+      return;
+    }
+
+    /* اختيار الدواء: تصفير الاختيارات والرجوع لأول خطوة */
+    if (v === 'pick'){
+      try { if (typeof pkReset === 'function') pkReset(); else window.render('pick'); } catch(e){ window.render('pick'); }
+      toTop();
+      toast('حالة جديدة — الاختيارات اتصفّرت');
+      return;
+    }
+
+    /* أداة التشخيص: تصفير كل المعايير والرجوع لاختيار الاضطراب */
+    if (v === 'dx'){
+      try {
+        DX = { v: 1, mode: (DX && DX.mode) || 'cards', d: null, step: 0, st: {} };
+        if (typeof dxSave === 'function') dxSave();
+      } catch(e){}
+      window.render('dx');
+      toTop();
+      toast('حالة جديدة — اختار الاضطراب');
+      return;
+    }
+
+    /* الأسئلة: رجوع لاختيار المستوى من الأول */
+    if (v === 'quiz'){
+      try {
+        QS.level = null; QS.i = 0; QS.picked = null; QS.hint = false;
+        QS.done = false; QS.list = []; QS.mode = 'quiz';
+      } catch(e){}
+      window.render('quiz');
+      toTop();
+      toast('حالة جديدة — اختار المستوى');
+      return;
+    }
+
+    /* الفلاش كاردس: من أول كارت */
+    if (v === 'flash' || v === 'flashalgo'){
+      try {
+        FLASH_IDX = 0; FLASH_REV = false;
+        if (typeof fcRedraw === 'function') fcRedraw();
+      } catch(e){}
+      window.render(v);
+      toTop();
+      toast('بدأت من أول كارت');
+      return;
+    }
+
+    /* تابات مفيها حالة: نرجّعه للفهرس يختار منها */
+    goHome();
+    toast('التاب ده مفيش فيه حالة — دي الفهرس');
+  }
+
+  var bBack = document.getElementById('adNavBack');
+  var bNew  = document.getElementById('adNavNew');
+  var bHome = document.getElementById('adNavHome');
+  if (bBack) bBack.addEventListener('click', function(e){ e.preventDefault(); goBack(); });
+  if (bNew)  bNew.addEventListener('click', function(e){ e.preventDefault(); newCase(); });
+  if (bHome) bHome.addEventListener('click', function(e){ e.preventDefault(); goHome(); });
+  syncBar();
+
+  /* أدوات مساعدة للاختبار/الاستخدام */
+  window.__adNavApi = { back: goBack, newCase: newCase, home: goHome, history: function(){ return hist.slice(); } };
+})();
+</script>
+
+<!-- ===== AD PICK FILTER: فلتر + مراجعة في «اختيار الدواء» (حالات · فئات · أعراض جانبية) ===== -->
+<style id="pkf-style">
+#pkfBar{margin-top:14px}
+#pkfBar .pkf-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}
+#pkfBar .pkf-title{font-size:14px;font-weight:800}
+#pkfBar .pkf-q{
+  width:100%; box-sizing:border-box; padding:10px 13px; border-radius:12px;
+  border:1px solid var(--line, var(--border-color)); background:rgba(127,127,127,.10);
+  color:inherit; font:inherit; font-size:14.5px; line-height:1.5;
+}
+#pkfBar .pkf-q::placeholder{color:inherit;opacity:.5}
+#pkfBar .pkf-q:focus{outline:none;border-color:var(--accent);background:rgba(127,127,127,.06)}
+#pkfBar .pkf-lbl{font-size:12px;font-weight:800;opacity:.7;margin:12px 2px 6px;display:flex;align-items:baseline;gap:6px}
+#pkfBar .pkf-lbl small{font-weight:600;opacity:.7;font-size:10.5px}
+#pkfBar .pkf-sub{font-size:10.5px;font-weight:800;opacity:.55;margin:8px 2px 4px}
+#pkfBar .pkf-row{display:flex;flex-wrap:wrap;gap:6px}
+#pkfBar .pkf-chip{
+  font:inherit; font-size:12.5px; font-weight:700; line-height:1.35; cursor:pointer;
+  padding:6px 11px; border-radius:999px; border:1px solid var(--line, var(--border-color));
+  background:rgba(127,127,127,.10); color:inherit;
+  transition:background .15s ease,border-color .15s ease,color .15s ease;
+}
+#pkfBar .pkf-chip:hover{border-color:var(--accent)}
+#pkfBar .pkf-chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+#pkfBar .pkf-chip .pkf-n{opacity:.72;font-weight:700;margin-inline-start:2px;font-size:11.5px}
+#pkfBar .pkf-chip.on .pkf-n{opacity:.9}
+#pkfBar .pkf-stat{font-size:12.5px;opacity:.85;margin-top:11px;font-weight:800}
+#pkfBar .pkf-empty{
+  margin-top:9px; padding:11px 13px; border-radius:12px;
+  border:1px dashed var(--danger,#b3261e); background:rgba(239,68,68,.10);
+  font-size:13.5px; font-weight:700; line-height:1.7;
+}
+#pkfBar .pkf-clear-inline{
+  font:inherit; font-size:12.5px; font-weight:800; cursor:pointer; margin-inline-start:8px;
+  padding:5px 12px; border-radius:999px; border:1px solid currentColor;
+  background:transparent; color:inherit;
+}
+/* كارت الحالة: قائمة الأدوية اللي تتحاشى + السبب + الصفحة */
+#pkfBar .pkf-cd{
+  margin-top:10px; padding:11px 13px; border-radius:14px;
+  border:1px solid var(--accent); background:rgba(127,127,127,.07);
+}
+#pkfBar .pkf-cd + .pkf-cd{margin-top:8px}
+#pkfBar .pkf-cd-h{font-size:13.5px;font-weight:800;margin-bottom:3px}
+#pkfBar .pkf-cd-note{font-size:11.5px;opacity:.72;margin-bottom:8px;line-height:1.6}
+#pkfBar .pkf-cd-item{padding:7px 0;border-top:1px solid rgba(127,127,127,.22)}
+#pkfBar .pkf-cd-item:first-of-type{border-top:0}
+#pkfBar .pkf-cd-name{display:block;font-size:13.5px;font-weight:800;line-height:1.5}
+#pkfBar .pkf-cd-name bdi{font-weight:700;opacity:.75;font-size:12px;margin-inline-start:6px}
+#pkfBar .pkf-cd-why{display:block;font-size:12.5px;opacity:.85;line-height:1.75;margin-top:2px}
+#pkfBar .pkf-cd-pg{display:inline-block;font-size:11px;font-weight:700;opacity:.8;margin-top:3px;padding:2px 8px;border-radius:999px;background:rgba(127,127,127,.16)}
+.pkf-hide{display:none !important}
+@media (max-width:600px){
+  #pkfBar .pkf-chip{font-size:11.8px;padding:6px 9px}
+  #pkfBar .pkf-q{font-size:14px}
+  #pkfBar #pkfCls{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:3px}
+  #pkfBar #pkfCls::-webkit-scrollbar{display:none}
+  #pkfBar #pkfCls .pkf-chip{flex:0 0 auto}
+  #pkfBar .pkf-cd{padding:10px 11px}
+}
+@media print{ #pkfBar{display:none !important} }
+</style>
+<script id="pkf-script">
+(function(){
+  if (window.__pkFilter) return;
+  window.__pkFilter = 1;
+
+  /* الحالة: بحث + فئة + حالات العيان + أعراض جانبية. كلها عرض بس — الترتيب و«الأنسب» مابيتغيّروش. */
+  var PKF = { q: '', cls: '', cond: {}, se: {} };
+
+  /* أسماء عربية للبحث والعرض (ترجمة أسماء، مش محتوى علمي) */
+  var ALIAS = {
+    escitalopram:['إسيتالوبرام','اسيتالوبرام'],
+    paroxetine:['باروكستين','باروكسيتين'],
+    sertraline:['سيرترالين','سرترالين'],
+    fluoxetine:['فلوكستين','فلوكسيتين'],
+    fluvoxamine:['فلوفوكسامين'],
+    citalopram:['سيتالوبرام'],
+    agomelatine:['أجوميلاتين','اجوميلاتين'],
+    amitriptyline:['أميتريبتيلين','اميتريبتيلين'],
+    bupropion:['بوبروبيون'],
+    clomipramine:['كلوميبرامين'],
+    venlafaxine:['فينلافاكسين','فينلوفاكسين'],
+    desvenlafaxine:['ديسفينلافاكسين'],
+    duloxetine:['دولوكستين','دولوكسيتين'],
+    mirtazapine:['ميرتازابين','ميرتازبين'],
+    trazodone:['ترازودون'],
+    vortioxetine:['فورتيوكستين'],
+    milnacipran:['ميلناسيبران'],
+    imipramine:['إيميبرامين','ايميبرامين'],
+    nortriptyline:['نورتريبتيلين'],
+    tranylcypromine:['ترانيلسيبرومين'],
+    esketamine:['إسكيتامين','اسكيتامين'],
+    hypericum:['هيبريكام','سانت جون'],
+    dxmquinidine:['ديكستروميثورفان'],
+    vilazodone:['فيلازودون'],
+    moclobemide:['موكلوبيميد'],
+    reboxetine:['ريبوكستين'],
+    dothiepin:['دوسوليبين','دوثيبين'],
+    mianserin:['ميانسيرين'],
+    trimipramine:['تريميبرامين'],
+    selegiline:['سليجيلين']
+  };
+
+  function esc2(t){
+    return String(t === undefined || t === null ? '' : t)
+      .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+  function ar(n){
+    try { return (typeof dxAr === 'function') ? dxAr(n) : String(n); } catch(e){ return String(n); }
+  }
+  function norm(t){
+    return String(t || '')
+      .replace(/[\u064B-\u0652\u0670\u0640]/g, '')
+      .replace(/[أإآٱ]/g, 'ا')
+      .replace(/ى/g, 'ي')
+      .replace(/ئ/g, 'ي')
+      .replace(/ؤ/g, 'و')
+      .replace(/ة/g, 'ه')
+      .replace(/[\u2019\u2018'`\u00B4]/g, '')
+      .replace(/\s+/g, ' ')
+      .toLowerCase()
+      .trim();
+  }
+  function arName(id){
+    var a = ALIAS[id];
+    return (a && a.length) ? a[0] : '';
+  }
+  function latinName(id){
+    try { return drugById(id).name || id; } catch(e){ return id; }
+  }
+  function clsOf(id){
+    try { return (typeof CLASS_OF !== 'undefined' && CLASS_OF[id]) || ''; } catch(e){ return ''; }
+  }
+  function clsLabel(cid){
+    try {
+      var a = (typeof CLS_AR !== 'undefined' && CLS_AR[cid]) || cid;
+      return String(a).split('—')[0].split(' - ')[0].trim();
+    } catch(e){ return cid; }
+  }
+  function drugBlob(id){
+    return norm(latinName(id) + ' ' + arName(id) + ' ' + ((ALIAS[id] || []).join(' ')));
+  }
+  function rankedIds(){
+    try { return pkCalc().ranked.map(function(r){ return r.id; }); } catch(e){ return []; }
+  }
+  function drugOrder(){ try { return DRUGS.map(function(d){ return d.id; }); } catch(e){ return rankedIds(); } }
+
+  /* ---------- الحالات (اعتلال مشترك · الحمل والسن · تفاعلات) من بيانات الپيكر ---------- */
+  var COND_STEPS = ['comorb', 'life', 'inter'];
+  var CONDS = [], COND_GROUPS = [];
+  (function(){
+    try {
+      var P = (typeof DATA !== 'undefined' && DATA.PICK) ? DATA.PICK : [];
+      COND_STEPS.forEach(function(sid){
+        var st = null, i;
+        for (i = 0; i < P.length; i++){ if (P[i] && P[i].id === sid){ st = P[i]; break; } }
+        if (!st) return;
+        var items = [];
+        (st.opts || []).forEach(function(o){
+          var keys = Object.keys(o.drop || {});
+          if (!keys.length) return;
+          var drop = {}, set = {};
+          keys.forEach(function(k){ drop[k] = o.drop[k]; set[k] = 1; });
+          items.push({
+            key: sid + '|' + o.id, id: o.id, ar: o.t || o.id, step: sid, stepAr: st.t || sid,
+            drop: drop, set: set, n: keys.length, pg: o.pg || [], stop: o.stop || ''
+          });
+        });
+        if (!items.length) return;
+        COND_GROUPS.push({ step: sid, ar: st.t || sid, items: items });
+        CONDS = CONDS.concat(items);
+      });
+    } catch(e){}
+  })();
+  var COND_BY = {};
+  CONDS.forEach(function(c){ COND_BY[c.key] = c; });
+
+  /* ---------- الأعراض الجانبية (خطوة «أعراض جانبية مش عايزها») ---------- */
+  var SIDES = [];
+  (function(){
+    try {
+      var P = (typeof DATA !== 'undefined' && DATA.PICK) ? DATA.PICK : [];
+      var st = null, i;
+      for (i = 0; i < P.length; i++){ if (P[i] && P[i].id === 'side'){ st = P[i]; break; } }
+      if (!st) return;
+      (st.opts || []).forEach(function(o){
+        var keys = Object.keys(o.drop || {});
+        if (!keys.length) return;
+        var set = {}; keys.forEach(function(k){ set[k] = 1; });
+        SIDES.push({ id: o.id, ar: o.t || o.id, set: set, n: keys.length });
+      });
+    } catch(e){}
+  })();
+  var SIDE_BY = {};
+  SIDES.forEach(function(s){ SIDE_BY[s.id] = s; });
+
+  function clsList(ranked){
+    var have = {}, out = [];
+    ranked.forEach(function(id){ var c = clsOf(id); if (c) have[c] = 1; });
+    try { (DATA.CLS_DEF || []).forEach(function(c){ if (c && have[c.id]) out.push(c.id); }); } catch(e){}
+    Object.keys(have).forEach(function(c){ if (out.indexOf(c) < 0) out.push(c); });
+    return out;
+  }
+
+  function match(id){
+    var k;
+    for (k in PKF.cond){ if (PKF.cond[k] && COND_BY[k] && COND_BY[k].set[id]) return false; }
+    for (k in PKF.se){ if (PKF.se[k] && SIDE_BY[k] && SIDE_BY[k].set[id]) return false; }
+    if (PKF.cls && clsOf(id) !== PKF.cls) return false;
+    var q = norm(PKF.q);
+    if (q && drugBlob(id).indexOf(q) < 0) return false;
+    return true;
+  }
+
+  function activeConds(){
+    var out = [];
+    COND_GROUPS.forEach(function(g){
+      g.items.forEach(function(c){ if (PKF.cond[c.key]) out.push(c); });
+    });
+    return out;
+  }
+
+  function condDetailHTML(){
+    var act = activeConds();
+    if (!act.length) return '';
+    return act.map(function(c){
+      var order = drugOrder();
+      var ids = order.filter(function(id){ return c.set[id]; });
+      var rows = ids.map(function(id){
+        var why = String(c.drop[id] || '').trim();
+        var hasPage = /ص\.\s*[٠-٩0-9]/.test(why);
+        var pg = (!hasPage && c.pg && c.pg.length) ? ('مودزلي ص. ' + c.pg.map(function(p){ return ar(p); }).join('، ')) : '';
+        return '<div class="pkf-cd-item">'
+          + '<span class="pkf-cd-name">' + (arName(id) ? esc2(arName(id)) + ' ' : '')
+          + '<bdi dir="ltr">' + esc2(latinName(id)) + '</bdi></span>'
+          + '<span class="pkf-cd-why">' + esc2(why) + '</span>'
+          + (pg ? '<span class="pkf-cd-pg">' + pg + '</span>' : '')
+          + '</div>';
+      }).join('');
+      return '<div class="pkf-cd" data-cond="' + esc2(c.key) + '">'
+        + '<div class="pkf-cd-h">' + esc2(c.ar) + ' — الأدوية اللي تتحاشى (' + ar(ids.length) + ')</div>'
+        + '<div class="pkf-cd-note">الأدوية دي متشالة من الترتيب دلوقتي، والسبب والصفحة من الملف. «مسح الفلتر» يرجّعها.</div>'
+        + rows + '</div>';
+    }).join('');
+  }
+
+  function syncChips(){
+    var bar = document.getElementById('pkfBar');
+    if (!bar) return;
+    Array.prototype.forEach.call(bar.querySelectorAll('.pkf-chip'), function(b){
+      if (b.hasAttribute('data-cls')){
+        var c = b.getAttribute('data-cls');
+        b.classList.toggle('on', c === '' ? !PKF.cls : PKF.cls === c);
+      } else if (b.hasAttribute('data-se')){
+        b.classList.toggle('on', !!PKF.se[b.getAttribute('data-se')]);
+      } else if (b.hasAttribute('data-cond')){
+        b.classList.toggle('on', !!PKF.cond[b.getAttribute('data-cond')]);
+      }
+    });
+    var det = document.getElementById('pkfCondDetail');
+    if (det) det.innerHTML = condDetailHTML();
+  }
+
+  function apply(){
+    var bar = document.getElementById('pkfBar');
+    if (!bar) return;
+    var ranked = rankedIds(), total = ranked.length;
+    var keep = {}, shown = 0;
+    ranked.forEach(function(id){ var ok = match(id); keep[id] = ok; if (ok) shown++; });
+
+    var nodes = document.querySelectorAll('#app [data-pk]');
+    for (var i = 0; i < nodes.length; i++){
+      var el = nodes[i], id = el.getAttribute('data-pk');
+      var on = (keep[id] === false) ? false : true;
+      el.classList.toggle('pkf-hide', !on);
+    }
+    var conts = document.querySelectorAll('#app .pk-list, #app .card.pk-res:not([data-pk])');
+    for (var j = 0; j < conts.length; j++){
+      var c = conts[j], kids = c.querySelectorAll('[data-pk]');
+      if (!kids.length) continue;
+      var any = false;
+      for (var k = 0; k < kids.length; k++){ if (!kids[k].classList.contains('pkf-hide')){ any = true; break; } }
+      c.classList.toggle('pkf-hide', !any);
+    }
+
+    var h = document.querySelector('#app .pk-list-h');
+    if (h) h.textContent = (shown === total)
+      ? ('الأدوية في الترتيب (' + ar(total) + ')')
+      : ('الأدوية في الترتيب (' + ar(shown) + ' من ' + ar(total) + ')');
+
+    var stat = document.getElementById('pkfStat');
+    if (stat) stat.textContent = (shown === total)
+      ? ('كل الأدوية ظاهرة — ' + ar(total) + ' دوا')
+      : ('ظاهر ' + ar(shown) + ' من ' + ar(total) + ' · متخبي ' + ar(total - shown));
+
+    var emp = document.getElementById('pkfEmpty');
+    if (emp){
+      if (shown === 0){
+        emp.innerHTML = 'مفيش دوا بيطابق الفلتر ده — اتخبى ' + ar(total) + ' دوا.'
+          + '<button type="button" class="pkf-clear-inline">مسح الفلتر</button>';
+        emp.classList.remove('pkf-hide');
+      } else {
+        emp.classList.add('pkf-hide');
+        emp.innerHTML = '';
+      }
+    }
+  }
+
+  function clearAll(){
+    PKF.q = ''; PKF.cls = ''; PKF.cond = {}; PKF.se = {};
+    var q = document.getElementById('pkfQ');
+    if (q) q.value = '';
+    syncChips();
+    apply();
+  }
+
+  function build(){
+    if (document.getElementById('pkfBar')) return;
+    var top = document.querySelector('#app .pk-top');
+    if (!top || !top.parentNode) return;
+    var ranked = rankedIds();
+    if (!ranked.length) return;
+
+    var condHTML = COND_GROUPS.map(function(g){
+      return '<div class="pkf-sub">' + esc2(g.ar) + '</div><div class="pkf-row">'
+        + g.items.map(function(c){
+            return '<button type="button" class="pkf-chip' + (PKF.cond[c.key] ? ' on' : '') + '" data-cond="' + esc2(c.key) + '">'
+              + esc2(c.ar) + ' <span class="pkf-n">(' + ar(c.n) + ')</span></button>';
+          }).join('')
+        + '</div>';
+    }).join('');
+
+    var clsChips = clsList(ranked).map(function(c){
+      var n = 0;
+      ranked.forEach(function(id){ if (clsOf(id) === c) n++; });
+      return '<button type="button" class="pkf-chip" data-cls="' + esc2(c) + '">'
+        + esc2(clsLabel(c)) + ' <span class="pkf-n">(' + ar(n) + ')</span></button>';
+    }).join('');
+
+    var seChips = SIDES.map(function(s){
+      return '<button type="button" class="pkf-chip" data-se="' + esc2(s.id) + '">مبيأثرش على '
+        + esc2(s.ar) + ' <span class="pkf-n">(' + ar(s.n) + ')</span></button>';
+    }).join('');
+
+    var bar = document.createElement('div');
+    bar.className = 'card pk-filter';
+    bar.id = 'pkfBar';
+    bar.setAttribute('role', 'search');
+    bar.setAttribute('aria-label', 'فلتر ومراجعة قائمة الأدوية');
+    bar.innerHTML =
+      '<div class="pkf-head"><div class="pkf-title">فلتر القائمة</div>'
+      + '<button type="button" class="dx-mini" id="pkfClear">مسح الفلتر</button></div>'
+      + '<input type="search" id="pkfQ" class="pkf-q" autocomplete="off" spellcheck="false" '
+      + 'placeholder="دوّر باسم الدوا — عربي أو إنجليزي" value="' + esc2(PKF.q) + '">'
+      + (condHTML ? '<div class="pkf-lbl">العيان عنده إيه <small>دوس على الحالة تشوف الأدوية اللي تتحاشى والسبب</small></div>' + condHTML : '')
+      + '<div id="pkfCondDetail"></div>'
+      + (clsChips
+          ? '<div class="pkf-lbl">الفئة</div><div class="pkf-row" id="pkfCls">'
+            + '<button type="button" class="pkf-chip" data-cls="">الكل <span class="pkf-n">(' + ar(ranked.length) + ')</span></button>'
+            + clsChips + '</div>'
+          : '')
+      + (seChips
+          ? '<div class="pkf-lbl">أعراض جانبية مش عايزها</div><div class="pkf-row" id="pkfSe">' + seChips + '</div>'
+          : '')
+      + '<div class="pkf-stat" id="pkfStat"></div>'
+      + '<div class="pkf-empty pkf-hide" id="pkfEmpty"></div>';
+
+    top.parentNode.insertBefore(bar, top.nextSibling);
+
+    bar.addEventListener('input', function(e){
+      if (e.target && e.target.id === 'pkfQ'){ PKF.q = e.target.value; apply(); }
+    });
+    bar.addEventListener('click', function(e){
+      var t = e.target;
+      var chip = t && t.closest ? t.closest('.pkf-chip') : null;
+      if (chip){
+        if (chip.hasAttribute('data-cond')){
+          var ck = chip.getAttribute('data-cond');
+          if (PKF.cond[ck]) delete PKF.cond[ck]; else PKF.cond[ck] = 1;
+        } else if (chip.hasAttribute('data-cls')){
+          var c = chip.getAttribute('data-cls');
+          PKF.cls = (c === '' || PKF.cls === c) ? '' : c;
+        } else if (chip.hasAttribute('data-se')){
+          var s = chip.getAttribute('data-se');
+          if (PKF.se[s]) delete PKF.se[s]; else PKF.se[s] = 1;
+        }
+        syncChips();
+        apply();
+        return;
+      }
+      if (t && t.closest && t.closest('#pkfClear, .pkf-clear-inline')){ clearAll(); }
+    });
+    syncChips();
+  }
+
+  var _render2 = window.render;
+  if (typeof _render2 === 'function'){
+    window.render = function(v, keepScroll){
+      var r = _render2.apply(this, arguments);
+      try { if (v === 'pick'){ build(); apply(); } } catch(e){}
+      return r;
+    };
+  }
+  try { if (document.querySelector('#app .pk-top')){ build(); apply(); } } catch(e){}
+
+  window.__pkFilterApi = {
+    state: function(){ return { q: PKF.q, cls: PKF.cls, cond: Object.keys(PKF.cond), se: Object.keys(PKF.se) }; },
+    apply: apply, clear: clearAll, build: build, conds: function(){ return CONDS.map(function(c){ return {key:c.key, ar:c.ar, n:c.n}; }); }
+  };
+})();
+</script>
+
+<!-- ===== AD UPDATE GUARD: تحديث نسخة الملف على الموبايل (سيرفس وركر + كاش) ===== -->
+<style id="ad-ver-style">
+#adVer.ad-ver{
+  display:inline-flex; align-items:center; justify-content:center;
+  font-family:inherit; font-size:.7rem; font-weight:800; line-height:1;
+  padding:5px 9px; border-radius:999px; cursor:default; user-select:none;
+  border:1px solid var(--border-color); background:var(--bg-elevated);
+  color:var(--text-secondary); opacity:.7; letter-spacing:.02em;
+}
+#adVer.ad-ver:empty{display:none}
+</style>
+<script id="ad-update-guard">
+(function(){
+  var VER = (typeof window.AD_VERSION === 'string' && window.AD_VERSION) ? window.AD_VERSION : 'v2';
+
+  /* رقم الإصدار ظاهر في الهيدر — نفس المصدر الوحيد للنسخة */
+  function label(){
+    try {
+      var el = document.getElementById('adVer');
+      if (el){ el.textContent = VER; el.title = 'إصدار الملف: ' + VER; }
+    } catch(e){}
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', label);
+  else label();
+  label();
+
+  try { if (location.protocol.indexOf('http') !== 0) return; } catch(e){ return; }
+
+  function num(v){ var m = String(v || '').match(/(\d+)/); return m ? parseInt(m[1], 10) : 0; }
+
+  function killCaches(){
+    try {
+      if (!window.caches) return Promise.resolve();
+      return caches.keys().then(function(ks){
+        return Promise.all(ks.filter(function(k){ return /^salah-ad-/.test(k); })
+          .map(function(k){ return caches.delete(k); }));
+      }).catch(function(){});
+    } catch(e){ return Promise.resolve(); }
+  }
+
+  /* 1) الصفحة اتفتحت من كاش قديم؟ نجيب نسخة من الشبكة ونقارن رقم الإصدار */
+  try {
+    var key = 'adVer:' + VER;
+    if (!sessionStorage.getItem(key)){
+      fetch(location.pathname + location.search, { cache: 'no-store', credentials: 'same-origin' })
+        .then(function(r){ return r && r.ok ? r.text() : null; })
+        .then(function(t){
+          if (!t) return;
+          var m = t.match(/AD_VERSION\s*=\s*'([^']+)'/);
+          if (!m) return;                       /* السيرفر لسه على نسخة قديمة من غير رقم */
+          if (m[1] === VER) return;             /* نفس اللي شغالة */
+          if (num(m[1]) <= num(VER)) return;    /* مش أحدث — بلاش نرجع لورا */
+          sessionStorage.setItem(key, '1');
+          killCaches().then(function(){ location.reload(); });
+        }).catch(function(){});
+    }
+  } catch(e){}
+
+  /* 2) سيرفس وركر جديد خد السيطرة → ريفريش مرة واحدة بس */
+  try {
+    if ('serviceWorker' in navigator && navigator.serviceWorker.controller){
+      var reloaded = false;
+      navigator.serviceWorker.addEventListener('controllerchange', function(){
+        if (reloaded) return;
+        reloaded = true;
+        try { sessionStorage.setItem('adVer:' + VER, '1'); } catch(e){}
+        try { location.reload(); } catch(e){}
+      });
+    }
+  } catch(e){}
 })();
 </script>
 
