@@ -67,11 +67,18 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     (async () => {
-      const keys = await caches.keys();
-      await Promise.all(
-        keys.filter((k) => k.startsWith('salah-hub-') && k !== CACHE).map((k) => caches.delete(k))
-      );
       await self.clients.claim();
+      // بنستنى شوية قبل ما نمسح الكاش القديم: لو صفحة كانت بتتحمّل وقت التبديل،
+      // الـ worker القديم لسه بيكتب في الكاش بتاعه، ومسحه في اللحظة دي بيعلّق التحميل.
+      await new Promise((r) => setTimeout(r, 8000));
+      try {
+        const keys = await caches.keys();
+        await Promise.all(
+          keys.filter((k) => k.startsWith('salah-hub-') && k !== CACHE).map((k) => caches.delete(k))
+        );
+      } catch (err) {
+        /* التنضيف ما يفشّلش التفعيل */
+      }
     })()
   );
 });
