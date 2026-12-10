@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>مضادات الاكتئاب — ٣٠ دواء</title>
-<script id="ad-version">window.AD_VERSION='v2';</script>
+<script id="ad-version">window.AD_VERSION='v3';</script>
 <style>
 
         /* ==========================================================================
@@ -10602,6 +10602,13 @@ main#app{ padding-bottom:calc(78px + env(safe-area-inset-bottom, 0px)) !importan
 #pkfBar .pkf-cd-name{display:block;font-size:13.5px;font-weight:800;line-height:1.5}
 #pkfBar .pkf-cd-name bdi{font-weight:700;opacity:.75;font-size:12px;margin-inline-start:6px}
 #pkfBar .pkf-cd-why{display:block;font-size:12.5px;opacity:.85;line-height:1.75;margin-top:2px}
+#pkfBar .pkf-cd-off{
+  display:block; width:fit-content; font:inherit; font-size:11.5px; font-weight:800; cursor:pointer;
+  margin:7px 0 0; padding:4px 12px; border-radius:999px; border:1px solid currentColor;
+  background:transparent; color:inherit; opacity:.85;
+}
+#pkfBar .pkf-cd-off:hover{opacity:1}
+#pkfBar .pkf-cd-se{border-color:var(--accent)}
 #pkfBar .pkf-cd-pg{display:inline-block;font-size:11px;font-weight:700;opacity:.8;margin-top:3px;padding:2px 8px;border-radius:999px;background:rgba(127,127,127,.16)}
 .pkf-hide{display:none !important}
 @media (max-width:600px){
@@ -10741,8 +10748,9 @@ main#app{ padding-bottom:calc(78px + env(safe-area-inset-bottom, 0px)) !importan
       (st.opts || []).forEach(function(o){
         var keys = Object.keys(o.drop || {});
         if (!keys.length) return;
-        var set = {}; keys.forEach(function(k){ set[k] = 1; });
-        SIDES.push({ id: o.id, ar: o.t || o.id, set: set, n: keys.length });
+        var drop = {}, set = {};
+        keys.forEach(function(k){ drop[k] = o.drop[k]; set[k] = 1; });
+        SIDES.push({ id: o.id, ar: o.t || o.id, set: set, drop: drop, pg: o.pg || [], n: keys.length });
       });
     } catch(e){}
   })();
@@ -10799,6 +10807,51 @@ main#app{ padding-bottom:calc(78px + env(safe-area-inset-bottom, 0px)) !importan
     }).join('');
   }
 
+  /* صفوف الكارت: اسم عربي + لاتيني + السبب + الصفحة (كلها من بيانات الملف) */
+  function rowsFor(set, drop, pgArr){
+    var out = [];
+    drugOrder().forEach(function(id){ if (set[id]) out.push(id); });
+    return { n: out.length, html: out.map(function(id){
+      var why = String(drop[id] || '').trim();
+      var hasPage = /ص\.\s*[٠-٩0-9]/.test(why);
+      var pg = (!hasPage && pgArr && pgArr.length) ? ('مودزلي ص. ' + pgArr.map(function(p){ return ar(p); }).join('، ')) : '';
+      return '<div class="pkf-cd-item">'
+        + '<span class="pkf-cd-name">' + (arName(id) ? esc2(arName(id)) + ' ' : '')
+        + '<bdi dir="ltr">' + esc2(latinName(id)) + '</bdi></span>'
+        + '<span class="pkf-cd-why">' + esc2(why) + '</span>'
+        + (pg ? '<span class="pkf-cd-pg">' + pg + '</span>' : '')
+        + '</div>';
+    }).join('') };
+  }
+
+  /* كارت العرض الجانبي: نفس كارت الحالة — الأدوية اللي اتشالت + السبب + الصفحة */
+  function sideDetailHTML(){
+    var act = SIDES.filter(function(s){ return PKF.se[s.id]; });
+    if (!act.length) return '';
+    return act.map(function(s){
+      var r = rowsFor(s.set, s.drop, s.pg);
+      return '<div class="pkf-cd pkf-cd-se" data-secard="' + esc2(s.id) + '">'
+        + '<div class="pkf-cd-h">' + esc2(s.ar) + ' — الأدوية اللي اتشالت (' + ar(r.n) + ')</div>'
+        + '<div class="pkf-cd-note">الأدوية دي متشالة من الترتيب عشان العرض الجانبي ده، والسبب والصفحة من الملف.'
+        + '<button type="button" class="pkf-cd-off" data-se-off="' + esc2(s.id) + '">شيل التخبية</button></div>'
+        + r.html + '</div>';
+    }).join('');
+  }
+
+  function revealCard(sel){
+    try {
+      var el = document.querySelector('#pkfBar ' + sel);
+      if (!el) return;
+      var r = el.getBoundingClientRect();
+      var nav = document.getElementById('adNavBar');
+      var bottom = nav ? nav.getBoundingClientRect().top : window.innerHeight;
+      if (r.top < 4 || r.bottom > bottom){
+        var y = r.top + (window.pageYOffset || 0) - 80;
+        window.scrollTo({ top: (y < 0 ? 0 : y), behavior: 'smooth' });
+      }
+    } catch(e){}
+  }
+
   function syncChips(){
     var bar = document.getElementById('pkfBar');
     if (!bar) return;
@@ -10814,6 +10867,8 @@ main#app{ padding-bottom:calc(78px + env(safe-area-inset-bottom, 0px)) !importan
     });
     var det = document.getElementById('pkfCondDetail');
     if (det) det.innerHTML = condDetailHTML();
+    var det2 = document.getElementById('pkfSeDetail');
+    if (det2) det2.innerHTML = sideDetailHTML();
   }
 
   function apply(){
@@ -10915,7 +10970,7 @@ main#app{ padding-bottom:calc(78px + env(safe-area-inset-bottom, 0px)) !importan
             + clsChips + '</div>'
           : '')
       + (seChips
-          ? '<div class="pkf-lbl">أعراض جانبية مش عايزها</div><div class="pkf-row" id="pkfSe">' + seChips + '</div>'
+          ? '<div class="pkf-lbl">أعراض جانبية مش عايزها <small>دوس على العرض تشوف الأدوية والسبب والصفحة</small></div><div class="pkf-row" id="pkfSe">' + seChips + '</div><div id="pkfSeDetail"></div>'
           : '')
       + '<div class="pkf-stat" id="pkfStat"></div>'
       + '<div class="pkf-empty pkf-hide" id="pkfEmpty"></div>';
@@ -10931,14 +10986,24 @@ main#app{ padding-bottom:calc(78px + env(safe-area-inset-bottom, 0px)) !importan
       if (chip){
         if (chip.hasAttribute('data-cond')){
           var ck = chip.getAttribute('data-cond');
-          if (PKF.cond[ck]) delete PKF.cond[ck]; else PKF.cond[ck] = 1;
+          if (PKF.cond[ck]) delete PKF.cond[ck];
+          else { PKF.cond[ck] = 1; syncChips(); apply(); revealCard('.pkf-cd[data-cond="' + ck + '"]'); return; }
         } else if (chip.hasAttribute('data-cls')){
           var c = chip.getAttribute('data-cls');
           PKF.cls = (c === '' || PKF.cls === c) ? '' : c;
         } else if (chip.hasAttribute('data-se')){
           var s = chip.getAttribute('data-se');
-          if (PKF.se[s]) delete PKF.se[s]; else PKF.se[s] = 1;
+          if (PKF.se[s]) delete PKF.se[s];
+          else { PKF.se[s] = 1; syncChips(); apply(); revealCard('.pkf-cd[data-secard="' + s + '"]'); return; }
         }
+        syncChips();
+        apply();
+        return;
+      }
+      var offBtn = (t && t.closest) ? t.closest('[data-se-off]') : null;
+      if (offBtn){
+        var offId = offBtn.getAttribute('data-se-off');
+        if (PKF.se[offId]) delete PKF.se[offId];
         syncChips();
         apply();
         return;
@@ -10947,6 +11012,27 @@ main#app{ padding-bottom:calc(78px + env(safe-area-inset-bottom, 0px)) !importan
     });
     syncChips();
   }
+
+  /* لو حصل رندر داخلي شال البار (زي تدوير الشاشة)، نرجّعه مكانه */
+  (function(){
+    if (typeof MutationObserver !== 'function') return;
+    var app = document.getElementById('app');
+    if (!app) return;
+    var t = null;
+    var obs = new MutationObserver(function(){
+      if (t) return;
+      t = setTimeout(function(){
+        t = null;
+        try {
+          if (!document.getElementById('pkfBar') && document.querySelector('#app .pk-top')){
+            build();
+            apply();
+          }
+        } catch(e){}
+      }, 60);
+    });
+    try { obs.observe(app, { childList: true, subtree: true }); } catch(e){}
+  })();
 
   var _render2 = window.render;
   if (typeof _render2 === 'function'){
@@ -10978,7 +11064,7 @@ main#app{ padding-bottom:calc(78px + env(safe-area-inset-bottom, 0px)) !importan
 </style>
 <script id="ad-update-guard">
 (function(){
-  var VER = (typeof window.AD_VERSION === 'string' && window.AD_VERSION) ? window.AD_VERSION : 'v2';
+  var VER = (typeof window.AD_VERSION === 'string' && window.AD_VERSION) ? window.AD_VERSION : 'v3';
 
   /* رقم الإصدار ظاهر في الهيدر — نفس المصدر الوحيد للنسخة */
   function label(){
