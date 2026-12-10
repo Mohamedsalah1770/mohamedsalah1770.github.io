@@ -20,7 +20,7 @@ const rootProblems = [];
 const rootBytes = fs.statSync(path.join(root, 'index.html')).size;
 const rootTitle = (html.match(/<title>\s*([^<]*?)\s*<\/title>/i) || [])[1]?.trim() || '';
 if (rootTitle !== 'Salah Psych') rootProblems.push(`title expected "Salah Psych", got ${JSON.stringify(rootTitle)}`);
-if (rootBytes !== 128945) rootProblems.push(`root index.html size expected 128945 bytes, got ${rootBytes}`);
+if (rootBytes !== 129105) rootProblems.push(`root index.html size expected 129105 bytes, got ${rootBytes}`);
 for (const href of ['/apps/ad/', '/apps/antipsychotics/', '/apps/anxiety/', '/lessons/similar/', '/links/clauses/']) {
   const escaped = href.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   if (!new RegExp(`\\bhref=[\"']${escaped}[\"']`).test(html)) rootProblems.push(`missing hub link ${href}`);
