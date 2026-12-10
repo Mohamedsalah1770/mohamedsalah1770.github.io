@@ -7309,7 +7309,7 @@ code,.en-term,.ltr,span[dir="ltr"],bdi{unicode-bidi:isolate}
 </script>
 <script id="ex-pillnorm">
 (function () {
-  var SKIP = 'en-term, .term-unit, .en-pill, code, bdi, .nb, .chain-label, .atlas-node, script, style, textarea, input, .nav-tab, [role=tab], [role=tablist], .tab-btn, .tabs, header, .app-header';
+  var SKIP = 'en-term, .ex-br, .term-unit, .en-pill, code, bdi, .nb, .chain-label, .atlas-node, script, style, textarea, input, .nav-tab, [role=tab], [role=tablist], .tab-btn, .tabs, header, .app-header';
   var AR = /[\u0600-\u06FF]/;
   var RE = /\(([^()]{1,90})\)/g;
   function isNumeric(s){
@@ -7323,6 +7323,8 @@ code,.en-term,.ltr,span[dir="ltr"],bdi{unicode-bidi:isolate}
     var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
       acceptNode: function (n) {
         if (!n.nodeValue || n.nodeValue.indexOf('(') < 0) return NodeFilter.FILTER_REJECT;
+        var tv = n.nodeValue.trim();
+        if (tv.slice(-1) === '(' || tv.charAt(0) === ')') return NodeFilter.FILTER_REJECT;
         var p = n.parentElement;
         if (!p || p.closest(SKIP)) return NodeFilter.FILTER_REJECT;
         return NodeFilter.FILTER_ACCEPT;
@@ -7341,21 +7343,21 @@ code,.en-term,.ltr,span[dir="ltr"],bdi{unicode-bidi:isolate}
         changed = true;
         var before = text.slice(last, m.index);
         pieces.push({ t: 'txt', v: before });
-        pieces.push({ t: 'txt', v: '(' });
         if (AR.test(inner)) {
-          var parts = inner.split(/([A-Za-z][A-Za-z0-9 &\/'\u2019\-\.\,\%:\+]*)/);
-          parts.forEach(function (p2) {
-            if (!p2) return;
-            if (/^[A-Za-z]/.test(p2) && /[A-Za-z]{2,}/.test(p2)) {
-              var trail = /\s$/.test(p2);
-              pieces.push({ t: 'pill', v: p2.replace(/\s+$/, '') });
-              if (trail) pieces.push({ t: 'txt', v: ' ' });
-            } else { pieces.push({ t: 'txt', v: p2 }); }
-          });
+          var lat = (inner.match(/[A-Za-z][A-Za-z0-9 &\/'\u2019\-\.\%:\+]*/g) || []).map(function (x) { return x.replace(/[\s&\/,]+$/, '').trim(); }).filter(function (x) { return x; });
+          var rest = inner.replace(/[A-Za-z][A-Za-z0-9 &\/'\u2019\-\.\%:\+]*/g, '').replace(/[\s\u060C,\u061B\/&\-\u0648\u0623\u0625\u0627\u0644\u0640\u0623\u0624\u0621\u0649\u064A]+/g, '');
+          if (lat.length && !rest) {
+            pieces.push({ t: 'txt', v: '(' });
+            pieces.push({ t: 'pill', v: lat.join(', ') });
+            pieces.push({ t: 'txt', v: ')' });
+          } else {
+            pieces.push({ t: 'br', v: '(' + inner + ')' });
+          }
         } else {
+          pieces.push({ t: 'txt', v: '(' });
           pieces.push({ t: 'pill', v: inner.trim() });
+          pieces.push({ t: 'txt', v: ')' });
         }
-        pieces.push({ t: 'txt', v: ')' });
         last = m.index + m[0].length;
       }
       if (!changed) return;
@@ -7364,6 +7366,7 @@ code,.en-term,.ltr,span[dir="ltr"],bdi{unicode-bidi:isolate}
       var frag = document.createDocumentFragment();
       pieces.forEach(function (p) {
         if (p.t === 'txt') { if (p.v) frag.appendChild(document.createTextNode(p.v)); }
+        else if (p.t === 'br') { var bs = document.createElement('span'); bs.className = 'ex-br'; bs.textContent = p.v; frag.appendChild(bs); }
         else {
           var sp = document.createElement('span');
           sp.className = 'en-term';
@@ -7374,8 +7377,82 @@ code,.en-term,.ltr,span[dir="ltr"],bdi{unicode-bidi:isolate}
       });
       node.parentNode.replaceChild(frag, node);
     });
+    fixParens();
+    mergeGroups();
     if (window.console && made) console.log('pillnorm: ' + made + ' english glosses pilled');
     return made;
+  }
+
+  function fixParens() {
+    var pills = Array.prototype.slice.call(document.querySelectorAll('.en-term'));
+    pills.forEach(function (el) {
+      var t = el.textContent || '';
+      var pre = '', post = '';
+      var guard = 0;
+      function bal(s){var o=(s.match(/\(/g)||[]).length,c=(s.match(/\)/g)||[]).length;return o===c;}
+      while (!bal(t) && guard++ < 6) {
+        if (t.charAt(0) === '(') { pre += '('; t = t.slice(1); continue; }
+        if (t.charAt(0) === ')') { pre += ')'; t = t.slice(1); continue; }
+        if (t.charAt(t.length - 1) === ')') { post = ')' + post; t = t.slice(0, -1); continue; }
+        if (t.charAt(t.length - 1) === '(') { post = '(' + post; t = t.slice(0, -1); continue; }
+        break;
+      }
+      if (!pre && !post) {
+        var nb0 = el.nextSibling;
+        if (nb0 && nb0.nodeType === 1 && nb0.classList && nb0.classList.contains('en-term')) el.parentNode.insertBefore(document.createTextNode(' '), nb0);
+        return;
+      }
+      if (!t.trim()) { el.parentNode.replaceChild(document.createTextNode(pre + t + post), el); return; }
+      el.textContent = t;
+      if (pre) { var pv = el.previousSibling; if (pv && pv.nodeType === 3) pv.nodeValue += pre; else el.parentNode.insertBefore(document.createTextNode(pre), el); }
+      if (post) { var nx = el.nextSibling; if (nx && nx.nodeType === 3) nx.nodeValue = post + nx.nodeValue; else el.parentNode.insertBefore(document.createTextNode(post), el.nextSibling); }
+    });
+  }
+
+  function isSep(s) { return !/[A-Za-z\u0600-\u06FF]/.test(s); }
+  function mergeGroups() {
+    var parents = new Set();
+    Array.prototype.slice.call(document.querySelectorAll('.en-term')).forEach(function (e) { if (e.parentElement) parents.add(e.parentElement); });
+    parents.forEach(function (par) {
+      if (par.dataset && par.dataset.exmg) return;
+      if (par.dataset) par.dataset.exmg = '1';
+      var kids = Array.prototype.slice.call(par.childNodes);
+      for (var i = 0; i < kids.length; i++) {
+        var n = kids[i];
+        if (n.nodeType !== 3) continue;
+        var v = n.nodeValue || '';
+        if (v.slice(-1) !== '(' || v.indexOf(')') >= 0) continue;
+        var run = [], j = i + 1, ok = true, pills = 0;
+        while (j < kids.length) {
+          var k = kids[j];
+          if (k.nodeType === 3) {
+            var kv = k.nodeValue || '';
+            var close = kv.indexOf(')');
+            if (close === 0) break;
+            if (close > 0) { ok = false; break; }
+            if (!isSep(kv)) { ok = false; break; }
+            run.push(k); j++;
+          } else if (k.classList && k.classList.contains('en-term') && k.className.replace(/\s+/g, ' ').trim() === 'en-term') {
+            run.push(k); pills++; j++;
+          } else { ok = false; break; }
+        }
+        if (!ok || !pills || j >= kids.length) continue;
+        var closer = kids[j];
+        if (closer.nodeType !== 3 || (closer.nodeValue || '').indexOf(')') !== 0) continue;
+        if (pills < 2) continue;
+        var txt = '';
+        run.forEach(function (r) { txt += r.textContent; });
+        txt = txt.replace(/\s+/g, ' ').replace(/\s*,\s*/g, ', ').replace(/\s*\/\s*/g, ' / ').replace(/\s*\u2014\s*/g, ' \u2014 ').trim();
+        var first = run[0];
+        var sp = document.createElement('span');
+        sp.className = 'en-term';
+        sp.textContent = txt;
+        par.insertBefore(sp, first);
+        run.forEach(function (r) { if (r.parentNode) r.parentNode.removeChild(r); });
+        kids = Array.prototype.slice.call(par.childNodes);
+        i = -1;
+      }
+    });
   }
   var pending = null;
   function schedule() {
@@ -7384,8 +7461,10 @@ code,.en-term,.ltr,span[dir="ltr"],bdi{unicode-bidi:isolate}
   }
   function boot() {
     setTimeout(run, 150);
+    [400, 1100, 2200].forEach(function (t) { setTimeout(function () { fixParens(); mergeGroups(); }, t); });
     document.addEventListener('click', schedule, true);
     try { new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true, characterData: true }); } catch (e) {}
+    try { new MutationObserver(function () { fixParens(); mergeGroups(); }).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
   }
   if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', boot); } else { boot(); }
 })();
@@ -7398,8 +7477,8 @@ code,.en-term,.ltr,span[dir="ltr"],bdi{unicode-bidi:isolate}
   var GSEEN = {}; var made = 0;
   function esc(s){ return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'); }
   function near(node, txt, idx, len, en){
-    var after = txt.slice(idx+len, idx+len+60);
-    var before = txt.slice(Math.max(0, idx-20), idx);
+    var after = txt.slice(idx+len, idx+len+26);
+    var before = txt.slice(Math.max(0, idx-12), idx);
     if (/[A-Za-z]/.test(after) || /[A-Za-z]/.test(before)) return true;
     var blk = node.parentElement;
     for (var up = 0; up < 3 && blk && blk.parentElement; up++){
@@ -7516,4 +7595,4 @@ code,.en-term,.ltr,span[dir="ltr"],bdi{unicode-bidi:isolate}
 </script>
 <style id="ex-hdrfix">header.app-header{ padding-top:54px; }</style>
 </body>
-                </html>
+  </html>
