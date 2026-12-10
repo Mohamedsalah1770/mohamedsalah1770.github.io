@@ -21,11 +21,10 @@
 }
 *{box-sizing:border-box}
 html{background:#0b1220}
-body{margin:0;padding-top:var(--live-height,38px);background:#0b1220;color:#e8eef7;font-family:'Cairo','Segoe UI',Tahoma,system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.75}
-/* الشريط بقى fixed فوق خالص، فالـbody بياخد padding-top قد ارتفاعه (--live-height) عشان المحتوى ما يختفيش تحته، ولما يتقفل الاتنين بيتقفلوا مع بعض.
+body{margin:0;background:#0b1220;color:#e8eef7;font-family:'Cairo','Segoe UI',Tahoma,system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.75}
+/* الشريط ثابت فوق كطبقة (fixed) والمحتوى بيمشي تحته، فمفيش فراغ ولا قفزة لما يستخبى بالسكرول. */
    لو أي أب في المتصفح عمل containing block (transform/filter/perspective/will-change)، الـfixed بياخد مكانه
    من الأب ده ويمشي مع السكرول، والـsticky بيفضل لازق في أعلى الشاشة. */
-body.live-dismissed{padding-top:0}
 body.live-dismissed #live{height:0;min-height:0;border-bottom:0;background:none;box-shadow:none;overflow:visible}
 body.live-dismissed #live>*:not(#live-show){display:none}
 #live-show{display:none;position:absolute;top:0;left:0;z-index:61;min-height:30px;padding:3px 9px;border:1px solid var(--bd);border-top:0;border-left:0;border-radius:0 0 9px 0;background:#101d30;color:#cfe0f2;font:inherit;font-size:11px;cursor:pointer;box-shadow:0 4px 12px -8px #000}
@@ -130,7 +129,7 @@ bdi{direction:ltr;unicode-bidi:isolate}
 .sub-pill:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .subpanel{margin:0}
 /* ---------- شريط «دلوقتي» — آخر اللي بيحصل على الموقع، بيتحرك زي شريط البورصة ---------- */
-.live{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:stretch;width:100%;height:var(--live-height,38px);line-height:var(--live-height,38px);
+.live{position:fixed;top:0;left:0;right:0;z-index:60;transition:transform 180ms ease;display:flex;align-items:stretch;width:100%;height:var(--live-height,38px);line-height:var(--live-height,38px);
   background:linear-gradient(180deg,#101d30,#0c1626);border-bottom:1px solid var(--bd);
   box-shadow:0 8px 18px -16px rgba(0,0,0,.95);color:#cfe0f2;font-size:12.5px;overflow:hidden}
 .live-close{flex:0 0 auto;align-self:center;margin-inline-start:auto;margin-inline-end:7px;width:24px;height:24px;padding:0;border:1px solid rgba(159,176,198,.35);border-radius:6px;background:transparent;color:#9fb0c6;font:inherit;font-size:17px;line-height:20px;cursor:pointer}
@@ -171,6 +170,7 @@ bdi{direction:ltr;unicode-bidi:isolate}
   .live-badge .live-dot,.d-run{animation:none!important}
 }
 </style>
+<style id="live-fix">body.live-dismissed #live{height:0!important;min-height:0!important;border:0!important;background:none!important;box-shadow:none!important;overflow:visible!important}</style>
 </head>
 <body>
 
@@ -1062,5 +1062,21 @@ bdi{direction:ltr;unicode-bidi:isolate}
 </script>
 
 <script>(function(){var m=document.querySelector('meta[name=site-build]');if(m)document.documentElement.setAttribute("data-build",m.content);if(!("serviceWorker" in navigator))return;addEventListener("load",function(){navigator.serviceWorker.addEventListener("message",function(ev){if(ev.data&&ev.data.build)document.documentElement.setAttribute("data-sw-build",ev.data.build);});navigator.serviceWorker.register("/sw.js",{scope:"/",updateViaCache:"none"}).then(function(r){try{r.update();}catch(e){}var c=navigator.serviceWorker.controller;if(c)c.postMessage({type:"build"});r.addEventListener("updatefound",function(){var w=r.installing;if(!w)return;w.addEventListener("statechange",function(){if(w.state==="activated"&&navigator.serviceWorker.controller)navigator.serviceWorker.controller.postMessage({type:"build"});});});}).catch(function(){});});})();</script>
+<script>(function(){try{
+  var bar=document.getElementById('live');
+  if(!bar) return;
+  var raf=0, hidden=false, TH=8;
+  function apply(){
+    raf=0;
+    var y=window.pageYOffset||document.documentElement.scrollTop||0;
+    if(document.body.classList.contains('live-dismissed')){ if(hidden){hidden=false;bar.style.transform='';} return; }
+    if(y>TH && !hidden){ hidden=true; bar.style.transform='translateY(-100%)'; }
+    else if(y<=TH && hidden){ hidden=false; bar.style.transform=''; }
+  }
+  function q(){ if(!raf) raf=requestAnimationFrame(apply); }
+  document.addEventListener('scroll',q,{passive:true});
+  window.addEventListener('resize',q);
+  apply();
+}catch(e){}})();</script>
 </body>
-</html>
+  </html>
