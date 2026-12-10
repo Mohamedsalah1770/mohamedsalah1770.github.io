@@ -231,7 +231,7 @@
       var today = 0, mid = midnight();
       Object.keys(o.cards).forEach(function (id) { var c = o.cards[id]; if (c.d && c.last >= mid) today++; });
       var td = document.getElementById('stp-today');
-      if (td) td.textContent = today ? 'النهاردة ' + ar(today) : '';
+      if (td) td.textContent = today ? 'النهاردة (١٢ لـ ١٢) ' + ar(today) : '';
     }
     if (s.tab) {
       var cur0 = pv[v];
