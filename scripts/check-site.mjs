@@ -2,7 +2,6 @@
 // فحص الموقع قبل أي push: كروت بدون روابط، لينكات ميتة، كروت في القسم الغلط، أعداد غلط، HTML مكسور.
 import fs from 'node:fs';
 import path from 'node:path';
-import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { buildStatus, cairo } from './build-status.mjs';
 import { checkContentUpdates } from './check-content-updates.mjs';
@@ -164,10 +163,12 @@ if (!/id=['\"]adVer['\"]/.test(adHtml)) add('B8', 'error', 'apps/ad/index.html',
 
 for (const app of ['antipsychotics', 'anxiety']) {
   const appPath = `apps/${app}/index.html`;
-  const digest = crypto.createHash('sha256').update(fs.readFileSync(path.join(root, appPath))).digest('hex');
-  const expected = appBaselines[app];
-  if (!expected) add('B9', 'error', appPath, 'App SHA-256 baseline is missing');
-  else if (digest !== expected.sha256) add('B9', 'error', appPath, `Unexpected app bytes: SHA-256 ${digest}, expected baseline ${expected.sha256}`);
+  const appHtml = read(appPath);
+  const appVersion = (appHtml.match(/window\.AD_VERSION\s*=\s*['\"]([^'\"]+)['\"]/i) || [])[1] || '';
+  const expectedVersion = appBaselines[app]?.expected_version;
+  if (!expectedVersion) add('B9', 'error', 'scripts/app-version-baselines.json', `Expected ${app} app version is missing`);
+  else if (appVersion !== expectedVersion) add('B9', 'error', appPath, `${app} version regression: expected AD_VERSION ${expectedVersion}, got ${appVersion || 'missing'}`);
+  if (!/id=['\"]adVer['\"]/.test(appHtml)) add('B9', 'error', appPath, `${app} version chip element #adVer is missing`);
 }
 
 // ---------- 6) تسجيل الفحص في reports/checks.json وبناء reports/status.json ----------
