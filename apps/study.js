@@ -474,8 +474,8 @@
     var n = 0;
     var t = setInterval(function () {
       n++;
-      try { updateBars(); } catch (e) {}
-      if (document.getElementById('stp-all') || n > 30) clearInterval(t);
-    }, 400);
+      if (!document.getElementById('stp-all')) { try { updateBars(); } catch (e) {} }
+      if (n > 150) clearInterval(t);
+    }, 600);
   })();
 })();
