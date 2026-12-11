@@ -20,7 +20,14 @@ const rootProblems = [];
 const rootBytes = fs.statSync(path.join(root, 'index.html')).size;
 const rootTitle = (html.match(/<title>\s*([^<]*?)\s*<\/title>/i) || [])[1]?.trim() || '';
 if (rootTitle !== 'Salah Psych') rootProblems.push(`title expected "Salah Psych", got ${JSON.stringify(rootTitle)}`);
-if (rootBytes !== 129678) rootProblems.push(`root index.html size expected 129678 bytes, got ${rootBytes}`);
+// الحجم: مدى معقول بدل رقم بايت واحد — أي تعديل محتوى معتمد بيغيّر الحجم ومش عيب
+if (rootBytes < 60000) rootProblems.push(`root index.html صغير بشكل مريب (${rootBytes} بايت؛ الحد الأدنى 60000) — يمكن الملف مقطوع`);
+if (rootBytes > 600000) rootProblems.push(`root index.html كبير بشكل مريب (${rootBytes} بايت؛ الحد الأقصى 600000) — يمكن ملف تطبيق نزل مكان الرئيسية`);
+// الهيكل: شريط التابات والأقسام الأساسية لازم يكونوا موجودين
+if (!/<ul[^>]*class="[^"]*\btabs\b/.test(html)) rootProblems.push('شريط التابات (<ul class="tabs">) مش موجود');
+for (const id of ['content', 'tools', 'work', 'refs', 'site', 'updates', 'reports']) {
+  if (!new RegExp(`id=["']${id}["']`).test(html)) rootProblems.push(`قسم #${id} مش موجود في الرئيسية`);
+}
 for (const href of ['/apps/ad/', '/apps/antipsychotics/', '/apps/anxiety/', '/lessons/similar/', '/links/clauses/']) {
   const escaped = href.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   if (!new RegExp(`\\bhref=[\"']${escaped}[\"']`).test(html)) rootProblems.push(`missing hub link ${href}`);
