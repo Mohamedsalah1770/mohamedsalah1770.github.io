@@ -8060,7 +8060,38 @@ try{mo.observe(document.body,{childList:true,subtree:true});}catch(e){}
     });
     return n;
   }
-  function all(){ try { barePass(); } catch(e){} try { unwrapPills(); } catch(e){} try { fixParens(); } catch(e){} try { tidyPills(); } catch(e){} try { stripEdges(); } catch(e){} try { splitBilingual(); } catch(e){} try { fitPills(); } catch(e){} try { fitOverflow(); } catch(e){} try { stripTermParens(); } catch(e){} try { fitOverflow(); } catch(e){} try { stripTermParens(); } catch(e){} try { fixOrphans(); } catch(e){} }
+  function stripWrapperParens(){
+    var n = 0;
+    var terms = Array.prototype.slice.call(document.querySelectorAll('.en-term'));
+    for (var i = 0; i < terms.length; i++) {
+      var el = terms[i];
+      var a = el.parentElement;
+      for (var up = 0; up < 3 && a; up++, a = a.parentElement) {
+        var t = (a.textContent || '').trim();
+        if (!/^\([^()]*\)$/.test(t)) continue;
+        if (a.querySelectorAll('.en-term').length !== 1) continue;
+        var core = t.slice(1, -1).replace(/\s+/g, '');
+        var own = (el.textContent || '').replace(/\s+/g, '');
+        if (!core || core !== own) continue;
+        var nodes = [];
+        var w = document.createTreeWalker(a, NodeFilter.SHOW_TEXT, null, false);
+        while (w.nextNode()) nodes.push(w.currentNode);
+        for (var k = 0; k < nodes.length; k++) {
+          var v = nodes[k].nodeValue;
+          if (!v || !v.trim()) continue;
+          if (/^\s*\(/.test(v)) { nodes[k].nodeValue = v.replace(/^(\s*)\(/, '$1'); n++; break; }
+        }
+        for (var k2 = nodes.length - 1; k2 >= 0; k2--) {
+          var v2 = nodes[k2].nodeValue;
+          if (!v2 || !v2.trim()) continue;
+          if (/\)\s*$/.test(v2)) { nodes[k2].nodeValue = v2.replace(/\)(\s*)$/, '$1'); n++; break; }
+        }
+        break;
+      }
+    }
+    return n;
+  }
+  function all(){ try { barePass(); } catch(e){} try { unwrapPills(); } catch(e){} try { fixParens(); } catch(e){} try { tidyPills(); } catch(e){} try { stripEdges(); } catch(e){} try { splitBilingual(); } catch(e){} try { fitPills(); } catch(e){} try { fitOverflow(); } catch(e){} try { stripTermParens(); } catch(e){} try { stripWrapperParens(); } catch(e){} try { fitOverflow(); } catch(e){} try { stripTermParens(); } catch(e){} try { stripWrapperParens(); } catch(e){} try { fixOrphans(); } catch(e){} }
   function boot() {
     setTimeout(run, 150);
     setTimeout(fitPills, 200);
@@ -8070,7 +8101,7 @@ try{mo.observe(document.body,{childList:true,subtree:true});}catch(e){}
     setTimeout(unwrapPills, 340);
     [350, 700].forEach(function (t) { setTimeout(function () { try { stripTermParens(); } catch(e){} }, t); });
     [400, 1100, 2200, 3400, 5000].forEach(function (t) { setTimeout(function () { all(); }, t); });
-    var sp = setInterval(function () { try { stripTermParens(); } catch(e){} }, 250);
+    var sp = setInterval(function () { try { stripTermParens(); } catch(e){} try { stripWrapperParens(); } catch(e){} }, 250);
     setTimeout(function () { clearInterval(sp); }, 12000);
     document.addEventListener('click', schedule, true);
     try { new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true, characterData: true }); } catch (e) {}
