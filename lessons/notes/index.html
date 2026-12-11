@@ -48,7 +48,7 @@ h1{font-size:30px;line-height:1.35;margin:13px 0 6px;color:#fff;font-weight:900;
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
 .tab{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 15px;
   border-radius:var(--r2);border:1px solid var(--bd);background:#0b1626;color:var(--mut);
-  font:inherit;font-size:14px;font-weight:800;cursor:pointer;transition:color .15s ease,background .15s ease,border-color .15s ease}
+  font:inherit;font-size:14px;font-weight:800;cursor:pointer;text-decoration:none;transition:color .15s ease,background .15s ease,border-color .15s ease}
 .tab .n{font-family:var(--mono);font-size:11.5px;color:var(--mut2);direction:ltr;unicode-bidi:isolate;font-weight:600}
 .tab:hover{color:#cfe0f2;border-color:var(--bd2)}
 .tab:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
@@ -262,7 +262,9 @@ function renderTabs() {
     ' aria-controls="panel" data-tab="' + t.id + '" aria-selected="' + (t.id === cur.id) + '"' +
     ' tabindex="' + (t.id === cur.id ? '0' : '-1') + '">' + esc(t.label) +
     ' <span class="n">' + ar(tabItems(t).length) + '</span></button></li>'
-  ).join('');
+  ).join('') +
+  /* تاب فرعي: صفحة مستقلة جنب الملاحظات، مش جوه محتوى الملاحظات */
+  '<li role="presentation"><a class="tab" href="/lessons/snippets/">مقتطفات سايكتريه</a></li>';
 }
 
 function renderPanel() {
