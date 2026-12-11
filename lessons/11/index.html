@@ -7376,14 +7376,73 @@ code,.en-term,.ltr,span[dir="ltr"],bdi{unicode-bidi:isolate}
           made++;
         }
       });
-      node.parentNode.replaceChild(frag, node);
+      insertFrag(node, frag);
     });
+    pillStragglers();
     fixParens();
     mergeGroups();
     if (window.console && made) console.log('pillnorm: ' + made + ' english glosses pilled');
     return made;
   }
 
+  function pillStragglers() {
+    var made2 = 0;
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: function (n) {
+      if (!n.nodeValue || n.nodeValue.indexOf('(') < 0) return NodeFilter.FILTER_REJECT;
+      var p = n.parentElement;
+      if (!p || p.closest('script, style, textarea, input, .en-term, [class*="pill"], .term-unit, code, bdi')) return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT;
+    }});
+    var nodes = [], n;
+    while ((n = walker.nextNode())) nodes.push(n);
+    nodes.forEach(function (node) {
+      var text = node.nodeValue, out = '', last = 0, m;
+      var re = /\(([^()]{2,70})\)/g;
+      var hit = false;
+      while ((m = re.exec(text))) {
+        var inner = m[1];
+        if (AR.test(inner)) continue;
+        var lat = inner.match(/[A-Za-z][A-Za-z0-9 &\/'\u2019\-\.\,\%:\+]*/g) || [];
+        if (!lat.length) continue;
+        if (inner.replace(/[A-Za-z0-9 &\/'\u2019\-\.\,\%:\+]+/g, '').trim()) continue;
+        out += text.slice(last, m.index) + '(' ;
+        hit = true;
+        out += '\u0001' + inner.trim() + '\u0002';
+        out += ')';
+        last = m.index + m[0].length;
+      }
+      if (!hit) return;
+      out += text.slice(last);
+      var frag = document.createDocumentFragment();
+      out.split(/(\u0001[^\u0002]*\u0002)/).forEach(function (part) {
+        if (!part) return;
+        if (part.charAt(0) === '\u0001') {
+          var sp = document.createElement('span');
+          sp.className = 'en-term';
+          sp.textContent = part.slice(1, -1);
+          frag.appendChild(sp); made2++;
+        } else frag.appendChild(document.createTextNode(part));
+      });
+      insertFrag(node, frag);
+    });
+    if (window.console && made2) console.log('pillnorm: ' + made2 + ' stray english glosses pilled');
+    return made2;
+  }
+
+  function isFlexParent(el) {
+    try { var d = getComputedStyle(el).display; return d === 'flex' || d === 'inline-flex' || d === 'grid' || d === 'inline-grid'; } catch (e) { return false; }
+  }
+  function insertFrag(node, frag) {
+    var par = node.parentElement;
+    if (par && isFlexParent(par)) {
+      var wrap = document.createElement('span');
+      wrap.className = 'ex-inline-wrap';
+      wrap.appendChild(frag);
+      node.parentNode.replaceChild(wrap, node);
+    } else {
+      node.parentNode.replaceChild(frag, node);
+    }
+  }
   function fixParens() {
     var pills = Array.prototype.slice.call(document.querySelectorAll(PILL));
     pills.forEach(function (el) {
@@ -7652,6 +7711,6 @@ code,.en-term,.ltr,span[dir="ltr"],bdi{unicode-bidi:isolate}
 })();
 
 </script>
-<style id="ex-hdrfix">header.app-header{ padding-top:54px; }</style>
+<style id="ex-hdrfix">header.app-header{ padding-top:54px; }.callout-title{ display:block !important; flex-wrap:wrap !important; overflow-wrap:normal !important; word-break:normal !important; white-space:normal !important; min-width:0 !important; max-width:100% !important; }.callout-title > *{ display:inline !important; }.callout{ max-width:100% !important; box-sizing:border-box; }</style>
 </body>
-                                                                 </html>
+  </html>
