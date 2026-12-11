@@ -484,7 +484,7 @@ bdi{direction:ltr;unicode-bidi:isolate}
     for(i=0;i<secs.length;i++){
       syncSubs(secs[i],!!v);
       var none=secs[i].querySelector('.none');
-      if(none&&secs[i].querySelector('.subpanel')) none.hidden=!!secs[i].querySelector('.subpanel:not([hidden]) .item:not([hidden])');
+      if(none&&secs[i].querySelector('.subpanel')) none.hidden=!(v&&!secs[i].querySelector('.subpanel:not([hidden]) .item:not([hidden])'));
     }
     for(i=0;i<toggles.length;i++){
       var tb=bodyOf(toggles[i]);
