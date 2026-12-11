@@ -7312,6 +7312,7 @@ code,.en-term,.ltr,span[dir="ltr"],bdi{unicode-bidi:isolate}
   var SKIP = 'en-term, .ex-br, .term-unit, .en-pill, code, bdi, .nb, .chain-label, .atlas-node, script, style, textarea, input, .nav-tab, [role=tab], [role=tablist], .tab-btn, .tabs, header, .app-header';
   var AR = /[\u0600-\u06FF]/;
   var RE = /\(([^()]{1,90})\)/g;
+  var PILL = '[class*="pill"], .en-term, .term-unit';
   function isNumeric(s){
     if (!/[A-Za-z]{2,}/.test(s)) return true;
     var words = (s.match(/[A-Za-z][A-Za-z0-9\-'\u2019]*/g) || []);
@@ -7384,9 +7385,10 @@ code,.en-term,.ltr,span[dir="ltr"],bdi{unicode-bidi:isolate}
   }
 
   function fixParens() {
-    var pills = Array.prototype.slice.call(document.querySelectorAll('.en-term'));
+    var pills = Array.prototype.slice.call(document.querySelectorAll(PILL));
     pills.forEach(function (el) {
       var t = el.textContent || '';
+      if (el.dataset && el.dataset.exok === '1' && el.dataset.ext === t) return;
       var pre = '', post = '';
       var guard = 0;
       function bal(s){var o=(s.match(/\(/g)||[]).length,c=(s.match(/\)/g)||[]).length;return o===c;}
@@ -7403,6 +7405,18 @@ code,.en-term,.ltr,span[dir="ltr"],bdi{unicode-bidi:isolate}
         var sv = (nb0.nodeType === 3 ? nb0.nodeValue : (nb0.textContent || ''));
         if (sv) { acc0 = sv + acc0; if (/[^\s]/.test(sv.slice(-1))) break; }
         nb0 = nb0.previousSibling; g0++;
+      }
+      if (/\u0644\u0644\u0640\s*$/.test(acc0)) {
+        var tcur = el.previousSibling, tg = 0;
+        while (tcur && tg < 6) {
+          if (tcur.nodeType === 3 && tcur.nodeValue && tcur.nodeValue.indexOf('\u0644\u0644\u0640') >= 0) {
+            var k = tcur.nodeValue.lastIndexOf('\u0644\u0644\u0640');
+            tcur.nodeValue = tcur.nodeValue.slice(0, k) + '\u0644\u0640' + tcur.nodeValue.slice(k + 3);
+            break;
+          }
+          if (tcur.nodeType === 1) break;
+          tcur = tcur.previousSibling; tg++;
+        }
       }
       if (/[\u0600-\u06FF]$/.test(acc0)) {
         if (nb0 && nb0.nodeType === 3) nb0.nodeValue += ' ';
@@ -7428,7 +7442,7 @@ code,.en-term,.ltr,span[dir="ltr"],bdi{unicode-bidi:isolate}
             blk = blk.parentElement; hops++;
           }
         }
-        if (op > cl2) { el.textContent = tt.slice(1, -1); }
+        if (op > cl2 && /[\u0600-\u06FF]/.test(acc.slice(-40))) { el.textContent = tt.slice(1, -1); }
       }
       if (!pre && !post) {
         var nb0 = el.nextSibling;
@@ -7439,13 +7453,14 @@ code,.en-term,.ltr,span[dir="ltr"],bdi{unicode-bidi:isolate}
       el.textContent = t;
       if (pre) { var pv = el.previousSibling; if (pv && pv.nodeType === 3) pv.nodeValue += pre; else el.parentNode.insertBefore(document.createTextNode(pre), el); }
       if (post) { var nx = el.nextSibling; if (nx && nx.nodeType === 3) nx.nodeValue = post + nx.nodeValue; else el.parentNode.insertBefore(document.createTextNode(post), el.nextSibling); }
+      if (el.dataset) { el.dataset.exok = '1'; el.dataset.ext = el.textContent; }
     });
   }
 
   function isSep(s) { return !/[A-Za-z\u0600-\u06FF]/.test(s); }
   function mergeGroups() {
     var parents = new Set();
-    Array.prototype.slice.call(document.querySelectorAll('.en-term')).forEach(function (e) { if (e.parentElement) parents.add(e.parentElement); });
+    Array.prototype.slice.call(document.querySelectorAll(PILL)).forEach(function (e) { if (e.parentElement) parents.add(e.parentElement); });
     parents.forEach(function (par) {
       if (par.dataset && par.dataset.exmg) return;
       if (par.dataset) par.dataset.exmg = '1';
@@ -7465,7 +7480,7 @@ code,.en-term,.ltr,span[dir="ltr"],bdi{unicode-bidi:isolate}
             if (close > 0) { ok = false; break; }
             if (!isSep(kv)) { ok = false; break; }
             run.push(k); j++;
-          } else if (k.classList && k.classList.contains('en-term') && k.className.replace(/\s+/g, ' ').trim() === 'en-term') {
+          } else if (k.classList && /pill|en-term|term-unit/.test(k.className)) {
             run.push(k); pills++; j++;
           } else { ok = false; break; }
         }
@@ -7473,12 +7488,17 @@ code,.en-term,.ltr,span[dir="ltr"],bdi{unicode-bidi:isolate}
         var closer = kids[j];
         if (closer.nodeType !== 3 || (closer.nodeValue || '').indexOf(')') !== 0) continue;
         if (pills < 2) continue;
+        var clsSet = {}; var clsOk = true;
+        run.forEach(function (r) { if (r.nodeType === 1) clsSet[r.className] = 1; });
+        if (Object.keys(clsSet).length !== 1) clsOk = false;
+        if (!clsOk) continue;
+        var mergeCls = Object.keys(clsSet)[0];
         var txt = '';
         run.forEach(function (r) { txt += r.textContent; });
         txt = txt.replace(/\s+/g, ' ').replace(/\s*,\s*/g, ', ').replace(/\s*\/\s*/g, ' / ').replace(/\s*\u2014\s*/g, ' \u2014 ').trim();
         var first = run[0];
         var sp = document.createElement('span');
-        sp.className = 'en-term';
+        sp.className = mergeCls;
         sp.textContent = txt;
         par.insertBefore(sp, first);
         run.forEach(function (r) { if (r.parentNode) r.parentNode.removeChild(r); });
@@ -7497,7 +7517,13 @@ code,.en-term,.ltr,span[dir="ltr"],bdi{unicode-bidi:isolate}
     [400, 1100, 2200].forEach(function (t) { setTimeout(function () { fixParens(); mergeGroups(); }, t); });
     document.addEventListener('click', schedule, true);
     try { new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true, characterData: true }); } catch (e) {}
-    try { new MutationObserver(function () { fixParens(); mergeGroups(); }).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
+    try {
+      var qpending = null;
+      new MutationObserver(function () {
+        if (qpending) return;
+        qpending = setTimeout(function () { qpending = null; fixParens(); mergeGroups(); }, 50);
+      }).observe(document.body, { childList: true, subtree: true });
+    } catch (e) {}
   }
   if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', boot); } else { boot(); }
 })();
@@ -7628,4 +7654,4 @@ code,.en-term,.ltr,span[dir="ltr"],bdi{unicode-bidi:isolate}
 </script>
 <style id="ex-hdrfix">header.app-header{ padding-top:54px; }</style>
 </body>
-  </html>
+                                                                 </html>
