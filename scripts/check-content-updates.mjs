@@ -131,8 +131,10 @@ export function checkContentUpdates(root) {
   if (+data.count !== items.length) {
     add('error', 'content-updates.json', `count في الملف (${data.count}) مش قد عدد العناصر (${items.length})`);
   }
-  if (items.length !== want.length) {
-    add('error', 'content-updates.json', `عدد العناصر (${items.length}) مش قد عدد الدروس والتطبيقات في الريبو (${want.length})`);
+  // عدد العناصر لازم يغطّي الدروس المرقّمة والتطبيقات. ممكن يبقى أكتر (صفحة زي /lessons/notes/
+  // ليها سطر برضه) — النقص هو المشكلة، مش الزيادة.
+  if (items.length < want.length) {
+    add('error', 'content-updates.json', `عدد العناصر (${items.length}) أقل من عدد الدروس والتطبيقات في الريبو (${want.length})`);
   }
 
   return problems;
