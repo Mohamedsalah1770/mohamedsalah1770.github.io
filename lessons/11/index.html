@@ -7931,7 +7931,10 @@ try{mo.observe(document.body,{childList:true,subtree:true});}catch(e){}
     return fixed;
   }
 
-  function fitPills(){
+  function fitPills(){ return {fixed:0,failed:[]};
+    // disabled: one single font-size for every term, wrapping instead of shrinking
+  }
+  function fitPillsOff(){
     var OUT2 = 'table, thead, tbody, tr, td, th, .table-wrap, .med-card, .med-card-grid, .med-cards-grid, .rx-pad, .rx-drug-box, .dxw, .flow-chain, .quiz, .flash, .flashcard, select, option, .nav-tab';
     var fixed = 0, failed = [];
     Array.prototype.slice.call(document.querySelectorAll('.en-term')).forEach(function (el) {
@@ -8025,7 +8028,10 @@ try{mo.observe(document.body,{childList:true,subtree:true});}catch(e){}
     if (window.console && made) console.log('pillfin: ' + made + ' bilingual units split');
     return made;
   }
-  function fitOverflow(){
+  function fitOverflow(){ return 0;
+    // disabled: no per-element scaling
+  }
+  function fitOverflowOff(){
     var els = document.querySelectorAll(PILLQ);
     var fixed = 0;
     for (var i = 0; i < els.length; i++) {
@@ -8234,6 +8240,129 @@ try{mo.observe(document.body,{childList:true,subtree:true});}catch(e){}
 })();
 
 </script>
+<script id="ex-tapsel">
+(function(){
+  var SEL = '.en-term, .math-pill, .generic-pill, .trade-pill, .mono-term, bdi.rtl-pill, [data-exp-key]';
+  var timer = null, pressed = null, longPress = false;
+
+  function clearSel(){ try { var s = window.getSelection(); if (s && s.rangeCount) s.removeAllRanges(); } catch(e){} }
+  function closestTerm(t){ try { return t && t.closest ? t.closest(SEL) : null; } catch(e){ return null; } }
+
+  document.addEventListener('pointerdown', function(e){
+    var el = closestTerm(e.target);
+    if (!el) return;
+    pressed = el; longPress = false;
+    if (timer) clearTimeout(timer);
+    timer = setTimeout(function(){
+      longPress = true;
+      el.classList.add('ex-sel');
+      try {
+        var r = document.createRange(); r.selectNodeContents(el);
+        var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      } catch(err){}
+    }, 450);
+  }, true);
+
+  function stop(){ if (timer) { clearTimeout(timer); timer = null; } }
+
+  var suppress = false;
+  document.addEventListener('pointerup', function(e){
+    var el = closestTerm(e.target);
+    stop();
+    if (el && !longPress) { clearSel(); }
+    if (longPress) {
+      suppress = true;
+      setTimeout(function(){ suppress = false; }, 600);
+      if (el) setTimeout(function(){ el.classList.remove('ex-sel'); }, 2500);
+    }
+    pressed = null;
+  }, true);
+
+  document.addEventListener('click', function(e){
+    var sel = '';
+    try { sel = (window.getSelection() || '').toString(); } catch(err){}
+    if (suppress || sel.length > 1) { try { e.stopPropagation(); e.preventDefault(); } catch(err){} }
+  }, true);
+
+  document.addEventListener('pointercancel', function(){ stop(); pressed = null; }, true);
+  document.addEventListener('pointermove', function(e){
+    if (pressed && (Math.abs(e.movementX || 0) + Math.abs(e.movementY || 0)) > 6) stop();
+  }, true);
+
+  document.addEventListener('selectionchange', function(){ if (!longPress) clearSel(); }, true);
+  document.addEventListener('contextmenu', function(e){ if (!longPress && closestTerm(e.target)) { try { e.preventDefault(); } catch(err){} } }, true);
+
+  var snap = {t:'', b:''};
+  function snapPanel(){
+    var ti=document.getElementById('exp-title'), id=document.getElementById('exp-idea'), tk=document.getElementById('exp-talk');
+    snap.t = ti ? (ti.textContent||'').trim() : '';
+    snap.b = ((id?id.textContent:'')||'') + '|' + ((tk?tk.textContent:'')||'');
+  }
+  document.addEventListener('pointerdown', function(e){
+    if (closestTerm(e.target)) snapPanel();
+  }, true);
+
+  document.addEventListener('click', function(e){
+    var el = closestTerm(e.target);
+    if (!el) return;
+    if (suppress) return;
+    var txt = (el.textContent||'').trim();
+    setTimeout(function(){
+      var ti=document.getElementById('exp-title'), id=document.getElementById('exp-idea'), tk=document.getElementById('exp-talk');
+      var open = document.documentElement.classList.contains('exopen');
+      var tNow = ti ? (ti.textContent||'').trim() : '';
+      var bNow = ((id?id.textContent:'')||'') + '|' + ((tk?tk.textContent:'')||'');
+      var unchanged = (tNow === snap.t && bNow === snap.b);
+      var empty = !((id?id.textContent:'')||'').trim();
+      if (!open || unchanged || empty) {
+        try { document.documentElement.classList.add('exopen'); } catch(err){}
+        if (ti) ti.textContent = txt;
+        if (id) id.innerHTML = '<span class="lbl">الفكرة</span><p class="exp-pending">الشرح بتاع المصطلح ده لسه بيتكتب، وهيتضاف في التحديث الجاي.</p>';
+        if (tk) tk.innerHTML = '';
+      }
+    }, 90);
+  }, false);
+
+  function fabClear(){
+    var fab = document.getElementById('exp-fab');
+    if (!fab) return;
+    var tries = 0;
+    (function step(){
+      var fr = fab.getBoundingClientRect();
+      var hit = false;
+      var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+      while (w.nextNode()) {
+        var t = (w.currentNode.nodeValue || '').trim();
+        if (!t) continue;
+        var pe = w.currentNode.parentElement;
+        if (!pe || fab.contains(pe) || pe.closest('#exp-panel,#exp-fab,script,style')) continue;
+        var cs = getComputedStyle(pe);
+        if (cs.visibility === 'hidden' || cs.display === 'none') continue;
+        var rg = document.createRange(); rg.selectNodeContents(w.currentNode);
+        var rcs = rg.getClientRects();
+        for (var i = 0; i < rcs.length; i++) {
+          var rc = rcs[i];
+          if (rc.right > fr.left + 1 && rc.left < fr.right - 1 && rc.bottom > fr.top + 1 && rc.top < fr.bottom - 1) { hit = true; break; }
+        }
+        if (hit) break;
+      }
+      if (hit && tries++ < 5) {
+        var b = parseInt(getComputedStyle(fab).bottom, 10) || 8;
+        fab.style.setProperty('bottom', (b + 14) + 'px', 'important');
+        setTimeout(step, 60);
+      }
+    })();
+  }
+
+  function boot(){
+    setTimeout(fabClear, 1200);
+    setTimeout(fabClear, 3500);
+    document.addEventListener('click', function(){ setTimeout(fabClear, 400); }, true);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
+
+</script>
 <script id="ex-hdrspace">
 (function(){
   var PROPS = ['padding-inline-start','padding-inline-end','padding-block-start','max-width','overflow-x','overflow-y','scrollbar-width'];
@@ -8342,6 +8471,6 @@ try{mo.observe(document.body,{childList:true,subtree:true});}catch(e){}
 })();
 
 </script>
-<style id="ex-hdrfix">html body .en-term.ex-nw.ex-nw{ white-space:nowrap !important; max-width:none !important; overflow-wrap:normal !important; word-break:normal !important; }html body .en-term.ex-tight.ex-tight{ padding-left:3px !important; padding-right:3px !important; }html body .en-term,html body .en-term.en-term,html body p .en-term,html body li .en-term,html body .en-term.ex-plain,html body .en-term.ex-tight,html body .math-pill,html body .generic-pill,html body .trade-pill,html body .mono-term,html body bdi.rtl-pill{ border:1px solid rgba(59,130,246,.85) !important; background:rgba(59,130,246,.22) !important; color:rgb(147,197,253) !important; border-radius:8px !important; padding:1px 5px !important; font-size:max(11px, 1em) !important; white-space:nowrap !important; max-width:none !important; overflow-wrap:normal !important; word-break:normal !important; display:inline-block !important; vertical-align:baseline !important; line-height:1.5 !important; }html body .en-term.ex-nw.ex-nw.ex-wrap-pill,html body .math-pill.ex-wrap-pill,html body .trade-pill.ex-wrap-pill,html body .generic-pill.ex-wrap-pill{ white-space:normal !important; max-width:100% !important; overflow-wrap:break-word !important; word-break:normal !important; text-align:center !important; border-radius:8px !important; padding:2px 6px !important; line-height:1.35 !important; }header.app-header{ padding-top:54px; }.callout-title{ display:block !important; flex-wrap:wrap !important; overflow-wrap:normal !important; word-break:normal !important; white-space:normal !important; min-width:0 !important; max-width:100% !important; }.callout-title > *{ display:inline !important; }.callout{ max-width:100% !important; box-sizing:border-box; }</style>
+<style id="ex-hdrfix">html body .en-term.ex-nw.ex-nw{ white-space:normal !important; max-width:none !important; overflow-wrap:normal !important; word-break:normal !important; }html body .en-term.ex-tight.ex-tight{ padding-left:3px !important; padding-right:3px !important; }html body .en-term,html body .en-term.en-term,html body p .en-term,html body li .en-term,html body .en-term.ex-tight,html body .math-pill,html body .generic-pill,html body .trade-pill,html body .mono-term,html body bdi.rtl-pill{ border:0 !important; outline:0 !important; box-shadow:none !important; background:color-mix(in srgb, var(--accent, #93c5fd) 16%, transparent) !important; color:color-mix(in srgb, var(--accent, #93c5fd) 92%, #ffffff) !important; border-radius:3px !important; padding:1px 4px !important; font-size:13px !important; font-weight:600 !important; line-height:inherit !important; white-space:normal !important; display:inline !important; vertical-align:baseline !important; -webkit-box-decoration-break:clone !important; box-decoration-break:clone !important; max-width:none !important; overflow-wrap:normal !important; word-break:normal !important; }html body .en-term.ex-nw.ex-nw.ex-wrap-pill,html body .math-pill.ex-wrap-pill,html body .trade-pill.ex-wrap-pill,html body .generic-pill.ex-wrap-pill{ white-space:normal !important; max-width:100% !important; overflow-wrap:break-word !important; word-break:normal !important; text-align:center !important; border-radius:12px !important; padding:3px 8px !important; line-height:1.3 !important; }#exp-fab{ padding:4px 8px !important; font:700 11px/1.2 Cairo,system-ui,sans-serif !important; inset-inline-start:6px !important; bottom:calc(90px + env(safe-area-inset-bottom, 0px)) !important; gap:4px !important; max-width:44px !important; overflow:hidden !important; white-space:nowrap !important; box-shadow:0 4px 12px rgba(0,0,0,.4) !important; z-index:2147483600 !important; }@media (min-width:900px){ #exp-fab{ padding:9px 16px !important; font-size:14px !important; max-width:none !important; inset-inline-start:12px !important; bottom:calc(90px + env(safe-area-inset-bottom, 0px)) !important; gap:6px !important; z-index:2147483600 !important; } }html body .en-term,html body .math-pill,html body .generic-pill,html body .trade-pill,html body .mono-term,html body bdi.rtl-pill,html body [data-exp-key]{ -webkit-user-select:none !important; user-select:none !important; -webkit-touch-callout:none !important; }html body .en-term.ex-sel,html body [data-exp-key].ex-sel{ -webkit-user-select:text !important; user-select:text !important; }header.app-header{ padding-top:54px; }.callout-title{ display:block !important; flex-wrap:wrap !important; overflow-wrap:normal !important; word-break:normal !important; white-space:normal !important; min-width:0 !important; max-width:100% !important; }.callout-title > *{ display:inline !important; }.callout{ max-width:100% !important; box-sizing:border-box; }</style>
 </body>
  </html>
