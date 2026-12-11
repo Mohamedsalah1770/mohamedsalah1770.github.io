@@ -1,6 +1,6 @@
 // Service worker for /lessons/notes/. Cache salah-notes-v1.
-const CACHE = 'salah-notes-v1';
-const PREV = null;
+const CACHE = 'salah-notes-v2';
+const PREV = 'salah-notes-v1';
 const START = '/lessons/notes/';
 const SHELL = [
   '/lessons/notes/',
@@ -8,6 +8,7 @@ const SHELL = [
   '/lessons/notes/icons/icon.svg',
   '/fonts/cairo-arabic.woff2',
   '/fonts/cairo-latin.woff2',
+  '/lessons/notes/stock-chart.svg',
 ];
 self.addEventListener('install', e => {
   e.waitUntil(
