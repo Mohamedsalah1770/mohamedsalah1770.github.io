@@ -78,7 +78,7 @@ label.tog{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mut
   </div>
 </main>
 <script>window.__mhCloudTag=true;</script>
-<script src="/sync.js"></script>
+<script src="/apps/sync.js?v=9"></script>
 <script src="/apps/cloud.js?v=5"></script>
 <script>
 var picked = null;
@@ -114,8 +114,9 @@ var pairBtn = document.getElementById('pair');
 var mk = document.getElementById('mk'), rot = document.getElementById('rot'), joinBtn = document.getElementById('join');
 var retry = document.getElementById('retry'), diag = document.getElementById('diag');
 var jc = document.getElementById('joincode'), notes = document.getElementById('notes');
-notes.checked = MH.notesShared();
-notes.onchange = function(){ MH.setNotesShared(notes.checked); };
+/* لو سكربت المزامنة ما اتحمّلش، الصفحة ما تموتش: نكمّل ونعرض الحالة بنفسها */
+try { if (window.MH) notes.checked = MH.notesShared(); } catch (e) {}
+notes.onchange = function(){ try { if (window.MH) MH.setNotesShared(notes.checked); } catch (e) {} };
 
 function busy(on){ mk.disabled = on; rot.disabled = on; joinBtn.disabled = on; pairBtn.disabled = on; retry.disabled = on; }
 var pairTimer = null;
@@ -155,6 +156,7 @@ setTimeout(function(){
 }, 8000);
 
 retry.onclick = function(){
+  if (!window.MHCloud) { cstate.className = 'err'; cstate.innerHTML = 'الحالة: <b>المزامنة مش اتحمّلت</b> · حدّث الصفحة'; return; }
   busy(true);
   MHCloud.reconnect().then(function(){ render(MHCloud.status()); })
     .catch(function(){ render(MHCloud.status()); });
