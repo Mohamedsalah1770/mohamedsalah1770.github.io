@@ -136,6 +136,7 @@ const DATA = {
       label: 'اقتباسات',
       en: 'Quotes',
       unit: ['جملة', 'جملة', 'جمل'],
+      all: true,
       items: []
     },
     {
@@ -205,6 +206,11 @@ const tabsEl = document.getElementById('tabs');
 const panelEl = document.getElementById('panel');
 const statsEl = document.getElementById('stats');
 
+function tabItems(t) {
+  if (!t.all) return t.items;
+  return DATA.tabs.reduce((acc, x) => (x.all ? acc : acc.concat(x.items)), []);
+}
+
 function activeTab() {
   const h = (location.hash || '').replace(/^#/, '');
   return DATA.tabs.find((t) => t.id === h) || DATA.tabs[0];
@@ -216,17 +222,18 @@ function renderTabs() {
     '<li role="presentation"><button class="tab" type="button" role="tab" id="tab-' + t.id + '"' +
     ' aria-controls="panel" data-tab="' + t.id + '" aria-selected="' + (t.id === cur.id) + '"' +
     ' tabindex="' + (t.id === cur.id ? '0' : '-1') + '">' + esc(t.label) +
-    ' <span class="n">' + ar(t.items.length) + '</span></button></li>'
+    ' <span class="n">' + ar(tabItems(t).length) + '</span></button></li>'
   ).join('');
 }
 
 function renderPanel() {
   const t = activeTab();
+  const items = tabItems(t);
   panelEl.setAttribute('aria-labelledby', 'tab-' + t.id);
-  if (!t.items.length) {
+  if (!items.length) {
     panelEl.innerHTML = '<p class="empty">مفيش حاجة هنا لسه.</p>';
   } else {
-    panelEl.innerHTML = '<ul class="notes">' + t.items.map((it) => {
+    panelEl.innerHTML = '<ul class="notes">' + items.map((it) => {
       const src = it.src ? '<span class="src">' + esc(it.src) + '</span>' : '';
       return '<li><article class="note">' +
         '<span class="q" aria-hidden="true">&ldquo;</span>' +
@@ -239,7 +246,7 @@ function renderPanel() {
         '</article></li>';
     }).join('') + '</ul>';
   }
-  statsEl.innerHTML = '<span class="stat"><b>' + ar(t.items.length) + '</b> ' + unitFor(t, t.items.length) + '</span>' +
+  statsEl.innerHTML = '<span class="stat"><b>' + ar(items.length) + '</b> ' + unitFor(t, items.length) + '</span>' +
     '<span class="stat">بيشتغل أوفلاين</span>';
   clampAll();
 }
