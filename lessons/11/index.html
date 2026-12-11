@@ -8050,7 +8050,17 @@ try{mo.observe(document.body,{childList:true,subtree:true});}catch(e){}
     }
     return fixed;
   }
-  function all(){ try { barePass(); } catch(e){} try { unwrapPills(); } catch(e){} try { fixParens(); } catch(e){} try { tidyPills(); } catch(e){} try { stripEdges(); } catch(e){} try { splitBilingual(); } catch(e){} try { fitPills(); } catch(e){} try { fitOverflow(); } catch(e){} try { fitOverflow(); } catch(e){} try { fixOrphans(); } catch(e){} }
+  function stripTermParens(){
+    var n = 0;
+    Array.prototype.slice.call(document.querySelectorAll('.en-term')).forEach(function (el) {
+      var t = el.textContent || '';
+      if (t.indexOf('(') < 0 && t.indexOf(')') < 0) return;
+      var v = t.replace(/[()]/g, '').replace(/\s{2,}/g, ' ').trim();
+      if (v && v !== t) { el.textContent = v; n++; }
+    });
+    return n;
+  }
+  function all(){ try { barePass(); } catch(e){} try { unwrapPills(); } catch(e){} try { fixParens(); } catch(e){} try { tidyPills(); } catch(e){} try { stripEdges(); } catch(e){} try { splitBilingual(); } catch(e){} try { fitPills(); } catch(e){} try { fitOverflow(); } catch(e){} try { stripTermParens(); } catch(e){} try { fitOverflow(); } catch(e){} try { stripTermParens(); } catch(e){} try { fixOrphans(); } catch(e){} }
   function boot() {
     setTimeout(run, 150);
     setTimeout(fitPills, 200);
@@ -8058,7 +8068,10 @@ try{mo.observe(document.body,{childList:true,subtree:true});}catch(e){}
     setTimeout(tidyPills, 240);
     setTimeout(barePass, 260);
     setTimeout(unwrapPills, 340);
+    [350, 700].forEach(function (t) { setTimeout(function () { try { stripTermParens(); } catch(e){} }, t); });
     [400, 1100, 2200, 3400, 5000].forEach(function (t) { setTimeout(function () { all(); }, t); });
+    var sp = setInterval(function () { try { stripTermParens(); } catch(e){} }, 250);
+    setTimeout(function () { clearInterval(sp); }, 12000);
     document.addEventListener('click', schedule, true);
     try { new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true, characterData: true }); } catch (e) {}
     try {
@@ -8264,4 +8277,4 @@ try{mo.observe(document.body,{childList:true,subtree:true});}catch(e){}
 </script>
 <style id="ex-hdrfix">html body .en-term.ex-nw.ex-nw{ white-space:nowrap !important; max-width:none !important; overflow-wrap:normal !important; word-break:normal !important; }html body .en-term.ex-tight.ex-tight{ padding-left:3px !important; padding-right:3px !important; }html body .en-term.ex-plain{ background:none !important; border:0 !important; padding:0 !important; white-space:normal !important; max-width:100% !important; overflow-wrap:break-word !important; border-radius:0 !important; }header.app-header{ padding-top:54px; }.callout-title{ display:block !important; flex-wrap:wrap !important; overflow-wrap:normal !important; word-break:normal !important; white-space:normal !important; min-width:0 !important; max-width:100% !important; }.callout-title > *{ display:inline !important; }.callout{ max-width:100% !important; box-sizing:border-box; }</style>
 </body>
-   </html>
+ </html>
