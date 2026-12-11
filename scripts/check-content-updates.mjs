@@ -59,6 +59,9 @@ export function checkContentUpdates(root) {
     if (!fs.existsSync(base)) continue;
     for (const e of fs.readdirSync(base, { withFileTypes: true })) {
       if (!e.isDirectory()) continue;
+      // الدروس مرقّمة بس (01, 02, …) — صفحات زي /lessons/similar/ و /lessons/notes/ مش دروس
+      // ومالهاش سطر في التاب، زي ما scripts/build-content-updates.mjs بيعمل بالظبط.
+      if (top === 'lessons' && !/^\d+$/.test(e.name)) continue;
       if (fs.existsSync(path.join(base, e.name, 'index.html'))) want.push(`${top}/${e.name}`);
     }
   }
