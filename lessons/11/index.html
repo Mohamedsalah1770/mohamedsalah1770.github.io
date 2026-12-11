@@ -7488,6 +7488,7 @@ try{mo.observe(document.body,{childList:true,subtree:true});}catch(e){}
 </script>
 <script id="ex-pillnorm">
 (function () {
+  var PILLQ = '.en-term, .math-pill, .generic-pill, .trade-pill, .mono-term, bdi.rtl-pill';
   var SKIP = 'en-term, .ex-br, .term-unit, .en-pill, code, bdi, .nb, .chain-label, .atlas-node, script, style, textarea, input, .nav-tab, [role=tab], [role=tablist], .tab-btn, .tabs, header, .app-header';
   var AR = /[\u0600-\u06FF]/;
   var RE = /\(([^()]{1,90})\)/g;
@@ -7937,21 +7938,25 @@ try{mo.observe(document.body,{childList:true,subtree:true});}catch(e){}
       if (!el.offsetParent) return;
       if (el.closest(OUT2)) return;
       var blk = el.closest('li, p, td, th, h1, h2, h3, h4, .card-title, .callout-title, .clean-list, .gi-body, .ex-body, .micro-body, .callout-body');
+      if (!blk || !blk.clientWidth) {
+        var a2 = el.parentElement;
+        while (a2 && a2 !== document.body && !(a2.clientWidth > 0 && getComputedStyle(a2).display !== 'inline')) a2 = a2.parentElement;
+        blk = a2 || el.parentElement;
+      }
       if (!blk) return;
       var bw = blk.clientWidth; if (!bw) return;
       el.classList.add('ex-nw');
       var fs = parseFloat(getComputedStyle(el).fontSize) || 13, guard = 0;
       var split = function () { return el.getClientRects().length > 1 || el.getBoundingClientRect().width > bw - 4; };
-      while (split() && fs > 8 && guard++ < 10) { fs -= 1; el.style.fontSize = fs + 'px'; }
+      while (split() && fs > 9 && guard++ < 14) { fs -= 1; el.style.setProperty('font-size', fs + 'px', 'important'); }
       if (split()) {
         el.classList.add('ex-tight');
         var g2 = 0;
-        while (split() && fs > 8 && g2++ < 6) { fs -= 1; el.style.fontSize = fs + 'px'; }
+        while (split() && fs > 9 && g2++ < 8) { fs -= 1; el.style.setProperty('font-size', fs + 'px', 'important'); }
       }
       if (split()) {
-        el.classList.remove('ex-nw'); el.classList.remove('ex-tight');
-        el.classList.add('ex-plain');
-        failed.push(el.textContent.slice(0, 24));
+        if (parseFloat(getComputedStyle(el).fontSize) < 11) el.style.setProperty('font-size', '11px', 'important');
+        el.classList.add('ex-wrap-pill');
       }
       else if (guard) fixed++;
     });
@@ -8021,17 +8026,25 @@ try{mo.observe(document.body,{childList:true,subtree:true});}catch(e){}
     return made;
   }
   function fitOverflow(){
-    var els = document.querySelectorAll('.en-term');
+    var els = document.querySelectorAll(PILLQ);
     var fixed = 0;
     for (var i = 0; i < els.length; i++) {
       var el = els[i];
       if (!el.offsetParent) continue;
-      try { if (el.closest(OUTSIDE) || el.closest(OUTCHK)) continue; } catch(e) { continue; }
       var cs = getComputedStyle(el);
+      if (parseFloat(cs.fontSize) < 11) { el.style.setProperty('font-size', '11px', 'important'); cs = getComputedStyle(el); }
       var boxed = cs.borderTopWidth !== '0px' || (cs.backgroundColor && cs.backgroundColor !== 'rgba(0, 0, 0, 0)');
       if (!boxed) continue;
       var rects = el.getClientRects();
       var bad = rects.length > 1;
+      var avail = window.innerWidth - 16, a3 = el.parentElement;
+      while (a3 && a3 !== document.body) {
+        var aw = a3.getBoundingClientRect().width;
+        if (aw > 0 && getComputedStyle(a3).display !== 'inline' && aw < avail) avail = aw;
+        a3 = a3.parentElement;
+      }
+      avail = Math.max(80, avail);
+      if (el.getBoundingClientRect().width > avail - 2) bad = true;
       if (!bad && rects.length === 1) {
         var par = el.parentElement; if (!par) continue;
         var own = (el.textContent || '').replace(/\s+/g, ' ').trim();
@@ -8046,16 +8059,23 @@ try{mo.observe(document.body,{childList:true,subtree:true});}catch(e){}
           if (!b1.some(band) && !a1.some(band)) bad = true;
         }
       }
-      if (bad) { el.classList.add('ex-plain'); fixed++; }
+      if (bad) {
+        var fs2 = parseFloat(cs.fontSize) || 13, g3 = 0;
+        var tooWide = function () { return el.getBoundingClientRect().width > avail - 2; };
+        while (tooWide() && fs2 > 11 && g3++ < 16) { fs2 -= 1; el.style.setProperty('font-size', fs2 + 'px', 'important'); }
+        if (parseFloat(getComputedStyle(el).fontSize) < 11) el.style.setProperty('font-size', '11px', 'important');
+        if (tooWide()) { el.style.setProperty('zoom', '1', 'important'); el.classList.add('ex-wrap-pill'); }
+        fixed++;
+      }
     }
     return fixed;
   }
   function stripTermParens(){
     var n = 0;
-    Array.prototype.slice.call(document.querySelectorAll('.en-term')).forEach(function (el) {
+    Array.prototype.slice.call(document.querySelectorAll(PILLQ)).forEach(function (el) {
       var t = el.textContent || '';
       if (t.indexOf('(') < 0 && t.indexOf(')') < 0) return;
-      var v = t.replace(/[()]/g, '').replace(/\s{2,}/g, ' ').trim();
+      var v = t.replace(/[()]/g, '').replace(/\s{2,}/g, ' ').replace(/[\u060c\u061b]+$/,'').trim();
       if (v && v !== t) { el.textContent = v; n++; }
     });
     return n;
@@ -8091,7 +8111,23 @@ try{mo.observe(document.body,{childList:true,subtree:true});}catch(e){}
     }
     return n;
   }
-  function all(){ try { barePass(); } catch(e){} try { unwrapPills(); } catch(e){} try { fixParens(); } catch(e){} try { tidyPills(); } catch(e){} try { stripEdges(); } catch(e){} try { splitBilingual(); } catch(e){} try { fitPills(); } catch(e){} try { fitOverflow(); } catch(e){} try { stripTermParens(); } catch(e){} try { stripWrapperParens(); } catch(e){} try { fitOverflow(); } catch(e){} try { stripTermParens(); } catch(e){} try { stripWrapperParens(); } catch(e){} try { fixOrphans(); } catch(e){} }
+  function forcePills(){
+    var n = 0;
+    Array.prototype.slice.call(document.querySelectorAll(PILLQ)).forEach(function (el) {
+      if (el.classList.contains('ex-plain')) { el.classList.remove('ex-plain'); n++; }
+      el.classList.add('ex-nw');
+    });
+    return n;
+  }
+  function tightenSpace(){
+    var n = 0;
+    Array.prototype.slice.call(document.querySelectorAll(PILLQ)).forEach(function (el) {
+      var pv = el.previousSibling;
+      if (pv && pv.nodeType === 3 && /[ \u00a0]$/.test(pv.nodeValue)) { pv.nodeValue = pv.nodeValue.replace(/[ \u00a0]+$/, ''); n++; }
+    });
+    return n;
+  }
+  function all(){ try { barePass(); } catch(e){} try { unwrapPills(); } catch(e){} try { fixParens(); } catch(e){} try { tidyPills(); } catch(e){} try { stripEdges(); } catch(e){} try { splitBilingual(); } catch(e){} try { forcePills(); } catch(e){} try { fitPills(); } catch(e){} try { fitOverflow(); } catch(e){} try { stripTermParens(); } catch(e){} try { stripWrapperParens(); } catch(e){} try { fitOverflow(); } catch(e){} try { stripTermParens(); } catch(e){} try { stripWrapperParens(); } catch(e){} try { fixOrphans(); } catch(e){} try { forcePills(); } catch(e){} try { tightenSpace(); } catch(e){} }
   function boot() {
     setTimeout(run, 150);
     setTimeout(fitPills, 200);
@@ -8101,7 +8137,7 @@ try{mo.observe(document.body,{childList:true,subtree:true});}catch(e){}
     setTimeout(unwrapPills, 340);
     [350, 700].forEach(function (t) { setTimeout(function () { try { stripTermParens(); } catch(e){} }, t); });
     [400, 1100, 2200, 3400, 5000].forEach(function (t) { setTimeout(function () { all(); }, t); });
-    var sp = setInterval(function () { try { stripTermParens(); } catch(e){} try { stripWrapperParens(); } catch(e){} }, 250);
+    var sp = setInterval(function () { try { stripTermParens(); } catch(e){} try { stripWrapperParens(); } catch(e){} try { fitOverflow(); } catch(e){} }, 250);
     setTimeout(function () { clearInterval(sp); }, 12000);
     document.addEventListener('click', schedule, true);
     try { new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true, characterData: true }); } catch (e) {}
@@ -8306,6 +8342,6 @@ try{mo.observe(document.body,{childList:true,subtree:true});}catch(e){}
 })();
 
 </script>
-<style id="ex-hdrfix">html body .en-term.ex-nw.ex-nw{ white-space:nowrap !important; max-width:none !important; overflow-wrap:normal !important; word-break:normal !important; }html body .en-term.ex-tight.ex-tight{ padding-left:3px !important; padding-right:3px !important; }html body .en-term.ex-plain{ background:none !important; border:0 !important; padding:0 !important; white-space:normal !important; max-width:100% !important; overflow-wrap:break-word !important; border-radius:0 !important; }header.app-header{ padding-top:54px; }.callout-title{ display:block !important; flex-wrap:wrap !important; overflow-wrap:normal !important; word-break:normal !important; white-space:normal !important; min-width:0 !important; max-width:100% !important; }.callout-title > *{ display:inline !important; }.callout{ max-width:100% !important; box-sizing:border-box; }</style>
+<style id="ex-hdrfix">html body .en-term.ex-nw.ex-nw{ white-space:nowrap !important; max-width:none !important; overflow-wrap:normal !important; word-break:normal !important; }html body .en-term.ex-tight.ex-tight{ padding-left:3px !important; padding-right:3px !important; }html body .en-term,html body .en-term.en-term,html body p .en-term,html body li .en-term,html body .en-term.ex-plain,html body .en-term.ex-tight,html body .math-pill,html body .generic-pill,html body .trade-pill,html body .mono-term,html body bdi.rtl-pill{ border:1px solid rgba(59,130,246,.85) !important; background:rgba(59,130,246,.22) !important; color:rgb(147,197,253) !important; border-radius:8px !important; padding:1px 5px !important; font-size:max(11px, 1em) !important; white-space:nowrap !important; max-width:none !important; overflow-wrap:normal !important; word-break:normal !important; display:inline-block !important; vertical-align:baseline !important; line-height:1.5 !important; }html body .en-term.ex-nw.ex-nw.ex-wrap-pill,html body .math-pill.ex-wrap-pill,html body .trade-pill.ex-wrap-pill,html body .generic-pill.ex-wrap-pill{ white-space:normal !important; max-width:100% !important; overflow-wrap:break-word !important; word-break:normal !important; text-align:center !important; border-radius:8px !important; padding:2px 6px !important; line-height:1.35 !important; }header.app-header{ padding-top:54px; }.callout-title{ display:block !important; flex-wrap:wrap !important; overflow-wrap:normal !important; word-break:normal !important; white-space:normal !important; min-width:0 !important; max-width:100% !important; }.callout-title > *{ display:inline !important; }.callout{ max-width:100% !important; box-sizing:border-box; }</style>
 </body>
  </html>
