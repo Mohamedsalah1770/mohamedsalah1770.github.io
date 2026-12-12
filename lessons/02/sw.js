@@ -1,8 +1,8 @@
-// Service worker for /lessons/02/. Cache salah-lesson-02-v7.
-const CACHE = 'salah-lesson-02-v7';
-const PREV = 'salah-lesson-02-v6';
+// Service worker for /lessons/02/. Cache salah-lesson-02-v8-split-1.
+const CACHE = 'salah-lesson-02-v8-split-1';
+const PREV = 'salah-lesson-02-v7';
 const START = '/lessons/02/';
-const SHELL = ['/lessons/02/', '/lessons/02/manifest.webmanifest', '/lessons/02/icons/icon-192.png', '/lessons/02/icons/icon-512.png'];
+const SHELL = ['/lessons/02/', '/lessons/02/manifest.webmanifest', '/lessons/02/icons/icon-192.png', '/lessons/02/icons/icon-512.png', "/lessons/02/app-1.js", "/lessons/02/style.css", "/lessons/02/app-2.js", "/lessons/02/style-2.css", "/lessons/02/style-3.css", "/lessons/02/app-3.js", "/lessons/02/app-4-safe.js", "/lessons/02/app-5.js", "/lessons/02/style-4.css", "/lessons/02/app-6.js", "/lessons/02/style-5.css", "/lessons/02/app-7.js", "/lessons/02/style-6.css", "/lessons/02/app-8.js", "/lessons/02/style-7.css", "/lessons/02/app-9.js", "/lessons/02/style-8.css", "/lessons/02/app-10.js", "/lessons/02/style-9.css", "/lessons/02/app-11.js", "/lessons/02/style-10.css", "/lessons/02/app-12.js", "/lessons/02/style-11.css", "/lessons/02/app-13.js"];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });
