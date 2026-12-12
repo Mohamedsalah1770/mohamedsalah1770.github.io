@@ -28,7 +28,8 @@ body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#0d2138 0%,tra
   color:var(--tx);font-family:'Cairo','Segoe UI',Tahoma,system-ui,-apple-system,sans-serif;
   font-size:16px;line-height:1.75;-webkit-text-size-adjust:100%;text-rendering:optimizeLegibility}
 [hidden]{display:none!important}
-.wrap{max-width:760px;margin:0 auto;padding:18px 14px 64px}
+html,body{overflow-x:clip;max-width:100%}
+.wrap{max-width:760px;margin:0 auto;padding:18px 14px 64px;padding-inline:max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-left))}
 
 .subnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
 .subnav .pill{font-size:13px;font-weight:800;padding:6px 13px;border-radius:999px;text-decoration:none;background:var(--panel);border:1px solid var(--bd2);color:var(--mut)}
@@ -65,7 +66,7 @@ h1{font-size:30px;line-height:1.35;margin:13px 0 6px;color:#fff;font-weight:900;
 /* ---------- notes ---------- */
 .panel{margin-top:18px}
 .notes{display:flex;flex-direction:column;gap:14px;margin:0;padding:0;list-style:none}
-.note{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;padding:22px 20px 18px;border-radius:var(--r);
+.note{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;padding:22px 20px 18px;border-radius:var(--r);
   background:linear-gradient(180deg,rgba(34,211,238,.075),rgba(34,211,238,.015) 62%),linear-gradient(180deg,#0f1e2e,#0b1626);
   border:1px solid rgba(34,211,238,.17);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 18px 40px -30px rgba(0,0,0,.95)}
 .q{grid-row:1;grid-column:1;font-family:Georgia,'Times New Roman',serif;font-size:54px;line-height:.78;
@@ -107,6 +108,23 @@ footer.foot code{font-family:var(--mono);font-size:11.5px;color:var(--mut);direc
   .note{padding:18px 15px 16px;gap:4px 10px}
   .q{font-size:36px}
 }
+/* ---------- عشر خطوات (جوه تاب د. عصام الخواجة) ---------- */
+.steps-block{margin:0 0 16px}
+.steps-block h2{margin:0 0 4px;font-size:20px;line-height:1.5;color:var(--tx-hi);font-weight:900}
+.steps-block .attr{margin:0 0 12px;font-size:13px;color:var(--mut2)}
+.steps{list-style:none;counter-reset:st;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.steps li{counter-increment:st;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;
+  padding:14px 15px;border-radius:var(--r2);background:linear-gradient(180deg,#0f1e2e,#0b1626);
+  border:1px solid rgba(34,211,238,.17);box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.steps li::before{content:counter(st);display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;
+  border-radius:999px;background:var(--acc-soft);border:1px solid rgba(34,211,238,.3);color:var(--acc);
+  font-family:var(--mono);font-size:13px;font-weight:700;direction:ltr}
+.steps li p{margin:0;font-size:16.5px;line-height:1.9;color:var(--tx-hi);overflow-wrap:anywhere}
+@media (max-width:420px){
+  h1{font-size:26px}
+  .pill,.tab{max-width:100%}
+  #home-back{max-width:calc(100vw - 24px)}
+}
 </style>
 </head>
 <body>
@@ -122,7 +140,6 @@ footer.foot code{font-family:var(--mono);font-size:11.5px;color:var(--mut);direc
 
   <nav class="subnav" aria-label="أقسام ملاحظاتي">
     <a class="pill" href="/lessons/notes/corrections-01/">تصحيحات درس ١</a>
-    <a class="pill" href="/lessons/notes/essam-el-khawaga/">عصام الخواجة — عشر خطوات</a>
   </nav>
 
   <div class="tabbar">
@@ -263,6 +280,15 @@ function activeTab() {
   return DATA.tabs.find((t) => t.id === h) || DATA.tabs[0];
 }
 
+const STEPS = {"title": "عشر خطوات لتغيير النفس للأفضل", "attr": "د. عصام الخواجة", "items": ["اقبل نفسك كما هي بكل أخطائها ونقائصها وعيوبها وتأكد أن الكثيرين أسوأ منك.", "تحمل مسؤولياتك كاملة وتوقف عن لوم الآخرين تماماً.", "الغضب والمرارة والحقد والغل والكره لابد أن تخرجها من قاموس مشاعرك.", "الحظ والبخت والنحس والنصيب الأسود لابد أن تمسحها من قاموس أفكارك أيضاً.", "ابدأ في الاعتراف بأخطائك بينك وبين نفسك واسخر من نفسك علي عيوبك ونقائصك ولاتنس أن تبتسم وأنت تفعل ذلك.", "لاتنتظر من أحد شيئاً ولا حتى كلمة اعتذار ممن أخطأوا في حقك (شيل من دماغك الموضوع ده خالص!).", "ذكر نفسك كل صباح أن غداً ربما يكون أفضل لأنك قادر على أن تجعله أفضل.", "اجعل سلوكك يسبق دوافعك (يعني ماتستناش لما يجيلك مزاج)", "اعلم أن التغيير يحتاج وقتاً طويلاً وليس شيئاً لحظياً وسيصاحبه عثرات وارتدادات كثيرة فقم واقفاً بعد كل عثرة وأعد المحاولة.", "لاتنس أن تحب نفسك وتقبلها أكثر مع إدراكك لنقائصك وأن تستمتع بمعاناة التغيير وآلامه فهي كآلام المخاض تماماً وستأتيك في النهاية بحياة جديدة."]};
+function stepsHTML(){
+  return '<section class="steps-block" aria-labelledby="steps-h">' +
+    '<h2 id="steps-h">' + esc(STEPS.title) + '</h2>' +
+    '<p class="attr">من ملاحظاتي — محفوظة بالنص زي ما كتبها ' + esc(STEPS.attr) + '</p>' +
+    '<ol class="steps">' + STEPS.items.map(function(t){return '<li><p>' + esc(t) + '</p></li>';}).join('') + '</ol>' +
+  '</section>';
+}
+
 function renderTabs() {
   const cur = activeTab();
   tabsEl.innerHTML = DATA.tabs.map((t) =>
@@ -278,11 +304,12 @@ function renderTabs() {
 function renderPanel() {
   const t = activeTab();
   const items = tabItems(t);
+  const steps = (t.id === 'essam-el-khawaga') ? stepsHTML() : '';
   panelEl.setAttribute('aria-labelledby', 'tab-' + t.id);
   if (!items.length) {
-    panelEl.innerHTML = '<p class="empty">مفيش حاجة هنا لسه.</p>';
+    panelEl.innerHTML = steps + '<p class="empty">مفيش حاجة هنا لسه.</p>';
   } else {
-    panelEl.innerHTML = '<ul class="notes">' + items.map((it) => {
+    panelEl.innerHTML = steps + '<ul class="notes">' + items.map((it) => {
       const src = it.src ? '<span class="src">' + esc(it.src) + '</span>' : '';
       return '<li><article class="note">' +
         '<span class="q" aria-hidden="true">&ldquo;</span>' +
