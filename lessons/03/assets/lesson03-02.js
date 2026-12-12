@@ -1,0 +1,1 @@
+(function(){if(!("serviceWorker" in navigator))return;addEventListener("load",function(){navigator.serviceWorker.register("/lessons/03/sw.js",{scope:"/lessons/03/"}).then(function(r){try{r.update();}catch(e){}}).catch(function(){});});})();
