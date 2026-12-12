@@ -2273,11 +2273,11 @@ let rawT = FPLEG + ckTable1HTML() + ckTable2HTML() + ckTable3HTML() + ckTable4HT
 
 const ILLNESSES = [
   {id:'depression', ar:'الاكتئاب', en:'Depression', algos:['depression','switching','stopping']},
-  {id:'gad', ar:'القلق العام', en:'Generalised anxiety disorder', algos:['gad']},
-  {id:'panic', ar:'نوبة الهلع', en:'Panic disorder', algos:['panic']},
-  {id:'social', ar:'الرهاب الاجتماعي', en:'Social anxiety disorder', algos:['social']},
-  {id:'ocd', ar:'الوسواس القهري', en:'Obsessive-compulsive disorder', algos:['ocd']},
-  {id:'ptsd', ar:'اضطراب ما بعد الصدمة', en:'Post-traumatic stress disorder', algos:['ptsd']}
+  {id:'gad', ar:'القلق العام', en:'Generalised anxiety disorder', algos:[]},
+  {id:'panic', ar:'نوبة الهلع', en:'Panic disorder', algos:[]},
+  {id:'social', ar:'الرهاب الاجتماعي', en:'Social anxiety disorder', algos:[]},
+  {id:'ocd', ar:'الوسواس القهري', en:'Obsessive-compulsive disorder', algos:[]},
+  {id:'ptsd', ar:'اضطراب ما بعد الصدمة', en:'Post-traumatic stress disorder', algos:[]}
 ];
 const AL = {id:'depression'};
 function algoHTML(){
@@ -2770,7 +2770,7 @@ function fcSetDrug(id){ FLASH_FORCE = true; FLASH_DRUG = id; FLASH_MODE = 'drug'
 function fcSetCls(id){ FLASH_FORCE = true; FLASH_CLS = id; FLASH_DRUG = 'all'; FLASH_MODE = 'drug'; FLASH_IDX = 0; FLASH_REV = false; fcRender(flashHTML()); fSavePos(); }
 function flashAlgoHTML(){
   const A = DATA.AFCARDS || [];
-  const pick = ALGOS.map(a => `<button class="fc-pill ${FLASH_ALGO === a.id ? 'active' : ''}" onclick="fcSetAlgo('${a.id}')">${esc((DATA.AR_ALGO[a.id] || {}).title || a.title)} (${arNum(A.filter(c => c.algo === a.id).length)})</button>`).join('');
+  const pick = ALGOS.filter(a => A.some(c => c.algo === a.id)).map(a => `<button class="fc-pill ${FLASH_ALGO === a.id ? 'active' : ''}" onclick="fcSetAlgo('${a.id}')">${esc((DATA.AR_ALGO[a.id] || {}).title || a.title)} (${arNum(A.filter(c => c.algo === a.id).length)})</button>`).join('');
   return `<div class="hero-banner compact"><div class="hero-text">
       <h2>مراجعة الخوارزميات — ${arN(A.length, AR_F.bataqa, true)}</h2>
       <p>كارت لكل خطوة: السؤال هو الخطوة، والإجابة هي اللي تعمله فيها والفرع اللي تخرج منه.</p>
@@ -2810,7 +2810,7 @@ const QB = [
   q:'سيرترالين بينتمي لأنهي فئة، وإيه آلية عمله الأساسية؟',
   o:['مثبطات استرجاع السيروتونين والنورأدرينالين (serotonin and noradrenaline reuptake inhibitors) — يثبط الاتنين','مضادات الاكتئاب النورأدرينالية والسيروتونينية (noradrenergic and specific serotonergic antidepressants) — بتحجب مستقبلات ألفا 2','مثبطات أوكسيديز المونوأمين (monoamine oxidase inhibitors) — بتثبط الإنزيم نفسه','مثبطات استرجاع السيروتونين (selective serotonin reuptake inhibitors) — يثبط استرجاع السيروتونين'], c:3,
   w:['ده وصف مثبطات استرجاع السيروتونين والنورأدرينالين زي فينلافاكسين، وسيرترالين مش يثبط النورأدرينالين بشكل مؤثر.','ده وصف مضادات الاكتئاب النورأدرينالية والسيروتونينية زي ميرتازابين، وآليتها حجب على المستقبلات مش تثبيط الاسترجاع.','مثبطات أوكسيديز المونوأمين بتثبط إنزيم التكسير نفسه، وده صنف تاني خالص وليه تفاعلات غذائية.'], h:'اسأل نفسك: الدواء بيمنع الاسترجاع ولا يثبط الإنزيم؟'},
- {i:'sz2', t:'drug', l:'f', p:'dose and ceiling', r:'M p. 407 · S pp. 753–754',
+ {i:'sz2', t:'drug', l:'f', p:'dose and ceiling', r:'M p. 409 · S pp. 753–754',
   q:'إيه الجرعة المعتادة لسيرترالين، وإيه سقف الجرعة (ceiling)؟',
   o:['75–150 mg/day، والسقف 300 mg/day','10 mg/day، والسقف 20 mg/day','50 mg/day، والسقف 200 mg/day','20 mg/day، والسقف 40 mg/day'], c:2,
   w:['75–150 و300 دول مدى مضادات الاكتئاب ثلاثية الحلقات (tricyclic antidepressants) زي أميتريبتيلين.','10 و20 دول مدى إسيتالوبرام، مش سيرترالين.','20 و40 دول سقف سيتالوبرام، واللي بيتسأل عشان استطالة فترة (QT).'], h:'سيرترالين بيبدأ من 50 mg، والمدى التخصصي بيوصل 400 mg/day.'},
@@ -4025,7 +4025,7 @@ function homeHTML(){
      subs:(DATA.CRIT||[]).map(x => ({t:x.ar, n:'', go:`dxGo('${x.id}')`}))},
     {t:'اختيار الدواء', n:(DATA.PICK||[]).length, go:"render('pick')",
      subs:[{t:'اختيار الدواء داخل الكلاس', n:DRUGS.length, go:"render('pick')"}]},
-    {t:'الخوارزميات', n:ALGOS.length, go:"render('algo')",
+    {t:'الخوارزميات', n:ILLNESSES.reduce((s,x)=>s+x.algos.length,0), go:"render('algo')",
      subs: ILLNESSES.map(x => ({t:x.ar, n:x.algos.length, go:`render('algo');algoSet('${x.id}')`}))},
     {t:'الفلاش كاردس', n:'', go:"render('flash')", subs:[]},
     {t:'مراجعة الخوارزميات', n:'', go:"render('flashalgo')", subs:[]},
