@@ -338,65 +338,64 @@ const VIDEO_QUOTES = {
         "بطلوا عبط بقى، ما فيش فايدة."
   ]
 };
-function videoQuotesHTML(){
-  return '<section class="steps-block" aria-labelledby="vq-h" data-no-clamp>' +
-    '<h2 id="vq-h">' + esc(VIDEO_QUOTES.title) + '</h2>' +
-    '<ul class="notes">' + VIDEO_QUOTES.lines.map(function(t){
-      return '<li><article class="note">' +
-        '<span class="q" aria-hidden="true">&ldquo;</span>' +
-        '<div class="col"><p class="txt">' +
-          '<span class="ln" dir="auto">' + esc(t) + '</span>' +
-        '</p></div>' +
-      '</article></li>';
-    }).join('') + '</ul>' +
-  '</section>';
-}
 
-/* ===== موديل الضغط والاستعداد — بوكسات صغيرة تحت اقتباسات الفيديو ===== */
+const DISTINCTION = {
+  h: 'المرض النفسي، سمات الشخصية، اضطراب الشخصية',
+  items: [
+    { label: 'المرض النفسي (~mental disorder~):',
+      text: 'أعراض بتظهر في فترة معينة، بتغيّر حالة الشخص عن حالته المعتادة، وليها بداية ومسار واستجابة للعلاج. زي الاكتئاب، الوسواس القهري، نوبة الهلع. المرض بيوصف حالة، مش الشخص.' },
+    { label: 'سمات الشخصية (~personality traits~):',
+      text: 'أنماط ثابتة في التفكير والإحساس والسلوك، موجودة من الشباب، وبتظهر في كل المواقف تقريبًا. زي الحساسية العالية، الخجل، الحاجة للتأكيد، العصابية. مش مرض، وكل الناس عندها سمات بدرجات، والسؤال هل هي تكيفية ولا لأ.' },
+    { label: 'اضطراب الشخصية (~personality disorder~):',
+      text: 'لما السمات دي تبقى شديدة وغير مرنة، وثابتة عبر الزمن، وبتسبب ضيق أو خلل واضح في العلاقات والعمل، وبتظهر في أكتر من مجال.' }
+  ],
+  close: 'الفرق بين السمة والاضطراب مش النوع، لكن الدرجة والمرونة والأثر. السمة عادية، والاضطراب هو نفس السمة لما تتصلب وتضر.'
+};
+
 const STRESS_MODEL = {
-  title: 'موديل الضغط والاستعداد (~Stress‑Diathesis~)',
-  boxes: [
-    { h: 'الفكرة في سطر واحد',
-      lines: ['أي اضطراب نفسي = استعداد + ضغط. مفيش سبب واحد.'] },
-    { h: 'الاستعداد (~diathesis~) وطبقاته التلاتة',
-      lines: [],
-      list: [
-        'بيولوجي: جينات، كيمياء المخ، محور الضغط (~HPA axis~).',
-        'في الشخصية: العصابية (~neuroticism~)، الحساسية العالية، صعوبة تنظيم الانفعال.',
-        'مكتسب من البيئة المبكرة: فقد، إهمال، تنمر، تعلق غير آمن. وده معنى «العوامل البيئية بتبدأ من أول الرحم».'
-      ] },
-    { h: 'الضغط (~stress~)',
-      lines: ['الضغط هو الحدث: فقد، مرض، شغل، امتحان، جواز، وحتى ضغوط صغيرة متكررة.'] },
-    { h: 'العتبة',
-      lines: ['كل واحد عنده عتبة. استعداد عالي معناها عتبة واطية، فأي ضغط صغير يظهر المرض. واستعداد واطي معناها عتبة عالية، محتاج ضغط كبير.',
-              'عشان كده نفس الضغط بيكسر حد، وحد تاني بيعدي منه عادي.'] },
-    { h: 'الاستعداد مضاعِف (~differential susceptibility~)',
-      lines: ['ده تطوير مهم للموديل: الاستعداد مش نقطة ضعف بس. نفس الحساسية في بيئة حاضنة بتخلي الاستفادة أكتر، وفي بيئة سيئة بتخلي التعب أكتر.'] },
-    { h: 'حدود الموديل',
-      lines: ['بيفسر مين بيتعب ومين لأ، لكنه مش بيحدد المرض إيه ولا إمتى، ومفيش تحليل بيقيسه.',
-              'إطار تفكير، مش تشخيص.'] }
+  title: 'موديل الضغط والاستعداد (~Stress\u2011Diathesis~)',
+  paras: [
+    'الفكرة في سطر: أي اضطراب نفسي = استعداد + ضغط، مفيش سبب واحد.',
+    'الاستعداد (~diathesis~) تلات طبقات: بيولوجي (جينات، كيمياء المخ، محور الضغط ~HPA axis~)، وفي الشخصية (العصابية ~neuroticism~، الحساسية العالية، صعوبة تنظيم الانفعال)، ومكتسب من البيئة المبكرة (فقد، إهمال، تنمر، تعلق غير آمن).',
+    'الضغط (~stress~) هو الحدث: فقد، مرض، شغل، امتحان، جواز، وحتى ضغوط صغيرة متكررة.',
+    'العتبة: كل واحد عنده عتبة. استعداد عالي معناها عتبة واطية فأي ضغط صغير يظهر المرض، واستعداد واطي معناها عتبة عالية محتاجة ضغط كبير. عشان كده نفس الضغط بيكسر حد وحد تاني بيعدي منه عادي.',
+    'الاستعداد مضاعِف (~differential susceptibility~)، مش نقطة ضعف بس: نفس الحساسية في بيئة حاضنة بتخلي الاستفادة أكتر، وفي بيئة سيئة بتخلي التعب أكتر.',
+    'حدود الموديل: بيفسر مين بيتعب ومين لأ، مش بيحدد المرض إيه ولا إمتى، ومفيش تحليل بيقيسه. إطار تفكير، مش تشخيص.'
   ]
 };
+
 function bdiText(t){
   return String(t).split('~').map(function(part,i){
     return (i % 2) ? '<bdi dir="ltr">' + esc(part) + '</bdi>' : esc(part);
   }).join('');
 }
-function stressModelHTML(){
-  return '<section class="steps-block" aria-labelledby="sd-h" data-no-clamp>' +
-    '<h2 id="sd-h">' + bdiText(STRESS_MODEL.title) + '</h2>' +
-    '<ul class="notes">' + STRESS_MODEL.boxes.map(function(bx){
-      return '<li><article class="note">' +
-        '<span class="q" aria-hidden="true">&ldquo;</span>' +
-        '<div class="col">' +
-          '<h3>' + bdiText(bx.h) + '</h3>' +
-          '<div class="txt">' +
-            bx.lines.map(function(t){ return '<span class="ln" dir="auto">' + bdiText(t) + '</span>'; }).join('') +
-            (bx.list ? '<ul>' + bx.list.map(function(t){ return '<li>' + bdiText(t) + '</li>'; }).join('') + '</ul>' : '') +
-          '</div>' +
-        '</div>' +
-      '</article></li>';
-    }).join('') + '</ul>' +
+
+/* بوكس واحد كبير: الاقتباسات مفصولة بخط، وبعدها التمييز الثلاثي، وبعدها موديل الضغط والاستعداد */
+function videoNotesHTML(){
+  var rule = 'border-top:1px solid rgba(34,211,238,.18);margin-top:12px;padding-top:12px';
+  var gap = '<span class="ln" aria-hidden="true">&nbsp;</span>';
+  return '<section class="steps-block" aria-labelledby="vq-h" data-no-clamp>' +
+    '<h2 id="vq-h">' + esc(VIDEO_QUOTES.title) + '</h2>' +
+    '<ul class="notes"><li><article class="note">' +
+      '<span class="q" aria-hidden="true">&ldquo;</span>' +
+      '<div class="col"><div class="txt">' +
+        '<ul style="list-style:none;margin:0;padding:0">' +
+          VIDEO_QUOTES.lines.map(function(t,i){
+            return '<li' + (i ? ' style="' + rule + '"' : '') + '>' +
+                   '<span class="ln" dir="auto">' + esc(t) + '</span></li>';
+          }).join('') +
+        '</ul>' +
+        '<h3>' + bdiText(DISTINCTION.h) + '</h3>' +
+        DISTINCTION.items.map(function(it){
+          return '<span class="ln" dir="auto"><b>' + bdiText(it.label) + '</b> ' + bdiText(it.text) + '</span>' + gap;
+        }).join('') +
+        '<span class="ln" dir="auto">' + bdiText(DISTINCTION.close) + '</span>' +
+        '<h3>' + bdiText(STRESS_MODEL.title) + '</h3>' +
+        STRESS_MODEL.paras.map(function(t){
+          return '<span class="ln" dir="auto">' + bdiText(t) + '</span>' + gap;
+        }).join('') +
+      '</div></div>' +
+    '</article></li></ul>' +
   '</section>';
 }
 
@@ -415,7 +414,7 @@ function renderTabs() {
 function renderPanel() {
   const t = activeTab();
   const items = tabItems(t);
-  const steps = (t.id === 'essam-el-khawaga') ? stepsHTML() + videoQuotesHTML() + stressModelHTML() : '';
+  const steps = (t.id === 'essam-el-khawaga') ? stepsHTML() + videoNotesHTML() : '';
   panelEl.setAttribute('aria-labelledby', 'tab-' + t.id);
   if (!items.length) {
     panelEl.innerHTML = steps + '<p class="empty">مفيش حاجة هنا لسه.</p>';
