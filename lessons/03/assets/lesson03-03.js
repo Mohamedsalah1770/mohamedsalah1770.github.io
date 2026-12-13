@@ -1,3 +1,4 @@
+
     function v9Zoom(k) {
       var svg = document.getElementById('algo-svg');
       if (!svg) return;
@@ -7,3 +8,4 @@
       svg.dataset.z = z;
       svg.style.maxWidth = (760 * z) + 'px';
     }
+  
