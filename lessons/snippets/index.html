@@ -117,6 +117,37 @@ h1{font-size:30px;line-height:1.35;margin:13px 0 6px;color:#fff;font-weight:900;
 .eq i{font-style:normal;font-family:var(--mono);font-weight:700;color:var(--gold);margin:0 4px}
 .eq-cap{margin:10px 0 0;color:var(--mut);font-size:14px}
 
+/* ---------- صفوف المواضيع: نفس تدرّج صفحة الملاحظات ---------- */
+.topics{margin-top:16px}
+.topic{margin:0 0 12px;scroll-margin-top:calc(var(--tbh,0px) + 14px)}
+.topic > h2{position:sticky;top:var(--tbh,0px);z-index:4;margin:0}
+.acc{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:12px 15px;
+  border-radius:var(--r2);border:1px solid var(--bd2);background:#081120;color:var(--tx-hi);
+  font:inherit;font-size:16.5px;font-weight:900;text-align:start;cursor:pointer;
+  transition:color .15s ease,background .15s ease,border-color .15s ease}
+.acc::before{content:"";flex:0 0 auto;width:8px;height:8px;border-radius:999px;background:var(--acc);
+  box-shadow:0 0 0 3px rgba(34,211,238,.14)}
+.acc-t{flex:1 1 auto;min-width:0}
+.acc-t .en{font-size:.62em;vertical-align:.15em}
+.acc .n{flex:0 0 auto;font-family:var(--mono);font-size:11.5px;color:var(--mut2);direction:ltr;unicode-bidi:isolate;font-weight:600}
+.acc:hover{color:#fff;border-color:#33507a;background:#0b1727}
+.acc:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.acc[aria-expanded="true"]{border-color:rgba(34,211,238,.62);
+  background:#0a1b2b linear-gradient(180deg,rgba(34,211,238,.15),rgba(34,211,238,.05));
+  box-shadow:0 0 0 1px rgba(34,211,238,.16) inset,0 12px 26px -20px rgba(34,211,238,.9)}
+.acc[aria-expanded="true"] .n{color:#bdf3fb}
+.acc .cv{flex:0 0 auto;width:8px;height:8px;border-inline-start:2px solid currentColor;border-bottom:2px solid currentColor;
+  transform:rotate(-45deg);margin-top:-3px;transition:transform .18s ease}
+.acc[aria-expanded="true"] .cv{transform:rotate(135deg);margin-top:2px}
+.topic-b{margin-top:8px;padding-inline-start:13px;border-inline-start:2px solid rgba(34,211,238,.22)}
+.topic-b p{margin:12px 0 0;font-size:16.5px;line-height:1.95;color:var(--tx)}
+.topic-b > p:first-child{margin-top:0}
+.topic-b b{color:var(--tx-hi);font-weight:800}
+.topic-b .list{margin:10px 0 0}
+.topic-b .pair{margin-top:14px}
+.topic-b .eq{margin-top:14px}
+@media (max-width:600px){ .topic-b p{font-size:16px} .acc{font-size:16px} }
+
 footer.foot{margin:26px 2px 0;color:var(--mut2);font-size:12px;line-height:1.9}
 footer.foot b{color:var(--mut);font-weight:800}
 
@@ -159,84 +190,115 @@ footer.foot b{color:var(--mut);font-weight:800}
   </nav>
 
   <main class="panel">
-    <nav class="toc" aria-label="فهرس الصفحة">
-      <p class="toc-h">الفهرس</p>
-      <ol>
-        <li><a href="#temperament"><span class="n">1</span> المزاج</a></li>
-        <li><a href="#neuroticism"><span class="n">2</span> العصابية</a></li>
-        <li><a href="#interpersonal"><span class="n">3</span> الحساسية في التعامل</a></li>
-        <li><a href="#big-five"><span class="n">4</span> الخمسة الكبار</a></li>
-        <li><a href="#temperament-vs-personality"><span class="n">5</span> الفرق بين المزاج والشخصية</a></li>
-      </ol>
-    </nav>
-
-    <article class="card" id="temperament">
-      <h2>المزاج <span class="en">temperament</span></h2>
-      <p>الطبع اللي بتتولد بيه، مش معناه مبسوط أو <span class="nb">زعلان، معناه</span> طريقة رد فعلك <span class="nb">الأساسية: سرعة</span> إنك <span class="nb">تتضايق، شدة</span> <span class="nb">الضيق، وسرعة</span> رجوعك لطبيعتك.</p>
-      <p>تشيس وتوماس وصفوه بتسع صفات:</p>
-      <ul class="list">
-        <li>مستوى النشاط</li>
-        <li>الانتظام</li>
-        <li>تقبّل الجديد</li>
-        <li>التكيّف</li>
-        <li>حساسية الحواس</li>
-        <li>شدة الانفعال</li>
-        <li>المزاج العام</li>
-        <li>سهولة التشتت</li>
-        <li>المثابرة</li>
-      </ul>
-      <div class="pair">
-        <span class="pair-ar">الكف السلوكي</span>
-        <span class="en multi">behavioral inhibition</span>
+    <div class="topics">
+    <section class="topic" id="temperament" data-topic="temperament" aria-labelledby="h-temperament">
+      <h2 id="h-temperament">
+        <button class="acc" type="button" aria-expanded="false" aria-controls="b-temperament">
+          <span class="acc-t">المزاج <span class="en">temperament</span></span>
+          <span class="n"></span>
+          <span class="cv" aria-hidden="true"></span>
+        </button>
+      </h2>
+      <div class="topic-b" id="b-temperament" hidden>
+<p>الطبع اللي بتتولد بيه، مش معناه مبسوط أو <span class="nb">زعلان، معناه</span> طريقة رد فعلك <span class="nb">الأساسية: سرعة</span> إنك <span class="nb">تتضايق، شدة</span> <span class="nb">الضيق، وسرعة</span> رجوعك لطبيعتك.</p>
+  <p>تشيس وتوماس وصفوه بتسع صفات:</p>
+  <ul class="list">
+    <li>مستوى النشاط</li>
+    <li>الانتظام</li>
+    <li>تقبّل الجديد</li>
+    <li>التكيّف</li>
+    <li>حساسية الحواس</li>
+    <li>شدة الانفعال</li>
+    <li>المزاج العام</li>
+    <li>سهولة التشتت</li>
+    <li>المثابرة</li>
+  </ul>
+  <div class="pair">
+    <span class="pair-ar">الكف السلوكي</span>
+    <span class="en multi">behavioral inhibition</span>
+  </div>
+  <p>وكاجان وصفه: طفل حذر من الجديد من أول سنة.</p>
+  <p>ده بيولوجي ووراثته معتبرة.</p>
       </div>
-      <p>وكاجان وصفه: طفل حذر من الجديد من أول سنة.</p>
-      <p>ده بيولوجي ووراثته معتبرة.</p>
-    </article>
+    </section>
 
-    <article class="card" id="neuroticism">
-      <h2>العصابية <span class="en">neuroticism</span></h2>
-      <p>واحدة من الخمسة الكبار، مش <span class="nb">مرض. ميل</span> إنك تحس بانفعالات سلبية <span class="nb">أكتر: <span class="nb">قلق،</span></span><span class="nb"> <span class="nb">خوف،</span></span><span class="nb"> <span class="nb">غضب،</span></span><span class="nb"> حزن،</span> تقلب في <span class="nb">المزاج، وحساسية</span> للضغط.</p>
-      <p>وراثتها حوالي <span class="num">40–50%</span>، والباقي بيئة <span class="nb">وخبرات، وأهمها</span> العلاقات المبكرة.</p>
-    </article>
-
-    <article class="card" id="interpersonal">
-      <h2>الحساسية في التعامل <span class="en multi">interpersonal sensitivity</span></h2>
-      <p>بويز وباركر عملوا ليها مقياس <span class="en">IPSM</span> بخمس مكونات:</p>
-      <ul class="list">
-        <li>وعيك بردود فعل الناس عليك</li>
-        <li>حاجتك إن الناس تستحسنك</li>
-        <li>قلق الانفصال</li>
-        <li>الخجل والتردد</li>
-        <li>وضعف إحساسك بقيمتك من جوه</li>
-      </ul>
-      <p>مش صفة فطرية خالص، أقرب لنمط علائقي اتعلمته من الخبرات.</p>
-    </article>
-
-    <article class="card" id="big-five">
-      <h2>الخمسة الكبار <span class="en multi">Big Five</span></h2>
-      <p>مش أنواع، خمس أبعاد وكل واحد واقف على كل بعد في مكان:</p>
-      <ul class="list">
-        <li>الانفتاح <span class="en">openness</span></li>
-        <li>الاجتهاد <span class="en">conscientiousness</span></li>
-        <li>الانبساط <span class="en">extraversion</span></li>
-        <li>المقبولية <span class="en">agreeableness</span></li>
-        <li>العصابية <span class="en">neuroticism</span></li>
-      </ul>
-      <p>بتتقاس بمقاييس زي <span class="en">NEO-PI</span>.</p>
-    </article>
-
-    <article class="card" id="temperament-vs-personality">
-      <h2>الفرق بين المزاج والشخصية <span class="en multi">temperament vs personality</span></h2>
-      <div class="eq">
-        <span class="eq-k">الشخصية <i>=</i></span>
-        <span class="eq-t">المزاج</span>
-        <span class="eq-t"><i>+</i> التربية</span>
-        <span class="eq-t"><i>+</i> البيئة والثقافة</span>
-        <span class="eq-t"><i>+</i> الخبرات</span>
+    <section class="topic" id="neuroticism" data-topic="neuroticism" aria-labelledby="h-neuroticism">
+      <h2 id="h-neuroticism">
+        <button class="acc" type="button" aria-expanded="false" aria-controls="b-neuroticism">
+          <span class="acc-t">العصابية <span class="en">neuroticism</span></span>
+          <span class="n"></span>
+          <span class="cv" aria-hidden="true"></span>
+        </button>
+      </h2>
+      <div class="topic-b" id="b-neuroticism" hidden>
+<p>واحدة من الخمسة الكبار، مش <span class="nb">مرض. ميل</span> إنك تحس بانفعالات سلبية <span class="nb">أكتر: <span class="nb">قلق،</span></span><span class="nb"> <span class="nb">خوف،</span></span><span class="nb"> <span class="nb">غضب،</span></span><span class="nb"> حزن،</span> تقلب في <span class="nb">المزاج، وحساسية</span> للضغط.</p>
+  <p>وراثتها حوالي <span class="num">40–50%</span>، والباقي بيئة <span class="nb">وخبرات، وأهمها</span> العلاقات المبكرة.</p>
       </div>
-      <p class="eq-cap">كل ده على مدى سنين.</p>
-      <p>فالأدق إن مزاجك بدأ قبل التربية، والتربية هي اللي شكّلت اللي حصل في البداية دي.</p>
-    </article>
+    </section>
+
+    <section class="topic" id="interpersonal" data-topic="interpersonal" aria-labelledby="h-interpersonal">
+      <h2 id="h-interpersonal">
+        <button class="acc" type="button" aria-expanded="false" aria-controls="b-interpersonal">
+          <span class="acc-t">الحساسية في التعامل <span class="en multi">interpersonal sensitivity</span></span>
+          <span class="n"></span>
+          <span class="cv" aria-hidden="true"></span>
+        </button>
+      </h2>
+      <div class="topic-b" id="b-interpersonal" hidden>
+<p>بويز وباركر عملوا ليها مقياس <span class="en">IPSM</span> بخمس مكونات:</p>
+  <ul class="list">
+    <li>وعيك بردود فعل الناس عليك</li>
+    <li>حاجتك إن الناس تستحسنك</li>
+    <li>قلق الانفصال</li>
+    <li>الخجل والتردد</li>
+    <li>وضعف إحساسك بقيمتك من جوه</li>
+  </ul>
+  <p>مش صفة فطرية خالص، أقرب لنمط علائقي اتعلمته من الخبرات.</p>
+      </div>
+    </section>
+
+    <section class="topic" id="big-five" data-topic="big-five" aria-labelledby="h-big-five">
+      <h2 id="h-big-five">
+        <button class="acc" type="button" aria-expanded="false" aria-controls="b-big-five">
+          <span class="acc-t">الخمسة الكبار <span class="en multi">Big Five</span></span>
+          <span class="n"></span>
+          <span class="cv" aria-hidden="true"></span>
+        </button>
+      </h2>
+      <div class="topic-b" id="b-big-five" hidden>
+<p>مش أنواع، خمس أبعاد وكل واحد واقف على كل بعد في مكان:</p>
+  <ul class="list">
+    <li>الانفتاح <span class="en">openness</span></li>
+    <li>الاجتهاد <span class="en">conscientiousness</span></li>
+    <li>الانبساط <span class="en">extraversion</span></li>
+    <li>المقبولية <span class="en">agreeableness</span></li>
+    <li>العصابية <span class="en">neuroticism</span></li>
+  </ul>
+  <p>بتتقاس بمقاييس زي <span class="en">NEO-PI</span>.</p>
+      </div>
+    </section>
+
+    <section class="topic" id="temperament-vs-personality" data-topic="temperament-vs-personality" aria-labelledby="h-temperament-vs-personality">
+      <h2 id="h-temperament-vs-personality">
+        <button class="acc" type="button" aria-expanded="false" aria-controls="b-temperament-vs-personality">
+          <span class="acc-t">الفرق بين المزاج والشخصية <span class="en multi">temperament vs personality</span></span>
+          <span class="n"></span>
+          <span class="cv" aria-hidden="true"></span>
+        </button>
+      </h2>
+      <div class="topic-b" id="b-temperament-vs-personality" hidden>
+<div class="eq">
+    <span class="eq-k">الشخصية <i>=</i></span>
+    <span class="eq-t">المزاج</span>
+    <span class="eq-t"><i>+</i> التربية</span>
+    <span class="eq-t"><i>+</i> البيئة والثقافة</span>
+    <span class="eq-t"><i>+</i> الخبرات</span>
+  </div>
+  <p class="eq-cap">كل ده على مدى سنين.</p>
+  <p>فالأدق إن مزاجك بدأ قبل التربية، والتربية هي اللي شكّلت اللي حصل في البداية دي.</p>
+      </div>
+    </section>
+    </div>
   </main>
 
   <footer class="foot">
@@ -244,5 +306,37 @@ footer.foot b{color:var(--mut);font-weight:800}
   </footer>
 </div>
 
+<script>
+(function () {
+  var ar = function (n) { return String(n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; }); };
+  var bar = document.querySelector('.tabbar');
+  function setTbh() { if (bar) document.documentElement.style.setProperty('--tbh', bar.offsetHeight + 'px'); }
+  setTbh();
+  addEventListener('resize', setTbh);
+  var topics = [].slice.call(document.querySelectorAll('.topic'));
+  function bodyOf(sec) { return sec.querySelector('.topic-b'); }
+  function accOf(sec) { return sec.querySelector('.acc'); }
+  function setOpen(sec, open) {
+    var acc = accOf(sec), b = bodyOf(sec);
+    acc.setAttribute('aria-expanded', String(open));
+    b.hidden = !open;
+    if (open) setTbh();
+  }
+  topics.forEach(function (sec) {
+    var b = bodyOf(sec), n = sec.querySelector('.acc .n');
+    if (n) n.textContent = ar(b.querySelectorAll('p, li, .pair, .eq').length);
+    accOf(sec).addEventListener('click', function () {
+      setOpen(sec, accOf(sec).getAttribute('aria-expanded') !== 'true');
+    });
+  });
+  [].forEach.call(document.querySelectorAll('.toc a'), function (a) {
+    a.addEventListener('click', function () {
+      var id = (a.getAttribute('href') || '').replace('#', '');
+      var sec = document.querySelector('.topic[data-topic="' + id + '"]');
+      if (sec) setOpen(sec, true);
+    });
+  });
+})();
+</script>
 
 </body></html>
