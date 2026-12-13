@@ -1,3 +1,4 @@
+
 document.addEventListener('DOMContentLoaded',function(){
   document.querySelectorAll('.table-wrap table, table.mtx').forEach(function(t){
     var hs=[].map.call(t.querySelectorAll('thead th'),function(th){return th.textContent.trim();});
