@@ -149,6 +149,7 @@ h1{font-size:30px;line-height:1.35;margin:13px 0 6px;color:#fff;font-weight:900;
 .vid-row{margin:12px 0 0}
 .vid-row h3{margin:0}
 .vid-row .acc{min-height:48px}
+.topic-b > ol.steps{margin:12px 0 0}
 .ref-block{margin-top:26px}
 
 footer.foot{margin:30px 2px 0;color:var(--mut2);font-size:12px;line-height:1.9}
@@ -434,14 +435,16 @@ function bdiText(t){
 /* ===== تاب د. عصام الخواجة: فلتر مواضيع + عناوين مشتركة + بوكس لكل بند ===== */
 const THEMES = [{"id":"t1","h":"الحساسية مش مرض","items":[{"k":"V","n":1},{"k":"V","n":2},{"k":"V","n":3},{"k":"V","n":4},{"k":"V","n":5},{"k":"V","n":6},{"k":"V","n":7}]},{"id":"t2","h":"الحساسية عيب ولا ميزة؟","items":[{"k":"V","n":29},{"k":"V","n":30},{"k":"V","n":31}]},{"id":"t3","h":"الظروف مش حجة","items":[{"k":"V","n":16},{"k":"V","n":17},{"k":"V","n":18},{"k":"V","n":32},{"k":"V","n":33},{"k":"V","n":34},{"k":"V","n":35},{"k":"V","n":37}]},{"id":"t4","h":"الحياة غابة والقوة مش عنف","items":[{"k":"C","n":6},{"k":"C","n":9},{"k":"C","n":11},{"k":"C","n":13},{"k":"C","n":4},{"k":"V","n":26},{"k":"V","n":27},{"k":"V","n":28}]},{"id":"t5","h":"المراية على نفسك مش على الناس","items":[{"k":"V","n":19},{"k":"V","n":20},{"k":"V","n":21},{"k":"V","n":22},{"k":"V","n":23},{"k":"V","n":24},{"k":"V","n":25},{"k":"C","n":10}]},{"id":"t6","h":"شيل الناس من دماغك","items":[{"k":"V","n":8},{"k":"V","n":9},{"k":"V","n":10},{"k":"V","n":11},{"k":"V","n":12},{"k":"V","n":13},{"k":"V","n":36}]},{"id":"t7","h":"سامح نفسك وأهلك","items":[{"k":"V","n":14},{"k":"V","n":15},{"k":"C","n":2},{"k":"C","n":5}]},{"id":"t8","h":"بطل دلع واتحرك","items":[{"k":"C","n":1},{"k":"C","n":3},{"k":"C","n":7},{"k":"C","n":8},{"k":"C","n":12},{"k":"V","n":38},{"k":"V","n":39},{"k":"V","n":40}]}];
 const THEME_TOTAL = 53;
+/* الفيديوهات: كل فيديو ليه صف صغير تحت الموضوع، وممكن يبقى تحت الموضوع أكتر من فيديو */
+const VIDEOS = { main: VIDEO_QUOTES };
 
 let themeFilter = 'all';
 let filterOpen = false;
 
 function themeItem(it){
-  if (it.k === 'V') return { text: VIDEO_QUOTES.lines[it.n - 1], date: '', src: '', video: true };
+  if (it.k === 'V') return { text: VIDEO_QUOTES.lines[it.n - 1], date: '', src: '', vid: 'main' };
   const card = DATA.tabs.find(function (t) { return t.id === 'essam-el-khawaga'; }).items[it.n - 1];
-  return { text: card.text, date: card.date, src: card.src, img: card.img, imgAlt: card.imgAlt, video: false };
+  return { text: card.text, date: card.date, src: card.src, img: card.img, imgAlt: card.imgAlt, vid: null };
 }
 
 /* بوكس واحد للبند: نص زي ما هو، والتاريخ/المصدر بس للكروت القديمة اللي عندها تاريخ */
@@ -489,15 +492,35 @@ function setAcc(acc, body, open){
   if (body) body.hidden = !open;
 }
 
-/* صف الفيديو جوه كل موضوع: عنوانه عنوان الفيديو، وجواه سطر المصدر + بنود الموضوع */
-function videoRow(key, count, inner){
+/* صف صغير لكتلة محتواها من فيديو: عنوان الفيديو، وتحته سطر المصدر والوقت بخط أصغر، وتحته بوكساته.
+   مفيش صف فيديو خالص لو المحتوى مش من فيديو. */
+function videoRow(key, count, inner, vid){
+  const v = vid || VIDEO_QUOTES;
   return '<div class="vid-row">' +
-    '<h3>' + accBtn('vid-b-' + key, esc(VIDEO_QUOTES.title), count, false) + '</h3>' +
+    '<h3>' + accBtn('vid-b-' + key, esc(v.title), count, false) + '</h3>' +
     '<div class="vid-b" id="vid-b-' + key + '" hidden>' +
-      '<p class="attr">' + esc(VIDEO_QUOTES.source) + ' · <small>' + esc(VIDEO_QUOTES.when) + '</small></p>' +
+      '<p class="attr">' + esc(v.source) + ' · <small>' + esc(v.when) + '</small></p>' +
       inner +
     '</div>' +
   '</div>';
+}
+
+/* بنود الموضوع في ترتيب الـJSON، مقسومة كتل حسب مصدرها: كتلة من فيديو تاخد صف صغير،
+   وكتلة مش من فيديو بوكساتها تتحط على طول تحت الموضوع من غير أي صف. */
+function groupsHTML(t){
+  const groups = [];
+  let cur = null;
+  t.items.forEach(function (it) {
+    const g = themeItem(it);
+    const key = g.vid || '';
+    if (!cur || cur.key !== key) { cur = { key: key, vid: g.vid, items: [] }; groups.push(cur); }
+    cur.items.push(g);
+  });
+  return groups.map(function (g, i) {
+    const inner = '<ol class="steps">' + g.items.map(themeItemHTML).join('') + '</ol>';
+    if (!g.vid) return inner;
+    return videoRow(t.id + '-' + (i + 1), g.items.length, inner, VIDEOS[g.vid]);
+  }).join('');
 }
 
 function topicRow(key, labelHTML, count, extraTop, inner, fixed){
@@ -508,15 +531,15 @@ function topicRow(key, labelHTML, count, extraTop, inner, fixed){
   '</section>';
 }
 
-/* «عشر خطوات»: صف كبير، وتحته سطر المصدر باين، وجواه صف الفيديو والعشر خطوات */
+/* «عشر خطوات»: صف كبير، وتحته سطر المصدر باين، وجواه العشر خطوات مباشرة (مش من فيديو) */
 function stepsTopicHTML(){
   const inner = '<p class="attr">من ملاحظاتي — محفوظة بالنص زي ما كتبها ' + esc(STEPS.attr) + '</p>' +
     '<ol class="steps">' + STEPS.items.map(function (t) { return '<li><p>' + esc(t) + '</p></li>'; }).join('') + '</ol>';
   const top = '<p class="attr">المصدر: ' + esc(STEPS.attr) + ' · <small>' + esc(STEPS.source_date) + '</small></p>';
-  return topicRow('steps', esc(STEPS.title), STEPS.items.length, top, videoRow('steps', STEPS.items.length, inner), true);
+  return topicRow('steps', esc(STEPS.title), STEPS.items.length, top, inner, true);
 }
 
-/* «مفاهيم»: صف كبير، وجواه صف الفيديو والمجموعتين */
+/* «مفاهيم»: صف كبير، وجواه المجموعتين مباشرة (مش من فيديو) */
 function conceptsTopicHTML(){
   const d1 = DISTINCTION.items.map(function (it) {
     return '<li><p class="txt"><b>' + bdiText(it.label) + '</b> ' + bdiText(it.text) + '</p></li>';
@@ -527,7 +550,7 @@ function conceptsTopicHTML(){
     '<ol class="steps">' + d1 + '</ol>' +
     '<h4 class="concept-h">' + bdiText(STRESS_MODEL.title) + '</h4>' +
     '<ol class="steps">' + d2 + '</ol>';
-  return topicRow('concepts', 'مفاهيم', count, '', videoRow('concepts', count, inner), true);
+  return topicRow('concepts', 'مفاهيم', count, '', inner, true);
 }
 
 /* الفلتر: سطر واحد مقفول فيه الشريحة المختارة + زرار «المواضيع» يفتح الشبكة */
@@ -554,8 +577,7 @@ function filterHTML(){
 
 function khawagaHTML(){
   const topics = THEMES.map(function (t) {
-    const inner = '<ol class="steps">' + t.items.map(function (it) { return themeItemHTML(themeItem(it)); }).join('') + '</ol>';
-    return topicRow(t.id, esc(t.h), t.items.length, '', videoRow(t.id, t.items.length, inner), false);
+    return topicRow(t.id, esc(t.h), t.items.length, '', groupsHTML(t), false);
   }).join('');
   return filterHTML() + '<div class="topics">' + topics + stepsTopicHTML() + conceptsTopicHTML() + '</div>';
 }
@@ -620,7 +642,7 @@ function applyFilter(){
     const open = (match && themeFilter !== 'all');
     s.hidden = !match;
     setAcc(s.querySelector('.acc'), s.querySelector('.topic-b'), open);
-    setAcc(s.querySelector('.vid-row .acc'), s.querySelector('.vid-row .vid-b'), open);
+    s.querySelectorAll('.vid-row').forEach(function (vr) { setAcc(vr.querySelector('.acc'), vr.querySelector('.vid-b'), open); });
   });
   clampAll();
 }
