@@ -150,6 +150,18 @@ h1{font-size:30px;line-height:1.35;margin:13px 0 6px;color:#fff;font-weight:900;
 .vid-row h3{margin:0}
 .vid-row .acc{min-height:48px}
 .topic-b > ol.steps{margin:12px 0 0}
+/* ---------- تدرّج المستويات: التاب (١) ← صف الموضوع (٢) ← المحتوى (٣) ← صف الفيديو (٤) ---------- */
+.topic{margin:0 0 12px}
+.topic > h2{position:sticky;top:var(--tbh,0px);z-index:4;margin:0}
+.topic > h2 .acc{background:#081120;border-color:var(--bd2);box-shadow:0 1px 0 rgba(255,255,255,.03) inset}
+.topic > h2 .acc:hover{background:#0b1727;border-color:#33507a}
+.topic > h2 .acc[aria-expanded="true"]{border-color:rgba(34,211,238,.62);
+  background:#0a1b2b linear-gradient(180deg,rgba(34,211,238,.15),rgba(34,211,238,.05));
+  box-shadow:0 0 0 1px rgba(34,211,238,.16) inset,0 12px 26px -20px rgba(34,211,238,.9)}
+.topic-b{margin-top:8px;padding-inline-start:13px;border-inline-start:2px solid rgba(34,211,238,.22)}
+.topic-b > .vid-row{margin-top:14px;padding-inline-start:11px;border-inline-start:1px solid rgba(34,211,238,.14)}
+.vid-row .acc{min-height:46px;font-size:15px;background:#0a1524;border-color:var(--bd)}
+.vid-row .acc[aria-expanded="true"]{background:linear-gradient(180deg,rgba(34,211,238,.12),rgba(34,211,238,.04))}
 .ref-block{margin-top:26px}
 
 footer.foot{margin:30px 2px 0;color:var(--mut2);font-size:12px;line-height:1.9}
@@ -433,7 +445,7 @@ function bdiText(t){
 }
 
 /* ===== تاب د. عصام الخواجة: فلتر مواضيع + عناوين مشتركة + بوكس لكل بند ===== */
-const THEMES = [{"id":"t1","h":"الحساسية مش مرض","items":[{"k":"V","n":1},{"k":"V","n":2},{"k":"V","n":3},{"k":"V","n":4},{"k":"V","n":5},{"k":"V","n":6},{"k":"V","n":7}]},{"id":"t2","h":"الحساسية عيب ولا ميزة؟","items":[{"k":"V","n":29},{"k":"V","n":30},{"k":"V","n":31}]},{"id":"t3","h":"الظروف مش حجة","items":[{"k":"V","n":16},{"k":"V","n":17},{"k":"V","n":18},{"k":"V","n":32},{"k":"V","n":33},{"k":"V","n":34},{"k":"V","n":35},{"k":"V","n":37}]},{"id":"t4","h":"الحياة غابة والقوة مش عنف","items":[{"k":"C","n":6},{"k":"C","n":9},{"k":"C","n":11},{"k":"C","n":13},{"k":"C","n":4},{"k":"V","n":26},{"k":"V","n":27},{"k":"V","n":28}]},{"id":"t5","h":"المراية على نفسك مش على الناس","items":[{"k":"V","n":19},{"k":"V","n":20},{"k":"V","n":21},{"k":"V","n":22},{"k":"V","n":23},{"k":"V","n":24},{"k":"V","n":25},{"k":"C","n":10}]},{"id":"t6","h":"شيل الناس من دماغك","items":[{"k":"V","n":8},{"k":"V","n":9},{"k":"V","n":10},{"k":"V","n":11},{"k":"V","n":12},{"k":"V","n":13},{"k":"V","n":36}]},{"id":"t7","h":"سامح نفسك وأهلك","items":[{"k":"V","n":14},{"k":"V","n":15},{"k":"C","n":2},{"k":"C","n":5}]},{"id":"t8","h":"بطل دلع واتحرك","items":[{"k":"C","n":1},{"k":"C","n":3},{"k":"C","n":7},{"k":"C","n":8},{"k":"C","n":12},{"k":"V","n":38},{"k":"V","n":39},{"k":"V","n":40}]}];
+const THEMES = [{"id":"t1","h":"الحساسية النفسية","items":[{"k":"V","n":1},{"k":"V","n":2},{"k":"V","n":3},{"k":"V","n":4},{"k":"V","n":5},{"k":"V","n":6},{"k":"V","n":7},{"k":"V","n":29},{"k":"V","n":30},{"k":"V","n":31}]},{"id":"t3","h":"الظروف مش حجة","items":[{"k":"V","n":16},{"k":"V","n":17},{"k":"V","n":18},{"k":"V","n":32},{"k":"V","n":33},{"k":"V","n":34},{"k":"V","n":35},{"k":"V","n":37}]},{"id":"t4","h":"الحياة غابة والقوة مش عنف","items":[{"k":"C","n":6},{"k":"C","n":9},{"k":"C","n":11},{"k":"C","n":13},{"k":"C","n":4},{"k":"V","n":26},{"k":"V","n":27},{"k":"V","n":28}]},{"id":"t5","h":"المراية على نفسك مش على الناس","items":[{"k":"V","n":19},{"k":"V","n":20},{"k":"V","n":21},{"k":"V","n":22},{"k":"V","n":23},{"k":"V","n":24},{"k":"V","n":25},{"k":"C","n":10}]},{"id":"t6","h":"شيل الناس من دماغك","items":[{"k":"V","n":8},{"k":"V","n":9},{"k":"V","n":10},{"k":"V","n":11},{"k":"V","n":12},{"k":"V","n":13},{"k":"V","n":36}]},{"id":"t7","h":"سامح نفسك وأهلك","items":[{"k":"V","n":14},{"k":"V","n":15},{"k":"C","n":2},{"k":"C","n":5}]},{"id":"t8","h":"بطل دلع واتحرك","items":[{"k":"C","n":1},{"k":"C","n":3},{"k":"C","n":7},{"k":"C","n":8},{"k":"C","n":12},{"k":"V","n":38},{"k":"V","n":39},{"k":"V","n":40}]}];
 const THEME_TOTAL = 53;
 /* الفيديوهات: كل فيديو ليه صف صغير تحت الموضوع، وممكن يبقى تحت الموضوع أكتر من فيديو */
 const VIDEOS = { main: VIDEO_QUOTES };
@@ -619,7 +631,12 @@ function renderPanel() {
 }
 
 /* الجمل الطويلة: بتتقصّر لـ٧ سطور مع زرار «اقرأ الباقي» — عشان ما تحتلّش الصفحة */
+function setTabbarVar(){
+  const bar = document.querySelector('.tabbar');
+  if (bar) document.documentElement.style.setProperty('--tbh', bar.offsetHeight + 'px');
+}
 function clampAll() {
+  setTabbarVar();
   panelEl.querySelectorAll('.note').forEach(function (card) {
     if (card.closest('[data-no-clamp]')) { var b0 = card.querySelector('.more'); if (b0) b0.hidden = true; return; }
     const t = card.querySelector('.txt');
