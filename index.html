@@ -127,6 +127,34 @@ bdi{direction:ltr;unicode-bidi:isolate}
 .sub-pill:active{transform:translateY(1px)}
 .sub-pill:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .subpanel{margin:0}
+/* ---------- صفوف البنود: نفس تدرّج صفحة الملاحظات ---------- */
+.crows{display:flex;flex-direction:column;gap:10px}
+.crow.card{background:none;border:0;padding:0;box-shadow:none;border-radius:0}
+.crow.card:active{transform:none;box-shadow:none}
+.crow-h{margin:0;font-size:inherit;line-height:inherit}
+.crow .acc{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:12px 15px;
+  border-radius:12px;border:1px solid #2f4a6e;background:#0e1a2b;color:#fff;font:inherit;font-size:16px;
+  font-weight:800;text-align:start;cursor:pointer;transition:background .15s ease,border-color .15s ease}
+.crow .acc::before{content:"";flex:0 0 auto;width:8px;height:8px;border-radius:999px;background:var(--acc);
+  box-shadow:0 0 0 3px rgba(52,211,153,.14)}
+.crow .acc-t{flex:1 1 auto;min-width:0}
+.crow .acc-en{font-family:var(--mono);font-size:11.5px;color:var(--blue);font-weight:600;margin-inline-start:8px}
+.crow .acc .n{flex:0 0 auto;font-family:var(--mono);font-size:11.5px;color:#7f90a6;direction:ltr;unicode-bidi:isolate}
+.crow .acc:hover{background:#122136;border-color:#3a5a80}
+.crow .acc:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.crow .acc[aria-expanded="true"]{border-color:rgba(52,211,153,.55);
+  background:#0f2a24 linear-gradient(180deg,rgba(52,211,153,.14),rgba(52,211,153,.05))}
+.crow .acc[aria-expanded="true"] .n{color:#8ff0c9}
+.crow .cv{flex:0 0 auto;width:8px;height:8px;border-inline-start:2px solid currentColor;border-bottom:2px solid currentColor;
+  transform:rotate(-45deg);margin-top:-3px;transition:transform .18s ease}
+.crow .acc[aria-expanded="true"] .cv{transform:rotate(135deg);margin-top:2px}
+.crow-b{margin-top:8px;padding-inline-start:13px;border-inline-start:2px solid rgba(52,211,153,.25)}
+.crow-d{margin:0;color:var(--mut);font-size:14px;line-height:1.85}
+.crow-go{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;padding:9px 16px;border-radius:999px;
+  background:rgba(52,211,153,.14);border:1px solid rgba(52,211,153,.4);color:#8ff0c9;font-weight:800;
+  text-decoration:none;font-size:14px}
+.crow-go:hover{background:rgba(52,211,153,.2)}
+@media(max-width:520px){ .crow .acc{font-size:15px;min-height:50px} }
 /* ---------- شريط «دلوقتي» — آخر اللي بيحصل على الموقع، بيتحرك زي شريط البورصة ---------- */
 .live{position:sticky;top:0;z-index:60;will-change:transform;display:flex;align-items:stretch;width:100%;height:var(--live-height,38px);line-height:var(--live-height,38px);
   background:linear-gradient(180deg,#101d30,#0c1626);border-bottom:1px solid var(--bd);
@@ -270,15 +298,52 @@ bdi{direction:ltr;unicode-bidi:isolate}
     <h2 class="sec-h">حاجات تبع الشغل <span class="en">Work Stuff</span></h2>
     <p class="sec-sub">ملفات وقواعد الشغل: البنود اللي الموقع ماشي عليها، وقواعد الشغل، والنسخ الاحتياطي — مش مراجع خارجية. تقارير الفحص بقت تاب كبير لوحده فوق.</p>
     <div class="subs">
-      <button class="sub-pill is-on" type="button" data-sub="clauses" aria-selected="true">البنود <span class="n">٣</span></button>
+      <button class="sub-pill is-on" type="button" data-sub="clauses" aria-selected="true">البنود <span class="n">٤</span></button>
       <button class="sub-pill" type="button" data-sub="rules" aria-selected="false">قواعد الشغل</button>
       <button class="sub-pill" type="button" data-sub="backup" aria-selected="false">النسخ الاحتياطي <span class="n">١</span></button>
     </div>
     <div class="subpanel" data-sub="clauses" hidden>
-<div class="cards">
-<a class="card item" href="/links/clauses/" data-s="بنود الموقع بنود فحص الموقع Site Clauses ٥٢ بند ٦ مجموعات مراجع قواعد"><span class="card-top"><span class="pill pill-warn">مرجع</span></span><span class="card-h">بنود الموقع</span><span class="card-en"><bdi>Site Clauses</bdi></span><span class="chips"><span class="chip"><span class="num">٥٢</span> بند</span><span class="chip">فحص آلي</span><span class="chip">قبل النشر</span></span><span class="src">صفحة على الموقع</span></a>
-<a class="card item" href="https://drive.google.com/file/d/1KGAW5YeVgvnUxVqXKK5dQmsXB0uVpfh2/view?usp=drivesdk" target="_blank" rel="noopener" data-s="فايل بنود الموقع بنود فحص الموقع Site Checklist File ٥٢ بند المصدر: فولدر «0. البريف والبنود» · درايف  فحص آلي قبل النشر مراجعة أسبوعية"><span class="card-top"><span class="pill pill-warn">مرجع</span></span><span class="card-h">فايل بنود الموقع</span><span class="card-en"><bdi>Site Checklist File</bdi></span><span class="chips"><span class="chip"><span class="num">٥٢</span> بند</span><span class="chip">فحص آلي</span><span class="chip">قبل النشر</span></span><span class="src">المصدر: فولدر «0. البريف والبنود» · درايف</span></a>
-<a class="card item" href="https://drive.google.com/file/d/1xWrtAcaVj56Ji6ZCQEop-eKOQoFiW23-/view?usp=drivesdk" target="_blank" rel="noopener" data-s="بريف ملفات الدروس — البنود (محدَّث) Lesson Files Brief — 63 Clauses المصدر: فولدر «0. البريف والبنود» · درايف  ٦٣ بند النسق والعمق التابات قواعد التسليم"><span class="card-top"><span class="pill pill-warn">مرجع</span><span class="sz num">90141 B</span></span><span class="card-h">بريف ملفات الدروس — البنود (محدَّث)</span><span class="card-en"><bdi>Lesson Files Brief — 63 Clauses</bdi></span><span class="chips"><span class="chip"><span class="num">٦٣</span> بند</span><span class="chip">النسق والعمق</span><span class="chip">التابات</span><span class="chip">قواعد التسليم</span></span><span class="src">المصدر: فولدر «0. البريف والبنود» · درايف</span></a>
+<div class="crows">
+<div class="card item crow" data-s="بنود الموقع بنود فحص الموقع Site Clauses ٥٢ بند ٦ مجموعات مرجع قواعد فحص آلي">
+  <h3 class="crow-h"><button class="acc" type="button" aria-expanded="false" aria-controls="cl-b-site">
+    <span class="acc-t">بنود الموقع <bdi class="acc-en">Site Clauses</bdi></span>
+    <span class="n">٥٢</span><span class="cv" aria-hidden="true"></span>
+  </button></h3>
+  <div class="crow-b" id="cl-b-site" hidden>
+    <p class="crow-d">قايمة بنود فحص الموقع في ٦ مجموعات — الروابط والكروت، المحتوى، العرض، التنقل، الموثوقية، العملية. كل بند برقمه وحالته. الصفحة المنشورة على الموقع.</p>
+    <a class="crow-go" href="/links/clauses/">افتح الملف</a>
+  </div>
+</div>
+<div class="card item crow" data-s="بريف ملفات الدروس البنود Lesson Files Brief ١٥١ قسم النسق العمق التابات قواعد التسليم مرجع">
+  <h3 class="crow-h"><button class="acc" type="button" aria-expanded="false" aria-controls="cl-b-lesson-files">
+    <span class="acc-t">بريف ملفات الدروس — البنود <bdi class="acc-en">Lesson Files Brief</bdi></span>
+    <span class="n">١٥١</span><span class="cv" aria-hidden="true"></span>
+  </button></h3>
+  <div class="crow-b" id="cl-b-lesson-files" hidden>
+    <p class="crow-d">بريف ثابت لملفات دروس القلق: النسق العام والعمق والتدرّج، التابات وترتيبها، قواعد التسليم — ١٥١ قسم مرقّم في ١٦ باب. منشور كما هو من درايف.</p>
+    <a class="crow-go" href="/links/clauses/lesson-files/">افتح الملف</a>
+  </div>
+</div>
+<div class="card item crow" data-s="بنود الشروحات الصوتية Audio Clauses ٢٠ بند ريكوردات سيكشنات مرجع">
+  <h3 class="crow-h"><button class="acc" type="button" aria-expanded="false" aria-controls="cl-b-audio">
+    <span class="acc-t">بنود الشروحات الصوتية <bdi class="acc-en">Audio Clauses</bdi></span>
+    <span class="n">٢٠</span><span class="cv" aria-hidden="true"></span>
+  </button></h3>
+  <div class="crow-b" id="cl-b-audio" hidden>
+    <p class="crow-d">قواعد الشروحات الصوتية لملفات الدروس: ٢٠ بند مكتوب + ٤ خانات محجوزة، كل بند بسطر الفحص اللي بيثبت إنه اتنفذ. منشور كما هو من درايف.</p>
+    <a class="crow-go" href="/links/clauses/audio/">افتح الملف</a>
+  </div>
+</div>
+<div class="card item crow" data-s="بنود كتابة الملاحظات والاقتباسات Notes Clauses ٩ بنود ١٥٢ ١٦٠ مرجع">
+  <h3 class="crow-h"><button class="acc" type="button" aria-expanded="false" aria-controls="cl-b-notes-writing">
+    <span class="acc-t">بنود كتابة الملاحظات والاقتباسات <bdi class="acc-en">Notes Clauses</bdi></span>
+    <span class="n">٩</span><span class="cv" aria-hidden="true"></span>
+  </button></h3>
+  <div class="crow-b" id="cl-b-notes-writing" hidden>
+    <p class="crow-d">بنود كتابة الملاحظات والاقتباسات (١٥٢–١٦٠): العناوين المقفولة، صف الفيديو وسطر المصدر، البوكسات المرقّمة، والتسلسل البصري. منشور كما هو من درايف.</p>
+    <a class="crow-go" href="/links/clauses/notes-writing/">افتح الملف</a>
+  </div>
+</div>
 </div>
     </div>
     <div class="subpanel" data-sub="rules" hidden>
@@ -1080,5 +1145,18 @@ bdi{direction:ltr;unicode-bidi:isolate}
 </script>
 
 <script>(function(){if(!("serviceWorker" in navigator))return;addEventListener("load",function(){navigator.serviceWorker.register("/sw.js",{scope:"/"}).then(function(r){try{r.update();}catch(e){}}).catch(function(){});});})();</script>
+<script>
+(function(){
+  [].slice.call(document.querySelectorAll('.crow .acc')).forEach(function(a){
+    var b=document.getElementById(a.getAttribute('aria-controls'));
+    if(!b) return;
+    a.addEventListener('click',function(){
+      var open=a.getAttribute('aria-expanded')==='true';
+      a.setAttribute('aria-expanded',open?'false':'true');
+      b.hidden=open;
+    });
+  });
+})();
+</script>
 </body>
 </html>
