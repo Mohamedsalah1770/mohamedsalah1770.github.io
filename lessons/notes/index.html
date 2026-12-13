@@ -113,11 +113,25 @@ h1{font-size:30px;line-height:1.35;margin:13px 0 6px;color:#fff;font-weight:900;
 .chip[aria-pressed="true"] .n{color:#bdf3fb}
 .chip:active{transform:translateY(1px)}
 .themes{margin-top:4px}
-.theme-h{display:flex;align-items:center;gap:10px;margin:26px 0 10px;font-size:17.5px;line-height:1.5;
-  font-weight:900;color:var(--tx-hi)}
-.theme-h::before{content:"";flex:0 0 auto;width:8px;height:8px;border-radius:999px;background:var(--acc);
-  box-shadow:0 0 0 3px rgba(34,211,238,.14)}
+.theme-h{margin:10px 0 0}
 .theme:first-child .theme-h{margin-top:8px}
+.acc{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:12px 15px;
+  border-radius:var(--r2);border:1px solid var(--bd);background:#0b1626;color:var(--tx-hi);
+  font:inherit;font-size:16.5px;font-weight:900;text-align:start;cursor:pointer;
+  transition:color .15s ease,background .15s ease,border-color .15s ease}
+.acc::before{content:"";flex:0 0 auto;width:8px;height:8px;border-radius:999px;background:var(--acc);
+  box-shadow:0 0 0 3px rgba(34,211,238,.14)}
+.acc-t{flex:1 1 auto;min-width:0}
+.acc .n{font-family:var(--mono);font-size:11.5px;color:var(--mut2);direction:ltr;unicode-bidi:isolate;font-weight:600}
+.acc:hover{color:#fff;border-color:var(--bd2);background:#0f1e2e}
+.acc:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.acc[aria-expanded="true"]{border-color:rgba(34,211,238,.45);
+  background:linear-gradient(180deg,rgba(34,211,238,.14),rgba(34,211,238,.05))}
+.acc[aria-expanded="true"] .n{color:#bdf3fb}
+.acc .cv{flex:0 0 auto;width:8px;height:8px;border-inline-start:2px solid currentColor;border-bottom:2px solid currentColor;
+  transform:rotate(-45deg);margin-top:-3px;transition:transform .18s ease}
+.acc[aria-expanded="true"] .cv{transform:rotate(135deg);margin-top:2px}
+.theme-b{margin-top:10px}
 .ref-block{margin-top:26px}
 
 footer.foot{margin:30px 2px 0;color:var(--mut2);font-size:12px;line-height:1.9}
@@ -141,7 +155,7 @@ footer.foot code{font-family:var(--mono);font-size:11.5px;color:var(--mut);direc
 .steps li::before{content:counter(st);display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;
   border-radius:999px;background:var(--acc-soft);border:1px solid rgba(34,211,238,.3);color:var(--acc);
   font-family:var(--mono);font-size:13px;font-weight:700;direction:ltr}
-.steps li p{margin:0;font-size:16.5px;line-height:1.9;color:var(--tx-hi);overflow-wrap:anywhere}
+.steps li p{margin:0;font-size:16.5px;line-height:1.9;font-weight:400;color:var(--tx-hi);overflow-wrap:anywhere}
 @media (max-width:420px){
   h1{font-size:26px}
   .pill,.tab{max-width:100%}
@@ -424,6 +438,18 @@ function itemHTML(it, withMeta){
     '</article></li>';
 }
 
+/* بند الموضوع في نفس شكل قايمة «عشر خطوات»: رقم دايرة + النص، والتاريخ/المصدر للكروت القديمة بس */
+function themeItemHTML(it){
+  const lines = String(it.text).split('\n').map(function (ln) {
+    return '<span class="ln' + (/^[A-Za-z]/.test(ln.trim()) ? ' lat' : '') + '" dir="auto">' + esc(ln) + '</span>';
+  }).join('');
+  const meta = it.date
+    ? '<div class="meta"><time class="date" datetime="' + esc(it.date) + '"><small>' + fmtDate(it.date) + '</small></time>' +
+      (it.src ? '<span class="src">' + esc(it.src) + '</span>' : '') + '</div>'
+    : '';
+  return '<li><p class="txt">' + lines + '</p>' + meta + '</li>';
+}
+
 /* المراجع الثابتة: التمييز الثلاثي + موديل الضغط والاستعداد — مش بتتخفي مع الفلتر */
 function referenceHTML(){
   const gap = '<span class="ln" aria-hidden="true">&nbsp;</span>';
@@ -453,9 +479,18 @@ function khawagaHTML(){
   '</div>';
   const themes = THEMES.map(function (t) {
     const hidden = (themeFilter !== 'all' && themeFilter !== t.id);
+    const open = (themeFilter === t.id);
     return '<section class="theme" data-theme="' + t.id + '" aria-labelledby="theme-h-' + t.id + '"' + (hidden ? ' hidden' : '') + '>' +
-      '<h3 class="theme-h" id="theme-h-' + t.id + '">' + esc(t.h) + '</h3>' +
-      '<ul class="notes">' + t.items.map(function (it) { const o = themeItem(it); return itemHTML(o, !o.video); }).join('') + '</ul>' +
+      '<h3 class="theme-h" id="theme-h-' + t.id + '">' +
+        '<button class="acc" type="button" aria-expanded="' + open + '" aria-controls="theme-b-' + t.id + '">' +
+          '<span class="acc-t">' + esc(t.h) + '</span>' +
+          '<span class="n">' + ar(t.items.length) + '</span>' +
+          '<span class="cv" aria-hidden="true"></span>' +
+        '</button>' +
+      '</h3>' +
+      '<div class="theme-b" id="theme-b-' + t.id + '"' + (open ? '' : ' hidden') + '>' +
+        '<ol class="steps">' + t.items.map(function (it) { return themeItemHTML(themeItem(it)); }).join('') + '</ol>' +
+      '</div>' +
     '</section>';
   }).join('');
   return '<section class="steps-block" aria-labelledby="vq-h" data-no-clamp>' +
@@ -526,8 +561,22 @@ panelEl.addEventListener('click', function (e) {
       b.setAttribute('aria-pressed', String(b.getAttribute('data-theme') === themeFilter));
     });
     panelEl.querySelectorAll('.theme').forEach(function (s) {
-      s.hidden = (themeFilter !== 'all' && s.getAttribute('data-theme') !== themeFilter);
+      const show = (themeFilter === 'all' || s.getAttribute('data-theme') === themeFilter);
+      const open = (themeFilter !== 'all' && show);
+      s.hidden = !show;
+      const acc = s.querySelector('.acc'), body = s.querySelector('.theme-b');
+      if (acc) acc.setAttribute('aria-expanded', String(open));
+      if (body) body.hidden = !open;
     });
+    clampAll();
+    return;
+  }
+  const ac = e.target.closest('.acc');
+  if (ac) {
+    const open = ac.getAttribute('aria-expanded') === 'true';
+    ac.setAttribute('aria-expanded', String(!open));
+    const body = document.getElementById(ac.getAttribute('aria-controls'));
+    if (body) body.hidden = open;
     clampAll();
     return;
   }
