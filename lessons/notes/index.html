@@ -98,6 +98,27 @@ h1{font-size:30px;line-height:1.35;margin:13px 0 6px;color:#fff;font-weight:900;
 .src{font-size:12.5px;color:var(--mut2);font-weight:600}
 .src::before{content:"·";margin-inline-end:6px;color:var(--bd2)}
 .empty{margin:22px 2px;color:var(--mut);font-size:14px}
+/* ---------- فلتر مواضيع تاب د. عصام الخواجة ---------- */
+.chiprow{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 4px}
+.chip{position:relative;display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:7px 13px;
+  border-radius:var(--r2);border:1px solid var(--bd);background:#0b1626;color:var(--mut);
+  font:inherit;font-size:13px;font-weight:800;cursor:pointer;max-width:100%;
+  transition:color .15s ease,background .15s ease,border-color .15s ease}
+.chip .n{font-family:var(--mono);font-size:11px;color:var(--mut2);direction:ltr;unicode-bidi:isolate;font-weight:600}
+.chip:hover{color:#cfe0f2;border-color:var(--bd2)}
+.chip:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.chip[aria-pressed="true"]{color:#eafdff;border-color:rgba(34,211,238,.55);
+  background:linear-gradient(180deg,rgba(34,211,238,.20),rgba(34,211,238,.09));
+  box-shadow:0 0 0 1px rgba(34,211,238,.10) inset,0 8px 22px -14px rgba(34,211,238,.9)}
+.chip[aria-pressed="true"] .n{color:#bdf3fb}
+.chip:active{transform:translateY(1px)}
+.themes{margin-top:4px}
+.theme-h{display:flex;align-items:center;gap:10px;margin:26px 0 10px;font-size:17.5px;line-height:1.5;
+  font-weight:900;color:var(--tx-hi)}
+.theme-h::before{content:"";flex:0 0 auto;width:8px;height:8px;border-radius:999px;background:var(--acc);
+  box-shadow:0 0 0 3px rgba(34,211,238,.14)}
+.theme:first-child .theme-h{margin-top:8px}
+.ref-block{margin-top:26px}
 
 footer.foot{margin:30px 2px 0;color:var(--mut2);font-size:12px;line-height:1.9}
 footer.foot code{font-family:var(--mono);font-size:11.5px;color:var(--mut);direction:ltr;unicode-bidi:isolate}
@@ -371,34 +392,83 @@ function bdiText(t){
   }).join('');
 }
 
-/* بوكس واحد كبير: الاقتباسات مفصولة بخط، وبعدها التمييز الثلاثي، وبعدها موديل الضغط والاستعداد */
-function videoNotesHTML(){
-  var rule = 'border-top:1px solid rgba(34,211,238,.18);margin-top:12px;padding-top:12px';
-  var gap = '<span class="ln" aria-hidden="true">&nbsp;</span>';
-  return '<section class="steps-block" aria-labelledby="vq-h" data-no-clamp>' +
-    '<h2 id="vq-h">' + esc(VIDEO_QUOTES.title) + '</h2>' +
-    '<p class="attr">' + esc(VIDEO_QUOTES.source) + ' · <small>' + esc(VIDEO_QUOTES.when) + '</small></p>' +
-    '<ul class="notes"><li><article class="note">' +
-      '<span class="q" aria-hidden="true">&ldquo;</span>' +
-      '<div class="col"><div class="txt">' +
-        '<ul style="list-style:none;margin:0;padding:0">' +
-          VIDEO_QUOTES.lines.map(function(t,i){
-            return '<li' + (i ? ' style="' + rule + '"' : '') + '>' +
-                   '<span class="ln" dir="auto">' + esc(t) + '</span></li>';
-          }).join('') +
-        '</ul>' +
-        '<h3>' + bdiText(DISTINCTION.h) + '</h3>' +
-        DISTINCTION.items.map(function(it){
-          return '<span class="ln" dir="auto"><b>' + bdiText(it.label) + '</b> ' + bdiText(it.text) + '</span>' + gap;
-        }).join('') +
-        '<span class="ln" dir="auto">' + bdiText(DISTINCTION.close) + '</span>' +
-        '<h3>' + bdiText(STRESS_MODEL.title) + '</h3>' +
-        STRESS_MODEL.paras.map(function(t){
-          return '<span class="ln" dir="auto">' + bdiText(t) + '</span>' + gap;
-        }).join('') +
-      '</div></div>' +
-    '</article></li></ul>' +
+/* ===== تاب د. عصام الخواجة: فلتر مواضيع + عناوين مشتركة + بوكس لكل بند ===== */
+const THEMES = [{"id":"t1","h":"الحساسية مش مرض","items":[{"k":"V","n":1},{"k":"V","n":2},{"k":"V","n":3},{"k":"V","n":4},{"k":"V","n":5},{"k":"V","n":6},{"k":"V","n":7}]},{"id":"t2","h":"الحساسية عيب ولا ميزة؟","items":[{"k":"V","n":29},{"k":"V","n":30},{"k":"V","n":31}]},{"id":"t3","h":"الظروف مش حجة","items":[{"k":"V","n":16},{"k":"V","n":17},{"k":"V","n":18},{"k":"V","n":32},{"k":"V","n":33},{"k":"V","n":34},{"k":"V","n":35},{"k":"V","n":37}]},{"id":"t4","h":"الحياة غابة والقوة مش عنف","items":[{"k":"C","n":6},{"k":"C","n":9},{"k":"C","n":11},{"k":"C","n":13},{"k":"C","n":4},{"k":"V","n":26},{"k":"V","n":27},{"k":"V","n":28}]},{"id":"t5","h":"المراية على نفسك مش على الناس","items":[{"k":"V","n":19},{"k":"V","n":20},{"k":"V","n":21},{"k":"V","n":22},{"k":"V","n":23},{"k":"V","n":24},{"k":"V","n":25},{"k":"C","n":10}]},{"id":"t6","h":"شيل الناس من دماغك","items":[{"k":"V","n":8},{"k":"V","n":9},{"k":"V","n":10},{"k":"V","n":11},{"k":"V","n":12},{"k":"V","n":13},{"k":"V","n":36}]},{"id":"t7","h":"سامح نفسك وأهلك","items":[{"k":"V","n":14},{"k":"V","n":15},{"k":"C","n":2},{"k":"C","n":5}]},{"id":"t8","h":"بطل دلع واتحرك","items":[{"k":"C","n":1},{"k":"C","n":3},{"k":"C","n":7},{"k":"C","n":8},{"k":"C","n":12},{"k":"V","n":38},{"k":"V","n":39},{"k":"V","n":40}]}];
+const THEME_TOTAL = 53;
+
+let themeFilter = 'all';
+
+function themeItem(it){
+  if (it.k === 'V') return { text: VIDEO_QUOTES.lines[it.n - 1], date: '', src: '', video: true };
+  const card = DATA.tabs.find(function (t) { return t.id === 'essam-el-khawaga'; }).items[it.n - 1];
+  return { text: card.text, date: card.date, src: card.src, img: card.img, imgAlt: card.imgAlt, video: false };
+}
+
+/* بوكس واحد للبند: نص زي ما هو، والتاريخ/المصدر بس للكروت القديمة اللي عندها تاريخ */
+function itemHTML(it, withMeta){
+  const lines = String(it.text).split('\n').map(function (ln) {
+    return '<span class="ln' + (/^[A-Za-z]/.test(ln.trim()) ? ' lat' : '') + '" dir="auto">' + esc(ln) + '</span>';
+  }).join('');
+  const meta = withMeta
+    ? '<div class="meta"><time class="date" datetime="' + esc(it.date) + '"><small>' + fmtDate(it.date) + '</small></time>' +
+      (it.src ? '<span class="src">' + esc(it.src) + '</span>' : '') + '</div>'
+    : '';
+  return '<li><article class="note">' +
+    '<span class="q" aria-hidden="true">&ldquo;</span>' +
+    '<div class="col">' +
+      '<p class="txt">' + lines + '</p>' +
+      '<button class="more" type="button" aria-expanded="false" hidden>اقرأ الباقي <span class="cv" aria-hidden="true"></span></button>' +
+      (it.img ? '<img class="shot" src="' + esc(it.img) + '" alt="' + esc(it.imgAlt || '') + '" loading="lazy" decoding="async">' : '') +
+      meta +
+    '</div>' +
+    '</article></li>';
+}
+
+/* المراجع الثابتة: التمييز الثلاثي + موديل الضغط والاستعداد — مش بتتخفي مع الفلتر */
+function referenceHTML(){
+  const gap = '<span class="ln" aria-hidden="true">&nbsp;</span>';
+  return '<section class="steps-block ref-block" aria-labelledby="dist-h" data-no-clamp>' +
+    '<ul class="notes"><li><article class="note"><div class="col"><div class="txt">' +
+      '<h3 id="dist-h">' + bdiText(DISTINCTION.h) + '</h3>' +
+      DISTINCTION.items.map(function(it){
+        return '<span class="ln" dir="auto"><b>' + bdiText(it.label) + '</b> ' + bdiText(it.text) + '</span>' + gap;
+      }).join('') +
+      '<span class="ln" dir="auto">' + bdiText(DISTINCTION.close) + '</span>' +
+      '<h3 id="stress-h">' + bdiText(STRESS_MODEL.title) + '</h3>' +
+      STRESS_MODEL.paras.map(function(t){
+        return '<span class="ln" dir="auto">' + bdiText(t) + '</span>' + gap;
+      }).join('') +
+    '</div></div></article></li></ul>' +
   '</section>';
+}
+
+function khawagaHTML(){
+  const chips = '<div class="chiprow" role="group" aria-label="فلتر المواضيع">' +
+    '<button class="chip" type="button" data-theme="all" aria-pressed="' + (themeFilter === 'all') + '">' +
+      'كل المواضيع <span class="n">' + ar(THEME_TOTAL) + '</span></button>' +
+    THEMES.map(function (t) {
+      return '<button class="chip" type="button" data-theme="' + t.id + '" aria-pressed="' + (themeFilter === t.id) + '">' +
+        esc(t.h) + ' <span class="n">' + ar(t.items.length) + '</span></button>';
+    }).join('') +
+  '</div>';
+  const themes = THEMES.map(function (t) {
+    const hidden = (themeFilter !== 'all' && themeFilter !== t.id);
+    return '<section class="theme" data-theme="' + t.id + '" aria-labelledby="theme-h-' + t.id + '"' + (hidden ? ' hidden' : '') + '>' +
+      '<h3 class="theme-h" id="theme-h-' + t.id + '">' + esc(t.h) + '</h3>' +
+      '<ul class="notes">' + t.items.map(function (it) { const o = themeItem(it); return itemHTML(o, !o.video); }).join('') + '</ul>' +
+    '</section>';
+  }).join('');
+  return '<section class="steps-block" aria-labelledby="vq-h" data-no-clamp>' +
+      '<h2 id="vq-h">' + esc(VIDEO_QUOTES.title) + '</h2>' +
+      '<p class="attr">' + esc(VIDEO_QUOTES.source) + ' · <small>' + esc(VIDEO_QUOTES.when) + '</small></p>' +
+    '</section>' + chips +
+    '<div class="themes" id="themes">' + themes + '</div>' +
+    referenceHTML();
+}
+
+function tabCount(t) {
+  if (t.id === 'essam-el-khawaga') return THEMES.reduce(function (n, x) { return n + x.items.length; }, 0);
+  return tabItems(t).length;
 }
 
 function renderTabs() {
@@ -407,7 +477,7 @@ function renderTabs() {
     '<li role="presentation"><button class="tab" type="button" role="tab" id="tab-' + t.id + '"' +
     ' aria-controls="panel" data-tab="' + t.id + '" aria-selected="' + (t.id === cur.id) + '"' +
     ' tabindex="' + (t.id === cur.id ? '0' : '-1') + '">' + esc(t.label) +
-    ' <span class="n">' + ar(tabItems(t).length) + '</span></button></li>'
+    ' <span class="n">' + ar(tabCount(t)) + '</span></button></li>'
   ).join('') +
   /* تاب فرعي: صفحة مستقلة جنب الملاحظات، مش جوه محتوى الملاحظات */
   '<li role="presentation"><a class="tab" href="/lessons/snippets/">مقتطفات سايكتريه</a></li>';
@@ -416,25 +486,17 @@ function renderTabs() {
 function renderPanel() {
   const t = activeTab();
   const items = tabItems(t);
-  const steps = (t.id === 'essam-el-khawaga') ? stepsHTML() + videoNotesHTML() : '';
   panelEl.setAttribute('aria-labelledby', 'tab-' + t.id);
-  if (!items.length) {
-    panelEl.innerHTML = steps + '<p class="empty">مفيش حاجة هنا لسه.</p>';
+  if (t.id === 'essam-el-khawaga') {
+    themeFilter = 'all';
+    panelEl.innerHTML = stepsHTML() + khawagaHTML();
+  } else if (!items.length) {
+    panelEl.innerHTML = '<p class="empty">مفيش حاجة هنا لسه.</p>';
   } else {
-    panelEl.innerHTML = steps + '<ul class="notes">' + items.map((it) => {
-      const src = it.src ? '<span class="src">' + esc(it.src) + '</span>' : '';
-      return '<li><article class="note">' +
-        '<span class="q" aria-hidden="true">&ldquo;</span>' +
-        '<div class="col">' +
-          '<p class="txt">' + String(it.text).split('\n').map((ln) => '<span class="ln' + (/^[A-Za-z]/.test(ln.trim()) ? ' lat' : '') + '" dir="auto">' + esc(ln) + '</span>').join('') + '</p>' +
-          '<button class="more" type="button" aria-expanded="false" hidden>اقرأ الباقي <span class="cv" aria-hidden="true"></span></button>' +
-          (it.img ? '<img class="shot" src="' + esc(it.img) + '" alt="' + esc(it.imgAlt || '') + '" loading="lazy" decoding="async">' : '') +
-          '<div class="meta"><time class="date" datetime="' + esc(it.date) + '"><small>' + fmtDate(it.date) + '</small></time>' + src + '</div>' +
-        '</div>' +
-        '</article></li>';
-    }).join('') + '</ul>';
+    panelEl.innerHTML = '<ul class="notes">' + items.map((it) => itemHTML(it, true)).join('') + '</ul>';
   }
-  statsEl.innerHTML = '<span class="stat"><b>' + ar(items.length) + '</b> ' + unitFor(t, items.length) + '</span>' +
+  const n = tabCount(t);
+  statsEl.innerHTML = '<span class="stat"><b>' + ar(n) + '</b> ' + unitFor(t, n) + '</span>' +
     '<span class="stat">بيشتغل أوفلاين</span>';
   clampAll();
 }
@@ -457,6 +519,18 @@ function clampAll() {
 }
 
 panelEl.addEventListener('click', function (e) {
+  const ch = e.target.closest('.chip');
+  if (ch) {
+    themeFilter = ch.getAttribute('data-theme');
+    panelEl.querySelectorAll('.chip').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-theme') === themeFilter));
+    });
+    panelEl.querySelectorAll('.theme').forEach(function (s) {
+      s.hidden = (themeFilter !== 'all' && s.getAttribute('data-theme') !== themeFilter);
+    });
+    clampAll();
+    return;
+  }
   const b = e.target.closest('.more');
   if (!b) return;
   const t = b.parentElement.querySelector('.txt');
