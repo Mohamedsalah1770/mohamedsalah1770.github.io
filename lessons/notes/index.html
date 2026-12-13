@@ -135,6 +135,20 @@ h1{font-size:30px;line-height:1.35;margin:13px 0 6px;color:#fff;font-weight:900;
 .steps-block h2 .acc{font-size:19.5px;min-height:56px}
 .concept-h{margin:16px 0 10px;font-size:16px;line-height:1.6;font-weight:900;color:var(--tx-hi)}
 .concept-h:first-child{margin-top:2px}
+.filterbar{display:flex;align-items:center;gap:8px;margin:0 0 8px}
+.filterbar .sel{flex:1 1 auto;justify-content:space-between;min-width:0}
+.filterbar .sel .sel-lab{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.filterbar .fbtn{flex:0 0 auto}
+.chip .cv{flex:0 0 auto;width:8px;height:8px;border-inline-start:2px solid currentColor;border-bottom:2px solid currentColor;
+  transform:rotate(-45deg);margin-top:-3px;transition:transform .18s ease}
+.chip[aria-expanded="true"] .cv{transform:rotate(135deg);margin-top:2px}
+.fgrid{margin:0 0 14px}
+.topics{margin-top:14px}
+.topic{margin:0 0 10px}
+.topic h2{margin:0}
+.vid-row{margin:12px 0 0}
+.vid-row h3{margin:0}
+.vid-row .acc{min-height:48px}
 .ref-block{margin-top:26px}
 
 footer.foot{margin:30px 2px 0;color:var(--mut2);font-size:12px;line-height:1.9}
@@ -167,10 +181,10 @@ footer.foot code{font-family:var(--mono);font-size:11.5px;color:var(--mut);direc
 </style>
 </head>
 <body>
-<a id="home-back" href="/" aria-label="رجوع للصفحة الرئيسية" style="position:fixed;top:10px;inset-inline-start:12px;z-index:9999;display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:999px;background:#0d1727;color:#e8eff9;border:1px solid #24405f;font:600 14px/1.2 Cairo,system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.35)">→ رجوع للرئيسية</a>
 
 <div class="wrap">
   <header class="top">
+    <a id="home-back" href="/" aria-label="رجوع للصفحة الرئيسية" style="display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:999px;background:#0d1727;color:#e8eff9;border:1px solid #24405f;font:600 14px/1.2 Cairo,system-ui,sans-serif;text-decoration:none;margin:0 0 14px">→ رجوع للرئيسية</a>
     <span class="eyebrow"><span class="d"></span>ملاحظات · Notes</span>
     <h1>ملاحظات</h1>
     <p class="sub">جُمل وأفكار بتتسجّل هنا أول ما تيجي، بالتاريخ. أول تاب «اقتباسات»، والتابات التانية بتتضاف لما تحتاجها.</p>
@@ -422,6 +436,7 @@ const THEMES = [{"id":"t1","h":"الحساسية مش مرض","items":[{"k":"V",
 const THEME_TOTAL = 53;
 
 let themeFilter = 'all';
+let filterOpen = false;
 
 function themeItem(it){
   if (it.k === 'V') return { text: VIDEO_QUOTES.lines[it.n - 1], date: '', src: '', video: true };
@@ -461,72 +476,88 @@ function themeItemHTML(it){
   return '<li><p class="txt">' + lines + '</p>' + meta + '</li>';
 }
 
-/* «مفاهيم»: قسم منسدل واحد فيه الجزئين بتوعهم، بره الفلتر ومش بيتخفي معاه */
-function referenceHTML(){
-  const d1 = DISTINCTION.items.map(function(it){
-    return '<li><p class="txt"><b>' + bdiText(it.label) + '</b> ' + bdiText(it.text) + '</p></li>';
-  }).join('') + '<li><p class="txt">' + bdiText(DISTINCTION.close) + '</p></li>';
-  const d2 = STRESS_MODEL.paras.map(function(t){
-    return '<li><p class="txt">' + bdiText(t) + '</p></li>';
-  }).join('');
-  const count = DISTINCTION.items.length + 1 + STRESS_MODEL.paras.length;
-  return '<section class="steps-block ref-block" aria-labelledby="concepts-h">' +
-    '<h2 id="concepts-h">' +
-      '<button class="acc" type="button" aria-expanded="false" aria-controls="concepts-b">' +
-        '<span class="acc-t">مفاهيم</span>' +
-        '<span class="n">' + ar(count) + '</span>' +
-        '<span class="cv" aria-hidden="true"></span>' +
-      '</button>' +
-    '</h2>' +
-    '<div id="concepts-b" hidden>' +
-      '<h3 class="concept-h">' + bdiText(DISTINCTION.h) + '</h3>' +
-      '<ol class="steps">' + d1 + '</ol>' +
-      '<h3 class="concept-h">' + bdiText(STRESS_MODEL.title) + '</h3>' +
-      '<ol class="steps">' + d2 + '</ol>' +
+function accBtn(controls, titleHTML, count, open){
+  return '<button class="acc" type="button" aria-expanded="' + open + '" aria-controls="' + controls + '">' +
+    '<span class="acc-t">' + titleHTML + '</span>' +
+    '<span class="n">' + ar(count) + '</span>' +
+    '<span class="cv" aria-hidden="true"></span>' +
+  '</button>';
+}
+
+function setAcc(acc, body, open){
+  if (acc) acc.setAttribute('aria-expanded', String(open));
+  if (body) body.hidden = !open;
+}
+
+/* صف الفيديو جوه كل موضوع: عنوانه عنوان الفيديو، وجواه سطر المصدر + بنود الموضوع */
+function videoRow(key, count, inner){
+  return '<div class="vid-row">' +
+    '<h3>' + accBtn('vid-b-' + key, esc(VIDEO_QUOTES.title), count, false) + '</h3>' +
+    '<div class="vid-b" id="vid-b-' + key + '" hidden>' +
+      '<p class="attr">' + esc(VIDEO_QUOTES.source) + ' · <small>' + esc(VIDEO_QUOTES.when) + '</small></p>' +
+      inner +
     '</div>' +
+  '</div>';
+}
+
+function topicRow(key, labelHTML, count, extraTop, inner, fixed){
+  return '<section class="topic' + (fixed ? ' fixed' : '') + '" ' + (fixed ? 'data-topic' : 'data-theme') + '="' + key + '" aria-labelledby="topic-h-' + key + '">' +
+    '<h2 id="topic-h-' + key + '">' + accBtn('topic-b-' + key, labelHTML, count, false) + '</h2>' +
+    (extraTop || '') +
+    '<div class="topic-b" id="topic-b-' + key + '" hidden>' + inner + '</div>' +
   '</section>';
 }
 
-function khawagaHTML(){
-  const chips = '<div class="chiprow" role="group" aria-label="فلتر المواضيع">' +
-    '<button class="chip" type="button" data-theme="all" aria-pressed="' + (themeFilter === 'all') + '">' +
-      'كل المواضيع <span class="n">' + ar(THEME_TOTAL) + '</span></button>' +
+/* «عشر خطوات»: صف كبير، وتحته سطر المصدر باين، وجواه صف الفيديو والعشر خطوات */
+function stepsTopicHTML(){
+  const inner = '<p class="attr">من ملاحظاتي — محفوظة بالنص زي ما كتبها ' + esc(STEPS.attr) + '</p>' +
+    '<ol class="steps">' + STEPS.items.map(function (t) { return '<li><p>' + esc(t) + '</p></li>'; }).join('') + '</ol>';
+  const top = '<p class="attr">المصدر: ' + esc(STEPS.attr) + ' · <small>' + esc(STEPS.source_date) + '</small></p>';
+  return topicRow('steps', esc(STEPS.title), STEPS.items.length, top, videoRow('steps', STEPS.items.length, inner), true);
+}
+
+/* «مفاهيم»: صف كبير، وجواه صف الفيديو والمجموعتين */
+function conceptsTopicHTML(){
+  const d1 = DISTINCTION.items.map(function (it) {
+    return '<li><p class="txt"><b>' + bdiText(it.label) + '</b> ' + bdiText(it.text) + '</p></li>';
+  }).join('') + '<li><p class="txt">' + bdiText(DISTINCTION.close) + '</p></li>';
+  const d2 = STRESS_MODEL.paras.map(function (t) { return '<li><p class="txt">' + bdiText(t) + '</p></li>'; }).join('');
+  const count = DISTINCTION.items.length + 1 + STRESS_MODEL.paras.length;
+  const inner = '<h4 class="concept-h">' + bdiText(DISTINCTION.h) + '</h4>' +
+    '<ol class="steps">' + d1 + '</ol>' +
+    '<h4 class="concept-h">' + bdiText(STRESS_MODEL.title) + '</h4>' +
+    '<ol class="steps">' + d2 + '</ol>';
+  return topicRow('concepts', 'مفاهيم', count, '', videoRow('concepts', count, inner), true);
+}
+
+/* الفلتر: سطر واحد مقفول فيه الشريحة المختارة + زرار «المواضيع» يفتح الشبكة */
+function filterHTML(){
+  const sel = (themeFilter === 'all') ? null : THEMES.filter(function (t) { return t.id === themeFilter; })[0];
+  const label = sel ? esc(sel.h) : 'كل المواضيع';
+  const count = sel ? sel.items.length : THEME_TOTAL;
+  return '<div class="filterbar">' +
+    '<button class="chip sel" type="button" id="f-sel" aria-expanded="' + filterOpen + '" aria-controls="f-grid">' +
+      '<span class="sel-lab">' + label + '</span>' +
+      '<span class="n">' + ar(count) + '</span>' +
+      '<span class="cv" aria-hidden="true"></span>' +
+    '</button>' +
+    '<button class="chip fbtn" type="button" id="f-btn" aria-expanded="' + filterOpen + '" aria-controls="f-grid">المواضيع</button>' +
+  '</div>' +
+  '<div class="chiprow fgrid" id="f-grid"' + (filterOpen ? '' : ' hidden') + ' role="group" aria-label="فلتر المواضيع">' +
+    '<button class="chip" type="button" data-theme="all" aria-pressed="' + (themeFilter === 'all') + '">كل المواضيع <span class="n">' + ar(THEME_TOTAL) + '</span></button>' +
     THEMES.map(function (t) {
       return '<button class="chip" type="button" data-theme="' + t.id + '" aria-pressed="' + (themeFilter === t.id) + '">' +
         esc(t.h) + ' <span class="n">' + ar(t.items.length) + '</span></button>';
     }).join('') +
   '</div>';
-  const themes = THEMES.map(function (t) {
-    const hidden = (themeFilter !== 'all' && themeFilter !== t.id);
-    const open = (themeFilter === t.id);
-    return '<section class="theme" data-theme="' + t.id + '" aria-labelledby="theme-h-' + t.id + '"' + (hidden ? ' hidden' : '') + '>' +
-      '<h3 class="theme-h" id="theme-h-' + t.id + '">' +
-        '<button class="acc" type="button" aria-expanded="' + open + '" aria-controls="theme-b-' + t.id + '">' +
-          '<span class="acc-t">' + esc(t.h) + '</span>' +
-          '<span class="n">' + ar(t.items.length) + '</span>' +
-          '<span class="cv" aria-hidden="true"></span>' +
-        '</button>' +
-      '</h3>' +
-      '<div class="theme-b" id="theme-b-' + t.id + '"' + (open ? '' : ' hidden') + '>' +
-        '<ol class="steps">' + t.items.map(function (it) { return themeItemHTML(themeItem(it)); }).join('') + '</ol>' +
-      '</div>' +
-    '</section>';
+}
+
+function khawagaHTML(){
+  const topics = THEMES.map(function (t) {
+    const inner = '<ol class="steps">' + t.items.map(function (it) { return themeItemHTML(themeItem(it)); }).join('') + '</ol>';
+    return topicRow(t.id, esc(t.h), t.items.length, '', videoRow(t.id, t.items.length, inner), false);
   }).join('');
-  return '<section class="steps-block" aria-labelledby="vid-h">' +
-      '<h2 id="vid-h">' +
-        '<button class="acc" type="button" aria-expanded="false" aria-controls="vid-b">' +
-          '<span class="acc-t">' + esc(VIDEO_QUOTES.title) + '</span>' +
-          '<span class="n">' + ar(THEME_TOTAL) + '</span>' +
-          '<span class="cv" aria-hidden="true"></span>' +
-        '</button>' +
-      '</h2>' +
-      '<div id="vid-b" hidden>' +
-        '<p class="attr">' + esc(VIDEO_QUOTES.source) + ' · <small>' + esc(VIDEO_QUOTES.when) + '</small></p>' +
-        stepsHTML() + chips +
-        '<div class="themes" id="themes">' + themes + '</div>' +
-        referenceHTML() +
-      '</div>' +
-    '</section>';
+  return filterHTML() + '<div class="topics">' + topics + stepsTopicHTML() + conceptsTopicHTML() + '</div>';
 }
 
 function tabCount(t) {
@@ -552,6 +583,7 @@ function renderPanel() {
   panelEl.setAttribute('aria-labelledby', 'tab-' + t.id);
   if (t.id === 'essam-el-khawaga') {
     themeFilter = 'all';
+    filterOpen = false;
     panelEl.innerHTML = khawagaHTML();
   } else if (!items.length) {
     panelEl.innerHTML = '<p class="empty">مفيش حاجة هنا لسه.</p>';
@@ -581,22 +613,45 @@ function clampAll() {
   });
 }
 
+/* الفلتر بيأثر على مواضيع الاقتباسات بس: «عشر خطوات» و«مفاهيم» بره الفلتر */
+function applyFilter(){
+  panelEl.querySelectorAll('.topic[data-theme]').forEach(function (s) {
+    const match = (themeFilter === 'all' || s.getAttribute('data-theme') === themeFilter);
+    const open = (match && themeFilter !== 'all');
+    s.hidden = !match;
+    setAcc(s.querySelector('.acc'), s.querySelector('.topic-b'), open);
+    setAcc(s.querySelector('.vid-row .acc'), s.querySelector('.vid-row .vid-b'), open);
+  });
+  clampAll();
+}
+
 panelEl.addEventListener('click', function (e) {
-  const ch = e.target.closest('.chip');
+  const fb = e.target.closest('#f-btn, #f-sel');
+  if (fb) {
+    filterOpen = !filterOpen;
+    const grid = document.getElementById('f-grid');
+    if (grid) grid.hidden = !filterOpen;
+    ['f-sel', 'f-btn'].forEach(function (id) { const b = document.getElementById(id); if (b) b.setAttribute('aria-expanded', String(filterOpen)); });
+    return;
+  }
+  const ch = e.target.closest('.chip[data-theme]');
   if (ch) {
     themeFilter = ch.getAttribute('data-theme');
-    panelEl.querySelectorAll('.chip').forEach(function (b) {
+    filterOpen = false;
+    const grid = document.getElementById('f-grid');
+    if (grid) grid.hidden = true;
+    ['f-sel', 'f-btn'].forEach(function (id) { const b = document.getElementById(id); if (b) b.setAttribute('aria-expanded', 'false'); });
+    panelEl.querySelectorAll('.chip[data-theme]').forEach(function (b) {
       b.setAttribute('aria-pressed', String(b.getAttribute('data-theme') === themeFilter));
     });
-    panelEl.querySelectorAll('.theme').forEach(function (s) {
-      const show = (themeFilter === 'all' || s.getAttribute('data-theme') === themeFilter);
-      const open = (themeFilter !== 'all' && show);
-      s.hidden = !show;
-      const acc = s.querySelector('.acc'), body = s.querySelector('.theme-b');
-      if (acc) acc.setAttribute('aria-expanded', String(open));
-      if (body) body.hidden = !open;
-    });
-    clampAll();
+    const sel = document.getElementById('f-sel');
+    if (sel) {
+      const t = (themeFilter === 'all') ? null : THEMES.filter(function (x) { return x.id === themeFilter; })[0];
+      const lab = sel.querySelector('.sel-lab'), n = sel.querySelector('.n');
+      if (lab) lab.textContent = t ? t.h : 'كل المواضيع';
+      if (n) n.textContent = ar(t ? t.items.length : THEME_TOTAL);
+    }
+    applyFilter();
     return;
   }
   const ac = e.target.closest('.acc');
