@@ -1,3 +1,4 @@
+
 /* btx: big-table viewer for the lessons' tbx tables (shadow DOM, fit-to-screen, pinch, PNG, share) */
 (function(){
   if (window.__btx) return;
