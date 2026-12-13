@@ -1,3 +1,4 @@
+
 function unwrapFullBold(root) {
   if (!root || !root.querySelectorAll) return 0;
   var BLOCK = { P: 1, DIV: 1, LI: 1, TD: 1, BLOCKQUOTE: 1, SECTION: 1, ARTICLE: 1 };
