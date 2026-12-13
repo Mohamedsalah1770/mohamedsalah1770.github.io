@@ -488,7 +488,8 @@ function themeItemHTML(it){
     ? '<div class="meta"><time class="date" datetime="' + esc(it.date) + '"><small>' + fmtDate(it.date) + '</small></time>' +
       (it.src ? '<span class="src">' + esc(it.src) + '</span>' : '') + '</div>'
     : '';
-  return '<li><p class="txt">' + lines + '</p>' + meta + '</li>';
+  const img = it.img ? '<img class="shot" src="' + esc(it.img) + '" alt="' + esc(it.imgAlt || '') + '" loading="lazy" decoding="async">' : '';
+  return '<li><p class="txt">' + lines + '</p>' + img + meta + '</li>';
 }
 
 function accBtn(controls, titleHTML, count, open){
@@ -587,6 +588,29 @@ function filterHTML(){
   '</div>';
 }
 
+
+/* أي تاب تاني بيستخدم نفس الشكل: صفوف مواضيع مقفولة، والبنود بوكسات مرقّمة جواها.
+   التقسيم الافتراضي: مجموعة لكل مصدر (src)، ولو مفيش مصدر بيبقى اسم التاب هو العنوان. */
+function tabGroups(t){
+  const items = tabItems(t);
+  const groups = [], by = {};
+  items.forEach(function (it) {
+    const key = it.src || '';
+    if (!by[key]) { by[key] = { key: key, items: [] }; groups.push(by[key]); }
+    by[key].items.push(it);
+  });
+  return groups;
+}
+function genericTopicsHTML(t){
+  const groups = tabGroups(t);
+  if (!groups.length) return '<p class="empty">مفيش حاجة هنا لسه.</p>';
+  return '<div class="topics">' + groups.map(function (g, i) {
+    const title = g.key || t.label || 'بنود';
+    const inner = '<ol class="steps">' + g.items.map(function (it) { return themeItemHTML(it); }).join('') + '</ol>';
+    return topicRow(t.id + '-' + (i + 1), esc(title), g.items.length, '', inner, true);
+  }).join('') + '</div>';
+}
+
 function khawagaHTML(){
   const topics = THEMES.map(function (t) {
     return topicRow(t.id, esc(t.h), t.items.length, '', groupsHTML(t), false);
@@ -619,10 +643,8 @@ function renderPanel() {
     themeFilter = 'all';
     filterOpen = false;
     panelEl.innerHTML = khawagaHTML();
-  } else if (!items.length) {
-    panelEl.innerHTML = '<p class="empty">مفيش حاجة هنا لسه.</p>';
   } else {
-    panelEl.innerHTML = '<ul class="notes">' + items.map((it) => itemHTML(it, true)).join('') + '</ul>';
+    panelEl.innerHTML = genericTopicsHTML(t);
   }
   const n = tabCount(t);
   statsEl.innerHTML = '<span class="stat"><b>' + ar(n) + '</b> ' + unitFor(t, n) + '</span>' +
