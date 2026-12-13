@@ -1,0 +1,115 @@
+/* ===== l02 typography pass (style-12) =====
+   Fixes: centred card body text, English parentheticals breaking across lines,
+   clipped/overlapping micro-subtab strip, citation lines floating mid-line.
+   Rule set:
+   - Arabic or mixed line: RTL, starts at the right edge, each English phrase
+     kept as one unbroken LTR run.
+   - Purely English standalone line (source / citation): LTR block, starts left.
+*/
+
+/* 1) Term units must flow as inline text, not centred inline-blocks */
+.micro-body .term-unit,
+.subtab-content .term-unit,
+.callout .term-unit,
+.card .term-unit,
+.cheat-card .term-unit,
+.micro-card .term-unit,
+.tab-panel p > .term-unit,
+.tab-panel li > .term-unit {
+  display: inline !important;
+  text-align: inherit !important;
+  max-width: none !important;
+  vertical-align: baseline !important;
+}
+
+/* 2) Callout titles: one flowing RTL line, never flex fragments */
+.micro-body .callout-title,
+.subtab-content .callout-title,
+.callout .callout-title,
+.card .callout-title,
+.micro-card .callout-title {
+  display: block !important;
+  text-align: start !important;
+}
+
+/* 3) Card body text: always start-aligned (RTL right edge) */
+.micro-body,
+.micro-body p,
+.micro-body li,
+.micro-body ul,
+.micro-body ol,
+.subtab-content,
+.subtab-content p,
+.subtab-content li,
+.callout,
+.callout p,
+.callout li,
+.micro-card .card-title,
+.micro-card .card-subtitle {
+  text-align: start !important;
+}
+
+/* 4) English phrase inside an Arabic line: one unbroken LTR run */
+.en-ph {
+  direction: ltr;
+  unicode-bidi: isolate;
+  white-space: nowrap;
+  display: inline-block;
+  max-width: 100%;
+  text-align: left;
+}
+.en-ph.wrap {
+  white-space: normal;
+}
+
+/* 5) Purely English standalone lines (source / citation): LTR block, left edge */
+.en-block {
+  direction: ltr !important;
+  text-align: left !important;
+  unicode-bidi: isolate;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.micro-body small[dir="ltr"],
+.subtab-content small[dir="ltr"],
+.callout small[dir="ltr"],
+.micro-card small[dir="ltr"],
+.card small[dir="ltr"],
+small.en-block {
+  display: block !important;
+  margin: 6px 0 0;
+  line-height: 1.55;
+}
+
+/* 6) Micro-subtab strip: wrap cleanly inside the card, never clip or overlap */
+.micro-subtabs {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 6px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  overflow: visible !important;
+  padding: 12px 0 !important;
+}
+.micro-subtabs > .subtab-btn {
+  flex: 1 1 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+.micro-body {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  padding-inline: 14px !important;
+}
+.micro-card {
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+
+@media (min-width: 640px) {
+  .micro-subtabs > .subtab-btn { flex: 0 1 auto !important; }
+}
