@@ -1,3 +1,4 @@
+
 (function(){
 var T=[{"kind": "تجنب", "title": "أنماط التجنب الأربعة: الأساس العصبي والمصيدة والتصحيح", "short": "أنماط التجنب", "source": "من تاب مختبر التجنب في الدرس نفسه", "cols": ["النمط", "الأساس العصبي", "المصيدة الشائعة", "التصحيح"], "rows": [["التعلم التثبيطي", "CS←US خوف، ثم CS←لا US أمان (Craske & Barlow)", "قياس النجاح بهبوط القلق (Habituation)", "كسر التوقع وتنويع السياقات"], ["فرط الاستثارة الجلوتامية", "حلقة قشرة–جسم–مخطط (CSTC)", "تفسير التحسن الدوائي كدليل على حل المشكلة", "استبدل الدواء بمهارة تنظيم محددة"], ["قمع الأفكار وأثر الارتداد", "محاولة الكبح ترفع التواتر (White Bear)", "تعليم المريض «لا تفكر في الكارثة»", "استبدل القمع بالفك المعرفي"], ["سلوكيات الأمان", "سلوكيات خفية: طمأنة، فحص النبض", "اعتبارها غير مؤثرة لأن المريض لا يذكرها", "اجردها وازلها تدريجياً من التعرض"]]}, {"kind": "سلوك", "title": "السلوك المدفوع بالانفعال وعكسه", "short": "سلوك الانفعال EDB", "source": "من تاب مختبر التجنب في الدرس نفسه", "cols": ["الانفعال", "الميل السلوكي", "السلوك العكسي", "التعديل"], "rows": [["الخوف والهلع", "انكماش، هروب سريع، حمل مهدئ", "ابقَ 20 دقيقة بلا مهدئ", "UP Mod 5 + 7"], ["الحزن والاكتئاب", "تمدد في السرير، انعزال", "نشاط معاكس 10 دقائق + تواصل", "UP Mod 5"], ["الغضب والاندفاع", "صراخ، هجوم لفظي حاد", "سحب منظم 90 ثانية ثم جملة واحدة", "UP Mod 3 + 5"], ["القلق العام والاجترار", "فحص قهري، قياس النبض، تشتيت", "أوقف الفحص 24 ساعة", "UP Mod 4 + 7"]]}], i=0, fs=12;
 var chips=document.getElementById('tbx-chips'), host=document.getElementById('tbx-host');
@@ -64,4 +65,4 @@ function exportPNG(t){
  x.fillText('المصدر: '+t.source,W-PAD,H-PAD-srcH+18);
  c.toBlob(function(b){var url=URL.createObjectURL(b);var a=document.createElement('a');a.href=url;a.download=t.title+'.png';a.click();},'image/png');
  window.__pngSize=[c.width,c.height];}
-render();})();
+function __tbxBoot(){window.__tbxRender=render;try{render();}catch(e){}}if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",__tbxBoot);}else{setTimeout(__tbxBoot,0);}})();
