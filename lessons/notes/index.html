@@ -97,6 +97,8 @@ h1{font-size:30px;line-height:1.35;margin:13px 0 6px;color:#fff;font-weight:900;
 .date::before{content:"";width:5px;height:5px;border-radius:999px;background:rgba(34,211,238,.65)}
 .src{font-size:12.5px;color:var(--mut2);font-weight:600}
 .src::before{content:"·";margin-inline-end:6px;color:var(--bd2)}
+.srcbox{grid-column:1 / -1;margin:2px 0 0;font-size:11.5px;line-height:1.75;font-weight:600;color:var(--mut2);
+  padding-top:8px;border-top:1px solid rgba(42,61,92,.45)}
 .empty{margin:22px 2px;color:var(--mut);font-size:14px}
 /* ---------- فلتر مواضيع تاب د. عصام الخواجة ---------- */
 .chiprow{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 4px}
@@ -454,7 +456,8 @@ let themeFilter = 'all';
 let filterOpen = false;
 
 function themeItem(it){
-  if (it.k === 'V') return { text: VIDEO_QUOTES.lines[it.n - 1], date: '', src: '', vid: 'main' };
+  if (it.k === 'V') return { text: VIDEO_QUOTES.lines[it.n - 1], date: '', src: '', vid: 'main',
+    srcLine: 'المصدر: ' + VIDEO_QUOTES.title + ' · ' + VIDEO_QUOTES.when };
   const card = DATA.tabs.find(function (t) { return t.id === 'essam-el-khawaga'; }).items[it.n - 1];
   return { text: card.text, date: card.date, src: card.src, img: card.img, imgAlt: card.imgAlt, vid: null };
 }
@@ -487,7 +490,7 @@ function themeItemHTML(it){
   const meta = it.date
     ? '<div class="meta"><time class="date" datetime="' + esc(it.date) + '"><small>' + fmtDate(it.date) + '</small></time>' +
       (it.src ? '<span class="src">' + esc(it.src) + '</span>' : '') + '</div>'
-    : '';
+    : (it.srcLine ? '<p class="srcbox">' + esc(it.srcLine) + '</p>' : '');
   const img = it.img ? '<img class="shot" src="' + esc(it.img) + '" alt="' + esc(it.imgAlt || '') + '" loading="lazy" decoding="async">' : '';
   return '<li><p class="txt">' + lines + '</p>' + img + meta + '</li>';
 }
@@ -518,22 +521,10 @@ function videoRow(key, count, inner, vid){
   '</div>';
 }
 
-/* بنود الموضوع في ترتيب الـJSON، مقسومة كتل حسب مصدرها: كتلة من فيديو تاخد صف صغير،
-   وكتلة مش من فيديو بوكساتها تتحط على طول تحت الموضوع من غير أي صف. */
+/* بنود الموضوع في ترتيب الـJSON، كلها بوكسات على طول تحت الموضوع — مفيش أي مستوى صف فيديو.
+   مصدر كل بوكس ووقته بيتكتبوا في آخر البوكس نفسه. */
 function groupsHTML(t){
-  const groups = [];
-  let cur = null;
-  t.items.forEach(function (it) {
-    const g = themeItem(it);
-    const key = g.vid || '';
-    if (!cur || cur.key !== key) { cur = { key: key, vid: g.vid, items: [] }; groups.push(cur); }
-    cur.items.push(g);
-  });
-  return groups.map(function (g, i) {
-    const inner = '<ol class="steps">' + g.items.map(themeItemHTML).join('') + '</ol>';
-    if (!g.vid) return inner;
-    return videoRow(t.id + '-' + (i + 1), g.items.length, inner, VIDEOS[g.vid]);
-  }).join('');
+  return '<ol class="steps">' + t.items.map(function (it) { return themeItemHTML(themeItem(it)); }).join('') + '</ol>';
 }
 
 function topicRow(key, labelHTML, count, extraTop, inner, fixed){
