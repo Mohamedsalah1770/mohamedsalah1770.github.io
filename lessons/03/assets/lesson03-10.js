@@ -1,3 +1,4 @@
+
 function isolateLatinRuns(root) {
   if (!root) return;
   /* pass 0: قائمة لاتينية بين قوسين مربعين تفضل وحدة LTR واحدة، وإلا القوس بيتقلب في RTL */
