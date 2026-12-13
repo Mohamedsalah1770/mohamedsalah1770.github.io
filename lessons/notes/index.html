@@ -341,15 +341,14 @@ const VIDEO_QUOTES = {
 function videoQuotesHTML(){
   return '<section class="steps-block" aria-labelledby="vq-h" data-no-clamp>' +
     '<h2 id="vq-h">' + esc(VIDEO_QUOTES.title) + '</h2>' +
-    '<ul class="notes"><li><article class="note">' +
-      '<span class="q" aria-hidden="true">&ldquo;</span>' +
-      '<div class="col"><p class="txt">' +
-        VIDEO_QUOTES.lines.map(function(t){
-          return '<span class="ln" dir="auto">' + esc(t) + '</span>' +
-                 '<span class="ln" aria-hidden="true">&nbsp;</span>';
-        }).join('') +
-      '</p></div>' +
-    '</article></li></ul>' +
+    '<ul class="notes">' + VIDEO_QUOTES.lines.map(function(t){
+      return '<li><article class="note">' +
+        '<span class="q" aria-hidden="true">&ldquo;</span>' +
+        '<div class="col"><p class="txt">' +
+          '<span class="ln" dir="auto">' + esc(t) + '</span>' +
+        '</p></div>' +
+      '</article></li>';
+    }).join('') + '</ul>' +
   '</section>';
 }
 
