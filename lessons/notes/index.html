@@ -162,6 +162,8 @@ h1{font-size:30px;line-height:1.35;margin:13px 0 6px;color:#fff;font-weight:900;
 .topic > h2 .acc::before{background:var(--tacc);box-shadow:0 0 0 3px var(--taccs)}
 .topic > h2 .acc[aria-expanded="true"]{border-color:var(--taccs)}
 .topic > .topic-b{border-inline-start-color:var(--taccs)}
+.topic-b .steps li p.txt,.topic-b .steps li p{color:var(--ttx,var(--tx-hi))}
+.topic-b .steps li p.txt b,.topic-b .steps li p b{color:inherit}
 .topic > h2{position:sticky;top:var(--tbh,0px);z-index:4;margin:0}
 .topic > h2 .acc{background:#081120;border-color:var(--bd2);box-shadow:0 1px 0 rgba(255,255,255,.03) inset}
 .topic > h2 .acc:hover{background:#0b1727;border-color:#33507a}
@@ -501,8 +503,7 @@ function themeItemHTML(it){
     return '<span class="ln' + (/^[A-Za-z]/.test(ln.trim()) ? ' lat' : '') + '" dir="auto">' + esc(ln) + '</span>';
   }).join('');
   const meta = it.date
-    ? '<div class="meta"><time class="date" datetime="' + esc(it.date) + '"><small>' + fmtDate(it.date) + '</small></time>' +
-      (it.src ? '<span class="src">' + esc(it.src) + '</span>' : '') + '</div>'
+    ? '<p class="srcbox">ملاحظة — ' + esc(it.src || '') + ' · ' + esc(fmtDate(it.date)) + '</p>'
     : (it.srcLine ? '<p class="srcbox">' + esc(it.srcLine) + '</p>' : '');
   const img = it.img ? '<img class="shot" src="' + esc(it.img) + '" alt="' + esc(it.imgAlt || '') + '" loading="lazy" decoding="async">' : '';
   return '<li><p class="txt">' + lines + '</p>' + img + meta + '</li>';
@@ -540,25 +541,23 @@ function groupsHTML(t){
   return '<ol class="steps">' + t.items.map(function (it) { return themeItemHTML(themeItem(it)); }).join('') + '</ol>';
 }
 
-/* لون أكسنت لكل موضوع: النقطة، وحد الصف المفتوح، والخط الرأسي بتاع بوكساته — النص والخلفيات زي ما هم */
-const ACCENTS = [
-  ['#34d399', 'rgba(52,211,153,.24)'],
-  ['#5b9bd5', 'rgba(91,155,213,.26)'],
-  ['#a78bfa', 'rgba(167,139,250,.26)'],
-  ['#d9a441', 'rgba(217,164,65,.26)'],
-  ['#38bdf8', 'rgba(56,189,248,.24)'],
-  ['#d98ba8', 'rgba(217,139,168,.26)'],
-  ['#9ccc65', 'rgba(156,204,101,.24)'],
-  ['#e0824a', 'rgba(224,130,74,.26)'],
-  ['#8fa3bd', 'rgba(143,163,189,.24)'],
-  ['#b07cd6', 'rgba(176,124,214,.26)'],
-  ['#4fb3a5', 'rgba(79,179,165,.24)']
-];
+/* لون لكل موضوع بيوحي بمعناه: النقطة، وحد الصف المفتوح، والخط الرأسي، ولون نص بوكساته (درجة أفتح) */
+const ACCENTS = {
+  t1: ['#4ecb8d', 'rgba(78,203,141,.26)', '#a9e9c7'],
+  t3: ['#5b9bd5', 'rgba(91,155,213,.26)', '#aacdf0'],
+  t4: ['#c9773f', 'rgba(201,119,63,.26)', '#eab897'],
+  t5: ['#a78bfa', 'rgba(167,139,250,.26)', '#cdbafd'],
+  t6: ['#7f97b8', 'rgba(127,151,184,.26)', '#bccbe2'],
+  t7: ['#e08fa8', 'rgba(224,143,168,.26)', '#f5c2d2'],
+  t8: ['#ef8b3c', 'rgba(239,139,60,.26)', '#f9c48f'],
+  t9: ['#5f7d9c', 'rgba(95,125,156,.26)', '#adc0d3'],
+  steps: ['#d9a441', 'rgba(217,164,65,.26)', '#eecb8d'],
+  concepts: ['#35b9ad', 'rgba(53,185,173,.26)', '#99e2da']
+};
+const ACCENT_FALLBACK = ['#34d399', 'rgba(52,211,153,.24)', '#a9e9c7'];
 function accentStyle(key){
-  const order = THEMES.map(function (t) { return t.id; }).concat(['steps', 'concepts']);
-  let i = order.indexOf(key); if (i < 0) i = 0;
-  const a = ACCENTS[i % ACCENTS.length];
-  return ' style="--tacc:' + a[0] + ';--taccs:' + a[1] + '"';
+  const a = ACCENTS[key] || ACCENT_FALLBACK;
+  return ' style="--tacc:' + a[0] + ';--taccs:' + a[1] + ';--ttx:' + a[2] + '"';
 }
 function topicRow(key, labelHTML, count, extraTop, inner, fixed){
   return '<section class="topic' + (fixed ? ' fixed' : '') + '" ' + (fixed ? 'data-topic' : 'data-theme') + '="' + key + '"' + accentStyle(key) + ' aria-labelledby="topic-h-' + key + '">' +
@@ -570,18 +569,18 @@ function topicRow(key, labelHTML, count, extraTop, inner, fixed){
 
 /* «عشر خطوات»: صف كبير، وتحته سطر المصدر باين، وجواه العشر خطوات مباشرة (مش من فيديو) */
 function stepsTopicHTML(){
-  const inner = '<p class="attr">المصدر: ' + esc(STEPS.attr) + ' · <small>' + esc(STEPS.source_date) + '</small></p>' +
-    '<p class="attr">من ملاحظاتي — محفوظة بالنص زي ما كتبها ' + esc(STEPS.attr) + '</p>' +
-    '<ol class="steps">' + STEPS.items.map(function (t) { return '<li><p>' + esc(t) + '</p></li>'; }).join('') + '</ol>';
+  const src = '<p class="srcbox">ملاحظة — ' + esc(STEPS.attr) + ' · ' + esc(STEPS.source_date) + '</p>';
+  const inner = '<ol class="steps">' + STEPS.items.map(function (t) { return '<li><p class="txt">' + esc(t) + '</p>' + src + '</li>'; }).join('') + '</ol>';
   return topicRow('steps', esc(STEPS.title), STEPS.items.length, '', inner, true);
 }
 
 /* «مفاهيم»: صف كبير، وجواه المجموعتين مباشرة (مش من فيديو) */
 function conceptsTopicHTML(){
+  const csrc = '<p class="srcbox">ملاحظة — ملاحظاتي · ١٣ ديسمبر ٢٠٢٦</p>';
   const d1 = DISTINCTION.items.map(function (it) {
-    return '<li><p class="txt"><b>' + bdiText(it.label) + '</b> ' + bdiText(it.text) + '</p></li>';
-  }).join('') + '<li><p class="txt">' + bdiText(DISTINCTION.close) + '</p></li>';
-  const d2 = STRESS_MODEL.paras.map(function (t) { return '<li><p class="txt">' + bdiText(t) + '</p></li>'; }).join('');
+    return '<li><p class="txt"><b>' + bdiText(it.label) + '</b> ' + bdiText(it.text) + '</p>' + csrc + '</li>';
+  }).join('') + '<li><p class="txt">' + bdiText(DISTINCTION.close) + '</p>' + csrc + '</li>';
+  const d2 = STRESS_MODEL.paras.map(function (t) { return '<li><p class="txt">' + bdiText(t) + '</p>' + csrc + '</li>'; }).join('');
   const count = DISTINCTION.items.length + 1 + STRESS_MODEL.paras.length;
   const inner = '<h4 class="concept-h">' + bdiText(DISTINCTION.h) + '</h4>' +
     '<ol class="steps">' + d1 + '</ol>' +
