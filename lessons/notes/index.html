@@ -533,10 +533,10 @@ function topicRow(key, labelHTML, count, extraTop, inner, fixed){
 
 /* «عشر خطوات»: صف كبير، وتحته سطر المصدر باين، وجواه العشر خطوات مباشرة (مش من فيديو) */
 function stepsTopicHTML(){
-  const inner = '<p class="attr">من ملاحظاتي — محفوظة بالنص زي ما كتبها ' + esc(STEPS.attr) + '</p>' +
+  const inner = '<p class="attr">المصدر: ' + esc(STEPS.attr) + ' · <small>' + esc(STEPS.source_date) + '</small></p>' +
+    '<p class="attr">من ملاحظاتي — محفوظة بالنص زي ما كتبها ' + esc(STEPS.attr) + '</p>' +
     '<ol class="steps">' + STEPS.items.map(function (t) { return '<li><p>' + esc(t) + '</p></li>'; }).join('') + '</ol>';
-  const top = '<p class="attr">المصدر: ' + esc(STEPS.attr) + ' · <small>' + esc(STEPS.source_date) + '</small></p>';
-  return topicRow('steps', esc(STEPS.title), STEPS.items.length, top, inner, true);
+  return topicRow('steps', esc(STEPS.title), STEPS.items.length, '', inner, true);
 }
 
 /* «مفاهيم»: صف كبير، وجواه المجموعتين مباشرة (مش من فيديو) */
