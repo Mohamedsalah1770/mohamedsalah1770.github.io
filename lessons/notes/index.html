@@ -97,8 +97,11 @@ h1{font-size:30px;line-height:1.35;margin:13px 0 6px;color:#fff;font-weight:900;
 .date::before{content:"";width:5px;height:5px;border-radius:999px;background:rgba(34,211,238,.65)}
 .src{font-size:12.5px;color:var(--mut2);font-weight:600}
 .src::before{content:"·";margin-inline-end:6px;color:var(--bd2)}
-.srcbox{grid-column:1 / -1;margin:2px 0 0;font-size:11.5px;line-height:1.75;font-weight:600;color:var(--mut2);
-  padding-top:8px;border-top:1px solid rgba(42,61,92,.45)}
+.steps li p.srcbox,.srcbox{grid-column:1 / -1;margin:3px 0 0;font-size:11px;line-height:1.8;font-weight:400;
+  color:rgba(232,239,249,.58);padding-top:8px;border-top:1px solid rgba(42,61,92,.35)}
+/* نفس شكل سطر المصدر للكروت القديمة جوه مواضيع تاب د. عصام */
+.topic-b .meta .date,.topic-b .meta .src{font-size:11px;font-weight:400;color:rgba(232,239,249,.58)}
+.topic-b .meta{border-top:1px solid rgba(42,61,92,.35);padding-top:8px}
 .empty{margin:22px 2px;color:var(--mut);font-size:14px}
 /* ---------- فلتر مواضيع تاب د. عصام الخواجة ---------- */
 .chiprow{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 4px}
@@ -153,11 +156,14 @@ h1{font-size:30px;line-height:1.35;margin:13px 0 6px;color:#fff;font-weight:900;
 .vid-row .acc{min-height:48px}
 .topic-b > ol.steps{margin:12px 0 0}
 /* ---------- تدرّج المستويات: التاب (١) ← صف الموضوع (٢) ← المحتوى (٣) ← صف الفيديو (٤) ---------- */
-.topic{margin:0 0 12px}
+.topic{margin:0 0 12px;--tacc:#34d399;--taccs:rgba(52,211,153,.22)}
+.topic > h2 .acc::before{background:var(--tacc);box-shadow:0 0 0 3px var(--taccs)}
+.topic > h2 .acc[aria-expanded="true"]{border-color:var(--taccs)}
+.topic > .topic-b{border-inline-start-color:var(--taccs)}
 .topic > h2{position:sticky;top:var(--tbh,0px);z-index:4;margin:0}
 .topic > h2 .acc{background:#081120;border-color:var(--bd2);box-shadow:0 1px 0 rgba(255,255,255,.03) inset}
 .topic > h2 .acc:hover{background:#0b1727;border-color:#33507a}
-.topic > h2 .acc[aria-expanded="true"]{border-color:rgba(34,211,238,.62);
+.topic > h2 .acc[aria-expanded="true"]{border-color:var(--taccs);
   background:#0a1b2b linear-gradient(180deg,rgba(34,211,238,.15),rgba(34,211,238,.05));
   box-shadow:0 0 0 1px rgba(34,211,238,.16) inset,0 12px 26px -20px rgba(34,211,238,.9)}
 .topic-b{margin-top:8px;padding-inline-start:13px;border-inline-start:2px solid rgba(34,211,238,.22)}
@@ -527,8 +533,26 @@ function groupsHTML(t){
   return '<ol class="steps">' + t.items.map(function (it) { return themeItemHTML(themeItem(it)); }).join('') + '</ol>';
 }
 
+/* لون أكسنت لكل موضوع: النقطة، وحد الصف المفتوح، والخط الرأسي بتاع بوكساته — النص والخلفيات زي ما هم */
+const ACCENTS = [
+  ['#34d399', 'rgba(52,211,153,.24)'],
+  ['#5b9bd5', 'rgba(91,155,213,.26)'],
+  ['#a78bfa', 'rgba(167,139,250,.26)'],
+  ['#d9a441', 'rgba(217,164,65,.26)'],
+  ['#38bdf8', 'rgba(56,189,248,.24)'],
+  ['#d98ba8', 'rgba(217,139,168,.26)'],
+  ['#9ccc65', 'rgba(156,204,101,.24)'],
+  ['#e0824a', 'rgba(224,130,74,.26)'],
+  ['#8fa3bd', 'rgba(143,163,189,.24)']
+];
+function accentStyle(key){
+  const order = THEMES.map(function (t) { return t.id; }).concat(['steps', 'concepts']);
+  let i = order.indexOf(key); if (i < 0) i = 0;
+  const a = ACCENTS[i % ACCENTS.length];
+  return ' style="--tacc:' + a[0] + ';--taccs:' + a[1] + '"';
+}
 function topicRow(key, labelHTML, count, extraTop, inner, fixed){
-  return '<section class="topic' + (fixed ? ' fixed' : '') + '" ' + (fixed ? 'data-topic' : 'data-theme') + '="' + key + '" aria-labelledby="topic-h-' + key + '">' +
+  return '<section class="topic' + (fixed ? ' fixed' : '') + '" ' + (fixed ? 'data-topic' : 'data-theme') + '="' + key + '"' + accentStyle(key) + ' aria-labelledby="topic-h-' + key + '">' +
     '<h2 id="topic-h-' + key + '">' + accBtn('topic-b-' + key, labelHTML, count, false) + '</h2>' +
     (extraTop || '') +
     '<div class="topic-b" id="topic-b-' + key + '" hidden>' + inner + '</div>' +
