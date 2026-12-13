@@ -132,6 +132,7 @@ h1{font-size:30px;line-height:1.35;margin:13px 0 6px;color:#fff;font-weight:900;
   transform:rotate(-45deg);margin-top:-3px;transition:transform .18s ease}
 .acc[aria-expanded="true"] .cv{transform:rotate(135deg);margin-top:2px}
 .theme-b{margin-top:10px}
+.steps-block h2 .acc{font-size:19.5px;min-height:56px}
 .ref-block{margin-top:26px}
 
 footer.foot{margin:30px 2px 0;color:var(--mut2);font-size:12px;line-height:1.9}
@@ -319,10 +320,18 @@ function activeTab() {
 const STEPS = {"source_date": "٥ ديسمبر ٢٠٢٦", "title": "عشر خطوات لتغيير النفس للأفضل", "attr": "د. عصام الخواجة", "items": ["اقبل نفسك كما هي بكل أخطائها ونقائصها وعيوبها وتأكد أن الكثيرين أسوأ منك.", "تحمل مسؤولياتك كاملة وتوقف عن لوم الآخرين تماماً.", "الغضب والمرارة والحقد والغل والكره لابد أن تخرجها من قاموس مشاعرك.", "الحظ والبخت والنحس والنصيب الأسود لابد أن تمسحها من قاموس أفكارك أيضاً.", "ابدأ في الاعتراف بأخطائك بينك وبين نفسك واسخر من نفسك علي عيوبك ونقائصك ولاتنس أن تبتسم وأنت تفعل ذلك.", "لاتنتظر من أحد شيئاً ولا حتى كلمة اعتذار ممن أخطأوا في حقك (شيل من دماغك الموضوع ده خالص!).", "ذكر نفسك كل صباح أن غداً ربما يكون أفضل لأنك قادر على أن تجعله أفضل.", "اجعل سلوكك يسبق دوافعك (يعني ماتستناش لما يجيلك مزاج)", "اعلم أن التغيير يحتاج وقتاً طويلاً وليس شيئاً لحظياً وسيصاحبه عثرات وارتدادات كثيرة فقم واقفاً بعد كل عثرة وأعد المحاولة.", "لاتنس أن تحب نفسك وتقبلها أكثر مع إدراكك لنقائصك وأن تستمتع بمعاناة التغيير وآلامه فهي كآلام المخاض تماماً وستأتيك في النهاية بحياة جديدة."]};
 function stepsHTML(){
   return '<section class="steps-block" aria-labelledby="steps-h">' +
-    '<h2 id="steps-h">' + esc(STEPS.title) + '</h2>' +
+    '<h2 id="steps-h">' +
+      '<button class="acc" type="button" aria-expanded="false" aria-controls="steps-b">' +
+        '<span class="acc-t">' + esc(STEPS.title) + '</span>' +
+        '<span class="n">' + ar(STEPS.items.length) + '</span>' +
+        '<span class="cv" aria-hidden="true"></span>' +
+      '</button>' +
+    '</h2>' +
     '<p class="attr">المصدر: ' + esc(STEPS.attr) + ' · <small>' + esc(STEPS.source_date) + '</small></p>' +
-    '<p class="attr">من ملاحظاتي — محفوظة بالنص زي ما كتبها ' + esc(STEPS.attr) + '</p>' +
-    '<ol class="steps">' + STEPS.items.map(function(t){return '<li><p>' + esc(t) + '</p></li>';}).join('') + '</ol>' +
+    '<div id="steps-b" hidden>' +
+      '<p class="attr">من ملاحظاتي — محفوظة بالنص زي ما كتبها ' + esc(STEPS.attr) + '</p>' +
+      '<ol class="steps">' + STEPS.items.map(function(t){return '<li><p>' + esc(t) + '</p></li>';}).join('') + '</ol>' +
+    '</div>' +
   '</section>';
 }
 
