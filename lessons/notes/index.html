@@ -512,12 +512,21 @@ function khawagaHTML(){
       '</div>' +
     '</section>';
   }).join('');
-  return '<section class="steps-block" aria-labelledby="vq-h" data-no-clamp>' +
-      '<h2 id="vq-h">' + esc(VIDEO_QUOTES.title) + '</h2>' +
-      '<p class="attr">' + esc(VIDEO_QUOTES.source) + ' · <small>' + esc(VIDEO_QUOTES.when) + '</small></p>' +
-    '</section>' + chips +
-    '<div class="themes" id="themes">' + themes + '</div>' +
-    referenceHTML();
+  return '<section class="steps-block" aria-labelledby="vid-h">' +
+      '<h2 id="vid-h">' +
+        '<button class="acc" type="button" aria-expanded="false" aria-controls="vid-b">' +
+          '<span class="acc-t">' + esc(VIDEO_QUOTES.title) + '</span>' +
+          '<span class="n">' + ar(THEME_TOTAL) + '</span>' +
+          '<span class="cv" aria-hidden="true"></span>' +
+        '</button>' +
+      '</h2>' +
+      '<div id="vid-b" hidden>' +
+        '<p class="attr">' + esc(VIDEO_QUOTES.source) + ' · <small>' + esc(VIDEO_QUOTES.when) + '</small></p>' +
+        stepsHTML() + chips +
+        '<div class="themes" id="themes">' + themes + '</div>' +
+        referenceHTML() +
+      '</div>' +
+    '</section>';
 }
 
 function tabCount(t) {
@@ -543,7 +552,7 @@ function renderPanel() {
   panelEl.setAttribute('aria-labelledby', 'tab-' + t.id);
   if (t.id === 'essam-el-khawaga') {
     themeFilter = 'all';
-    panelEl.innerHTML = stepsHTML() + khawagaHTML();
+    panelEl.innerHTML = khawagaHTML();
   } else if (!items.length) {
     panelEl.innerHTML = '<p class="empty">مفيش حاجة هنا لسه.</p>';
   } else {
