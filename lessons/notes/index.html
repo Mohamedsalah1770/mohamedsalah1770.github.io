@@ -133,6 +133,8 @@ h1{font-size:30px;line-height:1.35;margin:13px 0 6px;color:#fff;font-weight:900;
 .acc[aria-expanded="true"] .cv{transform:rotate(135deg);margin-top:2px}
 .theme-b{margin-top:10px}
 .steps-block h2 .acc{font-size:19.5px;min-height:56px}
+.concept-h{margin:16px 0 10px;font-size:16px;line-height:1.6;font-weight:900;color:var(--tx-hi)}
+.concept-h:first-child{margin-top:2px}
 .ref-block{margin-top:26px}
 
 footer.foot{margin:30px 2px 0;color:var(--mut2);font-size:12px;line-height:1.9}
@@ -459,21 +461,29 @@ function themeItemHTML(it){
   return '<li><p class="txt">' + lines + '</p>' + meta + '</li>';
 }
 
-/* المراجع الثابتة: التمييز الثلاثي + موديل الضغط والاستعداد — مش بتتخفي مع الفلتر */
+/* «مفاهيم»: قسم منسدل واحد فيه الجزئين بتوعهم، بره الفلتر ومش بيتخفي معاه */
 function referenceHTML(){
-  const gap = '<span class="ln" aria-hidden="true">&nbsp;</span>';
-  return '<section class="steps-block ref-block" aria-labelledby="dist-h" data-no-clamp>' +
-    '<ul class="notes"><li><article class="note"><div class="col"><div class="txt">' +
-      '<h3 id="dist-h">' + bdiText(DISTINCTION.h) + '</h3>' +
-      DISTINCTION.items.map(function(it){
-        return '<span class="ln" dir="auto"><b>' + bdiText(it.label) + '</b> ' + bdiText(it.text) + '</span>' + gap;
-      }).join('') +
-      '<span class="ln" dir="auto">' + bdiText(DISTINCTION.close) + '</span>' +
-      '<h3 id="stress-h">' + bdiText(STRESS_MODEL.title) + '</h3>' +
-      STRESS_MODEL.paras.map(function(t){
-        return '<span class="ln" dir="auto">' + bdiText(t) + '</span>' + gap;
-      }).join('') +
-    '</div></div></article></li></ul>' +
+  const d1 = DISTINCTION.items.map(function(it){
+    return '<li><p class="txt"><b>' + bdiText(it.label) + '</b> ' + bdiText(it.text) + '</p></li>';
+  }).join('') + '<li><p class="txt">' + bdiText(DISTINCTION.close) + '</p></li>';
+  const d2 = STRESS_MODEL.paras.map(function(t){
+    return '<li><p class="txt">' + bdiText(t) + '</p></li>';
+  }).join('');
+  const count = DISTINCTION.items.length + 1 + STRESS_MODEL.paras.length;
+  return '<section class="steps-block ref-block" aria-labelledby="concepts-h">' +
+    '<h2 id="concepts-h">' +
+      '<button class="acc" type="button" aria-expanded="false" aria-controls="concepts-b">' +
+        '<span class="acc-t">مفاهيم</span>' +
+        '<span class="n">' + ar(count) + '</span>' +
+        '<span class="cv" aria-hidden="true"></span>' +
+      '</button>' +
+    '</h2>' +
+    '<div id="concepts-b" hidden>' +
+      '<h3 class="concept-h">' + bdiText(DISTINCTION.h) + '</h3>' +
+      '<ol class="steps">' + d1 + '</ol>' +
+      '<h3 class="concept-h">' + bdiText(STRESS_MODEL.title) + '</h3>' +
+      '<ol class="steps">' + d2 + '</ol>' +
+    '</div>' +
   '</section>';
 }
 
