@@ -8425,12 +8425,13 @@ window.exSkip=function(t){return !!S[(t||'').replace(/\s+/g,' ').trim()];};
 <script id="ex-tapsel">
 (function(){
   var SEL = '.en-term, .math-pill, .generic-pill, .trade-pill, .mono-term, bdi.rtl-pill, [data-exp-key]';
-  var timer = null, pressed = null, longPress = false;
+  var timer = null, pressed = null, longPress = false, dragging = false, downX = 0, downY = 0;
 
   function clearSel(){ try { var s = window.getSelection(); if (s && s.rangeCount) s.removeAllRanges(); } catch(e){} }
   function closestTerm(t){ try { return t && t.closest ? t.closest(SEL) : null; } catch(e){ return null; } }
 
   document.addEventListener('pointerdown', function(e){
+    dragging = false; downX = e.clientX || 0; downY = e.clientY || 0;
     var el = closestTerm(e.target);
     if (!el) return;
     pressed = el; longPress = false;
@@ -8451,7 +8452,6 @@ window.exSkip=function(t){return !!S[(t||'').replace(/\s+/g,' ').trim()];};
   document.addEventListener('pointerup', function(e){
     var el = closestTerm(e.target);
     stop();
-    if (el && !longPress) { clearSel(); }
     if (longPress) {
       suppress = true;
       setTimeout(function(){ suppress = false; }, 600);
@@ -8463,16 +8463,16 @@ window.exSkip=function(t){return !!S[(t||'').replace(/\s+/g,' ').trim()];};
   document.addEventListener('click', function(e){
     var sel = '';
     try { sel = (window.getSelection() || '').toString(); } catch(err){}
-    if (suppress || sel.length > 1) { try { e.stopPropagation(); e.preventDefault(); } catch(err){} }
+    if (suppress || dragging) { dragging = false; try { e.stopPropagation(); e.preventDefault(); } catch(err){} }
   }, true);
 
   document.addEventListener('pointercancel', function(){ stop(); pressed = null; }, true);
   document.addEventListener('pointermove', function(e){
+    if (Math.abs((e.clientX || 0) - downX) + Math.abs((e.clientY || 0) - downY) > 6) dragging = true;
     if (pressed && (Math.abs(e.movementX || 0) + Math.abs(e.movementY || 0)) > 6) stop();
   }, true);
 
-  document.addEventListener('selectionchange', function(){ if (!longPress) clearSel(); }, true);
-  document.addEventListener('contextmenu', function(e){ if (!longPress && closestTerm(e.target)) { try { e.preventDefault(); } catch(err){} } }, true);
+  document.addEventListener('contextmenu', function(e){ var sv=''; try { sv = (window.getSelection() || '').toString(); } catch(err){} if (!sv.length && !longPress && closestTerm(e.target)) { try { e.preventDefault(); } catch(err){} } }, true);
 
   function boot(){}
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
@@ -8587,7 +8587,7 @@ window.exSkip=function(t){return !!S[(t||'').replace(/\s+/g,' ').trim()];};
 })();
 
 </script>
-<style id="ex-hdrfix">html body .en-term.ex-nw.ex-nw{ white-space:normal !important; max-width:none !important; overflow-wrap:normal !important; word-break:normal !important; }html body .en-term.ex-tight.ex-tight{ padding-left:5px !important; padding-right:5px !important; }html body .en-term,html body .en-term.en-term,html body p .en-term,html body li .en-term,html body .en-term.ex-tight,html body .math-pill,html body .generic-pill,html body .trade-pill,html body .mono-term,html body bdi.rtl-pill{ border:0 !important; outline:0 !important; box-shadow:none !important; background:color-mix(in srgb, var(--accent, #93c5fd) 16%, transparent) !important; color:color-mix(in srgb, var(--accent, #93c5fd) 92%, #ffffff) !important; border-radius:3px !important; padding:2px 5px !important; margin-inline:0 !important; hyphens:none !important; -webkit-hyphens:none !important; font-size:13px !important; font-weight:600 !important; line-height:inherit !important; white-space:normal !important; display:inline !important; vertical-align:baseline !important; -webkit-box-decoration-break:clone !important; box-decoration-break:clone !important; max-width:none !important; overflow-wrap:normal !important; word-break:normal !important; }html body .en-term.ex-nw.ex-nw.ex-wrap-pill,html body .math-pill.ex-wrap-pill,html body .trade-pill.ex-wrap-pill,html body .generic-pill.ex-wrap-pill{ white-space:normal !important; max-width:100% !important; overflow-wrap:break-word !important; word-break:normal !important; text-align:center !important; border-radius:3px !important; padding:3px 5px !important; line-height:1.3 !important; }html body .ex-nb{ white-space:nowrap !important; }html body .en-term,html body .math-pill,html body .generic-pill,html body .trade-pill,html body .mono-term,html body bdi.rtl-pill{ hyphens:none !important; -webkit-hyphens:none !important; word-break:normal !important; overflow-wrap:normal !important; }html body .en-term.ex-long,html body .math-pill.ex-long,html body .generic-pill.ex-long,html body .trade-pill.ex-long{ overflow-wrap:anywhere !important; word-break:break-word !important; }html body .en-term,html body .math-pill,html body .generic-pill,html body .trade-pill,html body .mono-term,html body bdi.rtl-pill,html body [data-exp-key]{ -webkit-user-select:none !important; user-select:none !important; -webkit-touch-callout:none !important; }html body .en-term.ex-sel,html body [data-exp-key].ex-sel{ -webkit-user-select:text !important; user-select:text !important; }header.app-header{ padding-top:54px; }.callout-title{ display:block !important; flex-wrap:wrap !important; overflow-wrap:normal !important; word-break:normal !important; white-space:normal !important; min-width:0 !important; max-width:100% !important; }.callout-title > *{ display:inline !important; }.callout{ max-width:100% !important; box-sizing:border-box; }</style>
+<style id="ex-hdrfix">html body .en-term.ex-nw.ex-nw{ white-space:normal !important; max-width:none !important; overflow-wrap:normal !important; word-break:normal !important; }html body .en-term.ex-tight.ex-tight{ padding-left:5px !important; padding-right:5px !important; }html body .en-term,html body .en-term.en-term,html body p .en-term,html body li .en-term,html body .en-term.ex-tight,html body .math-pill,html body .generic-pill,html body .trade-pill,html body .mono-term,html body bdi.rtl-pill{ border:0 !important; outline:0 !important; box-shadow:none !important; background:color-mix(in srgb, var(--accent, #93c5fd) 16%, transparent) !important; color:color-mix(in srgb, var(--accent, #93c5fd) 92%, #ffffff) !important; border-radius:3px !important; padding:2px 5px !important; margin-inline:0 !important; hyphens:none !important; -webkit-hyphens:none !important; font-size:13px !important; font-weight:600 !important; line-height:inherit !important; white-space:normal !important; display:inline !important; vertical-align:baseline !important; -webkit-box-decoration-break:clone !important; box-decoration-break:clone !important; max-width:none !important; overflow-wrap:normal !important; word-break:normal !important; }html body .en-term.ex-nw.ex-nw.ex-wrap-pill,html body .math-pill.ex-wrap-pill,html body .trade-pill.ex-wrap-pill,html body .generic-pill.ex-wrap-pill{ white-space:normal !important; max-width:100% !important; overflow-wrap:break-word !important; word-break:normal !important; text-align:center !important; border-radius:3px !important; padding:3px 5px !important; line-height:1.3 !important; }html body .ex-nb{ white-space:nowrap !important; }html body .en-term,html body .math-pill,html body .generic-pill,html body .trade-pill,html body .mono-term,html body bdi.rtl-pill{ hyphens:none !important; -webkit-hyphens:none !important; word-break:normal !important; overflow-wrap:normal !important; }html body .en-term.ex-long,html body .math-pill.ex-long,html body .generic-pill.ex-long,html body .trade-pill.ex-long{ overflow-wrap:anywhere !important; word-break:break-word !important; }html body .en-term,html body .math-pill,html body .generic-pill,html body .trade-pill,html body .mono-term,html body bdi.rtl-pill,html body [data-exp-key]{ -webkit-user-select:text !important; user-select:text !important; }html body .en-term.ex-sel,html body [data-exp-key].ex-sel{ -webkit-user-select:text !important; user-select:text !important; }header.app-header{ padding-top:54px; }.callout-title{ display:block !important; flex-wrap:wrap !important; overflow-wrap:normal !important; word-break:normal !important; white-space:normal !important; min-width:0 !important; max-width:100% !important; }.callout-title > *{ display:inline !important; }.callout{ max-width:100% !important; box-sizing:border-box; }</style>
 <script>
 (function(){
 function fix(){
