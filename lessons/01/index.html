@@ -10291,7 +10291,7 @@ header.app-header .nav-tab .badge-new{
   display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;
   margin:0!important;padding:12px 14px!important;border-radius:14px!important;
   background:var(--bg-elevated)!important;border:1px solid var(--border-color)!important;
-  cursor:pointer!important;user-select:none!important;-webkit-tap-highlight-color:transparent;
+  cursor:pointer!important;user-select:text!important;-webkit-user-select:text!important;-webkit-tap-highlight-color:transparent;
 }
 #master-cheat-sheet .pe-section-header:hover{border-color:var(--primary)!important}
 #master-cheat-sheet .pe-section-header:focus-visible{outline:2px solid var(--primary)!important;outline-offset:2px!important}
@@ -10330,7 +10330,11 @@ header.app-header .nav-tab .badge-new{
     }
     function toggle(){ set(head.getAttribute('aria-expanded')!=='true'); }
 
-    head.addEventListener('click', toggle);
+    head.addEventListener('click', function(ev){
+      var sv=''; try { sv=(window.getSelection()||'').toString(); } catch(err){}
+      if(sv.length>1) return; /* المستخدم بيعلّم نص — منفتحش ولا نقفل */
+      toggle();
+    });
     head.addEventListener('keydown', function(e){
       if(e.key==='Enter' || e.key===' ' || e.key==='Spacebar'){ e.preventDefault(); toggle(); }
     });
