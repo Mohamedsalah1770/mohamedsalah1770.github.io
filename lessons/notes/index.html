@@ -161,13 +161,14 @@ h1{font-size:30px;line-height:1.35;margin:13px 0 6px;color:#fff;font-weight:900;
 .vhead .vt{flex:1 1 auto;min-width:0;font-size:13.5px;font-weight:700;color:#dff6fb;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .vhead .vw{flex:0 0 auto;font-size:11.5px;color:var(--mut2);white-space:nowrap}
-.vsteps{margin:8px 0 0;padding-inline-start:22px}
-.vsteps>li{margin:6px 0}
+.vsteps{margin:8px 0 0;padding-inline-start:22px;counter-reset:none}
+.vsteps>li{margin:6px 0;counter-increment:qn}
+.vsteps>li::before{content:counter(qn)}
 .vsteps .txt{margin:0}
 .vid-row{margin:12px 0 0}
 .vid-row h3{margin:0}
 .vid-row .acc{min-height:48px}
-.topic-b > ol.steps{margin:12px 0 0}
+.topic-b > ol.steps{margin:12px 0 0;counter-reset:qn}
 /* ---------- تدرّج المستويات: التاب (١) ← صف الموضوع (٢) ← المحتوى (٣) ← صف الفيديو (٤) ---------- */
 .topic{margin:0 0 12px;--tacc:#34d399;--taccs:rgba(52,211,153,.22)}
 .topic > h2 .acc::before{background:var(--tacc);box-shadow:0 0 0 3px var(--taccs)}
@@ -567,7 +568,7 @@ function shortTitle(t){
 
 /* كتلة فيديو: سطر عنوان واحد (اسم الحلقة + تاريخها) وتحته اقتباساتها مرقّمة */
 function videoGroupHTML(g){
-  const v = g.key === 'main' ? VIDEO_QUOTES : EPISODES[g.key];
+  const v = g.key === 'main' ? VIDEO_QUOTES : (g.key === 'vid2' ? VIDEO2 : (g.key === 'vid3' ? VIDEO3 : EPISODES[g.key]));
   const title = v ? shortTitle(v.title) : '';
   const when = v ? v.when : '';
   const inner = g.items.map(function (it) {
@@ -585,8 +586,11 @@ function groupsHTML(t){
   const out = []; let cur = null;
   function flush(){ if (cur) { out.push(videoGroupHTML(cur)); cur = null; } }
   t.items.forEach(function (it) {
-    if (it.k === 'V') {
-      const key = it.v || 'main';
+    let key = null;
+    if (it.k === 'V') key = it.v || 'main';
+    else if (it.k === 'T') key = 'vid2';
+    else if (it.k === 'U') key = 'vid3';
+    if (key) {
       if (!cur || cur.key !== key) { flush(); cur = { key: key, items: [] }; }
       cur.items.push(it);
     } else { flush(); out.push(themeItemHTML(themeItem(it))); }
@@ -611,7 +615,8 @@ const ACCENTS = {
   t12: ['#a3b544', 'rgba(163,181,68,.26)', '#d3e08f'],
   t13: ['#8e9bd6', 'rgba(142,155,214,.26)', '#c2cbf0'],
   t14: ['#e2b93b', 'rgba(226,185,59,.26)', '#f2dd9b'],
-  t15: ['#8fb3a8', 'rgba(143,179,168,.26)', '#c6dcd5']
+  t15: ['#8fb3a8', 'rgba(143,179,168,.26)', '#c6dcd5'],
+  t16: ['#7fb069', 'rgba(127,176,105,.26)', '#bcd9ae']
 };
 const ACCENT_FALLBACK = ['#34d399', 'rgba(52,211,153,.24)', '#a9e9c7'];
 function accentStyle(key){
