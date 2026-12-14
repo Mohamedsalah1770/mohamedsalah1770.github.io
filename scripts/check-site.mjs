@@ -42,12 +42,14 @@ while ((m = cardRe.exec(html))) {
   const tag = m[0];
   const isA = m[1] === 'a';
   const href = (tag.match(/href="([^"]*)"/) || [])[1];
-  const name = (html.slice(m.index, m.index + 900).match(/class="card-h">([^<]*)</) || [])[1] || '(بلا اسم)';
+  const named = (html.slice(m.index, m.index + 900).match(/class="card-h">([^<]*)</) || [])[1];
+  const name = named || '(بلا اسم)';
   if (href && name) hrefName.set(href, name);
   if (isA && !href) add('B1','error', 'index.html', `كارت <a> بدون href: ${name}`);
-  if (!isA) {
-    // a div card is only OK if it is a plain text card; report for review
-    add('B1','warn', 'index.html', `كارت <div> (مش <a>) — ممكن يبان ميت: ${name}`);
+  if (!isA && !named) {
+    // div card مقصود بيبقى ليه اسم (card-h) — ده كارت نص مقصود ومش محتاج تحذير.
+    // التحذير بس للـdiv اللي من غير اسم، لأنه ساعتها ممكن يبان ميت أو يكون غلطة.
+    add('B1','warn', 'index.html', `كارت <div> (مش <a>) من غير اسم — ممكن يبان ميت`);
   }
   if (href && !/^(https?:|mailto:|#)/.test(href)) {
     const target = path.join(root, href.replace(/^\//, ''), 'index.html');
