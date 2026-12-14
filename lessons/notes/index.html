@@ -889,6 +889,7 @@ render();
   function save(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} }
   function h(s){ var x=5381; for(var i=0;i<s.length;i++){ x=((x<<5)+x)^s.charCodeAt(i); } return (x>>>0).toString(36); }
   function cnt(){ return Object.keys(S).length; }
+  function ard(n){ return String(n).replace(/[0-9]/g,function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
   function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
   var tabsEl=document.getElementById('tabs'), panelEl=document.getElementById('panel');
   if(!tabsEl||!panelEl) return;
@@ -898,10 +899,10 @@ render();
     var li=tabsEl.querySelector('#tab-fav');
     if(!li){
       var w=document.createElement('li'); w.setAttribute('role','presentation');
-      w.innerHTML='<button class="tab" type="button" role="tab" id="tab-fav" aria-controls="panel" data-tab="fav" aria-selected="false">My Fav Quotes 🖤 <span class="fq-count">'+cnt()+'</span></button>';
+      w.innerHTML='<button class="tab" type="button" role="tab" id="tab-fav" aria-controls="panel" data-tab="fav" aria-selected="false">My Fav Quotes 🖤 <span class="fq-count">'+ard(cnt())+'</span></button>';
       tabsEl.appendChild(w);
     }
-    var c=tabsEl.querySelector('.fq-count'); if(c) c.textContent=cnt();
+    var c=tabsEl.querySelector('.fq-count'); if(c) c.textContent=ard(cnt());
   }
   function markTab(){
     var btns=tabsEl.querySelectorAll('.tab');
@@ -926,7 +927,7 @@ render();
           '<p class="fq-text">'+esc(r.t||'')+'</p></li>';
       }).join('')+'</ol>';
     }
-    panelEl.innerHTML='<div class="fq-wrap"><h2 class="fq-h">My Fav Quotes 🖤 <span class="fq-c">'+cnt()+'</span></h2>'+html+'</div>';
+    panelEl.innerHTML='<div class="fq-wrap"><h2 class="fq-h">My Fav Quotes 🖤 <span class="fq-c">'+ard(cnt())+'</span></h2>'+html+'</div>';
   }
 
   function injectStars(){
@@ -965,7 +966,7 @@ render();
     save();
     var all=document.querySelectorAll('.fq-star[data-k="'+k+'"]');
     for(var i=0;i<all.length;i++){ all[i].classList.toggle('on',!!S[k]); all[i].textContent=S[k]?'★':'☆'; }
-    var c=tabsEl.querySelector('.fq-count'); if(c) c.textContent=cnt();
+    var c=tabsEl.querySelector('.fq-count'); if(c) c.textContent=ard(cnt());
     if(active) renderFav();
   },true);
 
