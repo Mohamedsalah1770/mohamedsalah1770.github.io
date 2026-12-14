@@ -10330,9 +10330,14 @@ header.app-header .nav-tab .badge-new{
     }
     function toggle(){ set(head.getAttribute('aria-expanded')!=='true'); }
 
+    var _hx=0, _hy=0, _hmoved=false;
+    head.addEventListener('pointerdown', function(e){ _hmoved=false; _hx=e.clientX||0; _hy=e.clientY||0; });
+    head.addEventListener('pointermove', function(e){
+      if(Math.abs((e.clientX||0)-_hx)+Math.abs((e.clientY||0)-_hy)>6) _hmoved=true;
+    });
     head.addEventListener('click', function(ev){
       var sv=''; try { sv=(window.getSelection()||'').toString(); } catch(err){}
-      if(sv.length>1) return; /* المستخدم بيعلّم نص — منفتحش ولا نقفل */
+      if(_hmoved || sv.length>1) return; /* المستخدم بيعلّم نص — منفتحش ولا نقفل */
       toggle();
     });
     head.addEventListener('keydown', function(e){
