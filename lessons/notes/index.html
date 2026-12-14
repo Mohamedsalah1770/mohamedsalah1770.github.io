@@ -156,11 +156,11 @@ h1{font-size:30px;line-height:1.35;margin:13px 0 6px;color:#fff;font-weight:900;
 .vgroup{list-style:none;margin:14px 0 0}
 .steps>li.vgroup{display:block}
 .steps>li.vgroup::before{content:none;display:none}
-.vhead{display:flex;align-items:baseline;gap:8px;flex-wrap:nowrap;padding:8px 14px;border-radius:12px;
+.vhead{display:flex;align-items:baseline;gap:4px 10px;flex-wrap:wrap;padding:8px 14px;border-radius:12px;
   background:linear-gradient(180deg,rgba(34,211,238,.10),rgba(34,211,238,.03));border:1px solid rgba(34,211,238,.20)}
-.vhead .vt{flex:1 1 0%;min-width:0;font-size:13.5px;font-weight:700;color:#dff6fb;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.vhead .vw{flex:0 0 auto;font-size:12.5px;color:#a9c0d6;white-space:nowrap;padding-inline-start:8px}
+.vhead .vt{flex:1 1 100%;min-width:0;font-size:13.5px;font-weight:700;color:#dff6fb;
+  white-space:normal;overflow:visible;text-overflow:clip;line-height:1.75;overflow-wrap:anywhere}
+.vhead .vw{flex:0 0 auto;font-size:12.5px;color:#a9c0d6;white-space:nowrap;padding-inline-start:0;margin-top:4px}
 .vsteps{margin:8px 0 0;padding-inline-start:22px;counter-reset:none}
 .vsteps>li{margin:6px 0}
 .topic-b .vsteps>li{counter-increment:qn}
@@ -570,7 +570,7 @@ function shortTitle(t){
 /* كتلة فيديو: سطر عنوان واحد (اسم الحلقة + تاريخها) وتحته اقتباساتها مرقّمة */
 function videoGroupHTML(g){
   const v = g.key === 'main' ? VIDEO_QUOTES : (g.key === 'vid2' ? VIDEO2 : (g.key === 'vid3' ? VIDEO3 : EPISODES[g.key]));
-  const title = v ? shortTitle(v.title) : '';
+  const title = v ? String(v.title || '') : '';
   const when = v ? v.when : '';
   const inner = g.items.map(function (it) {
     const o = themeItem(it);
