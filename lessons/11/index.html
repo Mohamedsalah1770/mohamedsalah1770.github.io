@@ -8792,25 +8792,24 @@ try{ var mo=new MutationObserver(function(){ clearTimeout(window.__fxT); window.
 (function(){
   var P=document.getElementById('exp-panel');
   if(!P) return;
+  var openedAt=0, openY=0, wasOpen=false;
   function isOpen(){return document.documentElement.classList.contains('exopen');}
   function shut(){document.documentElement.classList.remove('exopen');}
-  function clamp(v,a,b){return Math.max(a,Math.min(v,b));}
+  function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
   function place(){
     if(!isOpen()) return;
     var a=window.__expAnchor;
     var vw=window.innerWidth||document.documentElement.clientWidth;
     var vh=window.innerHeight||document.documentElement.clientHeight;
-    var pad=12;
-    var w=Math.min(320, vw-pad*2);
+    var pad=12, w=Math.min(320, vw-pad*2);
     P.style.width=w+'px';
-    var ph=P.offsetHeight||260;
-    var x,y,r=null;
+    var ph=P.offsetHeight||260, x, y, r=null;
     try{ if(a&&a.getBoundingClientRect) r=a.getBoundingClientRect(); }catch(e){}
     if(r&&(r.width||r.height)){
       x=r.left+r.width/2-w/2;
       y=r.bottom+10;
       if(y+ph>vh-pad) y=r.top-ph-10;
-    }else{ x=(vw-w)/2; y=(vh-ph)/2; }
+    } else { x=(vw-w)/2; y=(vh-ph)/2; }
     x=clamp(x,pad,vw-w-pad);
     y=clamp(y,pad,Math.max(pad,vh-ph-pad));
     P.style.left=Math.round(x)+'px';
@@ -8818,18 +8817,28 @@ try{ var mo=new MutationObserver(function(){ clearTimeout(window.__fxT); window.
     P.style.right='auto'; P.style.bottom='auto';
   }
   window.__expPlace=place;
+  function tick(){
+    var now=isOpen();
+    if(now&&!wasOpen){ openedAt=Date.now(); openY=window.scrollY||0; }
+    wasOpen=now;
+    if(now) place();
+  }
   document.addEventListener('click',function(e){
     var t=e.target;
-    var term=(t&&t.closest)?t.closest('.exp-target,.gi-btn,[data-exp-key]'):null;
-    if(term&&term!==P&&!P.contains(term)) window.__expAnchor=term;
-    if(isOpen()&&t&&!P.contains(t)&&!term) shut();
-    setTimeout(place,0); requestAnimationFrame(place);
+    var term=(t&&t.closest)?t.closest('.exp-target,.gi-btn,[data-exp-key],.term-unit,.en-term,.generic-pill,.trade-pill,.math-pill,.mono-term,bdi.rtl-pill'):null;
+    if(term&&!P.contains(term)) window.__expAnchor=term;
+    if(isOpen()&&t&&!P.contains(t)&&!term&&(Date.now()-openedAt>350)) shut();
+    setTimeout(tick,0); requestAnimationFrame(tick);
   },true);
   document.addEventListener('keydown',function(e){
     if(e.key==='Escape'||e.keyCode===27) shut();
   });
-  window.addEventListener('scroll',function(){ if(isOpen()) shut(); },{passive:true});
-  try{ new MutationObserver(function(){ if(isOpen()) place(); })
+  window.addEventListener('scroll',function(){
+    if(!isOpen()) return;
+    if(Date.now()-openedAt<700) return;
+    if(Math.abs((window.scrollY||0)-openY)>4) shut();
+  },{passive:true});
+  try{ new MutationObserver(function(){ tick(); })
     .observe(document.documentElement,{attributes:true,attributeFilter:['class']}); }catch(e){}
 })();
 </script>
