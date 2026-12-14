@@ -153,6 +153,14 @@ h1{font-size:30px;line-height:1.35;margin:13px 0 6px;color:#fff;font-weight:900;
 .topics{margin-top:14px}
 .topic{margin:0 0 10px}
 .topic h2{margin:0}
+.vgroup{list-style:none;margin:14px 0 0}
+.vhead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding:9px 12px;border-radius:12px;
+  background:linear-gradient(180deg,rgba(34,211,238,.10),rgba(34,211,238,.03));border:1px solid rgba(34,211,238,.20)}
+.vhead .vt{font-size:14px;font-weight:700;color:#dff6fb}
+.vhead .vw{font-family:var(--mono);font-size:11.5px;color:var(--mut2);direction:ltr;unicode-bidi:isolate}
+.vsteps{margin:8px 0 0;padding-inline-start:22px}
+.vsteps>li{margin:6px 0}
+.vsteps .txt{margin:0}
 .vid-row{margin:12px 0 0}
 .vid-row h3{margin:0}
 .vid-row .acc{min-height:48px}
@@ -549,8 +557,39 @@ function videoRow(key, count, inner, vid){
 
 /* بنود الموضوع في ترتيب الـJSON، كلها بوكسات على طول تحت الموضوع — مفيش أي مستوى صف فيديو.
    مصدر كل بوكس ووقته بيتكتبوا في آخر البوكس نفسه. */
+function shortTitle(t){
+  const x = String(t || '');
+  return x.length > 60 ? x.slice(0, 60).replace(/\s+$/, '') + '…' : x;
+}
+
+/* كتلة فيديو: سطر عنوان واحد (اسم الحلقة + تاريخها) وتحته اقتباساتها مرقّمة */
+function videoGroupHTML(g){
+  const v = g.key === 'main' ? VIDEO_QUOTES : EPISODES[g.key];
+  const title = v ? shortTitle(v.title) : '';
+  const when = v ? v.when : '';
+  const inner = g.items.map(function (it) {
+    const o = themeItem(it);
+    const lines = String(o.text || '').split('\n').map(function (ln) {
+      return '<span class="ln' + (/^[A-Za-z]/.test(ln.trim()) ? ' lat' : '') + '" dir="auto">' + esc(ln) + '</span>';
+    }).join('');
+    return '<li><p class="txt">' + lines + '</p></li>';
+  }).join('');
+  return '<li class="vgroup"><div class="vhead"><span class="vt">' + esc(title) + '</span>' +
+    '<span class="vw">' + esc(when) + '</span></div><ol class="steps vsteps">' + inner + '</ol></li>';
+}
+
 function groupsHTML(t){
-  return '<ol class="steps">' + t.items.map(function (it) { return themeItemHTML(themeItem(it)); }).join('') + '</ol>';
+  const out = []; let cur = null;
+  function flush(){ if (cur) { out.push(videoGroupHTML(cur)); cur = null; } }
+  t.items.forEach(function (it) {
+    if (it.k === 'V') {
+      const key = it.v || 'main';
+      if (!cur || cur.key !== key) { flush(); cur = { key: key, items: [] }; }
+      cur.items.push(it);
+    } else { flush(); out.push(themeItemHTML(themeItem(it))); }
+  });
+  flush();
+  return '<ol class="steps">' + out.join('') + '</ol>';
 }
 
 /* لون لكل موضوع بيوحي بمعناه: النقطة، وحد الصف المفتوح، والخط الرأسي، ولون نص بوكساته (درجة أفتح) */
