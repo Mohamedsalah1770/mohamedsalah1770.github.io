@@ -860,5 +860,128 @@ render();
   });
 })();
 </script>
+<style id="fav-quotes-css">
+.fq-li{position:relative}
+.fq-star{position:absolute;inset-inline-start:6px;top:6px;width:26px;height:26px;border-radius:8px;
+ border:1px solid rgba(120,170,220,.35);background:rgba(12,26,42,.85);color:#8fb6e0;font-size:14px;
+ line-height:1;cursor:pointer;z-index:2;display:flex;align-items:center;justify-content:center;padding:0}
+.fq-star:hover{border-color:#38bdf8;color:#e6f4ff}
+.fq-star.on{color:#ffd166;border-color:rgba(255,209,102,.6);background:rgba(60,45,10,.85)}
+.fq-wrap{padding:4px 2px 30px}
+.fq-h{font-size:15px;font-weight:800;margin:0 0 14px;color:#dff6fb}
+.fq-c{font-size:12.5px;color:#9db6d4;font-weight:600}
+.fq-empty{font-size:13px;color:#a9c0d6;line-height:1.9;padding:14px 4px}
+.fq-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.fq-item{position:relative;padding:12px 14px 12px 44px;border-radius:12px;background:rgba(20,40,60,.55);
+ border:1px solid rgba(56,189,248,.18)}
+.fq-meta{font-size:11.5px;color:#9db6d4;display:flex;gap:8px;flex-wrap:wrap;align-items:baseline;margin-bottom:6px}
+.fq-n{display:inline-flex;min-width:20px;height:20px;align-items:center;justify-content:center;border-radius:6px;
+ background:rgba(56,189,248,.16);color:#bfe6ff;font-weight:700}
+.fq-title{font-weight:700;color:#cfe6f5}
+.fq-date{color:#8fb6e0}
+.fq-text{font-size:13.5px;line-height:1.95;color:#e6f1fa;margin:0}
+.fq-item .fq-star{inset-inline-start:auto;inset-inline-end:8px}
+</style>
+<script id="fav-quotes-js">
+(function(){
+  var KEY='salah.notes.favQuotes.v1';
+  var S={}; try{ S=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ S={}; }
+  function save(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} }
+  function h(s){ var x=5381; for(var i=0;i<s.length;i++){ x=((x<<5)+x)^s.charCodeAt(i); } return (x>>>0).toString(36); }
+  function cnt(){ return Object.keys(S).length; }
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  var tabsEl=document.getElementById('tabs'), panelEl=document.getElementById('panel');
+  if(!tabsEl||!panelEl) return;
+  var active=false, busy=false;
+
+  function injectTab(){
+    var li=tabsEl.querySelector('#tab-fav');
+    if(!li){
+      var w=document.createElement('li'); w.setAttribute('role','presentation');
+      w.innerHTML='<button class="tab" type="button" role="tab" id="tab-fav" aria-controls="panel" data-tab="fav" aria-selected="false">My Fav Quotes 🖤 <span class="fq-count">'+cnt()+'</span></button>';
+      tabsEl.appendChild(w);
+    }
+    var c=tabsEl.querySelector('.fq-count'); if(c) c.textContent=cnt();
+  }
+  function markTab(){
+    var btns=tabsEl.querySelectorAll('.tab');
+    for(var i=0;i<btns.length;i++){
+      var isFav=btns[i].id==='tab-fav';
+      btns[i].setAttribute('aria-selected',(active&&isFav)?'true':'false');
+      if(active&&isFav){ btns[i].classList.add('on'); } else if(isFav){ btns[i].classList.remove('on'); }
+    }
+  }
+  function showFav(){ active=true; markTab(); renderFav(); }
+
+  function renderFav(){
+    var keys=Object.keys(S);
+    var html;
+    if(!keys.length){
+      html='<p class="fq-empty">لسه مفيش اقتباسات مفضلة — دوس النجمة جنب أي اقتباس.</p>';
+    } else {
+      html='<ol class="fq-list">'+keys.map(function(k,i){
+        var r=S[k]||{};
+        return '<li class="fq-item"><button class="fq-star on" type="button" data-k="'+k+'" title="شيل من المفضلة">★</button>'+
+          '<div class="fq-meta"><span class="fq-n">'+(i+1)+'</span>'+(r.ti?'<span class="fq-title">'+esc(r.ti)+'</span>':'')+(r.d?'<span class="fq-date">'+esc(r.d)+'</span>':'')+'</div>'+
+          '<p class="fq-text">'+esc(r.t||'')+'</p></li>';
+      }).join('')+'</ol>';
+    }
+    panelEl.innerHTML='<div class="fq-wrap"><h2 class="fq-h">My Fav Quotes 🖤 <span class="fq-c">'+cnt()+'</span></h2>'+html+'</div>';
+  }
+
+  function injectStars(){
+    var groups=panelEl.querySelectorAll('.vgroup');
+    for(var i=0;i<groups.length;i++){
+      var g=groups[i], vt=g.querySelector('.vt'), vw=g.querySelector('.vw');
+      var ti=vt?vt.textContent.trim():'', d=vw?vw.textContent.trim():'';
+      var lis=g.querySelectorAll('ol.vsteps > li');
+      for(var j=0;j<lis.length;j++){
+        var li=lis[j];
+        if(li.querySelector('.fq-star')) continue;
+        var p=li.querySelector('p.txt')||li;
+        var txt=(p.textContent||'').replace(/\s+/g,' ').trim();
+        if(!txt) continue;
+        var k='q'+h(ti+'|'+txt);
+        var btn=document.createElement('button');
+        btn.type='button'; btn.className='fq-star'+(S[k]?' on':'');
+        btn.setAttribute('data-k',k);
+        btn.setAttribute('data-rec',encodeURIComponent(JSON.stringify({t:txt,ti:ti,d:d})));
+        btn.textContent=S[k]?'★':'☆';
+        btn.title='ضيف للمفضلة';
+        li.classList.add('fq-li'); li.appendChild(btn);
+      }
+    }
+  }
+
+  document.addEventListener('click',function(e){
+    var t=e.target;
+    if(t&&t.id==='tab-fav'){ e.preventDefault(); e.stopPropagation(); showFav(); return; }
+    var b=t&&t.closest?t.closest('.fq-star'):null;
+    if(!b) return;
+    e.preventDefault(); e.stopPropagation();
+    var k=b.getAttribute('data-k'); if(!k) return;
+    if(S[k]){ delete S[k]; }
+    else { try{ S[k]=JSON.parse(decodeURIComponent(b.getAttribute('data-rec')||'{}')); }catch(err){ S[k]={t:''}; } }
+    save();
+    var all=document.querySelectorAll('.fq-star[data-k="'+k+'"]');
+    for(var i=0;i<all.length;i++){ all[i].classList.toggle('on',!!S[k]); all[i].textContent=S[k]?'★':'☆'; }
+    var c=tabsEl.querySelector('.fq-count'); if(c) c.textContent=cnt();
+    if(active) renderFav();
+  },true);
+
+  var mo=new MutationObserver(function(){
+    if(busy) return; busy=true;
+    setTimeout(function(){
+      busy=false;
+      injectTab();
+      if(active){ if(!panelEl.querySelector('.fq-wrap')) renderFav(); }
+      else { injectStars(); }
+      markTab();
+    },80);
+  });
+  try{ mo.observe(tabsEl,{childList:true}); mo.observe(panelEl,{childList:true}); }catch(e){}
+  injectTab(); injectStars(); markTab();
+})();
+</script>
 </body>
 </html>
