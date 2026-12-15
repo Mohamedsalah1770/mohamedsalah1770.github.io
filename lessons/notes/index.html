@@ -1094,7 +1094,7 @@ const EP_SEEN_DEFAULT = {"1":1,"2":1,"3":1,"4":1,"175":1,"499":1};
 <script id="sheet-sync">
 /* قراءة حالة المتابعة من شيت جوجل وقت فتح الصفحة: تاب «المتابعة» أساسي + تاب «ticks» إضافة.
    gviz مش بيبعت CORS، فبنستخدم JSONP. لو فشلت، الصفحة بتكمل عادي. */
-window.SHEET_STATE = { seen:{}, read:{}, imp:{}, ok:false, err:false, ticksOk:false };
+window.SHEET_STATE = { seen:{}, read:{}, imp:{}, tick:{}, ok:false, err:false, ticksOk:false };
 (function(){
   var ID='1phcMKO38PDEviQ9tJrs34X10xIFJ3QuuVmP0VPkNmYU';
   var MAIN_GID='1056732201', TICKS_GID='437346140';
@@ -1113,10 +1113,23 @@ window.SHEET_STATE = { seen:{}, read:{}, imp:{}, ok:false, err:false, ticksOk:fa
     return out;
   }
   function isTrue(v){ return v===true||String(v).toUpperCase()==='TRUE'; }
+  function tsOf(v){
+    if(v===null||v===undefined) return 0;
+    if(typeof v==='number') return v;
+    var s=String(v), m=s.match(/Date\((\d+),(\d+),(\d+)(?:,(\d+),(\d+),(\d+))?/);
+    if(m){ return new Date(+m[1],+m[2],+m[3],+(m[4]||0),+(m[5]||0),+(m[6]||0)).getTime(); }
+    var t=Date.parse(s); return isNaN(t)?0:t;
+  }
+  function tickVal(v){
+    var s=String(v==null?'':v).trim().toLowerCase();
+    if(!s) return 1;   /* صفوف قديمة قبل عمود «الحالة» كانت كلها تشييك = سمعت */
+    if(s.indexOf('شلت')>=0||s.indexOf('unseen')>=0||s==='0'||s==='false') return 0;
+    return 1;
+  }
   function applied(){ if(typeof window.__sheetApplied==='function'){ try{ window.__sheetApplied(); }catch(e){} } }
   function load(gid, handler){
     var cb='__shcb'+Math.random().toString(36).slice(2);
-    window[cb]=function(res){ try{ handler(rowsOf(res, gid===TICKS_GID?1:0)); }catch(e){} applied(); };
+    window[cb]=function(res){ try{ handler(rowsOf(res, gid===TICKS_GID?1:0), res); }catch(e){} applied(); };
     var el=document.createElement('script');
     el.src='https://docs.google.com/spreadsheets/d/'+ID+'/gviz/tq?gid='+gid+'&tqx=responseHandler:'+cb;
     el.onerror=function(){ window.SHEET_STATE.err=true; };
@@ -1135,9 +1148,17 @@ window.SHEET_STATE = { seen:{}, read:{}, imp:{}, ok:false, err:false, ticksOk:fa
     Object.keys(imp).forEach(function(k){ SHEET_STATE.imp[k]=imp[k]; });
     SHEET_STATE.ok=true;
   });
-  load(TICKS_GID, function(rows){ /* رقم الحلقة في العمود التاني: الأول timestamp */
+  load(TICKS_GID, function(rows, res){ /* A=timestamp, B=رقم الحلقة, C=الحالة — آخر صف لكل رقم هو الحالة */
     doneTicks=true;
-    rows.forEach(function(r){ if(r.n) SHEET_STATE.seen[r.n]=1; });
+    var raw=(res&&res.table&&res.table.rows)||[], list=[];
+    for(var i=0;i<raw.length;i++){
+      var c=(raw[i]&&raw[i].c)||[];
+      var ep=c[1]?parseInt(c[1].v,10):0;
+      if(!ep) continue;
+      list.push({n:ep, s:tickVal(c[2]?c[2].v:null), t:tsOf(c[0]?c[0].v:null), o:i});
+    }
+    list.sort(function(a,b){ return (a.t-b.t)||(a.o-b.o); });
+    list.forEach(function(r){ SHEET_STATE.tick[r.n]=r.s; });
     SHEET_STATE.ticksOk=true;
   });
   setTimeout(function(){ if(!doneMain&&!doneTicks) window.SHEET_STATE.err=true; },12000);
@@ -1154,26 +1175,33 @@ window.SHEET_STATE = { seen:{}, read:{}, imp:{}, ok:false, err:false, ticksOk:fa
     return !!(typeof EP_SEEN_DEFAULT!=='undefined'&&EP_SEEN_DEFAULT&&EP_SEEN_DEFAULT[n]);
   }
   var FORM_URL='https://docs.google.com/forms/d/e/1FAIpQLSeH6VLIGVQ4_GSr31hXeRTMMmzU3pClTkCA3nL0JpcmnTXv6w/formResponse';
-  var FORM_ENTRY='entry.225599985';
-  /* العلامة بتتبعت للفورم في الخلفية؛ لو فشلت مفيش أي حاجة بتقف */
-  function pushTick(k){
+  var FORM_ENTRY_EP='entry.225599985';   /* رقم الحلقة */
+  var FORM_ENTRY_ST='entry.1871886130';  /* الحالة: سمعت / شلت */
+  /* كل علامة أو إلغاء بيتبعت للفورم في الخلفية؛ لو فشل مفيش أي حاجة بتقف */
+  function pushTick(k, seen){
     try{
       var n=String(parseInt(k.slice(1),10));
       if(!n||n==='NaN') return;
-      var body=new URLSearchParams(); body.append(FORM_ENTRY,n);
+      var body=new URLSearchParams();
+      body.append(FORM_ENTRY_EP,n);
+      body.append(FORM_ENTRY_ST, seen?'سمعت':'شلت');
       if(window.fetch){ fetch(FORM_URL,{method:'POST',mode:'no-cors',body:body})['catch'](function(){}); }
     }catch(e){}
   }
+  function has(o,k){ return Object.prototype.hasOwnProperty.call(o,k); }
   function st(k){
+    var nn=String(parseInt(k.slice(1),10));
+    var SH=window.SHEET_STATE||{}, tick=SH.tick||{};
     if(!S[k]||typeof S[k]!=='object'){
-      var nn=String(parseInt(k.slice(1),10));
-      var SH=window.SHEET_STATE||{};
       var shs=SH.seen||{}, shr=SH.read||{}, shi=SH.imp||{};
-      S[k]={h:(shs[nn]?true:isSeen(k)), r:!!shr[nn], i:(parseInt(shi[nn],10)||0)};
+      S[k]={h:(has(tick,nn)?!!tick[nn]:(shs[nn]?true:isSeen(k))), r:!!shr[nn], i:(parseInt(shi[nn],10)||0)};
       return S[k];
     }
     var s=S[k];
-    if(isSeen(k)&&!s.h&&!s.r&&!(s.i>0)) s.h=true;
+    if(!s.u){
+      if(has(tick,nn)) s.h=!!tick[nn];
+      else if(isSeen(k)&&!s.h&&!s.r&&!(s.i>0)) s.h=true;
+    }
     return s;
   }
   function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
@@ -1453,17 +1481,18 @@ window.SHEET_STATE = { seen:{}, read:{}, imp:{}, ok:false, err:false, ticksOk:fa
     if(t.id==='tk-sort'){ sort=t.value; openIds={}; GROUPS.forEach(function(x,i){ if(!i) openIds[x.id]=true; }); render(); return; }
     if(t.getAttribute&&t.getAttribute('data-f')){
       var k=t.getAttribute('data-k'), f=t.getAttribute('data-f'), s=st(k);
-      s[f]=!!t.checked; s.u=1; save(); refreshMeta(); paintMarks(); if(f==='h'&&t.checked) pushTick(k);
+      s[f]=!!t.checked; s.u=1; save(); refreshMeta(); paintMarks(); if(f==='h') pushTick(k, t.checked);
     }
   },true);
 
   window.__sheetApplied=function(){
     var SH=window.SHEET_STATE||{};
-    var shs=SH.seen||{}, shr=SH.read||{}, shi=SH.imp||{};
+    var shs=SH.seen||{}, shr=SH.read||{}, shi=SH.imp||{}, tick=SH.tick||{};
     Object.keys(S).forEach(function(k){
       var s=S[k]; if(!s||typeof s!=='object'||s.u) return;
       var nn=String(parseInt(k.slice(1),10));
-      if(shs[nn]) s.h=true;
+      if(has(tick,nn)) s.h=!!tick[nn];
+      else if(shs[nn]) s.h=true;
       if(shr[nn]) s.r=true;
       var im=parseInt(shi[nn],10)||0; if(im>0) s.i=im;
     });
