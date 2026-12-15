@@ -217,5 +217,23 @@ footer.foot{margin-top:26px;color:var(--mut2);font-size:12.5px;text-align:center
   showCat(start);
 })();
 </script>
+<script id="app-ver">
+/* نسخة واحدة لكل لينك تطبيق في الصفحة — غيّر الرقم هنا بس مع كل نشر */
+var APP_VER = "20261215";
+(function () {
+  function stamp() {
+    var links = document.querySelectorAll('a.app[href]');
+    for (var i = 0; i < links.length; i++) {
+      var a = links[i], h = a.getAttribute('href');
+      if (!h || h.charAt(0) === '#' || h.indexOf('http') === 0 || h.indexOf('mailto:') === 0) continue;
+      var base = h.split('?')[0].split('#')[0];
+      a.setAttribute('href', base + '?v=' + APP_VER);
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', stamp);
+  else stamp();
+  setTimeout(stamp, 400);
+})();
+</script>
 </body>
 </html>
