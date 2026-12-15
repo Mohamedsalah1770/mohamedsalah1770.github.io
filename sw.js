@@ -1,10 +1,10 @@
-// Service worker للهَب على /. نسخة الكاش salah-hub-v11-gp-hero.
+// Service worker للهَب على /. نسخة الكاش salah-hub-v12-gp-tab.
 // القواعد:
 // - أي صفحة (navigation): نت بس، ومفيش رجوع للكاش خالص — عشان ما تفتحش نسخة قديمة أبدًا.
 // - أي ملف بيانات (links.json / changelog.json / content-updates.json / reports/*.json): نت الأول، والكاش بس لو النت وقع.
 // - الأيقونات والملفات الثابتة: كاش الأول مع تحديث في الخلفية.
 // - التثبيت بيكاش كل ملف لوحده: أي 404 في ملف واحد ما يوقفش تفعيل الـ worker الجديد.
-const BUILD = 'v11-gp-hero';
+const BUILD = 'v12-gp-tab';
 const CACHE = 'salah-hub-' + BUILD;
 const SHELL = [
   '/links/links.json',
