@@ -1,6 +1,6 @@
-// Service worker for /lessons/notes/. Cache salah-notes-v1.
-const CACHE = 'salah-notes-v2';
-const PREV = 'salah-notes-v1';
+// Service worker for /lessons/notes/. Cache salah-notes-v3.
+const CACHE = 'salah-notes-v3';
+const PREV = 'salah-notes-v2';
 const START = '/lessons/notes/';
 const SHELL = [
   '/lessons/notes/',
