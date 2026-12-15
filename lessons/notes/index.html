@@ -1093,13 +1093,15 @@ const EP_SEEN_DEFAULT = {"175":1,"499":1};
   var KEY='essam-track-v1';
   var S={}; try{ S=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ S={}; }
   function save(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} }
+  function isSeen(k){
+    var n=String(parseInt(k.slice(1),10));
+    return !!(typeof EP_SEEN_DEFAULT!=='undefined'&&EP_SEEN_DEFAULT&&EP_SEEN_DEFAULT[n]);
+  }
   function st(k){
-    if(!S[k]||typeof S[k]!=='object'){
-      var n=String(parseInt(k.slice(1),10));
-      var seen=(typeof EP_SEEN_DEFAULT!=='undefined'&&EP_SEEN_DEFAULT&&EP_SEEN_DEFAULT[n])?true:false;
-      S[k]={h:seen,r:false,i:0};
-    }
-    return S[k];
+    if(!S[k]||typeof S[k]!=='object'){ S[k]={h:isSeen(k),r:false,i:0}; return S[k]; }
+    var s=S[k];
+    if(isSeen(k)&&!s.h&&!s.r&&!(s.i>0)) s.h=true;
+    return s;
   }
   function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
   function ar(n){ return String(n).replace(/[0-9]/g,function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
