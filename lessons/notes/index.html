@@ -1130,7 +1130,10 @@ window.SHEET_STATE = { seen:{}, read:{}, imp:{}, ok:false, err:false, ticksOk:fa
       if(isTrue(r.r)) read[r.n]=1;
       var im=parseInt(r.i,10)||0; if(im>0) imp[r.n]=im;
     });
-    SHEET_STATE.seen=seen; SHEET_STATE.read=read; SHEET_STATE.imp=imp; SHEET_STATE.ok=true;
+    Object.keys(seen).forEach(function(k){ SHEET_STATE.seen[k]=1; });
+    Object.keys(read).forEach(function(k){ SHEET_STATE.read[k]=1; });
+    Object.keys(imp).forEach(function(k){ SHEET_STATE.imp[k]=imp[k]; });
+    SHEET_STATE.ok=true;
   });
   load(TICKS_GID, function(rows){ /* رقم الحلقة في العمود التاني: الأول timestamp */
     doneTicks=true;
