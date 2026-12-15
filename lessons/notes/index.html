@@ -1073,11 +1073,21 @@ const EP_TYPE = {"4":"عملي","5":"نظري","6":"نظري","7":"نظري","8"
   var EPS_ = (typeof EPISODES!=='undefined' && EPISODES)?EPISODES:{};
   var GROUPS=[], ALL=[];
   (function build(){
-    var themeOf={};
+    /* كل حلقة تتحط تحت الموضوع اللي فيه أكبر عدد من اقتباساتها (ولو التعادل: الأسبق في الترتيب) */
+    var cntOf={};
     THEMES_.forEach(function(t,i){
       (t.items||[]).forEach(function(it){
-        if(it&&it.k==='V'&&it.v&&/^e\d+$/.test(it.v)&&themeOf[it.v]===undefined) themeOf[it.v]=i;
+        if(it&&it.k==='V'&&it.v&&/^e\d+$/.test(it.v)){
+          var m=cntOf[it.v]||(cntOf[it.v]={});
+          m[i]=(m[i]||0)+1;
+        }
       });
+    });
+    var themeOf={};
+    Object.keys(cntOf).forEach(function(k){
+      var m=cntOf[k], best=-1, bestN=-1;
+      Object.keys(m).map(Number).sort(function(a,b){return a-b;}).forEach(function(i){ if(m[i]>bestN){ bestN=m[i]; best=i; } });
+      if(best>=0) themeOf[k]=best;
     });
     var byTheme={};
     Object.keys(EPS_).forEach(function(k){
@@ -1224,7 +1234,7 @@ const EP_TYPE = {"4":"عملي","5":"نظري","6":"نظري","7":"نظري","8"
     var host=essam?essam.parentNode:null;
     if(host&&host.parentNode===tabsEl) tabsEl.insertBefore(li,host.nextSibling); else tabsEl.appendChild(li);
   }
-  function show(){ active=true; markTab(); render(); }
+  function show(){ active=true; markTab(); if(!Object.keys(openIds).length&&GROUPS[0]) openIds[GROUPS[0].id]=true; render(); }
 
   document.addEventListener('click',function(e){
     var t=e.target;
