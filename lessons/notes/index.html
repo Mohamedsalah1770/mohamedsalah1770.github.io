@@ -165,6 +165,8 @@ h1{font-size:30px;line-height:1.35;margin:13px 0 6px;color:#fff;font-weight:900;
 .vhead .vbtn{width:26px;height:26px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;color:#7fd3e6;border:1px solid rgba(127,211,230,.35);background:transparent;text-decoration:none;line-height:0}
 .vhead .vbtn svg{width:14px;height:14px;display:block}
 .vhead .vbtn:hover{background:rgba(127,211,230,.14);border-color:rgba(127,211,230,.6)}
+.vhead .ep-seen{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;color:#9fe3f2;margin-top:4px;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
+.vhead .ep-seen input{width:16px;height:16px;margin:0;accent-color:#22d3ee;cursor:pointer}
 .vsteps{margin:8px 0 0;padding-inline-start:22px;counter-reset:none}
 .vsteps>li{margin:6px 0}
 .topic-b .vsteps>li{counter-increment:qn}
@@ -673,17 +675,24 @@ function videoGroupHTML(g){
   const v = g.key === 'main' ? VIDEO_QUOTES : (g.key === 'vid2' ? VIDEO2 : (g.key === 'vid3' ? VIDEO3 : EPISODES[g.key]));
   const title = v ? String(v.title || '') : '';
   const when = v ? v.when : '';
-  let inner = g.items.map(function (it) {
+  /* كل بند بيرسم بوكس؛ البند اللي مفيش له نص خالص بيتشال بدل ما يطلع بوكس فاضي برقم بس */
+  const lis = g.items.map(function (it) {
     const o = themeItem(it);
-    const lines = String(o.text || '').split('\n').map(function (ln) {
+    const raw = (o.text === null || o.text === undefined) ? '' : String(o.text);
+    if (!raw.trim()) return '';
+    const lines = raw.split('\n').map(function (ln) {
       return '<span class="ln' + (/^[A-Za-z]/.test(ln.trim()) ? ' lat' : '') + '" dir="auto">' + esc(ln) + '</span>';
     }).join('');
     return '<li><p class="txt">' + lines + '</p></li>';
   }).join('');
-  if (v && (!v.lines || !v.lines.length)) inner = '<li><p class="txt"><span class="ln" dir="auto">' + esc(v.note || '') + '</span></p></li>';
+  /* لو مفيش أي بند فيه نص، بنكتب سطر ملاحظة الحلقة مرة واحدة (زي حلقة مفيهاش اقتباسات) */
+  let inner = lis || (v && v.note ? '<li><p class="txt"><span class="ln" dir="auto">' + esc(v.note) + '</span></p></li>' : '');
   const epKey = g.key === 'main' ? 'e1' : (g.key === 'vid2' ? 'e353' : (g.key === 'vid3' ? 'e15' : g.key));
+  const seen = (typeof window.__isSeen === 'function') ? !!window.__isSeen(epKey) : false;
   return '<li class="vgroup"><div class="vhead" data-ep="' + esc(epKey) + '"><span class="vt">' + esc(title) + '</span>' +
-    '<span class="vw">' + esc(when) + '</span>' + vacts(v) + '</div><ol class="steps vsteps">' + inner + '</ol></li>';
+    '<span class="vw">' + esc(when) + '</span>' +
+    '<label class="ep-seen" title="علّم إنك سمعت الحلقة"><input type="checkbox" data-epk="' + esc(epKey) + '"' + (seen ? ' checked' : '') + '><span>سمعت</span></label>' +
+    vacts(v) + '</div><ol class="steps vsteps">' + inner + '</ol></li>';
 }
 
 function groupsHTML(t){
@@ -1190,6 +1199,9 @@ window.SHEET_STATE = { seen:{}, read:{}, imp:{}, tick:{}, ok:false, err:false, t
       if(window.fetch){ fetch(FORM_URL,{method:'POST',mode:'no-cors',body:body})['catch'](function(){}); }
     }catch(e){}
   }
+  /* علامة «سمعت» على كروت تاب القراءة بتقرا وتكتب في نفس الحالة بتاعة تاب «متابعة» */
+  window.__isSeen=function(k){ try{ return !!st(k).h; }catch(e){ return false; } };
+  window.__setSeen=function(k,val){ try{ var s=st(k); s.h=!!val; s.u=1; save(); refreshMeta(); paintMarks(); pushTick(k, !!val); }catch(e){} };
   function has(o,k){ return Object.prototype.hasOwnProperty.call(o,k); }
   function st(k){
     var nn=String(parseInt(k.slice(1),10));
@@ -1408,6 +1420,8 @@ window.SHEET_STATE = { seen:{}, read:{}, imp:{}, tick:{}, ok:false, err:false, t
     var heads=panelEl.querySelectorAll('.vhead[data-ep]');
     for(var i=0;i<heads.length;i++){
       var h=heads[i], k=h.getAttribute('data-ep');
+      var box=h.querySelector('input[data-epk]');
+      if(box){ try{ box.checked=!!st(k).h; }catch(e){} }
       var old=h.querySelector('.ep-mark'); if(old) old.parentNode.removeChild(old);
       var html=markHTML(k);
       if(!html) continue;
@@ -1485,6 +1499,15 @@ window.SHEET_STATE = { seen:{}, read:{}, imp:{}, tick:{}, ok:false, err:false, t
       var k=t.getAttribute('data-k'), f=t.getAttribute('data-f'), s=st(k);
       s[f]=!!t.checked; s.u=1; save(); refreshMeta(); paintMarks(); if(f==='h') pushTick(k, t.checked);
     }
+  },true);
+
+  /* تشييك «سمعت» من كارت الحلقة في تاب القراءة (شغال حتى لو تاب «متابعة» مقفول) */
+  document.addEventListener('change',function(e){
+    var t=e.target;
+    if(!t||!t.getAttribute) return;
+    var k=t.getAttribute('data-epk');
+    if(!k) return;
+    window.__setSeen(k, t.checked);
   },true);
 
   window.__sheetApplied=function(){
