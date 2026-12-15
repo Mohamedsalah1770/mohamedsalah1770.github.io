@@ -1099,11 +1099,12 @@ window.SHEET_STATE = { seen:{}, read:{}, imp:{}, ok:false, err:false, ticksOk:fa
   var ID='1phcMKO38PDEviQ9tJrs34X10xIFJ3QuuVmP0VPkNmYU';
   var MAIN_GID='1056732201', TICKS_GID='437346140';
   var doneMain=false, doneTicks=false;
-  function rowsOf(res){
+  function rowsOf(res, ncol){
     var out=[], rows=(res&&res.table&&res.table.rows)||[];
+    ncol=ncol||0;
     for(var i=0;i<rows.length;i++){
       var c=(rows[i]&&rows[i].c)||[];
-      var n=c[0]?c[0].v:null;
+      var n=c[ncol]?c[ncol].v:null;
       if(n===null||n===undefined) continue;
       n=String(parseInt(n,10));
       if(!n||n==='NaN') continue;
@@ -1115,7 +1116,7 @@ window.SHEET_STATE = { seen:{}, read:{}, imp:{}, ok:false, err:false, ticksOk:fa
   function applied(){ if(typeof window.__sheetApplied==='function'){ try{ window.__sheetApplied(); }catch(e){} } }
   function load(gid, handler){
     var cb='__shcb'+Math.random().toString(36).slice(2);
-    window[cb]=function(res){ try{ handler(rowsOf(res)); }catch(e){} applied(); };
+    window[cb]=function(res){ try{ handler(rowsOf(res, gid===TICKS_GID?1:0)); }catch(e){} applied(); };
     var el=document.createElement('script');
     el.src='https://docs.google.com/spreadsheets/d/'+ID+'/gviz/tq?gid='+gid+'&tqx=responseHandler:'+cb;
     el.onerror=function(){ window.SHEET_STATE.err=true; };
@@ -1131,7 +1132,7 @@ window.SHEET_STATE = { seen:{}, read:{}, imp:{}, ok:false, err:false, ticksOk:fa
     });
     SHEET_STATE.seen=seen; SHEET_STATE.read=read; SHEET_STATE.imp=imp; SHEET_STATE.ok=true;
   });
-  load(TICKS_GID, function(rows){
+  load(TICKS_GID, function(rows){ /* رقم الحلقة في العمود التاني: الأول timestamp */
     doneTicks=true;
     rows.forEach(function(r){ if(r.n) SHEET_STATE.seen[r.n]=1; });
     SHEET_STATE.ticksOk=true;
