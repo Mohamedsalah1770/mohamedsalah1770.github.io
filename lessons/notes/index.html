@@ -1132,7 +1132,7 @@ const EP_TYPE = {"4":"عملي","5":"نظري","6":"نظري","7":"نظري","8"
     if(byTheme[-1]&&byTheme[-1].length) GROUPS.push({id:'other',h:'غير مصنّف',eps:byTheme[-1]});
   })();
 
-  var filter='all', sort='least';
+  var filter='all', sort='num';
   var openIds={}, built={};
   var panelEl=document.getElementById('panel'), tabsEl=document.getElementById('tabs');
   if(!panelEl||!tabsEl) return;
@@ -1232,8 +1232,8 @@ const EP_TYPE = {"4":"عملي","5":"نظري","6":"نظري","7":"نظري","8"
         '<button class="tk-chip'+(filter==='theory'?' on':'')+'" type="button" data-flt="theory">نظري</button>'+
       '</div>'+
       '<div class="tk-tools"><label class="tk-sort">ترتيب<select id="tk-sort">'+
-        '<option value="least"'+(sort==='least'?' selected':'')+'>الأقل إنجازاً الأول</option>'+
         '<option value="num"'+(sort==='num'?' selected':'')+'>رقم الحلقة</option>'+
+        '<option value="least"'+(sort==='least'?' selected':'')+'>الأقل إنجازاً الأول</option>'+
         '<option value="newest"'+(sort==='newest'?' selected':'')+'>الأحدث</option>'+
       '</select></label><button class="tk-reset" type="button" id="tk-reset">تصفير</button></div></div>';
   }
