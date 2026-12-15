@@ -1,0 +1,2640 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="keto" data-mode="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 11: Diabetic Ketoacidosis (DKA) | بروتوكول الطوارئ والعناية المركزة للحماض الكيتوني السكري بالسوق المصري</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       DECOUPLED THEME PALETTES + INDEPENDENT DARK MODE
+       4 Specialty Palettes:
+       1. keto      -> ER & ICU Acidosis Crimson / Ruby (Default DKA Theme)
+       2. potassium -> Electrolyte & Cardiac Guard Amber / Gold
+       3. neuro     -> Nelson Pediatric Cerebral Edema Sapphire / Indigo
+       4. insulin   -> Anion Gap Closure Emerald / Teal
+       ========================================================================== */
+    :root,
+    html[data-theme="keto"] {
+      --primary: #dc2626;
+      --primary-hover: #b91c1c;
+      --primary-soft: #fee2e2;
+      --primary-border: #fca5a5;
+      --accent: #7c3aed;
+      --accent-soft: #ede9fe;
+      --hero-grad-1: #7f1d1d;
+      --hero-grad-2: #dc2626;
+      --hero-grad-3: #9333ea;
+    }
+
+    html[data-theme="potassium"] {
+      --primary: #d97706;
+      --primary-hover: #b45309;
+      --primary-soft: #fef3c7;
+      --primary-border: #fcd34d;
+      --accent: #dc2626;
+      --accent-soft: #fee2e2;
+      --hero-grad-1: #78350f;
+      --hero-grad-2: #d97706;
+      --hero-grad-3: #b91c1c;
+    }
+
+    html[data-theme="neuro"] {
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #dbeafe;
+      --primary-border: #93c5fd;
+      --accent: #0891b2;
+      --accent-soft: #cffafe;
+      --hero-grad-1: #1e3a8a;
+      --hero-grad-2: #2563eb;
+      --hero-grad-3: #0e7490;
+    }
+
+    html[data-theme="insulin"] {
+      --primary: #0d9488;
+      --primary-hover: #0f766e;
+      --primary-soft: #ccfbf1;
+      --primary-border: #5eead4;
+      --accent: #2563eb;
+      --accent-soft: #dbeafe;
+      --hero-grad-1: #134e4a;
+      --hero-grad-2: #0d9488;
+      --hero-grad-3: #1d4ed8;
+    }
+
+    /* LIGHT MODE SURFACES (Default) */
+    html[data-mode="light"] {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-muted: #f1f5f9;
+      --bg-elevated: #ffffff;
+      --text-main: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.09);
+      --trade-bg: #dcfce7;
+      --trade-text: #14532d;
+      --trade-border: #86efac;
+      --generic-bg: #f3e8ff;
+      --generic-text: #581c87;
+      --generic-border: #d8b4fe;
+      --en-bg: #f1f5f9;
+      --en-text: #0f172a;
+      --en-border: #cbd5e1;
+      --ref-bg: #e0f2fe;
+      --ref-text: #075985;
+      --ref-border: #7dd3fc;
+      --danger-bg: #fef2f2;
+      --danger-text: #991b1b;
+      --danger-border: #fca5a5;
+      --warn-bg: #fffbeb;
+      --warn-text: #92400e;
+      --warn-border: #fcd34d;
+      --success-bg: #f0fdf4;
+      --success-text: #166534;
+      --success-border: #86efac;
+    }
+
+    /* DARK MODE SURFACES (Independent of chosen specialty theme) */
+    html[data-mode="dark"] {
+      --bg-page: #0b1120;
+      --bg-card: #111827;
+      --bg-muted: #1e293b;
+      --bg-elevated: #1f2937;
+      --text-main: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-color: #1e293b;
+      --border-strong: #334155;
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.45);
+      --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.6);
+      --trade-bg: rgba(22, 163, 74, 0.22);
+      --trade-text: #86efac;
+      --trade-border: #22c55e;
+      --generic-bg: rgba(147, 51, 234, 0.24);
+      --generic-text: #e9d5ff;
+      --generic-border: #a855f7;
+      --en-bg: rgba(30, 41, 59, 0.9);
+      --en-text: #e2e8f0;
+      --en-border: #475569;
+      --ref-bg: rgba(3, 105, 161, 0.28);
+      --ref-text: #7dd3fc;
+      --ref-border: #38bdf8;
+      --danger-bg: rgba(153, 27, 27, 0.25);
+      --danger-text: #fecaca;
+      --danger-border: #ef4444;
+      --warn-bg: rgba(146, 64, 14, 0.25);
+      --warn-text: #fde68a;
+      --warn-border: #f59e0b;
+      --success-bg: rgba(22, 101, 52, 0.25);
+      --success-text: #bbf7d0;
+      --success-border: #22c55e;
+      --primary-soft: rgba(220, 38, 38, 0.16);
+      --accent-soft: rgba(124, 58, 237, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.8;
+      font-size: 16px;
+      transition: background 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+    }
+
+    /* ==========================================================================
+       NON-STICKY TOP UTILITY BAR (Stays at the very top of page only)
+       ========================================================================== */
+    .top-utility-bar {
+      position: relative;
+      z-index: 50;
+      background: var(--bg-card);
+      border-bottom: 2px solid var(--border-strong);
+      padding: 0.75rem 1.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .utility-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+
+    .brand-cluster {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, var(--hero-grad-1), var(--hero-grad-2));
+      color: #fff;
+      font-weight: 900;
+      font-size: 0.85rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 10px;
+      letter-spacing: 0.4px;
+      white-space: nowrap;
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--text-main);
+    }
+
+    .controls-cluster {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .search-box {
+      position: relative;
+      min-width: 230px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-muted);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.88rem;
+    }
+
+    .search-box input:focus {
+      outline: 2px solid var(--primary);
+      background: var(--bg-card);
+    }
+
+    .theme-pills {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: var(--bg-muted);
+      padding: 0.25rem 0.4rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+    }
+
+    .theme-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.28rem 0.65rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .theme-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .mode-toggle-btn {
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-muted);
+      color: var(--text-main);
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 0.38rem 0.85rem;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.2s;
+    }
+
+    .mode-toggle-btn:hover {
+      border-color: var(--primary);
+    }
+
+    /* ==========================================================================
+       HERO BANNER & KPI STRIP
+       ========================================================================== */
+    .hero-banner {
+      background: linear-gradient(135deg, var(--hero-grad-1) 0%, var(--hero-grad-2) 55%, var(--hero-grad-3) 100%);
+      color: #ffffff;
+      padding: 1.8rem 1.25rem 1.5rem;
+      border-bottom: 3px solid var(--primary-border);
+    }
+
+    .hero-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .hero-tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-pill {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.2rem 0.7rem;
+      border-radius: 999px;
+      direction: ltr;
+    }
+
+    .hero-title {
+      font-size: 1.7rem;
+      font-weight: 900;
+      line-height: 1.35;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-subtitle {
+      font-size: 0.96rem;
+      opacity: 0.95;
+      max-width: 1180px;
+      margin-bottom: 1.2rem;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .kpi-card {
+      background: rgba(15, 23, 42, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 12px;
+      padding: 0.7rem 0.9rem;
+      backdrop-filter: blur(6px);
+    }
+
+    .kpi-label {
+      font-size: 0.76rem;
+      opacity: 0.85;
+      font-weight: 700;
+    }
+
+    .kpi-val {
+      font-size: 1.05rem;
+      font-weight: 900;
+      direction: ltr;
+      text-align: right;
+      color: #fef08a;
+      margin-top: 0.15rem;
+    }
+
+    .kpi-sub {
+      font-size: 0.75rem;
+      opacity: 0.9;
+      margin-top: 0.1rem;
+    }
+
+    /* ==========================================================================
+       MAIN NAVIGATION TABS (Non-sticky so scrolling stays completely open)
+       ========================================================================== */
+    .main-nav-wrap {
+      max-width: 1400px;
+      margin: 1rem auto 0;
+      padding: 0 1.25rem;
+    }
+
+    .main-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      background: var(--bg-card);
+      padding: 0.55rem;
+      border-radius: 14px;
+      border: 1.5px solid var(--border-strong);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tab-btn {
+      flex: 1 1 auto;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 0.65rem 0.95rem;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+    }
+
+    .tab-btn:hover {
+      background: var(--bg-muted);
+      color: var(--text-main);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(220, 38, 38, 0.28);
+    }
+
+    /* ==========================================================================
+       CONTAINER & TAB PANELS
+       ========================================================================== */
+    .container {
+      max-width: 1400px;
+      margin: 1.25rem auto 4rem;
+      padding: 0 1.25rem;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+      animation: fadeIn 0.22s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       MEDICAL TERMS, REFERENCE BADGES, TRADE (GREEN) & GENERIC (PURPLE) PILLS
+       ========================================================================== */
+    .en-term {
+      display: inline-block;
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+      direction: ltr;
+      background: var(--en-bg);
+      color: var(--en-text);
+      border: 1px solid var(--en-border);
+      padding: 0.04rem 0.42rem;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.87em;
+      margin: 0 2px;
+    }
+
+    .ref-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-family: 'Segoe UI', sans-serif;
+      direction: ltr;
+      background: var(--ref-bg);
+      color: var(--ref-text);
+      border: 1px solid var(--ref-border);
+      padding: 0.04rem 0.48rem;
+      border-radius: 6px;
+      font-weight: 800;
+      font-size: 0.8em;
+      margin: 0 2px;
+    }
+
+    .trade-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--trade-bg);
+      color: var(--trade-text);
+      border: 1.5px solid var(--trade-border);
+      padding: 0.08rem 0.55rem;
+      border-radius: 7px;
+      font-weight: 800;
+      font-size: 0.88em;
+      direction: ltr;
+      margin: 0 2px;
+    }
+
+    .generic-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--generic-bg);
+      color: var(--generic-text);
+      border: 1.5px solid var(--generic-border);
+      padding: 0.08rem 0.55rem;
+      border-radius: 7px;
+      font-weight: 800;
+      font-size: 0.88em;
+      direction: ltr;
+      margin: 0 2px;
+    }
+
+    .brand-crown {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: var(--trade-bg);
+      color: var(--trade-text);
+      border: 1.5px solid #f59e0b;
+      padding: 0.08rem 0.55rem;
+      border-radius: 7px;
+      font-weight: 900;
+      font-size: 0.87em;
+      direction: ltr;
+      margin: 0 2px;
+    }
+
+    /* ==========================================================================
+       CARDS, MICRO-SECTIONS, TABLES, & CALLOUT BOXES
+       ========================================================================== */
+    .sub-jump-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.2rem;
+      background: var(--bg-card);
+      padding: 0.65rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+    }
+
+    .jump-chip {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-muted);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.35rem 0.7rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .jump-chip:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .micro-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-strong);
+      border-right: 6px solid var(--primary);
+      border-radius: 16px;
+      padding: 1.35rem 1.45rem;
+      margin-bottom: 1.4rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .micro-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      border-bottom: 2px solid var(--border-color);
+      padding-bottom: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .micro-badge {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 900;
+      font-size: 0.78rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 8px;
+      direction: ltr;
+    }
+
+    .micro-title {
+      font-size: 1.22rem;
+      font-weight: 900;
+      color: var(--text-main);
+      flex: 1;
+    }
+
+    .sub-heading {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 1rem 0 0.55rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .clinical-list {
+      list-style: none;
+      padding-right: 0.3rem;
+    }
+
+    .clinical-list li {
+      position: relative;
+      padding-right: 1.25rem;
+      margin-bottom: 0.65rem;
+      color: var(--text-secondary);
+    }
+
+    .clinical-list li::before {
+      content: "◆";
+      position: absolute;
+      right: 0;
+      top: 0;
+      color: var(--primary);
+      font-size: 0.8rem;
+    }
+
+    .formula-box {
+      background: var(--bg-muted);
+      border: 2px dashed var(--primary);
+      border-radius: 12px;
+      padding: 0.9rem 1.1rem;
+      margin: 0.85rem 0;
+      font-weight: 800;
+      direction: ltr;
+      text-align: left;
+      font-family: 'Segoe UI', monospace, sans-serif;
+    }
+
+    .pearl-box {
+      background: var(--warn-bg);
+      border: 1.5px solid var(--warn-border);
+      border-right: 6px solid #f59e0b;
+      color: var(--warn-text);
+      padding: 1rem 1.15rem;
+      border-radius: 12px;
+      margin-top: 1rem;
+    }
+
+    .trap-box {
+      background: var(--danger-bg);
+      border: 1.5px solid var(--danger-border);
+      border-right: 6px solid #dc2626;
+      color: var(--danger-text);
+      padding: 1rem 1.15rem;
+      border-radius: 12px;
+      margin-top: 0.9rem;
+    }
+
+    .safe-box {
+      background: var(--success-bg);
+      border: 1.5px solid var(--success-border);
+      border-right: 6px solid #16a34a;
+      color: var(--success-text);
+      padding: 1rem 1.15rem;
+      border-radius: 12px;
+      margin-top: 0.9rem;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1rem 0;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-strong);
+    }
+
+    table.clinical-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+      background: var(--bg-card);
+    }
+
+    table.clinical-table th {
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 0.75rem 0.9rem;
+      text-align: right;
+      border-bottom: 2px solid var(--border-strong);
+    }
+
+    table.clinical-table td {
+      padding: 0.72rem 0.9rem;
+      border-bottom: 1px solid var(--border-color);
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      vertical-align: top;
+    }
+
+    table.clinical-table tr:nth-child(even) td {
+      background: var(--bg-muted);
+    }
+
+    /* ==========================================================================
+       CALCULATOR GRID & INTERACTIVE PANELS (TAB 2)
+       ========================================================================== */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(410px, 1fr));
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 520px) {
+      .calc-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .calc-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-strong);
+      border-top: 5px solid var(--primary);
+      border-radius: 16px;
+      padding: 1.25rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .calc-title {
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 0.65rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.28rem;
+    }
+
+    .form-group label {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--text-secondary);
+    }
+
+    .form-group input,
+    .form-group select {
+      padding: 0.52rem 0.7rem;
+      border-radius: 9px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-muted);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .calc-result {
+      background: var(--bg-muted);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 0.95rem 1.05rem;
+      font-size: 0.9rem;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .preset-chip {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-muted);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.22rem 0.55rem;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .preset-chip:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* ==========================================================================
+       STEPWISE CLINICAL TREATMENT ALGORITHMS (100% PURE ENGLISH + KEEP/ADD/SWITCH)
+       ========================================================================== */
+    .en-pane {
+      direction: ltr;
+      text-align: left;
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.7;
+    }
+
+    .step-line-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-strong);
+      border-left: 6px solid var(--primary);
+      border-radius: 14px;
+      padding: 1.1rem 1.25rem;
+      margin-bottom: 1rem;
+      box-shadow: var(--shadow-sm);
+      direction: ltr;
+      text-align: left;
+    }
+
+    .step-line-card.line-2 { border-left-color: #d97706; }
+    .step-line-card.line-3 { border-left-color: #2563eb; }
+    .step-line-card.line-4 { border-left-color: #0d9488; }
+
+    .step-status-banner {
+      background: var(--bg-muted);
+      border: 1px dashed var(--border-strong);
+      border-radius: 10px;
+      padding: 0.65rem 0.9rem;
+      margin: 0.55rem 0 0.75rem;
+      font-size: 0.9rem;
+    }
+
+    .act-keep {
+      display: inline-block;
+      background: #dcfce7;
+      color: #166534;
+      border: 1.5px solid #86efac;
+      padding: 1px 8px;
+      border-radius: 6px;
+      font-weight: 900;
+      font-size: 0.8rem;
+    }
+
+    .act-addon {
+      display: inline-block;
+      background: #f3e8ff;
+      color: #6b21a8;
+      border: 1.5px solid #d8b4fe;
+      padding: 1px 8px;
+      border-radius: 6px;
+      font-weight: 900;
+      font-size: 0.8rem;
+    }
+
+    .act-switch {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1.5px solid #fcd34d;
+      padding: 1px 8px;
+      border-radius: 6px;
+      font-weight: 900;
+      font-size: 0.8rem;
+    }
+
+    .act-stop {
+      display: inline-block;
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1.5px solid #fca5a5;
+      padding: 1px 8px;
+      border-radius: 6px;
+      font-weight: 900;
+      font-size: 0.8rem;
+    }
+
+    .ar-counsel-box {
+      direction: rtl;
+      text-align: right;
+      font-family: 'Cairo', sans-serif;
+      background: var(--primary-soft);
+      border-right: 4px solid var(--primary);
+      padding: 0.65rem 0.9rem;
+      border-radius: 8px;
+      margin-top: 0.75rem;
+      color: var(--text-main);
+      font-size: 0.9rem;
+    }
+
+    /* ==========================================================================
+       HIGH-CONTRAST SVG ATLAS & MODAL
+       ========================================================================== */
+    .atlas-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 560px) {
+      .atlas-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .atlas-card {
+      background: #0f172a;
+      color: #f8fafc;
+      border: 2px solid #334155;
+      border-radius: 16px;
+      padding: 1rem;
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .atlas-card:hover {
+      transform: translateY(-2px);
+      border-color: #38bdf8;
+    }
+
+    .atlas-card h4 {
+      color: #f8fafc;
+      margin-bottom: 0.5rem;
+      font-size: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .svg-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.88);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .svg-modal-backdrop.open {
+      display: flex;
+    }
+
+    .svg-modal-box {
+      background: #0f172a;
+      border: 2px solid #38bdf8;
+      border-radius: 16px;
+      max-width: 1100px;
+      width: 100%;
+      padding: 1.25rem;
+      color: #f8fafc;
+    }
+
+    /* ==========================================================================
+       SCROLL TO TOP FAB
+       ========================================================================== */
+    .scroll-top-fab {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      z-index: 900;
+      background: var(--primary);
+      color: #ffffff;
+      border: 2px solid #ffffff;
+      border-radius: 999px;
+      padding: 0.5rem 0.95rem;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      box-shadow: var(--shadow-md);
+      display: none;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .scroll-top-fab.visible {
+      display: inline-flex;
+    }
+
+    .btn-action {
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.86rem;
+      padding: 0.5rem 0.95rem;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    .btn-action:hover {
+      background: var(--primary-hover);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==========================================================================
+       NON-STICKY TOP UTILITY BAR (Stays at top of page only and scrolls away)
+       ========================================================================== -->
+  <header class="top-utility-bar" id="topUtilityBar">
+    <div class="utility-inner">
+      <div class="brand-cluster">
+        <span class="brand-badge">CHAPTER 11 • THE ER &amp; ICU BEAST (DKA)</span>
+        <span class="brand-title">موسوعة الحماض الكيتوني السكري (Diabetic Ketoacidosis) وبروتوكولات الطوارئ والرعاية بمصر</span>
+      </div>
+
+      <div class="controls-cluster">
+        <div class="search-box">
+          <input type="text" id="globalSearchInput" placeholder="ابحث عن بروتوكول، معادلة، أو دواء (مثل Actrapid, Potassium, Anion Gap, Mannitol)..." oninput="filterEncyclopedia(this.value)" />
+        </div>
+
+        <div class="theme-pills" role="group" aria-label="Specialty Theme Selector">
+          <button type="button" class="theme-btn active" data-theme-val="keto" onclick="setSpecialtyTheme('keto')">🔥 ICU Keto Crimson</button>
+          <button type="button" class="theme-btn" data-theme-val="potassium" onclick="setSpecialtyTheme('potassium')">⚡ K+ Guard Amber</button>
+          <button type="button" class="theme-btn" data-theme-val="neuro" onclick="setSpecialtyTheme('neuro')">🧠 Nelson Brain Blue</button>
+          <button type="button" class="theme-btn" data-theme-val="insulin" onclick="setSpecialtyTheme('insulin')">💉 Insulin &amp; Gap Teal</button>
+        </div>
+
+        <button type="button" class="mode-toggle-btn" id="darkModeToggleBtn" onclick="toggleDarkMode()">
+          <span id="darkModeIcon">🌙</span>
+          <span id="darkModeLabel">Dark Mode</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       HERO BANNER & HIGH-YIELD DKA KPIs
+       ========================================================================== -->
+  <section class="hero-banner">
+    <div class="hero-inner">
+      <div class="hero-tag-row">
+        <span class="hero-pill">Pocket Medicine (MGH)</span>
+        <span class="hero-pill">Oxford Handbook of EM</span>
+        <span class="hero-pill">Nelson Essentials of Pediatrics</span>
+        <span class="hero-pill">Symptom to Diagnosis</span>
+        <span class="hero-pill">Basic ER Handbook (Egypt)</span>
+      </div>
+      <h1 class="hero-title">Chapter 11: Diabetic Ketoacidosis (DKA) | وحش الاستقبال والرعاية المركزة وبروتوكول الأعمدة الثلاثة</h1>
+      <p class="hero-subtitle">
+        المرجع السريري والقانوني الشامل لتفكيك الثالوث التشخيصي (<span class="en-term">Glucose &gt; 250 mg/dL, Ketonemia/Ketonuria, &amp; HAGMA pH &lt; 7.30 / HCO3 &lt; 18 / AG &gt; 12</span>)، فخ الـ <span class="en-term">Euglycemic DKA</span> مع أدوية الـ <span class="en-term">SGLT2 Inhibitors</span> والحمل، بروتوكول الأعمدة الثلاثة (<span class="en-term">Fluids ➔ Potassium Gatekeeper K+ &lt; 3.3 ➔ Actrapid Syringe Pump</span>)، وبروتوكول <span class="en-term">Nelson</span> لحماية الأطفال من ارتشاح المخ القاتل (<span class="en-term">Cerebral Edema</span>).
+      </p>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">الثالوث التشخيصي للـ DKA</div>
+          <div class="kpi-val">BG &gt; 250 | pH &lt; 7.30 | HCO3 &lt; 18</div>
+          <div class="kpi-sub">مع Ketones +2/+3 و Anion Gap &gt; 10–12 mEq/L</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">الخط الأحمر القاتل للبوتاسيوم</div>
+          <div class="kpi-val">K+ &lt; 3.3 mEq/L ➔ HOLD INSULIN!</div>
+          <div class="kpi-sub">إعطاء الأنسولين تحت 3.3 يسبب VF &amp; Cardiac Arrest فوري</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">مضخة الأنسولين المائي بمصر</div>
+          <div class="kpi-val">Actrapid 50U in 50mL NS (0.1 U/kg/h)</div>
+          <div class="kpi-sub">سرعة المضخة = الوزن ÷ 10 مل/ساعة (هبوط آمن 50–70/ساعة)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">نقطة إضافة الجلوكوز 5%</div>
+          <div class="kpi-val">Add D5W when BG 200–250 mg/dL</div>
+          <div class="kpi-sub">استمر في ضخ الأنسولين مع الـ D5W حتى تنغلق الـ Anion Gap</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">قاعدة التحويل لـ SC Insulin</div>
+          <div class="kpi-val">1–2 Hr Overlap Before Stopping IV</div>
+          <div class="kpi-sub">نصف عمر الـ IV Regular Insulin هو 5 دقائق فقط!</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       MAIN NAVIGATION TABS
+       ========================================================================== -->
+  <nav class="main-nav-wrap" aria-label="Main Sections">
+    <div class="main-tabs">
+      <button type="button" class="tab-btn active" data-tab="tab-encyclopedia" onclick="switchTab('tab-encyclopedia')">
+        📚 1. الموسوعة الإكلينيكية (9 Micro-Sections)
+      </button>
+      <button type="button" class="tab-btn" data-tab="tab-calculators" onclick="switchTab('tab-calculators')">
+        🧮 2. حاسبات الرعاية والطوارئ (6 Live Calculators)
+      </button>
+      <button type="button" class="tab-btn" data-tab="tab-algorithms" onclick="switchTab('tab-algorithms')">
+        🧭 3. خوارزميات العلاج (100% English KEEP/ADD/SWITCH)
+      </button>
+      <button type="button" class="tab-btn" data-tab="tab-formulary" onclick="switchTab('tab-formulary')">
+        💊 4. أدوية السوق المصري وباني تذكرة الرعاية
+      </button>
+      <button type="button" class="tab-btn" data-tab="tab-atlas" onclick="switchTab('tab-atlas')">
+        🔬 5. أطلس الـ DKA وارتشاح المخ (SVG Zoom Atlas)
+      </button>
+      <button type="button" class="tab-btn" data-tab="tab-quiz" onclick="switchTab('tab-quiz')">
+        🧠 6. حالات إكلينيكية واختبار (Clinical Cases)
+      </button>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- ========================================================================
+         TAB 1: THE 9 MICRO-SECTIONS ENCYCLOPEDIA ACROSS 4 SUBSECTIONS
+         ======================================================================== -->
+    <section id="tab-encyclopedia" class="tab-panel active">
+
+      <div class="sub-jump-bar">
+        <button type="button" class="jump-chip" onclick="scrollToSection('ms1-1')">1.1 Triage &amp; Diagnostic Triad</button>
+        <button type="button" class="jump-chip" onclick="scrollToSection('ms1-2')">1.2 Presentations &amp; Surgical Abdomen Trap</button>
+        <button type="button" class="jump-chip" onclick="scrollToSection('ms1-3')">1.3 Red Flags &amp; Euglycemic DKA Trap</button>
+        <button type="button" class="jump-chip" onclick="scrollToSection('ms2-1')">2.1 Labs, Anion Gap &amp; Corrected Na</button>
+        <button type="button" class="jump-chip" onclick="scrollToSection('ms2-2')">2.2 The 3-Pillar Resuscitation Protocol</button>
+        <button type="button" class="jump-chip" onclick="scrollToSection('ms3-1')">3.1 Pediatric Nelson &amp; Cerebral Edema</button>
+        <button type="button" class="jump-chip" onclick="scrollToSection('ms3-2')">3.2 Pregnancy &amp; Lactation Mandates</button>
+        <button type="button" class="jump-chip" onclick="scrollToSection('ms4-1')">4.1 Sick-Day Rules &amp; Mixtard Trap</button>
+        <button type="button" class="jump-chip" onclick="scrollToSection('ms4-2')">4.2 K+ &lt; 3.3 Mistake, Overlap &amp; Legal Charting</button>
+      </div>
+
+      <!-- MICRO-SECTION 1.1 -->
+      <article class="micro-card searchable-block" id="ms1-1">
+        <div class="micro-header">
+          <span class="micro-badge">Subsection 1 • Micro-Section 1.1</span>
+          <h2 class="micro-title">Title, Triage, and The Diagnostic Triad (Hyperglycemic Metabolic Crisis &amp; HDU/ICU Triage)</h2>
+        </div>
+
+        <h3 class="sub-heading">1. عقلية الفرز في الاستقبال (<span class="en-term">The ER Triage Mindset &amp; HDU/ICU Disposition</span>)</h3>
+        <ul class="clinical-list">
+          <li>
+            <strong>التصنيف ومكان حجز المريض (<span class="en-term">Triage &amp; Disposition</span>):</strong>
+            بناءً على <span class="ref-badge">📘 Oxford Handbook of Emergency Medicine</span>، تُصنف حالة الـ <span class="en-term">Diabetic Ketoacidosis (DKA)</span> كطوارئ أيضية من الدرجة القصوى (<span class="en-term">Systemic Metabolic Crisis</span>)، ويُمنع تماماً حجز المريض في عنبر باطنة عادي (<span class="en-term">General Ward</span>). المسار الإكلينيكي الإلزامي هو النقل الفوري لغرفة الإنعاش (<span class="en-term">Resuscitation Bay</span>) ثم الحجز في العناية المركزة (<span class="en-term">ICU</span>) أو وحدة الاعتماد العالي (<span class="en-term">High-Dependency Unit — HDU</span>) لضمان المراقبة اللصيقة للسوائل والأملاح والعلامات الحيوية كل ساعة.
+          </li>
+          <li>
+            <strong>التفسير الفيزيولوجي للأزمة (<span class="en-term">Absolute Insulin Deficiency &amp; Unchecked Lipolysis</span>):</strong>
+            يشرح <span class="ref-badge">📕 Pocket Medicine - MGH</span> أن الأزمة ليست الارتفاع العابر للسكر، بل هي حالة غياب تام أو شبه تام للأنسولين الفعال (<span class="en-term">Absolute Insulin Deficiency</span>) مع انفجار هرمونات التوتر المضادة (<span class="en-term">Counter-Regulatory Hormones: Glucagon, Cortisol, Catecholamines, Growth Hormone</span>). تعجز الخلايا عن إدخال الجلوكوز، فيلجأ الجسم لتكسير الدهون بشراهة (<span class="en-term">Massive Lipolysis</span>)، مما يغرق الكبد بالأحماض الدهنية الحرة التي تتحول إلى أحماض كيتونية سامة (<span class="en-term">Ketoacids: Beta-hydroxybutyrate &amp; Acetoacetate</span>).
+          </li>
+        </ul>
+
+        <h3 class="sub-heading">2. تفكيك الثالوث التشخيصي للـ DKA (<span class="en-term">The Diagnostic Triad Breakdown</span>)</h3>
+        <p>لكي تؤكد تشخيص الـ <span class="en-term">DKA</span> وتكتبه في التذكرة الطبية، يضع <span class="ref-badge">📕 Pocket Medicine</span> و <span class="ref-badge">📘 Oxford Handbook</span> ثلاثة أركان يجب أن تجتمع معاً:</p>
+        <ul class="clinical-list">
+          <li>
+            <strong>الركن الأول — ارتفاع السكر في الدم (<span class="en-term">Hyperglycemia &gt; 250 mg/dL</span>):</strong>
+            وفقاً لـ <span class="ref-badge">📕 Pocket Medicine</span>، يكون سكر الدم أكبر من <span class="en-term">250 mg/dL</span>.
+            <br>• <strong>الفخ الإكلينيكي (<span class="en-term">Euglycemic DKA Trap</span>):</strong> قد تكتمل أركان الحماض الكيتوني رغم أن قراءة السكر طبيعية أو أقل من <span class="en-term">250 mg/dL</span>، وذلك في <strong>الحوامل</strong>، أو <strong>مرضى الكبد / الصيام الطويل</strong>، أو المرضى الذين يتناولون أدوية عائلة <span class="generic-pill">SGLT2 Inhibitors</span> مثل <span class="brand-crown">👑 Jardiance (Empagliflozin)</span> أو <span class="brand-crown">👑 Forxiga (Dapagliflozin)</span>.
+          </li>
+          <li>
+            <strong>الركن الثاني — الكيتونيميا أو الكيتونيوريا (<span class="en-term">Ketosis: Ketonemia / Ketonuria</span>):</strong>
+            الدليل القاطع على تكسير الدهون. يؤكد <span class="ref-badge">📕 Pocket Medicine</span> أن قياس <span class="en-term">Serum Beta-hydroxybutyrate (&gt; 3.0 mmol/L)</span> في الدم هو الفحص الأدق ذهبياً. وفي الواقع السريري المصري (<span class="ref-badge">📗 Basic ER Handbook</span>)، الاعتماد السريع في الاستقبال يكون على شريط تحليل البول الإسعافي (<span class="en-term">Urine Dipstick Ketones +2 or +3</span>) لبدء الإنعاش فوراً.
+          </li>
+          <li>
+            <strong>الركن الثالث — الحماض الأيضي ذو الفجوة الأنيونية العالية (<span class="en-term">High Anion Gap Metabolic Acidosis — HAGMA</span>):</strong>
+            يحدد <span class="ref-badge">📕 Pocket Medicine</span> أن:
+            <span class="en-term">Arterial/Venous pH &lt; 7.30</span>، ومستوى البيكربونات <span class="en-term">Serum Bicarbonate (HCO3) &lt; 18 mEq/L</span>، والفجوة الأنيونية <span class="en-term">Anion Gap &gt; 10–12 mEq/L</span>.
+            <br>• <strong>قاعدة الغازات (<span class="en-term">VBG vs. ABG Rule</span>):</strong> يوجه <span class="ref-badge">📘 Oxford Handbook of EM</span> صراحة بعدم تعذيب المريض بوخز الشريان المتكرر؛ غازات الدم الوريدية (<span class="en-term">Venous Blood Gas — VBG</span>) كافية جداً ودقيقة لتشخيص ومتابعة الـ <span class="en-term">pH</span> والـ <span class="en-term">HCO3</span> (حيث إن <span class="en-term">Venous pH</span> أقل من الشرياني بمقدار <span class="en-term">0.03</span> فقط)، ويُقتصر استخدام <span class="en-term">ABG</span> على حالات الفشل التنفسي المصاحب.
+          </li>
+        </ul>
+
+        <div class="pearl-box">
+          <strong>💎 Supervisor Triage Pearls (<span class="ref-badge">📘 Oxford Handbook</span> &amp; <span class="ref-badge">📙 Symptom to Diagnosis</span>):</strong>
+          <br>1. <strong>قاعدة "عالج المريض ولا تنتظر المعمل" (<span class="en-term">Treat the Patient, Not the Lab</span>):</strong> بمجرد رؤية مريض ينهج بعمق، وسكره <span class="en-term">HI</span> على جهاز الـ <span class="en-term">BMG</span>، وشريط البول أثبت كيتونات (<span class="en-term">+2/+3</span>)، ابدأ فوراً في تركيب 2 كانيولا واسعة (<span class="en-term">2 Wide-Bore Cannulae 16G/18G</span>) وضخ أول لتر من <span class="generic-pill">Normal Saline 0.9%</span> دون انتظار كيمياء المعمل! (ولكن إياك أن تبدأ الأنسولين قبل رؤية البوتاسيوم!).
+          <br>2. <strong>فخ المريض الواعي (<span class="en-term">The Conscious DKA Trap</span>):</strong> مريض الـ <span class="en-term">Mild DKA</span> قد يدخل الطوارئ ماشياً على قدميه وبكامل وعيه (<span class="en-term">GCS 15/15</span>)؛ إياك أن تستهين به وتتركه في الاستقبال العادي لأن انهيار الدورة الدموية والوعي قد يحدث فجأة.
+        </div>
+      </article>
+
+      <!-- MICRO-SECTION 1.2 -->
+      <article class="micro-card searchable-block" id="ms1-2">
+        <div class="micro-header">
+          <span class="micro-badge">Subsection 1 • Micro-Section 1.2</span>
+          <h2 class="micro-title">Clinical Presentations Framework &amp; Dangerous Mimics (The Surgical Acute Abdomen Trap)</h2>
+        </div>
+
+        <h3 class="sub-heading">1. تفكيك الأعراض الكلاسيكية للـ DKA إكلينيكياً (<span class="ref-badge">📙 Symptom to Diagnosis</span> &amp; <span class="ref-badge">📕 Pocket Medicine</span>)</h3>
+        <ul class="clinical-list">
+          <li>
+            <strong>البوال والعطش الشديد (<span class="en-term">Polyuria, Polydipsia &amp; Severe Osmotic Dehydration</span>):</strong>
+            الجلوكوز العالي يتجاوز عتبة امتصاص الكلى (<span class="en-term">Renal Tubular Threshold ~180 mg/dL</span>) فينزل في البول ويسحب معه الماء والأملاح بشراسة (<span class="en-term">Osmotic Diuresis</span>)، مما يفقد المريض البالغ من <strong>6 إلى 9 لترات</strong> من سوائل جسمه (<span class="en-term">~100 mL/kg Free Water &amp; Electrolyte Deficit</span>).
+          </li>
+          <li>
+            <strong>التنفس العميق والسريع (<span class="en-term">Kussmaul Breathing / Air Hunger</span>):</strong>
+            يوضح <span class="ref-badge">📘 Oxford Handbook</span> أن هذا النمط (شهيق عميق جداً وسريع ومنتظم) ليس سببه مرض رئوي، بل هو استجابة تعويضية من مركز التنفس لطرد غاز ثاني أكسيد الكربون الحمضي (<span class="en-term">Blowing off CO2 — Respiratory Compensation for Metabolic Acidosis</span>).
+          </li>
+          <li>
+            <strong>رائحة الفم الفاكهية (<span class="en-term">Fruity / Nail-Polish Acetone Breath Odor</span>):</strong>
+            نتيجة تحول الأحماض الكيتونية إلى مادة الأسيتون المتطايرة (<span class="en-term">Volatile Acetone</span>) التي تخرج مع زفير الرئتين.
+          </li>
+          <li>
+            <strong>الغثيان والقيء المستمر (<span class="en-term">Nausea, Intractable Vomiting &amp; Acute Gastroparesis</span>):</strong>
+            الحماض الكيتوني يهيج منطقة الزناد الكيميائي للقيء بالمخ (<span class="en-term">Chemoreceptor Trigger Zone — CTZ</span>) ويسبب شللاً مؤقتاً في حركة المعدة (<span class="en-term">Delayed Gastric Emptying / Acute Diabetic Gastroparesis</span>).
+          </li>
+        </ul>
+
+        <h3 class="sub-heading">2. فخ البطن الجراحية الكارثي (<span class="en-term">The Surgical Acute Abdomen / Pseudo-Peritonitis Trap</span>)</h3>
+        <div class="trap-box">
+          <strong>🚨 المطب الجراحي القاتل (<span class="ref-badge">📙 Symptom to Diagnosis</span> &amp; <span class="ref-badge">📘 Oxford Handbook</span>):</strong>
+          <br>• <strong>السيناريو الخادع:</strong> شاب يدخل الاستقبال يصرخ من ألم رهيب في البطن (<span class="en-term">Severe Diffuse Abdominal Pain</span>) مع قيء مستمر وبطن متحجرة (<span class="en-term">Abdominal Guarding &amp; Rigidity</span>)، فيشتبه طبيب الامتياز في زائدة منفجرة (<span class="en-term">Perforated Appendicitis</span>) أو قرحة منفجرة (<span class="en-term">Perforated Peptic Ulcer</span>) أو التهاب بنكرياس حاد (<span class="en-term">Acute Pancreatitis</span>) ويطلبه للعمليات!
+          <br>• <strong>التفسير الباثوفسيولوجي:</strong> الجفاف العنيف والحماض الأيضي الحاد (<span class="en-term">Severe Acidemia &amp; Hypovolemia</span>) يسببان نقص تروية المساريقا (<span class="en-term">Mesenteric Ischemia</span>)، تمدد كبسولة الكبد، وشلل الأمعاء (<span class="en-term">Hypokalemic Ileus</span>) وتهيج البريتون الكيميائي، مما يخلق حالة <strong>التهاب بريتوني كاذب (<span class="en-term">Metabolic Pseudo-Peritonitis</span>)</strong> تتطابق 100% مع البطن الجراحية!
+          <br>• <strong>القاعدة الذهبية للمشرف:</strong> إياك أن ترسل مريض <span class="en-term">DKA</span> لغرفة العمليات قبل تصحيح الحماض الأيضي! ألم البطن الناتج عن الـ <span class="en-term">DKA</span> يختفي تماماً وتعود البطن لينة بمجرد إعطاء المحاليل وتصحيح الـ <span class="en-term">pH</span> وانغلاق الـ <span class="en-term">Anion Gap</span>. إذا انغلقت الفجوة الأنيونية واستمر ألم البطن التحجري، هنا فقط نبحث عن سبب جراحي حقيقي (مثل التهاب المرارة أو الزائدة أو البنكرياس) فجّر الـ <span class="en-term">DKA</span>.
+        </div>
+
+        <div class="pearl-box">
+          <strong>💎 لؤلؤة الواقع المصري (<span class="ref-badge">📗 Basic ER Handbook</span>) — فخ تشخيص "النزلة المعوية الحادة" (<span class="en-term">The Gastroenteritis Misdiagnosis</span>):</strong>
+          مريض الـ <span class="en-term">DKA</span> في بدايته يأتي بقيء وألم بالبطن؛ فتشخصه عيادة الطوارئ بالخطأ "نزلة معوية" وتعلق له زجاجة رينجر وحقنة مضاد قيء وتصرفه للمنزل ليعود بعد ساعات في غيبوبة كاملة! <strong>الدرع القانوني:</strong> أي مريض يدخل الاستقبال بقيء مستمر وألم بالبطن وجفاف، اسحب له <span class="en-term">Random Blood Glucose (BMG)</span> بجهاز السكر كإجراء روتيني فوري.
+        </div>
+      </article>
+
+      <!-- MICRO-SECTION 1.3 -->
+      <article class="micro-card searchable-block" id="ms1-3">
+        <div class="micro-header">
+          <span class="micro-badge">Subsection 1 • Micro-Section 1.3</span>
+          <h2 class="micro-title">Critical Red Flags &amp; The Euglycemic DKA Trap (SGLT2 Inhibitors &amp; Pregnancy)</h2>
+        </div>
+
+        <h3 class="sub-heading">1. علامات الخطر القصوى في الفرز (<span class="en-term">The 3 Critical Red Flags of Impending Arrest</span>)</h3>
+        <ul class="clinical-list">
+          <li>
+            <strong>1. نقص البوتاسيوم الخادع والقاتل (<span class="en-term">Severe Hypokalemia: Initial K+ &lt; 3.3 mEq/L</span>):</strong>
+            يُحذر <span class="ref-badge">📕 Pocket Medicine</span> من أن مريض الـ <span class="en-term">DKA</span> يفقد مخزون البوتاسيوم الكلي (<span class="en-term">Total Body Potassium Depletion: 3–5 mEq/kg</span>). إذا كان البوتاسيوم الأولي <span class="en-term">&lt; 3.3 mEq/L</span>، فإن إعطاء نقطة أنسولين واحدة سيدفع البوتاسيوم المتبقي لداخل الخلايا ويسبب توقف القلب الفوري (<span class="en-term">Fatal Ventricular Fibrillation / Cardiac Arrest</span>).
+          </li>
+          <li>
+            <strong>2. الصدمة وهبوط الدورة الدموية (<span class="en-term">Hypovolemic Shock: Loss of ~100 mL/kg or 7–9 Liters</span>):</strong>
+            يوضح <span class="ref-badge">📘 Oxford Handbook</span> أن وجود نبض خيطي سريع (<span class="en-term">Thready Tachycardia</span>)، هبوط ضغط الدم (<span class="en-term">Hypotension</span>)، وتأخر الامتلاء الشعيري (<span class="en-term">Delayed Capillary Refill &gt; 2 sec</span>) يعني صدمة نقص حجم تهدد بفشل كلوي حاد (<span class="en-term">Acute Kidney Injury — AKI</span>).
+          </li>
+          <li>
+            <strong>3. تدهور الوعي المفاجئ أو الصداع العنيف (<span class="en-term">Altered Sensorium / Drop in GCS / Sudden Headache</span>):</strong>
+            يؤكد <span class="ref-badge">📘 Nelson Essentials</span> في الأطفال و<span class="ref-badge">📘 Oxford</span> في الكبار أن أي صداع مفاجئ أو هبوط في الوعي أثناء العلاج هو العلامة الأولى لارتشاح المخ القاتل (<span class="en-term">Cerebral Edema &amp; Brainstem Herniation</span>) ويتطلب تدخلاً فورياً بـ <span class="generic-pill">Mannitol 20%</span>.
+          </li>
+        </ul>
+
+        <h3 class="sub-heading">2. فخ الحماض الكيتوني السوي السكر (<span class="en-term">The Euglycemic DKA Trap: Glucose &lt; 200–250 mg/dL</span>)</h3>
+        <ul class="clinical-list">
+          <li>
+            <strong>أ. مصيدة أدوية الجليفلوزين (<span class="en-term">SGLT2 Inhibitors Trap</span> — <span class="ref-badge">📕 Pocket Medicine</span>):</strong>
+            تعمل هذه الأدوية على طرد الجلوكوز في البول عن طريق الكلى (<span class="en-term">Renal Glucosuria</span>)، فتبدو قراءة السكر على الجهاز خادعة وممتازة (مثلاً <span class="en-term">140–180 mg/dL</span>)، بينما الخلايا تعاني من عجز الأنسولين وتنتج الكيتونات بكثافة!
+            <br>• <strong>الأسماء التجارية الشائعة في الصيدلية المصرية التي يجب السؤال عنها:</strong>
+            <br>— عائلة <span class="generic-pill">Empagliflozin</span>: <span class="brand-crown">👑 Jardiance</span>، <span class="trade-pill">Synjardy</span>، <span class="trade-pill">Glyxambi</span>، <span class="trade-pill">Empacoza</span>.
+            <br>— عائلة <span class="generic-pill">Dapagliflozin</span>: <span class="brand-crown">👑 Forxiga</span>، <span class="trade-pill">Xigduo XR</span>، <span class="trade-pill">Dapavel</span>.
+          </li>
+          <li>
+            <strong>ب. فخ الحمل والرضاعة (<span class="en-term">Pregnancy "Accelerated Starvation" Euglycemic DKA</span>):</strong>
+            يستهلك الجنين والمشيمة الجلوكوز بشراهة بينما ترفع هرمونات المشيمة مقاومة الأنسولين؛ فتدخل الأم الحامل في <span class="en-term">Euglycemic DKA</span> بسكر <span class="en-term">160–180 mg/dL</span> فقط، مع معدل وفيات أجنة مرعب يصل إلى <strong>30%</strong> إذا تم تشخيصها بالخطأ كـ <span class="en-term">Hyperemesis Gravidarum</span>!
+          </li>
+        </ul>
+      </article>
+
+      <!-- MICRO-SECTION 2.1 -->
+      <article class="micro-card searchable-block" id="ms2-1">
+        <div class="micro-header">
+          <span class="micro-badge">Subsection 2 • Micro-Section 2.1</span>
+          <h2 class="micro-title">Investigations Mapping, Anion Gap Calculation, Corrected Sodium &amp; ADA Severity Grid</h2>
+        </div>
+
+        <h3 class="sub-heading">1. خريطة الفحوصات الفورية في الطوارئ (<span class="en-term">Immediate STAT ER Investigations Map</span> — <span class="ref-badge">📘 Oxford</span> &amp; <span class="ref-badge">📗 Basic ER</span>)</h3>
+        <ul class="clinical-list">
+          <li><strong>1. السكر العشوائي بالمعمل وبالجهاز (<span class="en-term">BMG &amp; STAT Lab Plasma Glucose</span>).</strong></li>
+          <li><strong>2. غازات الدم الوريدية (<span class="en-term">Venous Blood Gas — VBG</span>):</strong> الفحص الملكي لتحديد <span class="en-term">pH</span> و<span class="en-term">HCO3</span> ومتابعة غلق الفجوة الأنيونية.</li>
+          <li><strong>3. لوحة وظائف الكلى والأملاح (<span class="en-term">Renal Panel &amp; Electrolytes: Na+, K+, Cl-, BUN, Creatinine</span>):</strong> بوصلة الأمان لتعديل البوتاسيوم وتقييم الـ <span class="en-term">Prerenal AKI</span>.</li>
+          <li><strong>4. شريط البول للكيتونات أو بيتا هيدروكسي بيوتيرات بالدم (<span class="en-term">Urine Ketone Dipstick +2/+3 or Serum Beta-hydroxybutyrate</span>).</strong></li>
+          <li><strong>5. صورة الدم الكاملة ورسم القلب (<span class="en-term">CBC &amp; 12-Lead ECG</span>):</strong> لاستبعاد الجلطة القلبية الصامتة (<span class="en-term">Silent MI precipitating DKA</span>) ومراقبة موجات البوتاسيوم (<span class="en-term">U-waves / Flat T-waves in Hypokalemia vs Peaked T-waves in Hyperkalemia</span>).</li>
+        </ul>
+
+        <h3 class="sub-heading">2. المعادلات السريرية الحاكمة: الفجوة الأنيونية والصوديوم المصحح (<span class="ref-badge">📕 Pocket Medicine - MGH</span>)</h3>
+        <div class="formula-box">
+          1. Anion Gap (AG) = Measured Na+ - (Cl- + HCO3-)<br>
+          &nbsp;&nbsp;&nbsp;• Normal Range: 8 to 12 mEq/L | DKA Criteria: High Anion Gap Metabolic Acidosis (AG &gt; 12 mEq/L).<br>
+          &nbsp;&nbsp;&nbsp;• TRUE RESOLUTION MARKER: DKA is resolved ONLY when Anion Gap closes (&le; 12 mEq/L) and HCO3 &ge; 15–18 mEq/L!<br><br>
+          2. Corrected Sodium (for Hyperglycemic Osmotic Dilution / Pseudo-Hyponatremia):<br>
+          &nbsp;&nbsp;&nbsp;• Corrected Na+ = Measured Na+ + [ 1.6 × ((Serum Glucose in mg/dL - 100) ÷ 100) ]<br>
+          &nbsp;&nbsp;&nbsp;• Clinical Example: Glucose = 500 mg/dL, Measured Na+ = 130 mEq/L ➔ Excess Glucose = 400 (4 × 1.6 = +6.4) ➔ True Corrected Na+ = 136.4 mEq/L (Normal!).
+        </div>
+
+        <h3 class="sub-heading">3. جدول تصنيف شدة الـ DKA حسب الجمعية الأمريكية للسكري (<span class="en-term">ADA DKA Severity Grid</span> — <span class="ref-badge">📕 Pocket Medicine</span>)</h3>
+        <div class="table-wrap">
+          <table class="clinical-table">
+            <thead>
+              <tr>
+                <th>المعيار الإكلينيكي / المعملي</th>
+                <th>الحالة الخفيفة (<span class="en-term">Mild DKA</span>)</th>
+                <th>الحالة المتوسطة (<span class="en-term">Moderate DKA</span>)</th>
+                <th>الحالة الشديدة (<span class="en-term">Severe DKA — ICU Emergency</span>)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Plasma Glucose</strong></td>
+                <td><span class="en-term">&gt; 250 mg/dL</span></td>
+                <td><span class="en-term">&gt; 250 mg/dL</span></td>
+                <td><span class="en-term">&gt; 250 mg/dL</span></td>
+              </tr>
+              <tr>
+                <td><strong>Arterial / Venous pH</strong></td>
+                <td><span class="en-term">7.25 – 7.30</span></td>
+                <td><span class="en-term">7.00 – 7.24</span></td>
+                <td><strong><span class="en-term">&lt; 7.00</span></strong></td>
+              </tr>
+              <tr>
+                <td><strong>Serum Bicarbonate (HCO3-)</strong></td>
+                <td><span class="en-term">15 – 18 mEq/L</span></td>
+                <td><span class="en-term">10 – 14.9 mEq/L</span></td>
+                <td><strong><span class="en-term">&lt; 10 mEq/L</span></strong></td>
+              </tr>
+              <tr>
+                <td><strong>Anion Gap: Na - (Cl + HCO3)</strong></td>
+                <td><span class="en-term">&gt; 10 mEq/L</span></td>
+                <td><span class="en-term">&gt; 12 mEq/L</span></td>
+                <td><strong><span class="en-term">&gt; 12 mEq/L</span></strong></td>
+              </tr>
+              <tr>
+                <td><strong>Mental Status / Sensorium</strong></td>
+                <td>واعٍ تماماً (<span class="en-term">Alert</span>)</td>
+                <td>نعاس أو خمول طفيف (<span class="en-term">Alert / Drowsy</span>)</td>
+                <td>ذهول أو غيبوبة كاملة (<span class="en-term">Stupor / Coma</span>)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="trap-box">
+          <strong>⚠️ فخ متابعة شريط البول للكيتونات (<span class="en-term">The Urine Ketone Dipstick Tracking Mistake</span> — <span class="ref-badge">📙 Symptom to Diagnosis</span>):</strong>
+          الكيتون الأساسي في الـ <span class="en-term">DKA</span> هو <span class="en-term">Beta-hydroxybutyrate</span>، وشريط البول (<span class="en-term">Nitroprusside Reaction</span>) لا يقرأه بل يقرأ الـ <span class="en-term">Acetoacetate</span> فقط! أثناء تعافي المريض بالأنسولين، يتحول الـ <span class="en-term">Beta-hydroxybutyrate</span> إلى <span class="en-term">Acetoacetate</span> ليتم التخلص منه، فيعطي شريط البول قراءة إيجابية قوية كاذبة (<span class="en-term">+3</span>) بينما المريض يشفى فعلياً! <strong>أمر المشرف:</strong> تابع الشفاء بانغلاق الـ <span class="en-term">Anion Gap (&le; 12)</span> وارتفاع الـ <span class="en-term">pH (&gt; 7.30)</span> والـ <span class="en-term">HCO3 (&ge; 15–18)</span>، وإياك أن تعتمد على شريط البول لوقف الأنسولين!
+        </div>
+      </article>
+
+      <!-- MICRO-SECTION 2.2 -->
+      <article class="micro-card searchable-block" id="ms2-2">
+        <div class="micro-header">
+          <span class="micro-badge">Subsection 2 • Micro-Section 2.2</span>
+          <h2 class="micro-title">Initial ER Stabilization: The 3-Pillar Protocol (Fluids ➔ Potassium Gatekeeper ➔ Regular Insulin Pump)</h2>
+        </div>
+
+        <p style="margin-bottom:0.8rem;">
+          بناءً على <span class="ref-badge">📕 Pocket Medicine</span> و <span class="ref-badge">📘 Oxford Handbook of EM</span> وتطبيقات <span class="ref-badge">📗 Basic ER Handbook</span> في مصر، يُنفذ بروتوكول الإنعاش الثلاثي بالترتيب الصارم التالي:
+        </p>
+
+        <h3 class="sub-heading">العمود الأول: الإنعاش العنيف بالسوائل (<span class="en-term">Pillar 1: Aggressive IV Fluid Resuscitation</span>)</h3>
+        <ul class="clinical-list">
+          <li>
+            <strong>المحلول الافتتاحي (<span class="en-term">Initial Hour 1 Resuscitation</span>):</strong>
+            البدء الفوري بمحلول الملح الطبيعي <span class="generic-pill">Normal Saline 0.9% (NaCl 0.9%)</span> بجرعة <strong>1 إلى 1.5 لتر في أول ساعة</strong> (<span class="en-term">15–20 mL/kg in 1st hour</span>)؛ وفي الواقع المصري يتم تعليق 2 إلى 3 زجاجات ملح 0.9% (سعة 500 مل) وتُفتح بأقصى سرعة (<span class="en-term">Free Flow</span>) في أول ساعة لإنقاذ الكلى والدورة الدموية.
+          </li>
+          <li>
+            <strong>الجرعة الاستمرارية (<span class="en-term">Maintenance Fluid Phase after Hour 1</span>):</strong>
+            تقليل السرعة إلى <strong>250–500 مل/ساعة</strong>، والاختيار بين <span class="generic-pill">Normal Saline 0.9%</span> (إذا كان الصوديوم المصحح منخفضاً) أو <span class="generic-pill">Half-Normal Saline 0.45%</span> (إذا كان الصوديوم المصحح طبيعياً أو مرتفعاً <span class="en-term">&ge; 135 mEq/L</span>).
+          </li>
+          <li>
+            <strong>نقطة التحول الحتمية للجلوكوز (<span class="en-term">The Mandatory Dextrose 5% Switch at Glucose 200–250 mg/dL</span>):</strong>
+            بمجرد هبوط سكر الدم إلى <strong>200–250 ملجم/دسل</strong>، يجب إضافة <span class="generic-pill">Dextrose 5% (D5W)</span> للمحاليل الوريدية مع <strong>الاستمرار في ضخ الأنسولين الوريدي</strong> (مع خفض سرعة الأنسولين إلى <span class="en-term">0.05 U/kg/hr</span>)؛ وذلك لمنع الهبوط المفاجئ للسكر وللسماح للأنسولين بحرق ما تبقى من الأحماض الكيتونية حتى تنغلق الـ <span class="en-term">Anion Gap</span> تماماً.
+          </li>
+        </ul>
+
+        <h3 class="sub-heading">العمود الثاني: القاعدة الذهبية لتعويض البوتاسيوم (<span class="en-term">Pillar 2: The Potassium Replacement Gatekeeper Rules</span>)</h3>
+        <p>في الصيدلية المصرية، نستخدم أمبولات <span class="generic-pill">Potassium Chloride 15% (KCl 15% — 10 mL Ampoule)</span>؛ حيث يحتوي كل أمبول 10 مل على نحو <strong>20 mEq</strong> من البوتاسيوم:</p>
+        <div class="table-wrap">
+          <table class="clinical-table">
+            <thead>
+              <tr>
+                <th>قراءة البوتاسيوم الأولية بالمعمل</th>
+                <th>القرار الإكلينيكي للأنسولين</th>
+                <th>بروتوكول تعويض البوتاسيوم (<span class="en-term">KCl 15% Ampoules</span>)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong style="color:#dc2626;">القاعدة الحمراء: <span class="en-term">K+ &lt; 3.3 mEq/L</span></strong></td>
+                <td><span class="act-stop">HOLD INSULIN COMPLETELY!</span><br>يُمنع إعطاء نقطة أنسولين واحدة لتجنب <span class="en-term">Fatal VF / Cardiac Arrest</span>.</td>
+                <td>إعطاء <strong>20 إلى 40 mEq/ساعة</strong> (أي <strong>1 إلى 2 أمبول بوتاسيوم/ساعة</strong> في المحاليل) حتى يرتفع البوتاسيوم فوق <span class="en-term">3.3 mEq/L</span>، ثم نبدأ الأنسولين.</td>
+              </tr>
+              <tr>
+                <td><strong style="color:#16a34a;">القاعدة الخضراء: <span class="en-term">K+ 3.3 – 5.2 mEq/L</span></strong></td>
+                <td><span class="act-keep">START INSULIN INFUSION NOW</span><br>ابدأ الأنسولين بالتزامن مع البوتاسيوم.</td>
+                <td>إضافة <strong>20 إلى 30 mEq</strong> (أي <strong>1 إلى 1.5 أمبول بوتاسيوم</strong>) لكل لتر من المحاليل الوريدية للحفاظ على البوتاسيوم في النطاق الآمن (<span class="en-term">4.0 – 5.0 mEq/L</span>).</td>
+              </tr>
+              <tr>
+                <td><strong style="color:#d97706;">قاعدة الانتظار: <span class="en-term">K+ &gt; 5.2 mEq/L</span></strong></td>
+                <td><span class="act-keep">START INSULIN INFUSION NOW</span><br>الأنسولين سيخفض البوتاسيوم تلقائياً.</td>
+                <td><strong>لا تُضف أي بوتاسيوم</strong> للمحاليل حالياً، مع إعادة قياس البوتاسيوم كل ساعتين (<span class="en-term">q2h</span>) للبدء في تعويضه فور نزوله تحت <span class="en-term">5.2 mEq/L</span>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="sub-heading">العمود الثالث: ضخ الأنسولين الوريدي المستمر (<span class="en-term">Pillar 3: Continuous Regular Insulin IV Infusion</span>)</h3>
+        <ul class="clinical-list">
+          <li>
+            <strong>نوع الأنسولين المسموح فقط:</strong>
+            الأنسولين المائي الشفاف قصير المفعول فقط (<span class="generic-pill">Regular Soluble Human Insulin</span>): في مصر <span class="brand-crown">👑 Actrapid HM</span> أو <span class="brand-crown">👑 Humulin R</span>. يُمنع منعاً باتاً إعطاء الأنسولين المخلوط (<span class="trade-pill">Mixtard</span>) أو القاعدي (<span class="trade-pill">Lantus</span>) في الوريد!
+          </li>
+          <li>
+            <strong>تجهيز سرنجة المضخة بالروشتة المصرية (<span class="en-term">The 50 Units in 50 mL Syringe Pump Rule</span>):</strong>
+            اسحب <strong>50 وحدة</strong> من الـ <span class="brand-crown">👑 Actrapid</span> في سرنجة 50 مل، وأكملها بمحلول ملح <span class="en-term">0.9% NS</span> حتى 50 مل؛ وبذلك يصبح التركيز <strong>1 وحدة أنسولين لكل 1 مل (<span class="en-term">1 Unit = 1 mL</span>)</strong>.
+          </li>
+          <li>
+            <strong>الجرعة القياسية وسرعة المضخة:</strong>
+            الجرعة هي <span class="en-term">0.1 U/kg/hr</span>، أي أن <strong>سرعة المضخة بالملي/ساعة = وزن المريض بالكيلوجرام مقسوماً على 10</strong> (مثال: مريض وزنه 70 كجم ⬅ تُضبط المضخة على <strong>7 مل/ساعة</strong>).
+          </li>
+          <li>
+            <strong>معدل الهبوط الآمن للسكر (<span class="en-term">Target Safe Glucose Drop: 50 – 70 mg/dL/hr</span>):</strong>
+            إذا انخفض السكر أبطأ من 50 ملجم/ساعة، تأكد من الكانيولا أو ضاعف سرعة المضخة. وإذا انخفض أسرع من 70–100 ملجم/ساعة، قلّل السرعة لتجنب ارتشاح المخ (<span class="en-term">Cerebral Edema</span>).
+          </li>
+        </ul>
+      </article>
+
+      <!-- MICRO-SECTION 3.1 -->
+      <article class="micro-card searchable-block" id="ms3-1">
+        <div class="micro-header">
+          <span class="micro-badge">Subsection 3 • Micro-Section 3.1</span>
+          <h2 class="micro-title">Pediatric Modifications &amp; The Cerebral Edema Trap (Nelson Essentials Protocol)</h2>
+        </div>
+
+        <h3 class="sub-heading">1. وحش ارتشاح المخ في أطفال الـ DKA (<span class="en-term">The #1 Pediatric Killer: Cerebral Edema</span> — <span class="ref-badge">📘 Nelson Essentials</span>)</h3>
+        <p>
+          ارتشاح المخ هو السبب الأول للوفاة في أطفال الـ <span class="en-term">DKA</span>، ويحدث غالباً خلال أول <strong>12 إلى 24 ساعة</strong> من بدء العلاج نتيجة الضخ السريع للمحاليل أو الهبوط العنيف لأسموزية وسكر الدم، مما يدفع الماء كالشلال إلى داخل خلايا مخ الطفل ويسبب فتق جذع المخ (<span class="en-term">Brainstem Herniation</span>).
+        </p>
+        <ul class="clinical-list">
+          <li><strong>علامات الإنذار الحمراء لارتشاح المخ (<span class="en-term">Cerebral Edema Red Flags</span>):</strong> شكوى الطفل المفاجئة من <strong>صداع عنيف (<span class="en-term">Sudden Severe Headache</span>)</strong>، تدهور درجة الوعي أو نوم عميق يصعب إيقاظه (<span class="en-term">Lethargy / Drop in GCS</span>)، عودة القيء بعد توقفه، أو ظهور <strong>ثلاثي كوشينج (<span class="en-term">Cushing's Triad: Bradycardia + Hypertension + Irregular Respirations</span>)</strong>.</li>
+        </ul>
+
+        <h3 class="sub-heading">2. بروتوكول نيلسون الصارم للمحاليل والأنسولين في الأطفال (<span class="en-term">Nelson's 48-Hour Slow Osmotic Protocol</span>)</h3>
+        <ul class="clinical-list">
+          <li>
+            <strong>1. الجرعة الإسعافية الأولى البطيئة (<span class="en-term">Slow Initial Bolus</span>):</strong>
+            محلول ملح <span class="generic-pill">Normal Saline 0.9%</span> بجرعة <strong>10 إلى 20 مل/كجم</strong> تُضخ ببطء على مدار <strong>ساعة إلى ساعتين</strong> (وليس <span class="en-term">Free Flow</span> أبداً!).
+          </li>
+          <li>
+            <strong>2. تعويض الجفاف على مدار 48 ساعة (<span class="en-term">48-Hour Deficit + Maintenance Replacement</span>):</strong>
+            يُقسم باقي عجز السوائل مع المحاليل اليومية على مدار <strong>48 ساعة</strong> (وليس 24 ساعة كما في البالغين) لضمان التدرج البطيء جداً في إصلاح الأسموزية.
+          </li>
+          <li>
+            <strong>3. قوانين الأنسولين الحديدية في الأطفال (<span class="en-term">Zero IV Bolus &amp; Delayed Infusion</span>):</strong>
+            <br>• <strong>ممنوع منعاً باتاً إعطاء دفعة أنسولين وريدية (<span class="en-term">NO IV Insulin Bolus!</span>)</strong> لأنها تسرع ارتشاح المخ.
+            <br>• <strong>تأخير بدء الأنسولين:</strong> يبدأ ضخ الأنسولين المستمر بعد مرور <strong>ساعة إلى ساعتين</strong> من بدء المحاليل الوريدية بجرعة منخفضة <strong>0.05 إلى 0.1 وحدة/كجم/ساعة (<span class="en-term">0.05 – 0.1 U/kg/hr</span>)</strong>.
+          </li>
+        </ul>
+
+        <div class="trap-box">
+          <strong>🚑 حزمة الإنقاذ الفوري لارتشاح المخ (<span class="en-term">The Immediate Cerebral Edema Rescue Bundle — Do NOT Wait for Brain CT!</span>):</strong>
+          <br>1. <strong>أوقف المحاليل الوريدية فوراً</strong> أو اخفضها لأقل حد ممكن.
+          <br>2. <strong>ارفع رأس سرير الطفل بزاوية 30 درجة (<span class="en-term">Elevate Head of Bed 30&deg;</span>)</strong> في الوضع المحايد.
+          <br>3. <strong>احقن محلول سحب المياه من المخ فوراً:</strong>
+          <br>• الخيار الأول: <span class="generic-pill">Mannitol 20%</span> بجرعة <strong>0.5 إلى 1 جرام/كجم وريدياً</strong> على مدار 20 دقيقة (يعادل <strong>2.5 إلى 5 مل/كجم</strong> من محلول المانيتول 20%).
+          <br>• الخيار الثاني: <span class="generic-pill">Hypertonic Saline 3% (NaCl 3%)</span> بجرعة <strong>3 إلى 5 مل/كجم وريدياً</strong> على مدار 15–20 دقيقة.
+        </div>
+      </article>
+
+      <!-- MICRO-SECTION 3.2 -->
+      <article class="micro-card searchable-block" id="ms3-2">
+        <div class="micro-header">
+          <span class="micro-badge">Subsection 3 • Micro-Section 3.2</span>
+          <h2 class="micro-title">Pregnancy &amp; Lactation Clinical Mandates (Saving Two Lives simultaneously)</h2>
+        </div>
+
+        <ul class="clinical-list">
+          <li>
+            <strong>1. المجاعة المتسارعة وفخ السكر الطبيعي بالحمل (<span class="en-term">Accelerated Starvation &amp; Euglycemic DKA</span> — <span class="ref-badge">📕 Pocket Medicine</span>):</strong>
+            المشيمة تسحب الجلوكوز باستمرار لتغذية الجنين وتفرز هرمونات مضادة للأنسولين (<span class="en-term">Human Placental Lactogen, Progesterone, Cortisol</span>)، فتسقط الأم في <span class="en-term">Euglycemic DKA</span> بأرقام سكر أقل من <span class="en-term">200 mg/dL</span>.
+          </li>
+          <li>
+            <strong>2. خطر وفاة الجنين المرتفع واستدعاء النساء الفوري (<span class="en-term">Up to 30% Fetal Mortality &amp; Continuous CTG</span> — <span class="ref-badge">📘 Oxford Handbook</span>):</strong>
+            حماض دم الأم يقبض أوعية المشيمة ويسبب نقص أكسجين الجنين (<span class="en-term">Fetal Hypoxia &amp; Acidemia</span>). يجب استدعاء أخصائي النساء فوراً وتركيب جهاز نبض الجنين (<span class="en-term">Continuous CTG Monitoring</span>)؛ وتصحيح حماض وجفاف الأم غالباً ما يصلح تدهور نبض الجنين داخل الرحم دون استعجال قيصرية طارئة أثناء عدم استقرار الأم.
+          </li>
+          <li>
+            <strong>3. وضعية الإنعاش على الجانب الأيسر والتبكير بالجلوكوز (<span class="en-term">Left Lateral Decubitus &amp; Early Dextrose 5%–10%</span>):</strong>
+            يجب وضع الأم الحامل في وضعية <span class="en-term">Left Lateral Position</span> لمنع ضغط الرحم على الوريد الأجوف السفلي (<span class="en-term">Aortocaval / IVC Compression</span>)، مع إضافة <span class="generic-pill">Dextrose 5% or 10%</span> مبكراً جداً للمحاليل بالتزامن مع الأنسولين لتوفير الوقود للجنين ووقف تكسير الكيتونات.
+          </li>
+          <li>
+            <strong>4. اعتبارات الرضاعة الطبيعية (<span class="en-term">Lactation Considerations</span>):</strong>
+            بعد انغلاق الفجوة الأنيونية واستقرار الأم، يُسمح بالعودة الفورية للرضاعة الطبيعية (الأنسولين الجزيئي لا يعبر اللبن ولا يضر الرضيع)، مع ضبط جرعات الـ <span class="en-term">SC Insulin</span> وترطيب الأم لمنع هبوط السكر بعد الرضعات.
+          </li>
+        </ul>
+      </article>
+
+      <!-- MICRO-SECTION 4.1 -->
+      <article class="micro-card searchable-block" id="ms4-1">
+        <div class="micro-header">
+          <span class="micro-badge">Subsection 4 • Micro-Section 4.1</span>
+          <h2 class="micro-title">Sick-Day Rules, Preventing Recurrence &amp; The Egyptian Mixtard Trap</h2>
+        </div>
+
+        <h3 class="sub-heading">1. الخرافة القاتلة: "لم آكل، إذن لن آخذ الأنسولين" (<span class="en-term">Basal Insulin Omission = #1 Trigger of DKA</span>)</h3>
+        <p>
+          يؤكد <span class="ref-badge">📕 Pocket Medicine</span> أن السبب الأول عالمياً لدخول مرضى السكري في <span class="en-term">DKA</span> هو إيقاف الأنسولين أثناء المرض؛ لأن الكبد يستمر في ضخ الجلوكوز في الدم (<span class="en-term">Unchecked Hepatic Gluconeogenesis &amp; Glycogenolysis</span>) حتى لو كان المريض صائماً.
+          <br><strong>القاعدة الذهبية للمريض:</strong> <em>"الأنسولين المائي السريع مرتبط بالأكل، لكن الأنسولين القاعدي المنظم (<span class="brand-crown">👑 Lantus</span> / <span class="trade-pill">Levemir</span> / <span class="brand-crown">👑 Tresiba</span> / <span class="trade-pill">Toujeo</span>) مرتبط بالحياة ولا يتوقف أبداً!"</em>
+        </p>
+
+        <h3 class="sub-heading">2. قواعد الأيام المرضية الصارمة (<span class="en-term">The 4 Mandatory Sick-Day Rules</span> — <span class="ref-badge">📘 Oxford Handbook</span>)</h3>
+        <ul class="clinical-list">
+          <li><strong>1. لا توقف الأنسولين القاعدي أبداً (<span class="en-term">Never Stop Basal Insulin</span>):</strong> خذ جرعتك القاعدية كاملة، واستخدم جرعات تصحيحية صغيرة من الأنسولين السريع حسب قراءة السكر.</li>
+          <li><strong>2. تكثيف قياس السكر بالمنزل (<span class="en-term">BMG Every 2 to 4 Hours</span>):</strong> قياس السكر كل ساعتين إلى 4 ساعات بدلاً من مرتين يومياً، مع إلزامية امتلاك جهاز سكر منزلي قبل الخروج من المستشفى (<span class="en-term">The BMG Mandate</span>).</li>
+          <li><strong>3. فحص كيتونات البول عند تخطي 250 (<span class="en-term">Check Urine Ketones whenever BG &gt; 250 mg/dL</span>).</strong></li>
+          <li><strong>4. الترطيب الذكي بـ 3 لترات يومياً (<span class="en-term">Smart 3-Liter Hydration</span>):</strong> إذا كان السكر مرتفعاً اشرب سوائل غير محلاة (ماء، ينسون، نعناع)، وإذا كان السكر منخفضاً أو طبيعياً مع قيء وعدم قدرة على الأكل اشرب سوائل سكرية خفيفة (عصير تفاح، شوربة) لمنع الهبوط أثناء استمرار الأنسولين.</li>
+        </ul>
+
+        <div class="pearl-box">
+          <strong>💎 لؤلؤة السوق المصري (<span class="ref-badge">📗 Basic ER Handbook</span>) — فخ الأنسولين المخلوط (<span class="en-term">The Premixed Insulin / Mixtard Trap</span>):</strong>
+          كثير من المرضى في مصر يستخدمون <span class="trade-pill">Mixtard 30/70</span> أو <span class="trade-pill">Novomix 30</span>. في أوقات النزلات المعوية والقيء، أخذ الـ <span class="trade-pill">Mixtard</span> ثم التقيؤ يوقع المريض في هبوط سكر مميت (<span class="en-term">Severe Hypoglycemia</span>)، بينما إيقافه يدخله في <span class="en-term">DKA</span>! الحل الطبي الآمن هو التحويل لنظام <span class="en-term">Basal-Bolus Regimen</span> (<span class="brand-crown">👑 Lantus / Tresiba</span> + <span class="brand-crown">👑 NovoRapid / Apidra / Actrapid</span>).
+        </div>
+      </article>
+
+      <!-- MICRO-SECTION 4.2 -->
+      <article class="micro-card searchable-block" id="ms4-2">
+        <div class="micro-header">
+          <span class="micro-badge">Subsection 4 • Micro-Section 4.2</span>
+          <h2 class="micro-title">Supervisor Pearls &amp; Medico-Legal Documentation (K+ &lt; 3.3 Malpractice, 1–2h Overlap &amp; Hourly Charting)</h2>
+        </div>
+
+        <h3 class="sub-heading">1. الخطأ القاتل والجنائي: إعطاء الأنسولين قبل البوتاسيوم (<span class="en-term">The Fatal Malpractice: Insulin when K+ &lt; 3.3 mEq/L</span>)</h3>
+        <div class="trap-box">
+          <strong>⛔ تحذير الطب الشرعي والرعاية المركزة (<span class="ref-badge">📕 Pocket Medicine</span> &amp; <span class="ref-badge">📘 Oxford</span>):</strong>
+          الأنسولين ينشط مضخة <span class="en-term">Na+/K+-ATPase</span> فيسحب البوتاسيوم من الدم إلى داخل الخلايا (<span class="en-term">Intracellular K+ Shift</span>). إذا كان البوتاسيوم <span class="en-term">&lt; 3.3 mEq/L</span> وفتحت مضخة الأنسولين، سيهوي البوتاسيوم فوراً إلى <span class="en-term">1.5–2.0 mEq/L</span>، مسبباً شلل عضلات التنفس ورجفاناً بطينياً قاتلاً (<span class="en-term">Ventricular Fibrillation &amp; Cardiac Arrest</span>). <strong>لا تفتح مضخة الأنسولين أبداً قبل توثيق رقم البوتاسيوم في التذكرة!</strong>
+        </div>
+
+        <h3 class="sub-heading">2. فخ الانتكاسة عند التحويل للأنسولين تحت الجلد (<span class="en-term">The IV-to-SC Transition Trap &amp; The 1–2 Hour Overlap Rule</span>)</h3>
+        <ul class="clinical-list">
+          <li>
+            <strong>متى نحول المريض من الوريدي لتحت الجلد؟ (<span class="en-term">3 Mandatory Resolution Criteria</span>):</strong>
+            1) السكر <span class="en-term">&lt; 200 mg/dL</span>، 2) انغلاق الفجوة الأنيونية <span class="en-term">Anion Gap &le; 12 mEq/L</span> (مع <span class="en-term">HCO3 &ge; 15–18 mEq/L</span> و<span class="en-term">pH &gt; 7.30</span>)، 3) المريض واعٍ وقادر على الأكل والشرب بدون قيء.
+          </li>
+          <li>
+            <strong>لماذا ينتكس المريض إذا أوقفنا المضخة فوراً؟</strong>
+            نصف عمر الأنسولين المائي الوريدي (<span class="en-term">IV Regular Insulin Half-Life</span>) في الدم هو <strong>5 دقائق فقط</strong>! بينما الأنسولين تحت الجلد (<span class="en-term">SC Basal/Bolus</span>) يحتاج من <strong>ساعة إلى ساعتين</strong> ليبدأ مفعوله. فصل المضخة فور إعطاء حقنة تحت الجلد يترك المريض بدون أنسولين تماماً ويعيده للـ <span class="en-term">DKA</span> خلال ساعات!
+          </li>
+          <li>
+            <strong>قاعدة التداخل الذهبية (<span class="en-term">The Mandatory 1–2 Hour Overlap Rule</span>):</strong>
+            احقن جرعة الأنسولين تحت الجلد (<span class="en-term">SC Basal + Prandial</span>)، واترك مضخة الأنسولين الوريدي تعمل لمدة <strong>ساعة إلى ساعتين كاملتين (1–2 Hours Overlap)</strong>، ثم افصل المضخة الوريدية بأمان.
+          </li>
+        </ul>
+
+        <h3 class="sub-heading">3. الصياغة القانونية الإلزامية في تذكرة المريض (<span class="en-term">Medico-Legal Hourly Monitoring Flowsheet</span>)</h3>
+        <ul class="clinical-list">
+          <li><strong>أ. جدول العلامات الحيوية والسكر كل ساعة (<span class="en-term">Hourly Vitals &amp; BMG Chart</span>):</strong> توثيق الضغط، النبض، التنفس، والحرارة، وقياس الـ <span class="en-term">BMG</span> كل ساعة لضمان هبوط آمن (<span class="en-term">50–70 mg/dL/hr</span>).</li>
+          <li><strong>ب. خريطة السوائل الدقيقة كل ساعة (<span class="en-term">Hourly Fluid Balance: Input &amp; Foley Urine Output</span>):</strong> توثيق كل زجاجة محلول بالساعة والنوع، وقياس البول بالقسطرة (<span class="en-term">Target Urine Output &ge; 0.5 mL/kg/hr</span>) للتأكد من تروية الكلى قبل وأثناء تعويض البوتاسيوم.</li>
+          <li><strong>ج. التقييم العصبي الدوري كل ساعة (<span class="en-term">Hourly GCS &amp; Pupillary Light Reflex Chart</span>):</strong> الدرع القانوني الأقوى لرصد أي بادرة لارتشاح المخ (<span class="en-term">Cerebral Edema</span>) والتدخل بالمانيتول فوراً.</li>
+        </ul>
+      </article>
+
+    </section>
+
+    <!-- ========================================================================
+         TAB 2: 6 LIVE INTERACTIVE DKA CLINICAL CALCULATORS & ICU ENGINES
+         ======================================================================== -->
+    <section id="tab-calculators" class="tab-panel">
+      <div class="calc-grid">
+
+        <!-- CALCULATOR 1: ANION GAP, CORRECTED SODIUM, & ADA DKA SEVERITY CLASSIFIER -->
+        <div class="calc-card">
+          <div class="calc-title">
+            <span>🧪 1. حاسبة الفجوة الأنيونية والصوديوم المصحح وشدة الـ DKA (<span class="en-term">AG, Corrected Na &amp; ADA Grid</span>)</span>
+            <span class="micro-badge">Section 2.1 Math</span>
+          </div>
+          <p style="font-size:0.83rem; color:var(--text-secondary);">
+            تحسب الفجوة الأنيونية (<span class="en-term">Anion Gap</span>)، الصوديوم الحقيقي المصحح (<span class="en-term">Corrected Na+</span>)، الأسموزية الفعالة، وتصنف درجة الـ <span class="en-term">DKA</span> حسب <span class="ref-badge">📕 Pocket Medicine</span>.
+          </p>
+
+          <div class="preset-row">
+            <button type="button" class="preset-chip" onclick="loadAgPreset('mild')">Mild DKA (pH 7.28)</button>
+            <button type="button" class="preset-chip" onclick="loadAgPreset('mod')">Moderate DKA (pH 7.12)</button>
+            <button type="button" class="preset-chip" onclick="loadAgPreset('severe')">Severe ICU DKA (pH 6.94)</button>
+            <button type="button" class="preset-chip" onclick="loadAgPreset('resolved')">Resolved Gap (AG 10)</button>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>السكر بالدم (<span class="en-term">Glucose mg/dL</span>)</label>
+              <input type="number" id="agGlucose" value="500" step="10" min="50" oninput="calcAnionGapEngine()" />
+            </div>
+            <div class="form-group">
+              <label>الصوديوم المقاس (<span class="en-term">Measured Na+ mEq/L</span>)</label>
+              <input type="number" id="agNa" value="130" step="1" min="100" max="180" oninput="calcAnionGapEngine()" />
+            </div>
+            <div class="form-group">
+              <label>الكلوريد (<span class="en-term">Chloride Cl- mEq/L</span>)</label>
+              <input type="number" id="agCl" value="94" step="1" min="60" max="140" oninput="calcAnionGapEngine()" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>البيكربونات (<span class="en-term">HCO3- mEq/L</span>)</label>
+              <input type="number" id="agHco3" value="11" step="0.5" min="2" max="35" oninput="calcAnionGapEngine()" />
+            </div>
+            <div class="form-group">
+              <label>حموضة الدم (<span class="en-term">VBG / ABG pH</span>)</label>
+              <input type="number" id="agPh" value="7.12" step="0.02" min="6.6" max="7.6" oninput="calcAnionGapEngine()" />
+            </div>
+            <div class="form-group">
+              <label>درجة الوعي (<span class="en-term">Mental Status</span>)</label>
+              <select id="agMental" onchange="calcAnionGapEngine()">
+                <option value="alert">واعٍ تماماً (Alert — GCS 15)</option>
+                <option value="drowsy" selected>خمول / نعاس (Drowsy / Somnolent)</option>
+                <option value="coma">ذهول / غيبوبة (Stupor / Coma)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="calc-result" id="agResultBox"></div>
+        </div>
+
+        <!-- CALCULATOR 2: THE 3-PILLAR ADULT DKA RESUSCITATION & POTASSIUM GATEKEEPER -->
+        <div class="calc-card">
+          <div class="calc-title">
+            <span>⚡ 2. محرك الإنعاش الثلاثي وبوابة البوتاسيوم ومضخة الأكترابيد (<span class="en-term">3-Pillar &amp; K+ Gatekeeper</span>)</span>
+            <span class="micro-badge">Section 2.2 ICU</span>
+          </div>
+          <p style="font-size:0.83rem; color:var(--text-secondary);">
+            يضبط سرعة المحاليل، عدد أمبولات البوتاسيوم (<span class="en-term">KCl 15%</span>)، وسرعة مضخة الـ <span class="brand-crown">👑 Actrapid 50U/50mL</span>، ويمنع الكارثة القاتلة إذا كان <span class="en-term">K+ &lt; 3.3</span>.
+          </p>
+
+          <div class="preset-row">
+            <button type="button" class="preset-chip" onclick="loadPillarPreset('lowK')">🚨 K+ = 2.9 (HOLD INSULIN!)</button>
+            <button type="button" class="preset-chip" onclick="loadPillarPreset('normK')">✅ K+ = 4.2 (Standard Start)</button>
+            <button type="button" class="preset-chip" onclick="loadPillarPreset('highK')">⏳ K+ = 5.8 (Hold KCl)</button>
+            <button type="button" class="preset-chip" onclick="loadPillarPreset('dextrose')">🍬 BG = 220 (D5W Switch)</button>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>وزن المريض البالغ (<span class="en-term">Weight kg</span>)</label>
+              <input type="number" id="pilWeight" value="70" step="1" min="35" max="180" oninput="calcThreePillarEngine()" />
+            </div>
+            <div class="form-group">
+              <label>البوتاسيوم الحالي (<span class="en-term">Serum K+ mEq/L</span>)</label>
+              <input type="number" id="pilK" value="4.2" step="0.1" min="1.5" max="9.0" oninput="calcThreePillarEngine()" />
+            </div>
+            <div class="form-group">
+              <label>السكر الحالي (<span class="en-term">Current BG mg/dL</span>)</label>
+              <input type="number" id="pilBg" value="420" step="10" min="60" max="1200" oninput="calcThreePillarEngine()" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>مرحلة الإنعاش بالمحاليل</label>
+              <select id="pilHourPhase" onchange="calcThreePillarEngine()">
+                <option value="hr1">الساعة الأولى (Hour 1 Initial Resuscitation)</option>
+                <option value="maint" selected>ما بعد الساعة الأولى (Maintenance Fluid Phase)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>الصوديوم المصحح (<span class="en-term">Corrected Na+</span>)</label>
+              <input type="number" id="pilCorrNa" value="138" step="1" min="115" max="170" oninput="calcThreePillarEngine()" />
+            </div>
+          </div>
+
+          <div class="calc-result" id="pillarResultBox"></div>
+        </div>
+
+        <!-- CALCULATOR 3: NELSON PEDIATRIC DKA & CEREBRAL EDEMA RESCUE ENGINE -->
+        <div class="calc-card">
+          <div class="calc-title">
+            <span>🧒 3. حاسبة نيلسون لأطفال الـ DKA وإنقاذ ارتشاح المخ (<span class="en-term">Nelson PICU &amp; Mannitol Engine</span>)</span>
+            <span class="micro-badge">Section 3.1 PICU</span>
+          </div>
+          <p style="font-size:0.83rem; color:var(--text-secondary);">
+            تحسب البولس البطيء للأطفال (<span class="en-term">10–20 mL/kg over 1–2h</span>)، تعويض الـ 48 ساعة، مضخة الأنسولين المتأخرة، وجرعة إنقاذ ارتشاح المخ الفورية (<span class="generic-pill">Mannitol 20%</span> vs <span class="generic-pill">3% NaCl</span>).
+          </p>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>وزن الطفل (<span class="en-term">Child Weight kg</span>)</label>
+              <input type="number" id="pedWeight" value="25" step="1" min="5" max="70" oninput="calcPediatricNelson()" />
+            </div>
+            <div class="form-group">
+              <label>نسبة الجفاف المقدرة (<span class="en-term">Dehydration %</span>)</label>
+              <select id="pedDehyd" onchange="calcPediatricNelson()">
+                <option value="5">جفاف خفيف إلى متوسط (5%–7%)</option>
+                <option value="8" selected>جفاف متوسط إلى شديد (8%)</option>
+                <option value="10">جفاف شديد مع صدمة (10%)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>علامات ارتشاح المخ (<span class="en-term">CE Red Flags</span>)</label>
+              <select id="pedCeSigns" onchange="calcPediatricNelson()">
+                <option value="none" selected>واعٍ ومستقر (No Headache / Normal GCS)</option>
+                <option value="ce">🚨 صداع مفاجئ / خمول / بطء نبض (Suspected Cerebral Edema!)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="calc-result" id="pedNelsonResultBox"></div>
+        </div>
+
+        <!-- CALCULATOR 4: IV-TO-SC INSULIN TRANSITION & 1-2 HOUR OVERLAP CHECKER -->
+        <div class="calc-card">
+          <div class="calc-title">
+            <span>🔄 4. حاسبة التحويل للأنسولين تحت الجلد وقاعدة التداخل (<span class="en-term">IV-to-SC Overlap Checker</span>)</span>
+            <span class="micro-badge">Section 4.2 Transition</span>
+          </div>
+          <p style="font-size:0.83rem; color:var(--text-secondary);">
+            تتحقق من شروط شفاء الـ <span class="en-term">DKA</span> الثلاثة قبل التحويل لـ <span class="en-term">SC Insulin</span>، وتحسب جرعة الـ <span class="en-term">Basal-Bolus</span> ونافذة التداخل الإلزامية (<span class="en-term">1–2 Hours Overlap</span>).
+          </p>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>الفجوة الأنيونية الحالية (<span class="en-term">Current AG</span>)</label>
+              <input type="number" id="trAg" value="10" step="1" min="4" max="35" oninput="calcTransitionOverlap()" />
+            </div>
+            <div class="form-group">
+              <label>البيكربونات (<span class="en-term">HCO3- mEq/L</span>)</label>
+              <input type="number" id="trHco3" value="19" step="1" min="5" max="30" oninput="calcTransitionOverlap()" />
+            </div>
+            <div class="form-group">
+              <label>السكر الحالي (<span class="en-term">BG mg/dL</span>)</label>
+              <input type="number" id="trBg" value="175" step="5" min="70" max="500" oninput="calcTransitionOverlap()" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>قدرة المريض على الأكل والشرب</label>
+              <select id="trOral" onchange="calcTransitionOverlap()">
+                <option value="yes" selected>نعم — واعٍ ويأكل ويشرب بدون قيء</option>
+                <option value="no">لا — ما زال يتقيأ أو غير قادر على الأكل</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>شريط البول للكيتونات (<span class="en-term">Urine Ketones</span>)</label>
+              <select id="trUrineKet" onchange="calcTransitionOverlap()">
+                <option value="pos" selected>ما زال إيجابياً (+2 / +3 Acetoacetate Trap)</option>
+                <option value="neg">سلبي (Negative)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="calc-result" id="transitionResultBox"></div>
+        </div>
+
+        <!-- CALCULATOR 5: EUGLYCEMIC DKA & SURGICAL PSEUDO-PERITONITIS TRIAGE DECODER -->
+        <div class="calc-card">
+          <div class="calc-title">
+            <span>🕵️ 5. كاشف فخ السكر الطبيعي والبطن الجراحية الكاذبة (<span class="en-term">Euglycemic &amp; Surgical Trap</span>)</span>
+            <span class="micro-badge">Sections 1.2 &amp; 1.3</span>
+          </div>
+          <p style="font-size:0.83rem; color:var(--text-secondary);">
+            يكشف حالات الـ <span class="en-term">Euglycemic DKA</span> (<span class="en-term">SGLT2i / Pregnancy</span>) ويحمي من استدعاء الجراحة الخاطئ قبل تصحيح الحماض الأيضي.
+          </p>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>ملف المريض والأدوية</label>
+              <select id="euProfile" onchange="calcEuglycemicSurgical()">
+                <option value="sglt2" selected>يتناول Jardiance / Forxiga / Synjardy / Xigduo (SGLT2i)</option>
+                <option value="preg">حامل تعاني من قيء مستمر ونهجان (Pregnant Patient)</option>
+                <option value="abdo">شاب يصرخ من ألم بطن حاد وتحجر بالبطن (Guarding &amp; Rigidity)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>قراءة السكر العشوائي (<span class="en-term">BMG mg/dL</span>)</label>
+              <input type="number" id="euBg" value="155" step="5" min="70" max="600" oninput="calcEuglycemicSurgical()" />
+            </div>
+            <div class="form-group">
+              <label>حالة الـ pH والكيتونات</label>
+              <select id="euAcidStatus" onchange="calcEuglycemicSurgical()">
+                <option value="acid" selected>حماض قائم (pH &lt; 7.30, AG &gt; 12, Ketones +3)</option>
+                <option value="corrected">تم تصحيح الـ pH وانغلقت الـ Anion Gap تماماً</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="calc-result" id="euSurgicalResultBox"></div>
+        </div>
+
+        <!-- CALCULATOR 6: MEDICO-LEGAL HOURLY ICU FLOWSHEET & DISCHARGE GENERATOR -->
+        <div class="calc-card">
+          <div class="calc-title">
+            <span>⚖️ 6. مولّد تذكرة المراقبة الساعية وتعليمات الخروج (<span class="en-term">Medico-Legal &amp; Sick-Day Builder</span>)</span>
+            <span class="micro-badge">Sections 4.1 &amp; 4.2</span>
+          </div>
+          <p style="font-size:0.83rem; color:var(--text-secondary);">
+            يولّد تذكرة الرعاية المركزة الساعية المحصنة قانونياً (<span class="en-term">Hourly Vitals, BMG, Foley Urine Output &ge; 0.5 mL/kg/hr, &amp; GCS</span>) أو ورقة الـ <span class="en-term">Sick-Day Rules</span>.
+          </p>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>نوع التوثيق المطلوب</label>
+              <select id="legDocType" onchange="buildDkaLegalNote()">
+                <option value="icu" selected>1. تذكرة استلام ومراقبة ساعية بالرعاية (Hourly ICU Monitoring Chart)</option>
+                <option value="discharge">2. تعليمات الخروج وقواعد الأيام المرضية للمريض (Sick-Day Discharge Sheet)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>وزن المريض (لحساب الحد الأدنى للبول)</label>
+              <input type="number" id="legWeight" value="70" step="1" min="10" max="160" oninput="buildDkaLegalNote()" />
+            </div>
+          </div>
+
+          <div class="calc-result" id="dkaLegalDynamicBox" style="white-space:pre-line; font-size:0.85rem;"></div>
+          <button type="button" class="btn-action" onclick="copyDkaLegalNote()">📋 نسخ التوثيق الطبي لتذكرة المريض</button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         TAB 3: 100% PURE ENGLISH STEPWISE CLINICAL TREATMENT ALGORITHMS
+         (KEEP / ADD-ON / SWITCH / STOP + Arabic Patient Counseling)
+         ======================================================================== -->
+    <section id="tab-algorithms" class="tab-panel">
+      <div class="micro-card">
+        <div class="micro-header">
+          <span class="micro-badge">100% Pure English Clinical Algorithms</span>
+          <h2 class="micro-title">🧭 Stepwise Clinical Treatment Algorithms (KEEP / ADD-ON / SWITCH / STOP)</h2>
+        </div>
+        <p style="margin-bottom:1rem; color:var(--text-secondary);">
+          جميع مسارات العلاج التدريجية للـ <span class="en-term">DKA</span> مكتوبة باللغة الإنجليزية الطبية الصرفة (<span class="en-term">100% Pure Clinical English</span>) مع توضيح حالة كل دواء ومحلول في كل خطوة (<span class="en-term">KEEP / ADD-ON / SWITCH / STOP</span>)، وتمييز الأسماء التجارية بالأخضر والعلمية بالبنفسجي، متبوعة بتعليمات المريض والأهل باللغة العربية.
+        </p>
+
+        <!-- ALGORITHM 1: ADULT DKA STEPWISE 3-PILLAR ICU PROTOCOL -->
+        <h3 class="sub-heading">Algorithm 1: Adult DKA Stepwise ICU Resuscitation &amp; Anion Gap Closure Protocol</h3>
+        <div class="en-pane">
+          <div class="step-line-card">
+            <h4>STEP 1 (Hour 0 to Hour 1: Immediate Triage, Wide-Bore Cannulation &amp; Fluid Resuscitation BEFORE Lab Return)</h4>
+            <div class="step-status-banner">
+              <strong>🧭 Status of Previous Regimen &amp; Action Plan:</strong><br>
+              • <span class="act-stop">STOP / HOLD INSULIN</span> Do <strong>NOT</strong> initiate any intravenous or subcutaneous insulin until initial laboratory <span class="en-term">Serum Potassium (K+)</span> result is visually confirmed (&ge; 3.3 mEq/L) to prevent fatal hypokalemic ventricular fibrillation.<br>
+              • <span class="act-stop">STOP IMMEDIATELY</span> Any outpatient oral <span class="generic-pill">SGLT2 Inhibitor</span> (<span class="brand-crown">👑 Jardiance</span> / <span class="brand-crown">👑 Forxiga</span> / <span class="trade-pill">Synjardy</span> / <span class="trade-pill">Xigduo</span>).<br>
+              • <span class="act-switch">START IMMEDIATELY</span> Isotonic crystalloid resuscitation with <span class="generic-pill">Normal Saline 0.9% (NaCl 0.9%)</span> <strong>1,000 to 1,500 mL IV (15–20 mL/kg) over the first 1 hour</strong> (2 to 3 bottles of 500 mL 0.9% Saline wide-open free flow) + insert urinary Foley catheter and draw STAT <span class="en-term">VBG, Renal Panel (Na+, K+, Cl-), Lab Glucose, CBC, &amp; ECG</span>.
+            </div>
+            <div class="ar-counsel-box">
+              <strong>🗣️ تعليمات المريض والأهل بالعربي:</strong> "حجزنا المريض فوراً في الرعاية وركبنا محاليل الملح السريعة لإنقاذ الكلى والدورة الدموية من الجفاف الشديد، ومش هنفتح مضخة الأنسولين غير لما نتأكد من رقم البوتاسيوم في الدم عشان نحمي عضلة القلب."
+            </div>
+          </div>
+
+          <div class="step-line-card line-2">
+            <h4>STEP 2 (Hour 1 to BG 250 mg/dL: The Potassium Gatekeeper &amp; Continuous Regular Insulin Syringe Pump)</h4>
+            <div class="step-status-banner">
+              <strong>🧭 Status of Previous Regimen &amp; Action Plan:</strong><br>
+              • <span class="act-switch">SWITCH FLUID RATE TO</span> Maintenance <span class="generic-pill">Normal Saline 0.9%</span> (if Corrected Na+ is low) OR <span class="generic-pill">Half-Normal Saline 0.45%</span> (if Corrected Na+ is normal/elevated) at <strong>250–500 mL/hr</strong>.<br>
+              • <span class="act-addon">ADD-ON POTASSIUM GATEKEEPER</span> Using <span class="generic-pill">Potassium Chloride 15% (10 mL Ampoule = 20 mEq K+)</span>:<br>
+              &nbsp;&nbsp;— If <strong>K+ &lt; 3.3 mEq/L</strong>: <span class="act-stop">HOLD INSULIN</span> and infuse <strong>20–40 mEq/hr KCl (1–2 ampoules/hr)</strong> until K+ &gt; 3.3 mEq/L.<br>
+              &nbsp;&nbsp;— If <strong>K+ 3.3 – 5.2 mEq/L</strong>: <span class="act-addon">ADD-ON</span> <strong>20–30 mEq KCl (1 to 1.5 ampoules) per liter of IV fluid</strong> to keep K+ at 4.0–5.0 mEq/L.<br>
+              &nbsp;&nbsp;— If <strong>K+ &gt; 5.2 mEq/L</strong>: Hold KCl and recheck serum K+ every 2 hours.<br>
+              • <span class="act-addon">ADD-ON INSULIN INFUSION (Once K+ &ge; 3.3 mEq/L)</span> Prepare <strong>50 Units</strong> of <span class="generic-pill">Regular Soluble Human Insulin</span> (<span class="brand-crown">👑 Actrapid HM</span> or <span class="brand-crown">👑 Humulin R</span>) in <strong>50 mL 0.9% NS (1 Unit = 1 mL)</strong> via syringe pump at <strong>0.1 U/kg/hr (Pump Rate in mL/hr = Weight in kg &divide; 10)</strong>. Target safe glucose decline: <strong>50–70 mg/dL per hour</strong>.
+            </div>
+            <div class="ar-counsel-box">
+              <strong>🗣️ تعليمات المريض والأهل بالعربي:</strong> "بعد الاطمئنان على البوتاسيوم وإضافته للمحاليل، شغلنا مضخة الأنسولين المائي (<span class="brand-crown">👑 Actrapid</span>) بمعدل محسوب بالوزن عشان السكر ينزل تدريجياً وبأمان من غير ما يأثر على المخ."
+            </div>
+          </div>
+
+          <div class="step-line-card line-3">
+            <h4>STEP 3 (When Blood Glucose Reaches 200–250 mg/dL: The Mandatory Dextrose Clamp until Anion Gap Closure)</h4>
+            <div class="step-status-banner">
+              <strong>🧭 Status of Previous Regimen &amp; Action Plan:</strong><br>
+              • <span class="act-keep">KEEP</span> Continuous intravenous <span class="generic-pill">Regular Insulin</span> (<span class="brand-crown">👑 Actrapid HM</span>) infusion running (reduce rate to <strong>0.05 U/kg/hr</strong>) — <strong>NEVER stop the insulin pump just because blood glucose normalized while Anion Gap is still open!</strong><br>
+              • <span class="act-keep">KEEP</span> Intravenous <span class="generic-pill">Potassium Chloride (KCl)</span> supplementation in fluids to maintain serum K+ between 4.0 and 5.0 mEq/L.<br>
+              • <span class="act-addon">ADD-ON</span> <span class="generic-pill">Dextrose 5% (D5W)</span> (or <span class="generic-pill">Dextrose 5% + 0.45% NaCl</span>) at <strong>150–250 mL/hr</strong> to clamp blood glucose between <strong>150 and 200 mg/dL</strong> while insulin finishes clearing ketonemia and closing the <span class="en-term">Anion Gap (&le; 12 mEq/L)</span>.
+            </div>
+            <div class="ar-counsel-box">
+              <strong>🗣️ تعليمات المريض والأهل بالعربي:</strong> "السكر نزل لـ 200، فركبنا محلول جلوكوز 5% مع استمرار مضخة الأنسولين؛ الهدف هنا إن الأنسولين يكمّل حرق الأحماض الكيتونية السامة في الدم من غير ما السكر يهبط مننا."
+            </div>
+          </div>
+
+          <div class="step-line-card line-4">
+            <h4>STEP 4 (DKA Resolution &amp; The Mandatory 1–2 Hour Subcutaneous Overlap Transition)</h4>
+            <div class="step-status-banner">
+              <strong>🧭 Status of Previous Regimen &amp; Action Plan:</strong><br>
+              • <strong>Verify All 3 Resolution Criteria:</strong> 1) <span class="en-term">Blood Glucose &lt; 200 mg/dL</span>, 2) <span class="en-term">Anion Gap Closed (&le; 12 mEq/L) with HCO3 &ge; 15–18 mEq/L &amp; Venous pH &gt; 7.30</span>, 3) Patient is fully alert and tolerating oral meal (ignore persistent positive urine dipstick ketones due to <span class="en-term">Acetoacetate</span> conversion!).<br>
+              • <span class="act-addon">ADD-ON SUBCUTANEOUS BASAL-BOLUS INSULIN</span> Administer first dose of subcutaneous basal insulin <span class="generic-pill">Insulin Glargine</span> (<span class="brand-crown">👑 Lantus</span> / <span class="trade-pill">Toujeo</span>) or <span class="generic-pill">Insulin Degludec</span> (<span class="brand-crown">👑 Tresiba</span>) + rapid-acting mealtime bolus <span class="generic-pill">Insulin Aspart / Glulisine</span> (<span class="brand-crown">👑 NovoRapid</span> / <span class="trade-pill">Apidra</span>) with a meal.<br>
+              • <span class="act-keep">KEEP IV INSULIN PUMP FOR 1 TO 2 HOURS OVERLAP</span> Continue the IV <span class="brand-crown">👑 Actrapid</span> infusion for <strong>1 to 2 full hours AFTER</strong> the subcutaneous injection.<br>
+              • <span class="act-stop">STOP IV INSULIN PUMP</span> Only after the 1–2 hour overlap window is complete.
+            </div>
+            <div class="ar-counsel-box">
+              <strong>🗣️ تعليمات المريض عند التحويل والخروج:</strong> "الفجوة الأنيونية قفلت والحموضة اختفت والحمد لله؛ عطينا حقنة الأنسولين تحت الجلد مع الأكل، وهنسيب مضخة الوريد شغالة ساعتين كمان قبل ما نفصلها عشان السكر ما يعلاش تاني."
+            </div>
+          </div>
+        </div>
+
+        <!-- ALGORITHM 2: PEDIATRIC NELSON DKA & CEREBRAL EDEMA RESCUE -->
+        <h3 class="sub-heading" style="margin-top:1.4rem;">Algorithm 2: Pediatric DKA (Nelson 48-Hour Protocol) &amp; Immediate Cerebral Edema Rescue</h3>
+        <div class="en-pane">
+          <div class="step-line-card">
+            <h4>STEP 1 (Pediatric Slow Fluid &amp; Delayed Low-Dose Insulin Protocol — Preventing Cerebral Edema)</h4>
+            <div class="step-status-banner">
+              <strong>🧭 Status of Previous Regimen &amp; Action Plan:</strong><br>
+              • <span class="act-stop">ABSOLUTE BAN</span> <strong>NO IV Insulin Bolus</strong> and <strong>NO Rapid Free-Flow Fluid Boluses</strong> in children.<br>
+              • <span class="act-switch">START SLOW INITIAL BOLUS</span> Infuse <span class="generic-pill">Normal Saline 0.9%</span> <strong>10–20 mL/kg slowly over 1 to 2 hours</strong>, then replace remaining fluid deficit evenly over <strong>48 hours</strong>.<br>
+              • <span class="act-addon">ADD-ON DELAYED INSULIN (After 1–2 Hours of Fluids)</span> Start continuous IV <span class="generic-pill">Regular Insulin</span> (<span class="brand-crown">👑 Actrapid HM</span>) at <strong>0.05 to 0.1 U/kg/hr</strong> (once K+ &ge; 3.3 mEq/L).
+            </div>
+            <div class="ar-counsel-box">
+              <strong>🗣️ تعليمات أهل الطفل بالعربي:</strong> "في الأطفال بنعوض الجفاف ببطء شديد على مدار 48 ساعة، وبنبدأ الأنسولين بعد ساعة لساعتين من المحاليل بدون أي دفعة وريدية سريعة لحماية مخ الطفل من الارتشاح."
+            </div>
+          </div>
+
+          <div class="step-line-card line-3">
+            <h4>STEP 2 (Emergency Rescue for Suspected Pediatric Cerebral Edema — Headache, Lethargy, Bradycardia/HTN)</h4>
+            <div class="step-status-banner">
+              <strong>🧭 Status of Previous Regimen &amp; Action Plan:</strong><br>
+              • <span class="act-stop">STOP / REDUCE IV FLUIDS IMMEDIATELY</span> Cut fluid rate immediately and elevate head of bed to <strong>30 degrees</strong> (do NOT delay treatment waiting for Brain CT!).<br>
+              • <span class="act-addon">ADD-ON OSMOTHERAPY STAT</span> Administer <span class="generic-pill">Mannitol 20%</span> <strong>0.5 to 1 g/kg IV (2.5 to 5 mL/kg of 20% solution) over 20 minutes</strong> OR <span class="generic-pill">Hypertonic Saline 3% (NaCl 3%)</span> <strong>3 to 5 mL/kg IV over 15–20 minutes</strong>.
+            </div>
+            <div class="ar-counsel-box">
+              <strong>🗣️ تعليمات طاقم الرعاية والأهل بالعربي:</strong> "أي شكوى صداع مفاجئ أو خمول غير طبيعي للطفل أثناء المحاليل بنتعامل معاها فوراً كارتشاح في المخ؛ بنرفع الرأس 30 درجة ونوقف المحاليل ونعطي المانيتول 20% فوراً قبل الأشعة المقطعية."
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         TAB 4: EGYPTIAN MARKET FORMULARY & LIVE ORDER SET / DISCHARGE BUILDER
+         ======================================================================== -->
+    <section id="tab-formulary" class="tab-panel">
+      <div class="micro-card">
+        <div class="micro-header">
+          <span class="micro-badge">Egyptian Market DKA &amp; Insulin Formulary</span>
+          <h2 class="micro-title">💊 دليل محاليل وأنسولين الطوارئ والرعاية بالسوق المصري وباني أوامر الرعاية</h2>
+        </div>
+
+        <div class="table-wrap">
+          <table class="clinical-table">
+            <thead>
+              <tr>
+                <th>الفئة العلاجية</th>
+                <th>الاسم العلمي (<span class="en-term">Purple Generic</span>)</th>
+                <th>الاسم التجاري بالسوق المصري (<span class="en-term">Green Trade + 👑 #1</span>)</th>
+                <th>دوره في بروتوكول الـ DKA</th>
+                <th>الجرعة والتحذيرات الحرجة</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>الأنسولين المائي الوريدي للـ DKA</strong></td>
+                <td><span class="generic-pill">Regular Soluble Human Insulin</span></td>
+                <td><span class="brand-crown">👑 Actrapid HM 100 IU/mL</span> <span class="brand-crown">👑 Humulin R</span> <span class="trade-pill">Insuman Rapid</span></td>
+                <td>الأنسولين الوحيد المسموح في مضخة الوريد لإيقاف الـ <span class="en-term">Lipolysis &amp; Ketogenesis</span>.</td>
+                <td>50 وحدة في 50 مل ملح (1U = 1mL) بمعدل <span class="en-term">0.1 U/kg/hr</span> (الوزن ÷ 10 مل/ساعة)؛ نصف عمره الوريدي 5 دقائق فقط!</td>
+              </tr>
+              <tr>
+                <td><strong>أمبولات تعويض البوتاسيوم</strong></td>
+                <td><span class="generic-pill">Potassium Chloride 15% (KCl)</span></td>
+                <td><span class="brand-crown">👑 Potassium Chloride 15% (10 mL Amp = 20 mEq)</span></td>
+                <td>حارس عضلة القلب ومنع الـ <span class="en-term">Fatal Ventricular Fibrillation</span> أثناء ضخ الأنسولين.</td>
+                <td>إذا <span class="en-term">K+ &lt; 3.3</span>: أوقف الأنسولين وأعطِ 1–2 أمبول/ساعة؛ إذا <span class="en-term">3.3–5.2</span>: أضف 1–1.5 أمبول لكل لتر محلول.</td>
+              </tr>
+              <tr>
+                <td><strong>المحاليل الوريدية للإنعاش</strong></td>
+                <td><span class="generic-pill">NaCl 0.9% / NaCl 0.45% / Dextrose 5%</span></td>
+                <td><span class="brand-crown">👑 Normal Saline 0.9% (500 mL)</span> <span class="trade-pill">Dextrose 5% (D5W)</span> <span class="trade-pill">Glucose/Saline</span></td>
+                <td>إصلاح الجفاف (<span class="en-term">6–9L deficit</span>) وحماية الكلى، ثم إضافة <span class="en-term">D5W</span> عند نزول السكر لـ 200–250.</td>
+                <td>1–1.5 لتر ملح 0.9% بأول ساعة للبالغين، ثم 250–500 مل/ساعة؛ وفي الأطفال 10–20 مل/كجم ببطء.</td>
+              </tr>
+              <tr>
+                <td><strong>إنقاذ ارتشاح المخ (الأطفال/الكبار)</strong></td>
+                <td><span class="generic-pill">Mannitol 20%</span> / <span class="generic-pill">Hypertonic Saline 3%</span></td>
+                <td><span class="brand-crown">👑 Mannitol 20% Infusion</span> <span class="trade-pill">Hypertonic Saline 3%</span></td>
+                <td>سحب المياه أسموزياً من خلايا المخ فوراً عند الاشتباه في <span class="en-term">Cerebral Edema</span>.</td>
+                <td>مانيتول 20%: <span class="en-term">0.5–1 g/kg IV (2.5–5 mL/kg)</span> خلال 20 دقيقة فور ظهور صداع/تدهور وعي.</td>
+              </tr>
+              <tr>
+                <td><strong>الأنسولين القاعدي (المنظم للخروج)</strong></td>
+                <td><span class="generic-pill">Insulin Glargine / Degludec / Detemir</span></td>
+                <td><span class="brand-crown">👑 Lantus</span> <span class="brand-crown">👑 Tresiba</span> <span class="trade-pill">Toujeo</span> <span class="trade-pill">Levemir</span></td>
+                <td>كابح الكبد الأساسي لمنع انتكاسة الـ <span class="en-term">DKA</span>؛ يُعطى تحت الجلد قبل فصل المضخة الوريدية بـ 1–2 ساعة.</td>
+                <td><strong>ممنوع إيقافه في الأيام المرضية أبداً</strong> حتى لو كان المريض صائماً أو يتقيأ!</td>
+              </tr>
+              <tr>
+                <td><strong>الأنسولين السريع للوجبات (SC Bolus)</strong></td>
+                <td><span class="generic-pill">Insulin Aspart / Glulisine / Lispro</span></td>
+                <td><span class="brand-crown">👑 NovoRapid</span> <span class="brand-crown">👑 Apidra</span> <span class="trade-pill">Humalog</span></td>
+                <td>جزء الـ <span class="en-term">Bolus</span> في نظام <span class="en-term">Basal-Bolus</span> الآمن بدلاً من فخ الـ <span class="trade-pill">Mixtard 30/70</span>.</td>
+                <td>يُضبط حسب الوجبة وقراءة السكر لتفادي هبوط السكر أثناء النزلات المعوية.</td>
+              </tr>
+              <tr>
+                <td><strong>أدوية SGLT2i المسببة لـ Euglycemic DKA</strong></td>
+                <td><span class="generic-pill">Empagliflozin / Dapagliflozin</span></td>
+                <td><span class="trade-pill">Jardiance</span> <span class="trade-pill">Synjardy</span> <span class="trade-pill">Forxiga</span> <span class="trade-pill">Xigduo XR</span></td>
+                <td>تطرد السكر في البول فتخفي ارتفاع السكر رغم اشتعال الحماض الكيتوني!</td>
+                <td><strong>توقف فوراً</strong> عند الاشتباه في <span class="en-term">DKA</span> أو أثناء الصيام والجراحات والأيام المرضية الحادة.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         TAB 5: HIGH-CONTRAST DARK-BACKGROUND SVG CLINICAL ATLAS
+         ======================================================================== -->
+    <section id="tab-atlas" class="tab-panel">
+      <div class="micro-card">
+        <div class="micro-header">
+          <span class="micro-badge">High-Contrast Interactive SVG Atlas</span>
+          <h2 class="micro-title">🔬 أطلس الـ DKA، بوابة البوتاسيوم، ارتشاح المخ، وقاعدة التداخل (اضغط على أي لوحة للتكبير)</h2>
+        </div>
+
+        <div class="atlas-grid">
+
+          <!-- SVG 1: THE 3-PILLAR DKA PROTOCOL & POTASSIUM GATEKEEPER -->
+          <div class="atlas-card" onclick="openSvgModal(this)">
+            <h4>
+              <span>1. The 3-Pillar DKA Protocol &amp; Potassium Gatekeeper (K+ &lt; 3.3 vs 3.3–5.2 vs &gt; 5.2)</span>
+              <span style="font-size:0.78rem; color:#38bdf8;">🔍 تكبير</span>
+            </h4>
+            <svg viewBox="0 0 680 340" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+              <rect width="680" height="340" rx="12" fill="#090d16"/>
+              <text x="340" y="30" fill="#f8fafc" font-size="14" font-weight="bold" text-anchor="middle">THE 3-PILLAR DKA ICU PROTOCOL &amp; POTASSIUM GATEKEEPER</text>
+
+              <!-- Pillar 1: Fluids -->
+              <rect x="20" y="50" width="200" height="265" rx="10" fill="#172554" stroke="#38bdf8" stroke-width="2"/>
+              <text x="120" y="76" fill="#7dd3fc" font-size="13" font-weight="bold" text-anchor="middle">PILLAR 1: IV FLUIDS</text>
+              <text x="120" y="104" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle">Hour 1: 0.9% Normal Saline</text>
+              <text x="120" y="122" fill="#bae6fd" font-size="11" text-anchor="middle">1 – 1.5 L (15-20 mL/kg)</text>
+              <text x="120" y="152" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle">Next Hours: 250-500 mL/h</text>
+              <text x="120" y="170" fill="#bae6fd" font-size="10" text-anchor="middle">0.9% or 0.45% NS per Corr Na+</text>
+              <rect x="32" y="195" width="176" height="95" rx="8" fill="#064e3b" stroke="#34d399" stroke-width="1.5"/>
+              <text x="120" y="218" fill="#fef08a" font-size="11" font-weight="bold" text-anchor="middle">WHEN BG = 200-250 mg/dL:</text>
+              <text x="120" y="238" fill="#d1fae5" font-size="11" font-weight="bold" text-anchor="middle">ADD DEXTROSE 5% (D5W)</text>
+              <text x="120" y="256" fill="#a7f3d0" font-size="10" text-anchor="middle">+ Keep Insulin Pump running</text>
+              <text x="120" y="273" fill="#a7f3d0" font-size="10" text-anchor="middle">until Anion Gap &le; 12!</text>
+
+              <!-- Pillar 2: Potassium Gatekeeper -->
+              <rect x="240" y="50" width="200" height="265" rx="10" fill="#3b0764" stroke="#f59e0b" stroke-width="2"/>
+              <text x="340" y="76" fill="#fde047" font-size="13" font-weight="bold" text-anchor="middle">PILLAR 2: K+ GATEKEEPER</text>
+              <rect x="252" y="92" width="176" height="68" rx="7" fill="#7f1d1d" stroke="#ef4444" stroke-width="1.5"/>
+              <text x="340" y="112" fill="#fecaca" font-size="11" font-weight="bold" text-anchor="middle">K+ &lt; 3.3 mEq/L (RED!)</text>
+              <text x="340" y="130" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle">HOLD INSULIN PUMP!</text>
+              <text x="340" y="148" fill="#fde047" font-size="10" text-anchor="middle">Give 20-40 mEq/h KCl (1-2 Amp)</text>
+
+              <rect x="252" y="170" width="176" height="65" rx="7" fill="#064e3b" stroke="#22c55e" stroke-width="1.5"/>
+              <text x="340" y="190" fill="#86efac" font-size="11" font-weight="bold" text-anchor="middle">K+ 3.3 – 5.2 mEq/L (GREEN)</text>
+              <text x="340" y="208" fill="#ffffff" font-size="10" text-anchor="middle">Start Insulin + Add 20-30 mEq</text>
+              <text x="340" y="224" fill="#d1fae5" font-size="10" text-anchor="middle">(1 to 1.5 Amp KCl) per Liter</text>
+
+              <rect x="252" y="245" width="176" height="55" rx="7" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5"/>
+              <text x="340" y="265" fill="#fcd34d" font-size="11" font-weight="bold" text-anchor="middle">K+ &gt; 5.2 mEq/L (WAIT)</text>
+              <text x="340" y="284" fill="#e2e8f0" font-size="10" text-anchor="middle">Start Insulin; Check K+ q2h</text>
+
+              <!-- Pillar 3: Regular Insulin Pump -->
+              <rect x="460" y="50" width="200" height="265" rx="10" fill="#31102f" stroke="#f472b6" stroke-width="2"/>
+              <text x="560" y="76" fill="#fbcfe8" font-size="13" font-weight="bold" text-anchor="middle">PILLAR 3: INSULIN PUMP</text>
+              <text x="560" y="104" fill="#86efac" font-size="12" font-weight="bold" text-anchor="middle">Actrapid HM / Humulin R</text>
+              <text x="560" y="122" fill="#e2e8f0" font-size="10" text-anchor="middle">(Regular Soluble ONLY!)</text>
+              <rect x="472" y="138" width="176" height="72" rx="8" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.5"/>
+              <text x="560" y="158" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle">50 Units in 50 mL 0.9% NS</text>
+              <text x="560" y="176" fill="#fde047" font-size="11" font-weight="bold" text-anchor="middle">1 mL = 1 Unit (0.1 U/kg/h)</text>
+              <text x="560" y="196" fill="#c7d2fe" font-size="11" font-weight="bold" text-anchor="middle">Rate = Weight &divide; 10 (mL/hr)</text>
+              <text x="560" y="236" fill="#fbcfe8" font-size="11" font-weight="bold" text-anchor="middle">Safe Drop: 50–70 mg/dL/hr</text>
+              <text x="560" y="265" fill="#fca5a5" font-size="10" text-anchor="middle">Stop ONLY when AG &le; 12</text>
+              <text x="560" y="283" fill="#fca5a5" font-size="10" text-anchor="middle">+ 1–2h SC Insulin Overlap!</text>
+            </svg>
+          </div>
+
+          <!-- SVG 2: ANION GAP CLOSURE VS URINE KETONE DIPSTICK TRAP -->
+          <div class="atlas-card" onclick="openSvgModal(this)">
+            <h4>
+              <span>2. Anion Gap Closure vs. The Urine Dipstick Ketone Trap (Beta-Hydroxybutyrate to Acetoacetate)</span>
+              <span style="font-size:0.78rem; color:#38bdf8;">🔍 تكبير</span>
+            </h4>
+            <svg viewBox="0 0 680 340" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+              <rect width="680" height="340" rx="12" fill="#090d16"/>
+              <text x="340" y="32" fill="#f8fafc" font-size="14" font-weight="bold" text-anchor="middle">ANION GAP CLOSURE VS. THE URINE DIPSTICK KETONE TRAP</text>
+
+              <!-- Left: True Resolution (Anion Gap) -->
+              <rect x="25" y="55" width="300" height="255" rx="10" fill="#064e3b" stroke="#22c55e" stroke-width="2"/>
+              <text x="175" y="84" fill="#86efac" font-size="13" font-weight="bold" text-anchor="middle">TRUE DKA RESOLUTION COMPASS</text>
+              <text x="175" y="114" fill="#ffffff" font-size="12" font-weight="bold" text-anchor="middle">Anion Gap = Na+ - (Cl- + HCO3-)</text>
+              <text x="175" y="145" fill="#fef08a" font-size="12" font-weight="bold" text-anchor="middle">1. Anion Gap Closes (&le; 12 mEq/L)</text>
+              <text x="175" y="172" fill="#d1fae5" font-size="12" text-anchor="middle">2. Venous pH &gt; 7.30</text>
+              <text x="175" y="198" fill="#d1fae5" font-size="12" text-anchor="middle">3. Serum HCO3- &ge; 15–18 mEq/L</text>
+              <text x="175" y="224" fill="#d1fae5" font-size="12" text-anchor="middle">4. Blood Glucose &lt; 200 mg/dL</text>
+              <text x="175" y="250" fill="#d1fae5" font-size="12" text-anchor="middle">5. Patient Alert &amp; Eating</text>
+              <text x="175" y="285" fill="#86efac" font-size="11" font-weight="bold" text-anchor="middle">➔ Ready for 1–2h SC Overlap!</text>
+
+              <!-- Right: Urine Dipstick Trap -->
+              <rect x="355" y="55" width="300" height="255" rx="10" fill="#450a0a" stroke="#ef4444" stroke-width="2"/>
+              <text x="505" y="84" fill="#fca5a5" font-size="13" font-weight="bold" text-anchor="middle">THE URINE DIPSTICK TRAP!</text>
+              <text x="505" y="114" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle">Severe DKA: Beta-Hydroxybutyrate</text>
+              <text x="505" y="132" fill="#cbd5e1" font-size="10" text-anchor="middle">(Invisible to Nitroprusside Urine Strip)</text>
+              <text x="505" y="162" fill="#fde047" font-size="12" font-weight="bold" text-anchor="middle">⬇ During Recovery + Insulin</text>
+              <text x="505" y="190" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle">Converts to Acetoacetate for clearance</text>
+              <rect x="375" y="208" width="260" height="55" rx="8" fill="#7f1d1d" stroke="#f87171" stroke-width="1.5"/>
+              <text x="505" y="230" fill="#fef08a" font-size="11" font-weight="bold" text-anchor="middle">Urine Strip turns STRONGLY +3</text>
+              <text x="505" y="248" fill="#fecaca" font-size="11" text-anchor="middle">while patient is actually cured!</text>
+              <text x="505" y="288" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle">NEVER track recovery with Urine Strips!</text>
+            </svg>
+          </div>
+
+          <!-- SVG 3: NELSON PEDIATRIC CEREBRAL EDEMA & RESCUE BUNDLE -->
+          <div class="atlas-card" onclick="openSvgModal(this)">
+            <h4>
+              <span>3. Pediatric DKA Cerebral Edema Pathophysiology &amp; Mannitol / 3% NaCl Rescue (Nelson)</span>
+              <span style="font-size:0.78rem; color:#38bdf8;">🔍 تكبير</span>
+            </h4>
+            <svg viewBox="0 0 680 340" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+              <rect width="680" height="340" rx="12" fill="#090d16"/>
+              <text x="340" y="32" fill="#f8fafc" font-size="14" font-weight="bold" text-anchor="middle">PEDIATRIC DKA: NELSON 48-HOUR SHIELD &amp; CEREBRAL EDEMA RESCUE</text>
+
+              <!-- Prevention Box -->
+              <rect x="20" y="55" width="310" height="255" rx="10" fill="#1e1b4b" stroke="#60a5fa" stroke-width="2"/>
+              <text x="175" y="82" fill="#93c5fd" font-size="13" font-weight="bold" text-anchor="middle">NELSON PREVENTION RULES</text>
+              <text x="175" y="114" fill="#fca5a5" font-size="12" font-weight="bold" text-anchor="middle">1. NO IV INSULIN BOLUS EVER!</text>
+              <text x="175" y="142" fill="#e2e8f0" font-size="11" text-anchor="middle">2. Slow Initial 0.9% NS Bolus:</text>
+              <text x="175" y="160" fill="#fde047" font-size="11" font-weight="bold" text-anchor="middle">10–20 mL/kg over 1 to 2 Hours</text>
+              <text x="175" y="190" fill="#e2e8f0" font-size="11" text-anchor="middle">3. Replace Deficit Slowly over:</text>
+              <text x="175" y="208" fill="#86efac" font-size="12" font-weight="bold" text-anchor="middle">48 HOURS (Not 24 Hours!)</text>
+              <text x="175" y="238" fill="#e2e8f0" font-size="11" text-anchor="middle">4. Delay Insulin Infusion 1–2 Hours</text>
+              <text x="175" y="256" fill="#c7d2fe" font-size="11" text-anchor="middle">Dose: 0.05 – 0.1 U/kg/hr</text>
+              <text x="175" y="286" fill="#38bdf8" font-size="11" font-weight="bold" text-anchor="middle">Hourly GCS &amp; Pupil Charting!</text>
+
+              <!-- Rescue Box -->
+              <rect x="350" y="55" width="310" height="255" rx="10" fill="#450a0a" stroke="#f43f5e" stroke-width="2"/>
+              <text x="505" y="82" fill="#fda4af" font-size="13" font-weight="bold" text-anchor="middle">CEREBRAL EDEMA RESCUE (STAT!)</text>
+              <text x="505" y="108" fill="#fef08a" font-size="11" font-weight="bold" text-anchor="middle">Red Flags: Sudden Headache, Lethargy,</text>
+              <text x="505" y="125" fill="#fef08a" font-size="11" font-weight="bold" text-anchor="middle">Bradycardia + HTN (Cushing Triad)</text>
+              <rect x="370" y="142" width="270" height="145" rx="8" fill="#7f1d1d" stroke="#fb7185" stroke-width="1.5"/>
+              <text x="505" y="166" fill="#ffffff" font-size="12" font-weight="bold" text-anchor="middle">DO NOT WAIT FOR BRAIN CT!</text>
+              <text x="505" y="192" fill="#fecdd3" font-size="11" text-anchor="middle">1. Stop / Cut IV Fluids Immediately</text>
+              <text x="505" y="214" fill="#fecdd3" font-size="11" text-anchor="middle">2. Elevate Head of Bed 30&deg;</text>
+              <text x="505" y="238" fill="#86efac" font-size="11" font-weight="bold" text-anchor="middle">3. Mannitol 20%: 0.5–1 g/kg IV (20m)</text>
+              <text x="505" y="260" fill="#7dd3fc" font-size="11" font-weight="bold" text-anchor="middle">OR 3% Hypertonic Saline: 3 mL/kg IV</text>
+            </svg>
+          </div>
+
+          <!-- SVG 4: THE IV-TO-SC INSULIN 1-2 HOUR OVERLAP WINDOW -->
+          <div class="atlas-card" onclick="openSvgModal(this)">
+            <h4>
+              <span>4. The IV-to-SC Insulin Transition &amp; 1–2 Hour Overlap Window (t&frac12; = 5 min Trap)</span>
+              <span style="font-size:0.78rem; color:#38bdf8;">🔍 تكبير</span>
+            </h4>
+            <svg viewBox="0 0 680 340" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+              <rect width="680" height="340" rx="12" fill="#090d16"/>
+              <text x="340" y="32" fill="#f8fafc" font-size="14" font-weight="bold" text-anchor="middle">IV-TO-SC INSULIN TRANSITION: THE 1–2 HOUR OVERLAP MANDATE</text>
+
+              <!-- Top Wrong Path -->
+              <rect x="30" y="55" width="620" height="110" rx="10" fill="#450a0a" stroke="#ef4444" stroke-width="2"/>
+              <text x="340" y="80" fill="#fca5a5" font-size="13" font-weight="bold" text-anchor="middle">❌ FATAL MISTAKE: Stopping IV Pump Simultaneously with SC Injection</text>
+              <text x="340" y="106" fill="#ffffff" font-size="11" text-anchor="middle">IV Regular Insulin Half-Life (t&frac12;) = 5 Minutes ONLY! | SC Insulin Onset = 1 to 2 Hours</text>
+              <text x="340" y="132" fill="#fef08a" font-size="12" font-weight="bold" text-anchor="middle">➔ 2-Hour Zero-Insulin Gap ➔ Immediate Rebound Lipolysis &amp; Relapse into DKA!</text>
+
+              <!-- Bottom Correct Path -->
+              <rect x="30" y="185" width="620" height="130" rx="10" fill="#064e3b" stroke="#22c55e" stroke-width="2"/>
+              <text x="340" y="212" fill="#86efac" font-size="13" font-weight="bold" text-anchor="middle">✅ GOLDEN OVERLAP RULE (Once AG &le; 12, HCO3 &ge; 15-18, BG &lt; 200 &amp; Eating)</text>
+              <text x="340" y="240" fill="#ffffff" font-size="12" font-weight="bold" text-anchor="middle">Step A: Inject SC Basal (Lantus / Tresiba) + Mealtime Bolus (NovoRapid / Actrapid)</text>
+              <text x="340" y="268" fill="#fef08a" font-size="12" font-weight="bold" text-anchor="middle">Step B: KEEP IV INSULIN PUMP RUNNING FOR 1 TO 2 FULL HOURS!</text>
+              <text x="340" y="295" fill="#a7f3d0" font-size="12" font-weight="bold" text-anchor="middle">Step C: Turn off IV Pump safely after SC Insulin reaches therapeutic blood level</text>
+            </svg>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         TAB 6: INTERACTIVE CLINICAL CASE VIGNETTES & QUIZ
+         ======================================================================== -->
+    <section id="tab-quiz" class="tab-panel">
+      <div class="micro-card">
+        <div class="micro-header">
+          <span class="micro-badge">Interactive Clinical Board Cases</span>
+          <h2 class="micro-title">🧠 بنك الحالات الإكلينيكية واختبار قرارات الرعاية والطوارئ في الـ DKA</h2>
+        </div>
+
+        <div id="quizContainer"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- SVG ZOOM MODAL -->
+  <div class="svg-modal-backdrop" id="svgModalBackdrop" onclick="closeSvgModal()">
+    <div class="svg-modal-box" onclick="event.stopPropagation()">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem;">
+        <h3 id="svgModalTitle" style="font-size:1.05rem; color:#38bdf8;">مخطط إكلينيكي مكبّر</h3>
+        <button type="button" class="btn-action" onclick="closeSvgModal()">✖ إغلاق</button>
+      </div>
+      <div id="svgModalBody"></div>
+    </div>
+  </div>
+
+  <!-- FLOATING SCROLL-TO-TOP BUTTON -->
+  <button type="button" class="scroll-top-fab" id="scrollTopFab" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+    ⬆️ أعلى الصفحة
+  </button>
+
+  <script>
+    /* ==========================================================================
+       1. THEME & INDEPENDENT DARK MODE CONTROLLER
+       ========================================================================== */
+    function setSpecialtyTheme(themeName) {
+      document.documentElement.setAttribute('data-theme', themeName);
+      document.querySelectorAll('.theme-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-theme-val') === themeName);
+      });
+    }
+
+    function toggleDarkMode() {
+      const currentMode = document.documentElement.getAttribute('data-mode') || 'light';
+      const nextMode = currentMode === 'light' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-mode', nextMode);
+      document.getElementById('darkModeIcon').textContent = nextMode === 'dark' ? '☀️' : '🌙';
+      document.getElementById('darkModeLabel').textContent = nextMode === 'dark' ? 'Light Mode' : 'Dark Mode';
+    }
+
+    /* ==========================================================================
+       2. TAB NAVIGATION & SCROLL-TO-TOP FAB
+       ========================================================================== */
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-panel').forEach(panel => {
+        panel.classList.toggle('active', panel.id === tabId);
+      });
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-tab') === tabId);
+      });
+    }
+
+    function scrollToSection(id) {
+      switchTab('tab-encyclopedia');
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    window.addEventListener('scroll', () => {
+      const fab = document.getElementById('scrollTopFab');
+      if (fab) {
+        fab.classList.toggle('visible', window.scrollY > 320);
+      }
+    });
+
+    function filterEncyclopedia(query) {
+      const q = (query || '').trim().toLowerCase();
+      switchTab('tab-encyclopedia');
+      document.querySelectorAll('.searchable-block').forEach(card => {
+        if (!q) {
+          card.style.display = '';
+        } else {
+          const match = card.innerText.toLowerCase().includes(q);
+          card.style.display = match ? '' : 'none';
+        }
+      });
+    }
+
+    /* ==========================================================================
+       3. CALCULATOR 1: ANION GAP, CORRECTED SODIUM, & ADA SEVERITY ENGINE
+       ========================================================================== */
+    const AG_PRESETS = {
+      mild: [340, 133, 98, 16, 7.28, 'alert'],
+      mod: [500, 130, 94, 11, 7.12, 'drowsy'],
+      severe: [680, 128, 92, 6.5, 6.94, 'coma'],
+      resolved: [170, 138, 108, 20, 7.36, 'alert']
+    };
+
+    function loadAgPreset(key) {
+      const p = AG_PRESETS[key] || AG_PRESETS.mod;
+      document.getElementById('agGlucose').value = p[0];
+      document.getElementById('agNa').value = p[1];
+      document.getElementById('agCl').value = p[2];
+      document.getElementById('agHco3').value = p[3];
+      document.getElementById('agPh').value = p[4];
+      document.getElementById('agMental').value = p[5];
+      calcAnionGapEngine();
+    }
+
+    function calcAnionGapEngine() {
+      const bg = parseFloat(document.getElementById('agGlucose').value) || 100;
+      const na = parseFloat(document.getElementById('agNa').value) || 135;
+      const cl = parseFloat(document.getElementById('agCl').value) || 100;
+      const hco3 = parseFloat(document.getElementById('agHco3').value) || 20;
+      const ph = parseFloat(document.getElementById('agPh').value) || 7.35;
+      const mental = document.getElementById('agMental').value;
+
+      const ag = na - (cl + hco3);
+      const excessBg = Math.max(0, bg - 100);
+      const corrNa = na + 1.6 * (excessBg / 100.0);
+      const effOsm = (2 * na) + (bg / 18.0);
+
+      let severityBadge = '';
+      if (ag <= 12 && ph >= 7.30 && hco3 >= 15) {
+        severityBadge = `<span class="act-keep">✅ ANION GAP CLOSED (AG = ${ag.toFixed(1)} mEq/L &le; 12) • DKA RESOLVED!</span>`;
+      } else if (ph < 7.00 || hco3 < 10 || mental === 'coma') {
+        severityBadge = `<span class="act-stop">🚨 SEVERE DKA (ICU EMERGENCY • pH ${ph.toFixed(2)}, HCO3 ${hco3}, AG ${ag.toFixed(1)})</span>`;
+      } else if (ph < 7.25 || hco3 < 15 || mental === 'drowsy') {
+        severityBadge = `<span class="act-switch">⚠️ MODERATE DKA (HDU/ICU • pH ${ph.toFixed(2)}, HCO3 ${hco3}, AG ${ag.toFixed(1)})</span>`;
+      } else {
+        severityBadge = `<span class="act-addon">🔶 MILD DKA (HDU Monitoring • pH ${ph.toFixed(2)}, HCO3 ${hco3}, AG ${ag.toFixed(1)})</span>`;
+      }
+
+      const naFluidChoice = corrNa < 135
+        ? 'استمر بمحلول <span class="generic-pill">Normal Saline 0.9%</span> بعد الساعة الأولى لأن الصوديوم المصحح منخفض.'
+        : 'حول بعد الساعة الأولى إلى <span class="generic-pill">Half-Normal Saline 0.45%</span> لأن الصوديوم المصحح طبيعي/مرتفع.';
+
+      document.getElementById('agResultBox').innerHTML = `
+        <div style="margin-bottom:0.5rem;">${severityBadge}</div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:0.5rem; margin-top:0.55rem;">
+          <div>• <strong>Anion Gap (AG):</strong> <span class="en-term">${ag.toFixed(1)} mEq/L</span> (الطبيعي 8–12)</div>
+          <div>• <strong>Corrected Na+:</strong> <span class="en-term">${corrNa.toFixed(1)} mEq/L</span> (المقاس ${na})</div>
+          <div>• <strong>Effective Osmolality:</strong> <span class="en-term">${effOsm.toFixed(1)} mOsm/kg</span></div>
+        </div>
+        <div style="margin-top:0.55rem; font-size:0.85rem; border-top:1px dashed var(--border-strong); padding-top:0.45rem;">
+          💧 <strong>اختيار محلول ما بعد الساعة الأولى حسب الـ Corrected Na+:</strong> ${naFluidChoice}
+        </div>
+      `;
+    }
+
+    /* ==========================================================================
+       4. CALCULATOR 2: 3-PILLAR ADULT DKA & POTASSIUM GATEKEEPER ENGINE
+       ========================================================================== */
+    const PILLAR_PRESETS = {
+      lowK: [70, 2.9, 460, 'hr1', 136],
+      normK: [70, 4.2, 420, 'maint', 138],
+      highK: [80, 5.8, 510, 'hr1', 134],
+      dextrose: [70, 4.1, 220, 'maint', 139]
+    };
+
+    function loadPillarPreset(key) {
+      const p = PILLAR_PRESETS[key] || PILLAR_PRESETS.normK;
+      document.getElementById('pilWeight').value = p[0];
+      document.getElementById('pilK').value = p[1];
+      document.getElementById('pilBg').value = p[2];
+      document.getElementById('pilHourPhase').value = p[3];
+      document.getElementById('pilCorrNa').value = p[4];
+      calcThreePillarEngine();
+    }
+
+    function calcThreePillarEngine() {
+      const wt = parseFloat(document.getElementById('pilWeight').value) || 70;
+      const k = parseFloat(document.getElementById('pilK').value) || 4.0;
+      const bg = parseFloat(document.getElementById('pilBg').value) || 400;
+      const phase = document.getElementById('pilHourPhase').value;
+      const corrNa = parseFloat(document.getElementById('pilCorrNa').value) || 138;
+
+      // Pillar 1: Fluids
+      let fluidHtml = '';
+      if (phase === 'hr1') {
+        const bolusMl = Math.min(1500, Math.round(wt * 18));
+        fluidHtml = `<strong>1. العمود الأول (السوائل — الساعة الأولى):</strong> ضُخ <strong>1000 إلى 1500 مل</strong> (~${bolusMl} مل = زجاجتين إلى 3 زجاجات 500 مل) من <span class="brand-crown">👑 Normal Saline 0.9%</span> بأقصى سرعة (<span class="en-term">Free Flow</span>).`;
+      } else {
+        const baseSaline = corrNa < 135 ? 'Normal Saline 0.9%' : 'Half-Normal Saline 0.45%';
+        if (bg <= 250) {
+          fluidHtml = `<strong>1. العمود الأول (السوائل — نقطة التحول للجلوكوز!):</strong> السكر وصل <strong>${bg} mg/dL (&le; 250)</strong>! أضف فوراً <span class="brand-crown">👑 Dextrose 5% (D5W)</span> مع <span class="en-term">${baseSaline}</span> بمعدل <strong>150–250 مل/ساعة</strong> للحفاظ على السكر بين 150–200 ملجم/دسل أثناء استمرار الأنسولين.`;
+        } else {
+          fluidHtml = `<strong>1. العمود الأول (السوائل الاستمرارية):</strong> ضُخ <span class="en-term">${baseSaline}</span> بمعدل <strong>250 إلى 500 مل/ساعة</strong>.`;
+        }
+      }
+
+      // Pillar 2 & 3: Potassium Gatekeeper + Insulin Pump
+      let kHtml = '';
+      let insHtml = '';
+      const standardRate = (wt * 0.1).toFixed(1);
+      const reducedRate = (wt * 0.05).toFixed(1);
+      const activeRate = bg <= 250 ? reducedRate : standardRate;
+
+      if (k < 3.3) {
+        kHtml = `
+          <div class="trap-box" style="margin-top:0.5rem;">
+            ⛔ <strong>2. العمود الثاني (القاعدة الحمراء: K+ = ${k.toFixed(1)} &lt; 3.3 mEq/L):</strong>
+            <strong>يُمنع إعطاء نقطة أنسولين واحدة الآن (HOLD INSULIN)!</strong> أعطِ فوراً <strong>20 إلى 40 mEq/ساعة بوتاسيوم</strong> (أي <strong>1 إلى 2 أمبول <span class="brand-crown">👑 KCl 15%</span> في الساعة</strong>) حتى يرتفع البوتاسيوم فوق 3.3 mEq/L لمنع توقف القلب الفوري (<span class="en-term">Fatal VF</span>).
+          </div>`;
+        insHtml = `<div style="margin-top:0.45rem; color:var(--danger-text); font-weight:800;">🚫 <strong>3. العمود الثالث (مضخة الأنسولين): موقوفة تماماً (LOCKED OFF)</strong> لحين إصلاح البوتاسيوم &ge; 3.3 mEq/L!</div>`;
+      } else if (k <= 5.2) {
+        kHtml = `
+          <div class="safe-box" style="margin-top:0.5rem;">
+            ✅ <strong>2. العمود الثاني (القاعدة الخضراء: K+ = ${k.toFixed(1)} mEq/L):</strong>
+            أضف <strong>20 إلى 30 mEq بوتاسيوم</strong> (أي <strong>1 إلى 1.5 أمبول <span class="brand-crown">👑 KCl 15%</span></strong>) لكل لتر من المحاليل الوريدية للحفاظ على البوتاسيوم بين 4.0 و5.0.
+          </div>`;
+        insHtml = `
+          <div style="margin-top:0.5rem;">
+            💉 <strong>3. العمود الثالث (مضخة الأنسولين المائي — <span class="brand-crown">👑 Actrapid 50U in 50mL NS</span>):</strong>
+            اضبط سرعة المضخة على <strong><span class="en-term">${activeRate} mL/hr</span> (= ${activeRate} U/hr)</strong> ${bg <= 250 ? '(مخفضة إلى 0.05 U/kg/hr لأن السكر &le; 250 مع إضافة D5W)' : '(الوزن ÷ 10 = 0.1 U/kg/hr)'}. الهدف هبوط السكر <strong>50–70 ملجم/ساعة</strong>.
+          </div>`;
+      } else {
+        kHtml = `
+          <div class="pearl-box" style="margin-top:0.5rem;">
+            ⏳ <strong>2. العمود الثاني (قاعدة الانتظار: K+ = ${k.toFixed(1)} &gt; 5.2 mEq/L):</strong>
+            <strong>لا تُضف أي بوتاسيوم</strong> للمحاليل الآن، وأعد قياس البوتاسيوم كل ساعتين (<span class="en-term">q2h</span>).
+          </div>`;
+        insHtml = `
+          <div style="margin-top:0.5rem;">
+            💉 <strong>3. العمود الثالث (مضخة الأنسولين المائي — <span class="brand-crown">👑 Actrapid 50U in 50mL NS</span>):</strong>
+            ابدأ المضخة فوراً بسرعة <strong><span class="en-term">${activeRate} mL/hr</span> (= ${activeRate} U/hr)</strong>؛ الأنسولين سيتكفل بخفض البوتاسيوم تدريجياً.
+          </div>`;
+      }
+
+      document.getElementById('pillarResultBox').innerHTML = `
+        <div>${fluidHtml}</div>
+        ${kHtml}
+        ${insHtml}
+      `;
+    }
+
+    /* ==========================================================================
+       5. CALCULATOR 3: NELSON PEDIATRIC DKA & CEREBRAL EDEMA RESCUE
+       ========================================================================== */
+    function calcPediatricNelson() {
+      const wt = parseFloat(document.getElementById('pedWeight').value) || 25;
+      const dehydPct = parseFloat(document.getElementById('pedDehyd').value) || 8;
+      const ce = document.getElementById('pedCeSigns').value;
+
+      const bolusMin = Math.round(wt * 10);
+      const bolusMax = Math.round(wt * 20);
+      const totalDeficitMl = Math.round(wt * dehydPct * 10); // e.g., 8% = 80 mL/kg
+
+      // Holiday-Segar Daily Maintenance
+      let maintDay = 0;
+      if (wt <= 10) maintDay = wt * 100;
+      else if (wt <= 20) maintDay = 1000 + (wt - 10) * 50;
+      else maintDay = 1500 + (wt - 20) * 20;
+
+      const remDeficit = Math.max(0, totalDeficitMl - bolusMin);
+      const hourly48Rate = ((maintDay * 2 + remDeficit) / 48.0).toFixed(1);
+      const insLow = (wt * 0.05).toFixed(2);
+      const insHigh = (wt * 0.1).toFixed(2);
+
+      // Mannitol 20% (0.5 to 1 g/kg = 2.5 to 5 mL/kg) & 3% NaCl (3 mL/kg)
+      const mannitolMinG = (wt * 0.5).toFixed(1);
+      const mannitolMaxG = (wt * 1.0).toFixed(1);
+      const mannitolMinMl = Math.round(wt * 2.5);
+      const mannitolMaxMl = Math.round(wt * 5.0);
+      const hyperSalineMl = Math.round(wt * 3.0);
+
+      let ceBanner = '';
+      if (ce === 'ce') {
+        ceBanner = `
+          <div class="trap-box" style="margin-bottom:0.55rem;">
+            🚨 <strong>طوارئ ارتشاح مخ فورية (<span class="en-term">SUSPECTED CEREBRAL EDEMA — DO NOT WAIT FOR CT!</span>):</strong>
+            <br>1. أوقف المحاليل الوريدية فوراً + ارفع رأس السرير <strong>30 درجة</strong>.
+            <br>2. احقن فوراً <span class="brand-crown">👑 Mannitol 20%</span> بجرعة <strong>${mannitolMinG} إلى ${mannitolMaxG} جرام</strong> (يعادل <strong>${mannitolMinMl} إلى ${mannitolMaxMl} مل</strong> وريدياً خلال 20 دقيقة) <strong>أو</strong> <span class="generic-pill">Hypertonic Saline 3%</span> بجرعة <strong>${hyperSalineMl} مل</strong> وريدياً!
+          </div>`;
+      }
+
+      document.getElementById('pedNelsonResultBox').innerHTML = `
+        ${ceBanner}
+        <div><strong>1. البولس الافتتاحي البطيء (<span class="ref-badge">📘 Nelson Protocol</span>):</strong> <span class="generic-pill">Normal Saline 0.9%</span> <strong>${bolusMin} إلى ${bolusMax} مل</strong> تُضخ ببطء على مدار <strong>ساعة إلى ساعتين</strong> (ممنوع <span class="en-term">Free Flow</span>!).</div>
+        <div style="margin-top:0.35rem;"><strong>2. معدل التعويض البطيء على مدار 48 ساعة:</strong> إجمالي العجز (~${totalDeficitMl} مل) + المحاليل اليومية يُضخ بمعدل تقريبي <strong><span class="en-term">${hourly48Rate} mL/hr</span></strong> على مدار 48 ساعة.</div>
+        <div style="margin-top:0.35rem;"><strong>3. الأنسولين المتأخر (بعد 1–2 ساعة من المحاليل بدون أي Bolus):</strong> <strong><span class="en-term">${insLow} – ${insHigh} Units/hr</span></strong> (0.05–0.1 U/kg/hr).</div>
+        <div style="margin-top:0.35rem; font-size:0.83rem;">🛡️ <strong>جرعة الطوارئ المحسوبة لوزن الطفل (${wt} kg) تحسباً لارتشاح المخ:</strong> <span class="en-term">Mannitol 20%: ${mannitolMinMl}–${mannitolMaxMl} mL IV</span> أو <span class="en-term">3% NaCl: ${hyperSalineMl} mL IV</span>.</div>
+      `;
+    }
+
+    /* ==========================================================================
+       6. CALCULATOR 4: IV-TO-SC INSULIN TRANSITION & 1-2H OVERLAP CHECKER
+       ========================================================================== */
+    function calcTransitionOverlap() {
+      const ag = parseFloat(document.getElementById('trAg').value) || 10;
+      const hco3 = parseFloat(document.getElementById('trHco3').value) || 18;
+      const bg = parseFloat(document.getElementById('trBg').value) || 170;
+      const oral = document.getElementById('trOral').value;
+      const urineKet = document.getElementById('trUrineKet').value;
+
+      const gapClosed = ag <= 12 && hco3 >= 15;
+      const bgReady = bg < 200;
+      const oralReady = oral === 'yes';
+
+      let verdict = '';
+      if (gapClosed && bgReady && oralReady) {
+        verdict = `
+          <div class="safe-box">
+            ✅ <strong>المريض جاهز تماماً للتحويل إلى <span class="en-term">Subcutaneous Basal-Bolus Insulin</span>!</strong>
+            <br>• الفجوة الأنيونية انغلقت (<span class="en-term">AG = ${ag} &le; 12</span>)، والبيكربونات <span class="en-term">${hco3} mEq/L</span>، والسكر <span class="en-term">${bg} mg/dL</span>، والمريض يأكل بدون قيء.
+            ${urineKet === 'pos' ? '<br>• 💡 <strong>تجاهل إيجابية شريط البول (+2/+3):</strong> هذا مجرد تحول الـ <span class="en-term">Beta-hydroxybutyrate</span> إلى <span class="en-term">Acetoacetate</span> أثناء الشفاء وليس فشل علاج!' : ''}
+            <br>• ⏱️ <strong>قاعدة التداخل الإلزامية (<span class="en-term">1–2 Hour Overlap Rule</span>):</strong> احقن الأنسولين القاعدي (<span class="brand-crown">👑 Lantus / Tresiba</span>) والسريع تحت الجلد، <strong>واترك مضخة الوريد تعمل لمدة ساعة إلى ساعتين كاملتين</strong> قبل فصلها!
+          </div>`;
+      } else {
+        verdict = `
+          <div class="trap-box">
+            ⛔ <strong>ممنوع فصل مضخة الأنسولين الوريدي الآن (DO NOT TRANSITION YET)!</strong>
+            <br>• الأسباب: ${!gapClosed ? `الفجوة الأنيونية ما زالت مفتوحة (AG = ${ag}, HCO3 = ${hco3})؛ ` : ''}${!bgReady ? `السكر ما زال ${bg} mg/dL (&ge; 200)؛ ` : ''}${!oralReady ? 'المريض غير قادر على الأكل والشرب بعد.' : ''}
+            <br>• استمر على مضخة الـ <span class="brand-crown">👑 Actrapid</span> الوريدية مع محلول <span class="en-term">D5W + Saline + KCl</span> حتى تنغلق الـ <span class="en-term">Anion Gap (&le; 12)</span> تماماً.
+          </div>`;
+      }
+
+      document.getElementById('transitionResultBox').innerHTML = verdict;
+    }
+
+    /* ==========================================================================
+       7. CALCULATOR 5: EUGLYCEMIC DKA & SURGICAL PSEUDO-PERITONITIS DECODER
+       ========================================================================== */
+    function calcEuglycemicSurgical() {
+      const prof = document.getElementById('euProfile').value;
+      const bg = parseFloat(document.getElementById('euBg').value) || 155;
+      const acid = document.getElementById('euAcidStatus').value;
+
+      let html = '';
+      if (prof === 'sglt2') {
+        html = `
+          <div class="trap-box">
+            🚨 <strong>فخ الـ <span class="en-term">Euglycemic DKA</span> المستحث بأدوية الـ <span class="en-term">SGLT2 Inhibitors</span> (<span class="brand-crown">👑 Jardiance / Forxiga</span>):</strong>
+            <br>• رغم أن السكر <strong>${bg} mg/dL</strong> فقط، إلا أن الدواء يطرد الجلوكوز في البول ويخفي ارتفاع السكر بينما تشتعل الكيتونات والحماض في الدم!
+            <br>• <strong>القرار الفوري:</strong> أوقف الـ <span class="en-term">SGLT2i</span> فوراً، واسحب <span class="en-term">VBG + Ketones</span>، وابدأ بروتوكول الـ <span class="en-term">DKA</span> مع إضافة <span class="generic-pill">Dextrose 5%–10%</span> مبكراً جداً بجانب مضخة الأنسولين!
+          </div>`;
+      } else if (prof === 'preg') {
+        html = `
+          <div class="trap-box">
+            🤰 <strong>طوارئ الحامل (<span class="en-term">Pregnancy Accelerated Starvation Euglycemic DKA — 30% Fetal Mortality Risk</span>):</strong>
+            <br>• إياك أن تصرفها للمنزل بتشخيص <span class="en-term">Hyperemesis Gravidarum</span> لمجرد أن سكرها <strong>${bg} mg/dL</strong>!
+            <br>• <strong>القرار الفوري:</strong> وضعية <span class="en-term">Left Lateral Decubitus</span> + استدعاء نساء وتوليد لتركيب <span class="en-term">CTG</span> + بدء المحاليل ومضخة الأنسولين مع <span class="generic-pill">Dextrose 5%–10%</span> فوري لإنقاذ الجنين.
+          </div>`;
+      } else {
+        if (acid === 'acid') {
+          html = `
+            <div class="trap-box">
+              🔪 <strong>فخ البطن الجراحية الكاذبة (<span class="en-term">Metabolic Pseudo-Peritonitis Trap</span>):</strong>
+              <br>• الحماض ما زال قائماً (<span class="en-term">pH &lt; 7.30, Open Anion Gap</span>)! ألم البطن وتحجرها سببه نقص تروية الأمعاء والـ <span class="en-term">Acidosis</span>.
+              <br>• <strong>أمر المشرف (<span class="ref-badge">📘 Oxford Handbook</span>):</strong> إياك أن تدخل المريض غرفة العمليات الآن! صلح الجفاف والحماض أولاً وسترتخي البطن تلقائياً.
+            </div>`;
+        } else {
+          html = `
+            <div class="pearl-box">
+              ⚠️ <strong>استثناء الجراحة الحقيقي (<span class="en-term">Persistent Acute Abdomen AFTER Acidosis Correction</span>):</strong>
+              <br>• بما أنه تم تصحيح الـ <span class="en-term">pH</span> وانغلقت الـ <span class="en-term">Anion Gap</span> تماماً وما زال المريض يصرخ من ألم البطن، يجب الآن طلب استشارة الجراحة والأشعة للبحث عن سبب جراحي حقيقي (مثل التهاب الزائدة أو المرارة أو البنكرياس) فجّر الـ <span class="en-term">DKA</span>!
+            </div>`;
+        }
+      }
+
+      document.getElementById('euSurgicalResultBox').innerHTML = html;
+    }
+
+    /* ==========================================================================
+       8. CALCULATOR 6: MEDICO-LEGAL ICU CHART & SICK-DAY BUILDER
+       ========================================================================== */
+    function buildDkaLegalNote() {
+      const type = document.getElementById('legDocType').value;
+      const wt = parseFloat(document.getElementById('legWeight').value) || 70;
+      const minUrine = (wt * 0.5).toFixed(0);
+      const pumpRate = (wt / 10.0).toFixed(1);
+
+      let text = '';
+      if (type === 'icu') {
+        text = `تذكرة استلام ومراقبة ساعية لمريض (Diabetic Ketoacidosis — DKA) بقسم الرعاية المركزة (ICU / HDU):
+1. الفرز والتشخيص (Triage & Triad): تم حجز المريض بالرعاية المركزة (ممنوع الحجز بعنبر عادي) بعد توثيق ثالوث الـ DKA (RBS, Ketones, VBG pH < 7.30, HCO3 < 18, Anion Gap > 12).
+2. تأمين بوابة البوتاسيوم قبل الأنسولين (Potassium Gatekeeper Verification): تم الإطلاع على نتيجة البوتاسيوم بالمعمل وتوثيق أنها ليست أقل من 3.3 mEq/L قبل فتح مضخة الأنسولين المائي (Actrapid 50U in 50mL 0.9% NS بمعدل ${pumpRate} مل/ساعة).
+3. جدول العلامات الحيوية والسكر كل ساعة (Hourly Vitals & BMG Chart): يوثق الضغط، النبض، معدل التنفس، والـ BMG كل ساعة لضمان معدل هبوط آمن للسكر (50–70 ملجم/ساعة) وإضافة Dextrose 5% فور وصول السكر لـ 200–250 ملجم/دسل.
+4. خريطة توازن السوائل والبول كل ساعة (Hourly Input/Output & Foley Chart): حساب كافة المحاليل الداخلة، ومراقبة إدرار البول عبر القسطرة البولية بحيث لا يقل عن (${minUrine} مل/ساعة = 0.5 mL/kg/hr).
+5. المراقبة العصبية الساعية (Hourly GCS & Pupils Chart): فحص وتوثيق مقياس جلاسكو (GCS) وتفاعل حدقة العين للضوء كل ساعة لرصد أي علامة مبكرة لارتشاح المخ (Cerebral Edema).`;
+      } else {
+        text = `ورقة تعليمات الخروج وقواعد الأيام المرضية (Sick-Day Rules) لمنع انتكاسة الحماض الكيتوني (DKA):
+1. القاعدة الذهبية الأولى: إياك أن توقف الأنسولين القاعدي المنظم (Lantus / Tresiba / Levemir / Toujeo) تحت أي ظرف حتى لو كنت مريضاً أو لا تأكل! الأنسولين المائي السريع مرتبط بالأكل، أما القاعدي فمرتبط بالحياة.
+2. قياس السكر والكيتونات أثناء أي دور برد أو نزلة معوية: قِس السكر بجهاز المنزل كل ساعتين إلى 4 ساعات؛ وإذا زاد السكر عن 250 ملجم/دسل افحص شريط البول للكيتونات فوراً.
+3. الترطيب الذكي (3 لترات سوائل يومياً): اشرب ماء وينسون ونعناع بدون سكر إذا كان السكر مرتفعاً، أو سوائل عصير خفيفة إذا كان السكر منخفضاً مع عدم القدرة على الأكل.
+4. توجه فوراً لطوارئ المستشفى إذا: استمر القيء لأكثر من 4 ساعات، أو ظهر نهجان سريع، أو ألم شديد بالبطن، أو كيتونات بول (+2 أو +3) لا تستجيب للجرعات التصحيحية.`;
+      }
+
+      document.getElementById('dkaLegalDynamicBox').textContent = text;
+    }
+
+    function copyDkaLegalNote() {
+      const txt = document.getElementById('dkaLegalDynamicBox').textContent;
+      navigator.clipboard.writeText(txt);
+    }
+
+    /* ==========================================================================
+       9. SVG MODAL CONTROLLER & CLINICAL QUIZ
+       ========================================================================== */
+    function openSvgModal(cardEl) {
+      const title = cardEl.querySelector('h4 span').textContent;
+      const svgClone = cardEl.querySelector('svg').cloneNode(true);
+      document.getElementById('svgModalTitle').textContent = title;
+      const body = document.getElementById('svgModalBody');
+      body.innerHTML = '';
+      body.appendChild(svgClone);
+      document.getElementById('svgModalBackdrop').classList.add('open');
+    }
+
+    function closeSvgModal() {
+      document.getElementById('svgModalBackdrop').classList.remove('open');
+    }
+
+    const QUIZ_QUESTIONS = [
+      {
+        q: "1. مريض DKA دخل الاستقبال وسكره 520 mg/dL، والـ pH = 7.08، وظهرت نتيجة البوتاسيوم الأولية بالمعمل K+ = 2.8 mEq/L. ما القرار الطبي الصحيح فوراً؟",
+        options: [
+          "منع وإيقاف إعطاء الأنسولين تماماً (Hold Insulin)، وإعطاء المحاليل مع تعويض البوتاسيوم (20–40 mEq/hr KCl) حتى يرتفع البوتاسيوم فوق 3.3 mEq/L ثم نبدأ الأنسولين",
+          "البدء الفوري بمضخة الأنسولين Actrapid بجرعة مضاعفة 20 وحدة/ساعة لإنقاذ الحموضة",
+          "إعطاء حقنة Lantus في الوريد فوراً",
+          "تحويل المريض لغرفة العمليات"
+        ],
+        correct: 0,
+        explanation: "صحيح 100%! إعطاء الأنسولين عندما يكون البوتاسيوم أقل من 3.3 mEq/L يدفع البوتاسيوم المتبقي لداخل الخلايا ويسبب رجفاناً بطينياً وتوقفاً فورياً للقلب (Fatal VF / Cardiac Arrest)."
+      },
+      {
+        q: "2. أثناء علاج مريض DKA في الرعاية، انخفض السكر لـ 165 mg/dL، وارتفع الـ pH إلى 7.36، وانغلقت الفجوة الأنيونية (Anion Gap = 10)، والمريض واعٍ ويأكل، لكن شريط البول ما زال يظهر كيتونات (+3). ما تفسير ذلك وما القرار؟",
+        options: [
+          "تحول الـ Beta-hydroxybutyrate إلى Acetoacetate أثناء الشفاء يعطي إيجابية كاذبة في شريط البول؛ المريض شُفي ويجب بدء التحويل للأنسولين تحت الجلد مع تداخل (1–2 ساعة Overlap)",
+          "المريض لم يشفَ ويجب رفع سرعة مضخة الأنسولين الوريدي للضعف",
+          "فصل مضخة الأنسولين الوريدي فوراً وبدون إعطاء أي أنسولين تحت الجلد",
+          "عمل غسيل كلوي طارئ لطرد الأسيتون"
+        ],
+        correct: 0,
+        explanation: "ممتاز! معيار الشفاء الحقيقي هو انغلاق الـ Anion Gap (أقل من أو يساوي 12) وارتفاع الـ pH والـ HCO3، وليس شريط البول الذي يقرأ الـ Acetoacetate المتولد أثناء التعافي."
+      },
+      {
+        q: "3. طفل عمره 9 سنوات (وزنه 30 كجم) يُعالج من DKA، وبعد 6 ساعات من بدء العلاج اشتكى فجأة من صداع شديد مع خمول وبطء في ضربات القلب وارتفاع بالضغط. ما التشخيص والتصرف الفوري وفقاً لبروتوكول Nelson؟",
+        options: [
+          "ارتشاح بالمخ (Cerebral Edema)؛ نوقف المحاليل ونرفع الرأس 30 درجة ونحقن Mannitol 20% (0.5–1 g/kg IV) أو Hypertonic Saline 3% فوراً دون انتظار الأشعة المقطعية",
+          "هبوط بسيط بالسكر؛ نعطي الطفل عصير برتقال ونكمل المحاليل بأقصى سرعة",
+          "نقص كالسيوم؛ نعطي دفعة أنسولين وريدية سريعة (IV Push)",
+          "ننتظر 4 ساعات لحين عمل رنين مغناطيسي على المخ"
+        ],
+        correct: 0,
+        explanation: "أحسنت! الصداع المفاجئ والخمول وثلاثي كوشينج في طفل DKA يعني ارتشاح المخ (Cerebral Edema)، والتدخل بالمانيتول 20% أو الملح ثلاثي التركيز 3% يتم فوراً بجانب السرير قبل الـ CT."
+      },
+      {
+        q: "4. لماذا يجب الانتظار لمدة ساعة إلى ساعتين (1–2 Hour Overlap) والمضخة الوريدية ما زالت تعمل بعد إعطاء أول جرعة أنسولين تحت الجلد (SC Insulin)؟",
+        options: [
+          "لأن نصف عمر الأنسولين الوريدي المائي في الدم 5 دقائق فقط، بينما يحتاج الأنسولين تحت الجلد 1–2 ساعة ليبدأ مفعوله؛ وفصل المضخة فوراً يعيد المريض للـ DKA",
+          "لأن الأنسولين تحت الجلد يبطل مفعول البوتاسيوم",
+          "لأن الأنسولين الوريدي يستمر في الدم لمدة 48 ساعة",
+          "لتقليل كمية البول في القسطرة"
+        ],
+        correct: 0,
+        explanation: "بالضبط! فصل المضخة الوريدية فور حقن الـ SC Insulin يخلق فجوة خالية تماماً من الأنسولين (Window of Absolute Insulin Deficiency) تعيد تكسير الدهون والحماض الكيتوني فوراً."
+      }
+    ];
+
+    function renderQuiz() {
+      const container = document.getElementById('quizContainer');
+      container.innerHTML = QUIZ_QUESTIONS.map((item, idx) => `
+        <div class="step-line-card" style="direction:rtl; text-align:right; border-left:none; border-right:6px solid var(--primary);">
+          <h4 style="margin-bottom:0.65rem; color:var(--text-main);">${item.q}</h4>
+          <div style="display:flex; flex-direction:column; gap:0.45rem;">
+            ${item.options.map((opt, oIdx) => `
+              <button type="button" class="jump-chip" style="text-align:right; padding:0.55rem 0.85rem;" onclick="checkQuizAnswer(${idx}, ${oIdx})">
+                ${opt}
+              </button>
+            `).join('')}
+          </div>
+          <div id="quizFeedback-${idx}" style="margin-top:0.65rem; display:none;"></div>
+        </div>
+      `).join('');
+    }
+
+    function checkQuizAnswer(qIdx, selectedIdx) {
+      const item = QUIZ_QUESTIONS[qIdx];
+      const box = document.getElementById(`quizFeedback-${qIdx}`);
+      box.style.display = 'block';
+      if (selectedIdx === item.correct) {
+        box.className = 'safe-box';
+        box.innerHTML = `✅ <strong>إجابة صحيحة!</strong> ${item.explanation}`;
+      } else {
+        box.className = 'trap-box';
+        box.innerHTML = `❌ <strong>إجابة غير دقيقة.</strong> ${item.explanation}`;
+      }
+    }
+
+    /* INITIALIZE ALL CALCULATORS ON LOAD */
+    window.addEventListener('DOMContentLoaded', () => {
+      calcAnionGapEngine();
+      calcThreePillarEngine();
+      calcPediatricNelson();
+      calcTransitionOverlap();
+      calcEuglycemicSurgical();
+      buildDkaLegalNote();
+      renderQuiz();
+    });
+  </script>
+</body>
+</html>

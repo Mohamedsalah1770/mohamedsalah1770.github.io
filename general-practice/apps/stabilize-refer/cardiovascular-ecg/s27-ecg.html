@@ -1,0 +1,2982 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="ecg" data-mode="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Section 27: Basic ECG Interpretation | موسوعة رسم القلب الكهربائي والطوارئ التاجية بالسوق المصري</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       DECOUPLED SPECIALTY THEMES + INDEPENDENT LIGHT/DARK MODE
+       1. ecg     -> Classic Millimeter ECG Paper Crimson / Rose Red (Default)
+       2. cath    -> Cath-Lab Coronary Sapphire / Cobalt Blue
+       3. monitor -> ICU Telemetry Oscilloscope Emerald Green
+       4. acls    -> ACLS Defibrillator High-Voltage Amber / Crimson
+       ========================================================================== */
+    :root,
+    html[data-theme="ecg"] {
+      --primary: #dc2626;
+      --primary-hover: #b91c1c;
+      --primary-soft: #fee2e2;
+      --primary-border: #fca5a5;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --hero-grad-1: #7f1d1d;
+      --hero-grad-2: #dc2626;
+      --hero-grad-3: #991b1b;
+    }
+
+    html[data-theme="cath"] {
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-soft: #dbeafe;
+      --primary-border: #93c5fd;
+      --accent: #0891b2;
+      --accent-soft: #cffafe;
+      --hero-grad-1: #1e3a8a;
+      --hero-grad-2: #1d4ed8;
+      --hero-grad-3: #0f172a;
+    }
+
+    html[data-theme="monitor"] {
+      --primary: #059669;
+      --primary-hover: #047857;
+      --primary-soft: #d1fae5;
+      --primary-border: #6ee7b7;
+      --accent: #0d9488;
+      --accent-soft: #ccfbf1;
+      --hero-grad-1: #064e3b;
+      --hero-grad-2: #059669;
+      --hero-grad-3: #0f766e;
+    }
+
+    html[data-theme="acls"] {
+      --primary: #d97706;
+      --primary-hover: #b45309;
+      --primary-soft: #fef3c7;
+      --primary-border: #fcd34d;
+      --accent: #dc2626;
+      --accent-soft: #fee2e2;
+      --hero-grad-1: #78350f;
+      --hero-grad-2: #d97706;
+      --hero-grad-3: #991b1b;
+    }
+
+    /* LIGHT MODE SURFACES */
+    html[data-mode="light"] {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-muted: #f1f5f9;
+      --bg-elevated: #ffffff;
+      --text-main: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.1);
+      --trade-bg: #dcfce7;
+      --trade-text: #14532d;
+      --trade-border: #86efac;
+      --generic-bg: #f3e8ff;
+      --generic-text: #581c87;
+      --generic-border: #d8b4fe;
+      --en-bg: #f1f5f9;
+      --en-text: #0f172a;
+      --en-border: #cbd5e1;
+      --danger-bg: #fef2f2;
+      --danger-text: #991b1b;
+      --danger-border: #fca5a5;
+      --warn-bg: #fffbeb;
+      --warn-text: #92400e;
+      --warn-border: #fcd34d;
+      --success-bg: #f0fdf4;
+      --success-text: #166534;
+      --success-border: #86efac;
+      --info-bg: #eff6ff;
+      --info-text: #1e40af;
+      --info-border: #93c5fd;
+    }
+
+    /* DARK MODE SURFACES (Works on top of any specialty theme) */
+    html[data-mode="dark"] {
+      --bg-page: #090d16;
+      --bg-card: #111827;
+      --bg-muted: #1e293b;
+      --bg-elevated: #1f2937;
+      --text-main: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-color: #1e293b;
+      --border-strong: #334155;
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.45);
+      --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.65);
+      --trade-bg: rgba(22, 163, 74, 0.22);
+      --trade-text: #86efac;
+      --trade-border: #22c55e;
+      --generic-bg: rgba(147, 51, 234, 0.24);
+      --generic-text: #e9d5ff;
+      --generic-border: #a855f7;
+      --en-bg: rgba(30, 41, 59, 0.9);
+      --en-text: #e2e8f0;
+      --en-border: #475569;
+      --danger-bg: rgba(153, 27, 27, 0.25);
+      --danger-text: #fecaca;
+      --danger-border: #ef4444;
+      --warn-bg: rgba(146, 64, 14, 0.25);
+      --warn-text: #fde68a;
+      --warn-border: #f59e0b;
+      --success-bg: rgba(22, 101, 52, 0.25);
+      --success-text: #bbf7d0;
+      --success-border: #22c55e;
+      --info-bg: rgba(30, 64, 175, 0.25);
+      --info-text: #bfdbfe;
+      --info-border: #3b82f6;
+      --primary-soft: rgba(220, 38, 38, 0.16);
+      --accent-soft: rgba(14, 165, 233, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.8;
+      font-size: 16px;
+      transition: background 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+    }
+
+    /* ==========================================================================
+       NON-STICKY TOP UTILITY BAR (Disappears on scroll as requested)
+       ========================================================================== */
+    .top-utility-bar {
+      position: relative;
+      z-index: 50;
+      background: var(--bg-card);
+      border-bottom: 2px solid var(--border-strong);
+      padding: 0.75rem 1.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .utility-inner {
+      max-width: 1420px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+
+    .brand-cluster {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, var(--hero-grad-1), var(--hero-grad-2));
+      color: #fff;
+      font-weight: 900;
+      font-size: 0.84rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 10px;
+      letter-spacing: 0.4px;
+      white-space: nowrap;
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--text-main);
+    }
+
+    .controls-cluster {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .search-box {
+      position: relative;
+      min-width: 240px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-muted);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.86rem;
+    }
+
+    .search-box input:focus {
+      outline: 2px solid var(--primary);
+      background: var(--bg-card);
+    }
+
+    .theme-pills {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: var(--bg-muted);
+      padding: 0.25rem 0.4rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+    }
+
+    .theme-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.77rem;
+      font-weight: 700;
+      padding: 0.28rem 0.65rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .theme-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .mode-toggle-btn {
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-muted);
+      color: var(--text-main);
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 0.38rem 0.85rem;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.2s;
+    }
+
+    .mode-toggle-btn:hover {
+      border-color: var(--primary);
+    }
+
+    /* ==========================================================================
+       HERO BANNER & HIGH-YIELD ECG KPIs
+       ========================================================================== */
+    .hero-banner {
+      background: linear-gradient(135deg, var(--hero-grad-1) 0%, var(--hero-grad-2) 55%, var(--hero-grad-3) 100%);
+      color: #ffffff;
+      padding: 1.8rem 1.25rem 1.5rem;
+      border-bottom: 3px solid var(--primary-border);
+    }
+
+    .hero-inner {
+      max-width: 1420px;
+      margin: 0 auto;
+    }
+
+    .hero-tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-pill {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.2rem 0.7rem;
+      border-radius: 999px;
+      direction: ltr;
+    }
+
+    .hero-title {
+      font-size: 1.68rem;
+      font-weight: 900;
+      line-height: 1.35;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-subtitle {
+      font-size: 0.95rem;
+      opacity: 0.95;
+      max-width: 1200px;
+      margin-bottom: 1.2rem;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .kpi-card {
+      background: rgba(15, 23, 42, 0.38);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 12px;
+      padding: 0.7rem 0.9rem;
+      backdrop-filter: blur(6px);
+    }
+
+    .kpi-label {
+      font-size: 0.76rem;
+      opacity: 0.88;
+      font-weight: 700;
+    }
+
+    .kpi-val {
+      font-size: 1.03rem;
+      font-weight: 900;
+      direction: ltr;
+      text-align: right;
+      color: #fef08a;
+      margin-top: 0.15rem;
+    }
+
+    .kpi-sub {
+      font-size: 0.75rem;
+      opacity: 0.92;
+      margin-top: 0.1rem;
+    }
+
+    /* ==========================================================================
+       MAIN NAVIGATION TABS (Non-sticky)
+       ========================================================================== */
+    .main-nav-wrap {
+      max-width: 1420px;
+      margin: 1rem auto 0;
+      padding: 0 1.25rem;
+    }
+
+    .main-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      background: var(--bg-card);
+      padding: 0.55rem;
+      border-radius: 14px;
+      border: 1.5px solid var(--border-strong);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tab-btn {
+      flex: 1 1 auto;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.87rem;
+      padding: 0.65rem 0.9rem;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+    }
+
+    .tab-btn:hover {
+      background: var(--bg-muted);
+      color: var(--text-main);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(220, 38, 38, 0.28);
+    }
+
+    .container {
+      max-width: 1420px;
+      margin: 1.25rem auto 4rem;
+      padding: 0 1.25rem;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+      animation: fadeIn 0.22s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       MEDICAL TERMS, GREEN TRADE PILLS, PURPLE GENERIC PILLS
+       ========================================================================== */
+    .en-term {
+      display: inline-block;
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+      direction: ltr;
+      background: var(--en-bg);
+      color: var(--en-text);
+      border: 1px solid var(--en-border);
+      padding: 0.04rem 0.42rem;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.87em;
+      margin: 0 2px;
+    }
+
+    .trade-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--trade-bg);
+      color: var(--trade-text);
+      border: 1.5px solid var(--trade-border);
+      padding: 0.08rem 0.55rem;
+      border-radius: 7px;
+      font-weight: 800;
+      font-size: 0.88em;
+      direction: ltr;
+      margin: 0 2px;
+    }
+
+    .generic-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--generic-bg);
+      color: var(--generic-text);
+      border: 1.5px solid var(--generic-border);
+      padding: 0.08rem 0.55rem;
+      border-radius: 7px;
+      font-weight: 800;
+      font-size: 0.88em;
+      direction: ltr;
+      margin: 0 2px;
+    }
+
+    .brand-crown {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: var(--trade-bg);
+      color: var(--trade-text);
+      border: 1.5px solid #f59e0b;
+      padding: 0.08rem 0.55rem;
+      border-radius: 7px;
+      font-weight: 900;
+      font-size: 0.87em;
+      direction: ltr;
+      margin: 0 2px;
+    }
+
+    /* ==========================================================================
+       MICRO-SECTION CARDS, INLINE ILLUSTRATIVE FIGURES, & TABLES
+       ========================================================================== */
+    .sub-jump-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.2rem;
+      background: var(--bg-card);
+      padding: 0.65rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+    }
+
+    .jump-chip {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-muted);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.35rem 0.7rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .jump-chip:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .micro-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-strong);
+      border-right: 6px solid var(--primary);
+      border-radius: 16px;
+      padding: 1.35rem 1.45rem;
+      margin-bottom: 1.4rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .micro-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      border-bottom: 2px solid var(--border-color);
+      padding-bottom: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .micro-badge {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 900;
+      font-size: 0.78rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 8px;
+      direction: ltr;
+    }
+
+    .micro-title {
+      font-size: 1.22rem;
+      font-weight: 900;
+      color: var(--text-main);
+      flex: 1;
+    }
+
+    .sub-heading {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 1rem 0 0.55rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .clinical-list {
+      list-style: none;
+      padding-right: 0.3rem;
+    }
+
+    .clinical-list li {
+      position: relative;
+      padding-right: 1.25rem;
+      margin-bottom: 0.65rem;
+      color: var(--text-secondary);
+    }
+
+    .clinical-list li::before {
+      content: "⚡";
+      position: absolute;
+      right: 0;
+      top: 0;
+      color: var(--primary);
+      font-size: 0.8rem;
+    }
+
+    /* INLINE VISUAL ILLUSTRATION PANEL */
+    .inline-ecg-figure {
+      background: #090d16;
+      color: #f8fafc;
+      border: 2px solid #334155;
+      border-radius: 14px;
+      padding: 0.95rem 1.05rem;
+      margin: 1.05rem 0;
+      cursor: pointer;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .inline-ecg-figure:hover {
+      border-color: #38bdf8;
+      transform: translateY(-1px);
+    }
+
+    .inline-ecg-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #38bdf8;
+      margin-bottom: 0.55rem;
+    }
+
+    .formula-box {
+      background: var(--bg-muted);
+      border: 2px dashed var(--primary);
+      border-radius: 12px;
+      padding: 0.9rem 1.1rem;
+      margin: 0.85rem 0;
+      font-weight: 800;
+      direction: ltr;
+      text-align: left;
+      font-family: 'Segoe UI', monospace, sans-serif;
+    }
+
+    .pearl-box {
+      background: var(--warn-bg);
+      border: 1.5px solid var(--warn-border);
+      border-right: 6px solid #f59e0b;
+      color: var(--warn-text);
+      padding: 1rem 1.15rem;
+      border-radius: 12px;
+      margin-top: 1rem;
+    }
+
+    .trap-box {
+      background: var(--danger-bg);
+      border: 1.5px solid var(--danger-border);
+      border-right: 6px solid #dc2626;
+      color: var(--danger-text);
+      padding: 1rem 1.15rem;
+      border-radius: 12px;
+      margin-top: 0.9rem;
+    }
+
+    .safe-box {
+      background: var(--success-bg);
+      border: 1.5px solid var(--success-border);
+      border-right: 6px solid #16a34a;
+      color: var(--success-text);
+      padding: 1rem 1.15rem;
+      border-radius: 12px;
+      margin-top: 0.9rem;
+    }
+
+    .english-quote {
+      display: block;
+      direction: ltr;
+      text-align: left;
+      font-family: 'Segoe UI', sans-serif;
+      font-weight: 800;
+      background: rgba(15, 23, 42, 0.08);
+      padding: 0.55rem 0.85rem;
+      border-left: 4px solid var(--primary);
+      border-radius: 6px;
+      margin-top: 0.55rem;
+      font-size: 0.9rem;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1rem 0;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-strong);
+    }
+
+    table.clinical-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+      background: var(--bg-card);
+    }
+
+    table.clinical-table th {
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 0.75rem 0.9rem;
+      text-align: right;
+      border-bottom: 2px solid var(--border-strong);
+    }
+
+    table.clinical-table td {
+      padding: 0.72rem 0.9rem;
+      border-bottom: 1px solid var(--border-color);
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      vertical-align: top;
+    }
+
+    table.clinical-table tr:nth-child(even) td {
+      background: var(--bg-muted);
+    }
+
+    /* ==========================================================================
+       CALCULATOR GRID (TAB 2)
+       ========================================================================== */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(410px, 1fr));
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 520px) {
+      .calc-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .calc-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-strong);
+      border-top: 5px solid var(--primary);
+      border-radius: 16px;
+      padding: 1.25rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .calc-title {
+      font-size: 1.06rem;
+      font-weight: 900;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.65rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.28rem;
+    }
+
+    .form-group label {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--text-secondary);
+    }
+
+    .form-group input,
+    .form-group select {
+      padding: 0.52rem 0.7rem;
+      border-radius: 9px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-muted);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .calc-result {
+      background: var(--bg-muted);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 0.95rem 1.05rem;
+      font-size: 0.9rem;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .preset-chip {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-muted);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.22rem 0.55rem;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .preset-chip:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* ==========================================================================
+       STEPWISE CLINICAL TREATMENT ALGORITHMS (100% PURE ENGLISH + KEEP/ADD/SWITCH)
+       ========================================================================== */
+    .en-pane {
+      direction: ltr;
+      text-align: left;
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.7;
+    }
+
+    .step-line-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-strong);
+      border-left: 6px solid var(--primary);
+      border-radius: 14px;
+      padding: 1.1rem 1.25rem;
+      margin-bottom: 1rem;
+      box-shadow: var(--shadow-sm);
+      direction: ltr;
+      text-align: left;
+    }
+
+    .step-line-card.line-2 { border-left-color: #d97706; }
+    .step-line-card.line-3 { border-left-color: #dc2626; }
+
+    .step-status-banner {
+      background: var(--bg-muted);
+      border: 1px dashed var(--border-strong);
+      border-radius: 10px;
+      padding: 0.65rem 0.9rem;
+      margin: 0.55rem 0 0.75rem;
+      font-size: 0.9rem;
+    }
+
+    .act-keep {
+      display: inline-block;
+      background: #dcfce7;
+      color: #166534;
+      border: 1.5px solid #86efac;
+      padding: 1px 8px;
+      border-radius: 6px;
+      font-weight: 900;
+      font-size: 0.8rem;
+    }
+
+    .act-addon {
+      display: inline-block;
+      background: #f3e8ff;
+      color: #6b21a8;
+      border: 1.5px solid #d8b4fe;
+      padding: 1px 8px;
+      border-radius: 6px;
+      font-weight: 900;
+      font-size: 0.8rem;
+    }
+
+    .act-switch {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1.5px solid #fcd34d;
+      padding: 1px 8px;
+      border-radius: 6px;
+      font-weight: 900;
+      font-size: 0.8rem;
+    }
+
+    .act-stop {
+      display: inline-block;
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1.5px solid #fca5a5;
+      padding: 1px 8px;
+      border-radius: 6px;
+      font-weight: 900;
+      font-size: 0.8rem;
+    }
+
+    .ar-counsel-box {
+      direction: rtl;
+      text-align: right;
+      font-family: 'Cairo', sans-serif;
+      background: var(--primary-soft);
+      border-right: 4px solid var(--primary);
+      padding: 0.65rem 0.9rem;
+      border-radius: 8px;
+      margin-top: 0.75rem;
+      color: var(--text-main);
+      font-size: 0.9rem;
+    }
+
+    /* ==========================================================================
+       HIGH-CONTRAST SVG ATLAS & INTERACTIVE OSCILLOSCOPE
+       ========================================================================== */
+    .atlas-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 560px) {
+      .atlas-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .atlas-card {
+      background: #090d16;
+      color: #f8fafc;
+      border: 2px solid #334155;
+      border-radius: 16px;
+      padding: 1rem;
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .atlas-card:hover {
+      transform: translateY(-2px);
+      border-color: #38bdf8;
+    }
+
+    .atlas-card h4 {
+      color: #f8fafc;
+      margin-bottom: 0.5rem;
+      font-size: 0.98rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .svg-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.9);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .svg-modal-backdrop.open {
+      display: flex;
+    }
+
+    .svg-modal-box {
+      background: #090d16;
+      border: 2px solid #38bdf8;
+      border-radius: 16px;
+      max-width: 1140px;
+      width: 100%;
+      padding: 1.25rem;
+      color: #f8fafc;
+    }
+
+    .scroll-top-fab {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      z-index: 900;
+      background: var(--primary);
+      color: #ffffff;
+      border: 2px solid #ffffff;
+      border-radius: 999px;
+      padding: 0.5rem 0.95rem;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      box-shadow: var(--shadow-md);
+      display: none;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .scroll-top-fab.visible {
+      display: inline-flex;
+    }
+
+    .btn-action {
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.86rem;
+      padding: 0.5rem 0.95rem;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    .btn-action:hover {
+      background: var(--primary-hover);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==========================================================================
+       NON-STICKY TOP UTILITY BAR (Stays at the top of page only)
+       ========================================================================== -->
+  <header class="top-utility-bar" id="topUtilityBar">
+    <div class="utility-inner">
+      <div class="brand-cluster">
+        <span class="brand-badge">SECTION 27 • EMERGENCY CARDIOLOGY &amp; ECG</span>
+        <span class="brand-title">هندسة المتجهات الكهرومغناطيسية وحوكمة رسم القلب والطوارئ التاجية بمصر</span>
+      </div>
+
+      <div class="controls-cluster">
+        <div class="search-box">
+          <input type="text" id="globalSearchInput" placeholder="ابحث عن موجة، متلازمة، أو دواء (De Winter, Brugada, V7, Streptokinase)..." oninput="filterEncyclopedia(this.value)" />
+        </div>
+
+        <div class="theme-pills" role="group" aria-label="Specialty Theme Selector">
+          <button type="button" class="theme-btn active" data-theme-val="ecg" onclick="setSpecialtyTheme('ecg')">📈 ECG Grid Red</button>
+          <button type="button" class="theme-btn" data-theme-val="cath" onclick="setSpecialtyTheme('cath')">🫀 Cath-Lab Blue</button>
+          <button type="button" class="theme-btn" data-theme-val="monitor" onclick="setSpecialtyTheme('monitor')">💚 ICU Monitor</button>
+          <button type="button" class="theme-btn" data-theme-val="acls" onclick="setSpecialtyTheme('acls')">⚡ ACLS Shock</button>
+        </div>
+
+        <button type="button" class="mode-toggle-btn" id="darkModeToggleBtn" onclick="toggleDarkMode()">
+          <span id="darkModeIcon">🌙</span>
+          <span id="darkModeLabel">Dark Mode</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       HERO BANNER & HIGH-YIELD ECG KPIs
+       ========================================================================== -->
+  <section class="hero-banner">
+    <div class="hero-inner">
+      <div class="hero-tag-row">
+        <span class="hero-pill">AHA / ACC / ESC 2026</span>
+        <span class="hero-pill">Door-to-ECG: &lt; 10 Minutes</span>
+        <span class="hero-pill">De Winter's Sign = Proximal LAD STEMI</span>
+        <span class="hero-pill">300 Rule vs 6-Second (30 Boxes × 10)</span>
+        <span class="hero-pill">V7–V9 Posterior Leads &amp; V3R–V4R RV Leads</span>
+      </div>
+      <h1 class="hero-title">Section 27: Basic ECG Interpretation | موسوعة رسم القلب الكهربائي، متلازمات الشرايين التاجية، وبروتوكولات الصعق والإنعاش</h1>
+      <p class="hero-subtitle">
+        الدليل الإكلينيكي المصوّر لتفكيك الجهد الغشائي (<span class="en-term">Phase 0 Na+ QRS vs Phase 3 K+ ST-T</span>)، اصطياد بصمات انسداد الشريان الأمامي النازل الباكرة (<span class="en-term">Hyperacute T-waves &amp; De Winter's Sign</span>)، التمييز بين الـ <span class="en-term">STEMI</span> والمحاكيات القاتلة (<span class="en-term">Acute Pericarditis, S1Q3T3 PE, Brugada Type 1, ARVD Epsilon Wave</span>)، هندسة الشبكة والمحور (<span class="en-term">0.04s / 0.1mV &amp; Lead I/aVF Axis</span>)، خريطة الشرايين والـ <span class="en-term">0/3-Hour hs-cTn Delta</span>، وحوكمة مذيبات الجلطة والصعق الكهربائي (<span class="en-term">SYNC vs Defibrillation</span>).
+      </p>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">معايرة شبكة ورقة رسم القلب (25 mm/s)</div>
+          <div class="kpi-val">1 mm = 0.04s | 0.1 mV</div>
+          <div class="kpi-sub">المربع الكبير (5 mm) = 0.20 ثانية أفقياً و 0.5 mV رأسياً</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">قانون الفرز الزمني بالترياج</div>
+          <div class="kpi-val">Door-to-ECG &lt; 10 Min</div>
+          <div class="kpi-sub">قسطرة أولية &lt; 90 دقيقة (أو مذيب جلطة &lt; 30 دقيقة لو النقل &gt; 120 د)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">شفرة دي وينتر القاتلة (V1–V6)</div>
+          <div class="kpi-val">J-Depression + Tall Sym T</div>
+          <div class="kpi-sub">انسداد كلي في الـ Proximal LAD (تُعامل كـ STEMI فوراً)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">قانون جلطة البطين الأيمن والظهر</div>
+          <div class="kpi-val">III &gt; II (RV) | V1–V3↓ (V7–V9)</div>
+          <div class="kpi-sub">يُمنع النيتروجلسرين في جلطة البطين الأيمن وتُسحب V3R-V4R و V7-V9</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">قانون الصعق والـ Wide Complex</div>
+          <div class="kpi-val">Pulse = SYNC | WCT ≠ CCB</div>
+          <div class="kpi-sub">نسيان SYNC يفجر R-on-T VF؛ وحقن Verapamil في WCT قاتل</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       MAIN NAVIGATION TABS
+       ========================================================================== -->
+  <nav class="main-nav-wrap" aria-label="Main Sections">
+    <div class="main-tabs">
+      <button type="button" class="tab-btn active" data-tab="tab-encyclopedia" onclick="switchTab('tab-encyclopedia')">
+        📚 1. الموسوعة الإكلينيكية المصوّرة (7 Micro-Sections)
+      </button>
+      <button type="button" class="tab-btn" data-tab="tab-calculators" onclick="switchTab('tab-calculators')">
+        🧮 2. حاسبات الـ ECG والطوارئ (6 Live Calculators)
+      </button>
+      <button type="button" class="tab-btn" data-tab="tab-algorithms" onclick="switchTab('tab-algorithms')">
+        🧭 3. خوارزميات العلاج (100% English KEEP/ADD/SWITCH)
+      </button>
+      <button type="button" class="tab-btn" data-tab="tab-formulary" onclick="switchTab('tab-formulary')">
+        💊 4. أدوية طوارئ القلب بالسوق المصري
+      </button>
+      <button type="button" class="tab-btn" data-tab="tab-atlas" onclick="switchTab('tab-atlas')">
+        🔬 5. أطلس شرائط الـ ECG ومحاكي الموجات الحي
+      </button>
+      <button type="button" class="tab-btn" data-tab="tab-quiz" onclick="switchTab('tab-quiz')">
+        🧠 6. حالات إكلينيكية واختبار شرائط الـ ECG
+      </button>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- ========================================================================
+         TAB 1: THE 7 MICRO-SECTIONS ENCYCLOPEDIA WITH INLINE VISUAL DIAGRAMS
+         ======================================================================== -->
+    <section id="tab-encyclopedia" class="tab-panel active">
+
+      <div class="sub-jump-bar">
+        <button type="button" class="jump-chip" onclick="scrollToSection('ms1')">1. Depolarization, Hyperacute T &amp; De Winter's Sign</button>
+        <button type="button" class="jump-chip" onclick="scrollToSection('ms2')">2. Pericarditis vs STEMI, S1Q3T3, Brugada &amp; ARVD</button>
+        <button type="button" class="jump-chip" onclick="scrollToSection('ms3')">3. ECG Grid Math (300 vs 6s Rule) &amp; Axis Geometry</button>
+        <button type="button" class="jump-chip" onclick="scrollToSection('ms4')">4. 12-Lead Coronary Map, Reciprocals &amp; 0/3h hs-cTn</button>
+        <button type="button" class="jump-chip" onclick="scrollToSection('ms5')">5. ACS Loading, PCI vs Streptokinase &amp; ICH Contraindications</button>
+        <button type="button" class="jump-chip" onclick="scrollToSection('ms6')">6. ACLS Drugs, SYNC vs Defib &amp; Hyperkalemia Rescue</button>
+        <button type="button" class="jump-chip" onclick="scrollToSection('ms7')">7. Medico-Legal Charting, Posterior MI (V7–V9) &amp; WCT Trap</button>
+      </div>
+
+      <!-- ======================================================================
+           MICRO-SECTION 1
+           ====================================================================== -->
+      <article class="micro-card searchable-block" id="ms1">
+        <div class="micro-header">
+          <span class="micro-badge">Subsection A • Micro-Section 1</span>
+          <h2 class="micro-title">Pathophysiological Architecture of Myocardial Infiltration, Membrane Depolarization &amp; Triage Hyper-Acute Safety Stratification</h2>
+        </div>
+
+        <h3 class="sub-heading">1. التفكيك الباثوفسيولوجي للجهد الغشائي وموجات القلب (<span class="en-term">Electrophysiological Depolarization &amp; Repolarization Loop</span>)</h3>
+        <ul class="clinical-list">
+          <li>
+            <strong>أولاً — موجة إزالة الاستقطاب والتقلص (<span class="en-term">Depolarization Loop — Phase 0</span>):</strong>
+            تبدأ من العقدة الجيبية الأذينية (<span class="en-term">SA Node</span>) لتنتشر في خلايا عضلة القلب (<span class="en-term">Cardiac Myocytes</span>)؛ حيث تفتح قنوات الصوديوم السريعة المعتمدة على الجهد الكهربائي (<span class="en-term">Voltage-Gated Fast Na+ Channels</span>)، وتندفق أيونات الصوديوم (<span class="en-term">Na+ Influx</span>) بغزارة خاطفة داخل الخلية لتقفز بالشحنة الداخلية من السالب (<span class="en-term">-90 mV</span>) للموجب (<span class="en-term">+20 mV</span>). هذا الاندفاق الجاري لإزالة الاستقطاب عبر البطينات يرسم بالمليمتر مركب (<span class="en-term">QRS Complex</span>) كمؤشر كهربائي لبدء انقباض البطين ميكانيكياً.
+          </li>
+          <li>
+            <strong>ثانياً — موجة إعادة الاستقطاب والاسترخاء (<span class="en-term">Repolarization Loop — Phase 2 &amp; Phase 3</span>):</strong>
+            بعد طور الهضبة ودخول الكالسيوم (<span class="en-term">Phase 2 L-Type Ca2+ Plateau</span>)، تفتح قنوات البوتاسيوم الخارجة المتأخرة (<span class="en-term">Delayed Rectifier K+ Channels — Phase 3</span>)؛ لتندفق أيونات البوتاسيوم (<span class="en-term">K+ Efflux</span>) خارج الخلية لإعادة الشحنة الداخلية لوضع الراحة السالب المستقر. خروج البوتاسيوم يرسم بصرامة (<span class="en-term">ST Segment &amp; T-Wave</span>)، وهي النافذة الأكثر حساسية للمجاعة الأكسجينية ونقص التروية التاجية.
+          </li>
+        </ul>
+
+        <h3 class="sub-heading">2. التمييز الجزيئي بين احتشاء كامل الجدار والاشتباك الجزئي للبشرة الداخلية (<span class="en-term">Transmural STEMI vs Subendocardial NSTEMI</span>)</h3>
+        <ul class="clinical-list">
+          <li>
+            <strong>الاحتشاء التاجي عبر كامل الجدار (<span class="en-term">Transmural Ischemia — STEMI</span>):</strong>
+            انسداد ميكانيكي حاد وكامل بنسبة 100% في مجرى الشريان التاجي (<span class="en-term">Total Acute Thrombotic Occlusion</span>). ينقطع الدم والأكسجين عن كامل سمك جدار البطين من الباطن للظاهر، فيشل مضخات الـ <span class="en-term">Na+/K+ ATPase</span>، مما يصنع تيار إصابة مستمراً يرفع خط الـ ST للأعلى (<span class="en-term">ST-Segment Elevation Myocardial Infarction — STEMI</span>).
+          </li>
+          <li>
+            <strong>الاشتباك الجزئي للبشرة الداخلية (<span class="en-term">Subendocardial Ischemia — NSTEMI / UA</span>):</strong>
+            انسداد جزئي (<span class="en-term">Subtotal Occlusion</span>) أو فجوة بين التروية والاحتياج (<span class="en-term">Supply-Demand Mismatch</span>). طبقة البشرة الداخلية المبطنة للقلب (<span class="en-term">Subendocardium</span>) هي الأبعد تشريحياً عن الشرايين التاجية السطحية (<span class="en-term">Epicardial Coronaries</span>) والأكثر تعرضاً للضغط الانقباضي داخل البطين، فتعاني بمفردها وتجذب متجه الـ ST للأسفل صانعة (<span class="en-term">ST-Segment Depression &amp; T-Wave Inversion</span>).
+          </li>
+        </ul>
+
+        <h3 class="sub-heading">3. بروتوكول الفرز الزمني بالترياج (<span class="en-term">The 10-Minute ECG Rule</span>) ورادار البصمات فوق الحادة (<span class="en-term">Hyperacute T-Waves &amp; De Winter's Sign</span>)</h3>
+        <ul class="clinical-list">
+          <li>
+            <strong>قانون الـ 10 دقائق الحاكم (<span class="en-term">Door-to-ECG Time &lt; 10 Minutes</span>):</strong>
+            أي مريض يتجاوز الثلاثين (أو مريض سكر/مسن بنهجان وعرق بارد كـ <span class="en-term">Anginal Equivalent</span>) يدخل الاستقبال بألم صدر أو فم المعدة يجب سحب رسم قلب 12 خيطاً وقراءته خلال <strong>10 دقائق بحد أقصى</strong>.
+          </li>
+          <li>
+            <strong>موجات T فوق الحادة (<span class="en-term">Hyperacute T-Waves</span>):</strong>
+            في أول دقائق وثواني الانسداد الشرياني الكامل وقبل ارتفاع الـ ST، يتكدس البوتاسيوم الخلوي (<span class="en-term">Extracellular K+ Accumulation</span>) تحت القطب الكهربائي، فتظهر موجة T ضخمة، عريضة القاعدة، شاهقة الارتفاع (<span class="en-term">Broad-based, Towering Hyperacute T-waves</span>).
+          </li>
+          <li>
+            <strong>شفرة دي وينتر القاتلة (<span class="en-term">De Winter's T-Waves = Proximal LAD Total Occlusion / STEMI-Equivalent</span>):</strong>
+            تعلن الانسداد الكلي الجذري للشريان الأمامي النازل الأيسر (<span class="en-term">Proximal LAD — "Widow-Maker"</span>) دون صعود كلاسيكي للـ ST! تتميز بـ:
+            <br>1. هبوط وانخفاض حاد في خط الـ ST عند نقطة الالتقاء (<span class="en-term">Upsloping J-Point ST-Depression of 1–3 mm</span>) في الخيوط الأمامية (<span class="en-term">Leads V1 to V6</span>).
+            <br>2. يعقبه صعود صاروخي خاطف لموجة T شاهقة الارتفاع، متناظرة، وضخمة جداً (<span class="en-term">Tall, Prominent, Symmetrical T-Waves</span>).
+            <br>3. <strong>القرار الترياجي:</strong> تُعامل فوراً كحالة <span class="en-term">STEMI-Equivalent</span> ويتم تفعيل القسطرة القلبية الفورية (<span class="en-term">Immediate Cath-Lab Activation</span>).
+          </li>
+        </ul>
+
+        <!-- INLINE VISUAL ILLUSTRATION 1: ACTION POTENTIAL, HYPERACUTE T, & DE WINTER'S T-WAVES -->
+        <div class="inline-ecg-figure" onclick="openSvgModal(this)">
+          <div class="inline-ecg-caption">
+            <span>🖼️ صورة توضيحية (1): مقارنة شريط رسم القلب القياسي ضد موجات الـ Hyperacute T وشفرة De Winter's T-Waves (انسداد الـ Proximal LAD)</span>
+            <span>🔍 اضغط لتكبير الشريط التوضيحي</span>
+          </div>
+          <svg viewBox="0 0 920 290" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <pattern id="ecgSmallGrid1" width="10" height="10" patternUnits="userSpaceOnUse">
+                <path d="M 10 0 L 0 0 0 10" fill="none" stroke="#3b1622" stroke-width="0.6"/>
+              </pattern>
+              <pattern id="ecgLargeGrid1" width="50" height="50" patternUnits="userSpaceOnUse">
+                <rect width="50" height="50" fill="url(#ecgSmallGrid1)"/>
+                <path d="M 50 0 L 0 0 0 50" fill="none" stroke="#6b2138" stroke-width="1.3"/>
+              </pattern>
+            </defs>
+            <rect width="920" height="290" rx="10" fill="#0b0f19"/>
+            <rect x="15" y="15" width="890" height="260" rx="8" fill="url(#ecgLargeGrid1)" stroke="#f43f5e" stroke-width="1.5"/>
+
+            <!-- Panel 1: Normal Sinus Complex + Action Potential Correlation -->
+            <text x="155" y="40" fill="#86efac" font-size="13" font-weight="bold" text-anchor="middle">1. NORMAL SINUS COMPLEX (V3)</text>
+            <text x="155" y="57" fill="#cbd5e1" font-size="11" text-anchor="middle">Na+ Influx (QRS) • K+ Efflux (ST-T)</text>
+            <line x1="35" y1="185" x2="275" y2="185" stroke="#475569" stroke-width="1" stroke-dasharray="4,3"/>
+            <path d="M 40 185 L 65 185 Q 78 168 90 185 L 110 185 L 116 196 L 126 105 L 136 205 L 144 185 L 175 185 Q 198 150 220 185 L 270 185" fill="none" stroke="#4ade80" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="78" y="162" fill="#86efac" font-size="11" font-weight="bold" text-anchor="middle">P</text>
+            <text x="126" y="96" fill="#86efac" font-size="11" font-weight="bold" text-anchor="middle">R (QRS)</text>
+            <text x="160" y="178" fill="#fde047" font-size="10" text-anchor="middle">Isoelectric ST</text>
+            <text x="198" y="152" fill="#86efac" font-size="11" font-weight="bold" text-anchor="middle">Normal T</text>
+
+            <!-- Panel 2: Hyperacute T-Wave -->
+            <line x1="305" y1="25" x2="305" y2="265" stroke="#475569" stroke-width="1.5" stroke-dasharray="5,5"/>
+            <text x="455" y="40" fill="#fde047" font-size="13" font-weight="bold" text-anchor="middle">2. HYPERACUTE T-WAVE (Minutes 1–15)</text>
+            <text x="455" y="57" fill="#fef08a" font-size="11" text-anchor="middle">Broad-Based Towering T (&gt; R-Wave Height)</text>
+            <line x1="325" y1="185" x2="585" y2="185" stroke="#475569" stroke-width="1" stroke-dasharray="4,3"/>
+            <path d="M 330 185 L 355 185 Q 368 168 380 185 L 398 185 L 404 195 L 414 115 L 423 198 L 430 180 Q 475 55 520 185 L 575 185" fill="none" stroke="#facc15" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="475" y="75" fill="#fde047" font-size="11" font-weight="bold" text-anchor="middle">Towering Broad T!</text>
+            <text x="475" y="232" fill="#fed7aa" font-size="11" font-weight="bold" text-anchor="middle">Subendocardial K+ Surge</text>
+
+            <!-- Panel 3: De Winter's T-Waves (V1-V6 Proximal LAD Occlusion) -->
+            <line x1="605" y1="25" x2="605" y2="265" stroke="#475569" stroke-width="1.5" stroke-dasharray="5,5"/>
+            <text x="755" y="40" fill="#f87171" font-size="13" font-weight="bold" text-anchor="middle">3. DE WINTER'S SIGN (V1–V6 LAD STEMI!)</text>
+            <text x="755" y="57" fill="#fecaca" font-size="11" text-anchor="middle">J-Point ST Depression (1–3mm) + Tall Symmetrical T</text>
+            <line x1="620" y1="185" x2="890" y2="185" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3"/>
+            <path d="M 625 185 L 650 185 Q 662 168 674 185 L 692 185 L 698 195 L 708 118 L 718 222 L 736 212 Q 772 52 808 185 L 875 185" fill="none" stroke="#f43f5e" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- J-point Depression Marker -->
+            <circle cx="722" cy="218" r="5" fill="#38bdf8" stroke="#ffffff" stroke-width="1.5"/>
+            <line x1="722" y1="185" x2="722" y2="218" stroke="#38bdf8" stroke-width="2"/>
+            <text x="690" y="245" fill="#38bdf8" font-size="11" font-weight="bold" text-anchor="middle">J-Point ↓ 1–3 mm</text>
+            <text x="795" y="75" fill="#fda4af" font-size="11" font-weight="bold" text-anchor="middle">Symmetrical Rocket T</text>
+            <text x="765" y="263" fill="#fef08a" font-size="11" font-weight="bold" text-anchor="middle">🚨 ACTIVATE CATH-LAB IMMEDIATELY!</text>
+          </svg>
+        </div>
+
+        <div class="table-wrap">
+          <table class="clinical-table">
+            <thead>
+              <tr>
+                <th>اللوحة الكهربائية بورقة الـ ECG</th>
+                <th>الآلية والمسار الوعائي للشرايين</th>
+                <th>الدلالة الباثوفسيولوجية الحركية للنسيج</th>
+                <th>القرار الإكلينيكي والإنقاذي الفوري بالترياج</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="en-term">Hyperacute T-Waves</span></td>
+                <td>انسداد خاطف باكر جداً لم يكمل 100% من زمن التموت.</td>
+                <td>تكدس البوتاسيوم الخلوي الحاد تحت جدار الخيط الكهربائي.</td>
+                <td>إعلان حالة جلطة حادة مبكرة؛ تفعيل بروتوكول الـ <span class="en-term">Loading</span> الدوائي والتحضير للقسطرة.</td>
+              </tr>
+              <tr>
+                <td><span class="en-term">De Winter's Sign (V1 to V6 Leads)</span></td>
+                <td>انسداد كلي وجذري للشريان الأمامي النازل الأيسر <span class="en-term">Proximal LAD</span>.</td>
+                <td>تموت وشيك جائح للجدار الأمامي بأكمله يهدد بتوقف القلب.</td>
+                <td>تشخيص <span class="en-term">STEMI-Equivalent</span>؛ الاتصال الفوري بكشك القسطرة (<span class="en-term">Cath-Lab Activation</span>).</td>
+              </tr>
+              <tr>
+                <td><span class="en-term">ST-Elevation (Classic)</span><br>(خيطين متتاليين على الأقل)</td>
+                <td>الانسداد التام والمستقر 100% للوعاء التاجي التخثري.</td>
+                <td>احتشاء وتموت كامل الجدار النسيجي للبطين بالكامل (<span class="en-term">Transmural Infarction</span>).</td>
+                <td>إرواء فوري بالـ <span class="en-term">Primary PCI</span> خلال 90 دقيقة أو ضخ مذيب الجلطة (<span class="generic-pill">Streptokinase</span>) إن لم تتوفر قسطرة.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="trap-box">
+          <strong>⚠️ Intern Mistake — فخ صرف مريض يحمل <span class="en-term">De Winter's Sign (V2–V4)</span> للملاحظة العادية بحجة عدم وجود <span class="en-term">ST-Elevation</span>:</strong>
+          <span class="english-quote">"Never clear an acute chest pain patient with tall, symmetrical T-waves and J-point depression. Document De Winter's screening, and activate the primary PCI loop instantly; protect your license and your patient's myocardium tightly."</span>
+        </div>
+      </article>
+
+      <!-- ======================================================================
+           MICRO-SECTION 2
+           ====================================================================== -->
+      <article class="micro-card searchable-block" id="ms2">
+        <div class="micro-header">
+          <span class="micro-badge">Subsection A • Micro-Section 2</span>
+          <h2 class="micro-title">Clinical Presentation Framework, Ischemic Mapping &amp; Dangerous Electro-Mechanical Mimics</h2>
+        </div>
+
+        <h3 class="sub-heading">1. التفكيك الباثوفسيولوجي للشكوى السريرية للذبحة الحادة (<span class="en-term">Crushing Pain, Dermatomal Convergence &amp; Vagal Diaphoresis</span>)</h3>
+        <ul class="clinical-list">
+          <li>
+            <strong>ثقل الصدر الساحق والتشعيع (<span class="en-term">Crushing Retrosternal Pain &amp; Shared Dermatomes</span>):</strong>
+            المجاعة الأكسجينية تجبر الخلايا على التنفس اللاهوائي وتراكم <span class="en-term">Lactic Acid, Adenosine, &amp; Bradykinin</span>. ولأن الألياف الحسية الودية للقلب تلتقي في النخاع الشوكي (<span class="en-term">T1–T5 Dorsal Horn Convergence Theory</span>) مع أعصاب الفك السفلي والرقبة والذراع الأيسر، يترجمها المخ كألم عاصر يشع للفك والذراع الأيسر.
+          </li>
+          <li>
+            <strong>الغثيان والعرق البارد والمقذوف (<span class="en-term">Diaphoretic Vomiting &amp; Bezold-Jarisch Vagal Reflex</span>):</strong>
+            احتشاء الجدار السفلي (<span class="en-term">Inferior MI</span>) يحفز العصب الحائر (<span class="en-term">Vagus Nerve Activation</span>) مسبباً غثياناً وقيئاً وهبوط ضغط وبطء نبض، تزامناً مع عاصفة أدرينالين تفجر العرق البارد اللزج (<span class="en-term">Cold Clammy Diaphoresis</span>).
+          </li>
+        </ul>
+
+        <h3 class="sub-heading">2. رادار استئصال المحاكيات والمصايد الكهربائية القاتلة (<span class="en-term">Pericarditis, S1Q3T3 PE, Brugada &amp; ARVD Epsilon</span>)</h3>
+        <ul class="clinical-list">
+          <li>
+            <strong>المحاكي الأول — التهاب غشاء القلب الحاد ضد الـ STEMI (<span class="en-term">Acute Pericarditis vs Transmural STEMI</span>):</strong>
+            ألم التهاب التأمور حاد يزداد عند الاستلقاء وينقشع عند الجلوس والانحناء للأمام (<span class="en-term">Pleuritic Pain Improved by Leaning Forward</span>). كهربائياً: صعود الـ ST مقعر للأعلى كالفنجان (<span class="en-term">Diffuse Concave Upward / Saddle-Shaped ST-Elevation</span>) في جميع الخيوط ما عدا <span class="en-term">aVR</span>، مع البصمة الذهبية: <strong>انخفاض خط الـ PR (<span class="en-term">PR-Segment Depression</span>) وصعود الـ PR في <span class="en-term">Lead aVR</span></strong> بدون تغيرات مقلوبة (<span class="en-term">No Reciprocal ST-Depression except aVR</span>). <strong>إعطاء Streptokinase هنا يفجر نزيفاً داخل التأمور (<span class="en-term">Hemopericardium &amp; Fatal Cardiac Tamponade</span>)!</strong>
+          </li>
+          <li>
+            <strong>المحاكي الثاني — شفرة الجلطة الرئوية الحادة (<span class="en-term">Pulmonary Embolism — Sinus Tachycardia + S1Q3T3 Pattern</span>):</strong>
+            الضغط الميكانيكي الحاد على البطين الأيمن (<span class="en-term">Acute Right Ventricular Strain / Cor Pulmonale</span>) يصنع: موجة S عميقة في <span class="en-term">Lead I</span> + موجة Q مرضية وانقلاب موجة T في <span class="en-term">Lead III</span> (<span class="en-term">S1Q3T3 Pattern</span>) مع انقلاب T في <span class="en-term">V1–V3</span> وتسرع جيبي. يتطلب <span class="en-term">CT Pulmonary Angiography (CTPA)</span> وتسييل بالهيبارين.
+          </li>
+          <li>
+            <strong>المحاكي الثالث — متلازمات الموت الفجائي الجينية في الشباب (<span class="en-term">Brugada Syndrome &amp; ARVD Epsilon Wave</span>):</strong>
+            <br>• <strong>متلازمة بروجادا (<span class="en-term">Brugada Syndrome — SCN5A Na+ Channel Mutation</span>):</strong> صعود الـ ST كمنحدر أو زحليقة (<span class="en-term">Type 1 Coved ST-Elevation &ge; 2 mm followed by Negative T-Wave</span>) في <span class="en-term">Leads V1–V2</span>. العلاج الوحيد الحامي من الموت بالـ <span class="en-term">VF</span> هو زرع الصاعق الداخلي (<span class="en-term">ICD Implantation</span>).
+            <br>• <strong>اعتلال البطين الأيمن المولد للاضطرابات (<span class="en-term">ARVD / ARVC — Fibrofatty RV Replacement</span>):</strong> ظهور موجة منشقة صغيرة في نهاية مركب الـ QRS قبل موجة الـ T في <span class="en-term">Leads V1–V3</span> تُعرف بـ (<span class="en-term">Epsilon Wave</span>) مع انقلاب T في V1–V3؛ تتطلب منع الرياضة العنيفة فوراً وتركيب <span class="en-term">ICD</span>.
+          </li>
+        </ul>
+
+        <!-- INLINE VISUAL ILLUSTRATION 2: PERICARDITIS VS STEMI, S1Q3T3, BRUGADA & ARVD EPSILON -->
+        <div class="inline-ecg-figure" onclick="openSvgModal(this)">
+          <div class="inline-ecg-caption">
+            <span>🖼️ صورة توضيحية (2): الفرز البصري بين الـ STEMI والتهاب غشاء القلب (Pericarditis) ومتلازمة بروجادا (Brugada) وموجة إبسيلون (ARVD) والـ S1Q3T3</span>
+            <span>🔍 اضغط لتكبير اللوحة المقارنة</span>
+          </div>
+          <svg viewBox="0 0 920 320" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+            <rect width="920" height="320" rx="10" fill="#090d16"/>
+
+            <!-- Box 1: STEMI (Convex Tombstone) vs Pericarditis (Concave + PR Depression) -->
+            <rect x="15" y="15" width="435" height="290" rx="10" fill="#151c2c" stroke="#f43f5e" stroke-width="1.8"/>
+            <text x="232" y="38" fill="#fda4af" font-size="13" font-weight="bold" text-anchor="middle">A. CONVEX STEMI vs CONCAVE PERICARDITIS</text>
+
+            <!-- STEMI Trace -->
+            <text x="115" y="64" fill="#f87171" font-size="12" font-weight="bold" text-anchor="middle">STEMI (Convex / Tombstone)</text>
+            <line x1="30" y1="165" x2="215" y2="165" stroke="#475569" stroke-width="1" stroke-dasharray="3,3"/>
+            <path d="M 35 165 L 55 165 Q 65 150 75 165 L 92 165 L 98 175 L 106 85 L 114 102 Q 145 78 172 165 L 205 165" fill="none" stroke="#ef4444" stroke-width="3.2"/>
+            <text x="142" y="74" fill="#fca5a5" font-size="10" font-weight="bold" text-anchor="middle">Convex Dome ST↑</text>
+            <text x="120" y="192" fill="#fecaca" font-size="10" text-anchor="middle">• Regional Wall + Reciprocal ST↓</text>
+
+            <!-- Pericarditis Trace -->
+            <text x="335" y="64" fill="#38bdf8" font-size="12" font-weight="bold" text-anchor="middle">Pericarditis (Concave Saddle)</text>
+            <line x1="240" y1="165" x2="435" y2="165" stroke="#475569" stroke-width="1" stroke-dasharray="3,3"/>
+            <path d="M 245 165 L 265 165 Q 275 150 285 165 L 292 182 L 310 182 L 318 88 L 326 135 Q 350 155 372 112 Q 390 135 405 165 L 430 165" fill="none" stroke="#38bdf8" stroke-width="3.2"/>
+            <circle cx="301" cy="182" r="4" fill="#fde047"/>
+            <text x="292" y="203" fill="#fde047" font-size="10" font-weight="bold" text-anchor="middle">PR Depression!</text>
+            <text x="362" y="102" fill="#7dd3fc" font-size="10" font-weight="bold" text-anchor="middle">Concave Cup ST↑</text>
+
+            <rect x="30" y="220" width="405" height="68" rx="8" fill="#31102f" stroke="#fb7185" stroke-width="1.2"/>
+            <text x="232" y="242" fill="#fef08a" font-size="11" font-weight="bold" text-anchor="middle">⛔ FATAL TRAP: Pushing Streptokinase in Pericarditis</text>
+            <text x="232" y="262" fill="#fecdd3" font-size="11" text-anchor="middle">➔ Hemopericardium &amp; Acute Cardiac Tamponade!</text>
+            <text x="232" y="279" fill="#86efac" font-size="11" font-weight="bold" text-anchor="middle">Rx Pericarditis: NSAIDs (Ibuprofen) + Colchicine</text>
+
+            <!-- Box 2: Brugada Type 1, ARVD Epsilon Wave, & S1Q3T3 -->
+            <rect x="465" y="15" width="440" height="290" rx="10" fill="#151c2c" stroke="#a855f7" stroke-width="1.8"/>
+            <text x="685" y="38" fill="#e9d5ff" font-size="13" font-weight="bold" text-anchor="middle">B. BRUGADA (V1-V2), ARVD EPSILON &amp; PE S1Q3T3</text>
+
+            <!-- Brugada Type 1 Coved ST -->
+            <text x="565" y="64" fill="#c084fc" font-size="11" font-weight="bold" text-anchor="middle">Brugada Type 1 (V1–V2)</text>
+            <path d="M 485 155 L 510 155 Q 518 143 526 155 L 540 155 L 550 82 C 565 88, 580 120, 595 182 C 605 198, 618 175, 630 155 L 650 155" fill="none" stroke="#c084fc" stroke-width="3.2"/>
+            <text x="578" y="76" fill="#fde047" font-size="10" font-weight="bold" text-anchor="middle">Coved ST↑ &gt;2mm + Inv T</text>
+
+            <!-- ARVD Epsilon Wave -->
+            <text x="790" y="64" fill="#34d399" font-size="11" font-weight="bold" text-anchor="middle">ARVD Epsilon Wave (V1–V3)</text>
+            <path d="M 695 155 L 720 155 Q 728 143 736 155 L 748 155 L 758 90 L 768 172 L 774 152 L 782 135 L 790 158 L 802 155 Q 822 185 842 155 L 875 155" fill="none" stroke="#34d399" stroke-width="3.2"/>
+            <circle cx="782" cy="135" r="5" fill="#ef4444" stroke="#fff" stroke-width="1.5"/>
+            <text x="795" y="122" fill="#fca5a5" font-size="10" font-weight="bold" text-anchor="middle">Epsilon Notch!</text>
+
+            <!-- S1Q3T3 Box -->
+            <rect x="485" y="210" width="400" height="78" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.2"/>
+            <text x="685" y="232" fill="#38bdf8" font-size="12" font-weight="bold" text-anchor="middle">Pulmonary Embolism RV Strain: S1Q3T3 + Sinus Tachycardia</text>
+            <text x="685" y="252" fill="#e2e8f0" font-size="11" text-anchor="middle">• Deep S-wave in Lead I  |  • Pathologic Q-wave + Inverted T-wave in Lead III</text>
+            <text x="685" y="272" fill="#86efac" font-size="11" font-weight="bold" text-anchor="middle">Action: Order Immediate CTPA + Anticoagulation (Heparin / Clexane)</text>
+          </svg>
+        </div>
+
+        <div class="table-wrap">
+          <table class="clinical-table">
+            <thead>
+              <tr>
+                <th>اللوحة الكهربائية بورقة الـ ECG</th>
+                <th>البصمة والمحاكي النسيجي المتنكر</th>
+                <th>العلامة الكهربائية الفارقة بجانب السرير</th>
+                <th>المسار الطبي والقرار الإنقاذي الحاسم</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="en-term">Diffuse Concave ST-Elevation</span></td>
+                <td>التهاب غشاء القلب الحاد الخارجي <span class="en-term">Acute Pericarditis</span>.</td>
+                <td><span class="en-term">PR-Segment Depression</span> شامل مع تحسن الألم عند الانحناء للأمام.</td>
+                <td>الحظر المطلق للـ <span class="generic-pill">Streptokinase</span> والعلاجات المسيلة؛ والبدء بالـ <span class="generic-pill">NSAIDs + Colchicine</span>.</td>
+              </tr>
+              <tr>
+                <td><span class="en-term">S1Q3T3 Pattern + Tachycardia</span></td>
+                <td>جلطة الشريان الرئوي الحادة الجارفة <span class="en-term">Pulmonary Embolism</span>.</td>
+                <td>موجة S في خيط I، وموجة Q وانقلاب T في خيط III معاً بالمسطرة.</td>
+                <td>طلب أشعة مقطعية بالصبغة على الرئة (<span class="en-term">CTPA</span>)؛ وبدء بروتوكول التسييل بالهيبارين (<span class="brand-crown">👑 Clexane / UFH</span>).</td>
+              </tr>
+              <tr>
+                <td><span class="en-term">Coved ST-Elevation in V1–V2</span></td>
+                <td>متلازمة بروجادا الجينية لقنوات الصوديوم <span class="en-term">Brugada Syndrome (SCN5A)</span>.</td>
+                <td>صعود يشبه الزحليقة المستمرة (<span class="en-term">Coved &ge; 2mm</span>) في V1–V2 في شاب يمر بنوبات إغماء.</td>
+                <td>الحجز الفوري وإحالة المريض لكهرباء القلب؛ لتركيب جهاز الصاعق الحامي (<span class="en-term">ICD</span>).</td>
+              </tr>
+              <tr>
+                <td><span class="en-term">Epsilon Wave in V1–V3</span></td>
+                <td>اعتلال البطين الأيمن المولد للاضطرابات <span class="en-term">ARVD / ARVC Crisis</span>.</td>
+                <td>موجة منشقة صغيرة بنهاية الـ QRS قبل الـ T في خيوط الصدر اليمنى.</td>
+                <td>منع المريض من ممارسة أي مجهود بدني أو رياضي؛ وإحالة فورية لتركيب <span class="en-term">ICD</span>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- ======================================================================
+           MICRO-SECTION 3
+           ====================================================================== -->
+      <article class="micro-card searchable-block" id="ms3">
+        <div class="micro-header">
+          <span class="micro-badge">Subsection B • Micro-Section 3</span>
+          <h2 class="micro-title">Systematic ECG Grid Decoding, Axis Geometry &amp; Rate-Rhythm Matrix</h2>
+        </div>
+
+        <h3 class="sub-heading">1. تفكيك شبكة ورقة رسم القلب بالمليمتر (<span class="en-term">ECG Grid Calibration: 25 mm/s &amp; 10 mm/mV</span>)</h3>
+        <ul class="clinical-list">
+          <li>
+            <strong>المحور الأفقي (<span class="en-term">Horizontal Axis = Time / Duration</span>):</strong>
+            المربع الصغير (<span class="en-term">1 mm Small Box</span>) = <strong>0.04 ثانية (<span class="en-term">0.04 s = 40 ms</span>)</strong>. المربع الكبير (<span class="en-term">5 mm Large Box = 5 Small Boxes</span>) = <strong>0.20 ثانية (<span class="en-term">0.20 s = 200 ms</span>)</strong>. كل 5 مربعات كبيرة = ثانية واحدة كاملة (<span class="en-term">1.0 Second</span>)، وكل 30 مربعاً كبيراً = <strong>6 ثوانٍ كاملة (<span class="en-term">6-Second Strip</span>)</strong>.
+          </li>
+          <li>
+            <strong>المحور الرأسي (<span class="en-term">Vertical Axis = Voltage / Amplitude</span>):</strong>
+            المربع الصغير (<span class="en-term">1 mm</span>) = <strong>0.1 mV</strong>. المربع الكبير (<span class="en-term">5 mm</span>) = <strong>0.5 mV</strong>. مربعان كبيران (<span class="en-term">10 mm</span>) = <strong>1.0 mV</strong>.
+          </li>
+        </ul>
+
+        <h3 class="sub-heading">2. الرياضيات السريرية لحساب سرعة النبض والانتظام (<span class="en-term">The 300 Rule vs The 6-Second Rule</span>)</h3>
+        <div class="formula-box">
+          • REGULAR RHYTHM (The 300 / 1500 Rule):<br>
+          &nbsp;&nbsp;Heart Rate (bpm) = 300 ÷ (Number of Large Boxes between two consecutive R-waves)<br>
+          &nbsp;&nbsp;Exact Rate (bpm) = 1500 ÷ (Number of Small Millimeter Boxes between two consecutive R-waves)<br><br>
+          • IRREGULAR RHYTHM — e.g., Atrial Fibrillation (The 6-Second Rule):<br>
+          &nbsp;&nbsp;Heart Rate (bpm) = (Total Number of QRS Complexes inside 30 Large Boxes [6 Seconds]) × 10
+        </div>
+
+        <h3 class="sub-heading">3. الهندسة الفراغية للمحور الكهربائي للقلب (<span class="en-term">Cardiac Axis Geometry — Lead I &amp; Lead aVF Thumb Method</span>) واصطياد البؤر المارقة (<span class="en-term">PACs &amp; PVCs</span>)</h3>
+        <ul class="clinical-list">
+          <li><strong>المحور الطبيعي (<span class="en-term">Normal Axis: -30° to +90°</span>):</strong> مركب الـ QRS موجب للأعلى في <span class="en-term">Lead I (+)</span> وموجب للأعلى في <span class="en-term">Lead aVF (+)</span> (كلا الإبهامين للأعلى).</li>
+          <li><strong>انحراف المحور لليسار (<span class="en-term">Left Axis Deviation — LAD: -30° to -90°</span>):</strong> <span class="en-term">Lead I (+)</span> للأعلى و <span class="en-term">Lead aVF (-)</span> للأسفل (<span class="en-term">"Left Leaving"</span> — الإبهامان يبتعدان عن بعضهما): يحدث في <span class="en-term">LVH, Left Anterior Fascicular Block (LAFB), &amp; Inferior MI</span>.</li>
+          <li><strong>انحراف المحور لليمين (<span class="en-term">Right Axis Deviation — RAD: +90° to +180°</span>):</strong> <span class="en-term">Lead I (-)</span> للأسفل و <span class="en-term">Lead aVF (+)</span> للأعلى (<span class="en-term">"Right Reaching"</span> — الإبهامان يلتقيان): يحدث في <span class="en-term">RVH, Acute Pulmonary Embolism RV Strain, &amp; LPFB</span>.</li>
+          <li><strong>شروط النظم الجيبي (<span class="en-term">Normal Sinus Rhythm Criteria</span>) والبؤر المارقة (<span class="en-term">PACs vs PVCs</span>):</strong> موجة P منتظمة قبل كل QRS، موجبة في <span class="en-term">Leads I, II, aVF</span> ومقلوبة حتماً في <span class="en-term">Lead aVR</span>. بينما الـ <span class="en-term">PVC (Premature Ventricular Contraction)</span> يظهر كمركب QRS عريض ومشوه (<span class="en-term">Wide Bizarre QRS &gt; 0.12s / &gt; 3 Small Boxes</span>) بدون موجة P سابقة.</li>
+        </ul>
+
+        <!-- INLINE VISUAL ILLUSTRATION 3: ECG GRID CALIBRATION & AXIS QUADRANT GEOMETRY -->
+        <div class="inline-ecg-figure" onclick="openSvgModal(this)">
+          <div class="inline-ecg-caption">
+            <span>🖼️ صورة توضيحية (3): هندسة المربع الصغير والكبير (0.04s / 0.1mV) وبوصلة المحور الكهربائي للقلب (Lead I &amp; Lead aVF Thumb Rule)</span>
+            <span>🔍 اضغط لتكبير المخطط الهندسي</span>
+          </div>
+          <svg viewBox="0 0 920 290" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+            <rect width="920" height="290" rx="10" fill="#090d16"/>
+
+            <!-- Left Panel: Millimeter Box Zoom -->
+            <rect x="18" y="18" width="420" height="254" rx="10" fill="#151c2c" stroke="#f43f5e" stroke-width="1.8"/>
+            <text x="228" y="42" fill="#fda4af" font-size="13" font-weight="bold" text-anchor="middle">A. ECG PAPER CALIBRATION (25 mm/s • 10 mm/mV)</text>
+
+            <!-- 5x5 Large Box Grid -->
+            <g transform="translate(45, 65)">
+              <rect width="150" height="150" fill="#1f121c" stroke="#f43f5e" stroke-width="2.5"/>
+              <!-- 5 sub-boxes -->
+              <line x1="30" y1="0" x2="30" y2="150" stroke="#881337" stroke-width="1"/>
+              <line x1="60" y1="0" x2="60" y2="150" stroke="#881337" stroke-width="1"/>
+              <line x1="90" y1="0" x2="90" y2="150" stroke="#881337" stroke-width="1"/>
+              <line x1="120" y1="0" x2="120" y2="150" stroke="#881337" stroke-width="1"/>
+              <line x1="0" y1="30" x2="150" y2="30" stroke="#881337" stroke-width="1"/>
+              <line x1="0" y1="60" x2="150" y2="60" stroke="#881337" stroke-width="1"/>
+              <line x1="0" y1="90" x2="150" y2="90" stroke="#881337" stroke-width="1"/>
+              <line x1="0" y1="120" x2="150" y2="120" stroke="#881337" stroke-width="1"/>
+              <!-- Highlight 1 small box -->
+              <rect x="0" y="120" width="30" height="30" fill="rgba(56, 189, 248, 0.35)" stroke="#38bdf8" stroke-width="2"/>
+            </g>
+            <text x="120" y="238" fill="#fde047" font-size="12" font-weight="bold" text-anchor="middle">⬅ 1 Large Box = 5 mm = 0.20 sec ➡</text>
+            <text x="315" y="95" fill="#38bdf8" font-size="12" font-weight="bold" text-anchor="middle">1 Small Box (1 mm):</text>
+            <text x="315" y="116" fill="#e2e8f0" font-size="11" text-anchor="middle">• Time = 0.04 sec (40 ms)</text>
+            <text x="315" y="135" fill="#e2e8f0" font-size="11" text-anchor="middle">• Voltage = 0.1 mV</text>
+            <text x="315" y="168" fill="#fda4af" font-size="12" font-weight="bold" text-anchor="middle">1 Large Box (5 mm):</text>
+            <text x="315" y="188" fill="#e2e8f0" font-size="11" text-anchor="middle">• Time = 0.20 sec (200 ms)</text>
+            <text x="315" y="207" fill="#e2e8f0" font-size="11" text-anchor="middle">• Voltage = 0.5 mV</text>
+            <text x="315" y="238" fill="#86efac" font-size="11" font-weight="bold" text-anchor="middle">Normal PR: 3–5 small (0.12–0.20s)</text>
+            <text x="315" y="256" fill="#86efac" font-size="11" font-weight="bold" text-anchor="middle">Normal QRS: &lt; 3 small (&lt; 0.12s)</text>
+
+            <!-- Right Panel: Cardiac Axis Quadrant -->
+            <rect x="455" y="18" width="447" height="254" rx="10" fill="#151c2c" stroke="#38bdf8" stroke-width="1.8"/>
+            <text x="678" y="42" fill="#7dd3fc" font-size="13" font-weight="bold" text-anchor="middle">B. CARDIAC AXIS THUMB RULE (LEAD I vs LEAD aVF)</text>
+
+            <!-- Quadrant Table inside SVG -->
+            <rect x="475" y="60" width="195" height="90" rx="8" fill="#1e1b4b" stroke="#f59e0b" stroke-width="1.5"/>
+            <text x="572" y="82" fill="#fcd34d" font-size="12" font-weight="bold" text-anchor="middle">LEFT AXIS DEVIATION (LAD)</text>
+            <text x="572" y="103" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle">Lead I (+) UP | aVF (-) DOWN</text>
+            <text x="572" y="122" fill="#cbd5e1" font-size="10" text-anchor="middle">"Left Leaving" • LVH / LAFB / Inf MI</text>
+
+            <rect x="685" y="60" width="198" height="90" rx="8" fill="#064e3b" stroke="#22c55e" stroke-width="1.5"/>
+            <text x="784" y="82" fill="#86efac" font-size="12" font-weight="bold" text-anchor="middle">NORMAL AXIS (-30° to +90°)</text>
+            <text x="784" y="103" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle">Lead I (+) UP | aVF (+) UP</text>
+            <text x="784" y="122" fill="#d1fae5" font-size="10" text-anchor="middle">Both Thumbs UP 👍</text>
+
+            <rect x="475" y="162" width="195" height="92" rx="8" fill="#31102f" stroke="#ec4899" stroke-width="1.5"/>
+            <text x="572" y="184" fill="#f9a8d4" font-size="12" font-weight="bold" text-anchor="middle">EXTREME / NW AXIS</text>
+            <text x="572" y="205" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle">Lead I (-) DOWN | aVF (-) DOWN</text>
+            <text x="572" y="224" fill="#fbcfe8" font-size="10" text-anchor="middle">Ventricular Tachycardia / Lead Swap</text>
+
+            <rect x="685" y="162" width="198" height="92" rx="8" fill="#450a0a" stroke="#ef4444" stroke-width="1.5"/>
+            <text x="784" y="184" fill="#fca5a5" font-size="12" font-weight="bold" text-anchor="middle">RIGHT AXIS DEVIATION (RAD)</text>
+            <text x="784" y="205" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle">Lead I (-) DOWN | aVF (+) UP</text>
+            <text x="784" y="224" fill="#fecaca" font-size="10" text-anchor="middle">"Right Reaching" • RVH / Acute PE!</text>
+          </svg>
+        </div>
+
+        <div class="table-wrap">
+          <table class="clinical-table">
+            <thead>
+              <tr>
+                <th>المتغير الكهربائي المستهدف</th>
+                <th>طريقة الحساب الفسيولوجي بالشبكة</th>
+                <th>الدلالة السريرية والباثولوجية بالرقم</th>
+                <th>القرار والمسار الإكلينيكي لقلمك</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="en-term">Regular HR Calculation</span></td>
+                <td>300 مقسومة على عدد المربعات الكبيرة بين موجات الـ R (أو 1500 ÷ المربعات الصغيرة).</td>
+                <td>دقة متناهية لحساب التسرع والتباطؤ الجيبي النمطي.</td>
+                <td>تحديد عيار أدوية حصر بيتا أو الأتروبين بناءً على سرعة النبض الفعلي.</td>
+              </tr>
+              <tr>
+                <td><span class="en-term">Irregular HR Calculation</span></td>
+                <td>عدد مركبات الـ QRS في 30 مربعاً كبيراً (6 ثوانٍ) مضروباً في 10.</td>
+                <td>الحساب الرياضي الفسيولوجي الوحيد المعتمد لحالات الـ <span class="en-term">Atrial Fibrillation</span>.</td>
+                <td>حوكمة سرعة النبض والوقاية من الفشل الهيدروليكي لعضلة القلب بالـ <span class="en-term">AFib</span>.</td>
+              </tr>
+              <tr>
+                <td><span class="en-term">Left Axis Deviation (LAD)</span></td>
+                <td><span class="en-term">Lead I (+) Positive</span> مع <span class="en-term">Lead aVF (-) Negative</span>.</td>
+                <td>تضخم جدار البطين الأيسر الشرس (<span class="en-term">LVH</span>) أو حصار الغصن الأمامي (<span class="en-term">LAFB</span>).</td>
+                <td>السعي الاستخباراتي لنفي تضخم القلب بالضغط غير المنضبط أو جلطة سفلية قديمة.</td>
+              </tr>
+              <tr>
+                <td><span class="en-term">Right Axis Deviation (RAD)</span></td>
+                <td><span class="en-term">Lead I (-) Negative</span> مع <span class="en-term">Lead aVF (+) Positive</span>.</td>
+                <td>ضغط ميكانيكي حاد على الجانب الأيمن (<span class="en-term">RV Strain</span>) أو تضخم البطين الأيمن (<span class="en-term">RVH</span>).</td>
+                <td>الاستنفار الفوري لنفي جلطة الرئة الجارفة بالـ <span class="en-term">S1Q3T3</span> وتسرع النبض.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- ======================================================================
+           MICRO-SECTION 4
+           ====================================================================== -->
+      <article class="micro-card searchable-block" id="ms4">
+        <div class="micro-header">
+          <span class="micro-badge">Subsection B • Micro-Section 4</span>
+          <h2 class="micro-title">Anatomical Lead Mapping, Reciprocal Inversion Mechanics &amp; High-Sensitivity Troponin Logic</h2>
+        </div>
+
+        <h3 class="sub-heading">1. الجغرافيا الشريانية والمطابقة الجدارية لخيوط الـ (<span class="en-term">12-Lead Coronary Anatomical Mapping</span>) والتغيرات المرآتية المتبادلة (<span class="en-term">Reciprocal Changes</span>)</h3>
+        <ul class="clinical-list">
+          <li><strong>الجدار الأمامي والحاجز البطيني (<span class="en-term">Septal V1–V2 &amp; Anterior V3–V4 ➔ LAD "Widow-Maker"</span>):</strong> يترافق صعود الـ ST فيها مع هبوط مرآتي مقلوب (<span class="en-term">Reciprocal ST-Depression</span>) في خيوط الجدار السفلي (<span class="en-term">Leads II, III, aVF</span>).</li>
+          <li><strong>الجدار السفلي (<span class="en-term">Inferior Wall: Leads II, III, aVF ➔ Right Coronary Artery — RCA [85%]</span>):</strong> يترافق صعود الـ ST فيها مع هبوط مرآتي مقلوب صارم في الخيوط الجانبية العالية (<span class="en-term">Leads I &amp; aVL</span>). <strong>لؤلؤة البطين الأيمن الحاسمة:</strong> إذا كان صعود الـ ST في <span class="en-term">Lead III &gt; Lead II</span>، فهذا يعلن امتداد الجلطة للبطين الأيمن (<span class="en-term">Right Ventricular MI</span>)؛ يُحظر تماماً إعطاء النيتروجلسرين (<span class="en-term">Preload-Dependent RV Crash!</span>) وتُسحب الخيوط اليمنى (<span class="en-term">Right-Sided Leads V3R &amp; V4R</span>) مع ضخ المحاليل الوريدية.</li>
+          <li><strong>الجدار الجانبي (<span class="en-term">High Lateral I, aVL &amp; Low Lateral V5, V6 ➔ Left Circumflex Artery — LCx / Diagonal</span>):</strong> يترافق مع تغيرات مقلوبة في (<span class="en-term">Leads II, III, aVF</span>).</li>
+        </ul>
+
+        <h3 class="sub-heading">2. الحوكمة الجزيئية لمنحنى التروپونين عالي الحساسية (<span class="en-term">0/3-Hour High-Sensitivity Troponin — hs-cTn Kinetic Delta Protocol</span>)</h3>
+        <p>
+          عينة تروپونين واحدة سلبية عند الدخول في أول ساعة من ألم الصدر لا تنفي الجلطة أبداً! يلتزم الطبيب ببروتوكول الـ <span class="en-term">0-Hour and 3-Hour Serial hs-cTn Audit</span>: إذا أظهر الفارق الرياضي المطلق (<span class="en-term">Absolute Delta Change</span>) قفزة ديناميكية صاعدة، يُشخص المريض كـ <span class="en-term">Acute NSTEMI</span> ويُحجز في عناية القلب (<span class="en-term">CCU</span>)؛ وهذا يفرّق الجلطة الحادة عن الارتفاع الثابت المزمن في مرضى الفشل الكلوي (<span class="en-term">Chronic Kidney Disease Plateau</span>).
+        </p>
+
+        <!-- INLINE VISUAL ILLUSTRATION 4: 12-LEAD CORONARY TERRITORIAL MAP & RECIPROCAL MIRROR -->
+        <div class="inline-ecg-figure" onclick="openSvgModal(this)">
+          <div class="inline-ecg-caption">
+            <span>🖼️ صورة توضيحية (4): الخريطة التشريحية للـ 12 خيطاً والشرايين التاجية (LAD, RCA, LCx) والتغيرات المتبادلة المقلوبة ومنحنى الـ Delta Troponin</span>
+            <span>🔍 اضغط لتكبير الخريطة الشريانية</span>
+          </div>
+          <svg viewBox="0 0 920 290" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+            <rect width="920" height="290" rx="10" fill="#090d16"/>
+
+            <!-- Left: 4x3 Standard 12-Lead Layout -->
+            <text x="295" y="34" fill="#f8fafc" font-size="14" font-weight="bold" text-anchor="middle">12-LEAD CORONARY ARTERY TERRITORIAL MAP &amp; RECIPROCALS</text>
+
+            <!-- Column 1: I, II, III -->
+            <rect x="20" y="50" width="130" height="65" rx="8" fill="#1e1b4b" stroke="#38bdf8" stroke-width="2"/>
+            <text x="85" y="74" fill="#38bdf8" font-size="13" font-weight="bold" text-anchor="middle">Lead I (High Lat)</text>
+            <text x="85" y="96" fill="#cbd5e1" font-size="11" text-anchor="middle">LCx • Recip of Inf</text>
+
+            <rect x="20" y="125" width="130" height="65" rx="8" fill="#450a0a" stroke="#f59e0b" stroke-width="2"/>
+            <text x="85" y="149" fill="#fcd34d" font-size="13" font-weight="bold" text-anchor="middle">Lead II (Inferior)</text>
+            <text x="85" y="171" fill="#fde68a" font-size="11" text-anchor="middle">RCA / LCx</text>
+
+            <rect x="20" y="200" width="130" height="65" rx="8" fill="#450a0a" stroke="#f59e0b" stroke-width="2"/>
+            <text x="85" y="224" fill="#fcd34d" font-size="13" font-weight="bold" text-anchor="middle">Lead III (Inferior)</text>
+            <text x="85" y="246" fill="#fca5a5" font-size="11" font-weight="bold" text-anchor="middle">III &gt; II = RV MI (RCA)</text>
+
+            <!-- Column 2: aVR, aVL, aVF -->
+            <rect x="160" y="50" width="130" height="65" rx="8" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
+            <text x="225" y="74" fill="#e2e8f0" font-size="13" font-weight="bold" text-anchor="middle">aVR (Right Base)</text>
+            <text x="225" y="96" fill="#fca5a5" font-size="11" text-anchor="middle">ST↑ = LMCA / 3VD</text>
+
+            <rect x="160" y="125" width="130" height="65" rx="8" fill="#1e1b4b" stroke="#38bdf8" stroke-width="2"/>
+            <text x="225" y="149" fill="#38bdf8" font-size="13" font-weight="bold" text-anchor="middle">aVL (High Lat)</text>
+            <text x="225" y="171" fill="#cbd5e1" font-size="11" text-anchor="middle">LCx / Diag • Recip Inf</text>
+
+            <rect x="160" y="200" width="130" height="65" rx="8" fill="#450a0a" stroke="#f59e0b" stroke-width="2"/>
+            <text x="225" y="224" fill="#fcd34d" font-size="13" font-weight="bold" text-anchor="middle">aVF (Inferior)</text>
+            <text x="225" y="246" fill="#fde68a" font-size="11" text-anchor="middle">RCA (85%) • Recip I/aVL</text>
+
+            <!-- Column 3: V1, V2, V3 -->
+            <rect x="300" y="50" width="135" height="65" rx="8" fill="#3b0764" stroke="#f43f5e" stroke-width="2"/>
+            <text x="367" y="74" fill="#fda4af" font-size="13" font-weight="bold" text-anchor="middle">V1 (Septal/Post)</text>
+            <text x="367" y="96" fill="#fbcfe8" font-size="11" text-anchor="middle">LAD • ST↓ = Post MI</text>
+
+            <rect x="300" y="125" width="135" height="65" rx="8" fill="#3b0764" stroke="#f43f5e" stroke-width="2"/>
+            <text x="367" y="149" fill="#fda4af" font-size="13" font-weight="bold" text-anchor="middle">V2 (Septal/Post)</text>
+            <text x="367" y="171" fill="#fbcfe8" font-size="11" text-anchor="middle">LAD • ST↓ = Check V7-V9</text>
+
+            <rect x="300" y="200" width="135" height="65" rx="8" fill="#7f1d1d" stroke="#ef4444" stroke-width="2"/>
+            <text x="367" y="224" fill="#fecaca" font-size="13" font-weight="bold" text-anchor="middle">V3 (Anterior)</text>
+            <text x="367" y="246" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle">Widow-Maker LAD</text>
+
+            <!-- Column 4: V4, V5, V6 -->
+            <rect x="445" y="50" width="135" height="65" rx="8" fill="#7f1d1d" stroke="#ef4444" stroke-width="2"/>
+            <text x="512" y="74" fill="#fecaca" font-size="13" font-weight="bold" text-anchor="middle">V4 (Anterior Apex)</text>
+            <text x="512" y="96" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle">Widow-Maker LAD</text>
+
+            <rect x="445" y="125" width="135" height="65" rx="8" fill="#1e1b4b" stroke="#38bdf8" stroke-width="2"/>
+            <text x="512" y="149" fill="#38bdf8" font-size="13" font-weight="bold" text-anchor="middle">V5 (Low Lateral)</text>
+            <text x="512" y="171" fill="#cbd5e1" font-size="11" text-anchor="middle">LCx / Distal LAD</text>
+
+            <rect x="445" y="200" width="135" height="65" rx="8" fill="#1e1b4b" stroke="#38bdf8" stroke-width="2"/>
+            <text x="512" y="224" fill="#38bdf8" font-size="13" font-weight="bold" text-anchor="middle">V6 (Low Lateral)</text>
+            <text x="512" y="246" fill="#cbd5e1" font-size="11" text-anchor="middle">LCx / Distal LAD</text>
+
+            <!-- Right Panel: 0/3-Hour hs-cTn Kinetic Curve -->
+            <rect x="600" y="50" width="300" height="215" rx="10" fill="#151c2c" stroke="#22c55e" stroke-width="1.8"/>
+            <text x="750" y="74" fill="#86efac" font-size="12" font-weight="bold" text-anchor="middle">0 / 3-HOUR hs-cTn DELTA CURVE</text>
+            <line x1="630" y1="225" x2="875" y2="225" stroke="#94a3b8" stroke-width="1.5"/>
+            <line x1="630" y1="90" x2="630" y2="225" stroke="#94a3b8" stroke-width="1.5"/>
+            <!-- Acute NSTEMI Rising Curve -->
+            <path d="M 635 215 Q 700 205 745 125 L 860 95" fill="none" stroke="#ef4444" stroke-width="3.2"/>
+            <text x="795" y="115" fill="#fca5a5" font-size="11" font-weight="bold" text-anchor="middle">Acute MI (Rising Δ!)</text>
+            <!-- CKD Flat Elevation -->
+            <line x1="635" y1="165" x2="865" y2="163" stroke="#eab308" stroke-width="2.5" stroke-dasharray="5,4"/>
+            <text x="765" y="156" fill="#fde047" font-size="10" font-weight="bold" text-anchor="middle">CKD Baseline (Flat Δ ≈ 0)</text>
+            <!-- Normal Negative -->
+            <line x1="635" y1="215" x2="865" y2="215" stroke="#22c55e" stroke-width="2.5"/>
+            <text x="750" y="248" fill="#cbd5e1" font-size="11" font-weight="bold" text-anchor="middle">0-Hr Sample ➔ 3-Hr Repeat Sample</text>
+          </svg>
+        </div>
+
+        <div class="table-wrap">
+          <table class="clinical-table">
+            <thead>
+              <tr>
+                <th>جدار البطين الأيسر المحتضر</th>
+                <th>الكاميرات الكهربائية (<span class="en-term">Leads</span>)</th>
+                <th>الشريان التاجي المغلق باثولوجياً</th>
+                <th>بصمة التغيرات المتبادلة المقلوبة (<span class="en-term">Reciprocals</span>)</th>
+                <th>قرار الاستجابة والحوكمة الجزيئية</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Anterior &amp; Septal Wall</strong></td>
+                <td><span class="en-term">V1, V2, V3, V4</span></td>
+                <td><span class="en-term">LAD (Left Anterior Descending)</span></td>
+                <td>هبوط ST مقلوب في خيوط الجدار السفلي (<span class="en-term">II, III, aVF</span>).</td>
+                <td>إعلان حالة STEMI أمامية حادة؛ تحضير القسطرة الفورية فوراً لمنع انهيار المضخة.</td>
+              </tr>
+              <tr>
+                <td><strong>Inferior Wall</strong></td>
+                <td><span class="en-term">II, III, aVF</span></td>
+                <td><span class="en-term">RCA (Right Coronary Artery)</span></td>
+                <td>هبوط ST مقلوب في خيوط الجدار الجانبي (<span class="en-term">I, aVL</span>) بصرامة.</td>
+                <td>إعلان حالة STEMI سفلية؛ فحص <span class="en-term">V3R–V4R</span>، حظر النيتروجلسرين لو <span class="en-term">III &gt; II</span>، وضخ السوائل بحذر.</td>
+              </tr>
+              <tr>
+                <td><strong>High &amp; Low Lateral Wall</strong></td>
+                <td><span class="en-term">I, aVL, V5, V6</span></td>
+                <td><span class="en-term">LCx (Left Circumflex Artery)</span></td>
+                <td>هبوط ST مقلوب في خيوط الجدار السفلي (<span class="en-term">II, III, aVF</span>).</td>
+                <td>مطابقة خريطة الألم وتفعيل بروتوكول التسييل والإرواء الشرياني الفوري.</td>
+              </tr>
+              <tr>
+                <td><strong>Non-ST Elevation (NSTEMI)</strong></td>
+                <td><span class="en-term">ST Depression / T Inversion</span></td>
+                <td>تضيق حرج أو انسداد تاجي جزئي مستمر النفاذية.</td>
+                <td>لا توجد تغيرات مقلوبة كلاسيكية؛ الحسم بالـ <span class="en-term">Delta Troponin</span>.</td>
+                <td>السحب المتتابع <span class="en-term">0/3-Hour hs-cTn</span>؛ وحجز المريض فوراً بالـ CCU لو ثبت صعود المنحنى.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- ======================================================================
+           MICRO-SECTION 5
+           ====================================================================== -->
+      <article class="micro-card searchable-block" id="ms5">
+        <div class="micro-header">
+          <span class="micro-badge">Subsection C • Micro-Section 5</span>
+          <h2 class="micro-title">Acute Coronary Anti-Ischemic Pharmacology, Fibrinolytic Kinetics &amp; The Hemorrhagic Catastrophe Traps</h2>
+        </div>
+
+        <h3 class="sub-heading">1. الفلسفة الصيدلانية للتحميل الهجومي الفوري (<span class="en-term">ACS Loading Stewardship in Egypt</span>)</h3>
+        <ul class="clinical-list">
+          <li>
+            <strong>سلاح الأسبرين مَضغاً تحت الأسنان (<span class="en-term">Chewed Non-Enteric Aspirin Loading: 300–325 mg</span>):</strong>
+            مضغ <strong>4 أقراص أسبرين أطفال</strong> (<span class="brand-crown">👑 Aspocid 75 mg</span> أو <span class="trade-pill">Jusprin 81 mg</span>) تحت الأضراس (وليس بلعاً بالماء!) لضمان الامتصاص عبر مخاطية الفم خلال 5 دقائق وتثبيط <span class="en-term">COX-1 &amp; Thromboxane A2</span>.
+          </li>
+          <li>
+            <strong>سلاح مضادات الـ <span class="en-term">P2Y12 Receptor (DAPT Loading)</span>:</strong>
+            <br>• مسار <span class="generic-pill">Ticagrelor</span> (<span class="brand-crown">👑 Brilinta 90 mg</span>): تحميل <strong>قرصين معاً (180 mg PO stat)</strong> — تثبيط مباشر وسريع دون تنشيط كبدي.
+            <br>• مسار <span class="generic-pill">Clopidogrel</span> (<span class="brand-crown">👑 Plavix 75 mg</span>): تحميل <strong>600 mg (8 أقراص)</strong> قبل القسطرة الأولية، أو <strong>300 mg (4 أقراص)</strong> مع مذيب الجلطة (أو 75 مجم بدون تحميل لو العمر &gt; 75 سنة مع الـ Streptokinase).
+          </li>
+          <li>
+            <strong>النيتروجلسرين والهيبارين (<span class="en-term">Nitroglycerin &amp; Unfractionated Heparin / Enoxaparin</span>):</strong>
+            <span class="generic-pill">Nitroglycerin SL</span> (<span class="trade-pill">Dinitra / Nitromak</span>) كل 5 دقائق لـ 3 جرعات (بشرط <span class="en-term">SBP &gt; 90 mmHg</span> ونفي جلطة البطين الأيمن وعدم تناول <span class="en-term">Sildenafil</span>)، مع <span class="generic-pill">Unfractionated Heparin</span> <strong>60 IU/kg IV bolus (Max 4,000 IU)</strong> أو <span class="generic-pill">Enoxaparin</span> (<span class="brand-crown">👑 Clexane</span>).
+          </li>
+        </ul>
+
+        <h3 class="sub-heading">2. نافذة القسطرة ضد مذيب الجلطة (<span class="en-term">Primary PCI &lt; 90m / Transfer &lt; 120m vs Fibrinolysis &lt; 30m</span>) وموانع الـ <span class="generic-pill">Streptokinase</span> المطلقة</h3>
+        <div class="trap-box">
+          <strong>🚨 قائمة التحقق الإلزامية لموانع حقن مذيب الجلطة المطلقة (<span class="en-term">Absolute Contraindications to Fibrinolytics — Fatal Intracranial Hemorrhage Prevention</span>):</strong>
+          <br>1. <strong>أي تاريخ سابق لنزيف داخل الجمجمة (<span class="en-term">Any Prior Intracranial Hemorrhage — ICH at any time in life</span>).</strong>
+          <br>2. <strong>سكتة دماغية إسكيمية خلال آخر 3 أشهر (<span class="en-term">Ischemic Stroke within 3 Months</span>).</strong>
+          <br>3. <strong>ورم بالمخ أو تشوه شرياني وريدي دماغي (<span class="en-term">Known Structural Cerebral Vascular Lesion / Malignant Intracranial Neoplasm</span>).</strong>
+          <br>4. <strong>اشتباه تسلخ الشريان الأورطي (<span class="en-term">Suspected Aortic Dissection</span>) أو التهاب غشاء القلب (<span class="en-term">Acute Pericarditis</span>).</strong>
+          <br>5. <strong>نزيف داخلي نشط (<span class="en-term">Active Internal Bleeding excluding menses</span>).</strong>
+          <br>6. <strong>إصابة أو جراحة كبيرة بالرأس أو الوجه خلال آخر 3 أشهر (<span class="en-term">Significant Closed-Head or Facial Trauma within 3 Months</span>).</strong>
+        </div>
+
+        <div class="table-wrap">
+          <table class="clinical-table">
+            <thead>
+              <tr>
+                <th>الدواء والعقار المتاح بمصر</th>
+                <th>بروتوكول الجرعة والتحميل الهجومي (<span class="en-term">Loading</span>)</th>
+                <th>المسار الجزيئي الفسيولوجي للعمل</th>
+                <th>الخطر الباثوفسيولوجي والفخ عند العشوائية</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="generic-pill">Aspirin 75mg / 81mg</span> (<span class="brand-crown">👑 Aspocid / Jusprin</span>)</td>
+                <td>4 أقراص <strong>مَضغاً بصرامة تحت الأسنان</strong> فوراً (<span class="en-term">300–325 mg Chewed</span>).</td>
+                <td>تثبيط غير مرتجع لإنزيم <span class="en-term">COX-1</span> ومنع تكون <span class="en-term">Thromboxane A2</span>.</td>
+                <td>تفويت الامتصاص السريع (تأخر 45 دقيقة) إذا بلعها المريض كاملة بالماء دون مضغ.</td>
+              </tr>
+              <tr>
+                <td><span class="generic-pill">Clopidogrel 75mg</span> (<span class="brand-crown">👑 Plavix / Clopex</span>)</td>
+                <td>4 إلى 8 أقراص فموية بحسب المسار (<span class="en-term">300 to 600 mg</span>).</td>
+                <td>غلق مستقبلات <span class="en-term">ADP P2Y12</span> لمنع تلاحم الصفائح.</td>
+                <td>بطء التنشيط الكبدي عبر <span class="en-term">CYP2C19</span> مقارنة بالـ Ticagrelor.</td>
+              </tr>
+              <tr>
+                <td><span class="generic-pill">Ticagrelor 90mg</span> (<span class="brand-crown">👑 Brilinta</span>)</td>
+                <td>قرصان معاً فموياً في أول ثانية (<span class="en-term">180 mg Loading</span>).</td>
+                <td>تثبيط مباشر وعكسي لمستقبل <span class="en-term">P2Y12</span> دون تنشيط كبدي.</td>
+                <td>نوبات ضيق تنفس عابرة (<span class="en-term">Adenosine-mediated Dyspnea</span>)؛ لا يُعطى مع مذيب الجلطة مباشرة.</td>
+              </tr>
+              <tr>
+                <td><span class="generic-pill">Streptokinase Vial</span> (<span class="trade-pill">Sedonase / Streptase</span>)</td>
+                <td><span class="en-term">1.5 Million Units IV Infusion over 30–60 minutes</span>.</td>
+                <td>تحويل جهازي غير نوعي للـ <span class="en-term">Plasminogen ➔ Plasmin</span> لسحق خيوط الفيبرين.</td>
+                <td>انفجار النزيف الدماغي القاتل (<span class="en-term">Fatal ICH</span>) عند خرق قائمة الموانع المطلقة أو إعطائه في <span class="en-term">Pericarditis / Dissection</span>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- ======================================================================
+           MICRO-SECTION 6
+           ====================================================================== -->
+      <article class="micro-card searchable-block" id="ms6">
+        <div class="micro-header">
+          <span class="micro-badge">Subsection C • Micro-Section 6</span>
+          <h2 class="micro-title">Antiarrhythmic Pharmacology, Brady-Dysrhythmia Regimens &amp; Lethal Shock Delivery Mechanics</h2>
+        </div>
+
+        <h3 class="sub-heading">1. الحوكمة الصيدلانية لأدوية كهرباء القلب بالطوارئ (<span class="en-term">Amiodarone, Adenosine Two-Way Stopcock, &amp; Atropine</span>)</h3>
+        <ul class="clinical-list">
+          <li>
+            <strong>الأميودارون (<span class="generic-pill">Amiodarone</span> — <span class="brand-crown">👑 Cordarone 150 mg Amp</span>):</strong>
+            حاصر قنوات البوتاسيوم الفئة الثالثة (<span class="en-term">Class III Antiarrhythmic</span>). في السكتة القلبية (<span class="en-term">Shock-Refractory VF / Pulseless VT</span>): <strong>300 mg IV Push (أمبولين)</strong> بعد الصعقة الثالثة، ثم <strong>150 mg IV</strong> بعد الصعقة الخامسة. أما في المريض الواعي المستقر (<span class="en-term">Stable VT with Pulse</span>): يُعطى <strong>150 mg تقطيراً بطيئاً على مدار 10 دقائق</strong> (حقنه السريع في المريض الواعي يسبب هبوطاً صاعقاً في الضغط بسبب المذيب <span class="en-term">Polysorbate-80</span>).
+          </li>
+          <li>
+            <strong>الأدينوسين وطريقة السرنجتين المتصلتين (<span class="generic-pill">Adenosine</span> — <span class="en-term">Two-Way Stopcock Rapid Flush in Stable Regular SVT</span>):</strong>
+            نصف عمره في الدم أقل من <strong>10 ثوانٍ (<span class="en-term">t&frac12; &lt; 10 sec</span>)</strong>! يُحظر حقنه ببطء في وريد طرفي؛ بل يُقذف <strong>6 mg IV Rapid Push</strong> في كانيولا كبيرة بالمرفق (<span class="en-term">Antecubital Vein</span>) متبوعاً في نفس الفيمتوثانية بـ <strong>20 mL Normal Saline Rapid Flush</strong> عبر <span class="en-term">Two-Way Stopcock</span> (تُرفع إلى 12 mg إن لم يستجب).
+          </li>
+          <li>
+            <strong>الأتروبين لتباطؤ النبض العرضي (<span class="generic-pill">Atropine Sulfate</span>):</strong>
+            يُعطى بجرعة <strong>1 mg IV Push كل 3–5 دقائق (بحد أقصى 3 mg)</strong>. يُحظر إعطاء جرعة أقل من <span class="en-term">0.5 mg</span> لأنها تسبب تباطؤاً عكسياً للنبض (<span class="en-term">Paradoxical Central Vagal Stimulation</span>).
+          </li>
+        </ul>
+
+        <h3 class="sub-heading">2. الفيزياء الميكانيكية للصعق المتزامن ضد غير المتزامن (<span class="en-term">Synchronized Cardioversion vs Defibrillation &amp; R-on-T Phenomenon</span>)</h3>
+        <ul class="clinical-list">
+          <li>
+            <strong>الصعق الكهربائي المتزامن (<span class="en-term">Synchronized Cardioversion — PULSE PRESENT + UNSTABLE TACHYCARDIA</span>):</strong>
+            عند الضغط على زر <strong><span class="en-term">SYNC</span></strong>، يرصد الجهاز ذروة موجة الـ <span class="en-term">R-Wave</span> ويضع علامة ضوئية فوق كل موجة R (<span class="en-term">R-Wave Sync Markers</span>)؛ ليتحاشى تفريغ الشحنة فوق الذروة الحرجة لموجة الـ T (<span class="en-term">Vulnerable Repolarization Period of T-Wave</span>). <strong>نسيان زر الـ SYNC يفجر ظاهرة الـ <span class="en-term">R-on-T Phenomenon</span> ويحول المريض فوراً إلى <span class="en-term">Ventricular Fibrillation (VF)</span>!</strong>
+          </li>
+          <li>
+            <strong>الصعق غير المتزامن (<span class="en-term">Unsynchronized Defibrillation — PULSELESS VF / PULSELESS VT</span>):</strong>
+            لا يوجد مركب QRS منتظم ولا نبض؛ تُفرغ طاقة <strong>200 Joules Biphasic</strong> فوراً لحظة الضغط على الأزرار.
+          </li>
+        </ul>
+
+        <h3 class="sub-heading">3. البروتوكول الثلاثي المرتب زمنياً لإنقاذ الـ (<span class="en-term">Hyperkalemia with Peaked T / Wide QRS / Sine-Wave</span>)</h3>
+        <ul class="clinical-list">
+          <li><strong>الخطوة 1 — تثبيت غشاء عضلة القلب فوراً (<span class="en-term">Membrane Stabilization — Minute 0</span>):</strong> أمبول <span class="generic-pill">Calcium Gluconate 10% (10 mL IV over 5–10 min)</span> — يرفع عتبة الجهد الغشائي ويحمي القلب من التوقف خلال دقيقتين دون تغيير رقم البوتاسيوم بالدم.</li>
+          <li><strong>الخطوة 2 — إدخال البوتاسيوم داخل الخلايا (<span class="en-term">Intracellular Shifting — Minute 5</span>):</strong> <span class="generic-pill">10 Units Regular Insulin + 50 mL Dextrose 25%/50% IV</span> + جلسات <span class="generic-pill">Nebulized Salbutamol (Farcolin 10–20 mg)</span> لتنشيط مضخة <span class="en-term">Na+/K+ ATPase</span>.</li>
+          <li><strong>الخطوة 3 — الطرد النهائي من الجسم (<span class="en-term">Total Body Elimination</span>):</strong> <span class="generic-pill">Furosemide IV</span> (<span class="brand-crown">👑 Lasix</span>) أو الغسيل الكلوي الطارئ (<span class="en-term">Emergency Hemodialysis</span>).</li>
+        </ul>
+
+        <!-- INLINE VISUAL ILLUSTRATION 5: SYNC MARKER ON R-WAVE vs R-ON-T VF & HYPERKALEMIA SINE-WAVE -->
+        <div class="inline-ecg-figure" onclick="openSvgModal(this)">
+          <div class="inline-ecg-caption">
+            <span>🖼️ صورة توضيحية (5): علامة التزامن (SYNC Marker على قمة الـ R-Wave) ضد كارثة الـ R-on-T، وتدرج موجات ارتفاع البوتاسيوم (Hyperkalemia Sine-Wave)</span>
+            <span>🔍 اضغط لتكبير مخطط الصعق والبوتاسيوم</span>
+          </div>
+          <svg viewBox="0 0 920 300" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+            <rect width="920" height="300" rx="10" fill="#090d16"/>
+
+            <!-- Left Panel: SYNC Cardioversion on R-wave vs R-on-T VF -->
+            <rect x="15" y="15" width="445" height="270" rx="10" fill="#151c2c" stroke="#22c55e" stroke-width="1.8"/>
+            <text x="237" y="38" fill="#86efac" font-size="13" font-weight="bold" text-anchor="middle">A. SYNCHRONIZED CARDIOVERSION vs R-ON-T VF TRAP</text>
+
+            <!-- Top Trace: SYNC ON (Safe R-wave delivery) -->
+            <text x="237" y="62" fill="#4ade80" font-size="11" font-weight="bold" text-anchor="middle">✅ SYNC MODE ON: Shock Locks Strictly onto R-Wave Peak</text>
+            <path d="M 35 135 L 55 135 L 65 75 L 75 148 L 85 135 Q 100 112 115 135 L 135 135 L 145 75 L 155 148 L 165 135 Q 180 112 195 135 L 215 135 L 225 75 L 235 148 L 255 135 L 285 135 Q 295 122 305 135 L 320 135 L 328 85 L 336 142 L 344 135 Q 360 118 375 135 L 435 135" fill="none" stroke="#4ade80" stroke-width="2.8"/>
+            <!-- Sync Markers on R peaks -->
+            <polygon points="65,68 59,56 71,56" fill="#fde047"/>
+            <polygon points="145,68 139,56 151,56" fill="#fde047"/>
+            <polygon points="225,68 219,56 231,56" fill="#38bdf8"/>
+            <text x="225" y="52" fill="#38bdf8" font-size="10" font-weight="bold" text-anchor="middle">⚡ SYNC SHOCK ➔ Sinus Restored</text>
+
+            <!-- Bottom Trace: SYNC OFF (Hits T-wave -> VF) -->
+            <text x="237" y="180" fill="#f87171" font-size="11" font-weight="bold" text-anchor="middle">🚨 SYNC FORGOTTEN: Shock Hits Vulnerable T-Wave ➔ R-on-T VF!</text>
+            <path d="M 35 245 L 55 245 L 65 192 L 75 256 L 85 245 Q 105 208 125 245 L 145 245 L 155 192 L 165 256 L 175 245 Q 195 208 210 235 C 220 185, 230 275, 242 195 C 254 270, 265 190, 278 265 C 290 185, 302 275, 315 200 C 328 270, 342 195, 355 262 C 370 195, 385 270, 400 205 C 415 268, 428 205, 440 250" fill="none" stroke="#ef4444" stroke-width="2.8"/>
+            <circle cx="196" cy="218" r="6" fill="#fde047" stroke="#dc2626" stroke-width="2"/>
+            <text x="196" y="203" fill="#fde047" font-size="10" font-weight="bold" text-anchor="middle">⚡ Shock on T-Wave!</text>
+            <text x="340" y="278" fill="#fca5a5" font-size="11" font-weight="bold" text-anchor="middle">Chaotic Ventricular Fibrillation (Cardiac Arrest)</text>
+
+            <!-- Right Panel: Hyperkalemia Sine-Wave Progression -->
+            <rect x="475" y="15" width="430" height="270" rx="10" fill="#151c2c" stroke="#f59e0b" stroke-width="1.8"/>
+            <text x="690" y="38" fill="#fcd34d" font-size="13" font-weight="bold" text-anchor="middle">B. HYPERKALEMIA ECG PROGRESSION TO SINE-WAVE</text>
+
+            <!-- Trace showing Peaked T -> Wide QRS -> Sine Wave -->
+            <path d="M 495 145 L 510 145 Q 518 135 526 145 L 538 145 L 545 95 L 552 155 L 560 145 L 578 58 L 596 145 L 620 145 L 635 162 L 652 85 L 672 172 L 700 65 L 728 165 C 748 65, 768 65, 788 155 C 808 225, 828 225, 848 145 C 865 70, 880 70, 892 145" fill="none" stroke="#facc15" stroke-width="3.2"/>
+            <text x="578" y="52" fill="#86efac" font-size="10" font-weight="bold" text-anchor="middle">K+ &gt;6.0: Tenting T</text>
+            <text x="675" y="52" fill="#fdba74" font-size="10" font-weight="bold" text-anchor="middle">K+ &gt;7.0: Flat P + Wide QRS</text>
+            <text x="825" y="52" fill="#f87171" font-size="11" font-weight="bold" text-anchor="middle">K+ &gt;8.0: SINE-WAVE!</text>
+
+            <rect x="492" y="202" width="396" height="68" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.2"/>
+            <text x="690" y="222" fill="#38bdf8" font-size="11" font-weight="bold" text-anchor="middle">⚡ 3-STEP HYPERKALEMIA RESCUE ORDER:</text>
+            <text x="690" y="241" fill="#ffffff" font-size="11" text-anchor="middle">1. Calcium Gluconate 10% 10mL IV (Membrane Shield in 2 min)</text>
+            <text x="690" y="259" fill="#86efac" font-size="11" text-anchor="middle">2. 10 U Regular Insulin + 50mL D25%/D50% IV + Salbutamol  |  3. Lasix / HD</text>
+          </svg>
+        </div>
+
+        <div class="table-wrap">
+          <table class="clinical-table">
+            <thead>
+              <tr>
+                <th>اللوحة الكهربائية الحادة بالاستقبال</th>
+                <th>نمط وعمارة الصعق المطلوبة بصرامة</th>
+                <th>الأسلحة الصيدلانية المواكبة للـ ACLS</th>
+                <th>الأثر الباثوفسيولوجي والحركي للإنقاذ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="en-term">VF / Pulseless VT</span><br>(عيان ميت غائب النبض)</td>
+                <td><span class="en-term">Unsynchronized Defibrillation (200J Biphasic)</span></td>
+                <td><span class="generic-pill">Amiodarone 300 mg IV Push</span> (بعد الصعقة 3 ثم 150 مجم بعد 5) + <span class="generic-pill">Adrenaline 1 mg q3–5m</span>.</td>
+                <td>صعق خاطف جبار يبيد الفوضى الكهربائية للبطينات لإتاحة الفرصة لإعادة التشغيل الجيبي.</td>
+              </tr>
+              <tr>
+                <td><span class="en-term">Unstable Monomorphic VT / SVT / AFib</span><br>(نبض سريع وضغط منهار)</td>
+                <td><span class="en-term">Synchronized Cardioversion (SYNC Button ON!)</span></td>
+                <td>التهدئة السريعة (<span class="en-term">Procedural Sedation</span>) إن سمح الوعي قبل كبس الشحنة المتزامنة.</td>
+                <td>تفريغ شحنة منضبطة تقع بصرامة فوق الـ <span class="en-term">R-Wave</span> وتتحاشى الـ <span class="en-term">T-Wave</span> لمنع الـ <span class="en-term">R-on-T VF</span>.</td>
+              </tr>
+              <tr>
+                <td><span class="en-term">Stable Paroxysmal SVT</span><br>(نبض منتظم &gt; 160، ضغط مستقر)</td>
+                <td>الحظر المطلق للصعق الكهربائي؛ المريض مستقر وعائياً.</td>
+                <td><span class="generic-pill">Adenosine 6 mg IV Rapid Push</span> متبوعاً فوراً بـ 20 مل محلول ملح عبر <span class="en-term">Two-Way Stopcock</span>.</td>
+                <td>إحداث حصار ووقف خاطف في الـ <span class="en-term">AV Node</span> لكسر حلقة الـ <span class="en-term">AVNRT Re-entry</span> وإعادة النظم الجيبي.</td>
+              </tr>
+              <tr>
+                <td><span class="en-term">Hyperkalemia with Sine-Wave</span></td>
+                <td>الحظر المطلق للصعق الكهربائي كعلاج أول؛ الكهرباء مشلولة كيميائياً.</td>
+                <td><span class="generic-pill">Calcium Gluconate 10% IV</span> فوراً، يليه <span class="generic-pill">Insulin-Dextrose Infusion</span> + <span class="generic-pill">Salbutamol</span>.</td>
+                <td>تثبيت فوري لجهد غشاء خلايا القلب كيميائياً لمنع الـ <span class="en-term">Asystole</span>، يليه سحب البوتاسيوم داخل الخلايا.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- ======================================================================
+           MICRO-SECTION 7
+           ====================================================================== -->
+      <article class="micro-card searchable-block" id="ms7">
+        <div class="micro-header">
+          <span class="micro-badge">Subsection D • Micro-Section 7</span>
+          <h2 class="micro-title">Medico-Legal Prescribing, Defensive Charting &amp; Supervisor Pearls (Posterior MI V7–V9 &amp; WCT Verapamil Ban)</h2>
+        </div>
+
+        <h3 class="sub-heading">1. بروتوكول التوثيق الطبي القانوني الصارم لشطب خروج حالات ألم الصدر (<span class="en-term">5-Point Defensive Charting Protocol</span>)</h3>
+        <div class="safe-box">
+          <strong>📝 صيغة التوثيق الدفاعي الخماسي الجاهزة للتدوين في تذكرة الطوارئ قبل خروج مريض ألم الصدر:</strong>
+          <p style="margin-top:0.5rem;">
+            "الساعة (02:45 فجراً): تم فحص وتقييم مريض ألم الصدر سريرياً وكهربائياً بمنتهى اليقظة، ومراجعة سجلات المراقبة المتتابعة، وتوثيق براءة المسار ونفي المؤشرات الإسكيمية الحادة كالتالي:
+            <br><strong>1. نفي التغيرات الديناميكية المتتابعة (<span class="en-term">Serial ECG Integrity</span>):</strong> تم إجراء فحص رسم القلب المتتابع بـ (3 رسومات قلب متتالية يفصل بينها 30 دقيقة)، وجاءت خالية تماماً من أي صعود أو هبوط ديناميكي في خط الـ <span class="en-term">ST-Segment</span>، ونفي كلي لظهور أي موجات <span class="en-term">Hyperacute T / De Winter / T-wave inversion</span> أو حصار غصن مستجد.
+            <br><strong>2. نفي امتداد الـ QT وحساب الأمان الكهرومغناطيسي (<span class="en-term">QTc Interval Validation</span>):</strong> تم حساب الـ <span class="en-term">QTc</span> عبر معادلة <span class="en-term">Bazett</span> وجاءت طبيعية وتحت خط الأمان [<span class="en-term">QTc &lt; 450 ms</span> في الرجال / <span class="en-term">&lt; 460 ms</span> في النساء]، مما ينفي خطر <span class="en-term">Torsades de Pointes</span>.
+            <br><strong>3. حوكمة منحنى التروپونين المتتابع (<span class="en-term">Serial 0/3-Hour hs-cTn &amp; Delta Audit</span>):</strong> تم سحب العينة الأولى عند الدخول (<span class="en-term">0-hour hs-cTn</span>) وإعادة التحليل بعد 3 ساعات (<span class="en-term">3-hour hs-cTn</span>)؛ وجاء الفارق الرياضي المطلق [<span class="en-term">Delta Change = Zero / Negative</span>].
+            <br><strong>4. فحص الجدران المختبئة وعزل المحاكيات (<span class="en-term">Posterior V7–V9 &amp; Aortic Dissection Exclusion</span>):</strong> تم نفي جلطة الجدار الخلفي للقلب (<span class="en-term">Posterior MI</span>)، وضغط الدم متناظر في الذراعين لنفي تسلخ الأورطي.
+            <br><strong>5. قرار الخروج وعقد التوعية الاستخباراتي:</strong> تقرر صرف المريض بأمان للمنزل مع توعيته الفورية بعلامات الإنذار الأحمر للعودة السريعة."
+          </p>
+        </div>
+
+        <h3 class="sub-heading">2. لآلئ المشرف لاصطياد جلطة الجدار الخلفي المستترة (<span class="en-term">Posterior STEMI V7–V9</span>) وحظر الـ <span class="generic-pill">Verapamil</span> في الـ <span class="en-term">Wide Complex Tachycardia</span></h3>
+        <ul class="clinical-list">
+          <li>
+            <strong>أولاً — فخ تفويت الاحتشاء الجداري الخلفي الصامت (<span class="en-term">Posterior STEMI Mirror Illusion in V1–V3 ➔ Place Posterior Leads V7, V8, V9</span>):</strong>
+            عندما ينسد الشريان الخلفي (<span class="en-term">Posterior Descending Artery — PDA / LCx</span>) بنسبة 100%، ترى الخيوط الأمامية (<span class="en-term">V1, V2, V3</span>) هذا الحدث بشكل مرآتي مقلوب: <strong>هبوط أفقي في خط الـ ST (<span class="en-term">Horizontal ST-Depression in V1–V3</span>) + موجة R طويلة وعريضة كالمسلة (<span class="en-term">Tall Broad R-Wave in V1–V2, R/S &gt; 1</span>) + موجة T موجبة قائمة (<span class="en-term">Upright Prominent T-Wave</span>)</strong>.
+            <br><strong>القرار الفوري:</strong> اقلب المريض وضع الأقطاب الخلفية في ظهره تحت لوح الكتف الأيسر عند المسافة الضلعية الخامسة (<span class="en-term">5th Intercostal Space</span>): <span class="en-term">Lead V7 (Left Posterior Axillary Line)</span>، <span class="en-term">Lead V8 (Tip of Left Scapula / Mid-Scapular Line)</span>، و<span class="en-term">Lead V9 (Left Paraspinal Border)</span>؛ وجود صعود <span class="en-term">ST-Elevation &ge; 0.5 mm</span> يؤكد تشخيص <span class="en-term">True Posterior STEMI</span>!
+          </li>
+          <li>
+            <strong>ثانياً — الحظر المطلق لحقن <span class="generic-pill">Verapamil (Isoptin)</span> في التسارعات عريضة المركب (<span class="en-term">The Lethal Calcium Channel Blocker Trap in Wide Complex Tachycardia — WCT</span>):</strong>
+            أكثر من 80% من حالات الـ <span class="en-term">WCT (QRS &gt; 0.12s)</span> هي تسارع بطيني صريح (<span class="en-term">Ventricular Tachycardia — VT</span>). حقن <span class="generic-pill">Verapamil IV</span> يضرب انقباض البطين (<span class="en-term">Potent Negative Inotrope</span>) ويوسع الأوعية فينهار الضغط ويتحول المريض فوراً إلى <span class="en-term">Ventricular Fibrillation (VF) &amp; Death</span>! القاعدة الحديدية: كل <span class="en-term">WCT</span> يعامل كـ <span class="en-term">VT</span> (يُعطى <span class="generic-pill">Amiodarone IV</span> لو مستقر، أو <span class="en-term">Synchronized Cardioversion</span> لو غير مستقر).
+          </li>
+        </ul>
+
+        <!-- INLINE VISUAL ILLUSTRATION 6: POSTERIOR MI V1-V3 MIRROR & V7-V9 BACK LEAD PLACEMENT -->
+        <div class="inline-ecg-figure" onclick="openSvgModal(this)">
+          <div class="inline-ecg-caption">
+            <span>🖼️ صورة توضيحية (6): الخداع المرآتي لجلطة الجدار الخلفي في V1–V3 وأماكن وضع الخيوط الخلفية (V7, V8, V9) على ظهر المريض</span>
+            <span>🔍 اضغط لتكبير خريطة الظهر V7–V9</span>
+          </div>
+          <svg viewBox="0 0 920 300" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+            <rect width="920" height="300" rx="10" fill="#090d16"/>
+
+            <!-- Left Panel: V1-V3 Anterior Mirror vs V7-V9 Posterior True STEMI -->
+            <rect x="15" y="15" width="445" height="270" rx="10" fill="#151c2c" stroke="#f43f5e" stroke-width="1.8"/>
+            <text x="237" y="38" fill="#fda4af" font-size="13" font-weight="bold" text-anchor="middle">A. POSTERIOR MI MIRROR IMAGE (V1–V3 vs V7–V9)</text>
+
+            <!-- V1-V2 Mirror Trace -->
+            <text x="125" y="65" fill="#38bdf8" font-size="11" font-weight="bold" text-anchor="middle">Leads V1–V2 (Anterior Mirror)</text>
+            <line x1="35" y1="145" x2="220" y2="145" stroke="#475569" stroke-width="1" stroke-dasharray="3,3"/>
+            <path d="M 40 145 L 65 145 Q 73 134 81 145 L 95 145 L 110 68 L 125 182 L 152 182 Q 172 105 195 145 L 218 145" fill="none" stroke="#38bdf8" stroke-width="3.2"/>
+            <text x="110" y="60" fill="#fde047" font-size="10" font-weight="bold" text-anchor="middle">Tall R (Mirror Q)</text>
+            <text x="142" y="200" fill="#7dd3fc" font-size="10" font-weight="bold" text-anchor="middle">Horizontal ST↓</text>
+            <text x="182" y="102" fill="#86efac" font-size="10" font-weight="bold" text-anchor="middle">Upright T</text>
+
+            <!-- V7-V9 True Posterior STEMI Trace -->
+            <text x="345" y="65" fill="#f87171" font-size="11" font-weight="bold" text-anchor="middle">Leads V7–V9 (Back Leads = STEMI!)</text>
+            <line x1="250" y1="145" x2="440" y2="145" stroke="#475569" stroke-width="1" stroke-dasharray="3,3"/>
+            <path d="M 255 145 L 280 145 Q 288 134 296 145 L 310 145 L 322 195 L 336 95 L 348 112 Q 375 92 402 168 L 435 145" fill="none" stroke="#ef4444" stroke-width="3.2"/>
+            <text x="322" y="212" fill="#fca5a5" font-size="10" font-weight="bold" text-anchor="middle">Deep Q</text>
+            <text x="368" y="85" fill="#fef08a" font-size="10" font-weight="bold" text-anchor="middle">ST↑ &ge; 0.5 mm!</text>
+
+            <rect x="32" y="224" width="410" height="46" rx="8" fill="#31102f" stroke="#f43f5e" stroke-width="1.2"/>
+            <text x="237" y="245" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle">Rule: Isolated ST↓ in V1–V3 + Tall R = Posterior STEMI until V7–V9 Checked!</text>
+            <text x="237" y="262" fill="#fde047" font-size="10" text-anchor="middle">Flip the ECG paper upside down in front of light to see the hidden STEMI</text>
+
+            <!-- Right Panel: Anatomical Back Diagram of V7, V8, V9 Placement -->
+            <rect x="475" y="15" width="430" height="270" rx="10" fill="#151c2c" stroke="#38bdf8" stroke-width="1.8"/>
+            <text x="690" y="38" fill="#7dd3fc" font-size="13" font-weight="bold" text-anchor="middle">B. ANATOMICAL BACK PLACEMENT OF LEADS V7, V8, V9</text>
+
+            <!-- Torso Back Silhouette -->
+            <path d="M 590 65 Q 690 52 790 65 L 805 140 L 795 255 L 585 255 L 575 140 Z" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
+            <!-- Spine Vertical Line -->
+            <line x1="690" y1="60" x2="690" y2="255" stroke="#94a3b8" stroke-width="3" stroke-dasharray="6,4"/>
+            <text x="730" y="82" fill="#cbd5e1" font-size="10" font-weight="bold">Vertebral Spine</text>
+
+            <!-- Left Scapula Outline -->
+            <path d="M 605 85 L 665 95 L 642 162 L 602 145 Z" fill="#0f172a" stroke="#475569" stroke-width="2"/>
+            <text x="633" y="128" fill="#94a3b8" font-size="10" font-weight="bold" text-anchor="middle">Left Scapula</text>
+
+            <!-- 5th Intercostal Horizontal Line -->
+            <line x1="570" y1="185" x2="710" y2="185" stroke="#f43f5e" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <text x="765" y="189" fill="#fda4af" font-size="10" font-weight="bold" text-anchor="middle">5th ICS Level (V6)</text>
+
+            <!-- V7 Electrode -->
+            <circle cx="585" cy="185" r="11" fill="#dc2626" stroke="#ffffff" stroke-width="2"/>
+            <text x="585" y="189" fill="#ffffff" font-size="10" font-weight="bold" text-anchor="middle">V7</text>
+
+            <!-- V8 Electrode -->
+            <circle cx="635" cy="185" r="11" fill="#eab308" stroke="#ffffff" stroke-width="2"/>
+            <text x="635" y="189" fill="#0f172a" font-size="10" font-weight="bold" text-anchor="middle">V8</text>
+
+            <!-- V9 Electrode -->
+            <circle cx="674" cy="185" r="11" fill="#22c55e" stroke="#ffffff" stroke-width="2"/>
+            <text x="674" y="189" fill="#0f172a" font-size="10" font-weight="bold" text-anchor="middle">V9</text>
+
+            <!-- Legend -->
+            <text x="690" y="220" fill="#fca5a5" font-size="11" font-weight="bold" text-anchor="middle">• V7: Left Posterior Axillary Line (5th ICS)</text>
+            <text x="690" y="238" fill="#fde047" font-size="11" font-weight="bold" text-anchor="middle">• V8: Left Mid-Scapular Line / Tip of Scapula (5th ICS)</text>
+            <text x="690" y="256" fill="#86efac" font-size="11" font-weight="bold" text-anchor="middle">• V9: Left Paraspinal Border next to Spine (5th ICS)</text>
+          </svg>
+        </div>
+
+        <div class="table-wrap">
+          <table class="clinical-table">
+            <thead>
+              <tr>
+                <th>اللوحة الكهربائية الحادة بالاستقبال</th>
+                <th>الكارثة البيولوجية المتنكرة نسيجياً</th>
+                <th>الخط الأحمر والفخ المحيط بقلمك</th>
+                <th>المسار الطبي القانوني الحامي للترخيص (<span class="en-term">Action</span>)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="en-term">ST-Depression in V1, V2, V3</span><br>(مع موجة R عالية متناسقة)</td>
+                <td>انسداد كلي 100% في الشريان التاجي الخلفي صانعاً احتشاء الجدار الخلفي.</td>
+                <td>فخ الـ <span class="en-term">Posterior STEMI</span> المخادع وتفويت فرصة الإنقاذ بالقسطرة.</td>
+                <td>رسم خيوط الـ <span class="en-term">V7, V8, V9</span> فوراً في ظهر العيان وحجزه كحالة STEMI صريحة.</td>
+              </tr>
+              <tr>
+                <td><span class="en-term">Wide Complex Tachycardia</span><br>(<span class="en-term">QRS &gt; 3 small boxes / &gt; 0.12s</span>)</td>
+                <td>تسارع بطيني جائر (<span class="en-term">Ventricular Tachycardia — VT</span>) في &gt; 80% من الحالات.</td>
+                <td>فخ حقن الـ <span class="generic-pill">Verapamil / Isoptin</span> الوريدي الكارثي المفجر للـ <span class="en-term">VF</span> والموت.</td>
+                <td>الحظر المطلق للـ <span class="en-term">CCBs</span>؛ واستعمال <span class="generic-pill">Amiodarone</span> لو مستقر أو الصعق بالـ <span class="en-term">SYNC</span> لو انهار.</td>
+              </tr>
+              <tr>
+                <td><span class="en-term">Long QT Interval</span><br>(<span class="en-term">QTc &gt; 500 ms</span> بالشاشة)</td>
+                <td>عدم استقرار غشائي حاد في طور إعادة الاستقطاب لقنوات البوتاسيوم.</td>
+                <td>فخ حقن الأدوية التي تطيل الـ QT تفجيراً لكابوس الـ <span class="en-term">Torsades de Pointes</span> القاتل.</td>
+                <td>الإيقاف الفوري لكافة الأدوية المطيلة للـ QT، وحقن <span class="generic-pill">Magnesium Sulfate 2g IV</span>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- ========================================================================
+         TAB 2: 6 LIVE INTERACTIVE ECG & EMERGENCY CARDIOLOGY CALCULATORS
+         ======================================================================== -->
+    <section id="tab-calculators" class="tab-panel">
+      <div class="calc-grid">
+
+        <!-- CALCULATOR 1: ECG GRID RATE (300 vs 6s RULE), INTERVALS & BAZETT QTc -->
+        <div class="calc-card">
+          <div class="calc-title">
+            <span>📏 1. حاسبة سرعة النبض (قاعدة 300 ضد 6 ثوانٍ) ومعادلة <span class="en-term">Bazett QTc</span></span>
+            <span class="micro-badge">Sections 3 &amp; 7</span>
+          </div>
+          <p style="font-size:0.83rem; color:var(--text-secondary);">
+            تحسب معدل ضربات القلب في النظم المنتظم (<span class="en-term">300 / 1500 Rule</span>) وغير المنتظم (<span class="en-term">6-Second AFib Rule</span>)، وتقيس الـ <span class="en-term">PR, QRS</span>، والـ <span class="en-term">QTc</span> لنفي خطر الـ <span class="en-term">Torsades</span>.
+          </p>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>انتظام المسافات بين موجات الـ R</label>
+              <select id="ecgRhythmType" onchange="calcEcgGridMath()">
+                <option value="regular" selected>نظم منتظم (Regular Rhythm — 300 / 1500 Rule)</option>
+                <option value="irregular">نظم غير منتظم فوضوي (AFib — 6-Second 30-Box Rule)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label id="rrInputLabel">المسافة R-R بالمربعات الصغيرة (<span class="en-term">Small Boxes</span>)</label>
+              <input type="number" id="ecgRrBoxes" value="18" min="3" max="100" step="1" oninput="calcEcgGridMath()" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>مسافة الـ PR بالمربعات الصغيرة (<span class="en-term">3–5 normal</span>)</label>
+              <input type="number" id="ecgPrBoxes" value="4" min="1" max="15" step="0.5" oninput="calcEcgGridMath()" />
+            </div>
+            <div class="form-group">
+              <label>عرض الـ QRS بالمربعات الصغيرة (<span class="en-term">&lt; 3 normal</span>)</label>
+              <input type="number" id="ecgQrsBoxes" value="2.2" min="1" max="10" step="0.2" oninput="calcEcgGridMath()" />
+            </div>
+            <div class="form-group">
+              <label>مسافة الـ QT بالمربعات الصغيرة</label>
+              <input type="number" id="ecgQtBoxes" value="9.5" min="4" max="20" step="0.5" oninput="calcEcgGridMath()" />
+            </div>
+          </div>
+
+          <div class="calc-result" id="ecgGridMathResult"></div>
+        </div>
+
+        <!-- CALCULATOR 2: CARDIAC AXIS GEOMETRY (LEAD I & aVF) DECODER -->
+        <div class="calc-card">
+          <div class="calc-title">
+            <span>🧭 2. محرك تحديد المحور الكهربائي للقلب (<span class="en-term">Lead I &amp; aVF Axis Decoder</span>)</span>
+            <span class="micro-badge">Section 3 Geometry</span>
+          </div>
+          <p style="font-size:0.83rem; color:var(--text-secondary);">
+            حدد اتجاه محصلة مركب الـ <span class="en-term">QRS</span> في الخيط الأول (<span class="en-term">Lead I</span>) وخيط الـ (<span class="en-term">Lead aVF</span>) لتحديد المتجه الكهربائي والأسباب الباثولوجية فوراً.
+          </p>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>محصلة الـ QRS في <span class="en-term">Lead I</span></label>
+              <select id="axisLeadI" onchange="calcCardiacAxis()">
+                <option value="pos" selected>موجب للأعلى (+ Positive Thumb Up)</option>
+                <option value="neg">سالب للأسفل (- Negative Thumb Down)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>محصلة الـ QRS في <span class="en-term">Lead aVF</span></label>
+              <select id="axisLeadAvf" onchange="calcCardiacAxis()">
+                <option value="pos" selected>موجب للأعلى (+ Positive Thumb Up)</option>
+                <option value="neg">سالب للأسفل (- Negative Thumb Down)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>محصلة الـ QRS في <span class="en-term">Lead II</span> (للحسم الدقيق)</label>
+              <select id="axisLeadII" onchange="calcCardiacAxis()">
+                <option value="pos" selected>موجب للأعلى (+ Positive)</option>
+                <option value="neg">سالب للأسفل (- Negative &lt; -30°)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="calc-result" id="axisDecoderResult"></div>
+        </div>
+
+        <!-- CALCULATOR 3: 12-LEAD CORONARY TERRITORY, RV MI & POSTERIOR MI LOCATOR -->
+        <div class="calc-card">
+          <div class="calc-title">
+            <span>🫀 3. محدد الشريان التاجي، جلطة البطين الأيمن، والجلطة الخلفية (<span class="en-term">12-Lead Locator</span>)</span>
+            <span class="micro-badge">Sections 1, 4, 7</span>
+          </div>
+          <p style="font-size:0.83rem; color:var(--text-secondary);">
+            اختر نمط تغيرات الـ ST/T على ورقة رسم القلب ليكشف لك الجدار المصاب، الشريان المسدود، التغيرات المقلوبة، وتحذيرات الأدوية.
+          </p>
+
+          <div class="form-group">
+            <label>اختر اللوحة الكهربائية المرصودة برسم القلب</label>
+            <select id="coronaryPatternSelect" onchange="calcCoronaryLocator()">
+              <option value="ant_stemi" selected>1. صعود ST في V1–V4 مع هبوط مقلوب في II, III, aVF (Anterior/Septal STEMI)</option>
+              <option value="de_winter">2. هبوط J-point (1-3mm) + موجات T شاهقة متناظرة في V1–V6 (De Winter's Sign)</option>
+              <option value="inf_rv">3. صعود ST في II, III, aVF (حيث Lead III &gt; Lead II) + هبوط في I, aVL</option>
+              <option value="post_mi">4. هبوط ST أفقي في V1–V3 + موجة R طويلة عريضة + T موجبة قائمة</option>
+              <option value="lat_stemi">5. صعود ST في I, aVL, V5, V6 مع هبوط مقلوب في II, III, aVF</option>
+              <option value="pericarditis">6. صعود ST مقعر كالفنجان في كل الخيوط + هبوط PR-segment (وصعود PR في aVR)</option>
+              <option value="pe_s1q3t3">7. تسرع نبض جيبي + S عميقة في I + موجة Q وانقلاب T في III (S1Q3T3)</option>
+            </select>
+          </div>
+
+          <div class="calc-result" id="coronaryLocatorResult"></div>
+        </div>
+
+        <!-- CALCULATOR 4: 0/3-HOUR HIGH-SENSITIVITY TROPONIN (hs-cTn) DELTA CALCULATOR -->
+        <div class="calc-card">
+          <div class="calc-title">
+            <span>🧪 4. حاسبة ديناميكية التروپونين المتتابع (<span class="en-term">0/3-Hr hs-cTn Delta Audit</span>)</span>
+            <span class="micro-badge">Section 4 Biomarker</span>
+          </div>
+          <p style="font-size:0.83rem; color:var(--text-secondary);">
+            تحسب الفارق المطلق والنسبي (<span class="en-term">Absolute &amp; % Delta Change</span>) بين عينة الدخول وعينة الـ 3 ساعات للتفريق بين الـ <span class="en-term">Acute NSTEMI</span> والارتفاع الكلوي المزمن.
+          </p>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>عينة الدخول (<span class="en-term">0-Hour hs-cTn ng/L</span>)</label>
+              <input type="number" id="trop0Hr" value="12" min="0" step="1" oninput="calcTroponinDelta()" />
+            </div>
+            <div class="form-group">
+              <label>عينة الإعادة (<span class="en-term">3-Hour hs-cTn ng/L</span>)</label>
+              <input type="number" id="trop3Hr" value="48" min="0" step="1" oninput="calcTroponinDelta()" />
+            </div>
+            <div class="form-group">
+              <label>الحد الأعلى الطبيعي للمعمل (<span class="en-term">99th URL ng/L</span>)</label>
+              <input type="number" id="tropUrl" value="14" min="5" step="1" oninput="calcTroponinDelta()" />
+            </div>
+          </div>
+
+          <div class="calc-result" id="tropDeltaResult"></div>
+        </div>
+
+        <!-- CALCULATOR 5: REPERFUSION WINDOW & STREPTOKINASE SAFETY CHECKLIST -->
+        <div class="calc-card">
+          <div class="calc-title">
+            <span>⏱️ 5. حوكمة القسطرة ضد مذيب الجلطة وفحص موانع <span class="en-term">Streptokinase</span></span>
+            <span class="micro-badge">Section 5 ACS</span>
+          </div>
+          <p style="font-size:0.83rem; color:var(--text-secondary);">
+            تحدد مسار فتح الشريان (<span class="en-term">Primary PCI &lt; 90m / Transfer &lt; 120m vs Fibrinolysis &lt; 30m</span>) وتفحص الموانع المطلقة لمنع النزيف الدماغي القاتل.
+          </p>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>الزمن المتوقع للوصول وفتح الشريان بالقسطرة (<span class="en-term">Mins</span>)</label>
+              <input type="number" id="pciTransferMins" value="150" min="20" max="600" step="10" oninput="calcReperfusionGate()" />
+            </div>
+            <div class="form-group">
+              <label>هل يوجد أي مانع مطلق للـ Streptokinase؟</label>
+              <select id="skContraSelect" onchange="calcReperfusionGate()">
+                <option value="none" selected>لا يوجد أي مانع مطلق (تم الفحص والنفي بالمسطرة)</option>
+                <option value="ich">تاريخ نزيف مخ سابق في أي وقت (Prior ICH)</option>
+                <option value="stroke3m">جلطة مخ إسكيمية أو خبطة رأس خلال آخر 3 أشهر</option>
+                <option value="dissection">اشتباه تسلخ الأورطي أو التهاب غشاء القلب (Pericarditis)</option>
+                <option value="bleed">نزيف داخلي نشط أو ورم/تشوه وعائي بالمخ</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="calc-result" id="reperfusionGateResult"></div>
+        </div>
+
+        <!-- CALCULATOR 6: ACLS SHOCK MODE, WCT GUARD & 5-POINT MEDICO-LEGAL BUILDER -->
+        <div class="calc-card">
+          <div class="calc-title">
+            <span>⚡ 6. محرك قرار الصعق (<span class="en-term">SYNC vs DEFIB</span>) ومولّد التوثيق القانوني</span>
+            <span class="micro-badge">Sections 6 &amp; 7</span>
+          </div>
+          <p style="font-size:0.83rem; color:var(--text-secondary);">
+            يحدد وضع جهاز الصعق والدواء الآمن حسب النبض والـ QRS، ويولّد صيغة التوثيق الدفاعي الخماسي الجاهزة للنسخ.
+          </p>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>سيناريو الاضطراب الكهربائي أو الخروج</label>
+              <select id="aclsScenarioSelect" onchange="calcAclsAndLegal()">
+                <option value="unstable_vt" selected>1. Unstable Monomorphic VT with Pulse (نبض محسوس + ضغط منهار)</option>
+                <option value="pulseless_vf">2. Ventricular Fibrillation / Pulseless VT (توقف قلب بدون نبض)</option>
+                <option value="stable_wct">3. Stable Wide Complex Tachycardia (QRS &gt; 0.12s، ضغط مستقر)</option>
+                <option value="stable_svt">4. Stable Regular Narrow SVT (HR 185 bpm، ضغط مستقر)</option>
+                <option value="hyperk">5. Hyperkalemia with Sine-Wave / Wide QRS (بوتاسيوم &gt; 6.5)</option>
+                <option value="legal_discharge">6. توثيق خروج آمن لمريض ألم صدر بعد 3 رسومات و 0/3h Troponin سلبي</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="calc-result" id="aclsLegalResult" style="white-space:pre-line; font-size:0.86rem;"></div>
+          <button type="button" class="btn-action" onclick="copyAclsLegalNote()">📋 نسخ البروتوكول / التوثيق القانوني</button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         TAB 3: 100% PURE ENGLISH STEPWISE CLINICAL TREATMENT ALGORITHMS
+         ======================================================================== -->
+    <section id="tab-algorithms" class="tab-panel">
+      <div class="micro-card">
+        <div class="micro-header">
+          <span class="micro-badge">100% Pure English Stepwise Clinical Algorithms</span>
+          <h2 class="micro-title">🧭 Stepwise Clinical Treatment Algorithms (KEEP / ADD-ON / SWITCH / STOP)</h2>
+        </div>
+
+        <!-- ALGORITHM 1: ACUTE STEMI / DE WINTER'S SIGN / POSTERIOR STEMI -->
+        <h3 class="sub-heading">Algorithm 1: Acute STEMI, De Winter's LAD Occlusion &amp; Posterior STEMI Reperfusion Pathway</h3>
+        <div class="en-pane">
+          <div class="step-line-card">
+            <h4>STEP 1 (Hyper-Acute Triage Within &lt; 10 Minutes &amp; Immediate Antiplatelet/Antithrombotic Loading)</h4>
+            <div class="step-status-banner">
+              <strong>🧭 Status of Previous Regimen &amp; Action Plan:</strong><br>
+              • <span class="act-stop">STOP / BAN</span> All <span class="generic-pill">NSAIDs</span> (increase mortality &amp; myocardial rupture risk) and <span class="act-stop">HOLD NITRATES</span> if <span class="en-term">Inferior STEMI has Lead III ST↑ &gt; Lead II ST↑ or V4R ST↑ (Right Ventricular Infarction)</span> or <span class="en-term">SBP &lt; 90 mmHg</span>.<br>
+              • <span class="act-switch">START IMMEDIATE CHEWED LOADING</span> <span class="generic-pill">Aspirin</span> (<span class="brand-crown">👑 Aspocid 75 mg</span> or <span class="trade-pill">Jusprin 81 mg</span>) <strong>4 tablets (300–325 mg) CHEWED thoroughly under teeth immediately</strong>.<br>
+              • <span class="act-addon">ADD-ON P2Y12 INHIBITOR</span> <span class="generic-pill">Ticagrelor</span> (<span class="brand-crown">👑 Brilinta 90 mg</span>) <strong>180 mg (2 tablets PO stat)</strong> for Primary PCI pathway OR <span class="generic-pill">Clopidogrel</span> (<span class="brand-crown">👑 Plavix 75 mg</span>) <strong>600 mg (8 tablets) for Primary PCI / 300 mg (4 tablets) for Fibrinolysis</strong>.<br>
+              • <span class="act-addon">ADD-ON ANTICOAGULATION</span> <span class="generic-pill">Unfractionated Heparin (UFH)</span> <strong>60 IU/kg IV bolus (Max 4,000 IU)</strong> OR <span class="generic-pill">Enoxaparin</span> (<span class="brand-crown">👑 Clexane</span>).
+            </div>
+            <div class="ar-counsel-box">
+              <strong>🗣️ تعليمات المريض بالعربي:</strong> "اقرقش الـ 4 أقراص أسبرين تحت سنانك كويس جداً ومتبلعهمش بالمية علشان يمتصوا فوراً من تحت اللسان في 5 دقائق ويمنعوا كبر الجلطة."
+            </div>
+          </div>
+
+          <div class="step-line-card line-2">
+            <h4>STEP 2 (Reperfusion Decision Gate: Primary PCI [&le; 90–120 Min] vs Fibrinolytic Therapy [&le; 30 Min])</h4>
+            <div class="step-status-banner">
+              <strong>🧭 Status of Previous Regimen &amp; Action Plan:</strong><br>
+              • <span class="act-keep">KEEP</span> Continuous 12-lead telemetry + defibrillator pads on standby + Dual Antiplatelet &amp; Heparin coverage.<br>
+              • <span class="act-switch">PATHWAY A (Primary PCI Capable or Transfer &le; 120 Min)</span> Transfer directly to Cath-Lab for urgent coronary angiography and stenting (<span class="en-term">Door-to-Balloon &lt; 90 min</span>; includes <span class="en-term">De Winter's Sign V1–V6</span> and <span class="en-term">Posterior STEMI V7–V9 &ge; 0.5 mm</span>).<br>
+              • <span class="act-switch">PATHWAY B (PCI Transfer Delay &gt; 120 Min &amp; ZERO Contraindications)</span> Administer <span class="generic-pill">Streptokinase</span> (<span class="trade-pill">Sedonase 1.5 Million IU</span>) <strong>1.5 Million Units IV diluted in 100 mL NS infused over 30–60 minutes</strong> (OR fibrin-specific <span class="generic-pill">Alteplase — Actilyse</span>) strictly after documenting absence of prior ICH, recent stroke (&lt;3m), active bleeding, aortic dissection, or pericarditis.
+            </div>
+            <div class="ar-counsel-box">
+              <strong>🗣️ تعليمات المريض والعائلة بالعربي:</strong> "الشريان التاجي محتاج يتفتح فوراً بالقسطرة القلبية؛ ولو المستشفى بعيدة أكتر من ساعتين بنتأكد الأول إن مفيش أي تاريخ نزيف مخ أو جلطة قديمة قبل إعطاء مذيب الجلطة الوريدي."
+            </div>
+          </div>
+        </div>
+
+        <!-- ALGORITHM 2: TACHYARRHYTHMIAS (SVT, WCT, & PULSELESS VF/VT) -->
+        <h3 class="sub-heading" style="margin-top:1.4rem;">Algorithm 2: Emergency Tachyarrhythmia &amp; ACLS Shock Governance</h3>
+        <div class="en-pane">
+          <div class="step-line-card">
+            <h4>STEP 1 (Hemodynamic Stability &amp; QRS Width Triage — Narrow [&lt; 0.12s] vs Wide [&ge; 0.12s])</h4>
+            <div class="step-status-banner">
+              <strong>🧭 Status of Previous Regimen &amp; Action Plan:</strong><br>
+              • <span class="act-stop">ABSOLUTE BAN IN WIDE COMPLEX TACHYCARDIA (WCT)</span> Never administer intravenous <span class="generic-pill">Verapamil</span> (<span class="trade-pill">Isoptin</span>) or <span class="generic-pill">Diltiazem</span> in any Wide Complex Tachycardia (&gt;80% are true <span class="en-term">Ventricular Tachycardia</span>; CCBs precipitate immediate hypotension and fatal <span class="en-term">Ventricular Fibrillation</span>).<br>
+              • <span class="act-switch">IF STABLE REGULAR NARROW SVT</span> Perform vagal maneuvers (modified Valsalva); if persistent, inject <span class="generic-pill">Adenosine</span> <strong>6 mg IV rapid bolus via large antecubital vein followed instantaneously by 20 mL Normal Saline flush using a two-way stopcock</strong> (escalate to <strong>12 mg IV rapid flush</strong> if needed).<br>
+              • <span class="act-switch">IF STABLE MONOMORPHIC WIDE COMPLEX TACHYCARDIA (VT)</span> Infuse <span class="generic-pill">Amiodarone</span> (<span class="brand-crown">👑 Cordarone 150 mg Amp</span>) <strong>150 mg IV diluted in 100 mL D5W slowly over 10 minutes</strong>, followed by 1 mg/min IV maintenance for 6 hours.
+            </div>
+            <div class="ar-counsel-box">
+              <strong>🗣️ تعليمات الطاقم والمريض بالعربي:</strong> "في تسارع القلب الضيق المستقر (SVT) بنحقن الأدينوسين في وريد كبير عند الكوع وندفعه في نفس اللحظة بـ 20 سم محلول ملح؛ وفي التسارع العريض (WCT) ممنوع تماماً حقن الـ Isoptin وبنستخدم الكوردارون ببطء على 10 دقائق."
+            </div>
+          </div>
+
+          <div class="step-line-card line-2">
+            <h4>STEP 2 (Unstable Tachyarrhythmia WITH Pulse vs Pulseless Cardiac Arrest VF/pVT)</h4>
+            <div class="step-status-banner">
+              <strong>🧭 Status of Previous Regimen &amp; Action Plan:</strong><br>
+              • <span class="act-switch">IF UNSTABLE WITH PULSE (Hypotension, Shock, Ischemic Chest Pain, Acute Pulmonary Edema)</span> Press the <strong><span class="en-term">SYNC BUTTON</span></strong> on the defibrillator, visually verify glowing <span class="en-term">R-Wave Synchronization Markers</span> on the monitor (to prevent <span class="en-term">R-on-T VF</span>), sedate if conscious, and deliver <strong>Synchronized Cardioversion (100J for Monomorphic VT, 50–100J for SVT/Flutter, 120–200J Biphasic for AFib)</strong>.<br>
+              • <span class="act-switch">IF PULSELESS (VF or Pulseless VT)</span> Deliver immediate <strong>Unsynchronized Defibrillation (200J Biphasic)</strong> + high-quality CPR + <span class="generic-pill">Epinephrine 1 mg IV q3–5m</span> + <span class="act-addon">ADD-ON</span> <span class="generic-pill">Amiodarone</span> (<span class="brand-crown">👑 Cordarone</span>) <strong>300 mg IV Push after 3rd shock</strong> (and 150 mg IV Push after 5th shock).
+            </div>
+            <div class="ar-counsel-box">
+              <strong>🗣️ قاعدة الأمان الذهبية بالعربي:</strong> "لو العيان عنده نبض وضغطه واقع: لازم تدوس زر الـ SYNC وتتأكد من النقط المنورة فوق الـ R-wave قبل الصعق! لو العيان قاطع نبض (VF / Pulseless VT): صعق غير متزامن Defibrillation 200J فوراً."
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         TAB 4: EGYPTIAN MARKET EMERGENCY CARDIOLOGY FORMULARY & ORDER BUILDER
+         ======================================================================== -->
+    <section id="tab-formulary" class="tab-panel">
+      <div class="micro-card">
+        <div class="micro-header">
+          <span class="micro-badge">Egyptian Market Cardiology &amp; ACLS Formulary</span>
+          <h2 class="micro-title">💊 دليل أدوية طوارئ القلب والإنعاش بالسوق المصري</h2>
+        </div>
+
+        <div class="table-wrap">
+          <table class="clinical-table">
+            <thead>
+              <tr>
+                <th>الفئة العلاجية</th>
+                <th>الاسم العلمي (<span class="en-term">Purple Generic</span>)</th>
+                <th>الاسم التجاري بالسوق المصري (<span class="en-term">Green Trade + 👑 #1</span>)</th>
+                <th>الجرعة الهجومية / بروتوكول الطوارئ</th>
+                <th>التحذير الإكلينيكي القاتل (<span class="en-term">Black-Box Guard</span>)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>مضاد صفيحات أول (COX-1)</strong></td>
+                <td><span class="generic-pill">Aspirin (Acetylsalicylic Acid)</span></td>
+                <td><span class="brand-crown">👑 Aspocid 75 mg</span> <span class="trade-pill">Jusprin 81 mg</span> <span class="trade-pill">Ezacard 75 mg</span></td>
+                <td>4 أقراص (300–325 مجم) <strong>مَضغاً تحت الأسنان فوراً</strong>.</td>
+                <td>لا يُبلع بالماء كاملاً في الطوارئ حتى لا يتأخر امتصاصه 45 دقيقة.</td>
+              </tr>
+              <tr>
+                <td><strong>مضاد صفيحات ثانٍ (P2Y12)</strong></td>
+                <td><span class="generic-pill">Ticagrelor</span> / <span class="generic-pill">Clopidogrel</span></td>
+                <td><span class="brand-crown">👑 Brilinta 90 mg</span> <span class="brand-crown">👑 Plavix 75 mg</span> <span class="trade-pill">Clopex 75 mg</span></td>
+                <td>Brilinta قرصين (180 مجم)؛ أو Plavix 4–8 أقراص (300–600 مجم).</td>
+                <td>يُمنع في حال وجود نزيف نشط أو اشتباه تسلخ الأورطي.</td>
+              </tr>
+              <tr>
+                <td><strong>مذيب الجلطة الوريدي</strong></td>
+                <td><span class="generic-pill">Streptokinase</span> / <span class="generic-pill">Alteplase (tPA)</span></td>
+                <td><span class="brand-crown">👑 Sedonase 1.5M IU</span> <span class="trade-pill">Streptase</span> <span class="brand-crown">👑 Actilyse 50 mg</span></td>
+                <td>1.5 مليون وحدة وريدياً على مدار 30–60 دقيقة (<span class="en-term">Door-to-Needle &lt; 30m</span>).</td>
+                <td><strong>يُحظر مطلقاً</strong> في <span class="en-term">Prior ICH, Recent Stroke, Pericarditis, or Aortic Dissection</span>.</td>
+              </tr>
+              <tr>
+                <td><strong>موسع تاجي وتقليل الحمل القبلي</strong></td>
+                <td><span class="generic-pill">Nitroglycerin / ISDN</span></td>
+                <td><span class="brand-crown">👑 Dinitra 5 mg SL</span> <span class="trade-pill">Nitromak</span> <span class="trade-pill">Tridil IV</span></td>
+                <td>قرص تحت اللسان كل 5 دقائق بحد أقصى 3 جرعات.</td>
+                <td><strong>ممنوع قطعياً</strong> في جلطة البطين الأيمن (<span class="en-term">Lead III &gt; II / V4R</span>) أو لو <span class="en-term">SBP &lt; 90</span>.</td>
+              </tr>
+              <tr>
+                <td><strong>منظم كهرباء الفئة الثالثة</strong></td>
+                <td><span class="generic-pill">Amiodarone HCl</span></td>
+                <td><span class="brand-crown">👑 Cordarone 150 mg/3mL Amp</span> <span class="trade-pill">Amiorone</span></td>
+                <td>في توقف القلب (VF/pVT): 300 مجم دفع وريدي؛ وفي المريض الواعي: 150 مجم على 10 دقائق.</td>
+                <td>الحقن السريع في المريض الواعي يفجر هبوط ضغط حاد؛ يراقب الـ <span class="en-term">QTc</span>.</td>
+              </tr>
+              <tr>
+                <td><strong>كاسر حلقة الـ SVT</strong></td>
+                <td><span class="generic-pill">Adenosine</span></td>
+                <td><span class="brand-crown">👑 Adenocor 6 mg/2mL Amp</span></td>
+                <td>6 مجم دفع وريدي صاروخي متبوعاً فوراً بـ 20 مل محلول ملح عبر <span class="en-term">Two-Way Stopcock</span>.</td>
+                <td>نصف عمره &lt; 10 ثوانٍ (يموت لو حُقن ببطء)؛ يُمنع في الربو النشط والـ <span class="en-term">AFib + WPW</span>.</td>
+              </tr>
+              <tr>
+                <td><strong>علاج التباطؤ العرضي</strong></td>
+                <td><span class="generic-pill">Atropine Sulfate</span></td>
+                <td><span class="brand-crown">👑 Atropine 1 mg Amp</span></td>
+                <td>1 مجم دفع وريدي كل 3–5 دقائق (أقصى حد 3 مجم).</td>
+                <td>جرعة أقل من 0.5 مجم تسبب تباطؤاً عكسياً خطيراً (<span class="en-term">Paradoxical Bradycardia</span>).</td>
+              </tr>
+              <tr>
+                <td><strong>درع غشاء القلب في Hyperkalemia</strong></td>
+                <td><span class="generic-pill">Calcium Gluconate 10%</span></td>
+                <td><span class="brand-crown">👑 Calcium Gluconate 10% (10 mL Amp)</span></td>
+                <td>أمبول 10 مل وريدياً ببطء على 5–10 دقائق، يليه 10 وحدات <span class="brand-crown">👑 Actrapid</span> + 50 مل جلوكوز 25%.</td>
+                <td>يثبت غشاء القلب كهربائياً خلال دقيقتين ولكنه لا يخفض رقم البوتاسيوم بدون الإنسولين.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         TAB 5: INTERACTIVE VISUAL ECG STRIP GALLERY & LIVE OSCILLOSCOPE SIMULATOR
+         ======================================================================== -->
+    <section id="tab-atlas" class="tab-panel">
+      <div class="micro-card">
+        <div class="micro-header">
+          <span class="micro-badge">Interactive Live ECG Oscilloscope &amp; Visual Strip Atlas</span>
+          <h2 class="micro-title">🔬 محاكي شاشة رسم القلب الحي وأطلس الشرائط التوضيحية (10 أنماط قياسية وحرجة)</h2>
+        </div>
+
+        <!-- LIVE INTERACTIVE WAVEFORM SIMULATOR -->
+        <div class="calc-card" style="background:#090d16; color:#f8fafc; border-color:#334155; margin-bottom:1.4rem;">
+          <div class="calc-title" style="color:#38bdf8;">
+            <span>🖥️ محاكي شرائط الـ ECG التفاعلي (<span class="en-term">Interactive 10-Pattern ECG Strip Explorer</span>)</span>
+            <span class="micro-badge">25 mm/s Millimeter Grid</span>
+          </div>
+
+          <div class="preset-row">
+            <button type="button" class="preset-chip" onclick="renderLiveOscilloscope('nsr')">1. Normal Sinus Rhythm</button>
+            <button type="button" class="preset-chip" onclick="renderLiveOscilloscope('hyperacute')">2. Hyperacute T-Waves</button>
+            <button type="button" class="preset-chip" onclick="renderLiveOscilloscope('dewinter')">3. De Winter's LAD Sign</button>
+            <button type="button" class="preset-chip" onclick="renderLiveOscilloscope('stemi')">4. Convex Tombstone STEMI</button>
+            <button type="button" class="preset-chip" onclick="renderLiveOscilloscope('pericarditis')">5. Acute Pericarditis (Concave + PR↓)</button>
+            <button type="button" class="preset-chip" onclick="renderLiveOscilloscope('brugada')">6. Brugada Type 1 (V1–V2 Coved)</button>
+            <button type="button" class="preset-chip" onclick="renderLiveOscilloscope('arvd')">7. ARVD Epsilon Wave (V1–V3)</button>
+            <button type="button" class="preset-chip" onclick="renderLiveOscilloscope('afib')">8. Atrial Fibrillation (Irregular)</button>
+            <button type="button" class="preset-chip" onclick="renderLiveOscilloscope('vt')">9. Wide Monomorphic VT (&gt;0.12s)</button>
+            <button type="button" class="preset-chip" onclick="renderLiveOscilloscope('sinewave')">10. Hyperkalemia Sine-Wave</button>
+          </div>
+
+          <div id="liveOscilloscopeMount" style="margin-top:0.5rem;"></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         TAB 6: INTERACTIVE CLINICAL CASE VIGNETTES & ECG QUIZ
+         ======================================================================== -->
+    <section id="tab-quiz" class="tab-panel">
+      <div class="micro-card">
+        <div class="micro-header">
+          <span class="micro-badge">Interactive ECG &amp; Emergency Board Cases</span>
+          <h2 class="micro-title">🧠 بنك الحالات الإكلينيكية واختبار قراءة شرائط رسم القلب</h2>
+        </div>
+
+        <div id="quizContainer"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- SVG ZOOM MODAL -->
+  <div class="svg-modal-backdrop" id="svgModalBackdrop" onclick="closeSvgModal()">
+    <div class="svg-modal-box" onclick="event.stopPropagation()">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem;">
+        <h3 id="svgModalTitle" style="font-size:1.05rem; color:#38bdf8;">شريط / مخطط رسم القلب المكبّر</h3>
+        <button type="button" class="btn-action" onclick="closeSvgModal()">✖ إغلاق</button>
+      </div>
+      <div id="svgModalBody"></div>
+    </div>
+  </div>
+
+  <!-- FLOATING SCROLL-TO-TOP BUTTON -->
+  <button type="button" class="scroll-top-fab" id="scrollTopFab" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+    ⬆️ أعلى الصفحة
+  </button>
+
+  <script>
+    /* ==========================================================================
+       1. THEME & INDEPENDENT DARK MODE CONTROLLER
+       ========================================================================== */
+    function setSpecialtyTheme(themeName) {
+      document.documentElement.setAttribute('data-theme', themeName);
+      document.querySelectorAll('.theme-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-theme-val') === themeName);
+      });
+    }
+
+    function toggleDarkMode() {
+      const currentMode = document.documentElement.getAttribute('data-mode') || 'light';
+      const nextMode = currentMode === 'light' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-mode', nextMode);
+      document.getElementById('darkModeIcon').textContent = nextMode === 'dark' ? '☀️' : '🌙';
+      document.getElementById('darkModeLabel').textContent = nextMode === 'dark' ? 'Light Mode' : 'Dark Mode';
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-panel').forEach(panel => {
+        panel.classList.toggle('active', panel.id === tabId);
+      });
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-tab') === tabId);
+      });
+    }
+
+    function scrollToSection(id) {
+      switchTab('tab-encyclopedia');
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    window.addEventListener('scroll', () => {
+      const fab = document.getElementById('scrollTopFab');
+      if (fab) {
+        fab.classList.toggle('visible', window.scrollY > 320);
+      }
+    });
+
+    function filterEncyclopedia(query) {
+      const q = (query || '').trim().toLowerCase();
+      switchTab('tab-encyclopedia');
+      document.querySelectorAll('.searchable-block').forEach(card => {
+        if (!q) {
+          card.style.display = '';
+        } else {
+          const match = card.innerText.toLowerCase().includes(q);
+          card.style.display = match ? '' : 'none';
+        }
+      });
+    }
+
+    /* ==========================================================================
+       2. CALCULATOR 1: ECG GRID MATH (300 vs 6s RULE), PR, QRS & BAZETT QTc
+       ========================================================================== */
+    function calcEcgGridMath() {
+      const mode = document.getElementById('ecgRhythmType').value;
+      const rrInput = parseFloat(document.getElementById('ecgRrBoxes').value) || 15;
+      const prSmall = parseFloat(document.getElementById('ecgPrBoxes').value) || 4;
+      const qrsSmall = parseFloat(document.getElementById('ecgQrsBoxes').value) || 2.2;
+      const qtSmall = parseFloat(document.getElementById('ecgQtBoxes').value) || 9.5;
+
+      const labelEl = document.getElementById('rrInputLabel');
+      let hr = 75;
+      let hrFormulaText = '';
+
+      if (mode === 'regular') {
+        labelEl.innerHTML = 'المسافة R-R بالمربعات الصغيرة (<span class="en-term">Small Boxes</span>)';
+        hr = 1500 / rrInput;
+        const largeBoxes = (rrInput / 5).toFixed(2);
+        hrFormulaText = `1500 ÷ ${rrInput} مربع صغير (أو 300 ÷ ${largeBoxes} مربع كبير) = <strong>${Math.round(hr)} bpm</strong>`;
+      } else {
+        labelEl.innerHTML = 'عدد مركبات الـ QRS داخل 30 مربعاً كبيراً (<span class="en-term">6 Seconds</span>)';
+        hr = rrInput * 10;
+        hrFormulaText = `${rrInput} مركبات QRS في 6 ثوانٍ × 10 = <strong>${Math.round(hr)} bpm</strong> (الطريقة الوحيدة المعتمدة للـ AFib)`;
+      }
+
+      const rrSec = 60 / Math.max(hr, 20);
+      const prMs = Math.round(prSmall * 40);
+      const qrsMs = Math.round(qrsSmall * 40);
+      const qtMs = Math.round(qtSmall * 40);
+      const qtcMs = Math.round(qtMs / Math.sqrt(rrSec));
+
+      const prStatus = prMs > 200 ? '⚠️ First-Degree AV Block (&gt; 200 ms)' : (prMs < 120 ? '⚠️ Short PR / Pre-excitation (&lt; 120 ms)' : '✅ طبيعي (120–200 ms)');
+      const qrsStatus = qrsMs >= 120 ? '🚨 عريض (Wide QRS &ge; 120 ms — BBB or Ventricular Origin!)' : '✅ ضيق طبيعي (&lt; 120 ms)';
+      let qtcBadge = `<span class="act-keep">SAFE QTc = ${qtcMs} ms (&lt; 450–460 ms)</span>`;
+      if (qtcMs >= 500) {
+        qtcBadge = `<span class="act-stop">CRITICAL LONG QTc = ${qtcMs} ms (&ge; 500 ms • HIGH RISK OF TORSADES DE POINTES!)</span>`;
+      } else if (qtcMs >= 460) {
+        qtcBadge = `<span class="act-switch">BORDERLINE PROLONGED QTc = ${qtcMs} ms (Avoid QT-Prolonging Drugs)</span>`;
+      }
+
+      document.getElementById('ecgGridMathResult').innerHTML = `
+        <div>• <strong>معدل ضربات القلب (<span class="en-term">Heart Rate</span>):</strong> ${hrFormulaText}</div>
+        <div style="margin-top:0.35rem;">• <strong>زمن الـ PR Interval:</strong> <span class="en-term">${prMs} ms (${(prMs/1000).toFixed(2)} s)</span> ➔ ${prStatus}</div>
+        <div style="margin-top:0.35rem;">• <strong>عرض مركب الـ QRS:</strong> <span class="en-term">${qrsMs} ms (${(qrsMs/1000).toFixed(2)} s)</span> ➔ ${qrsStatus}</div>
+        <div style="margin-top:0.45rem;">• <strong>الـ QT المصحح (<span class="en-term">Bazett QTc = QT / √RR</span>):</strong> ${qtcBadge}</div>
+      `;
+    }
+
+    /* ==========================================================================
+       3. CALCULATOR 2: CARDIAC AXIS GEOMETRY DECODER
+       ========================================================================== */
+    function calcCardiacAxis() {
+      const l1 = document.getElementById('axisLeadI').value;
+      const avf = document.getElementById('axisLeadAvf').value;
+      const l2 = document.getElementById('axisLeadII').value;
+
+      let title = '';
+      let causes = '';
+      let badge = '';
+
+      if (l1 === 'pos' && avf === 'pos') {
+        badge = `<span class="act-keep">NORMAL CARDIAC AXIS (0° to +90°) • Both Thumbs UP 👍</span>`;
+        title = 'المتجه الكهربائي للقلب طبيعي ومستقر.';
+        causes = 'لا يوجد انحراف محوري؛ الكهرباء تتجه بشكل طبيعي لأسفل ويسار نحو البطين الأيسر.';
+      } else if (l1 === 'pos' && avf === 'neg') {
+        if (l2 === 'pos') {
+          badge = `<span class="act-keep">PHYSIOLOGICAL NORMAL AXIS (0° to -30°)</span>`;
+          title = 'انحراف أيسر فسيولوجي بسيط (Lead II ما زال موجباً).';
+          causes = 'شائع في الحوامل أو أصحاب الوزن الزائد نتيجة ارتفاع الحجاب الحاجز.';
+        } else {
+          badge = `<span class="act-switch">PATHOLOGICAL LEFT AXIS DEVIATION (LAD: -30° to -90°) • "Left Leaving"</span>`;
+          title = 'انحراف المحور الكهربائي نحو اليسار (Lead I موجب و aVF و II سالبان).';
+          causes = '<strong>الأسباب الباثولوجية:</strong> تضخم البطين الأيسر (<span class="en-term">LVH</span>)، حصار الغصن الأمامي الأيسر (<span class="en-term">LAFB</span>)، أو احتشاء جدار سفلي قديم (<span class="en-term">Inferior MI</span>).';
+        }
+      } else if (l1 === 'neg' && avf === 'pos') {
+        badge = `<span class="act-stop">RIGHT AXIS DEVIATION (RAD: +90° to +180°) • "Right Reaching"</span>`;
+        title = 'انحراف المحور الكهربائي نحو اليمين (Lead I سالب و Lead aVF موجب).';
+        causes = '<strong>الأسباب الحرجة بالطوارئ:</strong> إجهاد البطين الأيمن الحاد بسبب جلطة الشريان الرئوي (<span class="en-term">Acute Pulmonary Embolism — Check S1Q3T3!</span>)، تضخم البطين الأيمن (<span class="en-term">RVH / COPD</span>)، أو حصار الغصن الخلفي الأيسر (<span class="en-term">LPFB</span>).';
+      } else {
+        badge = `<span class="act-stop">EXTREME / NORTHWEST AXIS (-90° to ±180°) • Both Thumbs DOWN</span>`;
+        title = 'انحراف محوري متطرف (الربع الشمالي الغربي).';
+        causes = '<strong>الأسباب الحرجة:</strong> تسارع القلب البطيني (<span class="en-term">Ventricular Tachycardia — VT</span>)، سمية صوديوم/بوتاسيوم شديدة، أو تبديل أقطاب الذراعين بالخطأ (<span class="en-term">Limb Lead Reversal</span>).';
+      }
+
+      document.getElementById('axisDecoderResult').innerHTML = `
+        <div>${badge}</div>
+        <div style="margin-top:0.45rem; font-weight:700;">${title}</div>
+        <div style="margin-top:0.35rem;">${causes}</div>
+      `;
+    }
+
+    /* ==========================================================================
+       4. CALCULATOR 3: 12-LEAD CORONARY TERRITORY & RECIPROCAL LOCATOR
+       ========================================================================== */
+    const CORONARY_MAP = {
+      ant_stemi: {
+        wall: 'Anterior & Septal Wall STEMI (Leads V1, V2, V3, V4)',
+        artery: 'Left Anterior Descending Artery (LAD — "The Widow-Maker")',
+        recip: 'Reciprocal ST-Depression in Inferior Leads (II, III, aVF)',
+        action: '🚨 إعلان STEMI أمامية حادة؛ تحميل 4 أقراص أسبرين مضغاً + Brilinta 180mg (أو Plavix 600mg) + Heparin، وتحويل فوري لكشك القسطرة (< 90 دقيقة).'
+      },
+      de_winter: {
+        wall: "De Winter's T-Wave Pattern in V1–V6 (STEMI-Equivalent!)",
+        artery: 'Acute Total/Subtotal Proximal LAD Occlusion',
+        recip: 'Upsloping J-point ST-depression (1–3 mm) flowing into tall, symmetrical hyperacute T-waves (+ often 1mm ST↑ in aVR)',
+        action: '🚨 خطأ قاتل أن تنتظر ST-elevation! يُعامل فوراً كـ Anterior STEMI صريحة ويُفعّل كشك القسطرة القلبية بالثانية.'
+      },
+      inf_rv: {
+        wall: 'Acute Inferior Wall STEMI (II, III, aVF) + Right Ventricular MI (Lead III ST↑ > Lead II ST↑)',
+        artery: 'Proximal Right Coronary Artery (RCA)',
+        recip: 'Marked Reciprocal ST-Depression in High Lateral Leads (Lead I & Lead aVL)',
+        action: '⛔ حظر مطلق لإعطاء النيتروجلسرين (Nitroglycerin SL/IV ممنوع تماماً لأن البطين الأيمن Preload-dependent وسينهار الضغط للصفر)! اسحب V3R & V4R فوراً وأعطِ محاليل ملح وريدية (IV Normal Saline Bolus) مع فتح الشريان بالقسطرة.'
+      },
+      post_mi: {
+        wall: 'Isolated Posterior Wall STEMI (Hidden Mirror Image in V1–V3)',
+        artery: 'Posterior Descending Artery (PDA — from RCA or LCx)',
+        recip: 'Horizontal ST-depression in V1–V3 + Tall Broad R-wave (R/S > 1) + Upright T-wave (Mirror image of Posterior Q + ST↑)',
+        action: '🚨 اقلب المريض فوراً واسحب الخيوط الخلفية (Posterior Leads V7, V8, V9 تحت لوح الكتف الأيسر عند الـ 5th ICS)؛ وجود ST-Elevation ≥ 0.5 mm يثبت Posterior STEMI ويوجب القسطرة الفورية!'
+      },
+      lat_stemi: {
+        wall: 'High & Low Lateral Wall STEMI (Leads I, aVL, V5, V6)',
+        artery: 'Left Circumflex Artery (LCx) or First Diagonal Branch of LAD',
+        recip: 'Reciprocal ST-Depression in Inferior Leads (II, III, aVF)',
+        action: '🚨 تفعيل بروتوكول الـ STEMI الكامل (Chewed Aspirin 300mg + Ticagrelor 180mg + UFH + Primary PCI).'
+      },
+      pericarditis: {
+        wall: 'Acute Diffuse Pericarditis (Non-Ischemic Mimic!)',
+        artery: 'Pericardial Sac Inflammation (No Coronary Occlusion)',
+        recip: 'Diffuse Concave ("Saddle-Shaped") ST-Elevation across all leads + PR-Segment Depression (with PR-Elevation in aVR); Pain improves leaning forward',
+        action: '⛔ حظر مطلق لحقن Streptokinase أو مضادات التجلط (تسبب Hemopericardium & Fatal Cardiac Tamponade)! العلاج هو Ibuprofen + Colchicine.'
+      },
+      pe_s1q3t3: {
+        wall: 'Acute Right Ventricular Strain from Massive Pulmonary Embolism (S1Q3T3)',
+        artery: 'Pulmonary Artery Thromboembolism (Mimics ACS)',
+        recip: 'Sinus Tachycardia + Deep S in Lead I + Pathologic Q & Inverted T in Lead III (± T inversion in V1–V3 & RAD)',
+        action: '🚨 اطلب فوراً أشعة مقطعية بالصبغة على الشريان الرئوي (CTPA) وابدأ التسييل العلاجي (Heparin / Clexane).'
+      }
+    };
+
+    function calcCoronaryLocator() {
+      const key = document.getElementById('coronaryPatternSelect').value;
+      const item = CORONARY_MAP[key];
+      document.getElementById('coronaryLocatorResult').innerHTML = `
+        <div>• <strong>التشخيص الجداري:</strong> <span class="en-term">${item.wall}</span></div>
+        <div style="margin-top:0.35rem;">• <strong>الشريان المسؤول:</strong> <span class="generic-pill">${item.artery}</span></div>
+        <div style="margin-top:0.35rem;">• <strong>البصمة والتغيرات المرآتية (<span class="en-term">Reciprocals</span>):</strong> ${item.recip}</div>
+        <div style="margin-top:0.5rem; font-weight:700; color:var(--primary);">${item.action}</div>
+      `;
+    }
+
+    /* ==========================================================================
+       5. CALCULATOR 4: 0/3-HOUR hs-cTn DELTA CALCULATOR
+       ========================================================================== */
+    function calcTroponinDelta() {
+      const t0 = parseFloat(document.getElementById('trop0Hr').value) || 0;
+      const t3 = parseFloat(document.getElementById('trop3Hr').value) || 0;
+      const url = parseFloat(document.getElementById('tropUrl').value) || 14;
+
+      const absDelta = Math.abs(t3 - t0);
+      const pctDelta = t0 > 0 ? ((absDelta / t0) * 100).toFixed(1) : '100+';
+
+      let html = '';
+      if ((t3 > url && absDelta >= 7) || (t0 > url && absDelta >= 0.2 * t0 && absDelta >= 5)) {
+        html = `
+          <span class="act-stop">POSITIVE DYNAMIC DELTA • ACUTE MYOCARDIAL INJURY / NSTEMI!</span>
+          <div style="margin-top:0.45rem;">• <strong>الفارق المطلق (<span class="en-term">Absolute Delta</span>):</strong> <span class="en-term">+${absDelta.toFixed(1)} ng/L (${pctDelta}%)</span></div>
+          <div style="margin-top:0.35rem; color:var(--danger-text); font-weight:700;">
+            🚨 <strong>القرار الإكلينيكي:</strong> صعود حركي نشط في منحنى التروپونين يثبت موت خلايا عضلة القلب الحاد (<span class="en-term">Acute NSTEMI</span>). يُحظر صرف المريض؛ يتم حجزه فوراً في عناية القلب (<span class="en-term">CCU Admission</span>) والبدء ببروتوكول الـ <span class="en-term">DAPT + Anticoagulation</span>.
+          </div>`;
+      } else if (t0 > url && absDelta < 5) {
+        html = `
+          <span class="act-switch">CHRONIC STABLE ELEVATION (FLAT DELTA = ${absDelta.toFixed(1)} ng/L)</span>
+          <div style="margin-top:0.45rem;">• الرقم أعلى من الحد الطبيعي ولكنه ثابت دون قفزة ديناميكية (شائع في الفشل الكلوي المزمن <span class="en-term">CKD</span> أو قصور القلب المزمن). يُقيّم سريرياً مع رسومات القلب المتتابعة.</div>`;
+      } else {
+        html = `
+          <span class="act-keep">NEGATIVE 0/3-HOUR SERIAL TROPONIN (Delta = ${absDelta.toFixed(1)} ng/L)</span>
+          <div style="margin-top:0.45rem; color:var(--success-text); font-weight:700;">
+            ✅ القراءتان تحت الحد الأعلى الطبيعي (<span class="en-term">&le; ${url} ng/L</span>) والفارق الحركي سلبي. إذا كانت الـ 3 رسومات قلب المتتابعة سليمة والألم اختفى والـ QTc طبيعي، يمكن التوثيق والخروج الآمن.
+          </div>`;
+      }
+      document.getElementById('tropDeltaResult').innerHTML = html;
+    }
+
+    /* ==========================================================================
+       6. CALCULATOR 5: REPERFUSION WINDOW & STREPTOKINASE CHECKLIST
+       ========================================================================== */
+    function calcReperfusionGate() {
+      const mins = parseInt(document.getElementById('pciTransferMins').value, 10) || 90;
+      const contra = document.getElementById('skContraSelect').value;
+
+      let html = '';
+      if (contra !== 'none') {
+        html = `
+          <div class="trap-box">
+            ⛔ <strong>حظر مطلق وقاطع لمذيب الجلطة (<span class="en-term">ABSOLUTE CONTRAINDICATION TO STREPTOKINASE / tPA</span>):</strong>
+            إعطاء المذيب لهذا المريض سيفجر نزيفاً دماغياً أو وعائياً قاتلاً (<span class="en-term">Fatal Intracranial Hemorrhage / Tamponade / Rupture</span>)! الحل الوحيد هو النقل الفوري للقسطرة التداخلية (<span class="en-term">Primary PCI</span>) مهما كانت المسافة، أو العلاج التحفظي لو كان التشخيص <span class="en-term">Pericarditis / Dissection</span>.
+          </div>`;
+      } else if (mins <= 120) {
+        html = `
+          <div class="safe-box">
+            ✅ <strong>المسار الذهبي: القسطرة الأولية الفورية (<span class="en-term">Primary PCI Window: ${mins} min &le; 120 min</span>):</strong>
+            الزمن المتوقع لفتح الشريان بالقسطرة يقع داخل النافذة الذهبية (&le; 120 دقيقة، والهدف داخل مستشفى القسطرة &lt; 90 دقيقة). لا تعطِ مذيب جلطة؛ حمّل المريض بـ <span class="brand-crown">👑 Aspocid 300mg مضغ</span> + <span class="brand-crown">👑 Brilinta 180mg</span> + <span class="generic-pill">Heparin</span> وانقله فوراً لكشك القسطرة.
+          </div>`;
+      } else {
+        html = `
+          <div class="pearl-box">
+            ⚡ <strong>تأخر النقل للقسطرة (&gt; 120 دقيقة: ${mins} دقيقة) + لا توجد موانع مطلقة ➔ فعّل مذيب الجلطة فوراً (<span class="en-term">Door-to-Needle &lt; 30 Minutes</span>):</strong>
+            <br>1. وثّق في التذكرة خلو المريض من جميع موانع الاستعمال المطلقة.
+            <br>2. ابدأ تقطير <span class="brand-crown">👑 Sedonase / Streptokinase 1.5 Million Units IV</span> على مدار 30–60 دقيقة مع مراقبة الضغط والنبض، ثم انقل المريض لمركز قسطرة (<span class="en-term">Pharmaco-Invasive Strategy</span>).
+          </div>`;
+      }
+      document.getElementById('reperfusionGateResult').innerHTML = html;
+    }
+
+    /* ==========================================================================
+       7. CALCULATOR 6: ACLS SHOCK MODE & 5-POINT MEDICO-LEGAL NOTE BUILDER
+       ========================================================================== */
+    function calcAclsAndLegal() {
+      const sc = document.getElementById('aclsScenarioSelect').value;
+      const box = document.getElementById('aclsLegalResult');
+
+      if (sc === 'unstable_vt') {
+        box.textContent = `⚡ قرار الصعق الكهربائي (Unstable VT with Palpable Pulse):
+1. المريض لديه نبض محسوس ولكن غير مستقر هيموديناميكياً (هبوط ضغط / وعي متدهور / وذمة رئة).
+2. اضغط فوراً على زر [SYNC] في جهاز الصعق وتأكد بعينك من ظهور النقاط المضيئة فوق قمة كل موجة R-Wave.
+3. أعطِ تهدئة سريعة (Sedation) إن أمكن، ثم فرّغ شحنة متزامنة (Synchronized Cardioversion 100 Joules Biphasic).
+⚠️ تحذير جنائي: الصعق بدون زر SYNC سيقع على موجة T ويفجر R-on-T Phenomenon ويحول المريض إلى VF!`;
+      } else if (sc === 'pulseless_vf') {
+        box.textContent = `🚨 قرار الإنعاش القلبي المتقدم (VF / Pulseless VT — Cardiac Arrest):
+1. لا يوجد نبض ولا مركب QRS منتظم: صعق غير متزامن فوراً (Unsynchronized Defibrillation 200 Joules Biphasic).
+2. استأنف الإنعاش القلبي الرئوي فوراً (CPR 2 Minutes) + Adrenaline 1 mg IV كل 3–5 دقائق.
+3. بعد الصعقة الثالثة: احقن Cordarone (Amiodarone) 300 mg IV Push (أمبولين)، وبعد الصعقة الخامسة 150 mg IV Push.`;
+      } else if (sc === 'stable_wct') {
+        box.textContent = `⛔ تحذير التسارع عريض المركب المستقر (Stable Wide Complex Tachycardia — QRS > 0.12s):
+1. القاعدة الذهبية: كل WCT يعامل كـ Ventricular Tachycardia (VT) حتى يثبت العكس.
+2. يُحظر حظراً مطلقاً حقن Verapamil (Isoptin) لأنه يسبب انهياراً ميكانيكياً و VF قاتل!
+3. العلاج الدوائي الآمن: Cordarone (Amiodarone) 150 mg IV مخففاً على مدار 10 دقائق ببطء.`;
+      } else if (sc === 'stable_svt') {
+        box.textContent = `💉 بروتوكول الـ Stable Regular Narrow SVT (تسرع فوق بطيني منتظم):
+1. ابدأ بمناورات العصب الحائر (Modified Valsalva Maneuver).
+2. جهز وصلة ثلاثية (Two-Way Stopcock) في كانيولا كبيرة بالمرفق (Antecubital Vein).
+3. احقن Adenosine (Adenocor) 6 mg IV Rapid Push بالسرنجة الأولى، وفي نفس اللحظة ادفع 20 مل محلول ملح بالسرنجة الثانية (تُرفع إلى 12 mg إن لم يستجب).`;
+      } else if (sc === 'hyperk') {
+        box.textContent = `🧪 البروتوكول الثلاثي الطارئ لارتفاع البوتاسيوم الحرج (Hyperkalemia Sine-Wave / Wide QRS):
+1. الدقيقة 0 (حماية غشاء القلب): أمبول Calcium Gluconate 10% (10 mL IV) ببطء على 5–10 دقائق.
+2. الدقيقة 5 (إدخال البوتاسيوم للخلايا): 10 وحدات إنسولين مائي (Actrapid) + 50 مل جلوكوز 25% وريدياً + جلسات نبيولايزر Farcolin (Salbutamol).
+3. الطرد النهائي من الجسم: Lasix (Furosemide IV) أو غسيل كلوي طارئ (Emergency Hemodialysis).`;
+      } else {
+        box.textContent = `الساعة (02:45 فجراً): تم فحص وتقييم مريض ألم الصدر سريرياً وكهربائياً بمنتهى اليقظة، وتوثيق براءة المسار ونفي المؤشرات الإسكيمية الحادة كالتالي:
+1. نفي التغيرات الديناميكية المتتابعة (Serial ECG Integrity): تم إجراء 3 رسومات قلب متتالية يفصل بينها 30 دقيقة، وجاءت خالية تماماً من أي صعود أو هبوط ديناميكي في الـ ST أو موجات De Winter أو انقلاب T.
+2. نفي امتداد الـ QT (QTc Validation): تم حساب الـ QTc بمعادلة Bazett وجاءت طبيعية وتحت خط الأمان (< 450 ms)، مما ينفي خطر Torsades de Pointes.
+3. حوكمة التروپونين المتتابع (0/3-Hour hs-cTn Delta Audit): سُحبت عينة الدخول (0-Hr) وعينة الإعادة (3-Hr) وجاء الفارق الرياضي المطلق [Delta Change = Zero / Negative].
+4. فحص الجدران المختبئة: تم نفي جلطة الجدار الخلفي (Posterior MI V7–V9)، وضغط الدم متناظر بالذراعين لنفي تسلخ الأورطي.
+5. قرار الخروج وعقد التوعية: تقرر صرف المريض بأمان للمنزل مع توعيته بعلامات الإنذار الأحمر للعودة السريعة.`;
+      }
+    }
+
+    function copyAclsLegalNote() {
+      const txt = document.getElementById('aclsLegalResult').textContent;
+      navigator.clipboard.writeText(txt);
+    }
+
+    /* ==========================================================================
+       8. INTERACTIVE LIVE OSCILLOSCOPE SIMULATOR (TAB 5)
+       ========================================================================== */
+    const OSCILLOSCOPE_PATTERNS = {
+      nsr: {
+        title: '1. Normal Sinus Rhythm (HR 75 bpm • Normal PR 0.16s • Narrow QRS 0.08s • Isoelectric ST)',
+        color: '#4ade80',
+        note: 'شروط النظم الجيبي السليم: موجة P منتظمة قبل كل QRS، موجبة في I, II, aVF ومقلوبة في aVR، وخط ST على خط الأساس.',
+        path: 'M 25 140 L 55 140 Q 65 124 75 140 L 92 140 L 98 150 L 108 65 L 118 156 L 125 140 L 152 140 Q 172 108 192 140 L 245 140 Q 255 124 265 140 L 282 140 L 288 150 L 298 65 L 308 156 L 315 140 L 342 140 Q 362 108 382 140 L 435 140 Q 445 124 455 140 L 472 140 L 478 150 L 488 65 L 498 156 L 505 140 L 532 140 Q 552 108 572 140 L 625 140 Q 635 124 645 140 L 662 140 L 668 150 L 678 65 L 688 156 L 695 140 L 722 140 Q 742 108 762 140 L 855 140'
+      },
+      hyperacute: {
+        title: '2. Hyperacute T-Waves (Earliest Sign of Total Coronary Occlusion — Broad Towering T)',
+        color: '#facc15',
+        note: 'تظهر في الدقائق الأولى لانسداد الشريان التاجي نتيجة تكدس البوتاسيوم تحت القطب الكهربائي قبل صعود الـ ST.',
+        path: 'M 25 155 L 55 155 Q 65 140 75 155 L 92 155 L 98 165 L 108 88 L 118 168 L 126 148 Q 168 32 210 155 L 265 155 Q 275 140 285 155 L 302 155 L 308 165 L 318 88 L 328 168 L 336 148 Q 378 32 420 155 L 475 155 Q 485 140 495 155 L 512 155 L 518 165 L 528 88 L 538 168 L 546 148 Q 588 32 630 155 L 685 155 Q 695 140 705 155 L 722 155 L 728 165 L 738 88 L 748 168 L 756 148 Q 798 32 840 155 L 865 155'
+      },
+      dewinter: {
+        title: "3. De Winter's T-Waves in V1–V6 (Upsloping J-Point ST↓ 1–3mm + Tall Symmetrical T = Proximal LAD STEMI!)",
+        color: '#f43f5e',
+        note: 'بصمة انسداد الشريان الأمامي النازل الأيسر الجذري (Proximal LAD)؛ تُعامل كـ STEMI فوراً وتُرسل للقسطرة!',
+        path: 'M 25 145 L 55 145 Q 65 130 75 145 L 92 145 L 98 155 L 108 75 L 118 182 L 136 172 Q 172 30 208 145 L 265 145 Q 275 130 285 145 L 302 145 L 308 155 L 318 75 L 328 182 L 346 172 Q 382 30 418 145 L 475 145 Q 485 130 495 145 L 512 145 L 518 155 L 528 75 L 538 182 L 556 172 Q 592 30 628 145 L 685 145 Q 695 130 705 145 L 722 145 L 728 155 L 738 75 L 748 182 L 766 172 Q 802 30 838 145 L 865 145'
+      },
+      stemi: {
+        title: '4. Classic Acute Transmural STEMI (Convex "Tombstoning" ST-Segment Elevation)',
+        color: '#ef4444',
+        note: 'انسداد تاجي كلي 100%؛ صعود الـ ST محدب للأعلى (Convex) في خيطين متجاورين تشريحياً مع تغيرات مقلوبة في الجدار المعاكس.',
+        path: 'M 25 155 L 55 155 Q 65 140 75 155 L 92 155 L 98 175 L 108 55 L 116 75 Q 152 48 188 155 L 255 155 Q 265 140 275 155 L 292 155 L 298 175 L 308 55 L 316 75 Q 352 48 388 155 L 455 155 Q 465 140 475 155 L 492 155 L 498 175 L 508 55 L 516 75 Q 552 48 588 155 L 655 155 Q 665 140 675 155 L 692 155 L 698 175 L 708 55 L 716 75 Q 752 48 788 155 L 865 155'
+      },
+      pericarditis: {
+        title: '5. Acute Pericarditis (Diffuse Concave Saddle-Shaped ST↑ + PR-Segment Depression)',
+        color: '#38bdf8',
+        note: 'صعود ST مقعر كالفنجان في جميع الخيوط + هبوط خط الـ PR؛ يُحظر تماماً إعطاء Streptokinase هنا لمنع الـ Hemopericardium & Tamponade!',
+        path: 'M 25 150 L 55 150 Q 65 135 75 150 L 82 168 L 102 168 L 110 68 L 118 118 Q 142 138 166 95 Q 186 122 204 150 L 255 150 Q 265 135 275 150 L 282 168 L 302 168 L 310 68 L 318 118 Q 342 138 366 95 Q 386 122 404 150 L 455 150 Q 465 135 475 150 L 482 168 L 502 168 L 510 68 L 518 118 Q 542 138 566 95 Q 586 122 604 150 L 655 150 Q 665 135 675 150 L 682 168 L 702 168 L 710 68 L 718 118 Q 742 138 766 95 Q 786 122 804 150 L 865 150'
+      },
+      brugada: {
+        title: '6. Brugada Syndrome Type 1 in V1–V2 (Coved "Slide-Shaped" ST↑ ≥ 2mm + Inverted T-Wave)',
+        color: '#c084fc',
+        note: 'اعتلال جيني في قنوات الصوديوم (SCN5A) يسبب إغماءً وموتاً مفاجئاً بالـ VF؛ العلاج هو زرع جهاز الصاعق الداخلي (ICD).',
+        path: 'M 25 145 L 60 145 Q 70 132 80 145 L 96 145 L 106 65 C 122 72, 138 108, 154 176 C 166 194, 180 165, 194 145 L 260 145 Q 270 132 280 145 L 296 145 L 306 65 C 322 72, 338 108, 354 176 C 366 194, 380 165, 394 145 L 460 145 Q 470 132 480 145 L 496 145 L 506 65 C 522 72, 538 108, 554 176 C 566 194, 580 165, 594 145 L 660 145 Q 670 132 680 145 L 696 145 L 706 65 C 722 72, 738 108, 754 176 C 766 194, 780 165, 794 145 L 865 145'
+      },
+      arvd: {
+        title: '7. ARVD / ARVC in V1–V3 (Terminal QRS Notch = Epsilon Wave + T-Wave Inversion)',
+        color: '#34d399',
+        note: 'إحلال دهني ليفي لعضلة البطين الأيمن؛ موجة إبسيلون (Epsilon Wave) في نهاية الـ QRS تنذر بالموت المفاجئ أثناء الرياضة.',
+        path: 'M 25 145 L 60 145 Q 70 132 80 145 L 95 145 L 105 72 L 115 162 L 122 142 L 130 122 L 138 148 L 150 145 Q 172 178 194 145 L 260 145 Q 270 132 280 145 L 295 145 L 305 72 L 315 162 L 322 142 L 330 122 L 338 148 L 350 145 Q 372 178 394 145 L 460 145 Q 470 132 480 145 L 495 145 L 505 72 L 515 162 L 522 142 L 530 122 L 538 148 L 550 145 Q 572 178 594 145 L 660 145 Q 670 132 680 145 L 695 145 L 705 72 L 715 162 L 722 142 L 730 122 L 738 148 L 750 145 Q 772 178 794 145 L 865 145'
+      },
+      afib: {
+        title: '8. Atrial Fibrillation (Absent P-Waves, Fibrillatory Baseline & Irregularly Irregular R-R Intervals)',
+        color: '#38bdf8',
+        note: 'يُحظر حساب السرعة بقاعدة الـ 300؛ تُحسب بعدّ مركبات الـ QRS داخل 30 مربعاً كبيراً (6 ثوانٍ) وضربها في 10.',
+        path: 'M 25 145 Q 35 138 45 148 Q 55 136 65 145 L 72 68 L 80 155 Q 92 135 105 146 Q 118 136 130 148 L 138 68 L 146 155 Q 160 136 175 148 Q 190 135 205 146 Q 220 136 235 148 Q 250 138 265 145 L 272 68 L 280 155 Q 295 136 310 148 L 318 68 L 326 155 Q 345 135 365 148 Q 385 136 405 145 Q 420 136 435 148 L 442 68 L 450 155 Q 465 136 480 148 Q 495 136 510 145 L 518 68 L 526 155 Q 545 135 565 148 Q 585 136 605 146 Q 625 135 645 145 L 652 68 L 660 155 Q 675 136 690 148 L 698 68 L 706 155 Q 725 136 745 148 Q 765 136 785 145 L 792 68 L 800 155 Q 830 138 865 145'
+      },
+      vt: {
+        title: '9. Monomorphic Ventricular Tachycardia (Wide Complex QRS > 0.12s • Regular Rapid Rhythm)',
+        color: '#f87171',
+        note: 'ممنوع تماماً حقن Verapamil (Isoptin)! لو المريض مستقر يُعطى Cordarone 150mg على 10 دقائق؛ ولو غير مستقر وعنده نبض يُصعق بالـ SYNC.',
+        path: 'M 25 140 L 45 55 L 75 195 L 105 55 L 135 195 L 165 55 L 195 195 L 225 55 L 255 195 L 285 55 L 315 195 L 345 55 L 375 195 L 405 55 L 435 195 L 465 55 L 495 195 L 525 55 L 555 195 L 585 55 L 615 195 L 645 55 L 675 195 L 705 55 L 735 195 L 765 55 L 795 195 L 825 55 L 855 195'
+      },
+      sinewave: {
+        title: '10. Severe Hyperkalemia Sine-Wave Pattern (K+ > 8.0 mEq/L • Pre-Asystole Emergency!)',
+        color: '#fde047',
+        note: 'ذوبان مركب QRS مع موجة T في موجة جيبية قاتلة؛ احقن فوراً أمبول Calcium Gluconate 10% 10mL IV ثم Insulin + Dextrose!',
+        path: 'M 25 130 C 60 35, 95 35, 130 130 C 165 225, 200 225, 235 130 C 270 35, 305 35, 340 130 C 375 225, 410 225, 445 130 C 480 35, 515 35, 550 130 C 585 225, 620 225, 655 130 C 690 35, 725 35, 760 130 C 795 225, 830 225, 865 130'
+      }
+    };
+
+    function renderLiveOscilloscope(patternKey) {
+      const p = OSCILLOSCOPE_PATTERNS[patternKey] || OSCILLOSCOPE_PATTERNS.nsr;
+      const mount = document.getElementById('liveOscilloscopeMount');
+      mount.innerHTML = `
+        <div style="margin-bottom:0.45rem; font-weight:800; color:${p.color}; direction:ltr; text-align:left;">${p.title}</div>
+        <svg viewBox="0 0 890 240" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" style="border-radius:10px; border:1.5px solid #475569;">
+          <defs>
+            <pattern id="oscSmall" width="10" height="10" patternUnits="userSpaceOnUse">
+              <path d="M 10 0 L 0 0 0 10" fill="none" stroke="#3b1622" stroke-width="0.6"/>
+            </pattern>
+            <pattern id="oscLarge" width="50" height="50" patternUnits="userSpaceOnUse">
+              <rect width="50" height="50" fill="url(#oscSmall)"/>
+              <path d="M 50 0 L 0 0 0 50" fill="none" stroke="#6b2138" stroke-width="1.3"/>
+            </pattern>
+          </defs>
+          <rect width="890" height="240" fill="#090d16"/>
+          <rect width="890" height="240" fill="url(#oscLarge)"/>
+          <path d="${p.path}" fill="none" stroke="${p.color}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div style="margin-top:0.55rem; font-size:0.9rem; color:#e2e8f0;">💡 <strong>التفسير والقرار السريري:</strong> ${p.note}</div>
+      `;
+    }
+
+    /* ==========================================================================
+       9. SVG ZOOM MODAL & CLINICAL QUIZ
+       ========================================================================== */
+    function openSvgModal(el) {
+      const titleEl = el.querySelector('.inline-ecg-caption span') || el.querySelector('h4 span');
+      const title = titleEl ? titleEl.textContent : 'مخطط رسم القلب المكبّر';
+      const svgClone = el.querySelector('svg').cloneNode(true);
+      document.getElementById('svgModalTitle').textContent = title;
+      const body = document.getElementById('svgModalBody');
+      body.innerHTML = '';
+      body.appendChild(svgClone);
+      document.getElementById('svgModalBackdrop').classList.add('open');
+    }
+
+    function closeSvgModal() {
+      document.getElementById('svgModalBackdrop').classList.remove('open');
+    }
+
+    const QUIZ_QUESTIONS = [
+      {
+        q: "1. دخل مريض 54 سنة يشكو من ألم عاصر بالصدر وعرق غزير، وأظهر رسم القلب هبوطاً عند نقطة الـ J-point بمقدار 2 ملم يتبعه موجات T شاهقة الارتفاع ومتناظرة في الخيوط V1–V6. ما التشخيص والقرار الصحيح؟",
+        options: [
+          "شفرة دي وينتر (De Winter's Sign) التي تعلن انسداداً كلياً في الشريان الأمامي النازل الأيسر (Proximal LAD)؛ تُعامل كـ STEMI فوراً ويُفعّل كشك القسطرة",
+          "نقص تروية بسيط يكتفي بمسكن وملاحظة عادية",
+          "التهاب غشاء القلب الحاد (Acute Pericarditis) ويعالج بالكولشيسين",
+          "متلازمة بروجادا الجينية"
+        ],
+        correct: 0,
+        explanation: "صحيح! شفرة De Winter (J-point ST depression 1–3mm + tall symmetrical T-waves in V1–V6) هي STEMI-Equivalent قاطع لانسداد الـ Proximal LAD وتستوجب فتح الشريان بالقسطرة فوراً."
+      },
+      {
+        q: "2. شاب 26 سنة يشكو من ألم حاد بالصدر يتحسن عند الجلوس والانحناء للأمام، وأظهر رسم القلب صعوداً مقعراً كالفنجان (Concave ST-elevation) في جميع الخيوط مع هبوط خط الـ PR (PR depression). ما الخطأ القاتل الذي يجب تجنبه؟",
+        options: [
+          "حقن مذيب الجلطة (Streptokinase) لأنه يحول التهاب غشاء القلب (Acute Pericarditis) إلى نزيف داخل التأمور (Hemopericardium & Cardiac Tamponade)",
+          "إعطاء الإيبوبروفين والكولشيسين",
+          "إجراء موجات صوتية على القلب (Echocardiography)",
+          "قياس العلامات الحيوية"
+        ],
+        correct: 0,
+        explanation: "ممتاز! صعود الـ ST المقعر الشامل مع هبوط الـ PR هو البصمة القاطعة لالتهاب غشاء القلب الحاد (Acute Pericarditis)، وحقن الـ Streptokinase فيه يفجر نزيفاً تأمورياً قاتلاً."
+      },
+      {
+        q: "3. مريض يعاني من جلطة بالجدار السفلي ( صعود ST في II, III, aVF حيث صعود Lead III أكبر من Lead II)، لماذا يُحظر إعطاؤه قرص نيتروجلسرين تحت اللسان؟",
+        options: [
+          "لأن Lead III > Lead II يعني امتداد الجلطة للبطين الأيمن (RV MI) المعتمد كلياً على الـ Preload، والنيتروجلسرين يقطع العائد الوريدي ويسقط الضغط للصفر",
+          "لأن النيتروجلسرين يرفع البوتاسيوم بالدم",
+          "لأن النيتروجلسرين يغلق الشريان البوتالي في البالغين",
+          "لأن النيتروجلسرين يسبب متلازمة بروجادا"
+        ],
+        correct: 0,
+        explanation: "أحسنت! عندما يكون صعود الـ ST في Lead III أكبر من Lead II في الجلطة السفلية، فهذا يدل على احتشاء البطين الأيمن (يؤكد بسحب V3R و V4R)، ويُمنع النيتروجلسرين تماماً وتُعطى محاليل ملح وريدية."
+      },
+      {
+        q: "4. مريض أظهر رسم قلبه هبوطاً أفقياً في خط الـ ST في الخيوط V1, V2, V3 مع موجة R طويلة وعريضة وموجة T موجبة قائمة. ما الإجراء الفوري لكشف الجلطة المستترة؟",
+        options: [
+          "وضع الأقطاب الخلفية (Posterior Leads V7, V8, V9) على ظهر المريض تحت لوح الكتف الأيسر لكشف جلطة الجدار الخلفي (Posterior STEMI)",
+          "صرف المريض للمنزل فوراً",
+          "حقن فيراباميل (Isoptin) بالوريد",
+          "تطبيق قاعدة الـ 300 على موجة P"
+        ],
+        correct: 0,
+        explanation: "بالضبط! هبوط الـ ST المعزول في V1–V3 مع موجة R طويلة هو الصورة المرآتية المقلوبة لـ Posterior STEMI، ويتم إثباتها بسحب V7, V8, V9 في ظهر المريض (ST↑ ≥ 0.5 mm)."
+      }
+    ];
+
+    function renderQuiz() {
+      const container = document.getElementById('quizContainer');
+      container.innerHTML = QUIZ_QUESTIONS.map((item, idx) => `
+        <div class="step-line-card" style="direction:rtl; text-align:right; border-left:none; border-right:6px solid var(--primary);">
+          <h4 style="margin-bottom:0.65rem; color:var(--text-main);">${item.q}</h4>
+          <div style="display:flex; flex-direction:column; gap:0.45rem;">
+            ${item.options.map((opt, oIdx) => `
+              <button type="button" class="jump-chip" style="text-align:right; padding:0.55rem 0.85rem;" onclick="checkQuizAnswer(${idx}, ${oIdx})">
+                ${opt}
+              </button>
+            `).join('')}
+          </div>
+          <div id="quizFeedback-${idx}" style="margin-top:0.65rem; display:none;"></div>
+        </div>
+      `).join('');
+    }
+
+    function checkQuizAnswer(qIdx, selectedIdx) {
+      const item = QUIZ_QUESTIONS[qIdx];
+      const box = document.getElementById(`quizFeedback-${qIdx}`);
+      box.style.display = 'block';
+      if (selectedIdx === item.correct) {
+        box.className = 'safe-box';
+        box.innerHTML = `✅ <strong>إجابة صحيحة!</strong> ${item.explanation}`;
+      } else {
+        box.className = 'trap-box';
+        box.innerHTML = `❌ <strong>إجابة غير دقيقة.</strong> ${item.explanation}`;
+      }
+    }
+
+    /* INITIALIZE ALL CALCULATORS & OSCILLOSCOPE ON LOAD */
+    window.addEventListener('DOMContentLoaded', () => {
+      calcEcgGridMath();
+      calcCardiacAxis();
+      calcCoronaryLocator();
+      calcTroponinDelta();
+      calcReperfusionGate();
+      calcAclsAndLegal();
+      renderLiveOscilloscope('dewinter');
+      renderQuiz();
+    });
+  </script>
+</body>
+</html>
