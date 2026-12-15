@@ -1214,15 +1214,21 @@ const EP_TYPE = {"4":"عملي","5":"نظري","6":"نظري","7":"نظري","8"
   }
 
   function pct(a,b){ return b?Math.round(a/b*100):0; }
+  function pctStr(a,b){
+    if(!b) return '٠';
+    var p=a/b*100;
+    var v=(p>0&&p<10)?p.toFixed(1):String(Math.round(p));
+    return ar(v.replace('.','٫'));
+  }
   function progHTML(){
     var n=ALL.length, h=countH(), r=countR(), i4=countI4();
     return '<div class="tk-prog">'+
-      '<div class="tp-top"><span class="tp-h">سمعت '+ar(h)+' من '+ar(n)+'</span><span class="tp-p">'+ar(pct(h,n))+'٪</span></div>'+
+      '<div class="tp-top"><span class="tp-h">سمعت '+ar(h)+' من '+ar(n)+'</span><span class="tp-p">'+pctStr(h,n)+'٪</span></div>'+
       '<div class="tp-big"><i style="width:'+pct(h,n)+'%"></i></div>'+
       '<div class="tp-mini">'+
-        '<div class="tp-row"><span>سمعت</span><span class="tp-bar"><i style="width:'+pct(h,n)+'%"></i></span><b>'+ar(h)+' · '+ar(pct(h,n))+'٪</b></div>'+
-        '<div class="tp-row"><span>قريت</span><span class="tp-bar"><i style="width:'+pct(r,n)+'%"></i></span><b>'+ar(r)+' · '+ar(pct(r,n))+'٪</b></div>'+
-        '<div class="tp-row"><span>أثر ٤+</span><span class="tp-bar"><i style="width:'+pct(i4,n)+'%"></i></span><b>'+ar(i4)+' · '+ar(pct(i4,n))+'٪</b></div>'+
+        '<div class="tp-row"><span>سمعت</span><span class="tp-bar"><i style="width:'+pct(h,n)+'%"></i></span><b>'+ar(h)+' · '+pctStr(h,n)+'٪</b></div>'+
+        '<div class="tp-row"><span>قريت</span><span class="tp-bar"><i style="width:'+pct(r,n)+'%"></i></span><b>'+ar(r)+' · '+pctStr(r,n)+'٪</b></div>'+
+        '<div class="tp-row"><span>أثر ٤+</span><span class="tp-bar"><i style="width:'+pct(i4,n)+'%"></i></span><b>'+ar(i4)+' · '+pctStr(i4,n)+'٪</b></div>'+
       '</div></div>';
   }
   function barHTML(){
