@@ -368,20 +368,36 @@ footer.foot code{font-family:var(--mono);font-size:11.5px;color:var(--mut);direc
     try { auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL); } catch(e){}
     api.auth = auth; api.db = db;
 
+    auth.getRedirectResult().then(function(res){
+      if (res && res.user) say('تم تسجيل الدخول.', 'ok');
+    }).catch(function(err){
+      var c = err && err.code ? err.code : '';
+      if (c === 'auth/unauthorized-domain') say('النطاق مش مصرّح في فايربيز: ' + location.hostname, 'warn');
+      else if (c) say('تسجيل الدخول ما كمّلش: ' + c, 'warn');
+    });
+
     auth.onAuthStateChanged(function(u){
       api.user = u;
       if (!u) { api.ready = false; say('التقييم محفوظ على المتصفح ده. سجّل دخول جوجل عشان يتزامن بين أجهزتك.', ''); return; }
       claimAndPull(u);
     });
 
+    var ua = navigator.userAgent || '';
+    var inApp = /(FBAN|FBAV|FB_IAB|Instagram|Line\/|WhatsApp|Twitter|MicroMessenger|Snapchat|Pinterest)/i.test(ua) || (/Android/i.test(ua) && /;\s*wv[);]/i.test(ua));
+    var isMobile = inApp || /Android|iPhone|iPad|iPod|Mobile|SamsungBrowser/i.test(ua);
+    api.inApp = inApp;
+    if (inApp) say('انت فاتح الصفحة من جوه تطبيق. جوجل بيرفض تسجيل الدخول من المتصفحات دي — افتح الرابط في سفاري أو كروم.', 'warn');
     api.signIn = function(){
       var provider = new firebase.auth.GoogleAuthProvider();
       provider.setCustomParameters({ prompt: 'select_account' });
+      say('بنحوّلك على تسجيل دخول جوجل…', '');
+      if (isMobile) { auth.signInWithRedirect(provider); return; }
       auth.signInWithPopup(provider).catch(function(err){
-        if (err && (err.code === 'auth/popup-blocked' || err.code === 'auth/operation-not-supported-in-this-environment')) {
-          return auth.signInWithRedirect(provider);
+        var c = err && err.code ? err.code : '';
+        if (c === 'auth/popup-blocked' || c === 'auth/operation-not-supported-in-this-environment' || c === 'auth/cancelled-popup-request') {
+          auth.signInWithRedirect(provider); return;
         }
-        say('تسجيل الدخول ما كملش: ' + (err && err.code ? err.code : 'خطأ'), 'warn');
+        say('تسجيل الدخول ما كملش: ' + (c || 'خطأ'), 'warn');
       });
     };
     api.signOut = function(){ auth.signOut(); };
@@ -1426,6 +1442,10 @@ window.SHEET_STATE = { seen:{}, read:{}, imp:{}, tick:{}, tickR:{}, ok:false, er
     var bar=panelEl.querySelector('.rating-sync'); if(!bar) return;
     var s=window.__ratingsSync||{};
     bar.innerHTML=syncBarHTML();
+    var si=bar.querySelector('#rating-sync-signin');
+    if(si) si.addEventListener('click', function(ev){ ev.preventDefault(); if(s.signIn) s.signIn(); });
+    var so=bar.querySelector('#rating-sync-signout');
+    if(so) so.addEventListener('click', function(ev){ ev.preventDefault(); if(s.signOut) s.signOut(); });
     var st=panelEl.querySelector('.rating-status');
     if(st) st.textContent=s.status||'';
     if(st) st.setAttribute('data-tone', s.tone||'');
