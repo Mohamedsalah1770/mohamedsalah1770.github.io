@@ -4,7 +4,7 @@
 // - أي ملف بيانات (links.json / changelog.json / content-updates.json / reports/*.json): نت الأول، والكاش بس لو النت وقع.
 // - الأيقونات والملفات الثابتة: كاش الأول مع تحديث في الخلفية.
 // - التثبيت بيكاش كل ملف لوحده: أي 404 في ملف واحد ما يوقفش تفعيل الـ worker الجديد.
-const BUILD = 'v9-sync-net';
+const BUILD = 'v10-gp';
 const CACHE = 'salah-hub-' + BUILD;
 const SHELL = [
   '/links/links.json',
