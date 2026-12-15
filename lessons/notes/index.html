@@ -1092,38 +1092,51 @@ const EP_TYPE = {"4":"عملي","5":"نظري","6":"نظري","7":"نظري","8"
 const EP_SEEN_DEFAULT = {"1":1,"2":1,"3":1,"4":1,"175":1,"499":1};
 </script>
 <script id="sheet-sync">
-/* قراءة حالة المتابعة من شيت جوجل وقت فتح الصفحة (gviz JSONP). لو فشلت، الصفحة بتكمل عادي. */
-window.SHEET_STATE = { seen:{}, read:{}, imp:{}, ok:false, err:false };
+/* قراءة حالة المتابعة من شيت جوجل وقت فتح الصفحة: تاب «المتابعة» أساسي + تاب «ticks» إضافة.
+   gviz مش بيبعت CORS، فبنستخدم JSONP. لو فشلت، الصفحة بتكمل عادي. */
+window.SHEET_STATE = { seen:{}, read:{}, imp:{}, ok:false, err:false, ticksOk:false };
 (function(){
-  var ID='1phcMKO38PDEviQ9tJrs34X10xIFJ3QuuVmP0VPkNmYU', GID='1056732201';
-  var cb='__sheetcb'+(new Date().getTime());
-  var finished=false;
-  function apply(res){
-    try{
-      var rows=(res&&res.table&&res.table.rows)||[];
-      var seen={},read={},imp={};
-      for(var i=0;i<rows.length;i++){
-        var c=(rows[i]&&rows[i].c)||[];
-        var n=c[0]?c[0].v:null;
-        if(n===null||n===undefined) continue;
-        n=String(parseInt(n,10));
-        if(!n||n==='NaN') continue;
-        var h=c[4]?c[4].v:null, r=c[5]?c[5].v:null, im=c[6]?c[6].v:null;
-        if(h===true||String(h).toUpperCase()==='TRUE') seen[n]=1;
-        if(r===true||String(r).toUpperCase()==='TRUE') read[n]=1;
-        im=parseInt(im,10); if(im>0) imp[n]=im;
-      }
-      window.SHEET_STATE.seen=seen; window.SHEET_STATE.read=read; window.SHEET_STATE.imp=imp;
-      window.SHEET_STATE.ok=true;
-    }catch(e){ window.SHEET_STATE.err=true; }
-    if(typeof window.__sheetApplied==='function'){ try{ window.__sheetApplied(); }catch(e){} }
+  var ID='1phcMKO38PDEviQ9tJrs34X10xIFJ3QuuVmP0VPkNmYU';
+  var MAIN_GID='1056732201', TICKS_GID='437346140';
+  var doneMain=false, doneTicks=false;
+  function rowsOf(res){
+    var out=[], rows=(res&&res.table&&res.table.rows)||[];
+    for(var i=0;i<rows.length;i++){
+      var c=(rows[i]&&rows[i].c)||[];
+      var n=c[0]?c[0].v:null;
+      if(n===null||n===undefined) continue;
+      n=String(parseInt(n,10));
+      if(!n||n==='NaN') continue;
+      out.push({n:n,h:c[4]?c[4].v:null,r:c[5]?c[5].v:null,i:c[6]?c[6].v:null});
+    }
+    return out;
   }
-  window[cb]=function(res){ finished=true; apply(res); };
-  var el=document.createElement('script');
-  el.src='https://docs.google.com/spreadsheets/d/'+ID+'/gviz/tq?gid='+GID+'&tqx=responseHandler:'+cb;
-  el.onerror=function(){ window.SHEET_STATE.err=true; };
-  (document.head||document.documentElement).appendChild(el);
-  setTimeout(function(){ if(!finished) window.SHEET_STATE.err=true; },10000);
+  function isTrue(v){ return v===true||String(v).toUpperCase()==='TRUE'; }
+  function applied(){ if(typeof window.__sheetApplied==='function'){ try{ window.__sheetApplied(); }catch(e){} } }
+  function load(gid, handler){
+    var cb='__shcb'+Math.random().toString(36).slice(2);
+    window[cb]=function(res){ try{ handler(rowsOf(res)); }catch(e){} applied(); };
+    var el=document.createElement('script');
+    el.src='https://docs.google.com/spreadsheets/d/'+ID+'/gviz/tq?gid='+gid+'&tqx=responseHandler:'+cb;
+    el.onerror=function(){ window.SHEET_STATE.err=true; };
+    (document.head||document.documentElement).appendChild(el);
+  }
+  load(MAIN_GID, function(rows){
+    doneMain=true;
+    var seen={}, read={}, imp={};
+    rows.forEach(function(r){
+      if(isTrue(r.h)) seen[r.n]=1;
+      if(isTrue(r.r)) read[r.n]=1;
+      var im=parseInt(r.i,10)||0; if(im>0) imp[r.n]=im;
+    });
+    SHEET_STATE.seen=seen; SHEET_STATE.read=read; SHEET_STATE.imp=imp; SHEET_STATE.ok=true;
+  });
+  load(TICKS_GID, function(rows){
+    doneTicks=true;
+    rows.forEach(function(r){ if(r.n) SHEET_STATE.seen[r.n]=1; });
+    SHEET_STATE.ticksOk=true;
+  });
+  setTimeout(function(){ if(!doneMain&&!doneTicks) window.SHEET_STATE.err=true; },12000);
 })();
 </script>
 <script id="track-js">
@@ -1135,6 +1148,17 @@ window.SHEET_STATE = { seen:{}, read:{}, imp:{}, ok:false, err:false };
   function isSeen(k){
     var n=String(parseInt(k.slice(1),10));
     return !!(typeof EP_SEEN_DEFAULT!=='undefined'&&EP_SEEN_DEFAULT&&EP_SEEN_DEFAULT[n]);
+  }
+  var FORM_URL='https://docs.google.com/forms/d/e/1FAIpQLSeH6VLIGVQ4_GSr31hXeRTMMmzU3pClTkCA3nL0JpcmnTXv6w/formResponse';
+  var FORM_ENTRY='entry.225599985';
+  /* العلامة بتتبعت للفورم في الخلفية؛ لو فشلت مفيش أي حاجة بتقف */
+  function pushTick(k){
+    try{
+      var n=String(parseInt(k.slice(1),10));
+      if(!n||n==='NaN') return;
+      var body=new URLSearchParams(); body.append(FORM_ENTRY,n);
+      if(window.fetch){ fetch(FORM_URL,{method:'POST',mode:'no-cors',body:body})['catch'](function(){}); }
+    }catch(e){}
   }
   function st(k){
     if(!S[k]||typeof S[k]!=='object'){
@@ -1425,7 +1449,7 @@ window.SHEET_STATE = { seen:{}, read:{}, imp:{}, ok:false, err:false };
     if(t.id==='tk-sort'){ sort=t.value; openIds={}; GROUPS.forEach(function(x,i){ if(!i) openIds[x.id]=true; }); render(); return; }
     if(t.getAttribute&&t.getAttribute('data-f')){
       var k=t.getAttribute('data-k'), f=t.getAttribute('data-f'), s=st(k);
-      s[f]=!!t.checked; s.u=1; save(); refreshMeta(); paintMarks();
+      s[f]=!!t.checked; s.u=1; save(); refreshMeta(); paintMarks(); if(f==='h'&&t.checked) pushTick(k);
     }
   },true);
 
