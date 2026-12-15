@@ -300,6 +300,12 @@ footer.foot code{font-family:var(--mono);font-size:11.5px;color:var(--mut);direc
 #track-root .tgroup-h .tgh-bar i{display:block;height:100%;background:var(--tacc);border-radius:999px;transition:width .25s}
 #track-root .tgroup.done .tgh-n,#track-root .tgroup.done .tgh-m{color:#8ef0b8}
 #track-root .tgroup.done .tgh-bar i{background:#8ef0b8}
+/* علامة حالة المتابعة على كروت تاب القراءة (للعرض فقط) */
+.vhead .ep-mark{display:inline-flex;align-items:center;gap:3px;font-size:13px;line-height:1;margin-top:4px;flex:0 0 auto;pointer-events:none}
+.vhead .ep-mark .ep-chk{font-weight:800}
+.vhead .ep-mark .ep-chk.hr{color:#9fe3f2}
+.vhead .ep-mark .ep-chk.rd{color:#7fd3e6;text-shadow:0 0 7px rgba(127,211,230,.55)}
+.vhead .ep-mark .ep-dot{width:5px;height:5px;border-radius:50%;background:#ffd479;display:inline-block}
 
 </style>
 </head>
@@ -674,7 +680,8 @@ function videoGroupHTML(g){
     }).join('');
     return '<li><p class="txt">' + lines + '</p></li>';
   }).join('');
-  return '<li class="vgroup"><div class="vhead"><span class="vt">' + esc(title) + '</span>' +
+  const epKey = g.key === 'main' ? 'e1' : (g.key === 'vid2' ? 'e353' : (g.key === 'vid3' ? 'e15' : g.key));
+  return '<li class="vgroup"><div class="vhead" data-ep="' + esc(epKey) + '"><span class="vt">' + esc(title) + '</span>' +
     '<span class="vw">' + esc(when) + '</span>' + vacts(v) + '</div><ol class="steps vsteps">' + inner + '</ol></li>';
 }
 
@@ -1267,6 +1274,29 @@ const EP_TYPE = {"4":"عملي","5":"نظري","6":"نظري","7":"نظري","8"
       '<span>أثر ٤+ <b>'+ar(countI4())+'</b></span>';
   }
 
+
+  /* علامة حالة المتابعة على كروت تاب القراءة */
+  function markHTML(k){
+    var s=st(k), out='';
+    if(s.r) out+='<b class="ep-chk rd">\u2713</b>';
+    else if(s.h) out+='<b class="ep-chk hr">\u2713</b>';
+    if((s.i||0)>=4) out+='<i class="ep-dot"></i>';
+    return out?'<span class="ep-mark" aria-hidden="true">'+out+'</span>':'';
+  }
+  function paintMarks(){
+    var heads=panelEl.querySelectorAll('.vhead[data-ep]');
+    for(var i=0;i<heads.length;i++){
+      var h=heads[i], k=h.getAttribute('data-ep');
+      var old=h.querySelector('.ep-mark'); if(old) old.parentNode.removeChild(old);
+      var html=markHTML(k);
+      if(!html) continue;
+      var vw=h.querySelector('.vw');
+      var tmp=document.createElement('span'); tmp.innerHTML=html;
+      var node=tmp.firstChild;
+      if(vw) h.insertBefore(node,vw); else h.appendChild(node);
+    }
+  }
+
   function markTab(){
     var btns=tabsEl.querySelectorAll('.tab');
     for(var i=0;i<btns.length;i++){
@@ -1315,7 +1345,7 @@ const EP_TYPE = {"4":"عملي","5":"نظري","6":"نظري","7":"نظري","8"
         var dots=row.querySelectorAll('.tdot');
         for(var i=0;i<dots.length;i++){ var nn=+dots[i].getAttribute('data-i'); dots[i].className='tdot'+(s.i>=nn?' f'+s.i:''); dots[i].setAttribute('aria-pressed',String(s.i===nn)); }
       }
-      refreshMeta(); return;
+      refreshMeta(); paintMarks(); return;
     }
     var rst=t&&t.id==='tk-reset';
     if(rst){ e.preventDefault();
@@ -1332,16 +1362,16 @@ const EP_TYPE = {"4":"عملي","5":"نظري","6":"نظري","7":"نظري","8"
     if(t.id==='tk-sort'){ sort=t.value; openIds={}; GROUPS.forEach(function(x,i){ if(!i) openIds[x.id]=true; }); render(); return; }
     if(t.getAttribute&&t.getAttribute('data-f')){
       var k=t.getAttribute('data-k'), f=t.getAttribute('data-f'), s=st(k);
-      s[f]=!!t.checked; save(); refreshMeta();
+      s[f]=!!t.checked; save(); refreshMeta(); paintMarks();
     }
   },true);
 
   var mo=new MutationObserver(function(){
     if(busy) return; busy=true;
-    setTimeout(function(){ busy=false; injectTab(); if(active&&!panelEl.querySelector('#track-root')) render(); },60);
+    setTimeout(function(){ busy=false; injectTab(); if(active&&!panelEl.querySelector('#track-root')) render(); else if(!active) paintMarks(); },60);
   });
-  try{ mo.observe(tabsEl,{childList:true}); }catch(e){}
-  injectTab();
+  try{ mo.observe(tabsEl,{childList:true}); mo.observe(panelEl,{childList:true}); }catch(e){}
+  injectTab(); paintMarks();
 })();
 
 </script>
