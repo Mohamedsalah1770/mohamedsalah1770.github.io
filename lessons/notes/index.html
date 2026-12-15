@@ -310,6 +310,119 @@ footer.foot code{font-family:var(--mono);font-size:11.5px;color:var(--mut);direc
 .vhead .ep-mark .ep-dot{width:5px;height:5px;border-radius:50%;background:#ffd479;display:inline-block}
 
 </style>
+<style id="local-episode-rating-css">
+#track-root .rating-controls{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;order:4;flex:1 0 100%;min-width:0;font-size:12.5px;color:var(--tmuted)}
+#track-root .rating-sort-set{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#track-root .rating-order{font:inherit;font-size:12px;min-height:36px;padding:4px 10px;border:1px solid var(--tline);border-radius:8px;background:#102531;color:var(--ttext);cursor:pointer;white-space:nowrap}
+#track-root .rating-order[aria-pressed="true"]{font-weight:700;color:#08161d;background:var(--tacc);border-color:var(--tacc)}
+#track-root .rating-note{font-size:12px;margin:0;color:var(--tmuted)}
+#track-root .rating-status:not(:empty){color:#ffb384;display:block;flex-basis:100%}
+#track-root .rating-status[data-tone="ok"]{color:#8fe0b0}
+#track-root .rating-sync{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;color:var(--tmuted)}
+#track-root .rating-sync-btn{font:inherit;font-size:12px;min-height:36px;padding:4px 10px;border:1px solid var(--tline);border-radius:8px;background:#102531;color:var(--ttext);cursor:pointer}
+#track-root .rating-sync-who{max-width:100%;overflow-wrap:anywhere}
+#track-root .rating-pair{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr);gap:7px;padding:6px}
+@media(min-width:760px){#track-root .rating-pair{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#track-root .rating-field{margin:0;min-width:0;border:1px solid var(--tline);border-radius:8px;padding:5px 7px;background:#102531;--rating-hue:#9ac4ac;--rating-low:#718f7e}
+#track-root .rating-field.inspiration{--rating-hue:#ffd17a;--rating-low:#a5916c;background:linear-gradient(130deg,#192924,#102531 67%)}
+#track-root .rating-title{display:flex;gap:5px;align-items:center;color:var(--rating-hue);font-size:13px;font-weight:750}
+#track-root .rating-title svg{flex:none;width:15px;height:15px;fill:currentColor}
+#track-root .rating-title-value{margin-inline-start:auto;white-space:nowrap;color:#e1eaf0;font-size:12px}
+#track-root .rating-clear{margin-inline-start:3px;min-height:28px;font:inherit;font-size:11.5px;color:#c2d6e1;background:transparent;border:1px solid var(--tline);border-radius:4px;padding:2px 6px;cursor:pointer}
+#track-root .rating-stars{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:1px;margin:2px 0}
+#track-root .rating-choice{min-width:0;position:relative;display:grid;min-height:34px;place-items:center;color:var(--rating-low);cursor:pointer}
+#track-root .rating-choice input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+#track-root .rating-choice svg{width:17px;height:17px;max-width:95%;fill:transparent;stroke:currentColor;stroke-width:1.4;overflow:visible;pointer-events:none}
+#track-root .rating-choice.is-lit{color:var(--rating-hue)}
+#track-root .rating-choice.is-lit svg{fill:currentColor}
+#track-root .inspiration .rating-choice.is-lit svg,#track-root .inspiration .rating-title svg{filter:drop-shadow(0 0 3px rgba(255,190,80,.45))}
+#track-root .rating-choice:focus-within{outline:2px solid var(--rating-hue);outline-offset:-1px;border-radius:4px}
+#track-root .rating-flat{border:1px solid var(--tline);border-radius:12px;background:var(--tcard);overflow:hidden}
+#track-root .rating-flat .trow-x{min-width:0}
+#track-root .trow[data-inspiration-rated="true"]{box-shadow:inset -3px 0 0 rgba(255,198,99,var(--episode-gold)),inset -18px 0 32px -32px rgba(255,198,99,var(--episode-gold))}
+</style>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script id="ratings-sync">
+/* Private per-user sync for the personal ratings only. Existing Sheets sync and
+   follow-up marks are untouched: this block never reads or writes S / SHEET_STATE. */
+(function(){
+  var cfg = {
+    apiKey: "AIzaSyC8uwFvA2M-6uI9nhlhrYh2CsP6XuscSQM",
+    authDomain: "salah-episode-ratings.firebaseapp.com",
+    projectId: "salah-episode-ratings",
+    storageBucket: "salah-episode-ratings.firebasestorage.app",
+    messagingSenderId: "252252695964",
+    appId: "1:252252695964:web:7d890fbf6d25cd7aa06c59"
+  };
+  var api = { user: null, ready: false, status: '', pull: null };
+  window.__ratingsSync = api;
+
+  function say(msg, tone){ api.status = msg; api.tone = tone || ''; if (window.__ratingsSyncPaint) window.__ratingsSyncPaint(); }
+
+  function start(){
+    if (typeof firebase === 'undefined' || !firebase.initializeApp) { say('المزامنة مش متاحة دلوقتي — التقييم بيتحفظ على المتصفح ده بس.', 'warn'); return; }
+    try { firebase.initializeApp(cfg); } catch(e){ if (!/already exists/.test(String(e && e.message))) { say('تعذّر تشغيل المزامنة.', 'warn'); return; } }
+    var auth = firebase.auth(), db = firebase.firestore();
+    try { auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL); } catch(e){}
+    api.auth = auth; api.db = db;
+
+    auth.onAuthStateChanged(function(u){
+      api.user = u;
+      if (!u) { api.ready = false; say('التقييم محفوظ على المتصفح ده. سجّل دخول جوجل عشان يتزامن بين أجهزتك.', ''); return; }
+      claimAndPull(u);
+    });
+
+    api.signIn = function(){
+      var provider = new firebase.auth.GoogleAuthProvider();
+      provider.setCustomParameters({ prompt: 'select_account' });
+      auth.signInWithPopup(provider).catch(function(err){
+        if (err && (err.code === 'auth/popup-blocked' || err.code === 'auth/operation-not-supported-in-this-environment')) {
+          return auth.signInWithRedirect(provider);
+        }
+        say('تسجيل الدخول ما كملش: ' + (err && err.code ? err.code : 'خطأ'), 'warn');
+      });
+    };
+    api.signOut = function(){ auth.signOut(); };
+  }
+
+  function claimAndPull(u){
+    var db = api.db;
+    var ownerRef = db.collection('config').doc('owner');
+    ownerRef.get().then(function(snap){
+      if (!snap.exists) return ownerRef.set({ uid: u.uid, claimedAt: firebase.firestore.FieldValue.serverTimestamp() });
+      if (snap.data().uid !== u.uid) { say('الحساب ده مش صاحب التقييمات، والتقييمات الخاصة مش هتتزامن عليه.', 'warn'); throw new Error('not-owner'); }
+    }).then(function(){
+      return db.collection('users').doc(u.uid).get();
+    }).then(function(snap){
+      var remote = (snap.exists && snap.data() && snap.data().ratings) || {};
+      api.ready = true;
+      if (api.pull) api.pull(remote);
+      say('متزامن مع حسابك.', 'ok');
+    }).catch(function(err){
+      if (err && err.message === 'not-owner') return;
+      api.ready = false;
+      say('التقييم محفوظ على المتصفح ده. المزامنة وقعت: ' + (err && err.code ? err.code : 'خطأ'), 'warn');
+    });
+  }
+
+  api.push = function(k, value){
+    if (!api.ready || !api.user) return;
+    var db = api.db, uid = api.user.uid;
+    var doc = db.collection('users').doc(uid);
+    var payload = { updatedAt: firebase.firestore.FieldValue.serverTimestamp(), uid: uid };
+    if (value) payload['ratings.' + k] = value;
+    else payload['ratings.' + k] = firebase.firestore.FieldValue.delete();
+    doc.set(payload, { merge: true }).catch(function(err){
+      say('التقييم اتحفظ على المتصفح، بس المزامنة فشلت: ' + (err && err.code ? err.code : 'خطأ'), 'warn');
+    });
+  };
+
+  api.pull = function(remote){ if (window.__ratingsPull) window.__ratingsPull(remote); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+</script>
 </head>
 <body>
 
@@ -1275,7 +1388,67 @@ window.SHEET_STATE = { seen:{}, read:{}, imp:{}, tick:{}, tickR:{}, ok:false, er
     if(byTheme[-1]&&byTheme[-1].length) GROUPS.push({id:'other',h:'غير مصنّف',eps:byTheme[-1]});
   })();
 
-  var filter='all', sort='num';
+  /* Personal ratings are intentionally independent of S, SHEET_STATE and pushTick. */
+  var RATING_KEY='essam-episode-personal-ratings-v1';
+  var ratings=Object.create(null), ratingMessage='';
+  var metrics={benefit:'الاستفادة',inspiration:'الإلهام'};
+  var episodeKeys=Object.create(null);
+  ALL.forEach(function(e){ episodeKeys[e.k]=true; });
+  function ratingIsValid(v){ return Number.isInteger(v)&&v>=1&&v<=10; }
+  try {
+    var stored=JSON.parse(localStorage.getItem(RATING_KEY)||'{}');
+    if(stored&&typeof stored==='object'&&!Array.isArray(stored)) Object.keys(stored).forEach(function(k){
+      if(!episodeKeys[k]||!stored[k]||typeof stored[k]!=='object') return;
+      var v={}; Object.keys(metrics).forEach(function(m){ if(ratingIsValid(stored[k][m])) v[m]=stored[k][m]; });
+      if(Object.keys(v).length) ratings[k]=v;
+    });
+  } catch(e){ ratingMessage='تعذّر قراءة التقييمات المحفوظة على المتصفح ده.'; }
+  function getRating(k,m){ return ratings[k]&&ratingIsValid(ratings[k][m])?ratings[k][m]:null; }
+  function putRating(k,m,value){
+    if(!episodeKeys[k]||!Object.prototype.hasOwnProperty.call(metrics,m)||!(value===null||ratingIsValid(value))) return false;
+    var next=Object.assign(Object.create(null),ratings), current=Object.assign({},next[k]||{});
+    if(value===null) delete current[m]; else current[m]=value;
+    if(Object.keys(current).length) next[k]=current; else delete next[k];
+    try{ localStorage.setItem(RATING_KEY,JSON.stringify(next)); }
+    catch(e){ ratingMessage='التقييم ما اتحفظش. المتصفح مش سامح بالحفظ دلوقتي.'; return false; }
+    ratings=next; ratingMessage='';
+    if(window.__ratingsSync && window.__ratingsSync.push) window.__ratingsSync.push(k, next[k]||null);
+    return true;
+  }
+  window.__ratingsSyncPaint=function(){ paintSyncBar(); };
+  function syncBarHTML(){
+    var s=window.__ratingsSync||{}, u=s.user;
+    if(!u) return '<button type="button" class="rating-sync-btn" id="rating-sync-signin">تسجيل الدخول لجوجل للمزامنة</button>';
+    var email=(u.email||'').replace(/</g,'&lt;');
+    return '<span class="rating-sync-who">متزامن: '+email+'</span><button type="button" class="rating-sync-btn" id="rating-sync-signout">خروج</button>';
+  }
+  function paintSyncBar(){
+    var bar=panelEl.querySelector('.rating-sync'); if(!bar) return;
+    var s=window.__ratingsSync||{};
+    bar.innerHTML=syncBarHTML();
+    var st=panelEl.querySelector('.rating-status');
+    if(st) st.textContent=s.status||'';
+    if(st) st.setAttribute('data-tone', s.tone||'');
+  }
+  window.__ratingsPull=function(remote){
+    var keys=Object.keys(remote||{}), changed=false;
+    keys.forEach(function(k){
+      if(!episodeKeys[k]) return;
+      var v=remote[k]; if(!v||typeof v!=='object') return;
+      var cur=ratings[k]||{}, merged=Object.assign({},cur);
+      Object.keys(metrics).forEach(function(m){ if(ratingIsValid(v[m])) merged[m]=v[m]; });
+      if(Object.keys(merged).length){ if(JSON.stringify(merged)!==JSON.stringify(cur)){ ratings[k]=merged; changed=true; } }
+    });
+    // anything rated on this device but missing on the server goes up
+    Object.keys(ratings).forEach(function(k){ if(!remote[k]) { window.__ratingsSync.push(k, ratings[k]); } });
+    try{ localStorage.setItem(RATING_KEY,JSON.stringify(ratings)); }catch(e){}
+    if(changed) render(); else paintSyncBar();
+  };
+  var rankBase=Object.create(null), rankedList=[];
+  GROUPS.forEach(function(g){ g.eps.slice().sort(function(a,b){ return a.n-b.n; }).forEach(function(e){
+    rankBase[e.k]=rankedList.length; rankedList.push(e);
+  }); });
+  var filter='all', sort='num', personalOrder='original';
   var openIds={}, built={};
   var panelEl=document.getElementById('panel'), tabsEl=document.getElementById('tabs');
   if(!panelEl||!tabsEl) return;
@@ -1318,13 +1491,57 @@ window.SHEET_STATE = { seen:{}, read:{}, imp:{}, tick:{}, tickR:{}, ok:false, er
   }
   function impLabel(e){ return e.type==='theory'?'غيّر نظرتي':'بطبّق'; }
 
+  function setPersonalOrder(mode){
+    if(mode!=='original'&&!Object.prototype.hasOwnProperty.call(metrics,mode)) return;
+    personalOrder=mode;
+    if(mode==='original') sort='num';
+    render();
+    var c=panelEl.querySelector('.rating-order[data-rating-order="'+mode+'"]');
+    if(c) c.focus({preventScroll:true});
+  }
+  function ratingIcon(m){
+    var path=m==='inspiration'?'M12 2c.8 6 4.2 9.2 10 10-5.8.8-9.2 4-10 10-.8-6-4.2-9.2-10-10 5.8-.8 9.2-4 10-10z':'M12 2.5l2.8 5.7 6.3.9-4.5 4.4 1.1 6.2-5.7-3-5.7 3 1.1-6.2-4.5-4.4 6.3-.9z';
+    return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="'+path+'"/></svg>';
+  }
+  function refreshRatingControl(k,m){
+    var old=panelEl.querySelector('.rating-field[data-k="'+k+'"][data-metric="'+m+'"]');
+    var episode=ALL.find(function(e){return e.k===k;});
+    if(old&&episode){
+      var row=old.closest('.trow');
+      old.outerHTML=ratingField(episode,m);
+      if(m==='inspiration'&&row){
+        var inspired=getRating(k,'inspiration');
+        if(inspired===null){row.removeAttribute('data-inspiration-rated');row.style.removeProperty('--episode-gold');}
+        else{row.setAttribute('data-inspiration-rated','true');row.style.setProperty('--episode-gold',goldStrength(inspired));}
+      }
+    }
+  }
+  function finishRating(k,m,v){
+    var ok=putRating(k,m,v);
+    var status=panelEl.querySelector('.rating-status'); if(status) status.textContent=ratingMessage;
+    if(ok&&personalOrder===m) render(); else refreshRatingControl(k,m);
+    var field=panelEl.querySelector('.rating-field[data-k="'+k+'"][data-metric="'+m+'"]');
+    if(field){ var focus=field.querySelector('input:checked')||field.querySelector('input'); if(focus) focus.focus({preventScroll:true}); }
+  }
+  function ratingField(e,m){
+    var selected=getRating(e.k,m), label=metrics[m], icon=ratingIcon(m);
+    var titleid='rating-'+e.k+'-'+m+'-heading', opts='';
+    for(var n=1;n<=10;n++) opts+='<label class="rating-choice'+(selected!==null&&n<=selected?' is-lit':'')+'" title="'+ar(n)+' من ١٠">'+
+      '<input type="radio" name="'+e.k+'-'+m+'" data-personal-metric="'+m+'" data-k="'+e.k+'" value="'+n+'"'+(n===selected?' checked':'')+' aria-label="'+ar(n)+' من ١٠">'+icon+'</label>';
+    return '<fieldset class="rating-field '+m+'" data-k="'+e.k+'" data-metric="'+m+'" aria-labelledby="'+titleid+'">'+
+      '<div class="rating-title" id="'+titleid+'">'+icon+'<span>'+label+'</span><span class="rating-title-value">'+(selected===null?'من غير تقييم':ar(selected)+' من ١٠')+'</span>'+
+      (selected===null?'':'<button class="rating-clear" type="button" aria-label="مسح تقييم '+label+'" data-k="'+e.k+'" data-metric="'+m+'">مسح</button>')+'</div><div class="rating-stars">'+opts+'</div></fieldset>';
+  }
+  function goldStrength(v){ return (0.24 + v*0.07).toFixed(2); }
   function rowHTML(e){
     var s=st(e.k);
     var dots='';
     for(var i=1;i<=5;i++){ dots+='<button class="tdot'+(s.i>=i?' f'+s.i:'')+'" type="button" data-k="'+e.k+'" data-i="'+i+'" aria-label="أثر '+i+' من ٥" aria-pressed="'+(s.i===i)+'"></button>'; }
     var acts=(e.yt?'<a class="vbtn" href="'+esc(e.yt)+'" target="_blank" rel="noopener" title="الحلقة على يوتيوب" aria-label="الحلقة على يوتيوب"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="width:15px;height:15px"><path d="M8.5 5.2v13.6L19.5 12z"/></svg></a>':'')+
              (e.url?'<a class="vbtn" href="'+esc(e.url)+'" target="_blank" rel="noopener" title="مستند الاستخلاص" aria-label="مستند الاستخلاص"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7.5A1.5 1.5 0 0 0 6 4.5v15A1.5 1.5 0 0 0 7.5 21h9a1.5 1.5 0 0 0 1.5-1.5V7z"/><path d="M14 3v4h4"/><path d="M9 12.5h6M9 16h4"/></svg></a>':'');
-    return '<div class="trow" data-k="'+e.k+'">'+
+    var inspiration=getRating(e.k,'inspiration');
+    var accent=inspiration===null?'':' data-inspiration-rated="true" style="--episode-gold:'+goldStrength(inspiration)+'"';
+    return '<div class="trow" data-k="'+e.k+'"'+accent+'>'+
       '<div class="trow-x"><div class="trow-t">'+esc(e.title)+'</div>'+
         '<div class="trow-m"><span class="trow-d">'+esc(e.when)+'</span>'+
         '<span class="tchip '+(e.type==='theory'?'th':'pr')+'">'+(e.type==='theory'?'نظري':'عملي')+'</span>'+
@@ -1333,7 +1550,7 @@ window.SHEET_STATE = { seen:{}, read:{}, imp:{}, tick:{}, tickR:{}, ok:false, er
         '<label class="tchk"><input type="checkbox" data-k="'+e.k+'" data-f="h"'+(s.h?' checked':'')+'>سمعت</label>'+
         '<label class="tchk"><input type="checkbox" data-k="'+e.k+'" data-f="r"'+(s.r?' checked':'')+'>قريت</label>'+
         '<div class="timp"><span class="timp-l">'+impLabel(e)+'</span><span class="tdots">'+dots+'</span></div>'+
-      '</div></div>';
+      '</div><div class="rating-pair">'+ratingField(e,'benefit')+ratingField(e,'inspiration')+'</div></div>';
   }
 
   function groupMeta(g){
@@ -1386,16 +1603,30 @@ window.SHEET_STATE = { seen:{}, read:{}, imp:{}, tick:{}, tickR:{}, ok:false, er
         '<option value="num"'+(sort==='num'?' selected':'')+'>رقم الحلقة</option>'+
         '<option value="least"'+(sort==='least'?' selected':'')+'>الأقل إنجازاً الأول</option>'+
         '<option value="newest"'+(sort==='newest'?' selected':'')+'>الأحدث</option>'+
-      '</select></label><button class="tk-reset" type="button" id="tk-reset">تصفير</button></div></div>';
+      '</select></label><button class="tk-reset" type="button" id="tk-reset" title="تصفير علامات المتابعة فقط">تصفير</button></div>'+
+      '<div class="rating-controls"><div class="rating-sort-set" role="group" aria-label="ترتيب تقييمات الحلقات">'+
+        '<button type="button" class="rating-order" data-rating-order="original" aria-pressed="'+(personalOrder==='original'&&sort==='num')+'">الترتيب الأصلي</button>'+
+        '<button type="button" class="rating-order" data-rating-order="benefit" aria-pressed="'+(personalOrder==='benefit')+'">الأعلى استفادة</button>'+
+        '<button type="button" class="rating-order" data-rating-order="inspiration" aria-pressed="'+(personalOrder==='inspiration')+'">الأعلى إلهامًا</button>'+
+      '</div><p class="rating-note">التقييم شخصي واختياري، واللي مش متقيّم مبيتحسبش صفر.</p><span class="rating-sync">'+syncBarHTML()+'</span><span class="rating-status" role="status" data-tone="">'+esc(ratingMessage)+'</span></div></div>';
   }
 
   function render(){
     var html='<div id="track-root">'+barHTML()+'<div class="tk-list">';
     var shown=0;
-    GROUPS.forEach(function(g){
-      if(!rowsOf(g).length) return; shown++;
-      html+=groupShell(g);
-    });
+    if(personalOrder==='original'){
+      GROUPS.forEach(function(g){
+        if(!rowsOf(g).length) return; shown++;
+        html+=groupShell(g);
+      });
+    } else {
+      var sorted=rankedList.filter(pass).sort(function(a,b){
+        var av=getRating(a.k,personalOrder), bv=getRating(b.k,personalOrder);
+        return ((bv===null?-1:bv)-(av===null?-1:av)) || rankBase[a.k]-rankBase[b.k];
+      });
+      shown=sorted.length;
+      if(shown) html+='<section class="rating-flat" aria-label="الحلقات مرتبة حسب التقييم">'+sorted.map(rowHTML).join('')+'</section>';
+    }
     if(!shown) html+='<p class="tk-empty">مفيش حلقات مطابقة للفلتر ده.</p>';
     html+='</div></div>';
     panelEl.innerHTML=html;
@@ -1468,6 +1699,10 @@ window.SHEET_STATE = { seen:{}, read:{}, imp:{}, tick:{}, tickR:{}, ok:false, er
     if(t&&t.id==='tab-track'){ e.preventDefault(); e.stopPropagation(); show(); return; }
     if(t&&t.classList&&t.classList.contains('tab')&&t.id!=='tab-track'){ active=false; markTab(); return; }
     if(!active) return;
+    var ratingOrder=t&&t.closest?t.closest('.rating-order'):null;
+    if(ratingOrder){ e.preventDefault(); setPersonalOrder(ratingOrder.getAttribute('data-rating-order')); return; }
+    var clearRate=t&&t.closest?t.closest('.rating-clear'):null;
+    if(clearRate){ e.preventDefault(); finishRating(clearRate.dataset.k,clearRate.dataset.metric,null); return; }
     var g=t&&t.closest?t.closest('.tgroup-h'):null;
     if(g){ e.preventDefault();
       var id=g.getAttribute('data-g'), sec=g.parentNode;
@@ -1497,7 +1732,7 @@ window.SHEET_STATE = { seen:{}, read:{}, imp:{}, tick:{}, tickR:{}, ok:false, er
     }
     var rst=t&&t.id==='tk-reset';
     if(rst){ e.preventDefault();
-      if(window.confirm('تصفير كل علامات المتابعة (سمعت / قريت / الأثر) لكل الحلقات؟')){
+      if(window.confirm('تصفير كل علامات المتابعة (سمعت / قريت / الأثر) لكل الحلقات؟ تقييمات الاستفادة والإلهام مش هتتغير.')){
         S={}; save(); openIds={}; GROUPS.forEach(function(x,i){ if(!i) openIds[x.id]=true; }); render();
       }
       return;
@@ -1507,7 +1742,13 @@ window.SHEET_STATE = { seen:{}, read:{}, imp:{}, tick:{}, tickR:{}, ok:false, er
   document.addEventListener('change',function(e){
     var t=e.target;
     if(!active||!t) return;
-    if(t.id==='tk-sort'){ sort=t.value; openIds={}; GROUPS.forEach(function(x,i){ if(!i) openIds[x.id]=true; }); render(); return; }
+    if(t.id==='rating-sync-signin'){ e.preventDefault(); if(window.__ratingsSync&&window.__ratingsSync.signIn) window.__ratingsSync.signIn(); return; }
+    if(t.id==='rating-sync-signout'){ e.preventDefault(); if(window.__ratingsSync&&window.__ratingsSync.signOut) window.__ratingsSync.signOut(); return; }
+    if(t.id==='tk-sort'){ personalOrder='original'; sort=t.value; openIds={}; GROUPS.forEach(function(x,i){ if(!i) openIds[x.id]=true; }); render(); return; }
+    if(t.matches&&t.matches('input[data-personal-metric]')&&t.checked){
+      finishRating(t.getAttribute('data-k'),t.getAttribute('data-personal-metric'),+t.value);
+      return;
+    }
     if(t.getAttribute&&t.getAttribute('data-f')){
       var k=t.getAttribute('data-k'), f=t.getAttribute('data-f'), s=st(k);
       s[f]=!!t.checked; s.u=1; save(); refreshMeta(); paintMarks(); if(f==='h'||f==='r') pushTick(k);
