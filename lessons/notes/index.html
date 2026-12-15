@@ -279,6 +279,27 @@ footer.foot code{font-family:var(--mono);font-size:11.5px;color:var(--mut);direc
   #track-root .tk-filters{order:2;flex:1 1 380px;flex-wrap:wrap;overflow:visible;padding:0}
   #track-root .tk-tools{order:3;padding-top:0}
 }
+/* أزرار اليوتيوب/المستند جوه صفوف المتابعة (نفس شكل اللي في تاب عصام) */
+#track-root .vbtn{width:26px;height:26px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;color:#7fd3e6;border:1px solid rgba(127,211,230,.35);background:transparent;text-decoration:none;line-height:0;flex:0 0 auto}
+#track-root .vbtn svg{width:14px;height:14px;display:block;flex:0 0 auto}
+#track-root .vbtn:hover{background:rgba(127,211,230,.14);border-color:rgba(127,211,230,.6)}
+/* كارت التقدم */
+#track-root .tk-prog{border:1px solid var(--tline);border-radius:12px;background:var(--tcard);padding:10px 12px;margin-bottom:10px}
+#track-root .tp-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px}
+#track-root .tp-h{font-size:13px;font-weight:800;color:var(--ttext)}
+#track-root .tp-p{font-size:12px;color:var(--tacc);font-weight:700}
+#track-root .tp-big{height:10px;border-radius:999px;background:rgba(255,255,255,.07);overflow:hidden}
+#track-root .tp-big i{display:block;height:100%;background:var(--tacc);border-radius:999px;transition:width .25s}
+#track-root .tp-mini{display:grid;gap:6px;margin-top:10px}
+#track-root .tp-row{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;font-size:11.5px;color:var(--tmuted)}
+#track-root .tp-row b{color:var(--ttext);font-weight:700;white-space:nowrap}
+#track-root .tp-bar{height:5px;border-radius:999px;background:rgba(255,255,255,.07);overflow:hidden;display:block}
+#track-root .tp-bar i{display:block;height:100%;background:rgba(127,211,230,.75);border-radius:999px;transition:width .25s}
+/* شريط المجموعة */
+#track-root .tgroup-h .tgh-bar{flex:0 0 60px;height:5px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;display:block}
+#track-root .tgroup-h .tgh-bar i{display:block;height:100%;background:var(--tacc);border-radius:999px;transition:width .25s}
+#track-root .tgroup.done .tgh-n,#track-root .tgroup.done .tgh-m{color:#8ef0b8}
+#track-root .tgroup.done .tgh-bar i{background:#8ef0b8}
 
 </style>
 </head>
@@ -1111,7 +1132,7 @@ const EP_TYPE = {"4":"عملي","5":"نظري","6":"نظري","7":"نظري","8"
     if(byTheme[-1]&&byTheme[-1].length) GROUPS.push({id:'other',h:'غير مصنّف',eps:byTheme[-1]});
   })();
 
-  var filter='all', sort='num';
+  var filter='all', sort='least';
   var openIds={}, built={};
   var panelEl=document.getElementById('panel'), tabsEl=document.getElementById('tabs');
   if(!panelEl||!tabsEl) return;
@@ -1145,6 +1166,7 @@ const EP_TYPE = {"4":"عملي","5":"نظري","6":"نظري","7":"نظري","8"
     }
     return list;
   }
+  function heardOf(g){ var c=0; g.eps.forEach(function(e){ if(st(e.k).h) c++; }); return c; }
   function avgImpact(g){
     if(!g.eps.length) return 0;
     var t=0; g.eps.forEach(function(e){ t+=(st(e.k).i||0); });
@@ -1170,17 +1192,34 @@ const EP_TYPE = {"4":"عملي","5":"نظري","6":"نظري","7":"نظري","8"
       '</div></div>';
   }
 
+  function groupMeta(g){
+    var h=heardOf(g), n=g.eps.length, pct=n?Math.round(h/n*100):0;
+    return '<span class="tgh-m">سمعت '+ar(h)+'/'+ar(n)+'</span>'+
+           '<span class="tgh-bar"><i style="width:'+pct+'%"></i></span>';
+  }
   function groupShell(g){
     var list=rowsOf(g);
-    var meta='<span class="tgh-m">'+ar(g.eps.length)+' حلقة · أثر <b>'+ar(avgImpact(g).toFixed(1).replace('.','٫'))+'</b></span>';
-    return '<section class="tgroup'+(openIds[g.id]?' open':'')+'" data-g="'+g.id+'">'+
+    var done=g.eps.length&&heardOf(g)===g.eps.length;
+    return '<section class="tgroup'+(openIds[g.id]?' open':'')+(done?' done':'')+'" data-g="'+g.id+'">'+
       '<button class="tgroup-h" type="button" data-g="'+g.id+'" aria-expanded="'+(!!openIds[g.id])+'">'+
-        '<span class="tgh-ar">›</span><span class="tgh-n">'+esc(g.h)+'</span>'+meta+'</button>'+
+        '<span class="tgh-ar">›</span><span class="tgh-n">'+esc(g.h)+'</span>'+groupMeta(g)+'</button>'+
       '<div class="tgroup-b" data-body="'+g.id+'">'+(openIds[g.id]?list.map(rowHTML).join(''):'')+'</div></section>';
   }
 
+  function pct(a,b){ return b?Math.round(a/b*100):0; }
+  function progHTML(){
+    var n=ALL.length, h=countH(), r=countR(), i4=countI4();
+    return '<div class="tk-prog">'+
+      '<div class="tp-top"><span class="tp-h">سمعت '+ar(h)+' من '+ar(n)+'</span><span class="tp-p">'+ar(pct(h,n))+'٪</span></div>'+
+      '<div class="tp-big"><i style="width:'+pct(h,n)+'%"></i></div>'+
+      '<div class="tp-mini">'+
+        '<div class="tp-row"><span>سمعت</span><span class="tp-bar"><i style="width:'+pct(h,n)+'%"></i></span><b>'+ar(h)+' · '+ar(pct(h,n))+'٪</b></div>'+
+        '<div class="tp-row"><span>قريت</span><span class="tp-bar"><i style="width:'+pct(r,n)+'%"></i></span><b>'+ar(r)+' · '+ar(pct(r,n))+'٪</b></div>'+
+        '<div class="tp-row"><span>أثر ٤+</span><span class="tp-bar"><i style="width:'+pct(i4,n)+'%"></i></span><b>'+ar(i4)+' · '+ar(pct(i4,n))+'٪</b></div>'+
+      '</div></div>';
+  }
   function barHTML(){
-    return '<div class="tk-bar">'+
+    return '<div class="tk-bar">'+progHTML()+
       '<div class="tk-count"><span>سمعت <b>'+ar(countH())+'</b>/'+ar(ALL.length)+'</span><span class="tk-sep">·</span>'+
       '<span>قريت <b>'+ar(countR())+'</b></span><span class="tk-sep">·</span>'+
       '<span>أثر ٤+ <b>'+ar(countI4())+'</b></span></div>'+
@@ -1193,8 +1232,8 @@ const EP_TYPE = {"4":"عملي","5":"نظري","6":"نظري","7":"نظري","8"
         '<button class="tk-chip'+(filter==='theory'?' on':'')+'" type="button" data-flt="theory">نظري</button>'+
       '</div>'+
       '<div class="tk-tools"><label class="tk-sort">ترتيب<select id="tk-sort">'+
-        '<option value="num"'+(sort==='num'?' selected':'')+'>رقم الحلقة</option>'+
         '<option value="least"'+(sort==='least'?' selected':'')+'>الأقل إنجازاً الأول</option>'+
+        '<option value="num"'+(sort==='num'?' selected':'')+'>رقم الحلقة</option>'+
         '<option value="newest"'+(sort==='newest'?' selected':'')+'>الأحدث</option>'+
       '</select></label><button class="tk-reset" type="button" id="tk-reset">تصفير</button></div></div>';
   }
@@ -1215,9 +1254,13 @@ const EP_TYPE = {"4":"عملي","5":"نظري","6":"نظري","7":"نظري","8"
   function refreshMeta(){
     GROUPS.forEach(function(g){
       var sec=panelEl.querySelector('.tgroup[data-g="'+g.id+'"]'); if(!sec) return;
-      var m=sec.querySelector('.tgh-m');
-      if(m) m.innerHTML=ar(g.eps.length)+' حلقة · أثر <b>'+ar(avgImpact(g).toFixed(1).replace('.','٫'))+'</b>';
+      var h=heardOf(g), n=g.eps.length, done=n&&h===n;
+      var m=sec.querySelector('.tgh-m'); if(m) m.innerHTML='سمعت '+ar(h)+'/'+ar(n);
+      var bar=sec.querySelector('.tgh-bar i'); if(bar) bar.style.width=(n?Math.round(h/n*100):0)+'%';
+      sec.classList.toggle('done',!!done);
     });
+    var pr=panelEl.querySelector('.tk-prog');
+    if(pr){ var tmp=document.createElement('div'); tmp.innerHTML=progHTML(); pr.parentNode.replaceChild(tmp.firstChild,pr); }
     var c=panelEl.querySelector('.tk-count');
     if(c) c.innerHTML='<span>سمعت <b>'+ar(countH())+'</b>/'+ar(ALL.length)+'</span><span class="tk-sep">·</span>'+
       '<span>قريت <b>'+ar(countR())+'</b></span><span class="tk-sep">·</span>'+
