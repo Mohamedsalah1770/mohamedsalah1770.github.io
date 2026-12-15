@@ -221,6 +221,60 @@ footer.foot code{font-family:var(--mono);font-size:11.5px;color:var(--mut);direc
   #home-back{max-width:calc(100vw - 24px)}
 }
 </style>
+<style id="track-css">
+/* ===== تاب المتابعة ===== */
+#track-root{--tacc:#7fd3e6;--tmuted:#a9c0d6;--ttext:#dff6fb;--tline:rgba(127,211,230,.22);--tcard:rgba(127,211,230,.055);}
+#track-root .tk-bar{position:sticky;top:0;z-index:5;background:linear-gradient(#0b1a22 78%,rgba(11,26,34,.82));backdrop-filter:blur(6px);padding:10px 2px 8px;border-bottom:1px solid var(--tline);margin-bottom:10px}
+#track-root .tk-count{font-size:13px;color:var(--ttext);font-weight:700;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+#track-root .tk-count b{color:var(--tacc);font-weight:800}
+#track-root .tk-count .tk-sep{color:rgba(169,192,214,.5)}
+#track-root .tk-filters{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}
+#track-root .tk-filters::-webkit-scrollbar{display:none}
+#track-root .tk-chip{flex:0 0 auto;font:inherit;font-size:12px;color:var(--tmuted);background:transparent;border:1px solid var(--tline);border-radius:999px;padding:5px 11px;cursor:pointer;white-space:nowrap}
+#track-root .tk-chip.on{color:#08161d;background:var(--tacc);border-color:var(--tacc);font-weight:700}
+#track-root .tk-tools{display:flex;gap:8px;align-items:center;padding-top:8px;flex-wrap:wrap}
+#track-root .tk-sort{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--tmuted)}
+#track-root .tk-sort select{font:inherit;font-size:12px;color:var(--ttext);background:rgba(255,255,255,.04);border:1px solid var(--tline);border-radius:8px;padding:5px 8px}
+#track-root .tk-reset{margin-inline-start:auto;font:inherit;font-size:12px;color:#ff9a9a;background:transparent;border:1px solid rgba(255,154,154,.35);border-radius:8px;padding:5px 10px;cursor:pointer}
+#track-root .tk-reset:hover{background:rgba(255,154,154,.12)}
+#track-root .tgroup{border:1px solid var(--tline);border-radius:12px;margin:0 0 10px;overflow:hidden;background:var(--tcard)}
+#track-root .tgroup-h{display:flex;align-items:center;gap:8px;width:100%;font:inherit;text-align:start;background:transparent;border:0;color:var(--ttext);padding:12px;cursor:pointer}
+#track-root .tgroup-h .tgh-n{flex:1 1 auto;font-size:14px;font-weight:800;min-width:0}
+#track-root .tgroup-h .tgh-m{flex:0 0 auto;font-size:11.5px;color:var(--tmuted);white-space:nowrap}
+#track-root .tgroup-h .tgh-m b{color:var(--tacc);font-weight:700}
+#track-root .tgroup-h .tgh-ar{flex:0 0 auto;color:var(--tacc);transition:transform .18s}
+#track-root .tgroup.open .tgh-ar{transform:rotate(90deg)}
+#track-root .tgroup-b{display:none;border-top:1px solid var(--tline)}
+#track-root .tgroup.open .tgroup-b{display:block}
+#track-root .trow{display:grid;grid-template-columns:1fr;gap:8px;padding:11px 12px;border-bottom:1px solid rgba(127,211,230,.09)}
+#track-root .trow:last-child{border-bottom:0}
+#track-root .trow-t{font-size:13px;font-weight:700;color:var(--ttext);line-height:1.45}
+#track-root .trow-m{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:4px}
+#track-root .trow-d{font-size:11.5px;color:var(--tmuted)}
+#track-root .tchip{font-size:10.5px;padding:2px 8px;border-radius:999px;border:1px solid rgba(169,192,214,.35);color:var(--tmuted)}
+#track-root .tchip.pr{border-color:rgba(127,211,230,.5);color:#9fe3f2}
+#track-root .tchip.th{border-color:rgba(214,178,255,.45);color:#d6b2ff}
+#track-root .trow-a{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#track-root .tchk{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--tmuted);cursor:pointer;user-select:none}
+#track-root .tchk input{width:16px;height:16px;accent-color:#7fd3e6;margin:0;cursor:pointer}
+#track-root .timp{margin-inline-start:auto;display:flex;align-items:center;gap:7px}
+#track-root .timp-l{font-size:11px;color:var(--tmuted)}
+#track-root .tdots{display:inline-flex;gap:4px}
+#track-root .tdot{width:15px;height:15px;border-radius:50%;border:1px solid rgba(127,211,230,.4);background:transparent;padding:0;cursor:pointer;transition:background .12s,border-color .12s}
+#track-root .tdot.f1{background:rgba(127,211,230,.22);border-color:rgba(127,211,230,.55)}
+#track-root .tdot.f2{background:rgba(127,211,230,.4)}
+#track-root .tdot.f3{background:rgba(127,211,230,.6)}
+#track-root .tdot.f4{background:rgba(127,211,230,.8)}
+#track-root .tdot.f5{background:#7fd3e6;border-color:#bdeef8}
+#track-root .tk-empty{color:var(--tmuted);font-size:13px;padding:18px 4px;text-align:center}
+@media (min-width:760px){
+  #track-root .trow{grid-template-columns:1fr auto;align-items:center;gap:10px 16px}
+  #track-root .trow-a{justify-content:flex-end}
+  #track-root .timp{margin-inline-start:0}
+  #track-root .trow-t{font-size:13.5px}
+}
+
+</style>
 </head>
 <body>
 
@@ -993,6 +1047,244 @@ render();
   try{ mo.observe(tabsEl,{childList:true}); mo.observe(panelEl,{childList:true}); }catch(e){}
   injectTab(); injectStars(); markTab();
 })();
+</script>
+
+<script id="ep-type-js">
+const EP_TYPE = {"4":"عملي","5":"نظري","6":"نظري","7":"نظري","8":"نظري","9":"نظري","10":"عملي","11":"نظري","12":"عملي","13":"نظري","14":"نظري","16":"عملي","17":"نظري","18":"نظري","19":"عملي","20":"عملي","21":"نظري","22":"عملي","23":"نظري","24":"عملي","25":"نظري","26":"نظري","27":"عملي","28":"نظري","29":"نظري","30":"عملي","31":"نظري","32":"نظري","33":"عملي","34":"نظري","35":"نظري","36":"نظري","37":"عملي","38":"نظري","39":"نظري","40":"نظري","41":"نظري","42":"عملي","43":"نظري","44":"نظري","45":"عملي","46":"نظري","47":"نظري","48":"عملي","49":"عملي","50":"عملي","51":"عملي","52":"عملي","53":"نظري","54":"نظري","55":"نظري","56":"نظري","57":"عملي","58":"عملي","59":"نظري","60":"نظري","61":"عملي","62":"نظري","63":"عملي","64":"نظري","65":"نظري","66":"نظري","67":"نظري","68":"نظري","69":"نظري","70":"عملي","71":"نظري","72":"نظري","73":"نظري","74":"عملي","75":"نظري","76":"نظري","77":"عملي","78":"نظري","79":"نظري","80":"نظري","81":"نظري","82":"نظري","83":"عملي","84":"عملي","85":"عملي","86":"عملي","87":"عملي","88":"عملي","89":"عملي","90":"نظري","91":"عملي","92":"نظري","93":"عملي","94":"نظري","95":"عملي","96":"عملي","97":"نظري","98":"نظري","99":"عملي","100":"عملي","101":"عملي","102":"عملي","103":"نظري","104":"نظري","105":"نظري","106":"عملي","107":"نظري","108":"عملي","109":"عملي","110":"نظري","111":"عملي","112":"عملي","113":"نظري","114":"نظري","115":"نظري","116":"نظري","117":"نظري","118":"نظري","119":"عملي","120":"عملي","121":"عملي","122":"نظري","123":"عملي","124":"عملي","125":"عملي","126":"نظري","127":"عملي","128":"عملي","129":"نظري","130":"نظري","131":"نظري","132":"نظري","133":"عملي","134":"نظري","135":"نظري","136":"نظري","137":"عملي","138":"نظري","139":"نظري","140":"نظري","141":"نظري","142":"عملي","143":"عملي","144":"عملي","145":"عملي","146":"عملي","147":"نظري","148":"عملي","149":"نظري","150":"نظري","151":"نظري","152":"عملي","153":"نظري","154":"نظري","155":"نظري","156":"نظري","157":"عملي","158":"عملي","159":"عملي","160":"نظري","161":"نظري","162":"عملي","163":"عملي","164":"نظري","165":"عملي","166":"عملي","167":"نظري","168":"نظري","169":"نظري","170":"عملي","171":"نظري","172":"عملي","173":"عملي","174":"نظري","175":"نظري","176":"نظري","177":"نظري","178":"نظري","179":"نظري","180":"عملي","181":"نظري","182":"نظري","183":"عملي","184":"عملي","185":"عملي","186":"عملي","187":"عملي","188":"نظري","189":"عملي","190":"نظري","191":"نظري","192":"عملي","193":"عملي","194":"نظري","195":"نظري","196":"عملي","197":"نظري","198":"عملي","199":"نظري","200":"نظري","201":"عملي","202":"نظري","203":"نظري","204":"عملي","205":"عملي","206":"عملي","207":"نظري","208":"عملي","209":"نظري","210":"عملي","211":"عملي","212":"عملي","213":"نظري","214":"عملي","215":"نظري","216":"عملي","217":"نظري","218":"عملي","219":"نظري","220":"عملي","221":"نظري","222":"عملي","223":"نظري","224":"عملي","225":"نظري","226":"نظري","227":"عملي","228":"نظري","229":"عملي","230":"عملي","231":"عملي","232":"عملي","233":"عملي","234":"نظري","235":"نظري","236":"عملي","237":"نظري","238":"نظري","239":"نظري","240":"نظري","241":"عملي","242":"عملي","243":"عملي","244":"نظري","245":"نظري","246":"نظري","247":"نظري","248":"نظري","249":"نظري","250":"نظري","251":"نظري","252":"نظري","253":"نظري","254":"نظري","255":"عملي","256":"نظري","257":"عملي","258":"نظري","259":"نظري","260":"نظري","261":"نظري","262":"نظري","263":"نظري","264":"نظري","265":"نظري","266":"نظري","267":"نظري","268":"نظري","269":"عملي","270":"نظري","271":"نظري","272":"عملي","273":"عملي","274":"عملي","275":"عملي","276":"عملي","277":"عملي","278":"نظري","279":"نظري","280":"عملي","281":"عملي","282":"نظري","283":"نظري","284":"عملي","285":"عملي","286":"نظري","287":"نظري","288":"عملي","289":"عملي","290":"عملي","291":"نظري","292":"نظري","293":"عملي","294":"عملي","295":"عملي","296":"عملي","297":"نظري","298":"نظري","299":"عملي","300":"عملي","301":"نظري","302":"عملي","303":"نظري","304":"نظري","305":"عملي","306":"نظري","307":"عملي","308":"نظري","309":"عملي","310":"نظري","311":"نظري","312":"نظري","313":"عملي","314":"عملي","315":"نظري","316":"نظري","317":"نظري","318":"عملي","319":"عملي","320":"عملي","321":"عملي","322":"نظري","323":"عملي","324":"نظري","325":"نظري","326":"عملي","327":"عملي","328":"نظري","329":"نظري","330":"نظري","331":"عملي","332":"نظري","333":"عملي","334":"عملي","335":"عملي","336":"عملي","337":"نظري","338":"نظري","339":"نظري","340":"نظري","341":"عملي","342":"عملي","343":"نظري","344":"عملي","345":"نظري","346":"عملي","347":"نظري","348":"نظري","349":"عملي","350":"عملي","351":"عملي","352":"نظري","353":"نظري","354":"عملي","355":"نظري","356":"نظري","357":"عملي","358":"عملي","359":"نظري","360":"نظري","361":"نظري","362":"عملي","363":"عملي","364":"نظري","365":"عملي","366":"عملي","367":"نظري","368":"نظري","369":"نظري","370":"نظري","371":"عملي","372":"نظري","373":"عملي","374":"نظري","375":"نظري","376":"عملي","377":"عملي","378":"نظري","379":"نظري","380":"نظري","381":"نظري","382":"عملي","383":"نظري","384":"نظري","385":"عملي","386":"عملي","387":"نظري","388":"نظري","389":"عملي","390":"نظري","391":"نظري","392":"نظري","402":"نظري","476":"عملي","481":"عملي","484":"عملي","485":"عملي","490":"نظري","491":"نظري","492":"عملي","493":"عملي","494":"نظري","495":"نظري","496":"نظري","497":"عملي","498":"عملي","499":"عملي","500":"عملي","501":"نظري","502":"عملي","503":"نظري","504":"عملي","505":"عملي","506":"نظري","507":"عملي","508":"عملي","509":"نظري","510":"نظري","511":"نظري","512":"عملي","513":"عملي","514":"نظري","515":"عملي","516":"عملي","517":"عملي","518":"نظري","519":"عملي","520":"عملي","521":"نظري","522":"نظري","523":"نظري","524":"عملي","525":"عملي","526":"عملي","527":"نظري","528":"عملي","529":"نظري","530":"عملي","531":"عملي","532":"عملي","533":"نظري","534":"عملي","535":"عملي","536":"عملي","537":"عملي","538":"نظري","539":"نظري","540":"عملي","541":"عملي","542":"نظري","543":"نظري","544":"نظري","545":"عملي","546":"نظري","547":"عملي","548":"عملي","549":"عملي","550":"عملي","551":"عملي","552":"عملي","553":"نظري","554":"نظري","555":"عملي","556":"عملي","557":"عملي","558":"عملي","559":"نظري","560":"عملي","561":"عملي","562":"عملي","563":"عملي","564":"عملي","565":"نظري","566":"نظري","567":"نظري","568":"عملي","569":"نظري","570":"عملي","571":"عملي","572":"عملي","573":"عملي","574":"نظري","575":"عملي","577":"نظري","578":"عملي","579":"عملي","580":"عملي","581":"عملي","582":"عملي","583":"عملي","584":"عملي","585":"عملي","586":"عملي","587":"نظري","588":"عملي","589":"عملي","590":"نظري","591":"نظري","592":"نظري","593":"نظري","594":"نظري","595":"نظري","596":"عملي","597":"عملي","598":"عملي","599":"عملي","600":"عملي","601":"نظري","602":"عملي","604":"نظري","605":"عملي","606":"عملي","607":"عملي","608":"عملي","609":"نظري","610":"نظري"};
+</script>
+<script id="track-js">
+/* ===== تاب «متابعة»: جدول متابعة كل الحلقات ===== */
+(function(){
+  var KEY='essam-track-v1';
+  var S={}; try{ S=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ S={}; }
+  function save(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} }
+  function st(k){ if(!S[k]||typeof S[k]!=='object') S[k]={h:false,r:false,i:0}; return S[k]; }
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function ar(n){ return String(n).replace(/[0-9]/g,function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
+  function toAscii(s){ return String(s||'').replace(/[٠-٩]/g,function(c){ return String(c.charCodeAt(0)-0x0660); }); }
+  var MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  function dnum(w){
+    var p=String(w||'').trim().split(/\s+/); if(p.length<3) return 0;
+    var d=+toAscii(p[0]), m=MONTHS.indexOf(p[1]), y=+toAscii(p[2]);
+    if(!d||m<0||!y) return 0;
+    return y*10000+(m+1)*100+d;
+  }
+  var THEMES_ = (typeof THEMES!=='undefined' && THEMES)?THEMES:[];
+  var EPS_ = (typeof EPISODES!=='undefined' && EPISODES)?EPISODES:{};
+  var GROUPS=[], ALL=[];
+  (function build(){
+    var themeOf={};
+    THEMES_.forEach(function(t,i){
+      (t.items||[]).forEach(function(it){
+        if(it&&it.k==='V'&&it.v&&/^e\d+$/.test(it.v)&&themeOf[it.v]===undefined) themeOf[it.v]=i;
+      });
+    });
+    var byTheme={};
+    Object.keys(EPS_).forEach(function(k){
+      var v=EPS_[k]||{}, n=parseInt(k.slice(1),10)||0;
+      var o={k:k,n:n,title:v.title||'',when:v.when||'',yt:v.yt||'',url:v.url||'',
+             type:((typeof EP_TYPE!=='undefined'&&EP_TYPE[String(n)]==='نظري')?'theory':'practical'),
+             dn:dnum(v.when), th:(themeOf[k]===undefined?-1:themeOf[k])};
+      ALL.push(o);
+      (byTheme[o.th]=byTheme[o.th]||[]).push(o);
+    });
+    ALL.sort(function(a,b){return a.n-b.n;});
+    THEMES_.forEach(function(t,i){
+      if(byTheme[i]&&byTheme[i].length) GROUPS.push({id:t.id,h:t.h,eps:byTheme[i]});
+    });
+    if(byTheme[-1]&&byTheme[-1].length) GROUPS.push({id:'other',h:'غير مصنّف',eps:byTheme[-1]});
+  })();
+
+  var filter='all', sort='num';
+  var openIds={}, built={};
+  var panelEl=document.getElementById('panel'), tabsEl=document.getElementById('tabs');
+  if(!panelEl||!tabsEl) return;
+  var active=false, busy=false;
+
+  function countH(){ var c=0; ALL.forEach(function(e){ if(st(e.k).h) c++; }); return c; }
+  function countR(){ var c=0; ALL.forEach(function(e){ if(st(e.k).r) c++; }); return c; }
+  function countI4(){ var c=0; ALL.forEach(function(e){ if((st(e.k).i||0)>=4) c++; }); return c; }
+
+  function pass(e){
+    var s=st(e.k);
+    if(filter==='unheard') return !s.h;
+    if(filter==='read') return !!s.r;
+    if(filter==='imp4') return (s.i||0)>=4;
+    if(filter==='practical') return e.type!=='theory';
+    if(filter==='theory') return e.type==='theory';
+    return true;
+  }
+  function rowsOf(g){
+    var list=g.eps.filter(pass);
+    if(sort==='least'){
+      list.sort(function(a,b){
+        var sa=st(a.k), sb=st(b.k);
+        var va=(sa.h?1:0)+(sa.r?1:0)+(sa.i||0), vb=(sb.h?1:0)+(sb.r?1:0)+(sb.i||0);
+        return va-vb || a.n-b.n;
+      });
+    } else if(sort==='newest'){
+      list.sort(function(a,b){ return (b.dn-a.dn)||(b.n-a.n); });
+    } else {
+      list.sort(function(a,b){ return a.n-b.n; });
+    }
+    return list;
+  }
+  function avgImpact(g){
+    if(!g.eps.length) return 0;
+    var t=0; g.eps.forEach(function(e){ t+=(st(e.k).i||0); });
+    return t/g.eps.length;
+  }
+  function impLabel(e){ return e.type==='theory'?'غيّر نظرتي':'بطبّق'; }
+
+  function rowHTML(e){
+    var s=st(e.k);
+    var dots='';
+    for(var i=1;i<=5;i++){ dots+='<button class="tdot'+(s.i>=i?' f'+s.i:'')+'" type="button" data-k="'+e.k+'" data-i="'+i+'" aria-label="أثر '+i+' من ٥" aria-pressed="'+(s.i===i)+'"></button>'; }
+    var acts=(e.yt?'<a class="vbtn" href="'+esc(e.yt)+'" target="_blank" rel="noopener" title="الحلقة على يوتيوب" aria-label="الحلقة على يوتيوب"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="width:15px;height:15px"><path d="M8.5 5.2v13.6L19.5 12z"/></svg></a>':'')+
+             (e.url?'<a class="vbtn" href="'+esc(e.url)+'" target="_blank" rel="noopener" title="مستند الاستخلاص" aria-label="مستند الاستخلاص"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7.5A1.5 1.5 0 0 0 6 4.5v15A1.5 1.5 0 0 0 7.5 21h9a1.5 1.5 0 0 0 1.5-1.5V7z"/><path d="M14 3v4h4"/><path d="M9 12.5h6M9 16h4"/></svg></a>':'');
+    return '<div class="trow" data-k="'+e.k+'">'+
+      '<div class="trow-x"><div class="trow-t">'+esc(e.title)+'</div>'+
+        '<div class="trow-m"><span class="trow-d">'+esc(e.when)+'</span>'+
+        '<span class="tchip '+(e.type==='theory'?'th':'pr')+'">'+(e.type==='theory'?'نظري':'عملي')+'</span>'+
+        acts+'</div></div>'+
+      '<div class="trow-a">'+
+        '<label class="tchk"><input type="checkbox" data-k="'+e.k+'" data-f="h"'+(s.h?' checked':'')+'>سمعت</label>'+
+        '<label class="tchk"><input type="checkbox" data-k="'+e.k+'" data-f="r"'+(s.r?' checked':'')+'>قريت</label>'+
+        '<div class="timp"><span class="timp-l">'+impLabel(e)+'</span><span class="tdots">'+dots+'</span></div>'+
+      '</div></div>';
+  }
+
+  function groupShell(g){
+    var list=rowsOf(g);
+    var meta='<span class="tgh-m">'+ar(g.eps.length)+' حلقة · أثر <b>'+ar(avgImpact(g).toFixed(1).replace('.','٫'))+'</b></span>';
+    return '<section class="tgroup'+(openIds[g.id]?' open':'')+'" data-g="'+g.id+'">'+
+      '<button class="tgroup-h" type="button" data-g="'+g.id+'" aria-expanded="'+(!!openIds[g.id])+'">'+
+        '<span class="tgh-ar">›</span><span class="tgh-n">'+esc(g.h)+'</span>'+meta+'</button>'+
+      '<div class="tgroup-b" data-body="'+g.id+'">'+(openIds[g.id]?list.map(rowHTML).join(''):'')+'</div></section>';
+  }
+
+  function barHTML(){
+    return '<div class="tk-bar">'+
+      '<div class="tk-count"><span>سمعت <b>'+ar(countH())+'</b>/'+ar(ALL.length)+'</span><span class="tk-sep">·</span>'+
+      '<span>قريت <b>'+ar(countR())+'</b></span><span class="tk-sep">·</span>'+
+      '<span>أثر ٤+ <b>'+ar(countI4())+'</b></span></div>'+
+      '<div class="tk-filters">'+
+        '<button class="tk-chip'+(filter==='all'?' on':'')+'" type="button" data-flt="all">الكل</button>'+
+        '<button class="tk-chip'+(filter==='unheard'?' on':'')+'" type="button" data-flt="unheard">لسه ما سمعتش</button>'+
+        '<button class="tk-chip'+(filter==='read'?' on':'')+'" type="button" data-flt="read">قريت</button>'+
+        '<button class="tk-chip'+(filter==='imp4'?' on':'')+'" type="button" data-flt="imp4">أثر ٤+</button>'+
+        '<button class="tk-chip'+(filter==='practical'?' on':'')+'" type="button" data-flt="practical">عملي</button>'+
+        '<button class="tk-chip'+(filter==='theory'?' on':'')+'" type="button" data-flt="theory">نظري</button>'+
+      '</div>'+
+      '<div class="tk-tools"><label class="tk-sort">ترتيب<select id="tk-sort">'+
+        '<option value="num"'+(sort==='num'?' selected':'')+'>رقم الحلقة</option>'+
+        '<option value="least"'+(sort==='least'?' selected':'')+'>الأقل إنجازاً الأول</option>'+
+        '<option value="newest"'+(sort==='newest'?' selected':'')+'>الأحدث</option>'+
+      '</select></label><button class="tk-reset" type="button" id="tk-reset">تصفير</button></div></div>';
+  }
+
+  function render(){
+    var html='<div id="track-root">'+barHTML()+'<div class="tk-list">';
+    var shown=0;
+    GROUPS.forEach(function(g){
+      if(!rowsOf(g).length) return; shown++;
+      html+=groupShell(g);
+    });
+    if(!shown) html+='<p class="tk-empty">مفيش حلقات مطابقة للفلتر ده.</p>';
+    html+='</div></div>';
+    panelEl.innerHTML=html;
+    built={}; GROUPS.forEach(function(g){ if(openIds[g.id]) built[g.id]=true; });
+  }
+
+  function refreshMeta(){
+    GROUPS.forEach(function(g){
+      var sec=panelEl.querySelector('.tgroup[data-g="'+g.id+'"]'); if(!sec) return;
+      var m=sec.querySelector('.tgh-m');
+      if(m) m.innerHTML=ar(g.eps.length)+' حلقة · أثر <b>'+ar(avgImpact(g).toFixed(1).replace('.','٫'))+'</b>';
+    });
+    var c=panelEl.querySelector('.tk-count');
+    if(c) c.innerHTML='<span>سمعت <b>'+ar(countH())+'</b>/'+ar(ALL.length)+'</span><span class="tk-sep">·</span>'+
+      '<span>قريت <b>'+ar(countR())+'</b></span><span class="tk-sep">·</span>'+
+      '<span>أثر ٤+ <b>'+ar(countI4())+'</b></span>';
+  }
+
+  function markTab(){
+    var btns=tabsEl.querySelectorAll('.tab');
+    for(var i=0;i<btns.length;i++){
+      var mine=btns[i].id==='tab-track';
+      if(mine){ btns[i].setAttribute('aria-selected',active?'true':'false'); btns[i].classList.toggle('on',active); }
+      else if(active){ btns[i].setAttribute('aria-selected','false'); btns[i].classList.remove('on'); }
+    }
+  }
+  function injectTab(){
+    if(tabsEl.querySelector('#tab-track')) return;
+    var li=document.createElement('li'); li.setAttribute('role','presentation');
+    li.innerHTML='<button class="tab" type="button" role="tab" id="tab-track" aria-controls="panel" data-tab="track" aria-selected="false">متابعة</button>';
+    var essam=tabsEl.querySelector('#tab-essam-el-khawaga');
+    var host=essam?essam.parentNode:null;
+    if(host&&host.parentNode===tabsEl) tabsEl.insertBefore(li,host.nextSibling); else tabsEl.appendChild(li);
+  }
+  function show(){ active=true; markTab(); render(); }
+
+  document.addEventListener('click',function(e){
+    var t=e.target;
+    if(t&&t.id==='tab-track'){ e.preventDefault(); e.stopPropagation(); show(); return; }
+    if(t&&t.classList&&t.classList.contains('tab')&&t.id!=='tab-track'){ active=false; markTab(); return; }
+    if(!active) return;
+    var g=t&&t.closest?t.closest('.tgroup-h'):null;
+    if(g){ e.preventDefault();
+      var id=g.getAttribute('data-g'), sec=g.parentNode;
+      var isOpen=sec.classList.contains('open');
+      sec.classList.toggle('open',!isOpen); g.setAttribute('aria-expanded',String(!isOpen));
+      openIds[id]=!isOpen;
+      var body=sec.querySelector('[data-body="'+id+'"]');
+      if(!isOpen && body && !built[id]){
+        var grp=null; GROUPS.forEach(function(x){ if(x.id===id) grp=x; });
+        if(grp) body.innerHTML=rowsOf(grp).map(rowHTML).join('');
+        built[id]=true;
+      }
+      return;
+    }
+    var chip=t&&t.closest?t.closest('.tk-chip'):null;
+    if(chip){ e.preventDefault(); filter=chip.getAttribute('data-flt')||'all'; openIds={}; if(GROUPS[0]) openIds[GROUPS[0].id]=true; render(); return; }
+    var dot=t&&t.closest?t.closest('.tdot'):null;
+    if(dot){ e.preventDefault();
+      var k=dot.getAttribute('data-k'), lvl=+dot.getAttribute('data-i');
+      var s=st(k); s.i=(s.i===lvl)?0:lvl; save();
+      var row=dot.closest('.trow');
+      if(row){
+        var dots=row.querySelectorAll('.tdot');
+        for(var i=0;i<dots.length;i++){ var nn=+dots[i].getAttribute('data-i'); dots[i].className='tdot'+(s.i>=nn?' f'+s.i:''); dots[i].setAttribute('aria-pressed',String(s.i===nn)); }
+      }
+      refreshMeta(); return;
+    }
+    var rst=t&&t.id==='tk-reset';
+    if(rst){ e.preventDefault();
+      if(window.confirm('تصفير كل علامات المتابعة (سمعت / قريت / الأثر) لكل الحلقات؟')){
+        S={}; save(); openIds={}; GROUPS.forEach(function(x,i){ if(!i) openIds[x.id]=true; }); render();
+      }
+      return;
+    }
+  },true);
+
+  document.addEventListener('change',function(e){
+    var t=e.target;
+    if(!active||!t) return;
+    if(t.id==='tk-sort'){ sort=t.value; openIds={}; GROUPS.forEach(function(x,i){ if(!i) openIds[x.id]=true; }); render(); return; }
+    if(t.getAttribute&&t.getAttribute('data-f')){
+      var k=t.getAttribute('data-k'), f=t.getAttribute('data-f'), s=st(k);
+      s[f]=!!t.checked; save(); refreshMeta();
+    }
+  },true);
+
+  var mo=new MutationObserver(function(){
+    if(busy) return; busy=true;
+    setTimeout(function(){ busy=false; injectTab(); if(active&&!panelEl.querySelector('#track-root')) render(); },60);
+  });
+  try{ mo.observe(tabsEl,{childList:true}); }catch(e){}
+  injectTab();
+})();
+
 </script>
 
 </body>
