@@ -101,6 +101,10 @@ h1{font-size:30px;line-height:1.35;margin:13px 0 6px;color:#fff;font-weight:900;
 .steps li > .meta{grid-column:1 / -1}
 .steps li p.srcbox,.srcbox{grid-column:1 / -1;margin:3px 0 0;font-size:11px;line-height:1.8;font-weight:400;
   color:rgba(232,239,249,.58);padding-top:8px;border-top:1px solid rgba(42,61,92,.35)}
+.by{grid-column:2;margin:10px 0 0;font-size:12.5px;font-weight:700;color:var(--mut2)}
+.srcbox a{color:inherit;text-decoration:underline;text-underline-offset:3px;
+  text-decoration-color:rgba(34,211,238,.45)}
+.srcbox a:hover{color:#a5f3fc;text-decoration-color:currentColor}
 /* نفس شكل سطر المصدر للكروت القديمة جوه مواضيع تاب د. عصام */
 .topic-b .meta .date,.topic-b .meta .src{font-size:11px;font-weight:400;color:rgba(232,239,249,.58)}
 .topic-b .meta{border-top:1px solid rgba(42,61,92,.35);padding-top:8px}
@@ -479,7 +483,14 @@ const DATA = {
       en: 'Quotes',
       unit: ['جملة', 'جملة', 'جمل'],
       all: false,
-      items: []
+      items: [
+        {
+          text: 'أو شهوة لو سيبت نفسك ليها هتستهلك طاقتك وتركيزك وهتشوه صورتك قدام نفسك وتمرّضك نفسياً',
+          by: 'بقلم د منجي',
+          srcLine: 'المصدر: بوست فيسبوك — facebook.com/share/p/1AWJvUxkJL',
+          srcHref: 'https://www.facebook.com/share/p/1AWJvUxkJL/'
+        }
+      ]
     },
     {
       id: 'essam-el-khawaga',
@@ -714,6 +725,11 @@ let themeFilter = 'all';
 let filterOpen = false;
 
 function themeItem(it){
+  /* بند بيحمل نصه بنفسه (زي كروت تاب «اقتباسات») — مفيش لزوم يدوّر على كارت في تاب تاني */
+  if (it.text && !it.k) {
+    return { text: it.text, date: it.date || '', src: it.src || '', by: it.by || '',
+      srcLine: it.srcLine || '', srcHref: it.srcHref || '', img: it.img || '', imgAlt: it.imgAlt || '', vid: null };
+  }
   if (it.k === 'V') {
     const v = it.v ? EPISODES[it.v] : VIDEO_QUOTES;
     if (!v) return { text: '', date: '', src: '', vid: null, srcLine: '' };
@@ -751,11 +767,17 @@ function themeItemHTML(it){
   const lines = String(it.text).split('\n').map(function (ln) {
     return '<span class="ln' + (/^[A-Za-z]/.test(ln.trim()) ? ' lat' : '') + '" dir="auto">' + esc(ln) + '</span>';
   }).join('');
+  const srcLine = it.srcLine
+    ? (it.srcHref
+        ? '<a href="' + esc(it.srcHref) + '" target="_blank" rel="noopener">' + esc(it.srcLine) + '</a>'
+        : esc(it.srcLine))
+    : '';
   const meta = it.date
     ? '<p class="srcbox">ملاحظة — ' + esc(it.src || '') + ' · ' + esc(fmtDate(it.date)) + '</p>'
-    : (it.srcLine ? '<p class="srcbox">' + esc(it.srcLine) + '</p>' : '');
+    : (srcLine ? '<p class="srcbox">' + srcLine + '</p>' : '');
+  const by = it.by ? '<p class="by">' + esc(it.by) + '</p>' : '';
   const img = it.img ? '<img class="shot" src="' + esc(it.img) + '" alt="' + esc(it.imgAlt || '') + '" loading="lazy" decoding="async">' : '';
-  return '<li><p class="txt">' + lines + '</p>' + img + meta + '</li>';
+  return '<li><p class="txt">' + lines + '</p>' + by + img + meta + '</li>';
 }
 
 function accBtn(controls, titleHTML, count, open){
@@ -943,6 +965,13 @@ function genericTopicsHTML(t){
   }).join('') + '</div>';
 }
 
+/* تاب «اقتباسات»: كروت على طول، من غير صف مواضيع مقفول — كل اقتباس كارت لوحده */
+function quotesHTML(t){
+  const items = tabItems(t);
+  if (!items.length) return '<p class="empty">مفيش حاجة هنا لسه.</p>';
+  return '<ol class="steps">' + items.map(function (it) { return themeItemHTML(themeItem(it)); }).join('') + '</ol>';
+}
+
 function khawagaHTML(){
   const topics = THEMES.map(function (t) {
     return topicRow(t.id, esc(t.h), t.items.filter(function(i){return i.n!==0;}).length, '', groupsHTML(t), false);
@@ -975,6 +1004,8 @@ function renderPanel() {
     themeFilter = 'all';
     filterOpen = false;
     panelEl.innerHTML = khawagaHTML();
+  } else if (t.id === 'quotes') {
+    panelEl.innerHTML = quotesHTML(t);
   } else {
     panelEl.innerHTML = genericTopicsHTML(t);
   }
