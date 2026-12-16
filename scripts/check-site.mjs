@@ -101,11 +101,27 @@ if (fs.existsSync(linksPath)) {
 // ---------- 3) كل لينك في links.json لازم يكون ظاهر في index.html ----------
 // (تاب اللينكات اتفك وكل حاجة اتوزعت على الرئيسية — ممنوع لينك يضيع)
 if (data) {
+  const norm = (u, baseFile) => {
+    if (!u || /^https?:/i.test(u) || u.startsWith('#') || u.startsWith('mailto:')) return u;
+    if (u.startsWith('/')) return u;
+    return '/' + path.posix.normalize(path.posix.join(path.posix.dirname(baseFile), u));
+  };
   const targets = new Set();
-  for (const mm of html.matchAll(/href="([^"]+)"/g)) targets.add(mm[1]);
+  const hop = new Set();
+  for (const mm of html.matchAll(/href="([^"]+)"/g)) {
+    const u = norm(mm[1], 'index.html');
+    targets.add(u);
+    if (!u.startsWith('/')) continue;
+    const rel = (u.endsWith('/') ? u + 'index.html' : u).replace(/^\//, '');
+    const abs = path.join(root, rel);
+    try { if (rel.endsWith('.html') && fs.statSync(abs).isFile()) hop.add(rel); } catch (e) {}
+  }
+  for (const f of hop) {
+    for (const mm of read(f).matchAll(/href="([^"]+)"/g)) targets.add(norm(mm[1], f));
+  }
   for (const c of data.cats) for (const it of c.items) {
     if (!it.href) continue;
-    if (!targets.has(it.href)) add('B3','error', 'index.html', `لينك في links.json مش موجود على الرئيسية: ${it.href}`);
+    if (!targets.has(it.href)) add('B3','error', 'index.html', `لينك في links.json مش موجود على الرئيسية ولا على صفحة متوصّلة منها: ${it.href}`);
   }
 }
 
