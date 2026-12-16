@@ -640,7 +640,7 @@
  .fc-stage { perspective: 1300px; max-width: 900px; margin: 18px auto; }
  .fc-card {
  position: relative; width: 100%; min-height: 360px; transform-style: preserve-3d;
- transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); cursor: pointer;
+ transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); cursor: default;
  }
  .fc-card.flipped { transform: rotateY(180deg); }
  .fc-face {
@@ -2378,7 +2378,7 @@ function giBlock(num,i){
 
  <!-- 3D Flashcard Stage -->
  <div class="fc-stage">
- <div class="fc-card" id="fcCardEl" onclick="flipFlashcard()">
+ <div class="fc-card" id="fcCardEl">
  <div class="fc-face fc-front">
  <div>
  <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
@@ -2387,7 +2387,7 @@ function giBlock(num,i){
  <span class="tag tag-blue" id="fcDiffBadge">🟢 أساسي</span>
  <span class="fc-status-pill" id="fcCardStatusBadge">⚪ غير مصنفة بعد</span>
  </div>
- <span style="font-size:0.79rem; color:var(--text-muted); font-weight:700;">اضغط لقلب البطاقة أو مسطرة المسافة 🔄</span>
+ <span style="font-size:0.79rem; color:var(--text-muted); font-weight:700;">القلب بزرار «🔄 قلب البطاقة» أو بمسطرة المسافة</span>
  </div>
  <div class="fc-objective-box" id="fcObjectiveText">🎯 الهدف التعليمي: تعريف مفهوم الخريطة التشخيصية وخط الأساس Baseline الكمي</div>
  </div>
@@ -2406,7 +2406,7 @@ function giBlock(num,i){
  <span class="tag tag-success">✅ الإجابة العلمية النموذجية Pure Clinical Knowledge</span>
  <span class="tag tag-teal" id="fcBackCatBadge">المفاهيم والنماذج الأساسية</span>
  </div>
- <span style="font-size:0.79rem; color:var(--text-muted); font-weight:700;">اضغط للعودة للسؤال ↺</span>
+ <span style="font-size:0.79rem; color:var(--text-muted); font-weight:700;">زرار «🔄 قلب البطاقة» يرجّعك للسؤال ↺</span>
  </div>
 
  <div id="fcBackText" style="font-size:0.95rem; line-height:1.82; margin:auto 0; padding:12px 0;"></div>
@@ -4357,6 +4357,22 @@ function giBlock(num,i){
  const el = document.getElementById("fcCardEl");
  if (el) el.classList.toggle("flipped");
  }
+ // القلب بالكيبورد: مسطرة المسافة تقلب البطاقة — بس وهي في تاب البطاقات، ومش جوه حقل كتابة،
+ // ومفيش نص متحدد (عشان تحديد/نسخ نص من البطاقة ميكلبش الكارت).
+ document.addEventListener("keydown", function (e) {
+ if (e.key !== " " && e.key !== "Spacebar") return;
+ if (e.ctrlKey || e.altKey || e.metaKey) return;
+ const t = e.target;
+ if (t && t.closest && t.closest("input, textarea, select, button, a, [contenteditable='true'], [contenteditable='']")) return;
+ const panel = document.getElementById("tab-flashcards");
+ if (!panel || !panel.classList.contains("active")) return;
+ if (document.documentElement.classList.contains("exopen")) return;
+ let sel = "";
+ try { sel = (window.getSelection() || "").toString(); } catch (err) { sel = ""; }
+ if (sel.length > 0) return;
+ e.preventDefault();
+ flipFlashcard();
+ });
  function nextFlashcard() {
  if (activeFlashcards.length === 0) return;
  fcIndex = (fcIndex + 1) % activeFlashcards.length;
