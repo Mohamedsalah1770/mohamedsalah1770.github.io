@@ -27,7 +27,6 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'content-updates.json');
-const WINDOW = 3000; // آخر كام كوميت نقرأهم عشان نلاقي آخر تعديل خاص بكل صفحة
 const WIDE_MIN = 5; // كوميت لمس كام صفحة محتوى يبقى «تعديل على الموقع كله»
 
 // لوحة الرئيسية هي مصدر الأسماء العربية — نفس اللي بيتعرض في الكروت
@@ -132,9 +131,10 @@ function cleanLine(msg) {
     .trim();
 }
 
-// كل الكوميتات الأخيرة مع الملفات اللي اتغيرت — نداء git واحد
-function recentCommits() {
-  const raw = git(`log -${WINDOW} --date=iso-strict --format=%x01%H%x09%cd%x09%s --name-only`);
+// كوميتات مسار واحد بس — بنسأل git عن المسار نفسه، فمفيش نافذة ثابتة على الريبو كله
+// (قبل كده كنا بنقرا آخر ٤٠٠ كوميت وبندوّر فيهم، وأي صفحة آخر تعديلها أقدم من كده كانت بتختفي)
+function pathCommits(p, n = 50) {
+  const raw = git(`log -n ${n} --full-diff --date=iso-strict --format=%x01%H%x09%cd%x09%s --name-only -- "${p}"`);
   const out = [];
   for (const chunk of raw.split('\u0001').slice(1)) {
     const lines = chunk.split('\n').filter((l) => l.trim() !== '');
@@ -215,10 +215,9 @@ const HAND = (() => {
 const names = cardNames();
 const dirs = orderDirs(contentDirs());
 const paths = dirs.map((d) => d.path);
-const commits = recentCommits();
-
 const items = [];
 for (const d of dirs) {
+  const commits = pathCommits(d.path);
   const touching = [];
   const own = [];
   const content = [];
