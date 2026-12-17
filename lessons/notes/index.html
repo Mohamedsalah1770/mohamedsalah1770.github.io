@@ -2161,7 +2161,7 @@ body.epn-lock{overflow:hidden}
   /* ---------- تاب «ملاحظاتي» ---------- */
   function listHTML(){
     var keys=Object.keys(N).filter(hasNote).sort(function(a,b){ return (N[b].u||0)-(N[a].u||0); });
-    var bar='<div class="epn-lhead"><span class="epn-lh">حصاد الحلقات</span>'+
+    var bar='<div class="epn-lhead"><span class="epn-lh">حصاد الخواجة</span>'+
       '<span class="epn-lcount">'+ar(keys.length)+' حلقة فيها ملاحظات</span></div>'+
       '<div class="epn-lbar">'+
       '<button type="button" class="epn-lbtn" id="epn-export">تنزيل نسخة من الملاحظات</button>'+
@@ -2197,7 +2197,7 @@ body.epn-lock{overflow:hidden}
   function injectTab(){
     if(tabsEl.querySelector('#tab-epn')) return;
     var li=document.createElement('li'); li.setAttribute('role','presentation');
-    li.innerHTML='<button class="tab" type="button" role="tab" id="tab-epn" aria-controls="panel" data-tab="epn" aria-selected="false">حصاد الحلقات <span class="n" id="epn-count">'+ar(noteCount())+'</span></button>';
+    li.innerHTML='<button class="tab" type="button" role="tab" id="tab-epn" aria-controls="panel" data-tab="epn" aria-selected="false">حصاد الخواجة <span class="n" id="epn-count">'+ar(noteCount())+'</span></button>';
     var track=tabsEl.querySelector('#tab-track'), host=track?track.parentNode:null;
     if(host&&host.parentNode===tabsEl) tabsEl.insertBefore(li,host.nextSibling); else tabsEl.appendChild(li);
   }
