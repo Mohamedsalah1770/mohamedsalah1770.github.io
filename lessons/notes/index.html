@@ -1923,11 +1923,12 @@ window.SHEET_STATE = { seen:{}, read:{}, imp:{}, tick:{}, tickR:{}, ok:false, er
 <style id="ep-notes-css">
 /* ===== 📝 ملاحظات كل حلقة ===== */
 .epn-btn{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-width:34px;height:32px;padding:0 8px;
-  border-radius:10px;border:1px solid rgba(127,211,230,.28);background:rgba(127,211,230,.06);color:#9fe3f2;
-  font:inherit;font-size:15px;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .12s,border-color .12s,color .12s}
-.epn-btn:hover{background:rgba(127,211,230,.16);border-color:rgba(127,211,230,.55)}
+  border-radius:10px;border:1px solid rgba(127,211,230,.3);background:transparent;color:#9fe3f2;opacity:.8;
+  font:inherit;font-size:15px;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .12s,border-color .12s,color .12s,opacity .12s}
+.epn-btn:hover{background:rgba(127,211,230,.16);border-color:rgba(127,211,230,.6);opacity:1}
 .epn-btn:focus-visible{outline:2px solid #7fd3e6;outline-offset:2px}
-.epn-btn.has{background:rgba(251,191,36,.18);border-color:rgba(251,191,36,.6);color:#ffd479;box-shadow:inset 0 0 0 1px rgba(251,191,36,.18)}
+.epn-btn.has{background:#7fd3e6;border-color:#bdeef8;opacity:1;box-shadow:0 0 10px rgba(127,211,230,.45)}
+.epn-btn.has:hover{background:#9fe3f2}
 .epn-btn .epn-ic{font-size:15px;line-height:1;display:block;
   font-family:'Noto Color Emoji','Apple Color Emoji','Segoe UI Emoji','Segoe UI Symbol',sans-serif}
 .vhead .epn-btn{width:30px;min-width:30px;height:30px;padding:0;margin-top:4px}
@@ -1961,6 +1962,8 @@ body.epn-lock{overflow:hidden}
 #epn .epn-ta::placeholder{color:rgba(169,192,214,.45)}
 
 /* تاب «ملاحظاتي» */
+#epn-list .epn-lhead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 8px}
+#epn-list .epn-lh{font-size:15px;font-weight:800;color:#dff6fb}
 #epn-list .epn-lbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 12px}
 #epn-list .epn-lbtn{font:inherit;font-size:12px;color:#bfeaf6;background:rgba(127,211,230,.08);
   border:1px solid rgba(127,211,230,.3);border-radius:9px;padding:7px 11px;cursor:pointer}
@@ -2158,14 +2161,15 @@ body.epn-lock{overflow:hidden}
   /* ---------- تاب «ملاحظاتي» ---------- */
   function listHTML(){
     var keys=Object.keys(N).filter(hasNote).sort(function(a,b){ return (N[b].u||0)-(N[a].u||0); });
-    var bar='<div class="epn-lbar">'+
+    var bar='<div class="epn-lhead"><span class="epn-lh">ملاحظات الحلقات</span>'+
+      '<span class="epn-lcount">'+ar(keys.length)+' حلقة فيها ملاحظات</span></div>'+
+      '<div class="epn-lbar">'+
       '<button type="button" class="epn-lbtn" id="epn-export">تنزيل نسخة من الملاحظات</button>'+
       '<button type="button" class="epn-lbtn" id="epn-import">استرجاع من ملف</button>'+
       '<input type="file" id="epn-file" accept=".json,application/json" hidden>'+
-      '<span class="epn-lcount">'+ar(keys.length)+' حلقة فيها ملاحظات</span>'+
       '<span class="epn-msg" id="epn-msg" role="status" aria-live="polite"></span></div>';
     var hint='<p class="epn-hint">الملاحظات محفوظة على المتصفح ده. عشان تتزامن بين أجهزتك، سجّل دخول جوجل من تاب «متابعة».</p>';
-    if(!keys.length) return '<div id="epn-list">'+bar+'<p class="epn-empty">لسه مفيش ملاحظات.<br>دوس 📝 جنب أي حلقة واكتب اللي انت عايزه.</p>'+hint+'</div>';
+    if(!keys.length) return '<div id="epn-list">'+bar+'<p class="epn-empty">لسه مفيش ملاحظات على أي حلقة.<br>دوس 📝 جنب أي حلقة واكتب اللي انت عايزه.</p>'+hint+'</div>';
     var cards=keys.map(function(k){
       var r=N[k], title=r.ti||(r.n?'حلقة '+ar(r.n):'ملاحظة');
       return '<button type="button" class="epn-card" data-epn-open="'+esc(k)+'">'+
@@ -2193,7 +2197,7 @@ body.epn-lock{overflow:hidden}
   function injectTab(){
     if(tabsEl.querySelector('#tab-epn')) return;
     var li=document.createElement('li'); li.setAttribute('role','presentation');
-    li.innerHTML='<button class="tab" type="button" role="tab" id="tab-epn" aria-controls="panel" data-tab="epn" aria-selected="false">📝 ملاحظاتي <span class="n" id="epn-count">'+ar(noteCount())+'</span></button>';
+    li.innerHTML='<button class="tab" type="button" role="tab" id="tab-epn" aria-controls="panel" data-tab="epn" aria-selected="false">ملاحظات الحلقات <span class="n" id="epn-count">'+ar(noteCount())+'</span></button>';
     var track=tabsEl.querySelector('#tab-track'), host=track?track.parentNode:null;
     if(host&&host.parentNode===tabsEl) tabsEl.insertBefore(li,host.nextSibling); else tabsEl.appendChild(li);
   }
