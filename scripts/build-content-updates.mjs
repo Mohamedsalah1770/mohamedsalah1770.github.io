@@ -27,7 +27,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'content-updates.json');
-const WINDOW = 400; // آخر كام كوميت نقرأهم عشان نلاقي آخر تعديل خاص بكل صفحة
+const WINDOW = 3000; // آخر كام كوميت نقرأهم عشان نلاقي آخر تعديل خاص بكل صفحة
 const WIDE_MIN = 5; // كوميت لمس كام صفحة محتوى يبقى «تعديل على الموقع كله»
 
 // لوحة الرئيسية هي مصدر الأسماء العربية — نفس اللي بيتعرض في الكروت
