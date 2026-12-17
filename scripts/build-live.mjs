@@ -97,18 +97,19 @@ function commits() {
 }
 
 async function runs() {
+  // The repo is public, so allow local regeneration without a token. The Actions
+  // endpoint's unauthenticated rate limit is enough for this one read; CI still
+  // uses GITHUB_TOKEN as before.
   const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN || '';
-  if (!token) return { list: [], note: 'مفيش توكن — الشغلانات مش متقراية' };
   const url = `https://api.github.com/repos/${OWNER}/${NAME}/actions/runs?per_page=${RUNS_KEPT}`;
   try {
-    const r = await fetch(url, {
-      headers: {
-        authorization: `Bearer ${token}`,
-        accept: 'application/vnd.github+json',
-        'user-agent': 'salah-psych-live',
-        'x-github-api-version': '2022-11-28',
-      },
-    });
+    const headers = {
+      accept: 'application/vnd.github+json',
+      'user-agent': 'salah-psych-live',
+      'x-github-api-version': '2022-11-28',
+    };
+    if (token) headers.authorization = `Bearer ${token}`;
+    const r = await fetch(url, { headers });
     if (!r.ok) return { list: [], note: `GitHub API رد ${r.status}` };
     const d = await r.json();
     const list = (d.workflow_runs || []).map((w) => {
