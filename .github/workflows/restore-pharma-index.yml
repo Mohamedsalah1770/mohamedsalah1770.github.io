@@ -1,0 +1,23 @@
+name: restore-pharma-index
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/restore-pharma-index.yml'
+permissions:
+  contents: write
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: restore file
+        run: |
+          curl -sSL "https://raw.githubusercontent.com/Mohamedsalah1770/mohamedsalah1770.github.io/8290977016/general-practice/apps/pharma/index%20(6).html" -o general-practice/apps/pharma/index.html
+          ls -l general-practice/apps/pharma/index.html
+          sha256sum general-practice/apps/pharma/index.html
+          git config user.name "instinct-bot"
+          git config user.email "instinct@users.noreply.github.com"
+          git add general-practice/apps/pharma/index.html
+          git commit -m "pharma app: restore 1210-row build" || true
+          git push
