@@ -142,6 +142,10 @@ function groupsOf(html) {
 
 const SKIP_DIRS = new Set(['.git', 'node_modules', 'links', 'icons', '.github']);
 
+// نسخ تطبيق الفارما المؤرَّخة (pharma/v/<build>.html) مش صفحات — الصفحة الحقيقية
+// هي مسار الـ base اللي بيحوّل على أحدث نسخة، فالنسخ القديمة ما تتسجّلش في اللينكات.
+const VERSIONED_BUILD = /^general-practice\/apps\/pharma\/v\/[^/]+\.html$/;
+
 function walk(dir, acc = []) {
   for (const entry of fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true })) {
     if (entry.name.startsWith('.')) continue;
@@ -235,6 +239,7 @@ const pages = walk('').filter((f) => f !== 'links/index.html');
 const items = [];
 
 for (const file of pages) {
+  if (VERSIONED_BUILD.test(file)) continue; // build مؤرَّخ — بيتسجّل من مسار الـ base
   const route = routeOf(file);
   const html = read(file);
   if (route === '/') continue; // الرئيسية هي الحاوية نفسها
