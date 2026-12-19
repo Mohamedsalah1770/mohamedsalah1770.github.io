@@ -142,9 +142,9 @@ function groupsOf(html) {
 
 const SKIP_DIRS = new Set(['.git', 'node_modules', 'links', 'icons', '.github']);
 
-// نسخ تطبيق الفارما المؤرَّخة (pharma/v/<build>.html) مش صفحات — الصفحة الحقيقية
+// نسخ التطبيقات المؤرَّخة (apps/<app>/v/<build>.html) مش صفحات — الصفحة الحقيقية
 // هي مسار الـ base اللي بيحوّل على أحدث نسخة، فالنسخ القديمة ما تتسجّلش في اللينكات.
-const VERSIONED_BUILD = /^general-practice\/apps\/pharma\/v\/[^/]+\.html$/;
+const VERSIONED_BUILD = /\/v\/[^/]+\.html$/;
 
 function walk(dir, acc = []) {
   for (const entry of fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true })) {
