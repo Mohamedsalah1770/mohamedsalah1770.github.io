@@ -262,10 +262,30 @@
   /* The patient-fit field carries both halves. The half that starts at
      "Not suitable:" becomes its own block with its own label; every word stays,
      in the same order, and the first half keeps the rest of the field. */
+  /* ---- the generator now emits its own labelled blocks ----
+     Both judgement blocks arrive as .bcc with a label already in them. The rest of
+     this file keys off the label, so read the label once and tag the block: the
+     clinical-use block becomes .bcu (accent tint), the patient-fit block becomes
+     .bpf (slate tint). Older builds that already ship .bcu/.bpf are untouched. */
+  function blocks(root) {
+    var els = (root || document).querySelectorAll('.bcc');
+    for (var i = 0; i < els.length; i++) {
+      var e = els[i];
+      if (e.getAttribute('data-blk') === '1') continue;
+      var l = e.querySelector('.bcl');
+      var t = l ? (l.textContent || '') : '';
+      if (/clinical use/i.test(t)) e.classList.add('bcu');
+      else if (/patient fit/i.test(t)) e.classList.add('bpf');
+      e.setAttribute('data-blk', '1');
+    }
+  }
+
   function splitFit(root) {
-    var fits = (root || document).querySelectorAll('.bpf:not([data-splitfit])');
+    var fits = (root || document).querySelectorAll('.bpf:not([data-splitfit]), .bcc:not([data-splitfit])');
     for (var i = 0; i < fits.length; i++) {
       var fit = fits[i];
+      var lab = fit.querySelector('.bcl');
+      if (lab && !/patient fit/i.test(lab.textContent || '')) continue;
       var body = fit.querySelector('.bcv');
       fit.setAttribute('data-splitfit', '1');
       if (!body) continue;
@@ -572,7 +592,7 @@
   }
 
   function paintSummary(root) {
-    var bodies = (root || document).querySelectorAll('.bcu .bcv, .bpf .bcv, .bns .bcv');
+    var bodies = (root || document).querySelectorAll('.bcu .bcv, .bpf .bcv, .bcc .bcv, .bns .bcv');
     for (var i = 0; i < bodies.length; i++) {
       var body = bodies[i];
       if (body.getAttribute('data-hl') === '1') continue;
@@ -589,8 +609,8 @@
     }
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { chromeApp(); run(); headings(); splitFit(); paintSummary(); chrome(); photo(); ltrCards(); });
-  else { chromeApp(); run(); headings(); splitFit(); paintSummary(); chrome(); photo(); ltrCards(); }
-  window.addEventListener('load', function () { chromeApp(); run(); headings(); splitFit(); paintSummary(); chrome(); photo(); ltrCards(); });
-  window.doseSplit = { run: run, splitText: splitText, paint: paint, paintSummary: paintSummary, splitFit: splitFit, headings: headings, chrome: chrome, chromeApp: chromeApp, photo: photo, ltrCards: ltrCards };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { chromeApp(); run(); headings(); blocks(); splitFit(); paintSummary(); chrome(); photo(); ltrCards(); });
+  else { chromeApp(); run(); headings(); blocks(); splitFit(); paintSummary(); chrome(); photo(); ltrCards(); }
+  window.addEventListener('load', function () { chromeApp(); run(); headings(); blocks(); splitFit(); paintSummary(); chrome(); photo(); ltrCards(); });
+  window.doseSplit = { run: run, splitText: splitText, paint: paint, paintSummary: paintSummary, splitFit: splitFit, blocks: blocks, headings: headings, chrome: chrome, chromeApp: chromeApp, photo: photo, ltrCards: ltrCards };
 })();
