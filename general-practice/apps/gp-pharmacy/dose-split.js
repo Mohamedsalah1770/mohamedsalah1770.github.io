@@ -164,7 +164,10 @@
   /* a bracketed keyword can sit anywhere in the line: [Keyword] */
   /* only a bracket that is followed by an em dash is a keyword; a bracketed
      source note such as [leaflet] or [SPC — emc] is not */
-  var KW_RE = /\[([^\]\n]{1,60})\]\s*(?=—)/g;
+  /* a keyword bracket may be followed by any dash, and inside a judgement block
+     a bracket that opens the line is a keyword even with no dash after it */
+  var DASH_AFTER = /^\s*[—–―‒‐‑~-]/;
+  var KW_RE = /\[([^\]\n]{1,60})\]\s*(?=[—–―‒‐‑~-])/g;
   function isSourceTag(t) {
     if (!/[A-Za-z]/.test(t)) return true;                       /* an Arabic note */
     if (/^[A-Z0-9&.\s-]{1,12}$/.test(t)) return true;           /* BNF, NICE, SPC */
@@ -196,17 +199,32 @@
     if (last < text.length) out.push({ k: 0, v: text.slice(last) });
     return out;
   }
+  /* does this line carry a keyword band? same test as inlineScan */
+  function hasKeyword(text, blockCtx) {
+    var RX = /\[([^\]\n]{1,60})\]/g, m;
+    while ((m = RX.exec(text))) {
+      var inner = m[1].replace(/\s+/g, ' ').trim();
+      if (!inner || isSourceName(inner)) continue;
+      var after = text.slice(m.index + m[0].length);
+      if (DASH_AFTER.test(after) || (blockCtx && !text.slice(0, m.index).trim())) return true;
+    }
+    return false;
+  }
+
   /* one pass over a line: a bracket followed by an em dash is a keyword, a
      bracketed source note is a source tag (drawn as a chip, brackets dropped),
      anything else stays as the writer typed it. */
-  function inlineScan(text) {
+  function inlineScan(text, blockCtx) {
     var items = [], masked = '', last = 0, m;
     var RX = /\[([^\]\n]{1,60})\]/g;
     while ((m = RX.exec(text))) {
       var inner = m[1].replace(/\s+/g, ' ').trim();
       if (!inner) continue;
       var after = text.slice(m.index + m[0].length);
-      var isKw = /^\s*\u2014/.test(after) && !isSourceName(inner);
+      /* inside a judgement block a bracket that opens the line is the line's own
+         label, so it is a keyword even if no dash follows it */
+      var atStart = !text.slice(0, m.index).trim();
+      var isKw = !isSourceName(inner) && (DASH_AFTER.test(after) || (blockCtx && atStart));
       var isTag = !isKw && isSourceTag(inner);
       if (!isKw && !isTag) continue;
       if (m.index > last) masked += text.slice(last, m.index);
@@ -283,13 +301,13 @@
 
   /* the indication is everything before the first spaced dash; it stays bright
      and semibold, the rest of the line carries the colours */
-  function paint(el) {
+  function paint(el, blockCtx) {
     if (!el || el.getAttribute('data-hl') === '1') return;
     var text = el.textContent || '';
     if (!text.trim()) return;
     /* keywords are lifted out first so the structural pass never sees the
        brackets, then put back as spans wherever they stood */
-    var scan = inlineScan(text), words = scan.items, masked = scan.masked;
+    var scan = inlineScan(text, blockCtx), words = scan.items, masked = scan.masked;
     var frag = document.createDocumentFragment();
     var lab = /^([^:：]{1,40}):\s/.exec(masked);
     var cut = masked.indexOf(' — ');
@@ -808,10 +826,10 @@
       body.textContent = '';
       for (var k = 0; k < lines.length; k++) {
         var line = document.createElement('div');
-        line.className = kwSplit(lines[k]).length > 1 ? 'bcline bk' : 'bcline';
+        line.className = hasKeyword(lines[k], true) ? 'bcline bk' : 'bcline';
         line.textContent = lines[k];
         body.appendChild(line);
-        paint(line);
+        paint(line, true);
       }
       body.setAttribute('data-hl', '1');
     }
