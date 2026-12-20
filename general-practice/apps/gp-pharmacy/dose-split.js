@@ -66,7 +66,7 @@
             /* Summary blocks above the dose boxes. Judgement lines, not doses and
                not warnings: two quiet variants, told apart by tint, never by hue
                saturation, so neither outshouts the card header. */
-            '.bcu,.bpf,.bcc{margin:6px 0;padding:8px 10px;border-radius:10px;line-height:1.6;' +
+            '.bcu,.bpf,.bcc,.bcw,.bwhy{margin:6px 0;padding:8px 10px;border-radius:10px;line-height:1.6;' +
             'unicode-bidi:plaintext;overflow-wrap:anywhere}' +
             '.bcu{background:rgba(34,211,238,.055);border:1px solid rgba(34,211,238,.20);' +
             'border-right:2px solid rgba(34,211,238,.40)}' +
@@ -74,9 +74,14 @@
             'border-right:2px solid rgba(203,213,225,.40)}' +
             '.bcc{background:rgba(148,163,184,.07);border:1px solid rgba(148,163,184,.22);' +
             'border-right:2px solid rgba(203,213,225,.40)}' +
-            '.bcu .bcl{display:block;font-size:.62rem;letter-spacing:.03em;color:#7fd8e8;margin-bottom:2px}' +
+            /* the fourth block: why this product over the others in its group.
+               Same family as the clinical-use block, because it is the same
+               reasoning, with its own label. */
+            '.bwhy{background:rgba(34,211,238,.055);border:1px solid rgba(34,211,238,.20);' +
+            'border-right:2px solid rgba(34,211,238,.40)}' +
+            '.bcu .bcl,.bwhy .bcl{display:block;font-size:.62rem;letter-spacing:.03em;color:#7fd8e8;margin-bottom:2px}' +
             '.bpf .bcl,.bcc .bcl{display:block;font-size:.62rem;letter-spacing:.03em;color:#9fb0c9;margin-bottom:2px}' +
-            '.bcu .bcv,.bpf .bcv,.bcc .bcv{display:block;font-size:.84rem;color:#dbe6f5;white-space:pre-line}' +
+            '.bcu .bcv,.bpf .bcv,.bcc .bcv,.bwhy .bcv{display:block;font-size:.84rem;color:#dbe6f5;white-space:pre-line}' +
             '.bcv.empty{color:#7f8fa6;font-style:italic}' +
             /* Colour system — four hues on a card, each carrying one meaning:
                bright = the indication, accent = the numbers, slate = duration,
@@ -325,7 +330,7 @@
      clinical-use block becomes .bcu (accent tint), the patient-fit block becomes
      .bpf (slate tint). Older builds that already ship .bcu/.bpf are untouched. */
   function blocks(root) {
-    var els = (root || document).querySelectorAll('.bcc');
+    var els = (root || document).querySelectorAll('.bcc, .bcw');
     for (var i = 0; i < els.length; i++) {
       var e = els[i];
       if (e.getAttribute('data-blk') === '1') continue;
@@ -333,6 +338,7 @@
       var t = l ? (l.textContent || '') : '';
       if (/clinical use/i.test(t)) e.classList.add('bcu');
       else if (/patient fit/i.test(t)) e.classList.add('bpf');
+      else if (/why this|over the others|why not|why over/i.test(t)) e.classList.add('bwhy');
       e.setAttribute('data-blk', '1');
     }
   }
