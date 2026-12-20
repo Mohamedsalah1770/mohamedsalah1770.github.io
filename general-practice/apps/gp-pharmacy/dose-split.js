@@ -654,6 +654,33 @@
     }
   }
 
+  /* The maximum-daily-dose box is the ceiling, and it comes before the
+     schedules: judgement blocks, then the maximum box, then INDICATIONS and its
+     boxes, then the source line last. Also drops the second, smaller copy of the
+     label the build prints under the bold one. */
+  function orderMaxd(root) {
+    var doc = root || document;
+    var cards = doc.querySelectorAll('.card');
+    for (var i = 0; i < cards.length; i++) {
+      var card = cards[i];
+      if (card.getAttribute('data-mxorder') === '1') continue;
+      card.setAttribute('data-mxorder', '1');
+      var maxd = card.querySelector('.maxd');
+      if (!maxd) continue;
+      var m1 = maxd.querySelector('.mx1');
+      var m2 = maxd.querySelector('.mx2');
+      if (m1 && m2) {
+        var a = (m1.textContent || '').replace(/\s+/g, ' ').trim().toLowerCase();
+        var b = (m2.textContent || '').replace(/\s+/g, ' ').trim().toLowerCase();
+        if (!b || a === b) m2.parentNode.removeChild(m2);
+      }
+      var anchor = card.querySelector('.dosehead') || card.querySelector('.dose');
+      if (!anchor || anchor === maxd) continue;
+      if (maxd.compareDocumentPosition(anchor) & 4) continue;  /* already above it */
+      anchor.parentNode.insertBefore(maxd, anchor);
+    }
+  }
+
   function paintSummary(root) {
     var bodies = (root || document).querySelectorAll('.bcu .bcv, .bpf .bcv, .bcc .bcv, .bns .bcv');
     for (var i = 0; i < bodies.length; i++) {
@@ -672,8 +699,8 @@
     }
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { chromeApp(); run(); headings(); blocks(); splitFit(); paintSummary(); chrome(); photo(); ltrCards(); });
-  else { chromeApp(); run(); headings(); blocks(); splitFit(); paintSummary(); chrome(); photo(); ltrCards(); }
-  window.addEventListener('load', function () { chromeApp(); run(); headings(); blocks(); splitFit(); paintSummary(); chrome(); photo(); ltrCards(); });
-  window.doseSplit = { run: run, splitText: splitText, paint: paint, paintSummary: paintSummary, splitFit: splitFit, blocks: blocks, headings: headings, chrome: chrome, chromeApp: chromeApp, photo: photo, ltrCards: ltrCards };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { chromeApp(); run(); headings(); blocks(); splitFit(); paintSummary(); chrome(); orderMaxd(); photo(); ltrCards(); });
+  else { chromeApp(); run(); headings(); blocks(); splitFit(); paintSummary(); chrome(); orderMaxd(); photo(); ltrCards(); }
+  window.addEventListener('load', function () { chromeApp(); run(); headings(); blocks(); splitFit(); paintSummary(); chrome(); orderMaxd(); photo(); ltrCards(); });
+  window.doseSplit = { run: run, orderMaxd: orderMaxd, splitText: splitText, paint: paint, paintSummary: paintSummary, splitFit: splitFit, blocks: blocks, headings: headings, chrome: chrome, chromeApp: chromeApp, photo: photo, ltrCards: ltrCards };
 })();
