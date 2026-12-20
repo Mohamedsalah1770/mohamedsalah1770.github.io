@@ -374,6 +374,7 @@
       if (/clinical use/i.test(t)) e.classList.add('bcu');
       else if (/patient fit/i.test(t)) e.classList.add('bpf');
       else if (/why this|over the others|why not|why over/i.test(t)) e.classList.add('bwhy');
+      else if (/not suitable|avoid in|do not use/i.test(t)) e.classList.add('bns');
       e.setAttribute('data-blk', '1');
     }
   }
@@ -387,6 +388,10 @@
       var body = fit.querySelector('.bcv');
       fit.setAttribute('data-splitfit', '1');
       if (!body) continue;
+      /* the sheet may already deliver its own not-suitable block: never make a second */
+      var cardEl = fit.closest('.card') || fit.parentNode;
+      var already = cardEl && cardEl.querySelector('.bns');
+      if (already && already !== fit) continue;
       var t = body.textContent || '';
       var at = t.indexOf('Not suitable:');
       if (at < 0) continue;
@@ -689,32 +694,56 @@
     }
   }
 
-  /* The maximum-daily-dose box is the ceiling, and it comes before the
-     schedules: judgement blocks, then the maximum box, then INDICATIONS and its
-     boxes, then the source line last. Also drops the second, smaller copy of the
-     label the build prints under the bold one. */
-  function orderMaxd(root) {
-    var doc = root || document;
-    var cards = doc.querySelectorAll('.card');
+  /* accept either the document, a container, or the card element itself */
+  function cardsIn(root) {
+    if (root && root.classList && root.classList.contains('card')) return [root];
+    return (root || document).querySelectorAll('.card');
+  }
+
+  /* One fixed card order, whatever order the sheet writes the pieces in:
+       Best clinical use -> Best patient fit -> Not suitable for ->
+       Why this over the others -> Maximum daily dose -> INDICATIONS -> source.
+     Also drops the second, smaller copy of the maximum-dose label. Idempotent:
+     a card already in this order is re-inserted where it already sits. */
+  var BLK_RANK = ['bcu', 'bpf', 'bns', 'bwhy'];
+  function orderCard(root) {
+    var cards = cardsIn(root);
     for (var i = 0; i < cards.length; i++) {
       var card = cards[i];
-      if (card.getAttribute('data-mxorder') === '1') continue;
-      card.setAttribute('data-mxorder', '1');
+      var head = card.querySelector('.dosehead') || card.querySelector('.dose');
+      if (!head || !head.parentNode) continue;
       var maxd = card.querySelector('.maxd');
-      if (!maxd) continue;
-      var m1 = maxd.querySelector('.mx1');
-      var m2 = maxd.querySelector('.mx2');
-      if (m1 && m2) {
-        var a = (m1.textContent || '').replace(/\s+/g, ' ').trim().toLowerCase();
-        var b = (m2.textContent || '').replace(/\s+/g, ' ').trim().toLowerCase();
-        if (!b || a === b) m2.parentNode.removeChild(m2);
+      if (maxd) {
+        var m1 = maxd.querySelector('.mx1'), m2 = maxd.querySelector('.mx2');
+        if (m1 && m2) {
+          var a = (m1.textContent || '').replace(/\s+/g, ' ').trim().toLowerCase();
+          var b = (m2.textContent || '').replace(/\s+/g, ' ').trim().toLowerCase();
+          if (!b || a === b) m2.parentNode.removeChild(m2);
+        }
       }
-      var anchor = card.querySelector('.dosehead') || card.querySelector('.dose');
-      if (!anchor || anchor === maxd) continue;
-      if (maxd.compareDocumentPosition(anchor) & 4) continue;  /* already above it */
-      anchor.parentNode.insertBefore(maxd, anchor);
+      var all = [].slice.call(card.querySelectorAll('.bcu, .bpf, .bns, .bwhy'));
+      var known = [], unknown = [];
+      for (var j = 0; j < all.length; j++) {
+        var el = all[j], r = -1;
+        for (var k = 0; k < BLK_RANK.length; k++) if (el.classList.contains(BLK_RANK[k])) { r = k; break; }
+        if (r >= 0) known.push({ el: el, r: r, i: j });
+        else unknown.push(el);
+      }
+      known.sort(function (x, y) { return x.r - y.r || x.i - y.i; });
+      var seq = [];
+      for (var m = 0; m < known.length; m++) seq.push(known[m].el);
+      for (var u = 0; u < unknown.length; u++) seq.push(unknown[u]);
+      if (maxd && seq.indexOf(maxd) < 0) seq.push(maxd);
+      var parent = head.parentNode;
+      for (var q = 0; q < seq.length; q++) {
+        if (seq[q] === head) continue;
+        parent.insertBefore(seq[q], head);
+      }
     }
   }
+
+  function orderBlocks(root) { orderCard(root); }
+  function orderMaxd(root) { orderCard(root); }
 
   function paintSummary(root) {
     var bodies = (root || document).querySelectorAll('.bcu .bcv, .bpf .bcv, .bcc .bcv, .bns .bcv');
@@ -734,8 +763,8 @@
     }
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { chromeApp(); run(); headings(); blocks(); splitFit(); paintSummary(); chrome(); orderMaxd(); photo(); ltrCards(); });
-  else { chromeApp(); run(); headings(); blocks(); splitFit(); paintSummary(); chrome(); orderMaxd(); photo(); ltrCards(); }
-  window.addEventListener('load', function () { chromeApp(); run(); headings(); blocks(); splitFit(); paintSummary(); chrome(); orderMaxd(); photo(); ltrCards(); });
-  window.doseSplit = { run: run, orderMaxd: orderMaxd, splitText: splitText, paint: paint, paintSummary: paintSummary, splitFit: splitFit, blocks: blocks, headings: headings, chrome: chrome, chromeApp: chromeApp, photo: photo, ltrCards: ltrCards };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { chromeApp(); run(); headings(); blocks(); splitFit(); paintSummary(); chrome(); orderBlocks(); orderMaxd(); photo(); ltrCards(); });
+  else { chromeApp(); run(); headings(); blocks(); splitFit(); paintSummary(); chrome(); orderBlocks(); orderMaxd(); photo(); ltrCards(); }
+  window.addEventListener('load', function () { chromeApp(); run(); headings(); blocks(); splitFit(); paintSummary(); chrome(); orderBlocks(); orderMaxd(); photo(); ltrCards(); });
+  window.doseSplit = { run: run, orderBlocks: orderBlocks, orderMaxd: orderMaxd, splitText: splitText, paint: paint, paintSummary: paintSummary, splitFit: splitFit, blocks: blocks, headings: headings, chrome: chrome, chromeApp: chromeApp, photo: photo, ltrCards: ltrCards };
 })();
