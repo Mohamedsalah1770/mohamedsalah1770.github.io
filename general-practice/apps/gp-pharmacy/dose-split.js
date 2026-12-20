@@ -113,8 +113,12 @@
             /* a keyword line: the keyword sits on a highlight band, the rest of the
                line stays plain. Only the keyword, never the sentence after it. */
             '.bcline.bk{margin:6px 0}' +
-            '.bcline .kw{background:rgba(34,211,238,.26);color:#f2fdff;font-weight:700;' +
-            'border-radius:3px;padding:1px 5px;-webkit-box-decoration-break:clone;box-decoration-break:clone}' +
+            '.bcline .kw,.kwl .kw,.bcv .kw{background:rgba(34,211,238,.26)!important;color:#f2fdff!important;font-weight:700!important;' +
+            'border:0!important;border-radius:3px!important;padding:1px 5px!important;margin:0 3px 0 0!important;' +
+            'font-size:inherit!important;display:inline!important;' +
+            '-webkit-box-decoration-break:clone;box-decoration-break:clone}' +
+            /* the sheet now ships its own keyword lines: keep the line break, drop the pill */
+            '.kwl{display:block;margin:4px 0}' +
             '.bcline:last-child{margin-bottom:0}' +
             '.blab{font-weight:600;color:#e8eff9}' +
             /* a URL in the source line must never widen the card */
@@ -852,6 +856,41 @@
     for (var i = 0; i < bodies.length; i++) {
       var body = bodies[i];
       if (body.getAttribute('data-hl') === '1') continue;
+      /* the sheet now writes each keyword line itself (div.kwl with span.kw):
+         keep that structure, only make sure a space follows the keyword so the
+         sentence does not run into it */
+      if (body.querySelector('.kwl')) {
+        var pills = body.querySelectorAll('.kwl .kw');
+        for (var q = 0; q < pills.length; q++) {
+          var nx = pills[q].nextSibling;
+          if (!nx) {
+            pills[q].parentNode.appendChild(document.createTextNode(' '));
+          } else if (nx.nodeType === 3 && !/^\s/.test(nx.nodeValue || '')) {
+            nx.nodeValue = ' ' + nx.nodeValue;
+          }
+        }
+        /* source tags inside those lines are still bracketed: turn them into
+           chips without touching the sheet's own line structure */
+        var walker = document.createTreeWalker(body, NodeFilter.SHOW_TEXT, {
+          acceptNode: function (n) {
+            if (n.parentNode && n.parentNode.closest && n.parentNode.closest('.kw')) return NodeFilter.FILTER_REJECT;
+            return n.nodeValue && n.nodeValue.indexOf('[') > -1 ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP;
+          }
+        }, false);
+        var tnodes = [], tn;
+        while ((tn = walker.nextNode())) tnodes.push(tn);
+        for (var w = 0; w < tnodes.length; w++) {
+          var node = tnodes[w];
+          var tmp = document.createElement('span');
+          tmp.textContent = node.nodeValue;
+          paint(tmp, true);
+          var frag2 = document.createDocumentFragment();
+          while (tmp.firstChild) frag2.appendChild(tmp.firstChild);
+          if (node.parentNode) node.parentNode.replaceChild(frag2, node);
+        }
+        body.setAttribute('data-hl', '1');
+        continue;
+      }
       var lines = summaryLines(body.textContent || '');
       body.textContent = '';
       for (var k = 0; k < lines.length; k++) {
