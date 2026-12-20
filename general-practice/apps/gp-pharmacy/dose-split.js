@@ -76,7 +76,7 @@
             'border-right:2px solid rgba(203,213,225,.40)}' +
             '.bcu .bcl{display:block;font-size:.62rem;letter-spacing:.03em;color:#7fd8e8;margin-bottom:2px}' +
             '.bpf .bcl,.bcc .bcl{display:block;font-size:.62rem;letter-spacing:.03em;color:#9fb0c9;margin-bottom:2px}' +
-            '.bcu .bcv,.bpf .bcv,.bcc .bcv{display:block;font-size:.84rem;color:#dbe6f5}' +
+            '.bcu .bcv,.bpf .bcv,.bcc .bcv{display:block;font-size:.84rem;color:#dbe6f5;white-space:pre-line}' +
             '.bcv.empty{color:#7f8fa6;font-style:italic}' +
             /* Colour system — four hues on a card, each carrying one meaning:
                bright = the indication, accent = the numbers, slate = duration,
@@ -95,9 +95,14 @@
             'border-right:2px solid rgba(203,213,225,.40);margin:6px 0;padding:8px 10px;' +
             'border-radius:10px;line-height:1.6;unicode-bidi:plaintext;overflow-wrap:anywhere}' +
             '.bns .bcl{display:block;font-size:.62rem;letter-spacing:.03em;color:#7fd8e8;margin-bottom:2px}' +
-            '.bns .bcv{display:block;font-size:.84rem;color:#dbe6f5}' +
+            '.bns .bcv{display:block;font-size:.84rem;color:#dbe6f5;white-space:pre-line}' +
             '.bcu .bcl,.bpf .bcl{color:#7fd8e8}' +
             '.bcline{margin:0 0 4px;text-align:left;direction:ltr}' +
+            /* a keyword line: the keyword sits on a highlight band, the rest of the
+               line stays plain. Only the keyword, never the sentence after it. */
+            '.bcline.bk{margin:6px 0}' +
+            '.bcline .kw{background:rgba(34,211,238,.26);color:#f2fdff;font-weight:700;' +
+            'border-radius:3px;padding:1px 5px;-webkit-box-decoration-break:clone;box-decoration-break:clone}' +
             '.bcline:last-child{margin-bottom:0}' +
             '.blab{font-weight:600;color:#e8eff9}' +
             /* a URL in the source line must never widen the card */
@@ -148,12 +153,56 @@
      own line. Nothing is reworded, reordered or dropped — the text is only cut
      at its own "1)" "2)" "3)", "Suits:", "Not suitable:" and "Sources:" marks. */
   var SUMMARY_CUT = /(?=\b[1-9]\)\s)|(?=\bSources:)|(?=Not suitable:)|(?=Suits:)/;
+  /* a bracketed keyword can sit anywhere in the line: [Keyword] */
+  /* only a bracket that is followed by an em dash is a keyword; a bracketed
+     source note such as [leaflet] or [SPC — emc] is not */
+  var KW_RE = /\[([^\]\n]{1,60})\]\s*(?=—)/g;
+  function isSourceTag(t) {
+    if (!/[A-Za-z]/.test(t)) return true;                       /* an Arabic note */
+    if (/^[A-Z0-9&.\s-]{1,12}$/.test(t)) return true;           /* BNF, NICE, SPC */
+    if (/^(Egyptian|BNF)\b/i.test(t)) return true;
+    if (/\b(BNF|EDA|NICE|SmPC|SPC|emc|leaflet|RCP)\b/i.test(t)) return true;
+    return false;
+  }
+  /* split a line into plain runs and keyword runs, leaving source tags alone */
+  function kwSplit(text) {
+    var out = [], last = 0, m;
+    KW_RE.lastIndex = 0;
+    while ((m = KW_RE.exec(text))) {
+      var inner = m[1].replace(/\s+/g, ' ').trim();
+      if (!inner || isSourceTag(inner)) continue;
+      if (m.index > last) out.push({ k: 0, v: text.slice(last, m.index) });
+      out.push({ k: 1, v: inner });
+      last = m.index + m[0].length;
+    }
+    if (!out.length) return [{ k: 0, v: text }];
+    if (last < text.length) out.push({ k: 0, v: text.slice(last) });
+    return out;
+  }
+  /* put a span on every text run left behind by a placeholder */
+  function unmask(el, words) {
+    var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null, false);
+    var nodes = [], n;
+    while ((n = walker.nextNode())) if (n.nodeValue.indexOf('\u0000') > -1) nodes.push(n);
+    for (var i = 0; i < nodes.length; i++) {
+      var node = nodes[i], parts = node.nodeValue.split(/\u0000(\d+)\u0000/);
+      if (parts.length < 2) continue;
+      var frag = document.createDocumentFragment();
+      for (var j = 0; j < parts.length; j++) {
+        if (j % 2 === 1) frag.appendChild(span('kw', words[+parts[j]] || ''));
+        else if (parts[j]) frag.appendChild(document.createTextNode(parts[j]));
+      }
+      node.parentNode.replaceChild(frag, node);
+    }
+  }
 
   function summaryLines(text) {
     var out = [];
-    String(text).split(SUMMARY_CUT).forEach(function (p) {
-      p = p.replace(/\s+/g, ' ').trim();
-      if (p) out.push(p);
+    String(text).split(/\n+/).forEach(function (para) {
+      para.split(SUMMARY_CUT).forEach(function (p) {
+        p = p.replace(/\s+/g, ' ').trim();
+        if (p) out.push(p);
+      });
     });
     return out.length ? out : [String(text).trim()];
   }
@@ -191,28 +240,36 @@
     if (!el || el.getAttribute('data-hl') === '1') return;
     var text = el.textContent || '';
     if (!text.trim()) return;
+    /* keywords are lifted out first so the structural pass never sees the
+       brackets, then put back as spans wherever they stood */
+    var segs = kwSplit(text), words = [], masked = '';
+    for (var si = 0; si < segs.length; si++) {
+      if (segs[si].k) { masked += '\u0000' + (words.push(segs[si].v) - 1) + '\u0000'; }
+      else masked += segs[si].v;
+    }
     var frag = document.createDocumentFragment();
-    var lab = /^([^:：]{1,40}):\s/.exec(text);
-    var cut = text.indexOf(' — ');
+    var lab = /^([^:：]{1,40}):\s/.exec(masked);
+    var cut = masked.indexOf(' — ');
     if (lab && (cut < 0 || lab[1].length < cut)) {
       frag.appendChild(span('blab', lab[1] + ':'));
       frag.appendChild(document.createTextNode(' '));
-      fill(frag, text.slice(lab[0].length));
+      fill(frag, masked.slice(lab[0].length));
       el.textContent = '';
       el.appendChild(frag);
+      unmask(el, words);
       el.setAttribute('data-hl', '1');
       return;
     }
     if (cut > 0) {
-      var ind = span('ind', text.slice(0, cut));
-      frag.appendChild(ind);
+      frag.appendChild(span('ind', masked.slice(0, cut)));
       frag.appendChild(document.createTextNode(' — '));
-      fill(frag, text.slice(cut + 3));
+      fill(frag, masked.slice(cut + 3));
     } else {
-      fill(frag, text);
+      fill(frag, masked);
     }
     el.textContent = '';
     el.appendChild(frag);
+    unmask(el, words);
     el.setAttribute('data-hl', '1');
   }
 
@@ -600,7 +657,7 @@
       body.textContent = '';
       for (var k = 0; k < lines.length; k++) {
         var line = document.createElement('div');
-        line.className = 'bcline';
+        line.className = kwSplit(lines[k]).length > 1 ? 'bcline bk' : 'bcline';
         line.textContent = lines[k];
         body.appendChild(line);
         paint(line);
