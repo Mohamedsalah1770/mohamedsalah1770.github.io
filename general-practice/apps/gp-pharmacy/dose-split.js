@@ -169,6 +169,15 @@
     if (/\b(BNF|EDA|NICE|SmPC|SPC|emc|leaflet|RCP)\b/i.test(t)) return true;
     return false;
   }
+  /* narrower: only an actual source name. Used when the bracket IS followed by an
+     em dash, where a short all-caps word like [NSAID] or [MART] is a keyword, not
+     a source. */
+  function isSourceName(t) {
+    if (!/[A-Za-z]/.test(t)) return true;
+    if (/^(Egyptian|BNF)\b/i.test(t)) return true;
+    if (/\b(BNF|EDA|NICE|SmPC|SPC|emc|leaflet|RCP)\b/i.test(t)) return true;
+    return false;
+  }
   /* split a line into plain runs and keyword runs, leaving source tags alone */
   function kwSplit(text) {
     var out = [], last = 0, m;
@@ -184,18 +193,48 @@
     if (last < text.length) out.push({ k: 0, v: text.slice(last) });
     return out;
   }
+  /* one pass over a line: a bracket followed by an em dash is a keyword, a
+     bracketed source note is a source tag (drawn as a chip, brackets dropped),
+     anything else stays as the writer typed it. */
+  function inlineScan(text) {
+    var items = [], masked = '', last = 0, m;
+    var RX = /\[([^\]\n]{1,60})\]/g;
+    while ((m = RX.exec(text))) {
+      var inner = m[1].replace(/\s+/g, ' ').trim();
+      if (!inner) continue;
+      var after = text.slice(m.index + m[0].length);
+      var isKw = /^\s*\u2014/.test(after) && !isSourceName(inner);
+      var isTag = !isKw && isSourceTag(inner);
+      if (!isKw && !isTag) continue;
+      if (m.index > last) masked += text.slice(last, m.index);
+      if (isKw) masked += '\u0000' + (items.push({ k: 'kw', v: inner }) - 1) + '\u0000';
+      else masked += '\u0001' + (items.push({ k: 'tag', v: inner }) - 1) + '\u0001';
+      last = m.index + m[0].length;
+    }
+    masked += text.slice(last);
+    return { masked: masked, items: items };
+  }
+
   /* put a span on every text run left behind by a placeholder */
-  function unmask(el, words) {
+  function unmask(el, items) {
     var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null, false);
     var nodes = [], n;
-    while ((n = walker.nextNode())) if (n.nodeValue.indexOf('\u0000') > -1) nodes.push(n);
+    while ((n = walker.nextNode())) if (/[\u0000\u0001]/.test(n.nodeValue)) nodes.push(n);
     for (var i = 0; i < nodes.length; i++) {
-      var node = nodes[i], parts = node.nodeValue.split(/\u0000(\d+)\u0000/);
+      var node = nodes[i];
+      var parts = node.nodeValue.split(/\u0000(\d+)\u0000|\u0001(\d+)\u0001/);
       if (parts.length < 2) continue;
       var frag = document.createDocumentFragment();
-      for (var j = 0; j < parts.length; j++) {
-        if (j % 2 === 1) frag.appendChild(span('kw', words[+parts[j]] || ''));
-        else if (parts[j]) frag.appendChild(document.createTextNode(parts[j]));
+      for (var j = 0; j < parts.length; j += 3) {
+        if (parts[j]) frag.appendChild(document.createTextNode(parts[j]));
+        var kwI = parts[j + 1], tagI = parts[j + 2];
+        if (kwI != null) {
+          var it = items[+kwI];
+          frag.appendChild(span('kw', (it && it.v) || ''));
+        } else if (tagI != null) {
+          var tg = items[+tagI];
+          frag.appendChild(span('tag tag-b', (tg && tg.v) || ''));
+        }
       }
       node.parentNode.replaceChild(frag, node);
     }
@@ -247,11 +286,7 @@
     if (!text.trim()) return;
     /* keywords are lifted out first so the structural pass never sees the
        brackets, then put back as spans wherever they stood */
-    var segs = kwSplit(text), words = [], masked = '';
-    for (var si = 0; si < segs.length; si++) {
-      if (segs[si].k) { masked += '\u0000' + (words.push(segs[si].v) - 1) + '\u0000'; }
-      else masked += segs[si].v;
-    }
+    var scan = inlineScan(text), words = scan.items, masked = scan.masked;
     var frag = document.createDocumentFragment();
     var lab = /^([^:：]{1,40}):\s/.exec(masked);
     var cut = masked.indexOf(' — ');
