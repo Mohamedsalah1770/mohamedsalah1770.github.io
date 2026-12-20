@@ -66,7 +66,7 @@
             /* Summary blocks above the dose boxes. Judgement lines, not doses and
                not warnings: two quiet variants, told apart by tint, never by hue
                saturation, so neither outshouts the card header. */
-            '.bcu,.bpf,.bcc,.bcw,.bwhy{margin:6px 0;padding:8px 10px;border-radius:10px;line-height:1.6;' +
+            '.bcu,.bpf,.bcc,.bcw,.bwhy,.btit{margin:6px 0;padding:8px 10px;border-radius:10px;line-height:1.6;' +
             'unicode-bidi:plaintext;overflow-wrap:anywhere}' +
             '.bcu{background:rgba(34,211,238,.055);border:1px solid rgba(34,211,238,.20);' +
             'border-right:2px solid rgba(34,211,238,.40)}' +
@@ -79,9 +79,12 @@
                reasoning, with its own label. */
             '.bwhy{background:rgba(34,211,238,.055);border:1px solid rgba(34,211,238,.20);' +
             'border-right:2px solid rgba(34,211,238,.40)}' +
+            /* titration: a dosing sequence, its own block, same family as the others */
+            '.btit{background:rgba(148,163,184,.07);border:1px solid rgba(148,163,184,.22);' +
+            'border-right:2px solid rgba(203,213,225,.40)}' +
             '.bcu .bcl,.bwhy .bcl{display:block;font-size:.62rem;letter-spacing:.03em;color:#7fd8e8;margin-bottom:2px}' +
-            '.bpf .bcl,.bcc .bcl{display:block;font-size:.62rem;letter-spacing:.03em;color:#9fb0c9;margin-bottom:2px}' +
-            '.bcu .bcv,.bpf .bcv,.bcc .bcv,.bwhy .bcv{display:block;font-size:.84rem;color:#dbe6f5;white-space:pre-line}' +
+            '.bpf .bcl,.bcc .bcl,.btit .bcl{display:block;font-size:.62rem;letter-spacing:.03em;color:#9fb0c9;margin-bottom:2px}' +
+            '.bcu .bcv,.bpf .bcv,.bcc .bcv,.bwhy .bcv,.btit .bcv{display:block;font-size:.84rem;color:#dbe6f5;white-space:pre-line}' +
             '.bcv.empty{color:#7f8fa6;font-style:italic}' +
             /* Colour system — four hues on a card, each carrying one meaning:
                bright = the indication, accent = the numbers, slate = duration,
@@ -375,6 +378,7 @@
       else if (/patient fit/i.test(t)) e.classList.add('bpf');
       else if (/why this|over the others|why not|why over/i.test(t)) e.classList.add('bwhy');
       else if (/not suitable|avoid in|do not use/i.test(t)) e.classList.add('bns');
+      else if (/titrat|dose escalat|step[- ]up/i.test(t)) e.classList.add('btit');
       e.setAttribute('data-blk', '1');
     }
   }
@@ -755,7 +759,7 @@
        Why this over the others -> Maximum daily dose -> INDICATIONS -> source.
      Also drops the second, smaller copy of the maximum-dose label. Idempotent:
      a card already in this order is re-inserted where it already sits. */
-  var BLK_RANK = ['bcu', 'bpf', 'bns', 'bwhy'];
+  var BLK_RANK = ['bcu', 'bpf', 'bns', 'btit', 'bwhy'];
   function orderCard(root) {
     var cards = cardsIn(root);
     for (var i = 0; i < cards.length; i++) {
@@ -771,7 +775,7 @@
           if (!b || a === b) m2.parentNode.removeChild(m2);
         }
       }
-      var all = [].slice.call(card.querySelectorAll('.bcu, .bpf, .bns, .bwhy'));
+      var all = [].slice.call(card.querySelectorAll('.bcu, .bpf, .bns, .btit, .bwhy'));
       var known = [], unknown = [];
       for (var j = 0; j < all.length; j++) {
         var el = all[j], r = -1;
