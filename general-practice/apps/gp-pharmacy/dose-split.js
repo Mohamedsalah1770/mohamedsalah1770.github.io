@@ -218,7 +218,7 @@
       var inner = m[1].replace(/\s+/g, ' ').trim();
       if (!inner || isSourceName(inner)) continue;
       var after = text.slice(m.index + m[0].length);
-      if (DASH_AFTER.test(after) || (blockCtx && !text.slice(0, m.index).trim())) return true;
+      if (DASH_AFTER.test(after) && !isSourceName(inner)) return true;
     }
     return false;
   }
@@ -233,11 +233,12 @@
       var inner = m[1].replace(/\s+/g, ' ').trim();
       if (!inner) continue;
       var after = text.slice(m.index + m[0].length);
-      /* inside a judgement block a bracket that opens the line is the line's own
-         label, so it is a keyword even if no dash follows it */
-      var atStart = !text.slice(0, m.index).trim();
-      var isKw = !isSourceName(inner) && (DASH_AFTER.test(after) || (blockCtx && atStart));
-      var isTag = !isKw && isSourceTag(inner);
+      /* a bracket followed by a dash is a keyword; every other bracket in this app
+         is a source note (EMA monograph, Company PIL, Vademecum Egypt, BNF...), so
+         it becomes a chip. The sheet writes its keyword lines as pills now, so no
+         bracket reaches here as a keyword in practice. */
+      var isKw = DASH_AFTER.test(after) && !isSourceName(inner);
+      var isTag = !isKw;
       if (!isKw && !isTag) continue;
       if (m.index > last) masked += text.slice(last, m.index);
       if (isKw) masked += '\u0000' + (items.push({ k: 'kw', v: inner }) - 1) + '\u0000';
@@ -804,6 +805,32 @@
     }
   }
 
+  /* In a source or reason line every bracket is a source note: draw it as a chip
+     and drop the brackets. Nothing else on the line changes. */
+  function tagChips(el) {
+    if (!el) return;
+    var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) { return n.nodeValue && n.nodeValue.indexOf('[') > -1 ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP; }
+    }, false);
+    var nodes = [], n;
+    while ((n = walker.nextNode())) nodes.push(n);
+    for (var i = 0; i < nodes.length; i++) {
+      var node = nodes[i], txt = node.nodeValue || '';
+      var RX = /\[([^\]\n]{1,60})\]/g, m, last = 0, frag = document.createDocumentFragment(), hit = false;
+      while ((m = RX.exec(txt))) {
+        var inner = m[1].replace(/\s+/g, ' ').trim();
+        if (!inner) continue;
+        hit = true;
+        if (m.index > last) frag.appendChild(document.createTextNode(txt.slice(last, m.index)));
+        frag.appendChild(span('tag tag-b', inner));
+        last = m.index + m[0].length;
+      }
+      if (!hit) continue;
+      if (last < txt.length) frag.appendChild(document.createTextNode(txt.slice(last)));
+      if (node.parentNode) node.parentNode.replaceChild(frag, node);
+    }
+  }
+
   /* Card housekeeping for the sheet's own leftovers:
      - empty inline chips in a dose cell (they render as a stray dash),
      - a dose box holding nothing but punctuation, like ")" or "-",
@@ -828,6 +855,9 @@
       for (var b = boxes.length - 1; b >= 0; b--) {
         var box = boxes[b];
         var t = (box.textContent || '').trim();
+        /* a box holding the heading word the card already prints, or nothing but
+           punctuation, is not a dose */
+        if (/^indications?\s*:?$/i.test(t)) { var w0 = box.parentNode; w0.removeChild(box); if (w0.classList && w0.classList.contains('dose-boxes') && !w0.children.length && w0.parentNode) w0.parentNode.removeChild(w0); continue; }
         if (/[A-Za-z0-9\u0600-\u06FF]/.test(t)) continue;
         var wrap = box.parentNode;
         wrap.removeChild(box);
@@ -848,6 +878,10 @@
         var rest = (src.textContent || '').replace(/^\s*Source:\s*/, '').trim();
         if (!rest && !src.querySelector('a')) src.parentNode.removeChild(src);
       }
+
+      /* source notes bracketed inside the source/reason line and the maximum box */
+      tagChips(card.querySelector('.dsrc'));
+      tagChips(card.querySelector('.maxd .mxv'));
 
       /* the missing-photo placeholder */
       var greys = card.querySelectorAll('.grey');
