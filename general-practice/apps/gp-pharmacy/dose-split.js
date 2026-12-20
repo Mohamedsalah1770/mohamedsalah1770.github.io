@@ -1004,8 +1004,118 @@
     }
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { chromeApp(); run(); tidy(); headings(); blocks(); splitFit(); moveNegativeLines(); paintSummary(); chrome(); orderBlocks(); orderMaxd(); photo(); ltrCards(); });
-  else { chromeApp(); run(); tidy(); headings(); blocks(); splitFit(); moveNegativeLines(); paintSummary(); chrome(); orderBlocks(); orderMaxd(); photo(); ltrCards(); }
-  window.addEventListener('load', function () { chromeApp(); run(); tidy(); headings(); blocks(); splitFit(); moveNegativeLines(); paintSummary(); chrome(); orderBlocks(); orderMaxd(); photo(); ltrCards(); });
-  window.doseSplit = { run: run, tidy: tidy, moveNegativeLines: moveNegativeLines, orderBlocks: orderBlocks, orderMaxd: orderMaxd, splitText: splitText, paint: paint, paintSummary: paintSummary, splitFit: splitFit, blocks: blocks, headings: headings, chrome: chrome, chromeApp: chromeApp, photo: photo, ltrCards: ltrCards };
+  /* ---- a ladder shows only this card's drug ----
+     A titration block arrives as one row per drug (Levodopa, Dopamine agonist,
+     Rotigotine patch). On a card for one of them the other rows read as if they
+     were this product's own dose. Keep the rows that name this card's molecule,
+     and rows that name no drug at all; never blank a block, and never touch the
+     words inside a row that stays. */
+  var MOL_SUF = /(?:ine|ide|ate|one|ole|ane|ene|mycin|cillin|sartan|statin|pril|azole|dine|pam|mab|profen|caine|dipine|triptan|azine|amine|amide|oxide|olol|apine|oxetine|cycline|floxacin|conazole|fibrate|glitazone|gliptin|formin|onium|idine|zepam|tidine|zosin|triptyline|pramine|tadine|fenac|quine|sporin|lukast|tropium|terol|phylline|cort|sone|olone|asone|anide|zole|tine|mide|nide|zide|pamide|semide|dronate|parin|setron|prazole)$/i;
+  var MOL_SKIP = /^(?:hydrochloride|dihydrochloride|chloride|maleate|fumarate|sodium|potassium|calcium|sulphate|sulfate|tartrate|citrate|phosphate|acetate|succinate|hydrate|mesylate|besylate|bromide|nitrate|migraine|medicine|tablet|tablets|capsule|capsules|syrup|solution|suspension|inhalation|inhalations|dose|doses|adults|children|patient|patients|clinical|review|course|treatment|disease|infection|infections|release|extended|immediate|sustained|topical|oral|nasal|systemic|active|single|double|triple|containing|combination|combined|related|includes|including|available|record|reference|leaflet|product|strength|warning|evidence|information|prescription|pregnancy|breastfeeding)$/i;
+  function molWords(t) {
+    var out = [], m = (t || '').match(/[A-Za-z][A-Za-z-]{3,24}/g) || [];
+    for (var i = 0; i < m.length; i++) {
+      var w = m[i].toLowerCase();
+      if (MOL_SKIP.test(w) || !MOL_SUF.test(w)) continue;
+      out.push(w);
+    }
+    return out;
+  }
+  /* spelling drifts between the sheet and the monograph (beclometasone /
+     beclomethasone): treat a shared stem as the same drug, and keep a line
+     whenever the doubt is small, because keeping loses nothing. */
+  function sameDrug(name, own) {
+    if (own.indexOf(name) > -1) return true;
+    var toks = own.split(/[^a-z]+/), i;
+    for (i = 0; i < toks.length; i++) {
+      var t = toks[i];
+      if (t.length < 4) continue;
+      if (t.indexOf(name) > -1 || name.indexOf(t) > -1) return true;
+      var p = 0, lim = Math.min(t.length, name.length);
+      while (p < lim && t.charAt(p) === name.charAt(p)) p++;
+      if (p >= 6) return true;
+      if (Math.abs(t.length - name.length) <= 2 && editDistance(t, name) <= 2) return true;
+    }
+    return false;
+  }
+  function editDistance(a, b) {
+    var prev = [], cur = [], i, j;
+    for (j = 0; j <= b.length; j++) prev[j] = j;
+    for (i = 1; i <= a.length; i++) {
+      cur[0] = i;
+      for (j = 1; j <= b.length; j++) {
+        cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1));
+      }
+      prev = cur.slice();
+    }
+    return prev[b.length];
+  }
+  /* every molecule named anywhere on the page is the dictionary: a capitalised
+     word that matches one of them is a drug name, whatever its spelling. */
+  var MOL_FORM = /^(?:water|extract|leaf|leaves|oil|powder|granules|drops|spray|injection|tablet|tablets|capsule|capsules|suspension|solution|cream|ointment|gel|lotion|shampoo|sachets|syrup|vial|vials|ampoule|ampoules|pen|inhaler|nebuliser|nebulizer|patch|suppository|pessary|juice|seed|seeds|root|bark|flower|herb|herbal|dried|purified|natural|isotonic|hypertonic|sterile|modified|release|film|coated|effervescent|prolonged|gastro|resistant|soluble|dispersible|orodispersible|chewable|oral|topical|nasal|intranasal|steroid|steroids|corticosteroid|ophthalmic|otic|rectal|vaginal|inhalation|inhalations|injectable|infusion|concentrate|emulsion|elixir|linctus|paste|foam|mousse|serum|essence|balm|rub|wash|scrub|mask|soap|wipes|stick|kit|set|device|needle|syringe|cartridge|refill|value|pack|box|bottle|tube|sachet|unit|dose|doses|acid|acids|extracts|preparation|preparations|combined|combination|forte|plus|complex)$/i;
+  function pageMols() {
+    var set = {}, cards = document.querySelectorAll('.card');
+    for (var i = 0; i < cards.length; i++) {
+      var raw = (cards[i].getAttribute('data-m') || '') + ' ' + (cards[i].getAttribute('data-mol') || '');
+      var w = raw.match(/[A-Za-z][A-Za-z-]{5,24}/g) || [];
+      for (var j = 0; j < w.length; j++) {
+        var t = w[j].toLowerCase();
+        /* a form word in the molecule field is not a drug: "modified-release",
+           "injections", "sea water" never become dictionary entries */
+        if (t.indexOf('-') > -1) continue;
+        var sing = t.replace(/s$/, '');
+        if (MOL_SKIP.test(t) || MOL_FORM.test(t) || MOL_SKIP.test(sing) || MOL_FORM.test(sing)) continue;
+        set[t] = 1;
+      }
+    }
+    return Object.keys(set);
+  }
+  function namedDrugs(text, dict) {
+    var out = [], lower = ' ' + (text || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ') + ' ';
+    for (var i = 0; i < dict.length; i++) {
+      var t = dict[i];
+      if (lower.indexOf(' ' + t) > -1 || lower.indexOf(' ' + t + ' ') > -1) { out.push(t); continue; }
+      /* spelling drift (beclometasone / beclomethasone): the stem must start a word */
+      if (t.length >= 8 && lower.indexOf(' ' + t.slice(0, 8)) > -1) out.push(t);
+    }
+    return out;
+  }
+  function trimLadder(root) {
+    var dict = pageMols();
+    if (!dict.length) return;
+    var cards = (root || document).querySelectorAll('.card');
+    for (var c = 0; c < cards.length; c++) {
+      var card = cards[c];
+      var own = ((card.getAttribute('data-m') || '') + ' ' + (card.getAttribute('data-mol') || '') + ' ' + (card.getAttribute('data-b') || '')).toLowerCase();
+      if (!/\w/.test(own)) continue;
+      var ladders = card.querySelectorAll('.btit .bcv');
+      for (var b = 0; b < ladders.length; b++) {
+        var body = ladders[b], lines = [], n;
+        for (n = body.firstChild; n; n = n.nextSibling) if (n.nodeType === 1) lines.push(n);
+        if (lines.length < 2) continue;
+        var keep = [], drop = [];
+        for (var k = 0; k < lines.length; k++) {
+          /* the row's subject is its pill, not everything the row mentions:
+             "Increase — by one step every 1-2 weeks, and every 2 weeks for
+             lamotrigine" is class guidance and stays on every card; "Levodopa —
+             start" is levodopa's row and leaves a pramipexole card. */
+          var pill = lines[k].querySelector ? lines[k].querySelector('.kw') : null;
+          var subject = pill ? (pill.textContent || '') : (lines[k].textContent || '').split(/[—–]/)[0];
+          var names = namedDrugs(subject, dict);
+          if (!names.length) { keep.push(lines[k]); continue; }
+          var mine = false;
+          for (var j = 0; j < names.length && !mine; j++) if (sameDrug(names[j], own)) mine = true;
+          (mine ? keep : drop).push(lines[k]);
+        }
+        if (!keep.length || !drop.length) continue;
+        for (var d = 0; d < drop.length; d++) if (drop[d].parentNode) drop[d].parentNode.removeChild(drop[d]);
+        body.setAttribute('data-trimmed', '1');
+      }
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { chromeApp(); run(); tidy(); headings(); blocks(); splitFit(); moveNegativeLines(); paintSummary(); chrome(); orderBlocks(); trimLadder(); orderMaxd(); photo(); ltrCards(); });
+  else { chromeApp(); run(); tidy(); headings(); blocks(); splitFit(); moveNegativeLines(); paintSummary(); chrome(); orderBlocks(); trimLadder(); orderMaxd(); photo(); ltrCards(); }
+  window.addEventListener('load', function () { chromeApp(); run(); tidy(); headings(); blocks(); splitFit(); moveNegativeLines(); paintSummary(); chrome(); orderBlocks(); trimLadder(); orderMaxd(); photo(); ltrCards(); });
+  window.doseSplit = { run: run, tidy: tidy, moveNegativeLines: moveNegativeLines, orderBlocks: orderBlocks, orderMaxd: orderMaxd, splitText: splitText, paint: paint, paintSummary: paintSummary, splitFit: splitFit, blocks: blocks, headings: headings, chrome: chrome, chromeApp: chromeApp, photo: photo, ltrCards: ltrCards, trimLadder: trimLadder };
 })();
