@@ -294,15 +294,22 @@
 
 /* بند ٥٠: شرايط الفلاتر والتبويبات تتسكرول أفقي بدل ما تطلع برّه الشاشة */
 (function () {
-  var css = '.chip-scroll-fix{overflow-x:auto!important;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:thin;max-width:100%}';
+  var css = '.chip-scroll-fix:not(html):not(body){overflow-x:auto!important;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:thin;max-width:100%}';
   function add() {
     var st = document.createElement('style'); st.id = 'chip-scroll-fix'; st.textContent = css;
     document.head.appendChild(st);
     var seen = [];
-    var chips = document.querySelectorAll('[class*="chip"],[class*="tab"]');
+    /* never lock the document: a chip strip inside <body> was putting
+       overflow-y:hidden on <body>, and on the second run the helper's own class
+       matched [class*="chip"] and pushed it onto <html>, which killed vertical
+       scrolling for the whole page. */
+    document.documentElement.classList.remove('chip-scroll-fix');
+    document.body.classList.remove('chip-scroll-fix');
+    var chips = document.querySelectorAll('[class*="chip"]:not(.chip-scroll-fix),[class*="tab"]:not(.chip-scroll-fix)');
     for (var i = 0; i < chips.length; i++) {
       var el = chips[i], p = el.parentElement;
       if (!p || seen.indexOf(p) > -1) continue;
+      if (p === document.body || p === document.documentElement) continue;
       if (p.scrollWidth > p.clientWidth + 2) { p.classList.add('chip-scroll-fix'); seen.push(p); }
     }
   }
