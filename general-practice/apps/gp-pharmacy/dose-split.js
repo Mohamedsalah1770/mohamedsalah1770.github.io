@@ -108,6 +108,10 @@
             'border-radius:10px;line-height:1.6;unicode-bidi:plaintext;overflow-wrap:anywhere}' +
             '.bns .bcl{display:block;font-size:.62rem;letter-spacing:.03em;color:#7fd8e8;margin-bottom:2px}' +
             '.bns .bcv{display:block;font-size:.84rem;color:#dbe6f5;white-space:pre-line}' +
+            /* the maximum box keeps the build's own red palette; only give it room
+               to breathe at the bottom of the card */
+            '.maxd{margin-bottom:10px!important}' +
+            'direction:ltr!important;text-align:left!important;text-align-last:left!important}' +
             '.bcu .bcl,.bpf .bcl{color:#7fd8e8}' +
             '.bcline{margin:0 0 4px;text-align:left;direction:ltr}' +
             /* a keyword line: the keyword sits on a highlight band, the rest of the
@@ -800,6 +804,59 @@
     }
   }
 
+  /* Card housekeeping for the sheet's own leftovers:
+     - empty inline chips in a dose cell (they render as a stray dash),
+     - a dose box holding nothing but punctuation, like ")" or "-",
+     - a source line that opens with a dash ("Source: — url") or has no source at all,
+     - the "No pack photo yet" placeholder. */
+  var HOUSE = { photoNote: /^\s*No pack photo yet\s*$/i };
+  function tidy(root) {
+    var cards = cardsIn(root);
+    for (var i = 0; i < cards.length; i++) {
+      var card = cards[i];
+      if (card.getAttribute('data-tidy') === '1') continue;
+      card.setAttribute('data-tidy', '1');
+
+      /* empty chips left in the dose cell */
+      var chips = card.querySelectorAll('.dose > span');
+      for (var c = chips.length - 1; c >= 0; c--) {
+        if (!(chips[c].textContent || '').trim()) chips[c].parentNode.removeChild(chips[c]);
+      }
+
+      /* dose boxes with no word in them */
+      var boxes = card.querySelectorAll('.dose-box');
+      for (var b = boxes.length - 1; b >= 0; b--) {
+        var box = boxes[b];
+        var t = (box.textContent || '').trim();
+        if (/[A-Za-z0-9\u0600-\u06FF]/.test(t)) continue;
+        var wrap = box.parentNode;
+        wrap.removeChild(box);
+        if (wrap && wrap.classList && wrap.classList.contains('dose-boxes') && !wrap.children.length && wrap.parentNode) {
+          wrap.parentNode.removeChild(wrap);
+        }
+      }
+
+      /* source line */
+      var src = card.querySelector('.dsrc');
+      if (src) {
+        var node = src.firstChild;
+        if (node && node.nodeType === 3) {
+          var lead = node.nodeValue || '';
+          var fixed = lead.replace(/^(\s*Source:)\s*[\u2014\u2013-]+\s*/, '$1 ');
+          if (fixed !== lead) node.nodeValue = fixed;
+        }
+        var rest = (src.textContent || '').replace(/^\s*Source:\s*/, '').trim();
+        if (!rest && !src.querySelector('a')) src.parentNode.removeChild(src);
+      }
+
+      /* the missing-photo placeholder */
+      var greys = card.querySelectorAll('.grey');
+      for (var g = 0; g < greys.length; g++) {
+        if (HOUSE.photoNote.test(greys[g].textContent || '')) greys[g].textContent = 'Pack photo not available';
+      }
+    }
+  }
+
   /* accept either the document, a container, or the card element itself */
   function cardsIn(root) {
     if (root && root.classList && root.classList.contains('card')) return [root];
@@ -820,11 +877,20 @@
       if (!head || !head.parentNode) continue;
       var maxd = card.querySelector('.maxd');
       if (maxd) {
-        var m1 = maxd.querySelector('.mx1'), m2 = maxd.querySelector('.mx2');
-        if (m1 && m2) {
+        /* the label is printed once. Some builds repeat it as a plain span, some
+           as a keyword pill: drop any child that says the same words as the bold
+           label, whatever element carries it. The dose text (.mxv) is never
+           touched. */
+        var m1 = maxd.querySelector('.mx1');
+        if (m1) {
           var a = (m1.textContent || '').replace(/\s+/g, ' ').trim().toLowerCase();
-          var b = (m2.textContent || '').replace(/\s+/g, ' ').trim().toLowerCase();
-          if (!b || a === b) m2.parentNode.removeChild(m2);
+          var kids = [].slice.call(maxd.children);
+          for (var d = 0; d < kids.length; d++) {
+            var kid = kids[d];
+            if (kid === m1 || kid.classList.contains('mxv')) continue;
+            var kb = (kid.textContent || '').replace(/\s+/g, ' ').trim().toLowerCase();
+            if (!kb || kb === a) kid.parentNode.removeChild(kid);
+          }
         }
       }
       var all = [].slice.call(card.querySelectorAll('.bcu, .bpf, .bns, .bci, .bca, .bix, .btit, .bwhy'));
@@ -904,8 +970,8 @@
     }
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { chromeApp(); run(); headings(); blocks(); splitFit(); moveNegativeLines(); paintSummary(); chrome(); orderBlocks(); orderMaxd(); photo(); ltrCards(); });
-  else { chromeApp(); run(); headings(); blocks(); splitFit(); moveNegativeLines(); paintSummary(); chrome(); orderBlocks(); orderMaxd(); photo(); ltrCards(); }
-  window.addEventListener('load', function () { chromeApp(); run(); headings(); blocks(); splitFit(); moveNegativeLines(); paintSummary(); chrome(); orderBlocks(); orderMaxd(); photo(); ltrCards(); });
-  window.doseSplit = { run: run, moveNegativeLines: moveNegativeLines, orderBlocks: orderBlocks, orderMaxd: orderMaxd, splitText: splitText, paint: paint, paintSummary: paintSummary, splitFit: splitFit, blocks: blocks, headings: headings, chrome: chrome, chromeApp: chromeApp, photo: photo, ltrCards: ltrCards };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { chromeApp(); run(); tidy(); headings(); blocks(); splitFit(); moveNegativeLines(); paintSummary(); chrome(); orderBlocks(); orderMaxd(); photo(); ltrCards(); });
+  else { chromeApp(); run(); tidy(); headings(); blocks(); splitFit(); moveNegativeLines(); paintSummary(); chrome(); orderBlocks(); orderMaxd(); photo(); ltrCards(); }
+  window.addEventListener('load', function () { chromeApp(); run(); tidy(); headings(); blocks(); splitFit(); moveNegativeLines(); paintSummary(); chrome(); orderBlocks(); orderMaxd(); photo(); ltrCards(); });
+  window.doseSplit = { run: run, tidy: tidy, moveNegativeLines: moveNegativeLines, orderBlocks: orderBlocks, orderMaxd: orderMaxd, splitText: splitText, paint: paint, paintSummary: paintSummary, splitFit: splitFit, blocks: blocks, headings: headings, chrome: chrome, chromeApp: chromeApp, photo: photo, ltrCards: ltrCards };
 })();
