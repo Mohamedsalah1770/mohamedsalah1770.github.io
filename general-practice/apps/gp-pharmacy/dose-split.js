@@ -45,12 +45,11 @@
     return out.length ? out : [String(raw).trim()];
   }
 
-  var CSS = '.dose-lines{list-style:none;margin:1px 0;padding:0}' +
-            '.dose-lines>li{position:relative;padding-right:13px;margin:0 0 5px;' +
-            'line-height:1.55;unicode-bidi:plaintext}' +
-            '.dose-lines>li:last-child{margin-bottom:0}' +
-            '.dose-lines>li::before{content:"•";position:absolute;right:0;top:0;' +
-            'color:#22d3ee;opacity:.7;font-size:.85em}';
+  var CSS = '.dose-boxes{display:flex;flex-direction:column;gap:6px;margin:2px 0}' +
+            '.dose-box{background:rgba(255,255,255,.035);border:1px solid rgba(34,211,238,.18);' +
+            'border-right:2px solid rgba(34,211,238,.45);border-radius:10px;padding:7px 10px;' +
+            'line-height:1.6;unicode-bidi:plaintext;overflow-wrap:anywhere;' +
+            'box-shadow:inset 0 1px 0 rgba(255,255,255,.03)}';
 
   function style() {
     if (document.getElementById('dose-split-css')) return;
@@ -70,18 +69,19 @@
       var changed = false;
       for (var j = 0; j < nodes.length; j++) {
         var node = nodes[j];
-        if (node.classList && node.classList.contains('dsrc')) continue;
-        if (node.querySelector('.dose-lines')) continue;
+        if (node.classList && (node.classList.contains('dsrc') || node.classList.contains('maxd'))) continue;
+        if (node.querySelector('.dose-boxes')) continue;
         var lines = splitText(node.textContent || '');
-        if (lines.length < 2) continue;
-        var ul = document.createElement('ul');
-        ul.className = 'dose-lines';
+        if (!lines.length || !lines[0].trim()) continue;
+        var wrap = document.createElement('div');
+        wrap.className = 'dose-boxes';
         for (var k = 0; k < lines.length; k++) {
-          var li = document.createElement('li');
-          li.textContent = lines[k];
-          ul.appendChild(li);
+          var box = document.createElement('div');
+          box.className = 'dose-box';
+          box.textContent = lines[k];
+          wrap.appendChild(box);
         }
-        node.parentNode.replaceChild(ul, node);
+        node.parentNode.replaceChild(wrap, node);
         changed = true;
       }
       if (changed) cell.setAttribute('data-split', '1');
