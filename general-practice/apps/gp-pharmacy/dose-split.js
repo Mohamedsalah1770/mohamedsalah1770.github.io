@@ -66,7 +66,7 @@
             /* Summary blocks above the dose boxes. Judgement lines, not doses and
                not warnings: two quiet variants, told apart by tint, never by hue
                saturation, so neither outshouts the card header. */
-            '.bcu,.bpf,.bcc,.bcw,.bwhy,.btit{margin:6px 0;padding:8px 10px;border-radius:10px;line-height:1.6;' +
+            '.bcu,.bpf,.bcc,.bcw,.bwhy,.btit,.bci,.bca,.bix{margin:6px 0;padding:8px 10px;border-radius:10px;line-height:1.6;' +
             'unicode-bidi:plaintext;overflow-wrap:anywhere}' +
             '.bcu{background:rgba(34,211,238,.055);border:1px solid rgba(34,211,238,.20);' +
             'border-right:2px solid rgba(34,211,238,.40)}' +
@@ -82,9 +82,13 @@
             /* titration: a dosing sequence, its own block, same family as the others */
             '.btit{background:rgba(148,163,184,.07);border:1px solid rgba(148,163,184,.22);' +
             'border-right:2px solid rgba(203,213,225,.40)}' +
+            /* the not-suitable family, split three ways: contraindicated, caution,
+               interactions. Same quiet slate, told apart by their labels. */
+            '.bci,.bca,.bix{background:rgba(148,163,184,.07);border:1px solid rgba(148,163,184,.22);' +
+            'border-right:2px solid rgba(203,213,225,.40)}' +
             '.bcu .bcl,.bwhy .bcl{display:block;font-size:.62rem;letter-spacing:.03em;color:#7fd8e8;margin-bottom:2px}' +
-            '.bpf .bcl,.bcc .bcl,.btit .bcl{display:block;font-size:.62rem;letter-spacing:.03em;color:#9fb0c9;margin-bottom:2px}' +
-            '.bcu .bcv,.bpf .bcv,.bcc .bcv,.bwhy .bcv,.btit .bcv{display:block;font-size:.84rem;color:#dbe6f5;white-space:pre-line}' +
+            '.bpf .bcl,.bcc .bcl,.btit .bcl,.bci .bcl,.bca .bcl,.bix .bcl{display:block;font-size:.62rem;letter-spacing:.03em;color:#9fb0c9;margin-bottom:2px}' +
+            '.bcu .bcv,.bpf .bcv,.bcc .bcv,.bwhy .bcv,.btit .bcv,.bci .bcv,.bca .bcv,.bix .bcv{display:block;font-size:.84rem;color:#dbe6f5;white-space:pre-line}' +
             '.bcv.empty{color:#7f8fa6;font-style:italic}' +
             /* Colour system — four hues on a card, each carrying one meaning:
                bright = the indication, accent = the numbers, slate = duration,
@@ -397,6 +401,9 @@
       else if (/why this|over the others|why not|why over/i.test(t)) e.classList.add('bwhy');
       else if (/not suitable|avoid in|do not use/i.test(t)) e.classList.add('bns');
       else if (/titrat|dose escalat|step[- ]up/i.test(t)) e.classList.add('btit');
+      else if (/contraindicat/i.test(t)) e.classList.add('bci');
+      else if (/use with caution|caution/i.test(t)) e.classList.add('bca');
+      else if (/interaction/i.test(t)) e.classList.add('bix');
       e.setAttribute('data-blk', '1');
     }
   }
@@ -722,6 +729,36 @@
      whose label does not match stays exactly where it is. If the move would empty
      the patient-fit block, nothing moves. */
   var NEG_LABEL = /^(caution( with| in| if)?|not for|not suitable|not recommended|wrong tool|wrong choice|avoid( in)?|do not use|do not give|contraindicated|ممنوع|تجنب|لا يستخدم|لا يناسب)\b/i;
+  function negTarget(lab) {
+    if (/^(contraindicat|not for|not suitable|do not use|do not give|never use|avoid|\u0645\u0645\u0646\u0648\u0639|\u0644\u0627 \u064a\u0633\u062a\u062e\u062f\u0645|\u0644\u0627 \u064a\u0646\u0627\u0633\u0628)/i.test(lab)) return 'bci';
+    if (/^(use with caution|use cautiously|caution)/i.test(lab)) return 'bca';
+    if (/^(interaction|interacts|drug interaction|interactions)/i.test(lab)) return 'bix';
+    return null;
+  }
+  var NEG_LABELS = { bci: 'Contraindicated', bca: 'Use with caution', bix: 'Interactions' };
+  /* the block for a target: the existing one, else the legacy "Not suitable for"
+     for contraindications, else a fresh block after the patient-fit one */
+  function targetBlock(card, cls, fit) {
+    var el = card.querySelector('.' + cls);
+    if (el) return el;
+    if (cls === 'bci') {
+      var legacy = card.querySelector('.bns');
+      if (legacy) return legacy;
+    }
+    el = document.createElement('div');
+    el.className = cls;
+    var lb = document.createElement('span');
+    lb.className = 'bcl';
+    lb.textContent = NEG_LABELS[cls];
+    var bd = document.createElement('span');
+    bd.className = 'bcv';
+    bd.setAttribute('dir', 'auto');
+    el.appendChild(lb);
+    el.appendChild(bd);
+    if (fit.nextSibling) fit.parentNode.insertBefore(el, fit.nextSibling);
+    else fit.parentNode.appendChild(el);
+    return el;
+  }
   function moveNegativeLines(root) {
     var cards = cardsIn(root);
     for (var i = 0; i < cards.length; i++) {
@@ -734,34 +771,27 @@
       if (!body) continue;
       var lines = (body.textContent || '').split(/\n+/).map(function (x) { return x.trim(); }).filter(Boolean);
       if (!lines.length) continue;
-      var keep = [], move = [];
+      var keep = [], groups = {};
       for (var j = 0; j < lines.length; j++) {
         var lab = (lines[j].split(/\s+\u2014\s+|:\s/)[0] || '').replace(/^\[|\]$/g, '').trim();
-        if (NEG_LABEL.test(lab)) move.push(lines[j]);
+        var t = negTarget(lab);
+        if (t) { (groups[t] = groups[t] || []).push(lines[j]); }
         else keep.push(lines[j]);
       }
-      if (!move.length || !keep.length) continue;
-      var ns = card.querySelector('.bns');
-      if (!ns) {
-        ns = document.createElement('div');
-        ns.className = 'bns';
-        var lb = document.createElement('span');
-        lb.className = 'bcl';
-        lb.textContent = 'Not suitable for';
-        var bd = document.createElement('span');
-        bd.className = 'bcv';
-        bd.setAttribute('dir', 'auto');
-        ns.appendChild(lb);
-        ns.appendChild(bd);
-        if (fit.nextSibling) fit.parentNode.insertBefore(ns, fit.nextSibling);
-        else fit.parentNode.appendChild(ns);
+      if (!keep.length) continue;   /* never empty the patient-fit block */
+      var moved = false;
+      for (var cls in groups) {
+        if (!groups.hasOwnProperty(cls)) continue;
+        var box = targetBlock(card, cls, fit);
+        var tgt = box.querySelector('.bcv');
+        if (!tgt) continue;
+        var already = (tgt.textContent || '').split(/\n+/).map(function (x) { return x.trim(); }).filter(Boolean);
+        tgt.textContent = already.concat(groups[cls]).join('\n');
+        tgt.removeAttribute('data-hl');
+        moved = true;
       }
-      var nsBody = ns.querySelector('.bcv');
-      if (!nsBody) continue;
-      var already = (nsBody.textContent || '').split(/\n+/).map(function (x) { return x.trim(); }).filter(Boolean);
-      nsBody.textContent = already.concat(move).join('\n');
+      if (!moved) continue;
       body.textContent = keep.join('\n');
-      nsBody.removeAttribute('data-hl');
       body.removeAttribute('data-hl');
     }
   }
@@ -777,7 +807,7 @@
        Why this over the others -> Maximum daily dose -> INDICATIONS -> source.
      Also drops the second, smaller copy of the maximum-dose label. Idempotent:
      a card already in this order is re-inserted where it already sits. */
-  var BLK_RANK = ['bcu', 'bpf', 'bns', 'btit', 'bwhy'];
+  var BLK_RANK = ['bcu', 'bpf', 'bns', 'bci', 'bca', 'bix', 'btit', 'bwhy'];
   function orderCard(root) {
     var cards = cardsIn(root);
     for (var i = 0; i < cards.length; i++) {
@@ -793,7 +823,7 @@
           if (!b || a === b) m2.parentNode.removeChild(m2);
         }
       }
-      var all = [].slice.call(card.querySelectorAll('.bcu, .bpf, .bns, .btit, .bwhy'));
+      var all = [].slice.call(card.querySelectorAll('.bcu, .bpf, .bns, .bci, .bca, .bix, .btit, .bwhy'));
       var known = [], unknown = [];
       for (var j = 0; j < all.length; j++) {
         var el = all[j], r = -1;
@@ -818,7 +848,7 @@
   function orderMaxd(root) { orderCard(root); }
 
   function paintSummary(root) {
-    var bodies = (root || document).querySelectorAll('.bcu .bcv, .bpf .bcv, .bcc .bcv, .bns .bcv');
+    var bodies = (root || document).querySelectorAll('.bcu .bcv, .bpf .bcv, .bcc .bcv, .bcw .bcv, .bns .bcv, .btit .bcv, .bwhy .bcv, .bci .bcv, .bca .bcv, .bix .bcv');
     for (var i = 0; i < bodies.length; i++) {
       var body = bodies[i];
       if (body.getAttribute('data-hl') === '1') continue;
