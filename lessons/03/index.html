@@ -65,4 +65,42 @@
     .observe(document.documentElement, {childList:true, subtree:true});
 })();
 </script>
+<style id="lpack-zoom-css">
+#lpack-zoom{position:fixed;inset:0;z-index:99999;background:rgba(8,12,24,.93);display:none;align-items:center;justify-content:center;padding:1rem;}
+#lpack-zoom.on{display:flex}
+#lpack-zoom img{max-width:96vw;max-height:82vh;object-fit:contain;background:#fff;border-radius:12px;box-shadow:0 18px 50px rgba(0,0,0,.55);cursor:zoom-in;touch-action:pinch-zoom;}
+#lpack-zoom img.zoomed{max-width:none;max-height:none;width:auto;height:auto;transform:scale(2);cursor:zoom-out;}
+#lpack-zoom .lz-cap{position:absolute;left:0;right:0;bottom:0;padding:.8rem 1rem 1rem;text-align:center;color:#f8fafc;font:600 13px/1.5 Cairo,system-ui,sans-serif;direction:ltr;pointer-events:none}
+#lpack-zoom .lz-close{position:absolute;top:.6rem;inset-inline-end:.8rem;width:38px;height:38px;border-radius:999px;border:1px solid #475569;background:rgba(15,23,42,.8);color:#e2e8f0;font:700 18px/1 system-ui;cursor:pointer}
+</style>
+<script id="lpack-zoom-js">
+(function(){
+  var ov=null,img=null,cap=null;
+  function open(src,label){
+    if(!ov){
+      ov=document.createElement('div');ov.id='lpack-zoom';
+      img=document.createElement('img');img.alt='';ov.appendChild(img);
+      cap=document.createElement('div');cap.className='lz-cap';ov.appendChild(cap);
+      var x=document.createElement('button');x.className='lz-close';x.type='button';x.textContent='\u00D7';x.setAttribute('aria-label','إغلاق');
+      ov.appendChild(x);
+      x.addEventListener('click',close);
+      ov.addEventListener('click',function(e){ if(e.target===img){ img.classList.toggle('zoomed'); } else if(e.target===ov){ close(); } });
+      document.body.appendChild(ov);
+    }
+    img.classList.remove('zoomed');
+    img.src=src; cap.textContent=label||'';
+    ov.classList.add('on');
+  }
+  function close(){ if(ov) ov.classList.remove('on'); }
+  document.addEventListener('click',function(e){
+    var t=e.target;
+    if(t && t.tagName==='IMG' && t.closest && t.closest('details.lpack-acc')){
+      var fig=t.closest('figure'); var lab=fig?fig.querySelector('.lpack-cap'):null;
+      e.preventDefault(); open(t.getAttribute('src'), lab?lab.textContent.trim():t.alt);
+    }
+  },true);
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
+})();
+</script>
+
 </body></html> 
