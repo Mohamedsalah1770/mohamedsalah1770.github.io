@@ -46,19 +46,175 @@
     return out.length ? out : [String(raw).trim()];
   }
 
-  var CSS = '.dose-boxes{display:flex;flex-direction:column;gap:6px;margin:2px 0}' +
-            '.dose-box{background:rgba(255,255,255,.035);border:1px solid rgba(34,211,238,.18);' +
+  var CSS = '.card{direction:ltr;text-align:left}' +
+            '.card *{text-align:left}' +
+            '.card .mol{text-align:left}' +
+            /* the pack photo sits open on the card: full card width, nothing dimming it,
+               nothing on top of it. The first photo is always visible. */
+            '.phv{margin:8px 2px 2px;border:1px solid rgba(34,211,238,.18);border-radius:10px;overflow:hidden;background:#0b1a29}' +
+            '.phv img{display:block;width:100%;height:auto;max-height:300px;object-fit:contain;background:#0b1a29;filter:none;opacity:1}' +
+            '.phv .phlab{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 8px;' +
+            'border-top:1px solid rgba(34,211,238,.14);font-size:.62rem;letter-spacing:.03em;color:#9fb0c9}' +
+            '.phv .phn{font:inherit;font-size:.62rem;color:#8fe3f2;background:rgba(34,211,238,.10);' +
+            'border:1px solid rgba(34,211,238,.30);border-radius:6px;padding:2px 6px;cursor:pointer}' +
+            '.card .cat,.card .maxd,.card .maxd *{direction:ltr!important;text-align:left!important;text-align-last:left!important}' +
+            '.dose-boxes{display:flex;flex-direction:column;gap:6px;margin:2px 0}' +
+            '.dose-box{direction:ltr;text-align:left;background:rgba(255,255,255,.035);border:1px solid rgba(34,211,238,.18);' +
             'border-right:2px solid rgba(34,211,238,.45);border-radius:10px;padding:7px 10px;' +
-            'line-height:1.6;unicode-bidi:plaintext;overflow-wrap:anywhere;' +
+            'line-height:1.6;overflow-wrap:anywhere;' +
             'box-shadow:inset 0 1px 0 rgba(255,255,255,.03)}' +
-            /* Best clinical case: a judgement line, not a dose and not a warning.
-               Neutral slate, same radius and leading edge as a dose box. */
-            '.bcc{margin:8px 0 2px;padding:8px 10px;border-radius:10px;' +
-            'background:rgba(148,163,184,.06);border:1px solid rgba(148,163,184,.20);' +
-            'border-right:2px solid rgba(203,213,225,.40);line-height:1.6;' +
+            /* Summary blocks above the dose boxes. Judgement lines, not doses and
+               not warnings: two quiet variants, told apart by tint, never by hue
+               saturation, so neither outshouts the card header. */
+            '.bcu,.bpf,.bcc{margin:6px 0;padding:8px 10px;border-radius:10px;line-height:1.6;' +
             'unicode-bidi:plaintext;overflow-wrap:anywhere}' +
-            '.bcc .bcl{display:block;font-size:.62rem;letter-spacing:.03em;color:#9fb0c9;margin-bottom:2px}' +
-            '.bcc .bcv{display:block;font-size:.84rem;color:#dbe6f5}';
+            '.bcu{background:rgba(34,211,238,.055);border:1px solid rgba(34,211,238,.20);' +
+            'border-right:2px solid rgba(34,211,238,.40)}' +
+            '.bpf{background:rgba(148,163,184,.07);border:1px solid rgba(148,163,184,.22);' +
+            'border-right:2px solid rgba(203,213,225,.40)}' +
+            '.bcc{background:rgba(148,163,184,.07);border:1px solid rgba(148,163,184,.22);' +
+            'border-right:2px solid rgba(203,213,225,.40)}' +
+            '.bcu .bcl{display:block;font-size:.62rem;letter-spacing:.03em;color:#7fd8e8;margin-bottom:2px}' +
+            '.bpf .bcl,.bcc .bcl{display:block;font-size:.62rem;letter-spacing:.03em;color:#9fb0c9;margin-bottom:2px}' +
+            '.bcu .bcv,.bpf .bcv,.bcc .bcv{display:block;font-size:.84rem;color:#dbe6f5}' +
+            '.bcv.empty{color:#7f8fa6;font-style:italic}' +
+            /* Colour system — four hues on a card, each carrying one meaning:
+               bright = the indication, accent = the numbers, slate = duration,
+               amber = a warning-shaped phrase. Source chips reuse the accent
+               and slate tints rather than adding hues. */
+            '[data-hl] .ind{font-weight:600;color:#e8eff9}' +
+            '[data-hl] .dv{color:#22d3ee;font-weight:600}' +
+            '[data-hl] .du{color:#a48bfa}' +
+            '[data-hl] .wr{color:#f5b544}' +
+            '.tag{display:inline-block;font-size:.62rem;line-height:1.35;padding:0 4px;border-radius:4px;' +
+            'margin:0 1px;white-space:nowrap;unicode-bidi:plaintext;vertical-align:baseline}' +
+            '.tag-e{background:rgba(34,211,238,.12);border:1px solid rgba(34,211,238,.32);color:#8fe3f2}' +
+            '.tag-b{background:rgba(148,163,184,.14);border:1px solid rgba(148,163,184,.34);color:#c3d0e2}' +
+            '.tag-x{background:rgba(148,163,184,.12);border:1px solid rgba(34,211,238,.34);color:#9fe6f4}' +
+            '.bns{background:rgba(148,163,184,.07);border:1px solid rgba(148,163,184,.22);' +
+            'border-right:2px solid rgba(203,213,225,.40);margin:6px 0;padding:8px 10px;' +
+            'border-radius:10px;line-height:1.6;unicode-bidi:plaintext;overflow-wrap:anywhere}' +
+            '.bns .bcl{display:block;font-size:.62rem;letter-spacing:.03em;color:#7fd8e8;margin-bottom:2px}' +
+            '.bns .bcv{display:block;font-size:.84rem;color:#dbe6f5}' +
+            '.bcu .bcl,.bpf .bcl{color:#7fd8e8}' +
+            '.bcline{margin:0 0 4px;text-align:left;direction:ltr}' +
+            '.bcline:last-child{margin-bottom:0}' +
+            '.blab{font-weight:600;color:#e8eff9}' +
+            /* a URL in the source line must never widen the card */
+            '.dsrc{overflow-wrap:anywhere;word-break:break-word}' +
+            '.dsrc a{word-break:break-all;overflow-wrap:anywhere}' +
+            /* section heading: separates the judgement half from the indications half.
+               Not a box — a quiet label over a hairline, quieter than a block label. */
+            '.dosehead{display:flex;align-items:center;gap:8px;margin:12px 2px 6px;' +
+            'font-size:.64rem;letter-spacing:.09em;text-transform:uppercase;color:#8aa0b8;' +
+            'text-align:left;direction:ltr}' +
+            '.dosehead:after{content:"";flex:1;height:1px;background:rgba(148,163,184,.20)}';
+
+  /* ---- colour system: spans only, text untouched ---- */
+  var WARN = /(?:not\s+first-line|not\s+recommended|contraindicated|are\s+not\s+used\s+under\s+18\s+years|dose\s+and\s+duration\s+differ|duration\s+differs|غير\s+موصى\s+به|مضاد\s+استطباب|لا\s+يُستخدم|لا\s+يستخدم|ليس\s+الخيار\s+الأول)/i;
+  var TAG = /\[(Egyptian\s+and\s+BNF\s+agree|BNF\s+only|Egyptian|BNF)\]/;
+  var DOSE = /\d+(?:[.,]\d+)?(?:\s*[–-]\s*\d+(?:[.,]\d+)?)?\s*(?:mg\/kg\/dose|mg\/kg|mg\/dose|mg\/day|mcg|mg|ml|g)\b|\d+(?:[.,]\d+)?(?:\s*[–-]\s*\d+(?:[.,]\d+)?)?\s*(?:ميكروجرام|مجم|ملجم|جم|مل)\b/;
+  var DUR = /\bfor\s+(?:at\s+least\s+|up\s+to\s+)?\d+(?:\s*[–-]\s*\d+)?\s*(?:days?|weeks?|months?|hours?)\b|لمدة\s+(?:حتى\s+|على\s+الأقل\s+)?\d+(?:\s*[–-]\s*\d+)?\s*(?:يوم|أيام|يوما|أسبوع|أسابيع|شهر|أشهر)/;
+  var COMBINED = new RegExp(WARN.source + '|' + TAG.source + '|' + DOSE.source + '|' + DUR.source, 'gi');
+
+  function span(cls, text) {
+    var el = document.createElement('span');
+    el.className = cls;
+    el.textContent = text;
+    return el;
+  }
+
+  function fill(frag, text) {
+    var last = 0, m;
+    COMBINED.lastIndex = 0;
+    while ((m = COMBINED.exec(text))) {
+      if (m.index > last) frag.appendChild(document.createTextNode(text.slice(last, m.index)));
+      var t = m[0], cls;
+      if (t.charAt(0) === '[') {
+        var inner = t;
+        cls = 'tag ' + (/Egyptian/i.test(inner) && /BNF/i.test(inner) ? 'tag-x'
+                       : /^\[Egyptian/i.test(inner) ? 'tag-e' : 'tag-b');
+        frag.appendChild(span(cls, inner));
+      } else if (WARN.test(t)) frag.appendChild(span('wr', t));
+      else if (/^for\b/i.test(t)) frag.appendChild(span('du', t));
+      else frag.appendChild(span('dv', t));
+      last = m.index + t.length;
+      if (m.index === COMBINED.lastIndex) COMBINED.lastIndex++;
+    }
+    if (last < text.length) frag.appendChild(document.createTextNode(text.slice(last)));
+  }
+
+  /* a judgement block is read as lines: each rank its own line, each label its
+     own line. Nothing is reworded, reordered or dropped — the text is only cut
+     at its own "1)" "2)" "3)", "Suits:", "Not suitable:" and "Sources:" marks. */
+  var SUMMARY_CUT = /(?=\b[1-9]\)\s)|(?=\bSources:)|(?=Not suitable:)|(?=Suits:)/;
+
+  function summaryLines(text) {
+    var out = [];
+    String(text).split(SUMMARY_CUT).forEach(function (p) {
+      p = p.replace(/\s+/g, ' ').trim();
+      if (p) out.push(p);
+    });
+    return out.length ? out : [String(text).trim()];
+  }
+
+  /* a bare URL at the end of a dose cell is a source, not a dose line: it moves
+     to the source line instead of becoming a box. */
+  var BARE_URL = /^https?:\/\/\S+$/;
+
+  function moveUrls(cell, wrap) {
+    var boxes = wrap.querySelectorAll('.dose-box');
+    var tail = [];
+    for (var i = boxes.length - 1; i >= 0; i--) {
+      if (BARE_URL.test(boxes[i].textContent.trim())) tail.unshift(boxes[i]);
+      else break;
+    }
+    if (!tail.length) return;
+    var dsrc = cell.querySelector('.dsrc') || document.querySelector('.dsrc');
+    if (!dsrc) return;
+    for (var k = 0; k < tail.length; k++) {
+      var url = tail[k].textContent.trim();
+      var a = document.createElement('a');
+      a.href = url;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.textContent = url;
+      dsrc.appendChild(document.createTextNode(' — '));
+      dsrc.appendChild(a);
+      wrap.removeChild(tail[k]);
+    }
+  }
+
+  /* the indication is everything before the first spaced dash; it stays bright
+     and semibold, the rest of the line carries the colours */
+  function paint(el) {
+    if (!el || el.getAttribute('data-hl') === '1') return;
+    var text = el.textContent || '';
+    if (!text.trim()) return;
+    var frag = document.createDocumentFragment();
+    var lab = /^([^:：]{1,40}):\s/.exec(text);
+    var cut = text.indexOf(' — ');
+    if (lab && (cut < 0 || lab[1].length < cut)) {
+      frag.appendChild(span('blab', lab[1] + ':'));
+      frag.appendChild(document.createTextNode(' '));
+      fill(frag, text.slice(lab[0].length));
+      el.textContent = '';
+      el.appendChild(frag);
+      el.setAttribute('data-hl', '1');
+      return;
+    }
+    if (cut > 0) {
+      var ind = span('ind', text.slice(0, cut));
+      frag.appendChild(ind);
+      frag.appendChild(document.createTextNode(' — '));
+      fill(frag, text.slice(cut + 3));
+    } else {
+      fill(frag, text);
+    }
+    el.textContent = '';
+    el.appendChild(frag);
+    el.setAttribute('data-hl', '1');
+  }
 
   function style() {
     if (document.getElementById('dose-split-css')) return;
@@ -79,7 +235,10 @@
       for (var j = 0; j < nodes.length; j++) {
         var node = nodes[j];
         if (node.classList && (node.classList.contains('dsrc') || node.classList.contains('maxd') ||
-            node.classList.contains('bcc') || node.closest('.bcc') || node.closest('.maxd'))) continue;
+            node.classList.contains('bcc') || node.closest('.bcc') ||
+            node.classList.contains('bcu') || node.closest('.bcu') ||
+            node.classList.contains('bpf') || node.closest('.bpf') ||
+            node.closest('.maxd'))) continue;
         if (node.querySelector('.dose-boxes')) continue;
         var lines = splitText(node.textContent || '');
         if (!lines.length || !lines[0].trim()) continue;
@@ -92,14 +251,346 @@
           wrap.appendChild(box);
         }
         node.parentNode.replaceChild(wrap, node);
+        for (var b = 0; b < wrap.children.length; b++) paint(wrap.children[b]);
+        moveUrls(cell, wrap);
         changed = true;
       }
       if (changed) cell.setAttribute('data-split', '1');
     }
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { run(); });
-  else run();
-  window.addEventListener('load', function () { run(); });
-  window.doseSplit = { run: run, splitText: splitText };
+  /* The patient-fit field carries both halves. The half that starts at
+     "Not suitable:" becomes its own block with its own label; every word stays,
+     in the same order, and the first half keeps the rest of the field. */
+  function splitFit(root) {
+    var fits = (root || document).querySelectorAll('.bpf:not([data-splitfit])');
+    for (var i = 0; i < fits.length; i++) {
+      var fit = fits[i];
+      var body = fit.querySelector('.bcv');
+      fit.setAttribute('data-splitfit', '1');
+      if (!body) continue;
+      var t = body.textContent || '';
+      var at = t.indexOf('Not suitable:');
+      if (at < 0) continue;
+      var first = t.slice(0, at).replace(/\s+$/, '');
+      /* the box label already says it: the body starts at the content */
+      var rest = t.slice(at + 'Not suitable:'.length).replace(/^\s+/, '');
+      if (!first || !rest) continue;
+      body.textContent = first;
+      var nb = document.createElement('div');
+      nb.className = 'bns';
+      var lab = document.createElement('span');
+      lab.className = 'bcl';
+      lab.textContent = 'Not suitable for';
+      var nbBody = document.createElement('span');
+      nbBody.className = 'bcv';
+      nbBody.setAttribute('dir', 'auto');
+      nbBody.textContent = rest;
+      nb.appendChild(lab);
+      nb.appendChild(nbBody);
+      fit.parentNode.insertBefore(nb, fit.nextSibling);
+    }
+  }
+
+  /* Card chrome the renderer owns: labels, price wording, the pack-size note.
+     Sheet content is not touched — only these fixed strings, and only when they
+     are still Arabic. Brand names and numbers stay exactly as they are. */
+  var CHROME = [
+    ['السعر:', 'Price:'],
+    ['ج.م/قرص', 'EGP / tablet'],
+    ['ج.م', 'EGP'],
+    ['السعر موجود لكن حجم العبوة غير معروف', 'Price known, pack size unknown']
+  ];
+
+  function chrome(root) {
+    var doc = root || document;
+    var m1 = doc.querySelector('.maxd .mx1');
+    if (m1 && /[\u0600-\u06FF]/.test(m1.textContent)) {
+      m1.textContent = 'Maximum daily dose';
+      var m2 = m1.parentNode.querySelector('.mx2');
+      if (m2 && /maximum daily dose/i.test(m2.textContent)) m2.parentNode.removeChild(m2);
+    }
+    var ph = doc.querySelector('.phd .phl');
+    if (ph && /[\u0600-\u06FF]/.test(ph.textContent)) ph.textContent = 'Pack photos';
+    var sel = ['.pr', '.pu', '.ch'];
+    for (var i = 0; i < sel.length; i++) {
+      var els = doc.querySelectorAll(sel[i]);
+      for (var j = 0; j < els.length; j++) {
+        var el = els[j];
+        if (!/[\u0600-\u06FF]/.test(el.textContent)) continue;
+        for (var k = 0; k < CHROME.length; k++) {
+          if (el.textContent.indexOf(CHROME[k][0]) < 0) continue;
+          el.textContent = el.textContent.split(CHROME[k][0]).join(CHROME[k][1]);
+          if (sel[i] === '.pr' || sel[i] === '.pu') el.setAttribute('dir', 'ltr');
+        }
+      }
+    }
+  }
+
+  /* ---- the pack photo is open on the card ----
+     The first photo of a card is always visible, directly under the header block, at
+     the card's full width. Nothing dims it and nothing sits on top of it. Extra
+     photos stay one tap away and only fetch when that tap happens; the first one is
+     lazy like every other image in the app, so a long list never loads its photos at
+     once. */
+  function photo(root) {
+    var doc = root || document;
+    var cards = doc.querySelectorAll('.card');
+    for (var i = 0; i < cards.length; i++) {
+      var card = cards[i];
+      if (card.querySelector('.phv')) continue;
+      var src = '', alt = '', extra = 0, holder = null;
+      var d = card.querySelector('.phd');
+      if (d) {
+        var inner = d.querySelectorAll('.phb img');
+        if (inner.length) {
+          src = inner[0].getAttribute('src') || inner[0].getAttribute('data-src') || '';
+          alt = inner[0].getAttribute('alt') || '';
+          extra = inner.length;
+          holder = d;
+        }
+      }
+      if (!holder) {
+        /* the build's own card photo: one <img class="ph"> sitting inside the
+           header. Lift it out of the header, keep its class so the app's
+           lightbox and its lazy loader still find it. */
+        var own = null, kids = card.children;
+        for (var c = 0; c < kids.length; c++) {
+          if (kids[c].tagName === 'IMG' && /(^|\s)ph(\s|$)/.test(kids[c].className)) { own = kids[c]; break; }
+        }
+        if (!own) continue;
+        src = own.getAttribute('src') || '';
+        alt = own.getAttribute('alt') || '';
+        holder = own;
+      }
+      var box = doc.createElement('div');
+      box.className = 'phv';
+      var im;
+      if (holder.tagName === 'IMG') {
+        im = holder;
+      } else {
+        im = doc.createElement('img');
+        if (src) im.setAttribute('src', src);
+        im.setAttribute('alt', alt);
+      }
+      im.setAttribute('loading', 'lazy');
+      im.setAttribute('decoding', 'async');
+      box.appendChild(im);
+      var bar = doc.createElement('div');
+      bar.className = 'phlab';
+      var lab = doc.createElement('span');
+      lab.textContent = extra > 1 ? 'Pack photo 1 of ' + extra : 'Pack photo';
+      bar.appendChild(lab);
+      if (extra > 1) {
+        var btn = doc.createElement('button');
+        btn.type = 'button';
+        btn.className = 'phn';
+        btn.textContent = 'Next photo';
+        (function (im, inner, lab) {
+          var n = 0;
+          btn.addEventListener('click', function () {
+            n = (n + 1) % inner.length;
+            var s2 = inner[n].getAttribute('src') || inner[n].getAttribute('data-src') || '';
+            if (s2) im.setAttribute('src', s2);
+            lab.textContent = 'Pack photo ' + (n + 1) + ' of ' + inner.length;
+          });
+        })(im, inner, lab);
+        bar.appendChild(btn);
+      }
+      box.appendChild(bar);
+      /* under the header block: after the price and its status line, before the
+         judgement and dose blocks. */
+      var anchor = null, order = ['.ch', '.pu', '.pr', '.pk', '.st', '.co', '.bn'];
+      for (var a = 0; a < order.length; a++) {
+        var el = card.querySelector(order[a]);
+        if (el && el.parentNode === card) { anchor = el; break; }
+      }
+      if (holder === d) {
+        d.parentNode.replaceChild(box, d);
+        if (anchor && anchor.nextSibling !== box) anchor.parentNode.insertBefore(box, anchor.nextSibling);
+      } else if (anchor) {
+        anchor.parentNode.insertBefore(box, anchor.nextSibling);
+        if (im.parentNode !== box) { if (holder.parentNode) holder.parentNode.removeChild(holder); }
+      } else if (holder.parentNode) {
+        holder.parentNode.replaceChild(box, holder);
+      }
+    }
+  }
+
+  /* ---- app chrome in English ----
+     Fixed UI strings and the generator's own labels. Sheet content is never
+     translated here: a label that already carries its English in brackets keeps
+     that English, and anything with no English in it is left for the writer. */
+  var APP = [
+    ['ملفات الفارما — دليل الأدوية المصري', 'Pharma files — Egyptian drug guide'],
+    ['مانفيست موحّد بلا تكرار · صور وأسعار موثقة حيث توفرت · 2026-12-19', 'Unified manifest, no duplicates · photos and prices documented where available · 2026-12-19'],
+    ['تُحمَّل الصور من المكتبة عند فتح القسم — ليبقى التطبيق خفيفًا على الهاتف.', 'Photos load from the library when a section is opened, so the app stays light on the phone.'],
+    ['ابحث باسم الدوا أو البراند…', 'Search by drug or brand…'],
+    ['لسه مفيش أدوية في المفضلة — دوس على النجمة', 'No favourites yet — tap the star'],
+    ['اللي فوق أي كارت، والدوا هينزل هنا.', 'on any card and the drug appears here.'],
+    ['أضف إلى المفضلة', 'Add to favourites'],
+    ['شيل من المفضلة', 'Remove from favourites'],
+    ['روح للكارت', 'Go to card'],
+    ['تغيير التصنيف ▾', 'Change class ▾'],
+    ['تغيير القسم ▾', 'Change section ▾'],
+    ['تغيير المادة ▾', 'Change substance ▾'],
+    ['كل التصنيفات', 'All classes'],
+    ['كل المواد', 'All substances'],
+    ['إغلاق', 'Close'],
+    ['نتيجة من ', 'results from '],
+    ['جرعة البالغين (Adult dosage):', 'Adult dosage:'],
+    ['جرعة الأطفال (Pediatric dosage):', 'Pediatric dosage:'],
+    ['السبب (Reason):', 'Reason:'],
+    ['Source: الشيت — خانة الجرعة (AC) —', 'Source: sheet — dose column (AC) —'],
+    ['نشرة مصرية (منقولة)', 'Egyptian leaflet (transcribed)'],
+    ['نشرة EDA مصرية ✓', 'EDA Egyptian leaflet ✓'],
+    ['نشرة أجنبية — ليست مصرية', 'Foreign leaflet — not Egyptian'],
+    ['مصدر إلكتروني — غير مصنف', 'Online source — unclassified'],
+    ['بلا رابط مصدر', 'No source link'],
+    ['صورة العبوة المصرية مطابقة للبراند والتركيز والشكل', 'Egyptian pack photo matches brand, strength and form'],
+    ['غير مذكور في المصدر', 'not stated in the source'],
+    ['غير مذكورة', 'not stated'],
+    ['الحد الأقصى اليومي', 'Maximum daily dose'],
+    ['السعر موجود لكن حجم العبوة غير معروف', 'Price known, pack size unknown'],
+    ['السعر:', 'Price:'],
+    ['ج.م/قرص', 'EGP / tablet'],
+    ['ج.م', 'EGP'],
+    ['الكل', 'All'],
+    ['الرابط غير صالح — الصورة غير متاحة', 'Link invalid — photo unavailable'],
+    ['مفيش دواء مفضل في القسم ده — دوس على النجمة ☆ على أي كارت تحته.', 'No favourite drug in this section — tap the star ☆ on any card below.']
+  ];
+  var ARABIC = /[\u0600-\u06FF]/;
+  var LABEL = /([\u0600-\u06FF][\u0600-\u06FF\s\u0640·\-]*?)\s*\(([^)]+)\)/g;
+
+  function rewriteNode(node) {
+    var t = node.nodeValue;
+    if (!t || !ARABIC.test(t)) return;
+    var out = t;
+    for (var i = 0; i < APP.length; i++) {
+      if (out.indexOf(APP[i][0]) > -1) out = out.split(APP[i][0]).join(APP[i][1]);
+    }
+    /* "Arabic (English)" keeps the English the generator already carries */
+    out = out.replace(LABEL, '$2');
+    if (out !== t) node.nodeValue = out;
+  }
+
+  function rewriteTree(root) {
+    if (!root) return;
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+    var n;
+    while ((n = walker.nextNode())) rewriteNode(n);
+  }
+
+  /* selectors whose text is pure chrome: Arabic runs are dropped and the
+     generator's own English in brackets is kept */
+  var STRIP_SEL = ['h1', '.sub2', '.stats', '.chip', 'details > summary', '.favempty',
+                   '.card .cat', '.card .pr', '.card .pu', '.card .ch', '.card .maxd .mx1',
+                   '.card .dl', '.card .dose > span[style]',
+                   '.grey', '.favgrpempty'];
+  /* selectors where only the fixed maps apply — the rest of the text is content */
+  var MAP_SEL = ['.card .dsrc', '.card .st', '.sub', '#rc', 'button', '[aria-label]'];
+  var PAREN = /\(([^()]*[A-Za-z][^()]*)\)/g;
+  var AR_RUN = /[\u0600-\u06FF\u0640]+(?:\s+[\u0600-\u06FF\u0640]+)*\s*/g;
+
+  function applyMaps(text) {
+    var out = text;
+    for (var i = 0; i < APP.length; i++) {
+      if (out.indexOf(APP[i][0]) > -1) out = out.split(APP[i][0]).join(APP[i][1]);
+    }
+    return out;
+  }
+
+  function tidyLabel(text) {
+    var out = text.replace(PAREN, '$1');
+    out = out.replace(AR_RUN, '');
+    out = out.replace(/\s*·\s*·\s*/g, ' · ');
+    out = out.replace(/\s{2,}/g, ' ');
+    return out;
+  }
+
+  function rewriteNodes(root, mode) {
+    if (!root) return;
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+    var n;
+    while ((n = walker.nextNode())) {
+      var t = n.nodeValue;
+      if (!t) continue;
+      if (mode !== 'strip' && !ARABIC.test(t)) continue;
+      var out = applyMaps(t);
+      if (mode === 'strip') out = tidyLabel(out);
+      if (out !== t) n.nodeValue = out;
+    }
+  }
+
+  /* one left edge: the card runs LTR regardless of what the sheet still holds */
+  function ltrCards(root) {
+    var doc = root || document;
+    var cards = doc.querySelectorAll('.card');
+    for (var i = 0; i < cards.length; i++) {
+      cards[i].setAttribute('dir', 'ltr');
+      var inner = cards[i].querySelectorAll('[dir]');
+      for (var j = 0; j < inner.length; j++) inner[j].removeAttribute('dir');
+    }
+  }
+
+  function chromeApp(root) {
+    var doc = root || document;
+    var i, els, e;
+    /* counts first: their labels are Arabic and would be stripped below */
+    var stats = doc.querySelectorAll('.stats .stat');
+    var map = { 'صف': ' rows', 'براند': ' brands', 'بسعر': ' with price', 'بصورة': ' with photo', 'قسم': ' sections' };
+    for (i = 0; i < stats.length; i++) {
+      var h = stats[i].innerHTML;
+      for (var k in map) if (h.indexOf(k) > -1) h = h.split(k).join(map[k]);
+      stats[i].innerHTML = h;
+    }
+    for (i = 0; i < STRIP_SEL.length; i++) {
+      els = doc.querySelectorAll(STRIP_SEL[i]);
+      for (e = 0; e < els.length; e++) rewriteNodes(els[e], 'strip');
+    }
+    for (i = 0; i < MAP_SEL.length; i++) {
+      els = doc.querySelectorAll(MAP_SEL[i]);
+      for (e = 0; e < els.length; e++) rewriteNodes(els[e], 'map');
+    }
+    var q = doc.querySelector('#q');
+    if (q && ARABIC.test(q.placeholder || '')) { q.placeholder = 'Search by drug or brand…'; q.setAttribute('dir', 'ltr'); }
+  }
+
+  /* one section heading per card, above the first dose cell */
+  function headings(root) {
+    var cards = (root || document).querySelectorAll('.card');
+    for (var i = 0; i < cards.length; i++) {
+      var card = cards[i];
+      if (!card.querySelector('.dose-boxes') || card.querySelector('.dosehead')) continue;
+      var cell = card.querySelector('.dose');
+      if (!cell || !cell.parentNode) continue;
+      var h = document.createElement('div');
+      h.className = 'dosehead';
+      h.textContent = 'Indications';
+      cell.parentNode.insertBefore(h, cell);
+    }
+  }
+
+  function paintSummary(root) {
+    var bodies = (root || document).querySelectorAll('.bcu .bcv, .bpf .bcv, .bns .bcv');
+    for (var i = 0; i < bodies.length; i++) {
+      var body = bodies[i];
+      if (body.getAttribute('data-hl') === '1') continue;
+      var lines = summaryLines(body.textContent || '');
+      body.textContent = '';
+      for (var k = 0; k < lines.length; k++) {
+        var line = document.createElement('div');
+        line.className = 'bcline';
+        line.textContent = lines[k];
+        body.appendChild(line);
+        paint(line);
+      }
+      body.setAttribute('data-hl', '1');
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { chromeApp(); run(); headings(); splitFit(); paintSummary(); chrome(); photo(); ltrCards(); });
+  else { chromeApp(); run(); headings(); splitFit(); paintSummary(); chrome(); photo(); ltrCards(); }
+  window.addEventListener('load', function () { chromeApp(); run(); headings(); splitFit(); paintSummary(); chrome(); photo(); ltrCards(); });
+  window.doseSplit = { run: run, splitText: splitText, paint: paint, paintSummary: paintSummary, splitFit: splitFit, headings: headings, chrome: chrome, chromeApp: chromeApp, photo: photo, ltrCards: ltrCards };
 })();
