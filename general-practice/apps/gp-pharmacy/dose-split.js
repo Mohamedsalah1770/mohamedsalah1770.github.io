@@ -694,6 +694,56 @@
     }
   }
 
+  /* A line in Best patient fit whose own label says the product is NOT suitable
+     belongs in the not-suitable block: Caution with, Not for, Wrong tool, Not
+     suitable, Avoid, ممنوع, تجنب and their like. Only the label decides; a line
+     whose label does not match stays exactly where it is. If the move would empty
+     the patient-fit block, nothing moves. */
+  var NEG_LABEL = /^(caution( with| in| if)?|not for|not suitable|not recommended|wrong tool|wrong choice|avoid( in)?|do not use|do not give|contraindicated|ممنوع|تجنب|لا يستخدم|لا يناسب)\b/i;
+  function moveNegativeLines(root) {
+    var cards = cardsIn(root);
+    for (var i = 0; i < cards.length; i++) {
+      var card = cards[i];
+      if (card.getAttribute('data-negmoved') === '1') continue;
+      card.setAttribute('data-negmoved', '1');
+      var fit = card.querySelector('.bpf');
+      if (!fit) continue;
+      var body = fit.querySelector('.bcv');
+      if (!body) continue;
+      var lines = (body.textContent || '').split(/\n+/).map(function (x) { return x.trim(); }).filter(Boolean);
+      if (!lines.length) continue;
+      var keep = [], move = [];
+      for (var j = 0; j < lines.length; j++) {
+        var lab = (lines[j].split(/\s+\u2014\s+|:\s/)[0] || '').replace(/^\[|\]$/g, '').trim();
+        if (NEG_LABEL.test(lab)) move.push(lines[j]);
+        else keep.push(lines[j]);
+      }
+      if (!move.length || !keep.length) continue;
+      var ns = card.querySelector('.bns');
+      if (!ns) {
+        ns = document.createElement('div');
+        ns.className = 'bns';
+        var lb = document.createElement('span');
+        lb.className = 'bcl';
+        lb.textContent = 'Not suitable for';
+        var bd = document.createElement('span');
+        bd.className = 'bcv';
+        bd.setAttribute('dir', 'auto');
+        ns.appendChild(lb);
+        ns.appendChild(bd);
+        if (fit.nextSibling) fit.parentNode.insertBefore(ns, fit.nextSibling);
+        else fit.parentNode.appendChild(ns);
+      }
+      var nsBody = ns.querySelector('.bcv');
+      if (!nsBody) continue;
+      var already = (nsBody.textContent || '').split(/\n+/).map(function (x) { return x.trim(); }).filter(Boolean);
+      nsBody.textContent = already.concat(move).join('\n');
+      body.textContent = keep.join('\n');
+      nsBody.removeAttribute('data-hl');
+      body.removeAttribute('data-hl');
+    }
+  }
+
   /* accept either the document, a container, or the card element itself */
   function cardsIn(root) {
     if (root && root.classList && root.classList.contains('card')) return [root];
@@ -763,8 +813,8 @@
     }
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { chromeApp(); run(); headings(); blocks(); splitFit(); paintSummary(); chrome(); orderBlocks(); orderMaxd(); photo(); ltrCards(); });
-  else { chromeApp(); run(); headings(); blocks(); splitFit(); paintSummary(); chrome(); orderBlocks(); orderMaxd(); photo(); ltrCards(); }
-  window.addEventListener('load', function () { chromeApp(); run(); headings(); blocks(); splitFit(); paintSummary(); chrome(); orderBlocks(); orderMaxd(); photo(); ltrCards(); });
-  window.doseSplit = { run: run, orderBlocks: orderBlocks, orderMaxd: orderMaxd, splitText: splitText, paint: paint, paintSummary: paintSummary, splitFit: splitFit, blocks: blocks, headings: headings, chrome: chrome, chromeApp: chromeApp, photo: photo, ltrCards: ltrCards };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { chromeApp(); run(); headings(); blocks(); splitFit(); moveNegativeLines(); paintSummary(); chrome(); orderBlocks(); orderMaxd(); photo(); ltrCards(); });
+  else { chromeApp(); run(); headings(); blocks(); splitFit(); moveNegativeLines(); paintSummary(); chrome(); orderBlocks(); orderMaxd(); photo(); ltrCards(); }
+  window.addEventListener('load', function () { chromeApp(); run(); headings(); blocks(); splitFit(); moveNegativeLines(); paintSummary(); chrome(); orderBlocks(); orderMaxd(); photo(); ltrCards(); });
+  window.doseSplit = { run: run, moveNegativeLines: moveNegativeLines, orderBlocks: orderBlocks, orderMaxd: orderMaxd, splitText: splitText, paint: paint, paintSummary: paintSummary, splitFit: splitFit, blocks: blocks, headings: headings, chrome: chrome, chromeApp: chromeApp, photo: photo, ltrCards: ltrCards };
 })();
