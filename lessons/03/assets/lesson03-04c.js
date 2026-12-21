@@ -274,7 +274,7 @@ function qzAnswer(i) {
       qzEl("qz-scorechip").innerHTML = "✅ " + qzScore + " <small>/ " + (qzIdx + 1) + "</small>";
       const v = document.createElement("div");
       v.className = "qz-verdict " + (ok ? "ok" : "no");
-      v.textContent = ok ? "✅ إجابة صحيحة — أحسنت" : "❌ إجابة غير صحيحة — الصح هو الاختيار " + String.fromCharCode(65 + q.correct);
+      v.textContent = ok ? "✅ إجابة صحيحة — أحسنت" : "❌ إجابة غير صحيحة — الصح " + String.fromCharCode(65 + q.correct);
       const f = document.createElement("div"); f.className = "qz-fbk";
       f.innerHTML = '<div class="box qwhy"><h4>💡 ليه الإجابة الصحيحة صح؟</h4>' + (q.fbAr ? q.fbAr : qzChip(q.explanation)) + "</div>" +
         '<div class="box qdis"><h4>🚫 ليه باقي الاختيارات غلط؟</h4>' + (q.whyAr ? q.whyAr : qzChip(q.distractorNote)) + "</div>" +
@@ -1362,6 +1362,89 @@ document.addEventListener("DOMContentLoaded", function () {
     setTimeout(setPad, 1200);
     window.addEventListener("resize", setPad);
   }
+
+/* qz nav fix */
+(function(){
+  if (window.__qzNavFix) return; window.__qzNavFix = 1;
+  var A = (typeof qzState !== 'undefined') && (typeof renderQuiz === 'function') && (typeof qzPick === 'function');
+  var B = (typeof qzIdx !== 'undefined') && (typeof qzRender === 'function') && (typeof qzOrder !== 'undefined');
+  if (!A && !B) return;
+  function idx(){ return A ? qzState.i : qzIdx; }
+  function total(){ try { return A ? qzPool(qzState.level).length : qzOrder.length; } catch(e){ return 0; } }
+  function card(){ return document.querySelector('#tab-quiz .qz-card'); }
+  function answered(c){ return !!(c && c.querySelector('.qz-verdict, .qz-fbk, #qz-after .box')); }
+  var snap = {}, bar = null, prevB = null, nextB = null;
+  function build(){
+    if (!bar || !bar.parentNode) {
+      var host = document.querySelector('#tab-quiz .qz-wrap') || document.getElementById('tab-quiz');
+      if (!host) return;
+      bar = document.createElement('div'); bar.id = 'qz-navbar';
+      prevB = document.createElement('button'); prevB.type = 'button'; prevB.className = 'btn-outline'; prevB.textContent = '↩ السؤال السابق';
+      nextB = document.createElement('button'); nextB.type = 'button'; nextB.className = 'btn-primary'; nextB.textContent = 'السؤال اللي بعده';
+      prevB.onclick = goPrev; nextB.onclick = goNext;
+      bar.appendChild(prevB); bar.appendChild(nextB);
+      host.appendChild(bar);
+    }
+  }
+  function goNext(){
+    if (A) { qzNext(); }
+    else if (B) { if (qzIdx + 1 >= qzOrder.length) { qzShowResult(); } else { qzIdx++; qzRender(); } }
+  }
+  function goPrev(){
+    var i = idx(); if (i <= 0) return;
+    var target = i - 1;
+    if (A) { qzState.done = false; qzState.i = target; qzState.picked = null; renderQuiz(); }
+    else if (B) { qzIdx = target; qzRender(); }
+    var html = snap[target];
+    if (html) setTimeout(function(){ var c = card(); if (c) c.innerHTML = html; }, 40);
+  }
+  var RANGE = /\d+\s*[–—−-]\s*\d+/g;
+  function wrapRanges(){
+    var roots = document.querySelectorAll('#tab-quiz .qz-fbk, #tab-quiz .qz-verdict, #tab-quiz .qz-miss, #tab-quiz .qz-result, #tab-quiz .refs');
+    for (var r = 0; r < roots.length; r++) {
+      var root = roots[r];
+      var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), nodes = [], n;
+      while ((n = w.nextNode())) {
+        var pe = n.parentElement;
+        if (!pe || pe.closest('bdi, script, style, code, .qz-qtext, .qz-opt')) continue;
+        nodes.push(n);
+      }
+      for (var k = 0; k < nodes.length; k++) {
+        var node = nodes[k], v = node.nodeValue;
+        if (!v || v.indexOf('-') < 0 && v.indexOf('–') < 0 && v.indexOf('—') < 0) continue;
+        RANGE.lastIndex = 0;
+        if (!RANGE.test(v)) continue;
+        RANGE.lastIndex = 0;
+        var frag = document.createDocumentFragment(), last = 0, m;
+        while ((m = RANGE.exec(v))) {
+          if (m.index > last) frag.appendChild(document.createTextNode(v.slice(last, m.index)));
+          var b = document.createElement('bdi'); b.setAttribute('dir', 'ltr');
+          b.textContent = m[0]; frag.appendChild(b);
+          last = m.index + m[0].length;
+        }
+        if (last < v.length) frag.appendChild(document.createTextNode(v.slice(last)));
+        if (node.parentNode) node.parentNode.replaceChild(frag, node);
+      }
+    }
+  }
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function tick(){
+    build();
+    wrapRanges();
+    if (!bar) return;
+    var c = card();
+    var vis = !!(c && c.offsetParent !== null);
+    if (!vis) { bar.hidden = true; return; }
+    var i = idx(); if (i < 0) { bar.hidden = true; return; }
+    bar.hidden = false;
+    if (answered(c)) snap[i] = c.innerHTML;
+    prevB.disabled = (i <= 0);
+    nextB.textContent = (i + 1 >= total()) ? 'اعرض النتيجة' : 'السؤال اللي بعده';
+  }
+  setInterval(tick, 400);
+  if (document.readyState !== 'loading') tick(); else document.addEventListener('DOMContentLoaded', tick);
+  setTimeout(tick, 250);
+})();
 });
 
 
