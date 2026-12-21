@@ -9020,18 +9020,12 @@ window.exSkip=function(t){return !!S[(t||'').replace(/\s+/g,' ').trim()];};
     var br = btn.getBoundingClientRect();
     /* portrait / narrow / hidden button: the padding is not needed and must never survive */
     if (br.width < 10 || window.innerWidth < 700){ clear(); return; }
-    var need = Math.round(br.width + 18);
-    /* reserve room on the containers only, never on their children */
+    /* البوكس بينزل تحت الزرار العائم بـpadding-block-start، فمش محتاج حجز مساحة أفقية.
+       الحجز الأفقي كان بيخلّي محتوى البوكس مايل ناحية الشمال بدل ما يكون متوسّط. */
     var strip = document.querySelector('.progress-strip');
     if (strip && !strip.contains(btn)){
       strip.dataset.exClamp = '1';
-      strip.style.setProperty('padding-inline-start', need + 'px', 'important');
       strip.style.setProperty('padding-block-start', Math.round(br.height + 6) + 'px', 'important');
-    }
-    var pcard = document.querySelector('.progress-card');
-    if (pcard && !pcard.contains(btn)){
-      pcard.dataset.exClamp = '1';
-      pcard.style.setProperty('padding-inline-start', need + 'px', 'important');
     }
   }
   function refix(){ clear(); setTimeout(fix, 60); }
@@ -9451,6 +9445,22 @@ html body .qz-ltr .en-term, html body .qz-ltr .h-fix-long, html body .qz-ltr .h-
 #lpz-bar button{font:700 15px/1 Cairo,system-ui,sans-serif;min-width:44px;min-height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.12);color:#fff;cursor:pointer}
 #lpz-cap{position:absolute;bottom:14px;left:12px;right:12px;text-align:center;color:#e8eff9;font:700 13px/1.5 Cairo,system-ui,sans-serif;direction:ltr;opacity:.9}
 #lpz-hint{position:absolute;bottom:44px;left:12px;right:12px;text-align:center;color:#9fb0c7;font:600 11px/1.4 Cairo,system-ui,sans-serif;opacity:.75}
+
+/* ===== توسيط محتوى بوكس «معدل استيعاب الدرس» (توزيع فقط، بدون أي تغيير في المحتوى أو الألوان) ===== */
+.progress-strip .progress-card { justify-content: center !important; text-align: center !important; }
+.progress-strip .progress-card > div { justify-content: center !important; text-align: center !important; }
+.progress-strip .progress-card > div:first-child { width: 100% !important; }
+.progress-strip .progress-card > div:last-child { flex: 0 0 auto !important; }
+.progress-strip .progress-card .tl-legend { justify-content: center !important; text-align: center !important; }
+.progress-strip .progress-card .progress-bar-wrap { flex: 0 1 420px !important; }
+@media (max-width: 700px) {
+  .progress-strip .progress-card { flex-direction: column !important; align-items: center !important; }
+  .progress-strip .progress-card .progress-bar-wrap { flex: 0 0 auto !important; width: 100% !important; }
+  .progress-strip .progress-card > div:first-child { max-height: none !important; }
+  .progress-strip .progress-card .tl-legend { overflow-x: visible !important; flex-wrap: wrap !important; }
+  .progress-strip .progress-card .tl-legend .tl-l { display: inline !important; font-size: .6rem !important; }
+  .progress-strip .progress-card .tl-legend .tl-i { font-size: .62rem !important; padding: 2px 7px 2px 4px !important; }
+}
 </style>
 <script id="lpack-data">
 (function(){
