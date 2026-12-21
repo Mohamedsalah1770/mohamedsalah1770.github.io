@@ -4838,12 +4838,9 @@ function giBlock(num,i){
  const term = String((el && el.textContent) || "").trim();
  if (!term) return;
  const gloss = FC_TERM_GLOSS[fcNormTerm(term)] || "";
- const ctx = fcTermContext(term);
  const card = fcCurrentCard();
  let html = "<strong>" + fcEsc(term) + "</strong>";
  if (gloss) html += "<br>" + gloss;
- if (ctx) html += '<br><span style="opacity:.75; font-weight:600;">من الكارد: ' + fcEsc(ctx) + "</span>";
- if (!gloss && !ctx && card) html += "<br>" + fcEsc(card.objective || "");
  fcShowTipHtml(el, html);
  }
  (function fcBindTermTips() {
