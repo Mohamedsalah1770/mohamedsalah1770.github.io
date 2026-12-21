@@ -8343,5 +8343,136 @@ html body .med-spec-grid,html body .med-spec-item{min-width:0!important;max-widt
   }, true);
 })();
 </script>
+<style id="qz-fmt-fix-20261221">
+/* ===== quiz format fix — 2026-12-21 =====
+   English question + answers: LTR, isolated, left aligned (the page-wide
+   p{text-align:right!important} rule was winning before), and the latin-run
+   wrapper is kept inline so a paragraph never splits around a trailing "?".
+   The quiz navigation row (previous / next) sits at the bottom right. */
+html body .tab-panel .qz-qtext,
+html body .tab-panel #qz-qtext,
+html body .qz-wrap .qz-qtext,
+html body #quizContainer .card-title,
+html body #quizContainer .quiz-option {
+  direction: ltr !important;
+  unicode-bidi: isolate !important;
+  text-align: left !important;
+  text-align-last: left !important;
+}
+html body .tab-panel .qz-opt {
+  direction: ltr !important;
+  text-align: left !important;
+  text-align-last: left !important;
+}
+html body .qz-qtext .h-fix-long,
+html body .qz-qtext .h-lat,
+html body .qz-opt .h-fix-long,
+html body .qz-opt .h-lat,
+html body #quizContainer .card-title .h-fix-long {
+  display: inline !important;
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  color: inherit !important;
+  font-family: inherit !important;
+  font-size: inherit !important;
+  font-weight: inherit !important;
+  line-height: inherit !important;
+  white-space: normal !important;
+}
+html body .qz-nextrow { display: none !important; }
+#qz-navbar {
+  display: flex; flex-direction: row; direction: ltr; justify-content: flex-end;
+  align-items: center; gap: 10px; flex-wrap: wrap; margin: 18px 0 4px;
+}
+#qz-navbar[hidden] { display: none !important; }
+#qz-navbar button { font-family: inherit; }
+#qz-navbar button:disabled { opacity: .45; cursor: default; }
+</style>
+<script id="qz-nav-fix-20261221">
+(function(){
+  if (window.__qzNavFix) return; window.__qzNavFix = 1;
+  var A = (typeof qzState !== 'undefined') && (typeof renderQuiz === 'function') && (typeof qzPick === 'function');
+  var B = (typeof qzIdx !== 'undefined') && (typeof qzRender === 'function') && (typeof qzOrder !== 'undefined');
+  if (!A && !B) return;
+  function idx(){ return A ? qzState.i : qzIdx; }
+  function total(){ try { return A ? qzPool(qzState.level).length : qzOrder.length; } catch(e){ return 0; } }
+  function card(){ return document.querySelector('#tab-quiz .qz-card'); }
+  function answered(c){ return !!(c && c.querySelector('.qz-verdict, .qz-fbk, #qz-after .box')); }
+  var snap = {}, bar = null, prevB = null, nextB = null;
+  function build(){
+    if (!bar || !bar.parentNode) {
+      var host = document.querySelector('#tab-quiz .qz-wrap') || document.getElementById('tab-quiz');
+      if (!host) return;
+      bar = document.createElement('div'); bar.id = 'qz-navbar';
+      prevB = document.createElement('button'); prevB.type = 'button'; prevB.className = 'btn-outline'; prevB.textContent = '↩ السؤال السابق';
+      nextB = document.createElement('button'); nextB.type = 'button'; nextB.className = 'btn-primary'; nextB.textContent = 'السؤال اللي بعده';
+      prevB.onclick = goPrev; nextB.onclick = goNext;
+      bar.appendChild(prevB); bar.appendChild(nextB);
+      host.appendChild(bar);
+    }
+  }
+  function goNext(){
+    if (A) { qzNext(); }
+    else if (B) { if (qzIdx + 1 >= qzOrder.length) { qzShowResult(); } else { qzIdx++; qzRender(); } }
+  }
+  function goPrev(){
+    var i = idx(); if (i <= 0) return;
+    var target = i - 1;
+    if (A) { qzState.done = false; qzState.i = target; qzState.picked = null; renderQuiz(); }
+    else if (B) { qzIdx = target; qzRender(); }
+    var html = snap[target];
+    if (html) setTimeout(function(){ var c = card(); if (c) c.innerHTML = html; }, 40);
+  }
+  var RANGE = /\d+\s*[–—−-]\s*\d+/g;
+  function wrapRanges(){
+    var roots = document.querySelectorAll('#tab-quiz .qz-fbk, #tab-quiz .qz-verdict, #tab-quiz .qz-miss, #tab-quiz .qz-result, #tab-quiz .refs');
+    for (var r = 0; r < roots.length; r++) {
+      var root = roots[r];
+      var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), nodes = [], n;
+      while ((n = w.nextNode())) {
+        var pe = n.parentElement;
+        if (!pe || pe.closest('bdi, script, style, code, .qz-qtext, .qz-opt')) continue;
+        nodes.push(n);
+      }
+      for (var k = 0; k < nodes.length; k++) {
+        var node = nodes[k], v = node.nodeValue;
+        if (!v || v.indexOf('-') < 0 && v.indexOf('–') < 0 && v.indexOf('—') < 0) continue;
+        RANGE.lastIndex = 0;
+        if (!RANGE.test(v)) continue;
+        RANGE.lastIndex = 0;
+        var frag = document.createDocumentFragment(), last = 0, m;
+        while ((m = RANGE.exec(v))) {
+          if (m.index > last) frag.appendChild(document.createTextNode(v.slice(last, m.index)));
+          var b = document.createElement('bdi'); b.setAttribute('dir', 'ltr');
+          b.textContent = m[0]; frag.appendChild(b);
+          last = m.index + m[0].length;
+        }
+        if (last < v.length) frag.appendChild(document.createTextNode(v.slice(last)));
+        if (node.parentNode) node.parentNode.replaceChild(frag, node);
+      }
+    }
+  }
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function tick(){
+    build();
+    wrapRanges();
+    if (!bar) return;
+    var c = card();
+    var vis = !!(c && c.offsetParent !== null);
+    if (!vis) { bar.hidden = true; return; }
+    var i = idx(); if (i < 0) { bar.hidden = true; return; }
+    bar.hidden = false;
+    if (answered(c)) snap[i] = c.innerHTML;
+    prevB.disabled = (i <= 0);
+    nextB.textContent = (i + 1 >= total()) ? 'اعرض النتيجة' : 'السؤال اللي بعده';
+  }
+  setInterval(tick, 400);
+  if (document.readyState !== 'loading') tick(); else document.addEventListener('DOMContentLoaded', tick);
+  setTimeout(tick, 250);
+})();
+</script>
 </body>
   </html>
