@@ -53,6 +53,14 @@
                Everything below it stays left, as the rest of the card reads. */
             '.card .bn,.card .mol,.card .st,.card .phv{text-align:center!important}' +
             '.card img.ph{display:block;margin:0 auto}' +
+            /* the keyword pill is a band, not a fixed-width block: a long label wraps inside the card */
+            '.kw{white-space:normal!important;max-width:100%!important;overflow-wrap:anywhere!important;word-break:break-word!important}' +
+            '.kwl{overflow-wrap:anywhere}' +
+            /* no grey box where a pack photo is missing: a hairline keeps the header order the same */
+            '.card .grey{display:none!important}' +
+            '.phv:has(.grey){border:0!important;background:transparent!important;margin:6px 0 0!important;padding:0!important;min-height:0!important;height:1px;border-bottom:1px solid rgba(34,211,238,.14)!important}' +
+            /* an empty company line or pack size is a blank line, not a value */
+            '.card .co:empty,.card .pk:empty{display:none!important}' +
             /* the pack photo sits open on the card: full card width, nothing dimming it,
                nothing on top of it. The first photo is always visible. */
             '.phv{margin:8px 2px 2px;border:1px solid rgba(34,211,238,.18);border-radius:10px;overflow:hidden;background:#0b1a29}' +
