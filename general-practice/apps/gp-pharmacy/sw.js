@@ -1,6 +1,6 @@
 // Service worker for /general-practice/apps/gp-pharmacy/. Cache salah-gp-pharmacy-v1.
-const CACHE = 'salah-gp-pharmacy-v12';
-const PREV = 'salah-gp-pharmacy-v11';
+const CACHE = 'salah-gp-pharmacy-v13';
+const PREV = 'salah-gp-pharmacy-v12';
 const OLDER = null;
 const START = '/general-practice/apps/gp-pharmacy/';
 const SHELL = ['/general-practice/apps/gp-pharmacy/', '/general-practice/apps/gp-pharmacy/manifest.json', '/general-practice/apps/gp-pharmacy/icons/icon-192.png', '/general-practice/apps/gp-pharmacy/icons/icon-512.png'];
