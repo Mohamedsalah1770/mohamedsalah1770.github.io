@@ -49,6 +49,10 @@
   var CSS = '.card{direction:ltr;text-align:left}' +
             '.card *{text-align:left}' +
             '.card .mol{text-align:left}' +
+            /* card header sits on the midline: photo slot, brand, molecule and the strength/forma line.
+               Everything below it stays left, as the rest of the card reads. */
+            '.card .bn,.card .mol,.card .st,.card .phv{text-align:center!important}' +
+            '.card img.ph{display:block;margin:0 auto}' +
             /* the pack photo sits open on the card: full card width, nothing dimming it,
                nothing on top of it. The first photo is always visible. */
             '.phv{margin:8px 2px 2px;border:1px solid rgba(34,211,238,.18);border-radius:10px;overflow:hidden;background:#0b1a29}' +
