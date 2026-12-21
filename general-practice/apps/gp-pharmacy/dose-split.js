@@ -991,7 +991,17 @@
         body.setAttribute('data-hl', '1');
         continue;
       }
-      var lines = summaryLines(body.textContent || '');
+      /* the block's own child lines are hard boundaries: textContent glues them
+         together with no separator ("…in the source.Predilone 5 MHRA)Source
+         page — …"), so join the children with a newline before splitting */
+      var _raw = '';
+      if (body.children && body.children.length) {
+        for (var _c = 0; _c < body.children.length; _c++) {
+          var _ct = body.children[_c].textContent || '';
+          if (_ct.trim()) _raw += (_raw ? '\n' : '') + _ct.trim();
+        }
+      } else { _raw = body.textContent || ''; }
+      var lines = summaryLines(_raw);
       body.textContent = '';
       for (var k = 0; k < lines.length; k++) {
         var line = document.createElement('div');
