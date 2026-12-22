@@ -1434,7 +1434,32 @@
       font-weight: 700;
       font-size: 0.92rem;
     }
-  </style>
+  
+    /* brackets stay glued to the Latin term; the term itself may still wrap if it is very long */
+    bdi[dir="ltr"]{unicode-bidi:isolate}
+
+    .paren-unit{display:inline-block;max-width:100%;unicode-bidi:isolate}
+
+    /* fix (measured 390/320): .micro-header-left could not shrink -> text clipped inside .micro-card */
+    .micro-header{flex-wrap:wrap}
+    .micro-header-left{min-width:0;max-width:100%;overflow-wrap:anywhere;flex-wrap:wrap}
+    .micro-header-left > *{min-width:0;max-width:100%}
+
+    .paren-unit .en-term{padding-inline:0;padding-left:0;padding-right:0;margin:0}
+
+    /* fix (measured <480): tables scrolled inside their card; stack each row with its column label instead */
+    @media (max-width: 480px) {
+      .table-responsive{overflow-x:visible}
+      table.clinical-table{display:block;width:100%}
+      table.clinical-table thead{display:none}
+      table.clinical-table tbody,table.clinical-table tr{display:block;width:100%}
+      table.clinical-table tr{border:1px solid var(--border);border-radius:10px;margin-bottom:0.6rem;padding:0.35rem 0.5rem;background:var(--bg-surface)}
+      table.clinical-table td{display:flex;flex-wrap:wrap;gap:0.35rem;border:0;border-bottom:1px dashed var(--border);padding:0.35rem 0;width:100%}
+      table.clinical-table td:last-child{border-bottom:0}
+      table.clinical-table td::before{content:attr(data-label);font-weight:800;color:var(--text-muted);flex:0 0 auto;max-width:100%}
+      table.clinical-table td:not([data-label])::before{content:none}
+    }
+</style>
 </head>
 <body>
 
@@ -1518,7 +1543,7 @@
     <div class="progress-card">
       <div style="display:flex;align-items:center;gap:0.75rem;">
         <span class="micro-num-badge" id="progress-count-badge">0 / 7 محطات</span>
-        <strong style="font-size:0.95rem;">معدل استيعاب المنهج الإكلينيكي (<span class="en-term">MDD &amp; Emergency Psychiatry Mastery</span>):</strong>
+        <strong style="font-size:0.95rem;">معدل استيعاب المنهج الإكلينيكي <bdi dir="ltr">(&#8288;<span class="en-term">MDD &amp; Emergency Psychiatry Mastery</span>&#8288;)</bdi>:</strong>
       </div>
       <div class="progress-bar-wrap">
         <div class="progress-bar-fill" id="progress-bar-fill"></div>
@@ -1560,10 +1585,10 @@
         <div class="level1-header">
           <div>
             <div class="level1-title">
-              ⚡ المستوى الأول الموسع (Master One-Page Cheat Sheet): الخلاصة السريرية لإدارة الاكتئاب الجسيم وطوارئ الانتحار (<span class="en-term">MDD &amp; Suicide Governance</span>)
+              ⚡ المستوى الأول الموسع (Master One-Page Cheat Sheet): الخلاصة السريرية لإدارة الاكتئاب الجسيم وطوارئ الانتحار <bdi dir="ltr" class="paren-unit">(<span class="en-term">MDD &amp; Suicide Governance</span>)</bdi>
             </div>
             <p style="font-size:0.88rem; color:var(--text-muted); margin-top:0.25rem;">
-              دليل جيب العيادة والاستقبال (<span class="en-term">Bedside Clinical Master Sheet</span>): يغطي بوابات فرز الانتحار (<span class="en-term">C-SSRS Active vs Passive Ideation</span>)، ومعايير (<span class="math-pill">DSM-5-TR &ge; 5/9 Symptoms for &ge; 2 Weeks</span>)، والمحاكيات الصامتة (<span class="en-term">Myxedema Madness • Pernicious Anemia • Bipolar Manic Switch</span>)، والأنماط الظاهرية (<span class="en-term">Melancholic vs Atypical • Catatonic Stupor</span>)، وسمية الـ <span class="generic-pill">TCAs</span> والـ <span class="en-term">Serotonin Syndrome</span>، وبروتوكول الـ <span class="en-term">TRD &amp; ECT</span>.
+              دليل جيب العيادة والاستقبال <bdi dir="ltr" class="paren-unit">(<span class="en-term">Bedside Clinical Master Sheet</span>)</bdi>: يغطي بوابات فرز الانتحار <bdi dir="ltr">(&#8288;<span class="en-term">C-SSRS Active vs Passive Ideation</span>&#8288;)</bdi>، ومعايير (<span class="math-pill">DSM-5-TR &ge; 5/9 Symptoms for &ge; 2 Weeks</span>)، والمحاكيات الصامتة <bdi dir="ltr">(&#8288;<span class="en-term">Myxedema Madness • Pernicious Anemia • Bipolar Manic Switch</span>&#8288;)</bdi>، والأنماط الظاهرية <bdi dir="ltr">(&#8288;<span class="en-term">Melancholic vs Atypical • Catatonic Stupor</span>&#8288;)</bdi>، وسمية الـ <span class="generic-pill">TCAs</span> والـ <span class="en-term">Serotonin Syndrome</span>، وبروتوكول الـ <span class="en-term">TRD &amp; ECT</span>.
             </p>
           </div>
           <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
@@ -1575,19 +1600,19 @@
         <div class="level1-grid-6">
           <!-- Card 1 -->
           <div class="level1-card">
-            <h3 style="color:var(--danger);">1️⃣ فرز خطورة الانتحار بالترياج (<span class="en-term">C-SSRS Suicide Triage</span>)</h3>
+            <h3 style="color:var(--danger);">1️⃣ فرز خطورة الانتحار بالترياج <bdi dir="ltr" class="paren-unit">(<span class="en-term">C-SSRS Suicide Triage</span>)</bdi></h3>
             <div class="formula-box">
-              • <strong>Passive Suicidal Ideation:</strong> تمني الموت (<span class="en-term">Wish to be dead</span>) دون خطة أو نية ➔ علاج دوائي + رقابة الأهل 24/7 (<span class="en-term">Safety Contract</span>).<br>
-              • <strong>Active Suicidal Ideation:</strong> وجود نية صريحة (<span class="en-term">Active Intent</span>) + خطة محددة (<span class="en-term">Specific Plan / Aluminum Phosphide "حبة الغلة"</span>) ➔ <span class="math-pill">HIGH RISK EMERGENCY</span> ➔ حجز إجباري فوري (<span class="en-term">Involuntary Admission Law 71/2009</span>) أو <span class="en-term">Emergent ECT</span>!<br>
-              • <strong>فخ هدوء ما قبل العاصفة (<span class="en-term">Calm Before the Storm</span>):</strong> تحسن مفاجئ بالهدوء مع توزيع الممتلكات = قرار انتحار نهائي!
+              • <strong>Passive Suicidal Ideation:</strong> تمني الموت <bdi dir="ltr" class="paren-unit">(<span class="en-term">Wish to be dead</span>)</bdi> دون خطة أو نية ➔ علاج دوائي + رقابة الأهل 24/7 <bdi dir="ltr" class="paren-unit">(<span class="en-term">Safety Contract</span>)</bdi>.<br>
+              • <strong>Active Suicidal Ideation:</strong> وجود نية صريحة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Active Intent</span>)</bdi> + خطة محددة <bdi dir="ltr">(&#8288;<span class="en-term">Specific Plan / Aluminum Phosphide "حبة الغلة"</span>&#8288;)</bdi> ➔ <span class="math-pill">HIGH RISK EMERGENCY</span> ➔ حجز إجباري فوري <bdi dir="ltr">(&#8288;<span class="en-term">Involuntary Admission Law 71/2009</span>&#8288;)</bdi> أو <span class="en-term">Emergent ECT</span>!<br>
+              • <strong>فخ هدوء ما قبل العاصفة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Calm Before the Storm</span>)</bdi>:</strong> تحسن مفاجئ بالهدوء مع توزيع الممتلكات = قرار انتحار نهائي!
             </div>
           </div>
 
           <!-- Card 2 -->
           <div class="level1-card">
-            <h3 style="color:var(--primary);">2️⃣ معايير التشخيص والمحاكيات العضوية (<span class="en-term">DSM-5-TR &amp; Organic Mimics</span>)</h3>
+            <h3 style="color:var(--primary);">2️⃣ معايير التشخيص والمحاكيات العضوية <bdi dir="ltr" class="paren-unit">(<span class="en-term">DSM-5-TR &amp; Organic Mimics</span>)</bdi></h3>
             <div class="formula-box">
-              • <strong>قاعدة <span class="en-term">SIG E CAPS</span>:</strong> وجود <span class="math-pill">&ge; 5 / 9 Symptoms</span> لمدة <span class="math-pill">&ge; 2 Weeks</span> بشرط وجود (<span class="en-term">Depressed Mood</span> أو <span class="en-term">Anhedonia</span>).<br>
+              • <strong>قاعدة <span class="en-term">SIG E CAPS</span>:</strong> وجود <span class="math-pill">&ge; 5 / 9 Symptoms</span> لمدة <span class="math-pill">&ge; 2 Weeks</span> بشرط وجود <bdi dir="ltr" class="paren-unit">(<span class="en-term">Depressed Mood</span> أو <span class="en-term">Anhedonia</span>)</bdi>.<br>
               • <strong>فلتر المعمل الإلزامي قبل الروشتة:</strong> <span class="math-pill">TSH &amp; Free T4</span> (نفي <span class="en-term">Myxedema Madness</span>)، <span class="math-pill">CBC &amp; Vit B12</span> (نفي <span class="en-term">Pernicious Anemia MCV &gt; 100 fL</span>)، و<span class="math-pill">25(OH) Vit D</span> (<span class="math-pill">&lt; 20 ng/mL</span>).<br>
               • <strong>حظر الـ <span class="en-term">Manic Switch</span>:</strong> يُحظر كتابة <span class="generic-pill">SSRIs/SNRIs</span> منفردة قبل نفي تاريخ <span class="en-term">Bipolar Mania/Hypomania</span>!
             </div>
@@ -1595,29 +1620,29 @@
 
           <!-- Card 3 -->
           <div class="level1-card">
-            <h3 style="color:var(--accent);">3️⃣ المقاييس الكمية والأنماط الظاهرية (<span class="en-term">PHQ-9 &amp; Phenotyping</span>)</h3>
+            <h3 style="color:var(--accent);">3️⃣ المقاييس الكمية والأنماط الظاهرية <bdi dir="ltr" class="paren-unit">(<span class="en-term">PHQ-9 &amp; Phenotyping</span>)</bdi></h3>
             <div class="formula-box">
               • <strong>مقياس <span class="en-term">PHQ-9</span> (<span class="math-pill">0–27 Points</span>):</strong> <span class="math-pill">5–9 Mild</span> • <span class="math-pill">10–14 Moderate</span> • <span class="math-pill">15–19 Mod-Severe</span> • <span class="math-pill">20–27 Severe</span> (افحص دائماً <strong>Question 9</strong> الخاص بالانتحار منفرداً!).<br>
-              • <strong>Melancholic MDD:</strong> انعدام <span class="en-term">Mood Reactivity</span> + استيقاظ الفجر (<span class="en-term">Terminal Insomnia</span>) + فقدان وزن ➔ يفضل <span class="generic-pill">Mirtazapine</span> (<span class="trade-pill">Remeron</span>) أو <span class="generic-pill">SNRIs</span>.<br>
-              • <strong>Atypical MDD:</strong> بقاء <span class="en-term">Mood Reactivity</span> + فرط نوم (<span class="en-term">Hypersomnia</span>) + نهم سكريات (<span class="en-term">Hyperphagia</span>) + <span class="en-term">Leaden Paralysis</span> ➔ يفضل <span class="generic-pill">Fluoxetine</span> (<span class="trade-pill">Philozac</span>) أو <span class="generic-pill">Bupropion</span> (<span class="trade-pill">Wellbutrin XL</span>).
+              • <strong>Melancholic MDD:</strong> انعدام <span class="en-term">Mood Reactivity</span> + استيقاظ الفجر <bdi dir="ltr" class="paren-unit">(<span class="en-term">Terminal Insomnia</span>)</bdi> + فقدان وزن ➔ يفضل <span class="generic-pill">Mirtazapine</span> (<span class="trade-pill">Remeron</span>) أو <span class="generic-pill">SNRIs</span>.<br>
+              • <strong>Atypical MDD:</strong> بقاء <span class="en-term">Mood Reactivity</span> + فرط نوم <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hypersomnia</span>)</bdi> + نهم سكريات <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hyperphagia</span>)</bdi> + <span class="en-term">Leaden Paralysis</span> ➔ يفضل <span class="generic-pill">Fluoxetine</span> (<span class="trade-pill">Philozac</span>) أو <span class="generic-pill">Bupropion</span> (<span class="trade-pill">Wellbutrin XL</span>).
             </div>
           </div>
 
           <!-- Card 4 -->
           <div class="level1-card">
-            <h3 style="color:var(--warning);">4️⃣ طوارئ الذهول التخشبي الكاتاتوني (<span class="en-term">Catatonia Emergency</span>)</h3>
+            <h3 style="color:var(--warning);">4️⃣ طوارئ الذهول التخشبي الكاتاتوني <bdi dir="ltr" class="paren-unit">(<span class="en-term">Catatonia Emergency</span>)</bdi></h3>
             <div class="formula-box">
-              • <strong>معايير <span class="en-term">Bush-Francis (BFCRS &ge; 3 Signs)</span>:</strong> صمت مطبق (<span class="en-term">Mutism/Stupor</span>) مع بقاء تتبع العين (<span class="en-term">Intact Ocular Tracking</span>)، مرونة شمعية (<span class="en-term">Waxy Flexibility</span>)، مقاومة حركية (<span class="en-term">Negativism</span>)، وامتناع عن البلع (<span class="en-term">Refusal to Eat/Drink</span>).<br>
+              • <strong>معايير <span class="en-term">Bush-Francis (BFCRS &ge; 3 Signs)</span>:</strong> صمت مطبق <bdi dir="ltr" class="paren-unit">(<span class="en-term">Mutism/Stupor</span>)</bdi> مع بقاء تتبع العين <bdi dir="ltr" class="paren-unit">(<span class="en-term">Intact Ocular Tracking</span>)</bdi>، مرونة شمعية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Waxy Flexibility</span>)</bdi>، مقاومة حركية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Negativism</span>)</bdi>، وامتناع عن البلع <bdi dir="ltr" class="paren-unit">(<span class="en-term">Refusal to Eat/Drink</span>)</bdi>.<br>
               • <strong>الإنقاذ الفوري:</strong> <span class="en-term">IV Lorazepam Challenge Test</span> (<span class="generic-pill">Lorazepam</span> <span class="trade-pill">Ativan 1–2 mg IV Slow STAT</span> ➔ يفك التخشب خلال 10 دقائق!) + محاليل وريدية + <span class="generic-pill">Enoxaparin</span> (<span class="trade-pill">Clexane 40mg SC OD</span>) لمنع <span class="en-term">Fatal PE</span> + جلسات <span class="en-term">ECT</span> إذا لم يستجب.
             </div>
           </div>
 
           <!-- Card 5 -->
           <div class="level1-card">
-            <h3 style="color:var(--danger);">5️⃣ سمية الـ TCAs ومتلازمة السيروتونين (<span class="en-term">Toxicology Loops</span>)</h3>
+            <h3 style="color:var(--danger);">5️⃣ سمية الـ TCAs ومتلازمة السيروتونين <bdi dir="ltr" class="paren-unit">(<span class="en-term">Toxicology Loops</span>)</bdi></h3>
             <div class="formula-box">
-              • <strong>سمية <span class="generic-pill">TCAs</span> (<span class="trade-pill">Tryptizol / Anafranil</span>):</strong> غلق <span class="en-term">Fast Na+ Channels</span> (<span class="math-pill">QRS &gt; 100–120 ms</span> ➔ ترياقه <span class="generic-pill">NaHCO3 8.4% IV</span>) + غلق <span class="en-term">IKr K+ Channels</span> (<span class="math-pill">QTc &gt; 500 ms</span> ➔ <span class="en-term">Torsades de Pointes</span>) + غلق <span class="en-term">Alpha-1</span> (<span class="en-term">Orthostatic Syncope</span>).<br>
-              • <strong>متلازمة السيروتونين (<span class="en-term">Lethal Serotonin Syndrome</span>):</strong> خلط <span class="generic-pill">SSRIs/SNRIs</span> مع <span class="generic-pill">Tramadol</span> أو أدوية برد بـ <span class="generic-pill">Dextromethorphan</span> أو <span class="generic-pill">Linezolid</span> ➔ ثلاثية (<span class="math-pill">Fever &gt; 40°C</span> + <span class="en-term">Spontaneous Ankle Clonus</span> + <span class="en-term">Agitation</span>) ➔ إيقاف فوري + تبريد + <span class="generic-pill">IV Lorazepam</span> + <span class="generic-pill">Cyproheptadine</span>.
+              • <strong>سمية <span class="generic-pill">TCAs</span> (<span class="trade-pill">Tryptizol / Anafranil</span>):</strong> غلق <span class="en-term">Fast Na+ Channels</span> (<span class="math-pill">QRS &gt; 100–120 ms</span> ➔ ترياقه <span class="generic-pill">NaHCO3 8.4% IV</span>) + غلق <span class="en-term">IKr K+ Channels</span> (<span class="math-pill">QTc &gt; 500 ms</span> ➔ <span class="en-term">Torsades de Pointes</span>) + غلق <span class="en-term">Alpha-1</span> <bdi dir="ltr" class="paren-unit">(<span class="en-term">Orthostatic Syncope</span>)</bdi>.<br>
+              • <strong>متلازمة السيروتونين <bdi dir="ltr" class="paren-unit">(<span class="en-term">Lethal Serotonin Syndrome</span>)</bdi>:</strong> خلط <span class="generic-pill">SSRIs/SNRIs</span> مع <span class="generic-pill">Tramadol</span> أو أدوية برد بـ <span class="generic-pill">Dextromethorphan</span> أو <span class="generic-pill">Linezolid</span> ➔ ثلاثية (<span class="math-pill">Fever &gt; 40°C</span> + <span class="en-term">Spontaneous Ankle Clonus</span> + <span class="en-term">Agitation</span>) ➔ إيقاف فوري + تبريد + <span class="generic-pill">IV Lorazepam</span> + <span class="generic-pill">Cyproheptadine</span>.
             </div>
           </div>
 
@@ -1627,7 +1652,7 @@
             <div class="formula-box">
               • <strong>تعريف <span class="en-term">True TRD</span>:</strong> فشل 2 مضادات اكتئاب من عائلتين مختلفتين بجرعة قصوى لمدة <span class="math-pill">&ge; 4–6 Weeks</span> لكل منهما بعد نفي <span class="en-term">Pseudo-Resistance (Non-Adherence)</span>.<br>
               • <strong>Augmentation:</strong> إضافة <span class="generic-pill">Aripiprazole</span> (<span class="trade-pill">Abilify 2.5–5 mg OD</span>) أو <span class="generic-pill">Lithium</span> (<span class="trade-pill">Prizma</span> بمستوى دم <span class="math-pill">0.6–1.0 mEq/L</span>).<br>
-              • <strong>Geriatric Pseudodementia:</strong> مسن يجيب «مش عارف» (<span class="en-term">Apathetic MDD</span>) عكس مريض <span class="en-term">Alzheimer's</span> الذي يخترع إجابات (<span class="en-term">Confabulation</span>) ➔ يُعالج بـ <span class="generic-pill">Sertraline</span> (<span class="trade-pill">Lustral / Moodapex 50mg</span>).
+              • <strong>Geriatric Pseudodementia:</strong> مسن يجيب «مش عارف» <bdi dir="ltr" class="paren-unit">(<span class="en-term">Apathetic MDD</span>)</bdi> عكس مريض <span class="en-term">Alzheimer's</span> الذي يخترع إجابات <bdi dir="ltr" class="paren-unit">(<span class="en-term">Confabulation</span>)</bdi> ➔ يُعالج بـ <span class="generic-pill">Sertraline</span> (<span class="trade-pill">Lustral / Moodapex 50mg</span>).
             </div>
           </div>
         </div>
@@ -1653,68 +1678,68 @@
           <div class="micro-header-left">
             <input type="checkbox" class="micro-complete-cb" data-id="1" onclick="toggleComplete(1, event)" title="حدد كمكتمل" />
             <span class="micro-num-badge">Micro-Section 1 • Subsection A</span>
-            <h2 class="micro-title">البنية الباثوفسيولوجية لنضوب المونوامين، انهيار المرونة العصبية (<span class="en-term">BDNF Failure</span>)، وفرز خطورة الانتحار بالترياج (<span class="en-term">C-SSRS Stratification</span>)</h2>
+            <h2 class="micro-title">البنية الباثوفسيولوجية لنضوب المونوامين، انهيار المرونة العصبية <bdi dir="ltr" class="paren-unit">(<span class="en-term">BDNF Failure</span>)</bdi>، وفرز خطورة الانتحار بالترياج <bdi dir="ltr" class="paren-unit">(<span class="en-term">C-SSRS Stratification</span>)</bdi></h2>
           </div>
           <span class="util-btn">▼ عرض / طي</span>
         </div>
         <div class="micro-body">
           <div class="alert-box alert-danger">
             <strong>🚨 الخطيئة الإكلينيكية الكبرى في الاستقبال والعيادات بمصر:</strong>
-            التعامل مع أعراض مريض الاكتئاب الجسيم (<span class="en-term">Major Depressive Disorder - MDD</span>) كـ «ضعف إيمان أو دلع أو زعل عابر» وصرفه بكلمات وعظية أو تركه ينتظر في صالة الزحام دون استجواب فوري لخطورة الانتحار بمقياس (<span class="en-term">Columbia-Suicide Severity Rating Scale - C-SSRS</span>)؛ مما يؤدي إلى انفجار الانتحار المفاجئ بالمنزل أو داخل المستشفى!
+            التعامل مع أعراض مريض الاكتئاب الجسيم <bdi dir="ltr">(&#8288;<span class="en-term">Major Depressive Disorder - MDD</span>&#8288;)</bdi> كـ «ضعف إيمان أو دلع أو زعل عابر» وصرفه بكلمات وعظية أو تركه ينتظر في صالة الزحام دون استجواب فوري لخطورة الانتحار بمقياس <bdi dir="ltr">(&#8288;<span class="en-term">Columbia-Suicide Severity Rating Scale - C-SSRS</span>&#8288;)</bdi>؛ مما يؤدي إلى انفجار الانتحار المفاجئ بالمنزل أو داخل المستشفى!
           </div>
 
-          <h3 class="section-h3">1. التفكيك الباثوفسيولوجي الجزيئي لآليات الاكتئاب الجسيم (<span class="en-term">Molecular Pathophysiology of MDD</span>)</h3>
+          <h3 class="section-h3">1. التفكيك الباثوفسيولوجي الجزيئي لآليات الاكتئاب الجسيم <bdi dir="ltr">(&#8288;<span class="en-term">Molecular Pathophysiology of MDD</span>&#8288;)</bdi></h3>
           <p>ينهار الاستقرار الوجداني والمعرفي للدماغ خلوياً وجزيئياً عبر مسارين بيولوجيين متداخلين:</p>
           <ul class="clinical-list">
             <li>
-              <strong>أولاً: فرضية نضوب النواقل العصبية أحادية الأمين (<span class="en-term">The Monoamine Depletion Hypothesis</span>):</strong>
-              حدوث عجز وظيفي حاد في تركيز ونشاط النواقل العصبية الثلاثية داخل الشق التشابكي (<span class="en-term">Synaptic Cleft</span>) في القشرة الجبهية الأمامية (<span class="en-term">Prefrontal Cortex - PFC</span>) والجهاز الحوفي (<span class="en-term">Limbic System</span>):
+              <strong>أولاً: فرضية نضوب النواقل العصبية أحادية الأمين <bdi dir="ltr">(&#8288;<span class="en-term">The Monoamine Depletion Hypothesis</span>&#8288;)</bdi>:</strong>
+              حدوث عجز وظيفي حاد في تركيز ونشاط النواقل العصبية الثلاثية داخل الشق التشابكي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Synaptic Cleft</span>)</bdi> في القشرة الجبهية الأمامية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Prefrontal Cortex - PFC</span>)</bdi> والجهاز الحوفي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Limbic System</span>)</bdi>:
               <ul class="clinical-list" style="margin-top:0.35rem;">
-                <li><strong>السيروتونين (<span class="en-term">Serotonin / 5-Hydroxytryptamine - 5-HT</span>):</strong> هبوطه يشل الكبح الوجداني، ويفجر القلق (<span class="en-term">Anxiety</span>)، والاندفاعية الانتحارية (<span class="en-term">Impulsivity</span>)، والأفكار الوسواسية الاجترارية (<span class="en-term">Ruminations</span>).</li>
-                <li><strong>النورأدرينالين (<span class="en-term">Norepinephrine - NE</span>):</strong> نقص نفاذيته يطفئ اليقظة والطاقة الجسدية، مسبباً الإنهاك (<span class="en-term">Anhedonic Fatigue</span>)، وتشتت الانتباه، والبطء الحركي النفسي (<span class="en-term">Psychomotor Retardation</span>).</li>
-                <li><strong>الدوبامين (<span class="en-term">Dopamine - DA</span>):</strong> شلل مسار المكافأة (<span class="en-term">Mesolimbic Dopaminergic Reward Pathway</span>) يمحو القدرة على الشعور باللذة أو الحافز، مفجراً العرض المحوري للاكتئاب وهو انعدام اللذة (<span class="en-term">Anhedonia</span>).</li>
+                <li><strong>السيروتونين <bdi dir="ltr">(&#8288;<span class="en-term">Serotonin / 5-Hydroxytryptamine - 5-HT</span>&#8288;)</bdi>:</strong> هبوطه يشل الكبح الوجداني، ويفجر القلق <bdi dir="ltr" class="paren-unit">(<span class="en-term">Anxiety</span>)</bdi>، والاندفاعية الانتحارية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Impulsivity</span>)</bdi>، والأفكار الوسواسية الاجترارية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Ruminations</span>)</bdi>.</li>
+                <li><strong>النورأدرينالين <bdi dir="ltr" class="paren-unit">(<span class="en-term">Norepinephrine - NE</span>)</bdi>:</strong> نقص نفاذيته يطفئ اليقظة والطاقة الجسدية، مسبباً الإنهاك <bdi dir="ltr" class="paren-unit">(<span class="en-term">Anhedonic Fatigue</span>)</bdi>، وتشتت الانتباه، والبطء الحركي النفسي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Psychomotor Retardation</span>)</bdi>.</li>
+                <li><strong>الدوبامين <bdi dir="ltr" class="paren-unit">(<span class="en-term">Dopamine - DA</span>)</bdi>:</strong> شلل مسار المكافأة <bdi dir="ltr">(&#8288;<span class="en-term">Mesolimbic Dopaminergic Reward Pathway</span>&#8288;)</bdi> يمحو القدرة على الشعور باللذة أو الحافز، مفجراً العرض المحوري للاكتئاب وهو انعدام اللذة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Anhedonia</span>)</bdi>.</li>
               </ul>
             </li>
             <li>
-              <strong>ثانياً: انهيار المرونة العصبية والضمور النسيجي للحُصين (<span class="en-term">Neuroplasticity Disintegration &amp; BDNF Failure Loop</span>):</strong>
-              الاكتئاب الجسيم المزمن هو حالة التهابية عصبية (<span class="en-term">Neuro-inflammatory State</span>) مصحوبة بفرط نشاط محور (<span class="en-term">Hypothalamic-Pituitary-Adrenal - HPA Axis Hyperactivity</span>) وتسمم مستمر بهرمون الكورتيزول (<span class="en-term">Hypercortisolemia</span>). هذا الارتفاع يكبح جينياً تصنيع بروتين عامل التغذية العصبية المستمد من الدماغ (<span class="en-term">Brain-Derived Neurotrophic Factor - BDNF</span>)، مما يؤدي إلى ضمور التفرعات الشجيرية (<span class="en-term">Dendritic Spine Atrophy</span>) وموت الخلايا الهرمية في مركز الذاكرة والمشاعر وهو الحُصين (<span class="en-term">Hippocampal Pyramidal Neurons</span>).
+              <strong>ثانياً: انهيار المرونة العصبية والضمور النسيجي للحُصين <bdi dir="ltr">(&#8288;<span class="en-term">Neuroplasticity Disintegration &amp; BDNF Failure Loop</span>&#8288;)</bdi>:</strong>
+              الاكتئاب الجسيم المزمن هو حالة التهابية عصبية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Neuro-inflammatory State</span>)</bdi> مصحوبة بفرط نشاط محور <bdi dir="ltr">(&#8288;<span class="en-term">Hypothalamic-Pituitary-Adrenal - HPA Axis Hyperactivity</span>&#8288;)</bdi> وتسمم مستمر بهرمون الكورتيزول <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hypercortisolemia</span>)</bdi>. هذا الارتفاع يكبح جينياً تصنيع بروتين عامل التغذية العصبية المستمد من الدماغ <bdi dir="ltr">(&#8288;<span class="en-term">Brain-Derived Neurotrophic Factor - BDNF</span>&#8288;)</bdi>، مما يؤدي إلى ضمور التفرعات الشجيرية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Dendritic Spine Atrophy</span>)</bdi> وموت الخلايا الهرمية في مركز الذاكرة والمشاعر وهو الحُصين <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hippocampal Pyramidal Neurons</span>)</bdi>.
             </li>
           </ul>
 
-          <h3 class="section-h3">2. بروتوكول فرز الترياج وتصنيف خطورة الانتحار (<span class="en-term">Suicidal Safety Stratification &amp; C-SSRS Math</span>)</h3>
+          <h3 class="section-h3">2. بروتوكول فرز الترياج وتصنيف خطورة الانتحار <bdi dir="ltr">(&#8288;<span class="en-term">Suicidal Safety Stratification &amp; C-SSRS Math</span>&#8288;)</bdi></h3>
           <ul class="clinical-list">
-            <li><strong>الأفكار الانتحارية السلبية (<span class="en-term">Passive Suicidal Ideation</span>):</strong> تمني الموت دون وجود نية أو خطة ميكانيكية (مثل: «يا ريتني أنام ما أصحى الصبح» أو «نفسي ربنا يريحني من الدنيا»). تتيح نافذة للعلاج الدوائي العيادي بشرط وجود رقابة أسرية لصيقة وعقد أمان (<span class="en-term">Suicide Safety Contract</span>).</li>
-            <li><strong>الأفكار الانتحارية النشطة والفعالة (<span class="en-term">Active Suicidal Ideation with Intent/Plan</span>):</strong> رغبة صريحة في إنهاء الحياة مصحوبة بـ نية (<span class="en-term">Active Intent</span>) وتخطيط ميكانيكي أو تجهيز الوسيلة القاتلة (مثل شراء قرص فوسفيد الألومنيوم القاتل في مصر «حبة الغلة» <span class="en-term">Aluminum Phosphide</span>، أو تخزين شرائط الأدوية، أو التخطيط للقفز من علو). هذه طوارئ طبية قصوى توجب الحجز الإجباري الفوري (<span class="en-term">Mandatory Psychiatric Admission</span>)!</li>
+            <li><strong>الأفكار الانتحارية السلبية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Passive Suicidal Ideation</span>)</bdi>:</strong> تمني الموت دون وجود نية أو خطة ميكانيكية (مثل: «يا ريتني أنام ما أصحى الصبح» أو «نفسي ربنا يريحني من الدنيا»). تتيح نافذة للعلاج الدوائي العيادي بشرط وجود رقابة أسرية لصيقة وعقد أمان <bdi dir="ltr" class="paren-unit">(<span class="en-term">Suicide Safety Contract</span>)</bdi>.</li>
+            <li><strong>الأفكار الانتحارية النشطة والفعالة <bdi dir="ltr">(&#8288;<span class="en-term">Active Suicidal Ideation with Intent/Plan</span>&#8288;)</bdi>:</strong> رغبة صريحة في إنهاء الحياة مصحوبة بـ نية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Active Intent</span>)</bdi> وتخطيط ميكانيكي أو تجهيز الوسيلة القاتلة (مثل شراء قرص فوسفيد الألومنيوم القاتل في مصر «حبة الغلة» <span class="en-term">Aluminum Phosphide</span>، أو تخزين شرائط الأدوية، أو التخطيط للقفز من علو). هذه طوارئ طبية قصوى توجب الحجز الإجباري الفوري <bdi dir="ltr">(&#8288;<span class="en-term">Mandatory Psychiatric Admission</span>&#8288;)</bdi>!</li>
           </ul>
 
           <div class="table-wrap">
             <table class="clinical-table">
               <thead>
                 <tr>
-                  <th>مستوى الخطورة بالترياج (<span class="en-term">C-SSRS Tier</span>)</th>
-                  <th>طبيعة الأفكار والاستجواب السريري بمصر (<span class="en-term">Bedside Interrogation</span>)</th>
-                  <th>العلامة السلوكية والسريرية الحاكمة (<span class="en-term">Clinical &amp; Behavioral Clues</span>)</th>
-                  <th>المسار والقرار الإكلينيكي الفوري لقلمك (<span class="en-term">Immediate Disposition</span>)</th>
+                  <th>مستوى الخطورة بالترياج <bdi dir="ltr" class="paren-unit">(<span class="en-term">C-SSRS Tier</span>)</bdi></th>
+                  <th>طبيعة الأفكار والاستجواب السريري بمصر <bdi dir="ltr" class="paren-unit">(<span class="en-term">Bedside Interrogation</span>)</bdi></th>
+                  <th>العلامة السلوكية والسريرية الحاكمة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Clinical &amp; Behavioral Clues</span>)</bdi></th>
+                  <th>المسار والقرار الإكلينيكي الفوري لقلمك <bdi dir="ltr" class="paren-unit">(<span class="en-term">Immediate Disposition</span>)</bdi></th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>Low Risk</strong><br><span class="math-pill">الخطورة المنخفضة</span></td>
-                  <td>أفكار سلبية عابرة بتمني الموت (<span class="en-term">Passive Wish to Die</span>) بلا خطة، بلا نية، وبلا وسائل متاحة.</td>
-                  <td>المريض متعاون، مستبصر (<span class="en-term">Intact Insight</span>)، ويمتلك عوامل حامية قوية (<span class="en-term">Protective Factors</span> كالأبناء والدعم الأسري).</td>
-                  <td>المسار العيادي المنظم: بدء الـ <span class="generic-pill">SSRI</span> + تسليم المريض للأسرة بـ «عقد أمان سلوكي» (<span class="en-term">Safety Contract</span>) + متابعة خلال 7 أيام.</td>
+                  <td data-label="مستوى الخطورة بالترياج ( C-SSRS Tier )"><strong>Low Risk</strong><br><span class="math-pill">الخطورة المنخفضة</span></td>
+                  <td data-label="طبيعة الأفكار والاستجواب السريري بمصر ( Bedside Interrogation )">أفكار سلبية عابرة بتمني الموت <bdi dir="ltr" class="paren-unit">(<span class="en-term">Passive Wish to Die</span>)</bdi> بلا خطة، بلا نية، وبلا وسائل متاحة.</td>
+                  <td data-label="العلامة السلوكية والسريرية الحاكمة ( Clinical &amp; Behavioral Clues )">المريض متعاون، مستبصر <bdi dir="ltr" class="paren-unit">(<span class="en-term">Intact Insight</span>)</bdi>، ويمتلك عوامل حامية قوية <bdi dir="ltr">(&#8288;<span class="en-term">Protective Factors</span> كالأبناء والدعم الأسري).</td>
+                  <td data-label="المسار والقرار الإكلينيكي الفوري لقلمك ( Immediate Disposition )">المسار العيادي المنظم: بدء الـ <span class="generic-pill">SSRI</span> + تسليم المريض للأسرة بـ «عقد أمان سلوكي» (<span class="en-term">Safety Contract</span>&#8288;)</bdi> + متابعة خلال 7 أيام.</td>
                 </tr>
                 <tr>
-                  <td><strong>Moderate Risk</strong><br><span class="math-pill">الخطورة المتوسطة</span></td>
-                  <td>أفكار انتحارية متكررة مع تفكير غير مكتمل في وسيلة، ولكن دون نية فورية للتنفيذ حالياً (<span class="en-term">Ideation without Immediate Intent</span>).</td>
-                  <td>تاريخ سابق لمحاولة إيذاء ذات قديمة، أو شعور طاغٍ باليأس (<span class="en-term">Profound Hopelessness</span>) أو العزلة.</td>
-                  <td>استدعاء فوري لأخصائي الطب النفسي، حظر ترك المريض بمفرده ثانية واحدة، مصادرة أي أدوية بحوزته وتسليمها ليد الأهل حصراً.</td>
+                  <td data-label="مستوى الخطورة بالترياج ( C-SSRS Tier )"><strong>Moderate Risk</strong><br><span class="math-pill">الخطورة المتوسطة</span></td>
+                  <td data-label="طبيعة الأفكار والاستجواب السريري بمصر ( Bedside Interrogation )">أفكار انتحارية متكررة مع تفكير غير مكتمل في وسيلة، ولكن دون نية فورية للتنفيذ حالياً <bdi dir="ltr">(&#8288;<span class="en-term">Ideation without Immediate Intent</span>&#8288;)</bdi>.</td>
+                  <td data-label="العلامة السلوكية والسريرية الحاكمة ( Clinical &amp; Behavioral Clues )">تاريخ سابق لمحاولة إيذاء ذات قديمة، أو شعور طاغٍ باليأس <bdi dir="ltr" class="paren-unit">(<span class="en-term">Profound Hopelessness</span>)</bdi> أو العزلة.</td>
+                  <td data-label="المسار والقرار الإكلينيكي الفوري لقلمك ( Immediate Disposition )">استدعاء فوري لأخصائي الطب النفسي، حظر ترك المريض بمفرده ثانية واحدة، مصادرة أي أدوية بحوزته وتسليمها ليد الأهل حصراً.</td>
                 </tr>
                 <tr>
-                  <td><strong>High / Imminent Risk</strong><br><span class="math-pill" style="background:#fee2e2;color:#991b1b;border-color:#fca5a5;">الخطورة القصوى الوشيكة</span></td>
-                  <td>أفكار انتحارية نشطة (<span class="en-term">Active Ideation</span>) + نية صريحة (<span class="en-term">Explicit Intent</span>) + خطة محددة وتجهيز الوسيلة بالمنزل.</td>
-                  <td>كتابة وصية، توديع الأهل، توزيع الممتلكات، هدوء مفاجئ مريب (<span class="en-term">Calm Before the Storm</span>)، أو جروح قطعية بالمعصم.</td>
-                  <td><strong>الإنذار الأحمر:</strong> حجز إجباري فوري (<span class="en-term">Involuntary Admission under Law 71/2009</span>) + رقابة 1:1 (<span class="en-term">One-to-One Observation</span>) + تحضير لجلسات <span class="en-term">Emergent ECT</span>.</td>
+                  <td data-label="مستوى الخطورة بالترياج ( C-SSRS Tier )"><strong>High / Imminent Risk</strong><br><span class="math-pill" style="background:#fee2e2;color:#991b1b;border-color:#fca5a5;">الخطورة القصوى الوشيكة</span></td>
+                  <td data-label="طبيعة الأفكار والاستجواب السريري بمصر ( Bedside Interrogation )">أفكار انتحارية نشطة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Active Ideation</span>)</bdi> + نية صريحة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Explicit Intent</span>)</bdi> + خطة محددة وتجهيز الوسيلة بالمنزل.</td>
+                  <td data-label="العلامة السلوكية والسريرية الحاكمة ( Clinical &amp; Behavioral Clues )">كتابة وصية، توديع الأهل، توزيع الممتلكات، هدوء مفاجئ مريب <bdi dir="ltr" class="paren-unit">(<span class="en-term">Calm Before the Storm</span>)</bdi>، أو جروح قطعية بالمعصم.</td>
+                  <td data-label="المسار والقرار الإكلينيكي الفوري لقلمك ( Immediate Disposition )"><strong>الإنذار الأحمر:</strong> حجز إجباري فوري <bdi dir="ltr">(&#8288;<span class="en-term">Involuntary Admission under Law 71/2009</span>&#8288;)</bdi> + رقابة 1:1 <bdi dir="ltr" class="paren-unit">(<span class="en-term">One-to-One Observation</span>)</bdi> + تحضير لجلسات <span class="en-term">Emergent ECT</span>.</td>
                 </tr>
               </tbody>
             </table>
@@ -1730,92 +1755,92 @@
           <div class="micro-header-left">
             <input type="checkbox" class="micro-complete-cb" data-id="2" onclick="toggleComplete(2, event)" title="حدد كمكتمل" />
             <span class="micro-num-badge">Micro-Section 2 • Subsection A</span>
-            <h2 class="micro-title">معايير التشخيص (<span class="en-term">DSM-5-TR Criteria</span>)، المحاكيات العضوية والسمية (<span class="en-term">Dangerous Mimics</span>)، وفخ الهوس المستحث (<span class="en-term">Manic Switch</span>)</h2>
+            <h2 class="micro-title">معايير التشخيص <bdi dir="ltr" class="paren-unit">(<span class="en-term">DSM-5-TR Criteria</span>)</bdi>، المحاكيات العضوية والسمية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Dangerous Mimics</span>)</bdi>، وفخ الهوس المستحث <bdi dir="ltr" class="paren-unit">(<span class="en-term">Manic Switch</span>)</bdi></h2>
           </div>
           <span class="util-btn">▼ عرض / طي</span>
         </div>
         <div class="micro-body">
-          <h3 class="section-h3">1. المعايير التسعة لتشخيص نوبة الاكتئاب الجسيم (<span class="en-term">DSM-5-TR Diagnostic Criteria — SIG E CAPS</span>)</h3>
+          <h3 class="section-h3">1. المعايير التسعة لتشخيص نوبة الاكتئاب الجسيم <bdi dir="ltr">(&#8288;<span class="en-term">DSM-5-TR Diagnostic Criteria — SIG E CAPS</span>&#8288;)</bdi></h3>
           <p>يشترط لتشخيص نوبة الاكتئاب الجسيم وجود <span class="math-pill">&ge; 5 أعراض من 9</span> مستمرة يومياً أو شبه يومي لمدة <span class="math-pill">&ge; أسبوعين متتاليين (14 يوماً)</span>، بشرط حتمي أن يكون من بينها <strong>العرض الأول (Depressed Mood) أو العرض الثاني (Anhedonia)</strong>:</p>
           <div class="grid-3" style="margin:0.85rem 0;">
             <div class="info-card">
-              <strong style="color:var(--primary);">1. المزاج المكتئب (<span class="en-term">Depressed Mood</span>) [شرط أساسي 1]:</strong>
-              شعور طاغٍ بالحزن المستدام، الفراغ الداخلي (<span class="en-term">Inner Emptiness</span>)، أو نوبات بكاء معظم اليوم.
+              <strong style="color:var(--primary);">1. المزاج المكتئب <bdi dir="ltr" class="paren-unit">(<span class="en-term">Depressed Mood</span>)</bdi> [شرط أساسي 1]:</strong>
+              شعور طاغٍ بالحزن المستدام، الفراغ الداخلي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Inner Emptiness</span>)</bdi>، أو نوبات بكاء معظم اليوم.
             </div>
             <div class="info-card">
-              <strong style="color:var(--primary);">2. انعدام اللذة (<span class="en-term">Anhedonia</span>) [شرط أساسي 2]:</strong>
-              انطفاء تام للقدرة على الاستمتاع أو الاهتمام بكافة الأنشطة المعتادة (<span class="en-term">Loss of Interest or Pleasure</span>).
+              <strong style="color:var(--primary);">2. انعدام اللذة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Anhedonia</span>)</bdi> [شرط أساسي 2]:</strong>
+              انطفاء تام للقدرة على الاستمتاع أو الاهتمام بكافة الأنشطة المعتادة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Loss of Interest or Pleasure</span>)</bdi>.
             </div>
             <div class="info-card">
-              <strong style="color:var(--primary);">3. اضطراب الوزن والشهية (<span class="en-term">Weight / Appetite Shift</span>):</strong>
-              فقدان أو زيادة غير مقصودة بالوزن تتجاوز <span class="math-pill">&gt; 5% of Body Weight</span> خلال شهر (<span class="en-term">Anorexia vs Hyperphagia</span>).
+              <strong style="color:var(--primary);">3. اضطراب الوزن والشهية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Weight / Appetite Shift</span>)</bdi>:</strong>
+              فقدان أو زيادة غير مقصودة بالوزن تتجاوز <span class="math-pill">&gt; 5% of Body Weight</span> خلال شهر <bdi dir="ltr" class="paren-unit">(<span class="en-term">Anorexia vs Hyperphagia</span>)</bdi>.
             </div>
             <div class="info-card">
-              <strong style="color:var(--primary);">4. اضطراب النوم (<span class="en-term">Insomnia or Hypersomnia</span>):</strong>
-              أرق استيقاظ الفجر الباكر (<span class="en-term">Terminal Insomnia</span>) أو فرط نوم مرضي (<span class="en-term">Hypersomnia &gt; 10–12 h/day</span>).
+              <strong style="color:var(--primary);">4. اضطراب النوم <bdi dir="ltr" class="paren-unit">(<span class="en-term">Insomnia or Hypersomnia</span>)</bdi>:</strong>
+              أرق استيقاظ الفجر الباكر <bdi dir="ltr" class="paren-unit">(<span class="en-term">Terminal Insomnia</span>)</bdi> أو فرط نوم مرضي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hypersomnia &gt; 10–12 h/day</span>)</bdi>.
             </div>
             <div class="info-card">
-              <strong style="color:var(--primary);">5. التغير الحركي النفسي (<span class="en-term">Psychomotor Shift</span>):</strong>
-              بطء حركي وكلامي ملحوظ للآخرين (<span class="en-term">Psychomotor Retardation</span>) أو هياج قلِق (<span class="en-term">Agitation</span>).
+              <strong style="color:var(--primary);">5. التغير الحركي النفسي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Psychomotor Shift</span>)</bdi>:</strong>
+              بطء حركي وكلامي ملحوظ للآخرين <bdi dir="ltr" class="paren-unit">(<span class="en-term">Psychomotor Retardation</span>)</bdi> أو هياج قلِق <bdi dir="ltr" class="paren-unit">(<span class="en-term">Agitation</span>)</bdi>.
             </div>
             <div class="info-card">
-              <strong style="color:var(--primary);">6. الإنهاك وانعدام الطاقة (<span class="en-term">Fatigue / Anergia</span>):</strong>
+              <strong style="color:var(--primary);">6. الإنهاك وانعدام الطاقة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Fatigue / Anergia</span>)</bdi>:</strong>
               استنزاف طاقة يومي يجعل أبسط المهام (كغسل الوجه أو ارتداء الملابس) مجهوداً شاقاً.
             </div>
             <div class="info-card">
-              <strong style="color:var(--primary);">7. الدونية والذنب الجائر (<span class="en-term">Worthlessness / Guilt</span>):</strong>
-              جلد ذاتي مستمر وشعور مفرط أو ضلالي بالذنب (<span class="en-term">Delusional Self-Reproach</span>).
+              <strong style="color:var(--primary);">7. الدونية والذنب الجائر <bdi dir="ltr" class="paren-unit">(<span class="en-term">Worthlessness / Guilt</span>)</bdi>:</strong>
+              جلد ذاتي مستمر وشعور مفرط أو ضلالي بالذنب <bdi dir="ltr" class="paren-unit">(<span class="en-term">Delusional Self-Reproach</span>)</bdi>.
             </div>
             <div class="info-card">
-              <strong style="color:var(--primary);">8. التبطؤ المعرفي (<span class="en-term">Cognitive Slowing</span>):</strong>
-              انهيار التركيز (<span class="en-term">Impaired Concentration</span>) والتردد الشديد في اتخاذ القرارات (<span class="en-term">Indecisiveness</span>).
+              <strong style="color:var(--primary);">8. التبطؤ المعرفي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Cognitive Slowing</span>)</bdi>:</strong>
+              انهيار التركيز <bdi dir="ltr" class="paren-unit">(<span class="en-term">Impaired Concentration</span>)</bdi> والتردد الشديد في اتخاذ القرارات <bdi dir="ltr" class="paren-unit">(<span class="en-term">Indecisiveness</span>)</bdi>.
             </div>
             <div class="info-card">
-              <strong style="color:var(--danger);">9. الأفكار الانتحارية (<span class="en-term">Suicidal Ideation</span>):</strong>
-              أفكار متكررة حول الموت أو تخطيط فعلي للانتحار (<span class="en-term">Recurrent Suicidal Ideation or Attempt</span>).
+              <strong style="color:var(--danger);">9. الأفكار الانتحارية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Suicidal Ideation</span>)</bdi>:</strong>
+              أفكار متكررة حول الموت أو تخطيط فعلي للانتحار <bdi dir="ltr">(&#8288;<span class="en-term">Recurrent Suicidal Ideation or Attempt</span>&#8288;)</bdi>.
             </div>
           </div>
 
-          <h3 class="section-h3">2. استبعاد المحاكيات العضوية والدوائية وفخ الاكتئاب ثنائي القطب (<span class="en-term">Dangerous Mimics &amp; Bipolar Manic Switch</span>)</h3>
+          <h3 class="section-h3">2. استبعاد المحاكيات العضوية والدوائية وفخ الاكتئاب ثنائي القطب <bdi dir="ltr">(&#8288;<span class="en-term">Dangerous Mimics &amp; Bipolar Manic Switch</span>&#8288;)</bdi></h3>
           <div class="table-wrap">
             <table class="clinical-table">
               <thead>
                 <tr>
-                  <th>القناع السريري الظاهري (<span class="en-term">Clinical Mask</span>)</th>
-                  <th>القاتل العضوي/الدوائي المستتر (<span class="en-term">Hidden Etiology</span>)</th>
-                  <th>البصمة الفاحصة بجانب السرير (<span class="en-term">Bedside Clue</span>)</th>
-                  <th>الفحص الحاسم (<span class="en-term">Gold-Standard Test</span>)</th>
-                  <th>المسار والقرار العلاجي الفوري (<span class="en-term">Action Plan</span>)</th>
+                  <th>القناع السريري الظاهري <bdi dir="ltr" class="paren-unit">(<span class="en-term">Clinical Mask</span>)</bdi></th>
+                  <th>القاتل العضوي/الدوائي المستتر <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hidden Etiology</span>)</bdi></th>
+                  <th>البصمة الفاحصة بجانب السرير <bdi dir="ltr" class="paren-unit">(<span class="en-term">Bedside Clue</span>)</bdi></th>
+                  <th>الفحص الحاسم <bdi dir="ltr" class="paren-unit">(<span class="en-term">Gold-Standard Test</span>)</bdi></th>
+                  <th>المسار والقرار العلاجي الفوري <bdi dir="ltr" class="paren-unit">(<span class="en-term">Action Plan</span>)</bdi></th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>Depression + Severe Cognitive Slowing</strong></td>
-                  <td>خمول الغدة الدرقية الشديد (<span class="en-term">Severe Hypothyroidism / Myxedema Madness</span>)</td>
-                  <td>جلد جاف بارد خشن، صوت أجش (<span class="en-term">Hoarse Voice</span>)، بطء نبض (<span class="en-term">Bradycardia</span>)، وبطء ارتخاء منعكس الكاحل والركبة (<span class="en-term">Delayed Relaxation of DTRs</span>).</td>
-                  <td><span class="math-pill">Serum TSH &amp; Free T4</span></td>
-                  <td>حظر الـ <span class="generic-pill">SSRIs</span> المنفردة؛ والبدء الفوري بـ <span class="generic-pill">Levothyroxine</span> (<span class="trade-pill">Euthyrox</span>) بتدرج محسوب.</td>
+                  <td data-label="القناع السريري الظاهري ( Clinical Mask )"><strong>Depression + Severe Cognitive Slowing</strong></td>
+                  <td data-label="القاتل العضوي/الدوائي المستتر ( Hidden Etiology )">خمول الغدة الدرقية الشديد <bdi dir="ltr">(&#8288;<span class="en-term">Severe Hypothyroidism / Myxedema Madness</span>&#8288;)</bdi></td>
+                  <td data-label="البصمة الفاحصة بجانب السرير ( Bedside Clue )">جلد جاف بارد خشن، صوت أجش <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hoarse Voice</span>)</bdi>، بطء نبض <bdi dir="ltr" class="paren-unit">(<span class="en-term">Bradycardia</span>)</bdi>، وبطء ارتخاء منعكس الكاحل والركبة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Delayed Relaxation of DTRs</span>)</bdi>.</td>
+                  <td data-label="الفحص الحاسم ( Gold-Standard Test )"><span class="math-pill">Serum TSH &amp; Free T4</span></td>
+                  <td data-label="المسار والقرار العلاجي الفوري ( Action Plan )">حظر الـ <span class="generic-pill">SSRIs</span> المنفردة؛ والبدء الفوري بـ <span class="generic-pill">Levothyroxine</span> (<span class="trade-pill">Euthyrox</span>) بتدرج محسوب.</td>
                 </tr>
                 <tr>
-                  <td><strong>Depression + Lemon-Yellow Pallor</strong></td>
-                  <td>فقر الدم الخبيث وعوز فيتامين B12 (<span class="en-term">Pernicious Anemia &amp; Subacute Combined Degeneration</span>)</td>
-                  <td>شحوب أصفر ليموني، التهاب لسان أملس (<span class="en-term">Atrophic Glossitis</span>)، وفقدان إحساس الاهتزاز والاتزان بالقدمين (<span class="en-term">Loss of Vibration &amp; Proprioception</span>).</td>
-                  <td><span class="math-pill">CBC (MCV &gt; 100 fL) + Serum Vit B12</span></td>
-                  <td>إعطاء حقن <span class="generic-pill">Methylcobalamin / Hydroxocobalamin</span> (<span class="trade-pill">Depovit B12 / Methycobal</span>) عضلياً فوراً؛ وحظر إعطاء <span class="generic-pill">Folic Acid</span> منفرداً!</td>
+                  <td data-label="القناع السريري الظاهري ( Clinical Mask )"><strong>Depression + Lemon-Yellow Pallor</strong></td>
+                  <td data-label="القاتل العضوي/الدوائي المستتر ( Hidden Etiology )">فقر الدم الخبيث وعوز فيتامين B12 <bdi dir="ltr">(&#8288;<span class="en-term">Pernicious Anemia &amp; Subacute Combined Degeneration</span>&#8288;)</bdi></td>
+                  <td data-label="البصمة الفاحصة بجانب السرير ( Bedside Clue )">شحوب أصفر ليموني، التهاب لسان أملس <bdi dir="ltr" class="paren-unit">(<span class="en-term">Atrophic Glossitis</span>)</bdi>، وفقدان إحساس الاهتزاز والاتزان بالقدمين <bdi dir="ltr">(&#8288;<span class="en-term">Loss of Vibration &amp; Proprioception</span>&#8288;)</bdi>.</td>
+                  <td data-label="الفحص الحاسم ( Gold-Standard Test )"><span class="math-pill">CBC (MCV &gt; 100 fL) + Serum Vit B12</span></td>
+                  <td data-label="المسار والقرار العلاجي الفوري ( Action Plan )">إعطاء حقن <span class="generic-pill">Methylcobalamin / Hydroxocobalamin</span> (<span class="trade-pill">Depovit B12 / Methycobal</span>) عضلياً فوراً؛ وحظر إعطاء <span class="generic-pill">Folic Acid</span> منفرداً!</td>
                 </tr>
                 <tr>
-                  <td><strong>Depression + Bradycardia in Hypertensive Patient</strong></td>
-                  <td>اكتئاب مستحث بحاصرات بيتا المحبة للدهون (<span class="en-term">Lipophilic Beta-Blocker Pseudodepression</span>)</td>
-                  <td>مريض يتناول جرعات عالية من <span class="generic-pill">Propranolol</span> (<span class="trade-pill">Inderal</span>) التي تعبر الـ <span class="en-term">Blood-Brain Barrier</span> وتثبط الأدرينالين المركزي.</td>
-                  <td>مراجعة التاريخ الدوائي الشامل (<span class="en-term">Medication Reconciliation</span>)</td>
-                  <td>سحب تدريجي للـ <span class="generic-pill">Propranolol</span> على مدار أسبوعين واستبداله بـ <span class="generic-pill">ACEi / ARB</span> أو حاصر بيتا انتقائي مائي الذوبان.</td>
+                  <td data-label="القناع السريري الظاهري ( Clinical Mask )"><strong>Depression + Bradycardia in Hypertensive Patient</strong></td>
+                  <td data-label="القاتل العضوي/الدوائي المستتر ( Hidden Etiology )">اكتئاب مستحث بحاصرات بيتا المحبة للدهون <bdi dir="ltr">(&#8288;<span class="en-term">Lipophilic Beta-Blocker Pseudodepression</span>&#8288;)</bdi></td>
+                  <td data-label="البصمة الفاحصة بجانب السرير ( Bedside Clue )">مريض يتناول جرعات عالية من <span class="generic-pill">Propranolol</span> (<span class="trade-pill">Inderal</span>) التي تعبر الـ <span class="en-term">Blood-Brain Barrier</span> وتثبط الأدرينالين المركزي.</td>
+                  <td data-label="الفحص الحاسم ( Gold-Standard Test )">مراجعة التاريخ الدوائي الشامل <bdi dir="ltr" class="paren-unit">(<span class="en-term">Medication Reconciliation</span>)</bdi></td>
+                  <td data-label="المسار والقرار العلاجي الفوري ( Action Plan )">سحب تدريجي للـ <span class="generic-pill">Propranolol</span> على مدار أسبوعين واستبداله بـ <span class="generic-pill">ACEi / ARB</span> أو حاصر بيتا انتقائي مائي الذوبان.</td>
                 </tr>
                 <tr>
-                  <td><strong>Acute Deep Depression in Young Adult</strong></td>
-                  <td>نوبة اكتئاب ثنائي القطب (<span class="en-term">Bipolar I / II Depression</span>)</td>
-                  <td>تاريخ شخصي أو عائلي لنوبات نشاط مفرط، قلة نوم دون إرهاق (<span class="en-term">Decreased Need for Sleep</span>)، عظمة، أو إنفاق مالي متهور.</td>
-                  <td>استجواب الأهل + مقياس (<span class="en-term">Mood Disorder Questionnaire - MDQ</span>)</td>
-                  <td><strong>حظر مطلق لكتابة <span class="generic-pill">SSRIs/SNRIs</span> منفردة</strong> (لتجنب <span class="en-term">Iatrogenic Manic Switch</span>)؛ والبدء بـ <span class="generic-pill">Quetiapine</span> (<span class="trade-pill">Seroquel</span>) أو <span class="generic-pill">Lamotrigine</span> (<span class="trade-pill">Lamictal</span>) أو <span class="generic-pill">Olanzapine + Fluoxetine</span>.</td>
+                  <td data-label="القناع السريري الظاهري ( Clinical Mask )"><strong>Acute Deep Depression in Young Adult</strong></td>
+                  <td data-label="القاتل العضوي/الدوائي المستتر ( Hidden Etiology )">نوبة اكتئاب ثنائي القطب <bdi dir="ltr" class="paren-unit">(<span class="en-term">Bipolar I / II Depression</span>)</bdi></td>
+                  <td data-label="البصمة الفاحصة بجانب السرير ( Bedside Clue )">تاريخ شخصي أو عائلي لنوبات نشاط مفرط، قلة نوم دون إرهاق <bdi dir="ltr" class="paren-unit">(<span class="en-term">Decreased Need for Sleep</span>)</bdi>، عظمة، أو إنفاق مالي متهور.</td>
+                  <td data-label="الفحص الحاسم ( Gold-Standard Test )">استجواب الأهل + مقياس <bdi dir="ltr">(&#8288;<span class="en-term">Mood Disorder Questionnaire - MDQ</span>&#8288;)</bdi></td>
+                  <td data-label="المسار والقرار العلاجي الفوري ( Action Plan )"><strong>حظر مطلق لكتابة <span class="generic-pill">SSRIs/SNRIs</span> منفردة</strong> (لتجنب <span class="en-term">Iatrogenic Manic Switch</span>)؛ والبدء بـ <span class="generic-pill">Quetiapine</span> (<span class="trade-pill">Seroquel</span>) أو <span class="generic-pill">Lamotrigine</span> (<span class="trade-pill">Lamictal</span>) أو <span class="generic-pill">Olanzapine + Fluoxetine</span>.</td>
                 </tr>
               </tbody>
             </table>
@@ -1831,92 +1856,92 @@
           <div class="micro-header-left">
             <input type="checkbox" class="micro-complete-cb" data-id="3" onclick="toggleComplete(3, event)" title="حدد كمكتمل" />
             <span class="micro-num-badge">Micro-Section 3 • Subsection B</span>
-            <h2 class="micro-title">القياس الكمي بالعيادة (<span class="en-term">PHQ-9 &amp; HAM-D Quantitative Math</span>) ومصفوفة التصفية المعملية (<span class="en-term">Organic Lab Clearance Profile</span>)</h2>
+            <h2 class="micro-title">القياس الكمي بالعيادة <bdi dir="ltr">(&#8288;<span class="en-term">PHQ-9 &amp; HAM-D Quantitative Math</span>&#8288;)</bdi> ومصفوفة التصفية المعملية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Organic Lab Clearance Profile</span>)</bdi></h2>
           </div>
           <span class="util-btn">▼ عرض / طي</span>
         </div>
         <div class="micro-body">
-          <h3 class="section-h3">1. الرياضيات الحاكمة لاستبيان صحة المريض (<span class="en-term">Patient Health Questionnaire-9 — PHQ-9</span>) ومقياس هاميلتون (<span class="en-term">HAM-D</span>)</h3>
+          <h3 class="section-h3">1. الرياضيات الحاكمة لاستبيان صحة المريض <bdi dir="ltr">(&#8288;<span class="en-term">Patient Health Questionnaire-9 — PHQ-9</span>&#8288;)</bdi> ومقياس هاميلتون <bdi dir="ltr" class="paren-unit">(<span class="en-term">HAM-D</span>)</bdi></h3>
           <p>يُقاس كل عرض من الأعراض التسعة للـ <span class="en-term">DSM-5-TR</span> خلال آخر أسبوعين بدرجة من <span class="math-pill">0 (إطلاقاً)</span> إلى <span class="math-pill">3 (يومياً تقريباً)</span>، ليصبح المجموع الكلي من <span class="math-pill">0 إلى 27 نقطة</span> (بينما مقياس <span class="en-term">HAM-D</span> الذي يقيمه الطبيب يعلن الاكتئاب الشديد جداً عند <span class="math-pill">HAM-D &gt; 23</span>):</p>
           <div class="table-wrap">
             <table class="clinical-table">
               <thead>
                 <tr>
                   <th>مجموع نقاط <span class="en-term">PHQ-9</span></th>
-                  <th>التصنيف السريري (<span class="en-term">Severity Grade</span>)</th>
-                  <th>القرار العلاجي والمسار الإكلينيكي بالعيادة المصرية (<span class="en-term">Stepped-Care Action Plan</span>)</th>
+                  <th>التصنيف السريري <bdi dir="ltr" class="paren-unit">(<span class="en-term">Severity Grade</span>)</bdi></th>
+                  <th>القرار العلاجي والمسار الإكلينيكي بالعيادة المصرية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Stepped-Care Action Plan</span>)</bdi></th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td><span class="math-pill">0 – 4 Points</span></td>
-                  <td><strong>Minimal / None</strong> (طبيعي / طفيف)</td>
-                  <td>لا يتطلب علاجاً دوائياً؛ طمأنة، تنظيم النوم والرياضة، وتصحيح أي نقص في <span class="generic-pill">Vitamin D3</span>.</td>
+                  <td data-label="مجموع نقاط PHQ-9"><span class="math-pill">0 – 4 Points</span></td>
+                  <td data-label="التصنيف السريري ( Severity Grade )"><strong>Minimal / None</strong> (طبيعي / طفيف)</td>
+                  <td data-label="القرار العلاجي والمسار الإكلينيكي بالعيادة المصرية ( Stepped-Care Action Plan )">لا يتطلب علاجاً دوائياً؛ طمأنة، تنظيم النوم والرياضة، وتصحيح أي نقص في <span class="generic-pill">Vitamin D3</span>.</td>
                 </tr>
                 <tr>
-                  <td><span class="math-pill">5 – 9 Points</span></td>
-                  <td><strong>Mild Depression</strong> (اكتئاب خفيف)</td>
-                  <td>دعم نفسي وعلاج معرفي سلوكي (<span class="en-term">Cognitive Behavioral Therapy - CBT</span>) وإعادة التقييم خلال أسبوعين (أو بدء <span class="generic-pill">SSRI</span> إذا كان هناك تاريخ انتكاس سابق).</td>
+                  <td data-label="مجموع نقاط PHQ-9"><span class="math-pill">5 – 9 Points</span></td>
+                  <td data-label="التصنيف السريري ( Severity Grade )"><strong>Mild Depression</strong> (اكتئاب خفيف)</td>
+                  <td data-label="القرار العلاجي والمسار الإكلينيكي بالعيادة المصرية ( Stepped-Care Action Plan )">دعم نفسي وعلاج معرفي سلوكي <bdi dir="ltr">(&#8288;<span class="en-term">Cognitive Behavioral Therapy - CBT</span>&#8288;)</bdi> وإعادة التقييم خلال أسبوعين (أو بدء <span class="generic-pill">SSRI</span> إذا كان هناك تاريخ انتكاس سابق).</td>
                 </tr>
                 <tr>
-                  <td><span class="math-pill">10 – 14 Points</span></td>
-                  <td><strong>Moderate Depression</strong> (اكتئاب متوسط)</td>
-                  <td><strong>بداية التدخل الدوائي المعياري:</strong> تفصيل الخط الأول من الـ <span class="generic-pill">SSRIs</span> (مثل <span class="generic-pill">Escitalopram</span> <span class="trade-pill">Cipralex 10mg OD</span>) ودمجه مع الـ <span class="en-term">CBT</span>.</td>
+                  <td data-label="مجموع نقاط PHQ-9"><span class="math-pill">10 – 14 Points</span></td>
+                  <td data-label="التصنيف السريري ( Severity Grade )"><strong>Moderate Depression</strong> (اكتئاب متوسط)</td>
+                  <td data-label="القرار العلاجي والمسار الإكلينيكي بالعيادة المصرية ( Stepped-Care Action Plan )"><strong>بداية التدخل الدوائي المعياري:</strong> تفصيل الخط الأول من الـ <span class="generic-pill">SSRIs</span> (مثل <span class="generic-pill">Escitalopram</span> <span class="trade-pill">Cipralex 10mg OD</span>) ودمجه مع الـ <span class="en-term">CBT</span>.</td>
                 </tr>
                 <tr>
-                  <td><span class="math-pill">15 – 19 Points</span></td>
-                  <td><strong>Moderately Severe</strong> (متوسط إلى شديد)</td>
-                  <td>علاج دوائي فوري بجرعات علاجية كاملة + متابعة لصيقة كل أسبوعين لرصد التحسن المبكر وأي أفكار انتحارية.</td>
+                  <td data-label="مجموع نقاط PHQ-9"><span class="math-pill">15 – 19 Points</span></td>
+                  <td data-label="التصنيف السريري ( Severity Grade )"><strong>Moderately Severe</strong> (متوسط إلى شديد)</td>
+                  <td data-label="القرار العلاجي والمسار الإكلينيكي بالعيادة المصرية ( Stepped-Care Action Plan )">علاج دوائي فوري بجرعات علاجية كاملة + متابعة لصيقة كل أسبوعين لرصد التحسن المبكر وأي أفكار انتحارية.</td>
                 </tr>
                 <tr>
-                  <td><span class="math-pill">20 – 27 Points</span></td>
-                  <td><strong>Severe Depression</strong> (اكتئاب جسيم شديد)</td>
-                  <td>استنفار أقصى: علاج دوائي مكثف (<span class="generic-pill">SSRI / SNRI / Mirtazapine</span>) + استجواب فوري بـ <span class="en-term">C-SSRS</span>، وحجز بالمستشفى أو <span class="en-term">ECT</span> إذا وُجد خطر انتحار أو رفض للطعام.</td>
+                  <td data-label="مجموع نقاط PHQ-9"><span class="math-pill">20 – 27 Points</span></td>
+                  <td data-label="التصنيف السريري ( Severity Grade )"><strong>Severe Depression</strong> (اكتئاب جسيم شديد)</td>
+                  <td data-label="القرار العلاجي والمسار الإكلينيكي بالعيادة المصرية ( Stepped-Care Action Plan )">استنفار أقصى: علاج دوائي مكثف (<span class="generic-pill">SSRI / SNRI / Mirtazapine</span>) + استجواب فوري بـ <span class="en-term">C-SSRS</span>، وحجز بالمستشفى أو <span class="en-term">ECT</span> إذا وُجد خطر انتحار أو رفض للطعام.</td>
                 </tr>
               </tbody>
             </table>
           </div>
 
           <div class="alert-box alert-warning">
-            <strong>⚠️ قاعدة فحص السؤال التاسع المنفرد (<span class="en-term">The PHQ-9 Question #9 Rule</span>):</strong>
+            <strong>⚠️ قاعدة فحص السؤال التاسع المنفرد <bdi dir="ltr" class="paren-unit">(<span class="en-term">The PHQ-9 Question #9 Rule</span>)</bdi>:</strong>
             حتى لو كان المجموع الكلي للـ <span class="en-term">PHQ-9</span> منخفضاً أو متوسطاً (مثلاً <span class="math-pill">11/27</span>)، يُحظر صرف المريض دون النظر بعينك إلى <strong>السؤال رقم 9</strong> («أفكار بأنك ستكون أفضل حالاً لو مت أو بإيذاء نفسك»). أي درجة <span class="math-pill">&ge; 1</span> في السؤال التاسع تفرض تفعيل استجواب <span class="en-term">C-SSRS</span> الكامل فوراً!
           </div>
 
-          <h3 class="section-h3">2. مصفوفة التصفية المعملية قبل كتابة الروشتة (<span class="en-term">Mandatory Pre-Prescribing Lab Screening Matrix</span>)</h3>
+          <h3 class="section-h3">2. مصفوفة التصفية المعملية قبل كتابة الروشتة <bdi dir="ltr">(&#8288;<span class="en-term">Mandatory Pre-Prescribing Lab Screening Matrix</span>&#8288;)</bdi></h3>
           <div class="table-wrap">
             <table class="clinical-table">
               <thead>
                 <tr>
-                  <th>الاختبار المعملي (<span class="en-term">Lab Test</span>)</th>
-                  <th>العتبة الرقمية الحاكمة (<span class="en-term">Critical Cutoff</span>)</th>
-                  <th>الدلالة الباثوفسيولوجية الخلوية (<span class="en-term">Pathophysiological Significance</span>)</th>
-                  <th>القرار السريري الفوري (<span class="en-term">Clinical Action</span>)</th>
+                  <th>الاختبار المعملي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Lab Test</span>)</bdi></th>
+                  <th>العتبة الرقمية الحاكمة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Critical Cutoff</span>)</bdi></th>
+                  <th>الدلالة الباثوفسيولوجية الخلوية <bdi dir="ltr">(&#8288;<span class="en-term">Pathophysiological Significance</span>&#8288;)</bdi></th>
+                  <th>القرار السريري الفوري <bdi dir="ltr" class="paren-unit">(<span class="en-term">Clinical Action</span>)</bdi></th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>TSH &amp; Free T4</strong></td>
-                  <td><span class="math-pill">TSH &gt; 10 mIU/L</span> مع هبوط <span class="math-pill">Free T4</span></td>
-                  <td>هبوط معدل الأيض الدماغي ونشاط المونوامين المركزي (<span class="en-term">Hypothyroid Pseudodepression</span>).</td>
-                  <td>بدء تعويض <span class="generic-pill">Levothyroxine</span> (<span class="trade-pill">Euthyrox</span>) أولاً وإعادة تقييم المزاج بعد ضبط الغدة.</td>
+                  <td data-label="الاختبار المعملي ( Lab Test )"><strong>TSH &amp; Free T4</strong></td>
+                  <td data-label="العتبة الرقمية الحاكمة ( Critical Cutoff )"><span class="math-pill">TSH &gt; 10 mIU/L</span> مع هبوط <span class="math-pill">Free T4</span></td>
+                  <td data-label="الدلالة الباثوفسيولوجية الخلوية (⁠ Pathophysiological Significance ⁠)">هبوط معدل الأيض الدماغي ونشاط المونوامين المركزي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hypothyroid Pseudodepression</span>)</bdi>.</td>
+                  <td data-label="القرار السريري الفوري ( Clinical Action )">بدء تعويض <span class="generic-pill">Levothyroxine</span> (<span class="trade-pill">Euthyrox</span>) أولاً وإعادة تقييم المزاج بعد ضبط الغدة.</td>
                 </tr>
                 <tr>
-                  <td><strong>25-OH Vitamin D3</strong></td>
-                  <td><span class="math-pill">25(OH)D &lt; 20 ng/mL</span> (شائع جداً بمصر)</td>
-                  <td>فيتامين د يحفز إنزيم <span class="en-term">Tryptophan Hydroxylase-2</span> المسئول عن تصنيع السيروتونين بالمخ.</td>
-                  <td>كورس تحميل <span class="generic-pill">Cholecalciferol</span> (<span class="trade-pill">Vidrop / Ossofortin 50,000 IU Weekly &times; 8 Wks</span>).</td>
+                  <td data-label="الاختبار المعملي ( Lab Test )"><strong>25-OH Vitamin D3</strong></td>
+                  <td data-label="العتبة الرقمية الحاكمة ( Critical Cutoff )"><span class="math-pill">25(OH)D &lt; 20 ng/mL</span> (شائع جداً بمصر)</td>
+                  <td data-label="الدلالة الباثوفسيولوجية الخلوية (⁠ Pathophysiological Significance ⁠)">فيتامين د يحفز إنزيم <span class="en-term">Tryptophan Hydroxylase-2</span> المسئول عن تصنيع السيروتونين بالمخ.</td>
+                  <td data-label="القرار السريري الفوري ( Clinical Action )">كورس تحميل <span class="generic-pill">Cholecalciferol</span> (<span class="trade-pill">Vidrop / Ossofortin 50,000 IU Weekly &times; 8 Wks</span>).</td>
                 </tr>
                 <tr>
-                  <td><strong>CBC &amp; Serum Vit B12</strong></td>
-                  <td><span class="math-pill">MCV &gt; 100 fL</span> + <span class="math-pill">Vit B12 &lt; 200 pg/mL</span></td>
-                  <td>تلف غلاف المايلين العصبي ونقص مجموعة الميثيل اللازمة لتصنيع النواقل العصبية.</td>
-                  <td>حقن <span class="generic-pill">Methylcobalamin</span> (<span class="trade-pill">Methycobal 500 mcg IM</span> يوم بعد يوم لمدة أسبوعين ثم أسبوعياً).</td>
+                  <td data-label="الاختبار المعملي ( Lab Test )"><strong>CBC &amp; Serum Vit B12</strong></td>
+                  <td data-label="العتبة الرقمية الحاكمة ( Critical Cutoff )"><span class="math-pill">MCV &gt; 100 fL</span> + <span class="math-pill">Vit B12 &lt; 200 pg/mL</span></td>
+                  <td data-label="الدلالة الباثوفسيولوجية الخلوية (⁠ Pathophysiological Significance ⁠)">تلف غلاف المايلين العصبي ونقص مجموعة الميثيل اللازمة لتصنيع النواقل العصبية.</td>
+                  <td data-label="القرار السريري الفوري ( Clinical Action )">حقن <span class="generic-pill">Methylcobalamin</span> (<span class="trade-pill">Methycobal 500 mcg IM</span> يوم بعد يوم لمدة أسبوعين ثم أسبوعياً).</td>
                 </tr>
                 <tr>
-                  <td><strong>Baseline 12-Lead ECG + Renal/Hepatic Panel</strong></td>
-                  <td><span class="math-pill">QTc &gt; 450 ms (M) / &gt; 470 ms (F)</span> أو ارتفاع <span class="math-pill">ALT / Creatinine</span></td>
-                  <td>تراكم الأدوية السام في القصور الكبدي/الكلوي وخطر تفجير <span class="en-term">Torsades de Pointes</span> مع الأدوية المطيلة للـ <span class="en-term">QTc</span>.</td>
-                  <td>تجنب الـ <span class="generic-pill">TCAs</span> والجرعات العالية من <span class="generic-pill">Citalopram</span>، وخفض الجرعة للنصف في القصور الكبدي/الكلوي.</td>
+                  <td data-label="الاختبار المعملي ( Lab Test )"><strong>Baseline 12-Lead ECG + Renal/Hepatic Panel</strong></td>
+                  <td data-label="العتبة الرقمية الحاكمة ( Critical Cutoff )"><span class="math-pill">QTc &gt; 450 ms (M) / &gt; 470 ms (F)</span> أو ارتفاع <span class="math-pill">ALT / Creatinine</span></td>
+                  <td data-label="الدلالة الباثوفسيولوجية الخلوية (⁠ Pathophysiological Significance ⁠)">تراكم الأدوية السام في القصور الكبدي/الكلوي وخطر تفجير <span class="en-term">Torsades de Pointes</span> مع الأدوية المطيلة للـ <span class="en-term">QTc</span>.</td>
+                  <td data-label="القرار السريري الفوري ( Clinical Action )">تجنب الـ <span class="generic-pill">TCAs</span> والجرعات العالية من <span class="generic-pill">Citalopram</span>، وخفض الجرعة للنصف في القصور الكبدي/الكلوي.</td>
                 </tr>
               </tbody>
             </table>
@@ -1932,64 +1957,64 @@
           <div class="micro-header-left">
             <input type="checkbox" class="micro-complete-cb" data-id="4" onclick="toggleComplete(4, event)" title="حدد كمكتمل" />
             <span class="micro-num-badge">Micro-Section 4 • Subsection B</span>
-            <h2 class="micro-title">الأنماط الظاهرية (<span class="en-term">Melancholic vs Atypical Subtypes</span>) وحوكمة طوارئ الكاتاتونيا (<span class="en-term">Catatonia Emergency &amp; Lorazepam Challenge</span>)</h2>
+            <h2 class="micro-title">الأنماط الظاهرية <bdi dir="ltr">(&#8288;<span class="en-term">Melancholic vs Atypical Subtypes</span>&#8288;)</bdi> وحوكمة طوارئ الكاتاتونيا <bdi dir="ltr">(&#8288;<span class="en-term">Catatonia Emergency &amp; Lorazepam Challenge</span>&#8288;)</bdi></h2>
           </div>
           <span class="util-btn">▼ عرض / طي</span>
         </div>
         <div class="micro-body">
-          <h3 class="section-h3">1. المقارنة السريرية والدوائية الحاسمة بين الاكتئاب السوداوي وغير النمطي (<span class="en-term">Melancholic vs Atypical MDD</span>)</h3>
+          <h3 class="section-h3">1. المقارنة السريرية والدوائية الحاسمة بين الاكتئاب السوداوي وغير النمطي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Melancholic vs Atypical MDD</span>)</bdi></h3>
           <div class="table-wrap">
             <table class="clinical-table">
               <thead>
                 <tr>
-                  <th>المعيار الإكلينيكي (<span class="en-term">Clinical Feature</span>)</th>
-                  <th>الاكتئاب السوداوي (<span class="en-term">Melancholic Features Subtype</span>)</th>
-                  <th>الاكتئاب غير النمطي (<span class="en-term">Atypical Features Subtype</span>)</th>
-                  <th>التوجيه الدوائي الانتقائي في السوق المصري (<span class="en-term">Targeted Pharmacotherapy</span>)</th>
+                  <th>المعيار الإكلينيكي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Clinical Feature</span>)</bdi></th>
+                  <th>الاكتئاب السوداوي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Melancholic Features Subtype</span>)</bdi></th>
+                  <th>الاكتئاب غير النمطي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Atypical Features Subtype</span>)</bdi></th>
+                  <th>التوجيه الدوائي الانتقائي في السوق المصري <bdi dir="ltr" class="paren-unit">(<span class="en-term">Targeted Pharmacotherapy</span>)</bdi></th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>تفاعل المزاج للأحداث السارة (<span class="en-term">Mood Reactivity</span>)</strong></td>
-                  <td><strong>مفقود تماماً (<span class="en-term">Absent Reactivity</span>):</strong> لا يتحسن المزاج إطلاقاً حتى مع أجمل الأخبار السعيدة.</td>
-                  <td><strong>محفوظ (<span class="en-term">Preserved Reactivity</span>):</strong> يتحسن المزاج ويبتسم المريض مؤقتاً عند سماع خبر سار أو مجاملة.</td>
-                  <td>السوداوي يستجيب بقوة للـ <span class="generic-pill">Mirtazapine</span> (<span class="trade-pill">Remeron</span>) أو الـ <span class="generic-pill">SNRIs</span> (<span class="trade-pill">Cymbalta / Efexor XR</span>).</td>
+                  <td data-label="المعيار الإكلينيكي ( Clinical Feature )"><strong>تفاعل المزاج للأحداث السارة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Mood Reactivity</span>)</bdi></strong></td>
+                  <td data-label="الاكتئاب السوداوي ( Melancholic Features Subtype )"><strong>مفقود تماماً <bdi dir="ltr" class="paren-unit">(<span class="en-term">Absent Reactivity</span>)</bdi>:</strong> لا يتحسن المزاج إطلاقاً حتى مع أجمل الأخبار السعيدة.</td>
+                  <td data-label="الاكتئاب غير النمطي ( Atypical Features Subtype )"><strong>محفوظ <bdi dir="ltr" class="paren-unit">(<span class="en-term">Preserved Reactivity</span>)</bdi>:</strong> يتحسن المزاج ويبتسم المريض مؤقتاً عند سماع خبر سار أو مجاملة.</td>
+                  <td data-label="التوجيه الدوائي الانتقائي في السوق المصري ( Targeted Pharmacotherapy )">السوداوي يستجيب بقوة للـ <span class="generic-pill">Mirtazapine</span> (<span class="trade-pill">Remeron</span>) أو الـ <span class="generic-pill">SNRIs</span> (<span class="trade-pill">Cymbalta / Efexor XR</span>).</td>
                 </tr>
                 <tr>
-                  <td><strong>نمط اضطراب النوم (<span class="en-term">Sleep Architecture</span>)</strong></td>
-                  <td><strong>أرق الفجر الباكر (<span class="en-term">Early Morning Awakening / Terminal Insomnia</span>):</strong> يستيقظ قبل موعده بـ <span class="math-pill">&ge; 2 Hours</span> ولا يستطيع العودة للنوم، ويكون الاكتئاب في أشد حالاته صباحاً (<span class="en-term">Diurnal Variation: Worse in AM</span>).</td>
-                  <td><strong>فرط النوم المرضي (<span class="en-term">Hypersomnia</span>):</strong> ينام <span class="math-pill">&ge; 10–12 Hours/day</span> أو يأخذ قيلولات طويلة مع بقاء الخمول.</td>
-                  <td>في السوداوي نعطي <span class="generic-pill">Mirtazapine 15–30mg HS</span> ليلاً لإصلاح أرق الفجر؛ وفي غير النمطي نعطي دواءً منشطاً صباحاً مثل <span class="generic-pill">Fluoxetine</span> (<span class="trade-pill">Philozac 20mg AM</span>) أو <span class="generic-pill">Bupropion</span> (<span class="trade-pill">Wellbutrin XL 150mg AM</span>).</td>
+                  <td data-label="المعيار الإكلينيكي ( Clinical Feature )"><strong>نمط اضطراب النوم <bdi dir="ltr" class="paren-unit">(<span class="en-term">Sleep Architecture</span>)</bdi></strong></td>
+                  <td data-label="الاكتئاب السوداوي ( Melancholic Features Subtype )"><strong>أرق الفجر الباكر <bdi dir="ltr">(&#8288;<span class="en-term">Early Morning Awakening / Terminal Insomnia</span>&#8288;)</bdi>:</strong> يستيقظ قبل موعده بـ <span class="math-pill">&ge; 2 Hours</span> ولا يستطيع العودة للنوم، ويكون الاكتئاب في أشد حالاته صباحاً <bdi dir="ltr">(&#8288;<span class="en-term">Diurnal Variation: Worse in AM</span>&#8288;)</bdi>.</td>
+                  <td data-label="الاكتئاب غير النمطي ( Atypical Features Subtype )"><strong>فرط النوم المرضي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hypersomnia</span>)</bdi>:</strong> ينام <span class="math-pill">&ge; 10–12 Hours/day</span> أو يأخذ قيلولات طويلة مع بقاء الخمول.</td>
+                  <td data-label="التوجيه الدوائي الانتقائي في السوق المصري ( Targeted Pharmacotherapy )">في السوداوي نعطي <span class="generic-pill">Mirtazapine 15–30mg HS</span> ليلاً لإصلاح أرق الفجر؛ وفي غير النمطي نعطي دواءً منشطاً صباحاً مثل <span class="generic-pill">Fluoxetine</span> (<span class="trade-pill">Philozac 20mg AM</span>) أو <span class="generic-pill">Bupropion</span> (<span class="trade-pill">Wellbutrin XL 150mg AM</span>).</td>
                 </tr>
                 <tr>
-                  <td><strong>الشهية والوزن (<span class="en-term">Appetite &amp; Weight</span>)</strong></td>
-                  <td>فقدان شهية شديد (<span class="en-term">Marked Anorexia</span>) وهبوط حاد بالوزن.</td>
-                  <td>نهم شديد للنشويات والحلويات (<span class="en-term">Carbohydrate Craving / Hyperphagia</span>) وزيادة بالوزن.</td>
-                  <td>يُحظر إعطاء <span class="generic-pill">Mirtazapine</span> أو <span class="generic-pill">Paroxetine</span> في الاكتئاب غير النمطي حتى لا نفاقم السمنة!</td>
+                  <td data-label="المعيار الإكلينيكي ( Clinical Feature )"><strong>الشهية والوزن <bdi dir="ltr" class="paren-unit">(<span class="en-term">Appetite &amp; Weight</span>)</bdi></strong></td>
+                  <td data-label="الاكتئاب السوداوي ( Melancholic Features Subtype )">فقدان شهية شديد <bdi dir="ltr" class="paren-unit">(<span class="en-term">Marked Anorexia</span>)</bdi> وهبوط حاد بالوزن.</td>
+                  <td data-label="الاكتئاب غير النمطي ( Atypical Features Subtype )">نهم شديد للنشويات والحلويات <bdi dir="ltr">(&#8288;<span class="en-term">Carbohydrate Craving / Hyperphagia</span>&#8288;)</bdi> وزيادة بالوزن.</td>
+                  <td data-label="التوجيه الدوائي الانتقائي في السوق المصري ( Targeted Pharmacotherapy )">يُحظر إعطاء <span class="generic-pill">Mirtazapine</span> أو <span class="generic-pill">Paroxetine</span> في الاكتئاب غير النمطي حتى لا نفاقم السمنة!</td>
                 </tr>
                 <tr>
-                  <td><strong>العلامة الجسدية المميزة (<span class="en-term">Signature Motor Sign</span>)</strong></td>
-                  <td>بطء حركي شديد (<span class="en-term">Marked Psychomotor Retardation</span>) أو هياج مع ذنب ضلالي (<span class="en-term">Excessive Guilt</span>).</td>
-                  <td><strong>ثقل الأطراف الرصاصي (<span class="en-term">Leaden Paralysis</span>):</strong> شعور بأن الذراعين والساقين ثقيلة كالرصاص + حساسية مفرطة للرفض (<span class="en-term">Interpersonal Rejection Sensitivity</span>).</td>
-                  <td>طمأنة المريض أن <span class="en-term">Leaden Paralysis</span> عرض بيولوجي عصبي وليس شللاً عضوياً أو تمارضاً.</td>
+                  <td data-label="المعيار الإكلينيكي ( Clinical Feature )"><strong>العلامة الجسدية المميزة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Signature Motor Sign</span>)</bdi></strong></td>
+                  <td data-label="الاكتئاب السوداوي ( Melancholic Features Subtype )">بطء حركي شديد <bdi dir="ltr">(&#8288;<span class="en-term">Marked Psychomotor Retardation</span>&#8288;)</bdi> أو هياج مع ذنب ضلالي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Excessive Guilt</span>)</bdi>.</td>
+                  <td data-label="الاكتئاب غير النمطي ( Atypical Features Subtype )"><strong>ثقل الأطراف الرصاصي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Leaden Paralysis</span>)</bdi>:</strong> شعور بأن الذراعين والساقين ثقيلة كالرصاص + حساسية مفرطة للرفض <bdi dir="ltr">(&#8288;<span class="en-term">Interpersonal Rejection Sensitivity</span>&#8288;)</bdi>.</td>
+                  <td data-label="التوجيه الدوائي الانتقائي في السوق المصري ( Targeted Pharmacotherapy )">طمأنة المريض أن <span class="en-term">Leaden Paralysis</span> عرض بيولوجي عصبي وليس شللاً عضوياً أو تمارضاً.</td>
                 </tr>
               </tbody>
             </table>
           </div>
 
-          <h3 class="section-h3">2. حوكمة طوارئ الذهول التخشبي الاكتئابي (<span class="en-term">Catatonia Emergency Metrics &amp; Bush-Francis Scale</span>)</h3>
-          <p>الكاتاتونيا (<span class="en-term">Catatonia</span>) متلازمة حركية عصبية قاتلة تنجم عن نقص حاد في نشاط مستقبلات <span class="en-term">GABA-A</span> وشلل مسارات الدوبامين، وتُشخص برصد <span class="math-pill">&ge; 3 علامات</span> على مقياس (<span class="en-term">Bush-Francis Catatonia Rating Scale - BFCRS</span>):</p>
+          <h3 class="section-h3">2. حوكمة طوارئ الذهول التخشبي الاكتئابي <bdi dir="ltr">(&#8288;<span class="en-term">Catatonia Emergency Metrics &amp; Bush-Francis Scale</span>&#8288;)</bdi></h3>
+          <p>الكاتاتونيا <bdi dir="ltr" class="paren-unit">(<span class="en-term">Catatonia</span>)</bdi> متلازمة حركية عصبية قاتلة تنجم عن نقص حاد في نشاط مستقبلات <span class="en-term">GABA-A</span> وشلل مسارات الدوبامين، وتُشخص برصد <span class="math-pill">&ge; 3 علامات</span> على مقياس <bdi dir="ltr">(&#8288;<span class="en-term">Bush-Francis Catatonia Rating Scale - BFCRS</span>&#8288;)</bdi>:</p>
           <ul class="clinical-list">
-            <li><strong>الذهول والصمت المطبق (<span class="en-term">Stupor &amp; Mutism</span>):</strong> انعدام الحركة الإرادية والكلام تماماً رغم أن العينين مفتوحتان وتتعقبان الأشخاص بوعي (<span class="en-term">Intact Ocular Tracking</span> — وهو ما يميزها عن الغيبوبة العضوية!).</li>
-            <li><strong>المرونة الشمعية والجمود الوضعي (<span class="en-term">Waxy Flexibility &amp; Posturing</span>):</strong> عند رفع ذراع المريض تشعر بمقاومة شمعية خفيفة ثم تظل الذراع معلقة في الهواء في نفس الوضع غير المريح لفترات طويلة.</li>
-            <li><strong>السلبية الحركية والامتناع المطلق عن البلع (<span class="en-term">Negativism &amp; Total Refusal of Oral Intake</span>):</strong> مقاومة لاإرادية لأي تحريك خارجي مع امتناع تام عن شرب الماء أو الطعام، مما يهدد المريض بـ الجفاف الحاد (<span class="en-term">Dehydration &amp; Pre-Renal AKI</span>)، تحلل العضلات (<span class="en-term">Rhabdomyolysis</span>)، والجلطة الرئوية المميتة (<span class="en-term">Fatal DVT / Pulmonary Embolism</span>).</li>
+            <li><strong>الذهول والصمت المطبق <bdi dir="ltr" class="paren-unit">(<span class="en-term">Stupor &amp; Mutism</span>)</bdi>:</strong> انعدام الحركة الإرادية والكلام تماماً رغم أن العينين مفتوحتان وتتعقبان الأشخاص بوعي <bdi dir="ltr">(&#8288;<span class="en-term">Intact Ocular Tracking</span> — وهو ما يميزها عن الغيبوبة العضوية!).</li>
+            <li><strong>المرونة الشمعية والجمود الوضعي (<span class="en-term">Waxy Flexibility &amp; Posturing</span>&#8288;)</bdi>:</strong> عند رفع ذراع المريض تشعر بمقاومة شمعية خفيفة ثم تظل الذراع معلقة في الهواء في نفس الوضع غير المريح لفترات طويلة.</li>
+            <li><strong>السلبية الحركية والامتناع المطلق عن البلع <bdi dir="ltr">(&#8288;<span class="en-term">Negativism &amp; Total Refusal of Oral Intake</span>&#8288;)</bdi>:</strong> مقاومة لاإرادية لأي تحريك خارجي مع امتناع تام عن شرب الماء أو الطعام، مما يهدد المريض بـ الجفاف الحاد <bdi dir="ltr" class="paren-unit">(<span class="en-term">Dehydration &amp; Pre-Renal AKI</span>)</bdi>، تحلل العضلات <bdi dir="ltr" class="paren-unit">(<span class="en-term">Rhabdomyolysis</span>)</bdi>، والجلطة الرئوية المميتة <bdi dir="ltr">(&#8288;<span class="en-term">Fatal DVT / Pulmonary Embolism</span>&#8288;)</bdi>.</li>
           </ul>
 
           <div class="alert-box alert-success">
-            <strong>💉 بروتوكول الإنقاذ الفوري للكاتاتونيا بالاستقبال (<span class="en-term">The IV Lorazepam Challenge &amp; Thromboprophylaxis Protocol</span>):</strong><br>
-            1. <strong>اختبار التحدي باللورازيبام (<span class="en-term">IV Lorazepam Challenge Test</span>):</strong> احقن <span class="generic-pill">Lorazepam</span> (<span class="trade-pill">Ativan 1–2 mg IV Slow</span> أو عضلياً/تحت اللسان إذا تعذر الوريد). في مريض الكاتاتونيا الحقيقي ينفك التخشب الصامت ويتحدث المريض خلال <span class="math-pill">10–30 دقيقة</span>! ثم استمر على <span class="math-pill">Lorazepam 1–2 mg TDS</span>.<br>
-            2. <strong>حماية الكلى والأوردة (<span class="en-term">Hydraulic &amp; DVT Shield</span>):</strong> محاليل وريدية متوازنة (<span class="generic-pill">Ringer's Lactate / Normal Saline</span>) + حقن <span class="generic-pill">Enoxaparin</span> (<span class="trade-pill">Clexane 40 mg SC OD</span>) طوال فترة عدم الحركة.<br>
-            3. <strong>الخط النهائي الحاسم (<span class="en-term">Emergent ECT Window</span>):</strong> إذا لم يستجب المريض للـ <span class="generic-pill">Lorazepam</span> خلال <span class="math-pill">24–48 ساعة</span> أو ظهرت علامات <span class="en-term">Malignant Catatonia</span> (حمى واضطراب ضغط ونبض) ➔ نقل فوري للعناية وإجراء جلسات تنظيم إيقاع المخ الكهربائي (<span class="en-term">Emergent Bilateral ECT</span>)!
+            <strong>💉 بروتوكول الإنقاذ الفوري للكاتاتونيا بالاستقبال <bdi dir="ltr">(&#8288;<span class="en-term">The IV Lorazepam Challenge &amp; Thromboprophylaxis Protocol</span>&#8288;)</bdi>:</strong><br>
+            1. <strong>اختبار التحدي باللورازيبام <bdi dir="ltr" class="paren-unit">(<span class="en-term">IV Lorazepam Challenge Test</span>)</bdi>:</strong> احقن <span class="generic-pill">Lorazepam</span> (<span class="trade-pill">Ativan 1–2 mg IV Slow</span> أو عضلياً/تحت اللسان إذا تعذر الوريد). في مريض الكاتاتونيا الحقيقي ينفك التخشب الصامت ويتحدث المريض خلال <span class="math-pill">10–30 دقيقة</span>! ثم استمر على <span class="math-pill">Lorazepam 1–2 mg TDS</span>.<br>
+            2. <strong>حماية الكلى والأوردة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hydraulic &amp; DVT Shield</span>)</bdi>:</strong> محاليل وريدية متوازنة (<span class="generic-pill">Ringer's Lactate / Normal Saline</span>) + حقن <span class="generic-pill">Enoxaparin</span> (<span class="trade-pill">Clexane 40 mg SC OD</span>) طوال فترة عدم الحركة.<br>
+            3. <strong>الخط النهائي الحاسم <bdi dir="ltr" class="paren-unit">(<span class="en-term">Emergent ECT Window</span>)</bdi>:</strong> إذا لم يستجب المريض للـ <span class="generic-pill">Lorazepam</span> خلال <span class="math-pill">24–48 ساعة</span> أو ظهرت علامات <span class="en-term">Malignant Catatonia</span> (حمى واضطراب ضغط ونبض) ➔ نقل فوري للعناية وإجراء جلسات تنظيم إيقاع المخ الكهربائي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Emergent Bilateral ECT</span>)</bdi>!
           </div>
         </div>
       </article>
@@ -2002,25 +2027,25 @@
           <div class="micro-header-left">
             <input type="checkbox" class="micro-complete-cb" data-id="5" onclick="toggleComplete(5, event)" title="حدد كمكتمل" />
             <span class="micro-num-badge">Micro-Section 5 • Subsection C</span>
-            <h2 class="micro-title">الفلسفة الصيدلانية لمضادات الاكتئاب بالسوق المصري، سمية القلب للـ <span class="en-term">TCAs</span>، وكابوس المتلازمة السيروتونينية (<span class="en-term">Lethal Serotonin Syndrome</span>)</h2>
+            <h2 class="micro-title">الفلسفة الصيدلانية لمضادات الاكتئاب بالسوق المصري، سمية القلب للـ <span class="en-term">TCAs</span>، وكابوس المتلازمة السيروتونينية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Lethal Serotonin Syndrome</span>)</bdi></h2>
           </div>
           <span class="util-btn">▼ عرض / طي</span>
         </div>
         <div class="micro-body">
-          <h3 class="section-h3">1. الهندسة الصيدلانية لعائلات مضادات الاكتئاب في السوق المصري (<span class="en-term">Synaptic Receptor Stewardship</span>)</h3>
+          <h3 class="section-h3">1. الهندسة الصيدلانية لعائلات مضادات الاكتئاب في السوق المصري <bdi dir="ltr" class="paren-unit">(<span class="en-term">Synaptic Receptor Stewardship</span>)</bdi></h3>
           <ul class="clinical-list">
-            <li><strong>مثبطات استرداد السيروتونين الانتقائية (<span class="en-term">SSRIs — Selective Serotonin Reuptake Inhibitors</span>):</strong> تغلق ناقل (<span class="en-term">SERT</span>) انتقائياً؛ تشمل <span class="generic-pill">Escitalopram</span> (<span class="brand-crown">👑 Cipralex 10/20mg</span> — أنقى جزئ وأقل تداخلات دوائية)، <span class="generic-pill">Sertraline</span> (<span class="brand-crown">👑 Lustral / Moodapex 50mg</span> — الخيار رقم 1 لمرضى القلب وكبار السن والحوامل/المرضعات)، <span class="generic-pill">Fluoxetine</span> (<span class="trade-pill">Philozac / Prozac 20mg</span> — أطول عمر نصف ومنشط صباحي)، و<span class="generic-pill">Paroxetine</span> (<span class="trade-pill">Seroxat CR 12.5/25mg</span> — قوي في القلق والهلع لكنه يسبب زيادة وزن وأعراض انسحاب).</li>
-            <li><strong>مثبطات استرداد السيروتونين والنورأدرينالين (<span class="en-term">SNRIs — Serotonin-Norepinephrine Reuptake Inhibitors</span>):</strong> تغلق (<span class="en-term">SERT + NET</span>) معاً؛ تشمل <span class="generic-pill">Duloxetine</span> (<span class="brand-crown">👑 Cymbalta / Cymbatex 30/60mg</span> — الخيار الأول للاكتئاب المصحوب بآلام الأعصاب الطرفية أو آلام أسفل الظهر المزمنة) و<span class="generic-pill">Venlafaxine XR</span> (<span class="brand-crown">👑 Efexor XR 75/150mg</span> — يتطلب مراقبة ضغط الدم لأن الجرعات العالية ترفع الضغط الشرياني).</li>
-            <li><strong>مضادات الاكتئاب غير النمطية ومعدلات السيروتونين (<span class="en-term">Atypical Antidepressants &amp; Multimodal Agents</span>):</strong>
+            <li><strong>مثبطات استرداد السيروتونين الانتقائية <bdi dir="ltr">(&#8288;<span class="en-term">SSRIs — Selective Serotonin Reuptake Inhibitors</span>&#8288;)</bdi>:</strong> تغلق ناقل <bdi dir="ltr" class="paren-unit">(<span class="en-term">SERT</span>)</bdi> انتقائياً؛ تشمل <span class="generic-pill">Escitalopram</span> (<span class="brand-crown">👑 Cipralex 10/20mg</span> — أنقى جزئ وأقل تداخلات دوائية)، <span class="generic-pill">Sertraline</span> (<span class="brand-crown">👑 Lustral / Moodapex 50mg</span> — الخيار رقم 1 لمرضى القلب وكبار السن والحوامل/المرضعات)، <span class="generic-pill">Fluoxetine</span> (<span class="trade-pill">Philozac / Prozac 20mg</span> — أطول عمر نصف ومنشط صباحي)، و<span class="generic-pill">Paroxetine</span> (<span class="trade-pill">Seroxat CR 12.5/25mg</span> — قوي في القلق والهلع لكنه يسبب زيادة وزن وأعراض انسحاب).</li>
+            <li><strong>مثبطات استرداد السيروتونين والنورأدرينالين <bdi dir="ltr">(&#8288;<span class="en-term">SNRIs — Serotonin-Norepinephrine Reuptake Inhibitors</span>&#8288;)</bdi>:</strong> تغلق <bdi dir="ltr" class="paren-unit">(<span class="en-term">SERT + NET</span>)</bdi> معاً؛ تشمل <span class="generic-pill">Duloxetine</span> (<span class="brand-crown">👑 Cymbalta / Cymbatex 30/60mg</span> — الخيار الأول للاكتئاب المصحوب بآلام الأعصاب الطرفية أو آلام أسفل الظهر المزمنة) و<span class="generic-pill">Venlafaxine XR</span> (<span class="brand-crown">👑 Efexor XR 75/150mg</span> — يتطلب مراقبة ضغط الدم لأن الجرعات العالية ترفع الضغط الشرياني).</li>
+            <li><strong>مضادات الاكتئاب غير النمطية ومعدلات السيروتونين <bdi dir="ltr">(&#8288;<span class="en-term">Atypical Antidepressants &amp; Multimodal Agents</span>&#8288;)</bdi>:</strong>
               <ul class="clinical-list" style="margin-top:0.35rem;">
-                <li><span class="generic-pill">Bupropion XL</span> (<span class="brand-crown">👑 Wellbutrin XL 150/300mg</span>): مثبط استرداد النورأدرينالين والدوبامين (<span class="en-term">NDRI</span>)؛ مثالي للاكتئاب المصحوب بخمول شديد أو ضعف جنسي مستحث بالـ <span class="generic-pill">SSRIs</span> (<span class="en-term">SSRI-Induced Sexual Dysfunction</span>)؛ <strong>محظور تماماً في مرضى الصرع (<span class="en-term">Seizure Disorder</span>) أو فقدان الشهية العصبي لأنه يخفض عتبة التشنجات!</strong></li>
-                <li><span class="generic-pill">Mirtazapine</span> (<span class="brand-crown">👑 Remeron / Mirzagen 15/30mg</span>): حاصر لمستقبلات (<span class="en-term">Presynaptic Alpha-2 &amp; 5-HT2/5-HT3 + H1</span>)؛ يعالج الأرق الحاد وفقدان الشهية والغثيان. (ملاحظة حركية هامة: بجرعة <span class="math-pill">7.5–15 mg</span> يكون منوماً أكثر من <span class="math-pill">30–45 mg</span> لأن النورأدرينالين ينشط في الجرعات العالية!).</li>
-                <li><span class="generic-pill">Vortioxetine</span> (<span class="brand-crown">👑 Brintellix 10/20mg</span>): معدل متعدد الوسائط (<span class="en-term">SMS</span>) يحسن التبطؤ المعرفي والذاكرة التنفيذية (<span class="en-term">Cognitive Dysfunction in MDD</span>) بأقل آثار جنسية.</li>
+                <li><span class="generic-pill">Bupropion XL</span> (<span class="brand-crown">👑 Wellbutrin XL 150/300mg</span>): مثبط استرداد النورأدرينالين والدوبامين <bdi dir="ltr" class="paren-unit">(<span class="en-term">NDRI</span>)</bdi>؛ مثالي للاكتئاب المصحوب بخمول شديد أو ضعف جنسي مستحث بالـ <span class="generic-pill">SSRIs</span> <bdi dir="ltr">(&#8288;<span class="en-term">SSRI-Induced Sexual Dysfunction</span>&#8288;)</bdi>؛ <strong>محظور تماماً في مرضى الصرع <bdi dir="ltr" class="paren-unit">(<span class="en-term">Seizure Disorder</span>)</bdi> أو فقدان الشهية العصبي لأنه يخفض عتبة التشنجات!</strong></li>
+                <li><span class="generic-pill">Mirtazapine</span> (<span class="brand-crown">👑 Remeron / Mirzagen 15/30mg</span>): حاصر لمستقبلات <bdi dir="ltr">(&#8288;<span class="en-term">Presynaptic Alpha-2 &amp; 5-HT2/5-HT3 + H1</span>&#8288;)</bdi>؛ يعالج الأرق الحاد وفقدان الشهية والغثيان. (ملاحظة حركية هامة: بجرعة <span class="math-pill">7.5–15 mg</span> يكون منوماً أكثر من <span class="math-pill">30–45 mg</span> لأن النورأدرينالين ينشط في الجرعات العالية!).</li>
+                <li><span class="generic-pill">Vortioxetine</span> (<span class="brand-crown">👑 Brintellix 10/20mg</span>): معدل متعدد الوسائط <bdi dir="ltr" class="paren-unit">(<span class="en-term">SMS</span>)</bdi> يحسن التبطؤ المعرفي والذاكرة التنفيذية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Cognitive Dysfunction in MDD</span>)</bdi> بأقل آثار جنسية.</li>
               </ul>
             </li>
           </ul>
 
-          <h3 class="section-h3">2. شلال التدمير الكهربائي للقلب بسبب الـ <span class="en-term">TCAs</span> (<span class="en-term">The Cardiotoxic Crash Loop of Amitriptyline / Clomipramine</span>)</h3>
+          <h3 class="section-h3">2. شلال التدمير الكهربائي للقلب بسبب الـ <span class="en-term">TCAs</span> <bdi dir="ltr">(&#8288;<span class="en-term">The Cardiotoxic Crash Loop of Amitriptyline / Clomipramine</span>&#8288;)</bdi></h3>
           <div class="table-wrap">
             <table class="clinical-table">
               <thead>
@@ -2033,32 +2058,32 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>قنوات الصوديوم السريعة (<span class="en-term">Fast Voltage-Gated Na+ Channels</span>)</strong></td>
-                  <td>تثبيط مباشر لقنوات الصوديوم في عضلة البطين يشبه أدوية (<span class="en-term">Class IA Antiarrhythmics</span>) ويبطئ الطور الصفر (<span class="en-term">Phase 0 Depolarization</span>).</td>
-                  <td>اتساع مركب الـ QRS (<span class="math-pill">QRS Widening &gt; 100–120 ms</span>) مع موجة <span class="math-pill">Terminal R wave &gt; 3 mm in aVR</span>.</td>
-                  <td>يفجر الرجفان البطيني (<span class="en-term">VT / VF</span>) ونوبات التشنج؛ <strong>الترياق الفوري:</strong> أمبولات بيكربونات الصوديوم (<span class="generic-pill">Sodium Bicarbonate 8.4% 1–2 mEq/kg IV Bolus</span>) حتى يضيق الـ <span class="math-pill">QRS &lt; 100 ms</span>.</td>
+                  <td data-label="القناة أو المستقبل المستهدف بالقلب"><strong>قنوات الصوديوم السريعة <bdi dir="ltr">(&#8288;<span class="en-term">Fast Voltage-Gated Na+ Channels</span>&#8288;)</bdi></strong></td>
+                  <td data-label="الآلية الباثوفسيولوجية السامة للـ TCAs ( Tryptizol / Anafranil )">تثبيط مباشر لقنوات الصوديوم في عضلة البطين يشبه أدوية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Class IA Antiarrhythmics</span>)</bdi> ويبطئ الطور الصفر <bdi dir="ltr" class="paren-unit">(<span class="en-term">Phase 0 Depolarization</span>)</bdi>.</td>
+                  <td data-label="البصمة الكارثية على مونيتور الـ ECG">اتساع مركب الـ QRS (<span class="math-pill">QRS Widening &gt; 100–120 ms</span>) مع موجة <span class="math-pill">Terminal R wave &gt; 3 mm in aVR</span>.</td>
+                  <td data-label="الخطر الإكلينيكي وبروتوكول الإنقاذ الفوري بالطوارئ">يفجر الرجفان البطيني <bdi dir="ltr" class="paren-unit">(<span class="en-term">VT / VF</span>)</bdi> ونوبات التشنج؛ <strong>الترياق الفوري:</strong> أمبولات بيكربونات الصوديوم (<span class="generic-pill">Sodium Bicarbonate 8.4% 1–2 mEq/kg IV Bolus</span>) حتى يضيق الـ <span class="math-pill">QRS &lt; 100 ms</span>.</td>
                 </tr>
                 <tr>
-                  <td><strong>قنوات البوتاسيوم (<span class="en-term">Delayed Rectifier K+ Channels - IKr</span>)</strong></td>
-                  <td>تأخير مرحلة إعادة استقطاب البطين (<span class="en-term">Delayed Phase 3 Repolarization</span>).</td>
-                  <td>تطاول فترة الـ QTc (<span class="math-pill">QTc Prolongation &gt; 500 ms</span>).</td>
-                  <td>يفجر تسرع البطين متعدد الأشكال (<span class="en-term">Torsades de Pointes</span>)؛ <strong>الترياق الفوري:</strong> <span class="generic-pill">Magnesium Sulfate 2 g IV over 10 min</span>.</td>
+                  <td data-label="القناة أو المستقبل المستهدف بالقلب"><strong>قنوات البوتاسيوم <bdi dir="ltr">(&#8288;<span class="en-term">Delayed Rectifier K+ Channels - IKr</span>&#8288;)</bdi></strong></td>
+                  <td data-label="الآلية الباثوفسيولوجية السامة للـ TCAs ( Tryptizol / Anafranil )">تأخير مرحلة إعادة استقطاب البطين <bdi dir="ltr">(&#8288;<span class="en-term">Delayed Phase 3 Repolarization</span>&#8288;)</bdi>.</td>
+                  <td data-label="البصمة الكارثية على مونيتور الـ ECG">تطاول فترة الـ QTc (<span class="math-pill">QTc Prolongation &gt; 500 ms</span>).</td>
+                  <td data-label="الخطر الإكلينيكي وبروتوكول الإنقاذ الفوري بالطوارئ">يفجر تسرع البطين متعدد الأشكال <bdi dir="ltr" class="paren-unit">(<span class="en-term">Torsades de Pointes</span>)</bdi>؛ <strong>الترياق الفوري:</strong> <span class="generic-pill">Magnesium Sulfate 2 g IV over 10 min</span>.</td>
                 </tr>
                 <tr>
-                  <td><strong>مستقبلات ألفا-1 والكولين (<span class="en-term">Alpha-1 &amp; M1 Muscarinic Blockade</span>)</strong></td>
-                  <td>شلل انقباض الأوعية الطرفية وتثبيط العصب الحائر (<span class="en-term">Vagal Blockade</span>).</td>
-                  <td>تسرع جيبي عنيف (<span class="en-term">Sinus Tachycardia</span>) + هبوط ضغط انتصابي حاد (<span class="en-term">Severe Orthostatic Hypotension</span>).</td>
-                  <td>سقوط كبار السن وكسر عنق الفخذ واحتباس بولي حاد وهذيان مضاد للكولين (<span class="en-term">Anticholinergic Delirium</span>).</td>
+                  <td data-label="القناة أو المستقبل المستهدف بالقلب"><strong>مستقبلات ألفا-1 والكولين <bdi dir="ltr">(&#8288;<span class="en-term">Alpha-1 &amp; M1 Muscarinic Blockade</span>&#8288;)</bdi></strong></td>
+                  <td data-label="الآلية الباثوفسيولوجية السامة للـ TCAs ( Tryptizol / Anafranil )">شلل انقباض الأوعية الطرفية وتثبيط العصب الحائر <bdi dir="ltr" class="paren-unit">(<span class="en-term">Vagal Blockade</span>)</bdi>.</td>
+                  <td data-label="البصمة الكارثية على مونيتور الـ ECG">تسرع جيبي عنيف <bdi dir="ltr" class="paren-unit">(<span class="en-term">Sinus Tachycardia</span>)</bdi> + هبوط ضغط انتصابي حاد <bdi dir="ltr">(&#8288;<span class="en-term">Severe Orthostatic Hypotension</span>&#8288;)</bdi>.</td>
+                  <td data-label="الخطر الإكلينيكي وبروتوكول الإنقاذ الفوري بالطوارئ">سقوط كبار السن وكسر عنق الفخذ واحتباس بولي حاد وهذيان مضاد للكولين <bdi dir="ltr" class="paren-unit">(<span class="en-term">Anticholinergic Delirium</span>)</bdi>.</td>
                 </tr>
               </tbody>
             </table>
           </div>
 
-          <h3 class="section-h3">3. متلازمة السيروتونين القاتلة (<span class="en-term">Lethal Serotonin Syndrome — Hunter Toxicity Criteria</span>)</h3>
+          <h3 class="section-h3">3. متلازمة السيروتونين القاتلة <bdi dir="ltr">(&#8288;<span class="en-term">Lethal Serotonin Syndrome — Hunter Toxicity Criteria</span>&#8288;)</bdi></h3>
           <div class="alert-box alert-danger">
-            <strong>🔥 فخ الجمع القاتل في صيدليات واستقبال مصر (<span class="en-term">The Serotonergic Drug Interaction Bomb</span>):</strong><br>
+            <strong>🔥 فخ الجمع القاتل في صيدليات واستقبال مصر <bdi dir="ltr">(&#8288;<span class="en-term">The Serotonergic Drug Interaction Bomb</span>&#8288;)</bdi>:</strong><br>
             يُحظر تماماً إعطاء مريض يتناول <span class="generic-pill">SSRI / SNRI / Clomipramine</span> أياً من الأدوية التالية: مسكن <span class="generic-pill">Tramadol</span>، أو أدوية الكحة والبرد المحتوية على <span class="generic-pill">Dextromethorphan</span> (<span class="trade-pill">Tussilar / Codilar / Congestal Syrup</span>)، أو المضاد الحيوي <span class="generic-pill">Linezolid</span> (<span class="trade-pill">Averozolid</span>)!<br>
-            • <strong>الثلاثية الإكلينيكية الحاكمة (<span class="en-term">Classic Clinical Triad</span>):</strong> (1) فرط استثارة عصبية عضلية: العلامة الفارقة هي <strong>الرمع العضلي التلقائي أو المستحث بالكاحل (<span class="en-term">Spontaneous or Inducible Ankle Clonus &amp; Hyperreflexia</span>)</strong>، (2) فوران الجهاز العصبي المستقل (<span class="math-pill">Hyperthermia &gt; 40°C</span> + عرق غزير + تسرع قلب)، (3) هياج وهذيان (<span class="en-term">Agitation &amp; Delirium</span>).<br>
+            • <strong>الثلاثية الإكلينيكية الحاكمة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Classic Clinical Triad</span>)</bdi>:</strong> (1) فرط استثارة عصبية عضلية: العلامة الفارقة هي <strong>الرمع العضلي التلقائي أو المستحث بالكاحل <bdi dir="ltr">(&#8288;<span class="en-term">Spontaneous or Inducible Ankle Clonus &amp; Hyperreflexia</span>&#8288;)</bdi></strong>، (2) فوران الجهاز العصبي المستقل (<span class="math-pill">Hyperthermia &gt; 40°C</span> + عرق غزير + تسرع قلب)، (3) هياج وهذيان <bdi dir="ltr" class="paren-unit">(<span class="en-term">Agitation &amp; Delirium</span>)</bdi>.<br>
             • <strong>بروتوكول الطوارئ الفوري:</strong> إيقاف كل الأدوية السيروتونينية فوراً + تبريد خارجي ومحاليل وريدية + <span class="generic-pill">Lorazepam</span> (<span class="trade-pill">Ativan 1–2 mg IV</span>) لكسر النشاط العضلي والحرارة + الترياق المضاد لمستقبلات <span class="en-term">5-HT2A</span> وهو <span class="generic-pill">Cyproheptadine</span> (<span class="trade-pill">Triactin 4mg Tab</span>: جرعة تحميل <span class="math-pill">12 mg PO/NGT</span> ثم <span class="math-pill">2 mg كل ساعتين</span>).
           </div>
         </div>
@@ -2072,60 +2097,60 @@
           <div class="micro-header-left">
             <input type="checkbox" class="micro-complete-cb" data-id="6" onclick="toggleComplete(6, event)" title="حدد كمكتمل" />
             <span class="micro-num-badge">Micro-Section 6 • Subsection C</span>
-            <h2 class="micro-title">حركية الاكتئاب المقاوم للعلاج (<span class="en-term">TRD Kinetics</span>)، استراتيجيات الدعم الجزيئي (<span class="en-term">Augmentation</span>)، وجلسات تنظيم إيقاع المخ الكهربائي (<span class="en-term">ECT Window</span>)</h2>
+            <h2 class="micro-title">حركية الاكتئاب المقاوم للعلاج <bdi dir="ltr" class="paren-unit">(<span class="en-term">TRD Kinetics</span>)</bdi>، استراتيجيات الدعم الجزيئي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Augmentation</span>)</bdi>، وجلسات تنظيم إيقاع المخ الكهربائي <bdi dir="ltr" class="paren-unit">(<span class="en-term">ECT Window</span>)</bdi></h2>
           </div>
           <span class="util-btn">▼ عرض / طي</span>
         </div>
         <div class="micro-body">
-          <h3 class="section-h3">1. التفريق الحاسم بين الفشل الدوائي الحقيقي (<span class="en-term">True TRD</span>) والمقاومة الزائفة (<span class="en-term">Pseudo-Resistance</span>)</h3>
+          <h3 class="section-h3">1. التفريق الحاسم بين الفشل الدوائي الحقيقي <bdi dir="ltr" class="paren-unit">(<span class="en-term">True TRD</span>)</bdi> والمقاومة الزائفة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Pseudo-Resistance</span>)</bdi></h3>
           <ul class="clinical-list">
-            <li><strong>تعريف الاكتئاب المعاند الحقيقي (<span class="en-term">True Treatment-Resistant Depression - TRD</span>):</strong> فشل تحقيق استجابة سريرية كافية رغم خضوع المريض لـ <strong>محاولتين علاجيتين مكتملتين (<span class="en-term">2 Adequate Trials</span>)</strong> من عائلتين دوائيتين مختلفتين، بحيث يستمر كل دواء بالجرعة العلاجية القصوى المعتمدة لمدة <span class="math-pill">&ge; 4 to 6 Weeks</span> متواصلة.</li>
-            <li><strong>استبعاد المقاومة الزائفة في مصر (<span class="en-term">Rule Out Pseudo-Resistance First</span>):</strong> قبل تشخيص <span class="en-term">TRD</span>، تأكد من: (1) التزام المريض الفعلي ببلع القرص يومياً (<span class="en-term">Medication Adherence</span> — لأن كثيراً من المرضى يوقفون الدواء بعد 5 أيام بسبب الغثيان الأولي أو كلام غير المتخصصين)، (2) استبعاد خمول الغدة الدرقية ونقص فيتامين د/B12، (3) استبعاد أن يكون التشخيص الحقيقي هو <span class="en-term">Bipolar Depression</span>.</li>
+            <li><strong>تعريف الاكتئاب المعاند الحقيقي <bdi dir="ltr">(&#8288;<span class="en-term">True Treatment-Resistant Depression - TRD</span>&#8288;)</bdi>:</strong> فشل تحقيق استجابة سريرية كافية رغم خضوع المريض لـ <strong>محاولتين علاجيتين مكتملتين <bdi dir="ltr" class="paren-unit">(<span class="en-term">2 Adequate Trials</span>)</bdi></strong> من عائلتين دوائيتين مختلفتين، بحيث يستمر كل دواء بالجرعة العلاجية القصوى المعتمدة لمدة <span class="math-pill">&ge; 4 to 6 Weeks</span> متواصلة.</li>
+            <li><strong>استبعاد المقاومة الزائفة في مصر <bdi dir="ltr">(&#8288;<span class="en-term">Rule Out Pseudo-Resistance First</span>&#8288;)</bdi>:</strong> قبل تشخيص <span class="en-term">TRD</span>، تأكد من: (1) التزام المريض الفعلي ببلع القرص يومياً <bdi dir="ltr">(&#8288;<span class="en-term">Medication Adherence</span> — لأن كثيراً من المرضى يوقفون الدواء بعد 5 أيام بسبب الغثيان الأولي أو كلام غير المتخصصين)، (2) استبعاد خمول الغدة الدرقية ونقص فيتامين د/B12، (3) استبعاد أن يكون التشخيص الحقيقي هو <span class="en-term">Bipolar Depression</span>.</li>
           </ul>
 
-          <h3 class="section-h3">2. استراتيجيات الدعم الجزيئي (<span class="en-term">Evidence-Based Augmentation Strategies</span>)</h3>
+          <h3 class="section-h3">2. استراتيجيات الدعم الجزيئي (<span class="en-term">Evidence-Based Augmentation Strategies</span>&#8288;)</bdi></h3>
           <div class="grid-2" style="margin:0.85rem 0;">
             <div class="info-card">
-              <h4 style="color:var(--primary);font-weight:900;margin-bottom:0.4rem;">🅰️ الدعم بمضادات الذهان غير النمطية بجرعات ميكروسكوبية (<span class="en-term">Low-Dose Atypical Antipsychotic Augmentation</span>)</h4>
+              <h4 style="color:var(--primary);font-weight:900;margin-bottom:0.4rem;">🅰️ الدعم بمضادات الذهان غير النمطية بجرعات ميكروسكوبية <bdi dir="ltr">(&#8288;<span class="en-term">Low-Dose Atypical Antipsychotic Augmentation</span>&#8288;)</bdi></h4>
               <p style="font-size:0.9rem;">
                 • <strong>الخيار الأول:</strong> إضافة <span class="generic-pill">Aripiprazole</span> (<span class="brand-crown">👑 Abilify / Aripiprex</span>) بجرعة صغيرة جداً <span class="math-pill">2.5 mg to 5 mg PO OD morning</span> فوق مضاد الاكتئاب الحالي (يعمل كـ <span class="en-term">D2/5-HT1A Partial Agonist &amp; 5-HT2A Antagonist</span> فينشط الدوبامين في القشرة الجبهية فوراً خلال أسبوعين).<br>
                 • <strong>الخيار البديل (عند وجود أرق شديد أو أعراض ذهانية):</strong> <span class="generic-pill">Quetiapine XR</span> (<span class="brand-crown">👑 Seroquel XR 50–150 mg HS</span>) أو <span class="generic-pill">Olanzapine</span> (<span class="trade-pill">Zyprexa 2.5–5 mg HS</span>) مع <span class="generic-pill">Fluoxetine</span>.
               </p>
             </div>
             <div class="info-card">
-              <h4 style="color:var(--warning);font-weight:900;margin-bottom:0.4rem;">🅱️ الدعم بمادة الليثيوم وحوكمة النافذة العلاجية الضيقة (<span class="en-term">Lithium Carbonate Augmentation</span>)</h4>
+              <h4 style="color:var(--warning);font-weight:900;margin-bottom:0.4rem;">🅱️ الدعم بمادة الليثيوم وحوكمة النافذة العلاجية الضيقة <bdi dir="ltr">(&#8288;<span class="en-term">Lithium Carbonate Augmentation</span>&#8288;)</bdi></h4>
               <p style="font-size:0.9rem;">
-                • إضافة <span class="generic-pill">Lithium Carbonate</span> (<span class="brand-crown">👑 Prizma 300–600 mg/day</span>) يعزز النقل السيروتونيني ويمتلك <strong>أثرًا فريداً مضاداً للانتحار (<span class="en-term">Specific Anti-Suicidal Effect</span>)</strong>.<br>
-                • <strong>المسطرة المعملية الإلزامية:</strong> قياس <span class="math-pill">12-Hour Trough Serum Lithium Level</span> بعد 5 أيام؛ النطاق العلاجي المستهدف هو <span class="math-pill">0.6 – 1.0 mEq/L</span>. أي قراءة <span class="math-pill">&gt; 1.5 mEq/L</span> تسبب تسمم الليثيوم (<span class="en-term">Coarse Tremor, Ataxia, Severe Diarrhea, Nephrotoxicity</span>)؛ ويُحظر جمعه مع <span class="generic-pill">NSAIDs</span> أو <span class="generic-pill">Thiazides</span>!
+                • إضافة <span class="generic-pill">Lithium Carbonate</span> (<span class="brand-crown">👑 Prizma 300–600 mg/day</span>) يعزز النقل السيروتونيني ويمتلك <strong>أثرًا فريداً مضاداً للانتحار <bdi dir="ltr" class="paren-unit">(<span class="en-term">Specific Anti-Suicidal Effect</span>)</bdi></strong>.<br>
+                • <strong>المسطرة المعملية الإلزامية:</strong> قياس <span class="math-pill">12-Hour Trough Serum Lithium Level</span> بعد 5 أيام؛ النطاق العلاجي المستهدف هو <span class="math-pill">0.6 – 1.0 mEq/L</span>. أي قراءة <span class="math-pill">&gt; 1.5 mEq/L</span> تسبب تسمم الليثيوم <bdi dir="ltr">(&#8288;<span class="en-term">Coarse Tremor, Ataxia, Severe Diarrhea, Nephrotoxicity</span>&#8288;)</bdi>؛ ويُحظر جمعه مع <span class="generic-pill">NSAIDs</span> أو <span class="generic-pill">Thiazides</span>!
               </p>
             </div>
           </div>
 
-          <h3 class="section-h3">3. دواعي وبروتوكول جلسات تنظيم إيقاع المخ الكهربائي المنقذة للحياة (<span class="en-term">Electroconvulsive Therapy — Modern Anesthetic ECT</span>)</h3>
+          <h3 class="section-h3">3. دواعي وبروتوكول جلسات تنظيم إيقاع المخ الكهربائي المنقذة للحياة <bdi dir="ltr">(&#8288;<span class="en-term">Electroconvulsive Therapy — Modern Anesthetic ECT</span>&#8288;)</bdi></h3>
           <div class="table-wrap">
             <table class="clinical-table">
               <thead>
                 <tr>
-                  <th>الداعي الإكلينيكي الطارئ (<span class="en-term">Emergent ECT Indication</span>)</th>
-                  <th>الخطر البيولوجي لو انتظرنا مفعول الحبوب (<span class="en-term">Why Oral Drugs Fail Here</span>)</th>
+                  <th>الداعي الإكلينيكي الطارئ <bdi dir="ltr" class="paren-unit">(<span class="en-term">Emergent ECT Indication</span>)</bdi></th>
+                  <th>الخطر البيولوجي لو انتظرنا مفعول الحبوب <bdi dir="ltr" class="paren-unit">(<span class="en-term">Why Oral Drugs Fail Here</span>)</bdi></th>
                   <th>الميكانيكية البيولوجية للـ <span class="en-term">ECT</span> تحت التخدير الحديث</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>1. الامتناع المطلق عن الطعام والشراب (<span class="en-term">Total Refusal of Oral Intake</span>)</strong></td>
-                  <td>مضادات الاكتئاب تحتاج <span class="math-pill">3–6 أسابيع</span> لتعمل بينما المريض يموت بالجفاف والـ <span class="en-term">Anuric AKI</span> خلال أيام!</td>
-                  <td>يُجرى تحت تخدير وريدي قصير (<span class="generic-pill">IV Propofol</span>) + باسط عضلي كامل (<span class="generic-pill">Succinylcholine</span>) مع أكسجة 100%؛ يرفع <span class="en-term">BDNF</span> ويعيد الشهية خلال 2–3 جلسات.</td>
+                  <td data-label="الداعي الإكلينيكي الطارئ ( Emergent ECT Indication )"><strong>1. الامتناع المطلق عن الطعام والشراب <bdi dir="ltr" class="paren-unit">(<span class="en-term">Total Refusal of Oral Intake</span>)</bdi></strong></td>
+                  <td data-label="الخطر البيولوجي لو انتظرنا مفعول الحبوب ( Why Oral Drugs Fail Here )">مضادات الاكتئاب تحتاج <span class="math-pill">3–6 أسابيع</span> لتعمل بينما المريض يموت بالجفاف والـ <span class="en-term">Anuric AKI</span> خلال أيام!</td>
+                  <td data-label="الميكانيكية البيولوجية للـ ECT تحت التخدير الحديث">يُجرى تحت تخدير وريدي قصير (<span class="generic-pill">IV Propofol</span>) + باسط عضلي كامل (<span class="generic-pill">Succinylcholine</span>) مع أكسجة 100%؛ يرفع <span class="en-term">BDNF</span> ويعيد الشهية خلال 2–3 جلسات.</td>
                 </tr>
                 <tr>
-                  <td><strong>2. خطر الانتحار الوشيك الفعال (<span class="en-term">Imminent Active Suicidality</span>)</strong></td>
-                  <td>أسرع وسيلة بيولوجية عالمياً لإخماد النية الانتحارية النشطة خلال <span class="math-pill">48–72 ساعة</span>.</td>
-                  <td>إحداث نوبة صرعية علاجية محكومة مركزياً لمدة <span class="math-pill">20–30 Seconds</span> على الـ <span class="en-term">EEG Monitor</span> دون أي تشنج جسدي بفضل الباسط العضلي.</td>
+                  <td data-label="الداعي الإكلينيكي الطارئ ( Emergent ECT Indication )"><strong>2. خطر الانتحار الوشيك الفعال <bdi dir="ltr" class="paren-unit">(<span class="en-term">Imminent Active Suicidality</span>)</bdi></strong></td>
+                  <td data-label="الخطر البيولوجي لو انتظرنا مفعول الحبوب ( Why Oral Drugs Fail Here )">أسرع وسيلة بيولوجية عالمياً لإخماد النية الانتحارية النشطة خلال <span class="math-pill">48–72 ساعة</span>.</td>
+                  <td data-label="الميكانيكية البيولوجية للـ ECT تحت التخدير الحديث">إحداث نوبة صرعية علاجية محكومة مركزياً لمدة <span class="math-pill">20–30 Seconds</span> على الـ <span class="en-term">EEG Monitor</span> دون أي تشنج جسدي بفضل الباسط العضلي.</td>
                 </tr>
                 <tr>
-                  <td><strong>3. الكاتاتونيا المعاندة أو الاكتئاب الذهاني بالحمل (<span class="en-term">Refractory Catatonia / Psychotic MDD in Pregnancy</span>)</strong></td>
-                  <td>في الكاتاتونيا غير المستجيبة للـ <span class="generic-pill">Lorazepam</span> أو الحوامل اللاتي يُخشى عليهن من تشوهات الأدوية.</td>
-                  <td>آمن تماماً في جميع مراحل الحمل الثلاثة ويعيد اتزان مسارات <span class="en-term">GABA &amp; Dopamine</span> بنسبة استجابة تتجاوز <span class="math-pill">85–90%</span>.</td>
+                  <td data-label="الداعي الإكلينيكي الطارئ ( Emergent ECT Indication )"><strong>3. الكاتاتونيا المعاندة أو الاكتئاب الذهاني بالحمل <bdi dir="ltr">(&#8288;<span class="en-term">Refractory Catatonia / Psychotic MDD in Pregnancy</span>&#8288;)</bdi></strong></td>
+                  <td data-label="الخطر البيولوجي لو انتظرنا مفعول الحبوب ( Why Oral Drugs Fail Here )">في الكاتاتونيا غير المستجيبة للـ <span class="generic-pill">Lorazepam</span> أو الحوامل اللاتي يُخشى عليهن من تشوهات الأدوية.</td>
+                  <td data-label="الميكانيكية البيولوجية للـ ECT تحت التخدير الحديث">آمن تماماً في جميع مراحل الحمل الثلاثة ويعيد اتزان مسارات <span class="en-term">GABA &amp; Dopamine</span> بنسبة استجابة تتجاوز <span class="math-pill">85–90%</span>.</td>
                 </tr>
               </tbody>
             </table>
@@ -2141,48 +2166,48 @@
           <div class="micro-header-left">
             <input type="checkbox" class="micro-complete-cb" data-id="7" onclick="toggleComplete(7, event)" title="حدد كمكتمل" />
             <span class="micro-num-badge">Micro-Section 7 • Subsection D</span>
-            <h2 class="micro-title">التوثيق الطبي الشرعي الدفاعي (<span class="en-term">Defensive Charting</span>)، الحجز الإجباري بقانون 71 لسنة 2009، وفخ الخرف الكاذب بكبار السن (<span class="en-term">Geriatric Pseudodementia</span>)</h2>
+            <h2 class="micro-title">التوثيق الطبي الشرعي الدفاعي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Defensive Charting</span>)</bdi>، الحجز الإجباري بقانون 71 لسنة 2009، وفخ الخرف الكاذب بكبار السن <bdi dir="ltr" class="paren-unit">(<span class="en-term">Geriatric Pseudodementia</span>)</bdi></h2>
           </div>
           <span class="util-btn">▼ عرض / طي</span>
         </div>
         <div class="micro-body">
-          <h3 class="section-h3">1. التفريق الإكلينيكي الدقيق بين الخرف الكاذب الاكتئابي (<span class="en-term">Depressive Pseudodementia</span>) ومرض ألزهايمر الحقيقي (<span class="en-term">True Alzheimer's Dementia</span>)</h3>
+          <h3 class="section-h3">1. التفريق الإكلينيكي الدقيق بين الخرف الكاذب الاكتئابي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Depressive Pseudodementia</span>)</bdi> ومرض ألزهايمر الحقيقي <bdi dir="ltr" class="paren-unit">(<span class="en-term">True Alzheimer's Dementia</span>)</bdi></h3>
           <div class="table-wrap">
             <table class="clinical-table">
               <thead>
                 <tr>
                   <th>وجه المقارنة بجانب السرير</th>
-                  <th>الاكتئاب الشيخوخي / الخرف الكاذب (<span class="en-term">Geriatric Apathetic MDD / Pseudodementia</span>)</th>
-                  <th>مرض ألزهايمر والخرف العضوي الحقيقي (<span class="en-term">True Neurodegenerative Dementia</span>)</th>
+                  <th>الاكتئاب الشيخوخي / الخرف الكاذب <bdi dir="ltr">(&#8288;<span class="en-term">Geriatric Apathetic MDD / Pseudodementia</span>&#8288;)</bdi></th>
+                  <th>مرض ألزهايمر والخرف العضوي الحقيقي <bdi dir="ltr">(&#8288;<span class="en-term">True Neurodegenerative Dementia</span>&#8288;)</bdi></th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>بداية الأعراض وتطورها (<span class="en-term">Onset &amp; Progression</span>)</strong></td>
-                  <td>بداية سريعة ومحددة زمنياً (أسابيع إلى شهور قليلة)، وغالباً بعد فقدان شريك الحياة أو التقاعد.</td>
-                  <td>بداية تدريجية بطيئة جداً وخفية على مدار سنوات (<span class="en-term">Insidious Progression over Years</span>).</td>
+                  <td data-label="وجه المقارنة بجانب السرير"><strong>بداية الأعراض وتطورها <bdi dir="ltr" class="paren-unit">(<span class="en-term">Onset &amp; Progression</span>)</bdi></strong></td>
+                  <td data-label="الاكتئاب الشيخوخي / الخرف الكاذب (⁠ Geriatric Apathetic MDD / Pseudodementia ⁠)">بداية سريعة ومحددة زمنياً (أسابيع إلى شهور قليلة)، وغالباً بعد فقدان شريك الحياة أو التقاعد.</td>
+                  <td data-label="مرض ألزهايمر والخرف العضوي الحقيقي (⁠ True Neurodegenerative Dementia ⁠)">بداية تدريجية بطيئة جداً وخفية على مدار سنوات <bdi dir="ltr">(&#8288;<span class="en-term">Insidious Progression over Years</span>&#8288;)</bdi>.</td>
                 </tr>
                 <tr>
-                  <td><strong>سلوك المريض أثناء اختبار الذاكرة (<span class="en-term">Bedside Cognitive Effort</span>)</strong></td>
-                  <td>يبذل مجهوداً ضعيفاً ويرد سريعاً بضيق: <strong>«مش عارف.. مش فاكر.. سيبوني في حالي» (<span class="en-term">"I Don't Know" Answers</span>)</strong> ويشتكي هو بنفسه من ضعف ذاكرته.</td>
-                  <td>يحاول جاهداً الإجابة ويغطي على نسيانه باختلاق إجابات (<span class="en-term">Confabulation</span>)، وغالباً ينكر وجود مشكلة بذاكرته (<span class="en-term">Anosognosia</span>).</td>
+                  <td data-label="وجه المقارنة بجانب السرير"><strong>سلوك المريض أثناء اختبار الذاكرة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Bedside Cognitive Effort</span>)</bdi></strong></td>
+                  <td data-label="الاكتئاب الشيخوخي / الخرف الكاذب (⁠ Geriatric Apathetic MDD / Pseudodementia ⁠)">يبذل مجهوداً ضعيفاً ويرد سريعاً بضيق: <strong>«مش عارف.. مش فاكر.. سيبوني في حالي» <bdi dir="ltr" class="paren-unit">(<span class="en-term">"I Don't Know" Answers</span>)</bdi></strong> ويشتكي هو بنفسه من ضعف ذاكرته.</td>
+                  <td data-label="مرض ألزهايمر والخرف العضوي الحقيقي (⁠ True Neurodegenerative Dementia ⁠)">يحاول جاهداً الإجابة ويغطي على نسيانه باختلاق إجابات <bdi dir="ltr" class="paren-unit">(<span class="en-term">Confabulation</span>)</bdi>، وغالباً ينكر وجود مشكلة بذاكرته <bdi dir="ltr" class="paren-unit">(<span class="en-term">Anosognosia</span>)</bdi>.</td>
                 </tr>
                 <tr>
-                  <td><strong>الاستجابة العلاجية (<span class="en-term">Therapeutic Reversibility</span>)</strong></td>
-                  <td><strong>قابل للشفاء الكامل (<span class="en-term">100% Reversible</span>):</strong> تتحسن الذاكرة والتركيز تماماً بعد كورس <span class="generic-pill">Sertraline</span> (<span class="trade-pill">Lustral / Moodapex 50mg OD</span>).</td>
-                  <td>تدهور تدريجي غير عكسي يُبطأ فقط بـ <span class="generic-pill">Donepezil</span> (<span class="trade-pill">Aricept</span>) و<span class="generic-pill">Memantine</span> (<span class="trade-pill">Ebixa</span>).</td>
+                  <td data-label="وجه المقارنة بجانب السرير"><strong>الاستجابة العلاجية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Therapeutic Reversibility</span>)</bdi></strong></td>
+                  <td data-label="الاكتئاب الشيخوخي / الخرف الكاذب (⁠ Geriatric Apathetic MDD / Pseudodementia ⁠)"><strong>قابل للشفاء الكامل <bdi dir="ltr" class="paren-unit">(<span class="en-term">100% Reversible</span>)</bdi>:</strong> تتحسن الذاكرة والتركيز تماماً بعد كورس <span class="generic-pill">Sertraline</span> (<span class="trade-pill">Lustral / Moodapex 50mg OD</span>).</td>
+                  <td data-label="مرض ألزهايمر والخرف العضوي الحقيقي (⁠ True Neurodegenerative Dementia ⁠)">تدهور تدريجي غير عكسي يُبطأ فقط بـ <span class="generic-pill">Donepezil</span> (<span class="trade-pill">Aricept</span>) و<span class="generic-pill">Memantine</span> (<span class="trade-pill">Ebixa</span>).</td>
                 </tr>
               </tbody>
             </table>
           </div>
 
-          <h3 class="section-h3">2. شروط الحجز الإجباري بقوة قانون رعاية المريض النفسي المصري رقم 71 لسنة 2009 (<span class="en-term">Involuntary Psychiatric Admission Criteria</span>)</h3>
+          <h3 class="section-h3">2. شروط الحجز الإجباري بقوة قانون رعاية المريض النفسي المصري رقم 71 لسنة 2009 <bdi dir="ltr">(&#8288;<span class="en-term">Involuntary Psychiatric Admission Criteria</span>&#8288;)</bdi></h3>
           <div class="alert-box alert-warning">
             <strong>⚖️ المحددات القانونية الثلاثة للحجز الإجباري في مصر (قانون 71 لسنة 2009 وتعديلاته):</strong><br>
-            يحق للطبيب النفسي المسؤول إدخال المريض دخولاً إلزامياً (<span class="en-term">Involuntary Admission</span>) دون موافقته عند اجتماع الشروط الثلاثة التالية:<br>
-            1. وجود علامات واضحة تدل على إصابة المريض بـ <strong>مرض نفسي شديد (<span class="en-term">Severe Mental Illness</span>)</strong> مثل الاكتئاب الجسيم المصحوب بضلالات أو كاتاتونيا أو نية انتحار.<br>
-            2. وجود <strong>خطر وشيك وجسيم (<span class="en-term">Imminent Serious Danger</span>)</strong> على سلامة المريض نفسه (انتحار أو امتناع قاتل عن الطعام والماء) أو على سلامة الآخرين.<br>
-            3. <strong>غياب الاستبصار (<span class="en-term">Lack of Insight</span>)</strong> ورفض المريض الدخول الطوعي لتلقي العلاج اللازم، على أن يتم إبلاغ <strong>المجلس الإقليمي للصحة النفسية</strong> خلال <span class="math-pill">24 ساعة</span> لتقييم مستقل.
+            يحق للطبيب النفسي المسؤول إدخال المريض دخولاً إلزامياً <bdi dir="ltr" class="paren-unit">(<span class="en-term">Involuntary Admission</span>)</bdi> دون موافقته عند اجتماع الشروط الثلاثة التالية:<br>
+            1. وجود علامات واضحة تدل على إصابة المريض بـ <strong>مرض نفسي شديد <bdi dir="ltr" class="paren-unit">(<span class="en-term">Severe Mental Illness</span>)</bdi></strong> مثل الاكتئاب الجسيم المصحوب بضلالات أو كاتاتونيا أو نية انتحار.<br>
+            2. وجود <strong>خطر وشيك وجسيم <bdi dir="ltr" class="paren-unit">(<span class="en-term">Imminent Serious Danger</span>)</bdi></strong> على سلامة المريض نفسه (انتحار أو امتناع قاتل عن الطعام والماء) أو على سلامة الآخرين.<br>
+            3. <strong>غياب الاستبصار <bdi dir="ltr" class="paren-unit">(<span class="en-term">Lack of Insight</span>)</bdi></strong> ورفض المريض الدخول الطوعي لتلقي العلاج اللازم، على أن يتم إبلاغ <strong>المجلس الإقليمي للصحة النفسية</strong> خلال <span class="math-pill">24 ساعة</span> لتقييم مستقل.
           </div>
         </div>
       </article>
@@ -2474,7 +2499,7 @@
           <div>
             <span class="micro-num-badge" style="background:var(--primary);">🧭 STEPWISE CLINICAL TREATMENT ALGORITHMS (100% PURE ENGLISH)</span>
             <h2 style="display:inline-block;font-size:1.15rem;font-weight:900;color:var(--primary);margin-right:0.5rem;">
-              خوارزميات التدخل الإكلينيكي المتدرج (<span class="en-term">Keep / Add-On / Switch / Stop</span>) — الاكتئاب الجسيم، المقاوم للعلاج TRD، وطوارئ الطب النفسي
+              خوارزميات التدخل الإكلينيكي المتدرج <bdi dir="ltr" class="paren-unit">(<span class="en-term">Keep / Add-On / Switch / Stop</span>)</bdi> — الاكتئاب الجسيم، المقاوم للعلاج TRD، وطوارئ الطب النفسي
             </h2>
           </div>
           <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
@@ -2792,62 +2817,62 @@
 
       <div class="grid-2">
         <div class="alert-box alert-danger">
-          <strong>1️⃣ فخ الخوف من السؤال المباشر عن الانتحار (<span class="en-term">The Suicide Question Myth</span>):</strong><br>
-          يخشى الطبيب المبتدئ سؤال مريض الاكتئاب عن الانتحار خوفاً من «زرع الفكرة في رأسه». علمياً وطبياً هذا وهم خاطئ تماماً؛ السؤال المباشر والهادئ (<span class="en-term">Bedside C-SSRS Interrogation</span>) يريح المريض ويكشف النية النشطة قبل فوات الأوان.
+          <strong>1️⃣ فخ الخوف من السؤال المباشر عن الانتحار <bdi dir="ltr" class="paren-unit">(<span class="en-term">The Suicide Question Myth</span>)</bdi>:</strong><br>
+          يخشى الطبيب المبتدئ سؤال مريض الاكتئاب عن الانتحار خوفاً من «زرع الفكرة في رأسه». علمياً وطبياً هذا وهم خاطئ تماماً؛ السؤال المباشر والهادئ <bdi dir="ltr" class="paren-unit">(<span class="en-term">Bedside C-SSRS Interrogation</span>)</bdi> يريح المريض ويكشف النية النشطة قبل فوات الأوان.
         </div>
 
         <div class="alert-box alert-danger">
-          <strong>2️⃣ فخ الهدوء المفاجئ قبل الانتحار (<span class="en-term">The Calm Before the Storm Trap</span>):</strong><br>
+          <strong>2️⃣ فخ الهدوء المفاجئ قبل الانتحار <bdi dir="ltr">(&#8288;<span class="en-term">The Calm Before the Storm Trap</span>&#8288;)</bdi>:</strong><br>
           عندما يتحول مريض الاكتئاب السوداوي الشديد فجأة إلى هدوء تام وابتسامة غامضة ويبدأ في تسديد ديونه أو توزيع مقتنياته دون سبب علاجي منطقي، فهذا ليس شفاءً بل لأن صراعه الداخلي انتهى بعد اتخاذه قراراً نهائياً بتنفيذ الانتحار!
         </div>
 
         <div class="alert-box alert-warning">
-          <strong>3️⃣ فخ تفجير الهوس الحاد بالـ SSRIs (<span class="en-term">The Iatrogenic Manic Switch</span>):</strong><br>
-          كتابة <span class="generic-pill">Cipralex</span> أو <span class="generic-pill">Philozac</span> كعلاج منفرد (<span class="en-term">Monotherapy</span>) لمريض يمر بنوبة اكتئاب دون سؤاله وسؤال أهله عن أي نوبة هوس أو نشاط مفرط سابقة (<span class="en-term">Bipolar Depression</span>) يفجر نوبة هوس ذهاني حاد خلال أيام!
+          <strong>3️⃣ فخ تفجير الهوس الحاد بالـ SSRIs <bdi dir="ltr" class="paren-unit">(<span class="en-term">The Iatrogenic Manic Switch</span>)</bdi>:</strong><br>
+          كتابة <span class="generic-pill">Cipralex</span> أو <span class="generic-pill">Philozac</span> كعلاج منفرد <bdi dir="ltr" class="paren-unit">(<span class="en-term">Monotherapy</span>)</bdi> لمريض يمر بنوبة اكتئاب دون سؤاله وسؤال أهله عن أي نوبة هوس أو نشاط مفرط سابقة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Bipolar Depression</span>)</bdi> يفجر نوبة هوس ذهاني حاد خلال أيام!
         </div>
 
         <div class="alert-box alert-warning">
-          <strong>4️⃣ فخ جنون الوذمة المخاطية (<span class="en-term">Myxedema Madness Masquerade</span>):</strong><br>
+          <strong>4️⃣ فخ جنون الوذمة المخاطية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Myxedema Madness Masquerade</span>)</bdi>:</strong><br>
           إغفال لمس جلد المريض وفحص منعكس الكاحل وطلب <span class="math-pill">TSH &amp; Free T4</span> قبل تشخيص الاكتئاب يؤدي إلى تفويت خمول الغدة الدرقية الشديد الذي يُشفى بـ <span class="generic-pill">Euthyrox</span> وليس بمضادات الاكتئاب.
         </div>
 
         <div class="alert-box alert-danger">
-          <strong>5️⃣ فخ تشخيص الكاتاتونيا كـ «تمارض أو دلع هيستيري» (<span class="en-term">Catatonia Misdiagnosed as Malingering</span>):</strong><br>
-          ترك مريض صامت متخشب (<span class="en-term">Catatonic Stupor</span>) على سرير الاستقبال لساعات دون إعطاء <span class="generic-pill">Lorazepam 1–2mg IV</span> ودون حقن <span class="generic-pill">Clexane 40mg SC</span> يؤدي إلى وفاته بجلطة رئوية قاتلة (<span class="en-term">Fatal PE</span>) أو فشل كلوي حاد.
+          <strong>5️⃣ فخ تشخيص الكاتاتونيا كـ «تمارض أو دلع هيستيري» <bdi dir="ltr">(&#8288;<span class="en-term">Catatonia Misdiagnosed as Malingering</span>&#8288;)</bdi>:</strong><br>
+          ترك مريض صامت متخشب <bdi dir="ltr" class="paren-unit">(<span class="en-term">Catatonic Stupor</span>)</bdi> على سرير الاستقبال لساعات دون إعطاء <span class="generic-pill">Lorazepam 1–2mg IV</span> ودون حقن <span class="generic-pill">Clexane 40mg SC</span> يؤدي إلى وفاته بجلطة رئوية قاتلة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Fatal PE</span>)</bdi> أو فشل كلوي حاد.
         </div>
 
         <div class="alert-box alert-danger">
-          <strong>6️⃣ فخ إعطاء أمبول Haldol لمريض الكاتاتونيا (<span class="en-term">Haloperidol Triggers Malignant Catatonia</span>):</strong><br>
+          <strong>6️⃣ فخ إعطاء أمبول Haldol لمريض الكاتاتونيا <bdi dir="ltr">(&#8288;<span class="en-term">Haloperidol Triggers Malignant Catatonia</span>&#8288;)</bdi>:</strong><br>
           إعطاء مضادات الذهان التقليدية مثل <span class="generic-pill">Haloperidol</span> لمريض الكاتاتونيا يغلق ما تبقى من الدوبامين المركزي ويحول الحالة فوراً إلى <span class="en-term">Malignant Catatonia / Neuroleptic Malignant Syndrome (NMS)</span> القاتلة!
         </div>
 
         <div class="alert-box alert-danger">
-          <strong>7️⃣ فخ خلط مضادات الاكتئاب مع الترامادول وأدوية البرد (<span class="en-term">Lethal Serotonin Syndrome Trap</span>):</strong><br>
+          <strong>7️⃣ فخ خلط مضادات الاكتئاب مع الترامادول وأدوية البرد <bdi dir="ltr">(&#8288;<span class="en-term">Lethal Serotonin Syndrome Trap</span>&#8288;)</bdi>:</strong><br>
           إعطاء <span class="generic-pill">Tramadol</span> أو أدوية كحة تحتوي على <span class="generic-pill">Dextromethorphan</span> أو مضاد حيوي <span class="generic-pill">Linezolid</span> لمريض يتناول <span class="generic-pill">SSRI/SNRI</span> يفجر <span class="en-term">Serotonin Syndrome</span> (<span class="math-pill">Fever &gt; 40°C + Ankle Clonus</span>).
         </div>
 
         <div class="alert-box alert-warning">
-          <strong>8️⃣ فخ كتابة Tryptizol / Anafranil لكبار السن ومرضى القلب (<span class="en-term">TCA Cardiotoxicity &amp; Beers Criteria</span>):</strong><br>
+          <strong>8️⃣ فخ كتابة Tryptizol / Anafranil لكبار السن ومرضى القلب <bdi dir="ltr">(&#8288;<span class="en-term">TCA Cardiotoxicity &amp; Beers Criteria</span>&#8288;)</bdi>:</strong><br>
           وصف الـ <span class="generic-pill">TCAs</span> للمسنين لتسكين الألم أو تحسين النوم يغلق قنوات الصوديوم والبوتاسيوم بالقلب ويفجر اتساع <span class="math-pill">QRS</span> وتطاول <span class="math-pill">QTc &rarr; Torsades de Pointes</span> وهبوط ضغط انتصابي وكسور الفخذ.
         </div>
 
         <div class="alert-box alert-success">
-          <strong>9️⃣ لؤلؤة فحص السؤال التاسع في استبيان PHQ-9 (<span class="en-term">The Question #9 Audit Rule</span>):</strong><br>
+          <strong>9️⃣ لؤلؤة فحص السؤال التاسع في استبيان PHQ-9 <bdi dir="ltr" class="paren-unit">(<span class="en-term">The Question #9 Audit Rule</span>)</bdi>:</strong><br>
           لا تكتفِ بالنظر إلى المجموع الكلي للـ <span class="en-term">PHQ-9</span>؛ افحص دائماً السؤال التاسع بعينك لأن المريض قد يسجل مجموعاً متوسطاً (<span class="math-pill">12/27</span>) لكنه يضع علامة كاملة أمام بند تمني الموت أو إيذاء النفس.
         </div>
 
         <div class="alert-box alert-success">
-          <strong>🔟 لؤلؤة الخرف الكاذب في كبار السن (<span class="en-term">Geriatric Pseudodementia vs Alzheimer's</span>):</strong><br>
+          <strong>🔟 لؤلؤة الخرف الكاذب في كبار السن <bdi dir="ltr">(&#8288;<span class="en-term">Geriatric Pseudodementia vs Alzheimer's</span>&#8288;)</bdi>:</strong><br>
           المسن الذي يشتكي من نسيان مفاجئ ويرد على أسئلتك بـ «مش عارف.. سيبوني في حالي» يعاني من <span class="en-term">Geriatric Depression (Pseudodementia)</span> قابلة للشفاء التام بـ <span class="generic-pill">Sertraline 50mg</span>، وليس ألزهايمر!
         </div>
 
         <div class="alert-box alert-warning">
-          <strong>1️⃣1️⃣ فخ التبديل المتسرع للأدوية قبل 4–6 أسابيع (<span class="en-term">Premature Switching &amp; Pseudo-TRD</span>):</strong><br>
+          <strong>1️⃣1️⃣ فخ التبديل المتسرع للأدوية قبل 4–6 أسابيع <bdi dir="ltr">(&#8288;<span class="en-term">Premature Switching &amp; Pseudo-TRD</span>&#8288;)</bdi>:</strong><br>
           تغيير مضاد الاكتئاب بعد 7 أو 10 أيام بحجة أنه «لم يعمل» هو جهل بالفترة اللازمة لإعادة بناء الـ <span class="en-term">BDNF</span> وحساسية المستقبلات (<span class="math-pill">Therapeutic Lag = 2 to 4 Weeks</span>).
         </div>
 
         <div class="alert-box alert-danger">
-          <strong>1️⃣2️⃣ فخ انتظار الحبوب في المريض الممتنع عن الطعام والشراب (<span class="en-term">Delayed ECT in Nutritional Refusal</span>):</strong><br>
+          <strong>1️⃣2️⃣ فخ انتظار الحبوب في المريض الممتنع عن الطعام والشراب <bdi dir="ltr">(&#8288;<span class="en-term">Delayed ECT in Nutritional Refusal</span>&#8288;)</bdi>:</strong><br>
           عندما يمتنع مريض الاكتئاب السوداوي أو الكاتاتوني تماماً عن الأكل والشرب، فإن انتظار مفعول الأقراص لأسابيع يقتله بالجفاف؛ الحل المنقذ للحياة هو المحاليل الوريدية وجلسات <span class="en-term">Emergent ECT</span> فوراً.
         </div>
       </div>
@@ -2887,82 +2912,82 @@
           جداول المراجعة السريعة وخريطة الفروق الحاسمة ليلة الامتحان وفي شيفت الطوارئ
         </h2>
 
-        <h3 class="section-h3">1. مصفوفة اختيار مضاد الاكتئاب المفصل لكل مريض بالسوق المصري (<span class="en-term">Precision Antidepressant Selection Matrix</span>)</h3>
+        <h3 class="section-h3">1. مصفوفة اختيار مضاد الاكتئاب المفصل لكل مريض بالسوق المصري <bdi dir="ltr">(&#8288;<span class="en-term">Precision Antidepressant Selection Matrix</span>&#8288;)</bdi></h3>
         <div class="table-wrap">
           <table class="clinical-table">
             <thead>
               <tr>
-                <th>السيناريو الإكلينيكي بالعيادة (<span class="en-term">Patient Profile</span>)</th>
-                <th>الخيار الدوائي الأول (<span class="en-term">First-Choice Drug in Egypt</span>)</th>
-                <th>الأدوية المحظورة في هذا المريض (<span class="en-term">Strictly Avoid</span>)</th>
-                <th>العلة الفسيولوجية والسريرية (<span class="en-term">Clinical Rationale</span>)</th>
+                <th>السيناريو الإكلينيكي بالعيادة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Patient Profile</span>)</bdi></th>
+                <th>الخيار الدوائي الأول <bdi dir="ltr" class="paren-unit">(<span class="en-term">First-Choice Drug in Egypt</span>)</bdi></th>
+                <th>الأدوية المحظورة في هذا المريض <bdi dir="ltr" class="paren-unit">(<span class="en-term">Strictly Avoid</span>)</bdi></th>
+                <th>العلة الفسيولوجية والسريرية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Clinical Rationale</span>)</bdi></th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>مريض قلب / جلطة تاجية سابقة / مسن (<span class="en-term">Post-MI / Elderly / Cardiac</span>)</strong></td>
-                <td><span class="generic-pill">Sertraline</span> (<span class="brand-crown">👑 Lustral / Moodapex 50mg OD</span>)</td>
-                <td><span class="generic-pill">TCAs</span> (<span class="trade-pill">Tryptizol / Anafranil</span>) والجرعات العالية من <span class="generic-pill">Citalopram / Venlafaxine</span></td>
-                <td>الـ <span class="generic-pill">Sertraline</span> هو الأكثر أماناً على الـ <span class="en-term">QTc</span> والصفائح الدموية في دراسات ما بعد احتشاء عضلة القلب (<span class="en-term">SADHART Trial</span>).</td>
+                <td data-label="السيناريو الإكلينيكي بالعيادة ( Patient Profile )"><strong>مريض قلب / جلطة تاجية سابقة / مسن <bdi dir="ltr" class="paren-unit">(<span class="en-term">Post-MI / Elderly / Cardiac</span>)</bdi></strong></td>
+                <td data-label="الخيار الدوائي الأول ( First-Choice Drug in Egypt )"><span class="generic-pill">Sertraline</span> (<span class="brand-crown">👑 Lustral / Moodapex 50mg OD</span>)</td>
+                <td data-label="الأدوية المحظورة في هذا المريض ( Strictly Avoid )"><span class="generic-pill">TCAs</span> (<span class="trade-pill">Tryptizol / Anafranil</span>) والجرعات العالية من <span class="generic-pill">Citalopram / Venlafaxine</span></td>
+                <td data-label="العلة الفسيولوجية والسريرية ( Clinical Rationale )">الـ <span class="generic-pill">Sertraline</span> هو الأكثر أماناً على الـ <span class="en-term">QTc</span> والصفائح الدموية في دراسات ما بعد احتشاء عضلة القلب <bdi dir="ltr" class="paren-unit">(<span class="en-term">SADHART Trial</span>)</bdi>.</td>
               </tr>
               <tr>
-                <td><strong>اكتئاب سوداوي مع أرق فجر شديد وفقدان وزن (<span class="en-term">Melancholic + Anorexia + Insomnia</span>)</strong></td>
-                <td><span class="generic-pill">Mirtazapine</span> (<span class="brand-crown">👑 Remeron / Mirzagen 15–30mg HS</span>)</td>
-                <td><span class="generic-pill">Bupropion</span> (<span class="trade-pill">Wellbutrin</span>) أو <span class="generic-pill">Fluoxetine</span> مساءً</td>
-                <td>غلق مستقبلات <span class="en-term">H1 &amp; 5-HT2C/5-HT3</span> يمنح نوماً عميقاً ويفتح الشهية ويزيل الغثيان فوراً.</td>
+                <td data-label="السيناريو الإكلينيكي بالعيادة ( Patient Profile )"><strong>اكتئاب سوداوي مع أرق فجر شديد وفقدان وزن <bdi dir="ltr">(&#8288;<span class="en-term">Melancholic + Anorexia + Insomnia</span>&#8288;)</bdi></strong></td>
+                <td data-label="الخيار الدوائي الأول ( First-Choice Drug in Egypt )"><span class="generic-pill">Mirtazapine</span> (<span class="brand-crown">👑 Remeron / Mirzagen 15–30mg HS</span>)</td>
+                <td data-label="الأدوية المحظورة في هذا المريض ( Strictly Avoid )"><span class="generic-pill">Bupropion</span> (<span class="trade-pill">Wellbutrin</span>) أو <span class="generic-pill">Fluoxetine</span> مساءً</td>
+                <td data-label="العلة الفسيولوجية والسريرية ( Clinical Rationale )">غلق مستقبلات <span class="en-term">H1 &amp; 5-HT2C/5-HT3</span> يمنح نوماً عميقاً ويفتح الشهية ويزيل الغثيان فوراً.</td>
               </tr>
               <tr>
-                <td><strong>اكتئاب غير نمطي مع سمنة وفرط نوم أو ضعف جنسي (<span class="en-term">Atypical MDD / Sexual Dysfunction</span>)</strong></td>
-                <td><span class="generic-pill">Bupropion XL</span> (<span class="brand-crown">👑 Wellbutrin XL 150–300mg AM</span>) أو <span class="generic-pill">Vortioxetine</span> (<span class="trade-pill">Brintellix</span>)</td>
-                <td><span class="generic-pill">Mirtazapine</span> و<span class="generic-pill">Paroxetine</span> (<span class="trade-pill">Seroxat</span>)</td>
-                <td>يعمل على <span class="en-term">Dopamine &amp; Norepinephrine (NDRI)</span> فينشط اليقظة ويخفض الوزن ولا يسبب أي فتور جنسي.</td>
+                <td data-label="السيناريو الإكلينيكي بالعيادة ( Patient Profile )"><strong>اكتئاب غير نمطي مع سمنة وفرط نوم أو ضعف جنسي <bdi dir="ltr">(&#8288;<span class="en-term">Atypical MDD / Sexual Dysfunction</span>&#8288;)</bdi></strong></td>
+                <td data-label="الخيار الدوائي الأول ( First-Choice Drug in Egypt )"><span class="generic-pill">Bupropion XL</span> (<span class="brand-crown">👑 Wellbutrin XL 150–300mg AM</span>) أو <span class="generic-pill">Vortioxetine</span> (<span class="trade-pill">Brintellix</span>)</td>
+                <td data-label="الأدوية المحظورة في هذا المريض ( Strictly Avoid )"><span class="generic-pill">Mirtazapine</span> و<span class="generic-pill">Paroxetine</span> (<span class="trade-pill">Seroxat</span>)</td>
+                <td data-label="العلة الفسيولوجية والسريرية ( Clinical Rationale )">يعمل على <span class="en-term">Dopamine &amp; Norepinephrine (NDRI)</span> فينشط اليقظة ويخفض الوزن ولا يسبب أي فتور جنسي.</td>
               </tr>
               <tr>
-                <td><strong>اكتئاب مصحوب بمرض صرع أو تشنجات (<span class="en-term">MDD + Epilepsy / Seizures</span>)</strong></td>
-                <td><span class="generic-pill">Escitalopram</span> (<span class="brand-crown">👑 Cipralex 10mg</span>) أو <span class="generic-pill">Sertraline</span> (<span class="trade-pill">Lustral 50mg</span>)</td>
-                <td><strong>حظر مطلق لـ <span class="generic-pill">Bupropion</span> (<span class="trade-pill">Wellbutrin</span>) و<span class="generic-pill">Clomipramine</span> (<span class="trade-pill">Anafranil</span>)</strong></td>
-                <td>الـ <span class="generic-pill">Bupropion</span> والـ <span class="generic-pill">TCAs</span> يخفضان عتبة التشنج (<span class="en-term">Lower Seizure Threshold</span>) ويفجران نوبات صرعية!</td>
+                <td data-label="السيناريو الإكلينيكي بالعيادة ( Patient Profile )"><strong>اكتئاب مصحوب بمرض صرع أو تشنجات <bdi dir="ltr" class="paren-unit">(<span class="en-term">MDD + Epilepsy / Seizures</span>)</bdi></strong></td>
+                <td data-label="الخيار الدوائي الأول ( First-Choice Drug in Egypt )"><span class="generic-pill">Escitalopram</span> (<span class="brand-crown">👑 Cipralex 10mg</span>) أو <span class="generic-pill">Sertraline</span> (<span class="trade-pill">Lustral 50mg</span>)</td>
+                <td data-label="الأدوية المحظورة في هذا المريض ( Strictly Avoid )"><strong>حظر مطلق لـ <span class="generic-pill">Bupropion</span> (<span class="trade-pill">Wellbutrin</span>) و<span class="generic-pill">Clomipramine</span> (<span class="trade-pill">Anafranil</span>)</strong></td>
+                <td data-label="العلة الفسيولوجية والسريرية ( Clinical Rationale )">الـ <span class="generic-pill">Bupropion</span> والـ <span class="generic-pill">TCAs</span> يخفضان عتبة التشنج <bdi dir="ltr" class="paren-unit">(<span class="en-term">Lower Seizure Threshold</span>)</bdi> ويفجران نوبات صرعية!</td>
               </tr>
               <tr>
-                <td><strong>اكتئاب مصحوب بالتهاب أعصاب سكري أو ألم ظهر مزمن (<span class="en-term">MDD + Neuropathic Pain</span>)</strong></td>
-                <td><span class="generic-pill">Duloxetine</span> (<span class="brand-crown">👑 Cymbalta / Cymbatex 60mg OD</span>)</td>
-                <td>المسكنات الأفيونية مثل <span class="generic-pill">Tramadol</span></td>
-                <td>تثبيط <span class="en-term">NET</span> ينشط المسارات الهابطة المثبطة للألم (<span class="en-term">Descending Inhibitory Pain Pathways</span>) في الحبل الشوكي.</td>
+                <td data-label="السيناريو الإكلينيكي بالعيادة ( Patient Profile )"><strong>اكتئاب مصحوب بالتهاب أعصاب سكري أو ألم ظهر مزمن <bdi dir="ltr" class="paren-unit">(<span class="en-term">MDD + Neuropathic Pain</span>)</bdi></strong></td>
+                <td data-label="الخيار الدوائي الأول ( First-Choice Drug in Egypt )"><span class="generic-pill">Duloxetine</span> (<span class="brand-crown">👑 Cymbalta / Cymbatex 60mg OD</span>)</td>
+                <td data-label="الأدوية المحظورة في هذا المريض ( Strictly Avoid )">المسكنات الأفيونية مثل <span class="generic-pill">Tramadol</span></td>
+                <td data-label="العلة الفسيولوجية والسريرية ( Clinical Rationale )">تثبيط <span class="en-term">NET</span> ينشط المسارات الهابطة المثبطة للألم <bdi dir="ltr">(&#8288;<span class="en-term">Descending Inhibitory Pain Pathways</span>&#8288;)</bdi> في الحبل الشوكي.</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <h3 class="section-h3">2. جدول التفريق الفوري بين متلازمة السيروتونين (<span class="en-term">Serotonin Syndrome</span>) والمتلازمة الخبيثة لمضادات الذهان (<span class="en-term">NMS</span>)</h3>
+        <h3 class="section-h3">2. جدول التفريق الفوري بين متلازمة السيروتونين <bdi dir="ltr" class="paren-unit">(<span class="en-term">Serotonin Syndrome</span>)</bdi> والمتلازمة الخبيثة لمضادات الذهان <bdi dir="ltr" class="paren-unit">(<span class="en-term">NMS</span>)</bdi></h3>
         <div class="table-wrap">
           <table class="clinical-table">
             <thead>
               <tr>
                 <th>وجه المقارنة بالطوارئ</th>
-                <th>متلازمة السيروتونين (<span class="en-term">Lethal Serotonin Syndrome</span>)</th>
-                <th>المتلازمة الخبيثة لمضادات الذهان (<span class="en-term">Neuroleptic Malignant Syndrome - NMS</span>)</th>
+                <th>متلازمة السيروتونين <bdi dir="ltr" class="paren-unit">(<span class="en-term">Lethal Serotonin Syndrome</span>)</bdi></th>
+                <th>المتلازمة الخبيثة لمضادات الذهان <bdi dir="ltr">(&#8288;<span class="en-term">Neuroleptic Malignant Syndrome - NMS</span>&#8288;)</bdi></th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>الدواء المسبب (<span class="en-term">Offending Drug</span>)</strong></td>
-                <td>أدوية السيروتونين (<span class="generic-pill">SSRI / SNRI / TCA</span>) + <span class="generic-pill">Tramadol / Dextromethorphan / Linezolid</span>.</td>
-                <td>حاصرات مستقبلات الدوبامين <span class="en-term">D2</span> (مثل <span class="generic-pill">Haloperidol</span> <span class="trade-pill">Haldol</span> أو سحب مفاجئ لأدوية الشلل الرعاش).</td>
+                <td data-label="وجه المقارنة بالطوارئ"><strong>الدواء المسبب <bdi dir="ltr" class="paren-unit">(<span class="en-term">Offending Drug</span>)</bdi></strong></td>
+                <td data-label="متلازمة السيروتونين ( Lethal Serotonin Syndrome )">أدوية السيروتونين (<span class="generic-pill">SSRI / SNRI / TCA</span>) + <span class="generic-pill">Tramadol / Dextromethorphan / Linezolid</span>.</td>
+                <td data-label="المتلازمة الخبيثة لمضادات الذهان (⁠ Neuroleptic Malignant Syndrome - NMS ⁠)">حاصرات مستقبلات الدوبامين <span class="en-term">D2</span> (مثل <span class="generic-pill">Haloperidol</span> <span class="trade-pill">Haldol</span> أو سحب مفاجئ لأدوية الشلل الرعاش).</td>
               </tr>
               <tr>
-                <td><strong>المدى الزمني لبداية الأعراض (<span class="en-term">Onset Kinetics</span>)</strong></td>
-                <td><strong>خاطف وسريع جداً (<span class="math-pill">Within 6 to 24 Hours</span>)</strong> من إضافة الدواء الثاني أو رفع الجرعة.</td>
-                <td>بطيء وتدريجي على مدار <strong>أيام إلى أسبوعين (<span class="math-pill">1 to 14 Days</span>)</strong>.</td>
+                <td data-label="وجه المقارنة بالطوارئ"><strong>المدى الزمني لبداية الأعراض <bdi dir="ltr" class="paren-unit">(<span class="en-term">Onset Kinetics</span>)</bdi></strong></td>
+                <td data-label="متلازمة السيروتونين ( Lethal Serotonin Syndrome )"><strong>خاطف وسريع جداً (<span class="math-pill">Within 6 to 24 Hours</span>)</strong> من إضافة الدواء الثاني أو رفع الجرعة.</td>
+                <td data-label="المتلازمة الخبيثة لمضادات الذهان (⁠ Neuroleptic Malignant Syndrome - NMS ⁠)">بطيء وتدريجي على مدار <strong>أيام إلى أسبوعين (<span class="math-pill">1 to 14 Days</span>)</strong>.</td>
               </tr>
               <tr>
-                <td><strong>الفحص العصبي العضلي (<span class="en-term">Neuromuscular Signature</span>)</strong></td>
-                <td><strong>رمع الكاحل التلقائي واشتداد المنعكسات (<span class="en-term">Spontaneous Ankle Clonus &amp; Hyperreflexia</span>)</strong> + اتساع حدقة العين (<span class="en-term">Mydriasis</span>) وإسهال.</td>
-                <td><strong>تخشب أنبوب الرصاص (<span class="en-term">Lead-Pipe Muscle Rigidity</span>)</strong> مع <strong>خفوت المنعكسات (<span class="en-term">Hyporeflexia / Bradyreflexia</span>)</strong> وارتفاع <span class="math-pill">CK &gt; 10,000 U/L</span>.</td>
+                <td data-label="وجه المقارنة بالطوارئ"><strong>الفحص العصبي العضلي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Neuromuscular Signature</span>)</bdi></strong></td>
+                <td data-label="متلازمة السيروتونين ( Lethal Serotonin Syndrome )"><strong>رمع الكاحل التلقائي واشتداد المنعكسات <bdi dir="ltr">(&#8288;<span class="en-term">Spontaneous Ankle Clonus &amp; Hyperreflexia</span>&#8288;)</bdi></strong> + اتساع حدقة العين <bdi dir="ltr" class="paren-unit">(<span class="en-term">Mydriasis</span>)</bdi> وإسهال.</td>
+                <td data-label="المتلازمة الخبيثة لمضادات الذهان (⁠ Neuroleptic Malignant Syndrome - NMS ⁠)"><strong>تخشب أنبوب الرصاص <bdi dir="ltr" class="paren-unit">(<span class="en-term">Lead-Pipe Muscle Rigidity</span>)</bdi></strong> مع <strong>خفوت المنعكسات <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hyporeflexia / Bradyreflexia</span>)</bdi></strong> وارتفاع <span class="math-pill">CK &gt; 10,000 U/L</span>.</td>
               </tr>
               <tr>
-                <td><strong>الترياق النوعي (<span class="en-term">Specific Antidote</span>)</strong></td>
-                <td>إيقاف الأدوية + تبريد + <span class="generic-pill">IV Lorazepam</span> + مضاد السيروتونين <span class="generic-pill">Cyproheptadine</span> (<span class="trade-pill">Triactin 12mg Load</span>).</td>
-                <td>إيقاف مضاد الذهان + تبريد ومحاليل + باسط العضلات <span class="generic-pill">Dantrolene IV</span> أو محفز الدوبامين <span class="generic-pill">Bromocriptine</span>.</td>
+                <td data-label="وجه المقارنة بالطوارئ"><strong>الترياق النوعي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Specific Antidote</span>)</bdi></strong></td>
+                <td data-label="متلازمة السيروتونين ( Lethal Serotonin Syndrome )">إيقاف الأدوية + تبريد + <span class="generic-pill">IV Lorazepam</span> + مضاد السيروتونين <span class="generic-pill">Cyproheptadine</span> (<span class="trade-pill">Triactin 12mg Load</span>).</td>
+                <td data-label="المتلازمة الخبيثة لمضادات الذهان (⁠ Neuroleptic Malignant Syndrome - NMS ⁠)">إيقاف مضاد الذهان + تبريد ومحاليل + باسط العضلات <span class="generic-pill">Dantrolene IV</span> أو محفز الدوبامين <span class="generic-pill">Bromocriptine</span>.</td>
               </tr>
             </tbody>
           </table>
@@ -3271,7 +3296,7 @@
         out.className = 'alert-box alert-danger';
         out.innerHTML =
           '<strong>⚡ تحذير فخ الاكتئاب ثنائي القطب (Bipolar Depression — Manic Switch Alert!):</strong><br>' +
-          '• <strong>القاعدة الذهبية:</strong> يُحظر حظراً مطلقاً كتابة <span class="generic-pill">SSRIs</span> أو <span class="generic-pill">SNRIs</span> كعلاج منفرد (<span class="en-term">Monotherapy</span>) لأنها تفجر نوبة هوس ذهاني حاد (<span class="en-term">Iatrogenic Manic Switch</span>)!<br>' +
+          '• <strong>القاعدة الذهبية:</strong> يُحظر حظراً مطلقاً كتابة <span class="generic-pill">SSRIs</span> أو <span class="generic-pill">SNRIs</span> كعلاج منفرد <bdi dir="ltr" class="paren-unit">(<span class="en-term">Monotherapy</span>)</bdi> لأنها تفجر نوبة هوس ذهاني حاد <bdi dir="ltr" class="paren-unit">(<span class="en-term">Iatrogenic Manic Switch</span>)</bdi>!<br>' +
           '• <strong>البروتوكول الآمن بالسوق المصري:</strong> ابدأ بـ <span class="generic-pill">Quetiapine XR</span> (<span class="trade-pill">Seroquel XR 50mg &rarr; 300mg PO HS</span>) أو <span class="generic-pill">Lamotrigine</span> (<span class="trade-pill">Lamictal 25mg &rarr; 200mg تدريجياً</span>) أو مزيج <span class="generic-pill">Olanzapine 5mg + Fluoxetine 20mg</span>.';
         return;
       }
@@ -3292,14 +3317,14 @@
       } else if (pheno === 'neuropathic') {
         drugRec = '<span class="generic-pill">Duloxetine</span> (<span class="brand-crown">👑 Cymbalta / Cymbatex 30mg &rarr; 60mg PO OD</span>) لعلاج الاكتئاب وآلام الأعصاب والظهر معاً.';
       } else if (pheno === 'geriatric') {
-        drugRec = '<span class="generic-pill">Sertraline</span> (<span class="brand-crown">👑 Lustral / Moodapex 25mg &rarr; 50mg PO OD</span>) — الأكثر أماناً على عضلة القلب والـ QTc وعلاج الخرف الكاذب (<span class="en-term">Geriatric Pseudodementia</span>).';
+        drugRec = '<span class="generic-pill">Sertraline</span> (<span class="brand-crown">👑 Lustral / Moodapex 25mg &rarr; 50mg PO OD</span>) — الأكثر أماناً على عضلة القلب والـ QTc وعلاج الخرف الكاذب <bdi dir="ltr" class="paren-unit">(<span class="en-term">Geriatric Pseudodementia</span>)</bdi>.';
       } else {
         drugRec = '<span class="generic-pill">Escitalopram</span> (<span class="brand-crown">👑 Cipralex 5mg &times; 7d &rarr; 10mg PO OD</span>) بعد الفطار.';
       }
 
       const q9Note = q9 > 0
         ? '<br>• <strong>تنبيه الأمان (Q9 = ' + q9 + '):</strong> توجد أفكار انتحارية سلبية/متوسطة؛ يُلزم إبرام <strong>عقد الأمان السلوكي (Suicide Safety Contract)</strong> وتسليم الأدوية ليد الأهل حصراً والمتابعة خلال 7 أيام.'
-        : '<br>• <strong>توثيق الأمان:</strong> نفي النية الانتحارية النشطة (<span class="en-term">Negative Active Suicidal Intent</span>) وتدوين عقد الأمان في التذكرة.';
+        : '<br>• <strong>توثيق الأمان:</strong> نفي النية الانتحارية النشطة <bdi dir="ltr">(&#8288;<span class="en-term">Negative Active Suicidal Intent</span>&#8288;)</bdi> وتدوين عقد الأمان في التذكرة.';
 
       out.className = q9 > 0 ? 'alert-box alert-warning' : 'alert-box alert-success';
       out.innerHTML =
