@@ -325,7 +325,7 @@
 
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
       gap: 0.75rem;
     }
 
@@ -693,7 +693,7 @@
        ========================================================================== */
     .calc-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(410px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(410px, 100%), 1fr));
       gap: 1.25rem;
     }
 
@@ -727,7 +727,7 @@
 
     .form-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(155px, 100%), 1fr));
       gap: 0.65rem;
     }
 
@@ -884,7 +884,7 @@
        ========================================================================== */
     .atlas-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(480px, 100%), 1fr));
       gap: 1.25rem;
     }
 
@@ -985,7 +985,50 @@
     .btn-action:hover {
       background: var(--primary-hover);
     }
-  </style>
+  
+    /* fix (measured <480): tables scrolled inside their card; stack each row with its column label instead */
+    @media (max-width: 480px) {
+      .table-responsive{overflow-x:visible}
+      table.clinical-table{display:block;width:100%}
+      table.clinical-table thead{display:none}
+      table.clinical-table tbody,table.clinical-table tr{display:block;width:100%}
+      table.clinical-table tr{border:1px solid var(--border);border-radius:10px;margin-bottom:0.6rem;padding:0.35rem 0.5rem;background:var(--bg-surface)}
+      table.clinical-table td{display:flex;flex-wrap:wrap;gap:0.35rem;border:0;border-bottom:1px dashed var(--border);padding:0.35rem 0;width:100%}
+      table.clinical-table td:last-child{border-bottom:0}
+      table.clinical-table td::before{content:attr(data-label);font-weight:800;color:var(--text-muted);flex:0 0 auto;max-width:100%}
+      table.clinical-table td:not([data-label])::before{content:none}
+    }
+
+    /* fix (measured 320/390): brand badge could not shrink inside the utility bar -> page-wide horizontal scroll */
+    .brand-badge{white-space:normal;overflow-wrap:anywhere;max-width:100%}
+    .brand-cluster{flex-wrap:wrap;min-width:0;max-width:100%}
+    .utility-inner{min-width:0;max-width:100%}
+    .util-btn{max-width:100%;white-space:normal}
+    .originator-pill{white-space:normal;max-width:100%}
+
+    /* fix (measured 320/390): .sub-heading could not wrap -> clipped text and page-wide overflow */
+    .sub-heading{white-space:normal;overflow-wrap:anywhere;max-width:100%;min-width:0}
+    .micro-card{min-width:0}
+    .micro-body{min-width:0}
+
+    /* fix (measured 320): tracker/utility inner rows could not shrink */
+    .study-tracker-inner,.utility-inner,.domain-grid{min-width:0;max-width:100%}
+    .study-tracker-inner{flex-wrap:wrap}
+    .study-tracker-bar{min-width:0;max-width:100%}
+
+    /* fix (measured 320): grid/flex children kept their min-content width and pushed the page */
+    .domain-grid > *,.study-tracker-inner > *,.tracker-stats > *,.case-header > *{min-width:0;max-width:100%}
+    .domain-box,.tracker-stats,.case-card,.case-header,.examiner-script-box,.viva-box{min-width:0;max-width:100%;overflow-wrap:anywhere}
+    .tracker-stats{flex-wrap:wrap}
+
+    /* fix (measured 320): utility bar children kept min-content width */
+    .utility-inner{flex-wrap:wrap;min-width:0;max-width:100%}
+    .utility-inner > *{min-width:0;max-width:100%}
+    .brand-cluster{min-width:0;max-width:100%;flex-wrap:wrap}
+    .brand-title{min-width:0;max-width:100%;overflow-wrap:anywhere}
+    .util-label,.util-btn{max-width:100%;white-space:normal;min-width:0}
+    .top-utility-bar{min-width:0;max-width:100%}
+</style>
 </head>
 <body>
 
@@ -1276,34 +1319,34 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>Plasma Glucose</strong></td>
-                <td><span class="en-term">&gt; 250 mg/dL</span></td>
-                <td><span class="en-term">&gt; 250 mg/dL</span></td>
-                <td><span class="en-term">&gt; 250 mg/dL</span></td>
+                <td data-label="المعيار الإكلينيكي / المعملي"><strong>Plasma Glucose</strong></td>
+                <td data-label="الحالة الخفيفة ( Mild DKA )"><span class="en-term">&gt; 250 mg/dL</span></td>
+                <td data-label="الحالة المتوسطة ( Moderate DKA )"><span class="en-term">&gt; 250 mg/dL</span></td>
+                <td data-label="الحالة الشديدة ( Severe DKA — ICU Emergency )"><span class="en-term">&gt; 250 mg/dL</span></td>
               </tr>
               <tr>
-                <td><strong>Arterial / Venous pH</strong></td>
-                <td><span class="en-term">7.25 – 7.30</span></td>
-                <td><span class="en-term">7.00 – 7.24</span></td>
-                <td><strong><span class="en-term">&lt; 7.00</span></strong></td>
+                <td data-label="المعيار الإكلينيكي / المعملي"><strong>Arterial / Venous pH</strong></td>
+                <td data-label="الحالة الخفيفة ( Mild DKA )"><span class="en-term">7.25 – 7.30</span></td>
+                <td data-label="الحالة المتوسطة ( Moderate DKA )"><span class="en-term">7.00 – 7.24</span></td>
+                <td data-label="الحالة الشديدة ( Severe DKA — ICU Emergency )"><strong><span class="en-term">&lt; 7.00</span></strong></td>
               </tr>
               <tr>
-                <td><strong>Serum Bicarbonate (HCO3-)</strong></td>
-                <td><span class="en-term">15 – 18 mEq/L</span></td>
-                <td><span class="en-term">10 – 14.9 mEq/L</span></td>
-                <td><strong><span class="en-term">&lt; 10 mEq/L</span></strong></td>
+                <td data-label="المعيار الإكلينيكي / المعملي"><strong>Serum Bicarbonate (HCO3-)</strong></td>
+                <td data-label="الحالة الخفيفة ( Mild DKA )"><span class="en-term">15 – 18 mEq/L</span></td>
+                <td data-label="الحالة المتوسطة ( Moderate DKA )"><span class="en-term">10 – 14.9 mEq/L</span></td>
+                <td data-label="الحالة الشديدة ( Severe DKA — ICU Emergency )"><strong><span class="en-term">&lt; 10 mEq/L</span></strong></td>
               </tr>
               <tr>
-                <td><strong>Anion Gap: Na - (Cl + HCO3)</strong></td>
-                <td><span class="en-term">&gt; 10 mEq/L</span></td>
-                <td><span class="en-term">&gt; 12 mEq/L</span></td>
-                <td><strong><span class="en-term">&gt; 12 mEq/L</span></strong></td>
+                <td data-label="المعيار الإكلينيكي / المعملي"><strong>Anion Gap: Na - (Cl + HCO3)</strong></td>
+                <td data-label="الحالة الخفيفة ( Mild DKA )"><span class="en-term">&gt; 10 mEq/L</span></td>
+                <td data-label="الحالة المتوسطة ( Moderate DKA )"><span class="en-term">&gt; 12 mEq/L</span></td>
+                <td data-label="الحالة الشديدة ( Severe DKA — ICU Emergency )"><strong><span class="en-term">&gt; 12 mEq/L</span></strong></td>
               </tr>
               <tr>
-                <td><strong>Mental Status / Sensorium</strong></td>
-                <td>واعٍ تماماً (<span class="en-term">Alert</span>)</td>
-                <td>نعاس أو خمول طفيف (<span class="en-term">Alert / Drowsy</span>)</td>
-                <td>ذهول أو غيبوبة كاملة (<span class="en-term">Stupor / Coma</span>)</td>
+                <td data-label="المعيار الإكلينيكي / المعملي"><strong>Mental Status / Sensorium</strong></td>
+                <td data-label="الحالة الخفيفة ( Mild DKA )">واعٍ تماماً (<span class="en-term">Alert</span>)</td>
+                <td data-label="الحالة المتوسطة ( Moderate DKA )">نعاس أو خمول طفيف (<span class="en-term">Alert / Drowsy</span>)</td>
+                <td data-label="الحالة الشديدة ( Severe DKA — ICU Emergency )">ذهول أو غيبوبة كاملة (<span class="en-term">Stupor / Coma</span>)</td>
               </tr>
             </tbody>
           </table>
@@ -1355,19 +1398,19 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong style="color:#dc2626;">القاعدة الحمراء: <span class="en-term">K+ &lt; 3.3 mEq/L</span></strong></td>
-                <td><span class="act-stop">HOLD INSULIN COMPLETELY!</span><br>يُمنع إعطاء نقطة أنسولين واحدة لتجنب <span class="en-term">Fatal VF / Cardiac Arrest</span>.</td>
-                <td>إعطاء <strong>20 إلى 40 mEq/ساعة</strong> (أي <strong>1 إلى 2 أمبول بوتاسيوم/ساعة</strong> في المحاليل) حتى يرتفع البوتاسيوم فوق <span class="en-term">3.3 mEq/L</span>، ثم نبدأ الأنسولين.</td>
+                <td data-label="قراءة البوتاسيوم الأولية بالمعمل"><strong style="color:#dc2626;">القاعدة الحمراء: <span class="en-term">K+ &lt; 3.3 mEq/L</span></strong></td>
+                <td data-label="القرار الإكلينيكي للأنسولين"><span class="act-stop">HOLD INSULIN COMPLETELY!</span><br>يُمنع إعطاء نقطة أنسولين واحدة لتجنب <span class="en-term">Fatal VF / Cardiac Arrest</span>.</td>
+                <td data-label="بروتوكول تعويض البوتاسيوم ( KCl 15% Ampoules )">إعطاء <strong>20 إلى 40 mEq/ساعة</strong> (أي <strong>1 إلى 2 أمبول بوتاسيوم/ساعة</strong> في المحاليل) حتى يرتفع البوتاسيوم فوق <span class="en-term">3.3 mEq/L</span>، ثم نبدأ الأنسولين.</td>
               </tr>
               <tr>
-                <td><strong style="color:#16a34a;">القاعدة الخضراء: <span class="en-term">K+ 3.3 – 5.2 mEq/L</span></strong></td>
-                <td><span class="act-keep">START INSULIN INFUSION NOW</span><br>ابدأ الأنسولين بالتزامن مع البوتاسيوم.</td>
-                <td>إضافة <strong>20 إلى 30 mEq</strong> (أي <strong>1 إلى 1.5 أمبول بوتاسيوم</strong>) لكل لتر من المحاليل الوريدية للحفاظ على البوتاسيوم في النطاق الآمن (<span class="en-term">4.0 – 5.0 mEq/L</span>).</td>
+                <td data-label="قراءة البوتاسيوم الأولية بالمعمل"><strong style="color:#16a34a;">القاعدة الخضراء: <span class="en-term">K+ 3.3 – 5.2 mEq/L</span></strong></td>
+                <td data-label="القرار الإكلينيكي للأنسولين"><span class="act-keep">START INSULIN INFUSION NOW</span><br>ابدأ الأنسولين بالتزامن مع البوتاسيوم.</td>
+                <td data-label="بروتوكول تعويض البوتاسيوم ( KCl 15% Ampoules )">إضافة <strong>20 إلى 30 mEq</strong> (أي <strong>1 إلى 1.5 أمبول بوتاسيوم</strong>) لكل لتر من المحاليل الوريدية للحفاظ على البوتاسيوم في النطاق الآمن (<span class="en-term">4.0 – 5.0 mEq/L</span>).</td>
               </tr>
               <tr>
-                <td><strong style="color:#d97706;">قاعدة الانتظار: <span class="en-term">K+ &gt; 5.2 mEq/L</span></strong></td>
-                <td><span class="act-keep">START INSULIN INFUSION NOW</span><br>الأنسولين سيخفض البوتاسيوم تلقائياً.</td>
-                <td><strong>لا تُضف أي بوتاسيوم</strong> للمحاليل حالياً، مع إعادة قياس البوتاسيوم كل ساعتين (<span class="en-term">q2h</span>) للبدء في تعويضه فور نزوله تحت <span class="en-term">5.2 mEq/L</span>.</td>
+                <td data-label="قراءة البوتاسيوم الأولية بالمعمل"><strong style="color:#d97706;">قاعدة الانتظار: <span class="en-term">K+ &gt; 5.2 mEq/L</span></strong></td>
+                <td data-label="القرار الإكلينيكي للأنسولين"><span class="act-keep">START INSULIN INFUSION NOW</span><br>الأنسولين سيخفض البوتاسيوم تلقائياً.</td>
+                <td data-label="بروتوكول تعويض البوتاسيوم ( KCl 15% Ampoules )"><strong>لا تُضف أي بوتاسيوم</strong> للمحاليل حالياً، مع إعادة قياس البوتاسيوم كل ساعتين (<span class="en-term">q2h</span>) للبدء في تعويضه فور نزوله تحت <span class="en-term">5.2 mEq/L</span>.</td>
               </tr>
             </tbody>
           </table>
@@ -1913,53 +1956,53 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>الأنسولين المائي الوريدي للـ DKA</strong></td>
-                <td><span class="generic-pill">Regular Soluble Human Insulin</span></td>
-                <td><span class="brand-crown">👑 Actrapid HM 100 IU/mL</span> <span class="brand-crown">👑 Humulin R</span> <span class="trade-pill">Insuman Rapid</span></td>
-                <td>الأنسولين الوحيد المسموح في مضخة الوريد لإيقاف الـ <span class="en-term">Lipolysis &amp; Ketogenesis</span>.</td>
-                <td>50 وحدة في 50 مل ملح (1U = 1mL) بمعدل <span class="en-term">0.1 U/kg/hr</span> (الوزن ÷ 10 مل/ساعة)؛ نصف عمره الوريدي 5 دقائق فقط!</td>
+                <td data-label="الفئة العلاجية"><strong>الأنسولين المائي الوريدي للـ DKA</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Regular Soluble Human Insulin</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Actrapid HM 100 IU/mL</span> <span class="brand-crown">👑 Humulin R</span> <span class="trade-pill">Insuman Rapid</span></td>
+                <td data-label="دوره في بروتوكول الـ DKA">الأنسولين الوحيد المسموح في مضخة الوريد لإيقاف الـ <span class="en-term">Lipolysis &amp; Ketogenesis</span>.</td>
+                <td data-label="الجرعة والتحذيرات الحرجة">50 وحدة في 50 مل ملح (1U = 1mL) بمعدل <span class="en-term">0.1 U/kg/hr</span> (الوزن ÷ 10 مل/ساعة)؛ نصف عمره الوريدي 5 دقائق فقط!</td>
               </tr>
               <tr>
-                <td><strong>أمبولات تعويض البوتاسيوم</strong></td>
-                <td><span class="generic-pill">Potassium Chloride 15% (KCl)</span></td>
-                <td><span class="brand-crown">👑 Potassium Chloride 15% (10 mL Amp = 20 mEq)</span></td>
-                <td>حارس عضلة القلب ومنع الـ <span class="en-term">Fatal Ventricular Fibrillation</span> أثناء ضخ الأنسولين.</td>
-                <td>إذا <span class="en-term">K+ &lt; 3.3</span>: أوقف الأنسولين وأعطِ 1–2 أمبول/ساعة؛ إذا <span class="en-term">3.3–5.2</span>: أضف 1–1.5 أمبول لكل لتر محلول.</td>
+                <td data-label="الفئة العلاجية"><strong>أمبولات تعويض البوتاسيوم</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Potassium Chloride 15% (KCl)</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Potassium Chloride 15% (10 mL Amp = 20 mEq)</span></td>
+                <td data-label="دوره في بروتوكول الـ DKA">حارس عضلة القلب ومنع الـ <span class="en-term">Fatal Ventricular Fibrillation</span> أثناء ضخ الأنسولين.</td>
+                <td data-label="الجرعة والتحذيرات الحرجة">إذا <span class="en-term">K+ &lt; 3.3</span>: أوقف الأنسولين وأعطِ 1–2 أمبول/ساعة؛ إذا <span class="en-term">3.3–5.2</span>: أضف 1–1.5 أمبول لكل لتر محلول.</td>
               </tr>
               <tr>
-                <td><strong>المحاليل الوريدية للإنعاش</strong></td>
-                <td><span class="generic-pill">NaCl 0.9% / NaCl 0.45% / Dextrose 5%</span></td>
-                <td><span class="brand-crown">👑 Normal Saline 0.9% (500 mL)</span> <span class="trade-pill">Dextrose 5% (D5W)</span> <span class="trade-pill">Glucose/Saline</span></td>
-                <td>إصلاح الجفاف (<span class="en-term">6–9L deficit</span>) وحماية الكلى، ثم إضافة <span class="en-term">D5W</span> عند نزول السكر لـ 200–250.</td>
-                <td>1–1.5 لتر ملح 0.9% بأول ساعة للبالغين، ثم 250–500 مل/ساعة؛ وفي الأطفال 10–20 مل/كجم ببطء.</td>
+                <td data-label="الفئة العلاجية"><strong>المحاليل الوريدية للإنعاش</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">NaCl 0.9% / NaCl 0.45% / Dextrose 5%</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Normal Saline 0.9% (500 mL)</span> <span class="trade-pill">Dextrose 5% (D5W)</span> <span class="trade-pill">Glucose/Saline</span></td>
+                <td data-label="دوره في بروتوكول الـ DKA">إصلاح الجفاف (<span class="en-term">6–9L deficit</span>) وحماية الكلى، ثم إضافة <span class="en-term">D5W</span> عند نزول السكر لـ 200–250.</td>
+                <td data-label="الجرعة والتحذيرات الحرجة">1–1.5 لتر ملح 0.9% بأول ساعة للبالغين، ثم 250–500 مل/ساعة؛ وفي الأطفال 10–20 مل/كجم ببطء.</td>
               </tr>
               <tr>
-                <td><strong>إنقاذ ارتشاح المخ (الأطفال/الكبار)</strong></td>
-                <td><span class="generic-pill">Mannitol 20%</span> / <span class="generic-pill">Hypertonic Saline 3%</span></td>
-                <td><span class="brand-crown">👑 Mannitol 20% Infusion</span> <span class="trade-pill">Hypertonic Saline 3%</span></td>
-                <td>سحب المياه أسموزياً من خلايا المخ فوراً عند الاشتباه في <span class="en-term">Cerebral Edema</span>.</td>
-                <td>مانيتول 20%: <span class="en-term">0.5–1 g/kg IV (2.5–5 mL/kg)</span> خلال 20 دقيقة فور ظهور صداع/تدهور وعي.</td>
+                <td data-label="الفئة العلاجية"><strong>إنقاذ ارتشاح المخ (الأطفال/الكبار)</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Mannitol 20%</span> / <span class="generic-pill">Hypertonic Saline 3%</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Mannitol 20% Infusion</span> <span class="trade-pill">Hypertonic Saline 3%</span></td>
+                <td data-label="دوره في بروتوكول الـ DKA">سحب المياه أسموزياً من خلايا المخ فوراً عند الاشتباه في <span class="en-term">Cerebral Edema</span>.</td>
+                <td data-label="الجرعة والتحذيرات الحرجة">مانيتول 20%: <span class="en-term">0.5–1 g/kg IV (2.5–5 mL/kg)</span> خلال 20 دقيقة فور ظهور صداع/تدهور وعي.</td>
               </tr>
               <tr>
-                <td><strong>الأنسولين القاعدي (المنظم للخروج)</strong></td>
-                <td><span class="generic-pill">Insulin Glargine / Degludec / Detemir</span></td>
-                <td><span class="brand-crown">👑 Lantus</span> <span class="brand-crown">👑 Tresiba</span> <span class="trade-pill">Toujeo</span> <span class="trade-pill">Levemir</span></td>
-                <td>كابح الكبد الأساسي لمنع انتكاسة الـ <span class="en-term">DKA</span>؛ يُعطى تحت الجلد قبل فصل المضخة الوريدية بـ 1–2 ساعة.</td>
-                <td><strong>ممنوع إيقافه في الأيام المرضية أبداً</strong> حتى لو كان المريض صائماً أو يتقيأ!</td>
+                <td data-label="الفئة العلاجية"><strong>الأنسولين القاعدي (المنظم للخروج)</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Insulin Glargine / Degludec / Detemir</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Lantus</span> <span class="brand-crown">👑 Tresiba</span> <span class="trade-pill">Toujeo</span> <span class="trade-pill">Levemir</span></td>
+                <td data-label="دوره في بروتوكول الـ DKA">كابح الكبد الأساسي لمنع انتكاسة الـ <span class="en-term">DKA</span>؛ يُعطى تحت الجلد قبل فصل المضخة الوريدية بـ 1–2 ساعة.</td>
+                <td data-label="الجرعة والتحذيرات الحرجة"><strong>ممنوع إيقافه في الأيام المرضية أبداً</strong> حتى لو كان المريض صائماً أو يتقيأ!</td>
               </tr>
               <tr>
-                <td><strong>الأنسولين السريع للوجبات (SC Bolus)</strong></td>
-                <td><span class="generic-pill">Insulin Aspart / Glulisine / Lispro</span></td>
-                <td><span class="brand-crown">👑 NovoRapid</span> <span class="brand-crown">👑 Apidra</span> <span class="trade-pill">Humalog</span></td>
-                <td>جزء الـ <span class="en-term">Bolus</span> في نظام <span class="en-term">Basal-Bolus</span> الآمن بدلاً من فخ الـ <span class="trade-pill">Mixtard 30/70</span>.</td>
-                <td>يُضبط حسب الوجبة وقراءة السكر لتفادي هبوط السكر أثناء النزلات المعوية.</td>
+                <td data-label="الفئة العلاجية"><strong>الأنسولين السريع للوجبات (SC Bolus)</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Insulin Aspart / Glulisine / Lispro</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 NovoRapid</span> <span class="brand-crown">👑 Apidra</span> <span class="trade-pill">Humalog</span></td>
+                <td data-label="دوره في بروتوكول الـ DKA">جزء الـ <span class="en-term">Bolus</span> في نظام <span class="en-term">Basal-Bolus</span> الآمن بدلاً من فخ الـ <span class="trade-pill">Mixtard 30/70</span>.</td>
+                <td data-label="الجرعة والتحذيرات الحرجة">يُضبط حسب الوجبة وقراءة السكر لتفادي هبوط السكر أثناء النزلات المعوية.</td>
               </tr>
               <tr>
-                <td><strong>أدوية SGLT2i المسببة لـ Euglycemic DKA</strong></td>
-                <td><span class="generic-pill">Empagliflozin / Dapagliflozin</span></td>
-                <td><span class="trade-pill">Jardiance</span> <span class="trade-pill">Synjardy</span> <span class="trade-pill">Forxiga</span> <span class="trade-pill">Xigduo XR</span></td>
-                <td>تطرد السكر في البول فتخفي ارتفاع السكر رغم اشتعال الحماض الكيتوني!</td>
-                <td><strong>توقف فوراً</strong> عند الاشتباه في <span class="en-term">DKA</span> أو أثناء الصيام والجراحات والأيام المرضية الحادة.</td>
+                <td data-label="الفئة العلاجية"><strong>أدوية SGLT2i المسببة لـ Euglycemic DKA</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Empagliflozin / Dapagliflozin</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="trade-pill">Jardiance</span> <span class="trade-pill">Synjardy</span> <span class="trade-pill">Forxiga</span> <span class="trade-pill">Xigduo XR</span></td>
+                <td data-label="دوره في بروتوكول الـ DKA">تطرد السكر في البول فتخفي ارتفاع السكر رغم اشتعال الحماض الكيتوني!</td>
+                <td data-label="الجرعة والتحذيرات الحرجة"><strong>توقف فوراً</strong> عند الاشتباه في <span class="en-term">DKA</span> أو أثناء الصيام والجراحات والأيام المرضية الحادة.</td>
               </tr>
             </tbody>
           </table>
@@ -2274,7 +2317,7 @@
 
       document.getElementById('agResultBox').innerHTML = `
         <div style="margin-bottom:0.5rem;">${severityBadge}</div>
-        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:0.5rem; margin-top:0.55rem;">
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(180px, 100%), 1fr)); gap:0.5rem; margin-top:0.55rem;">
           <div>• <strong>Anion Gap (AG):</strong> <span class="en-term">${ag.toFixed(1)} mEq/L</span> (الطبيعي 8–12)</div>
           <div>• <strong>Corrected Na+:</strong> <span class="en-term">${corrNa.toFixed(1)} mEq/L</span> (المقاس ${na})</div>
           <div>• <strong>Effective Osmolality:</strong> <span class="en-term">${effOsm.toFixed(1)} mOsm/kg</span></div>

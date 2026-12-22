@@ -324,7 +324,7 @@
 
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
       gap: 0.75rem;
     }
 
@@ -690,7 +690,7 @@
        ========================================================================== */
     .calc-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(410px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(410px, 100%), 1fr));
       gap: 1.25rem;
     }
 
@@ -724,7 +724,7 @@
 
     .form-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(155px, 100%), 1fr));
       gap: 0.65rem;
     }
 
@@ -893,7 +893,7 @@
        ========================================================================== */
     .atlas-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(480px, 100%), 1fr));
       gap: 1.25rem;
     }
 
@@ -994,8 +994,64 @@
     .btn-action:hover {
       background: var(--primary-hover);
     }
-  </style>
-</head>
+  
+    /* fix (measured <480): tables scrolled inside their card; stack each row with its column label instead */
+    @media (max-width: 480px) {
+      .table-responsive{overflow-x:visible}
+      table.clinical-table{display:block;width:100%}
+      table.clinical-table thead{display:none}
+      table.clinical-table tbody,table.clinical-table tr{display:block;width:100%}
+      table.clinical-table tr{border:1px solid var(--border);border-radius:10px;margin-bottom:0.6rem;padding:0.35rem 0.5rem;background:var(--bg-surface)}
+      table.clinical-table td{display:flex;flex-wrap:wrap;gap:0.35rem;border:0;border-bottom:1px dashed var(--border);padding:0.35rem 0;width:100%}
+      table.clinical-table td:last-child{border-bottom:0}
+      table.clinical-table td::before{content:attr(data-label);font-weight:800;color:var(--text-muted);flex:0 0 auto;max-width:100%}
+      table.clinical-table td:not([data-label])::before{content:none}
+    }
+
+    /* fix (measured 320/390): brand badge could not shrink inside the utility bar -> page-wide horizontal scroll */
+    .brand-badge{white-space:normal;overflow-wrap:anywhere;max-width:100%}
+    .brand-cluster{flex-wrap:wrap;min-width:0;max-width:100%}
+    .utility-inner{min-width:0;max-width:100%}
+    .util-btn{max-width:100%;white-space:normal}
+    .originator-pill{white-space:normal;max-width:100%}
+
+    /* fix (measured 320/390): .sub-heading could not wrap -> clipped text and page-wide overflow */
+    .sub-heading{white-space:normal;overflow-wrap:anywhere;max-width:100%;min-width:0}
+    .micro-card{min-width:0}
+    .micro-body{min-width:0}
+
+    /* fix (measured 320): tracker/utility inner rows could not shrink */
+    .study-tracker-inner,.utility-inner,.domain-grid{min-width:0;max-width:100%}
+    .study-tracker-inner{flex-wrap:wrap}
+    .study-tracker-bar{min-width:0;max-width:100%}
+
+    /* fix (measured 320): grid/flex children kept their min-content width and pushed the page */
+    .domain-grid > *,.study-tracker-inner > *,.tracker-stats > *,.case-header > *{min-width:0;max-width:100%}
+    .domain-box,.tracker-stats,.case-card,.case-header,.examiner-script-box,.viva-box{min-width:0;max-width:100%;overflow-wrap:anywhere}
+    .tracker-stats{flex-wrap:wrap}
+
+    /* fix (measured 320): utility bar children kept min-content width */
+    .utility-inner{flex-wrap:wrap;min-width:0;max-width:100%}
+    .utility-inner > *{min-width:0;max-width:100%}
+    .brand-cluster{min-width:0;max-width:100%;flex-wrap:wrap}
+    .brand-title{min-width:0;max-width:100%;overflow-wrap:anywhere}
+    .util-label,.util-btn{max-width:100%;white-space:normal;min-width:0}
+    .top-utility-bar{min-width:0;max-width:100%}
+</style>
+<style id="gp-mobile-fix">
+/* measured 320: utility bar children kept their min-content width and widened the page */
+.utility-inner{flex-wrap:wrap!important;min-width:0!important;max-width:100%!important}
+.utility-inner>*{min-width:0!important;max-width:100%!important}
+.brand-cluster{flex-wrap:wrap!important;min-width:0!important;max-width:100%!important}
+.brand-badge{white-space:normal!important;overflow-wrap:anywhere!important;max-width:100%!important}
+.brand-title{min-width:0!important;max-width:100%!important;overflow-wrap:anywhere!important}
+.util-label,.util-btn{max-width:100%!important;white-space:normal!important;min-width:0!important}
+</style>
+<style>.theme-pills{flex-wrap:wrap!important;min-width:0!important;max-width:100%!important}
+.theme-pills>*{min-width:0!important;max-width:100%!important}
+.controls-cluster{flex-wrap:wrap!important;min-width:0!important;max-width:100%!important}
+.search-box{min-width:0!important;max-width:100%!important}
+</style></head>
 <body>
 
   <!-- ==========================================================================
@@ -1162,22 +1218,22 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>1. خفيفة (<span class="en-term">Mild Hypoglycemia</span>)</strong></td>
-                <td>واعٍ تماماً (<span class="en-term">GCS = 15</span>)، قادر على البلع والتحدث وعلاج نفسه بنفسه (<span class="en-term">Retains Autonomy</span>).</td>
-                <td>أعراض تحذيرية سمبثاوية (<span class="en-term">Autonomic Warning Signs</span>): رعشة (<span class="en-term">Tremors</span>)، عرق غزير (<span class="en-term">Sweating</span>)، خفقان (<span class="en-term">Palpitations</span>)، جوع شديد.</td>
-                <td>تطبيق قاعدة الـ 15 الفموية (<span class="en-term">Oral Rule of 15: 15–20g Fast-Acting Simple Carbs</span>).</td>
+                <td data-label="درجة الحدة ( Severity Grade )"><strong>1. خفيفة (<span class="en-term">Mild Hypoglycemia</span>)</strong></td>
+                <td data-label="الحالة العصبية والاستقلالية ( Neuro State &amp; Autonomy )">واعٍ تماماً (<span class="en-term">GCS = 15</span>)، قادر على البلع والتحدث وعلاج نفسه بنفسه (<span class="en-term">Retains Autonomy</span>).</td>
+                <td data-label="الأعراض السريرية السائدة ( Dominant Symptoms )">أعراض تحذيرية سمبثاوية (<span class="en-term">Autonomic Warning Signs</span>): رعشة (<span class="en-term">Tremors</span>)، عرق غزير (<span class="en-term">Sweating</span>)، خفقان (<span class="en-term">Palpitations</span>)، جوع شديد.</td>
+                <td data-label="قرار التدخل الفوري ( Immediate Action )">تطبيق قاعدة الـ 15 الفموية (<span class="en-term">Oral Rule of 15: 15–20g Fast-Acting Simple Carbs</span>).</td>
               </tr>
               <tr>
-                <td><strong>2. متوسطة (<span class="en-term">Moderate Hypoglycemia</span>)</strong></td>
-                <td>واعٍ وقادر على البلع (<span class="en-term">Intact Gag Reflex</span>)، لكنه يحتاج مساعدة خارجية (<span class="en-term">Requires Assistance</span>).</td>
-                <td>بداية تأثر الدماغ (<span class="en-term">Early Neuroglycopenic Signs</span>): تغير سلوكي (<span class="en-term">Irritability</span>)، ارتباك وتلعثم (<span class="en-term">Confusion &amp; Slurred Speech</span>).</td>
-                <td>مساعدة المريض فوراً في تناول <span class="en-term">Oral Glucose Gel / Sweet Juice (Rule of 15)</span> تحت الملاحظة اللصيقة.</td>
+                <td data-label="درجة الحدة ( Severity Grade )"><strong>2. متوسطة (<span class="en-term">Moderate Hypoglycemia</span>)</strong></td>
+                <td data-label="الحالة العصبية والاستقلالية ( Neuro State &amp; Autonomy )">واعٍ وقادر على البلع (<span class="en-term">Intact Gag Reflex</span>)، لكنه يحتاج مساعدة خارجية (<span class="en-term">Requires Assistance</span>).</td>
+                <td data-label="الأعراض السريرية السائدة ( Dominant Symptoms )">بداية تأثر الدماغ (<span class="en-term">Early Neuroglycopenic Signs</span>): تغير سلوكي (<span class="en-term">Irritability</span>)، ارتباك وتلعثم (<span class="en-term">Confusion &amp; Slurred Speech</span>).</td>
+                <td data-label="قرار التدخل الفوري ( Immediate Action )">مساعدة المريض فوراً في تناول <span class="en-term">Oral Glucose Gel / Sweet Juice (Rule of 15)</span> تحت الملاحظة اللصيقة.</td>
               </tr>
               <tr>
-                <td><strong>3. شديدة / حرجة (<span class="en-term">Severe / Critical Hypoglycemia</span>)</strong></td>
-                <td>غيبوبة (<span class="en-term">Comatose / Unconscious</span>) أو تشنجات أو فاقد منعكس البلع (<span class="en-term">Impaired Gag Reflex — NPO!</span>).</td>
-                <td>غيبوبة كاملة، تشنجات مستمرة (<span class="en-term">Status Epilepticus</span>)، أو شلل نصفي مؤقت يحاكي الجلطة (<span class="en-term">Transient Hemiplegia / Stroke Mimic</span>).</td>
-                <td><strong>يُمنع الفم تماماً!</strong> إنعاش وريدي فوري بـ <span class="en-term">25g IV Dextrose (250mL D10W or 100mL D25W)</span> أو <span class="en-term">Glucagon 1mg IM</span> عند تعذر الوريد.</td>
+                <td data-label="درجة الحدة ( Severity Grade )"><strong>3. شديدة / حرجة (<span class="en-term">Severe / Critical Hypoglycemia</span>)</strong></td>
+                <td data-label="الحالة العصبية والاستقلالية ( Neuro State &amp; Autonomy )">غيبوبة (<span class="en-term">Comatose / Unconscious</span>) أو تشنجات أو فاقد منعكس البلع (<span class="en-term">Impaired Gag Reflex — NPO!</span>).</td>
+                <td data-label="الأعراض السريرية السائدة ( Dominant Symptoms )">غيبوبة كاملة، تشنجات مستمرة (<span class="en-term">Status Epilepticus</span>)، أو شلل نصفي مؤقت يحاكي الجلطة (<span class="en-term">Transient Hemiplegia / Stroke Mimic</span>).</td>
+                <td data-label="قرار التدخل الفوري ( Immediate Action )"><strong>يُمنع الفم تماماً!</strong> إنعاش وريدي فوري بـ <span class="en-term">25g IV Dextrose (250mL D10W or 100mL D25W)</span> أو <span class="en-term">Glucagon 1mg IM</span> عند تعذر الوريد.</td>
               </tr>
             </tbody>
           </table>
@@ -1203,19 +1259,19 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>عتبة الظهور التقريبية</strong></td>
-                <td>تظهر أولاً عادةً عند هبوط الجلوكوز تحت <strong><span class="en-term">&lt; 60 mg/dL</span></strong>.</td>
-                <td>تظهر عند فشل التصحيح وهبوط الجلوكوز تحت <strong><span class="en-term">&lt; 50 mg/dL</span></strong>.</td>
+                <td data-label="المقارنة السريرية"><strong>عتبة الظهور التقريبية</strong></td>
+                <td data-label="المرحلة الأولى: الأعراض التحذيرية الذاتية ( Autonomic / Sympathoadrenal )">تظهر أولاً عادةً عند هبوط الجلوكوز تحت <strong><span class="en-term">&lt; 60 mg/dL</span></strong>.</td>
+                <td data-label="المرحلة الثانية: أعراض الجوع العصبي ( Neuroglycopenic Symptoms )">تظهر عند فشل التصحيح وهبوط الجلوكوز تحت <strong><span class="en-term">&lt; 50 mg/dL</span></strong>.</td>
               </tr>
               <tr>
-                <td><strong>الآلية الباثوفسيولوجية</strong></td>
-                <td>سيل من الـ <span class="en-term">Epinephrine &amp; Norepinephrine</span> من النخاع الكظري (<span class="en-term">Adrenal Medulla</span>) + إشارات <span class="en-term">Sympathetic Cholinergic</span> للغدد العرقية.</td>
-                <td>حرمان الخلايا العصبية القشرية مباشرةً من الجلوكوز (<span class="en-term">Direct Cerebral Neuroenergetic Deprivation</span>).</td>
+                <td data-label="المقارنة السريرية"><strong>الآلية الباثوفسيولوجية</strong></td>
+                <td data-label="المرحلة الأولى: الأعراض التحذيرية الذاتية ( Autonomic / Sympathoadrenal )">سيل من الـ <span class="en-term">Epinephrine &amp; Norepinephrine</span> من النخاع الكظري (<span class="en-term">Adrenal Medulla</span>) + إشارات <span class="en-term">Sympathetic Cholinergic</span> للغدد العرقية.</td>
+                <td data-label="المرحلة الثانية: أعراض الجوع العصبي ( Neuroglycopenic Symptoms )">حرمان الخلايا العصبية القشرية مباشرةً من الجلوكوز (<span class="en-term">Direct Cerebral Neuroenergetic Deprivation</span>).</td>
               </tr>
               <tr>
-                <td><strong>العلامات السريرية</strong></td>
-                <td>• رعشة باليدين (<span class="en-term">Tremors / Shaking</span>)<br>• عرق غزير بارد (<span class="en-term">Profuse Cold Diaphoresis / Clammy Skin</span> — يفرّقها عن جفاف جلد مريض الـ <span class="en-term">DKA</span>!)<br>• تسارع ضربات القلب وخفقان (<span class="en-term">Tachycardia &amp; Palpitations</span>)<br>• جوع شديد مفاجئ (<span class="en-term">Polyphagia</span>) وقلق (<span class="en-term">Anxiety</span>)</td>
-                <td>• ارتباك ذهني (<span class="en-term">Confusion / Altered Mental Status</span>)<br>• تلعثم الكلام كأنه مخمور (<span class="en-term">Slurred Speech / Dysarthria</span>)<br>• زغللة وازدواج الرؤية (<span class="en-term">Blurred / Double Vision</span>)<br>• هياج وعنف غير مبرر (<span class="en-term">Neuroglycopenic Aggression</span>)<br>• غيبوبة (<span class="en-term">Coma</span>)، تشنجات (<span class="en-term">Seizures</span>)، شلل نصفي مؤقت (<span class="en-term">Transient Hemiplegia</span>)</td>
+                <td data-label="المقارنة السريرية"><strong>العلامات السريرية</strong></td>
+                <td data-label="المرحلة الأولى: الأعراض التحذيرية الذاتية ( Autonomic / Sympathoadrenal )">• رعشة باليدين (<span class="en-term">Tremors / Shaking</span>)<br>• عرق غزير بارد (<span class="en-term">Profuse Cold Diaphoresis / Clammy Skin</span> — يفرّقها عن جفاف جلد مريض الـ <span class="en-term">DKA</span>!)<br>• تسارع ضربات القلب وخفقان (<span class="en-term">Tachycardia &amp; Palpitations</span>)<br>• جوع شديد مفاجئ (<span class="en-term">Polyphagia</span>) وقلق (<span class="en-term">Anxiety</span>)</td>
+                <td data-label="المرحلة الثانية: أعراض الجوع العصبي ( Neuroglycopenic Symptoms )">• ارتباك ذهني (<span class="en-term">Confusion / Altered Mental Status</span>)<br>• تلعثم الكلام كأنه مخمور (<span class="en-term">Slurred Speech / Dysarthria</span>)<br>• زغللة وازدواج الرؤية (<span class="en-term">Blurred / Double Vision</span>)<br>• هياج وعنف غير مبرر (<span class="en-term">Neuroglycopenic Aggression</span>)<br>• غيبوبة (<span class="en-term">Coma</span>)، تشنجات (<span class="en-term">Seizures</span>)، شلل نصفي مؤقت (<span class="en-term">Transient Hemiplegia</span>)</td>
               </tr>
             </tbody>
           </table>
@@ -1371,24 +1427,24 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>1. Ingestion / Overdose</strong><br>(أقراص السكر طويلة المفعول)</td>
-                <td>عائلة الـ <span class="en-term">Sulfonylureas</span> (<span class="trade-pill">Amaryl / Diamicron / Daonil</span>) تغلق قنوات <span class="en-term">K-ATP</span> وتفرز أنسولين لمدة 24–36 ساعة.</td>
-                <td>مراجعة دقيقة لأدوية المريض (<span class="en-term">Medication Reconciliation</span>)؛ حجز إلزامي 24–48 ساعة.</td>
+                <td data-label="المسبب الخفي ( The Four &#x27;I&#x27;s )"><strong>1. Ingestion / Overdose</strong><br>(أقراص السكر طويلة المفعول)</td>
+                <td data-label="الآلية الباثوفسيولوجية">عائلة الـ <span class="en-term">Sulfonylureas</span> (<span class="trade-pill">Amaryl / Diamicron / Daonil</span>) تغلق قنوات <span class="en-term">K-ATP</span> وتفرز أنسولين لمدة 24–36 ساعة.</td>
+                <td data-label="الفحوصات الطارئة المطلوبة ( Mandatory ER Workup )">مراجعة دقيقة لأدوية المريض (<span class="en-term">Medication Reconciliation</span>)؛ حجز إلزامي 24–48 ساعة.</td>
               </tr>
               <tr>
-                <td><strong>2. Insulin Clearance Failure (Renal AKI/CKD)</strong></td>
-                <td>الكلى مسؤولة عن تكسير وإخراج نحو ثلث الأنسولين الجهازي (<span class="en-term">Renal Insulinase Clearance</span>)؛ الفشل الكلوي يراكم الأنسولين.</td>
-                <td>سحب وظائف كلى فورية (<span class="en-term">Serum Creatinine, BUN, eGFR, &amp; Serum Potassium</span>).</td>
+                <td data-label="المسبب الخفي ( The Four &#x27;I&#x27;s )"><strong>2. Insulin Clearance Failure (Renal AKI/CKD)</strong></td>
+                <td data-label="الآلية الباثوفسيولوجية">الكلى مسؤولة عن تكسير وإخراج نحو ثلث الأنسولين الجهازي (<span class="en-term">Renal Insulinase Clearance</span>)؛ الفشل الكلوي يراكم الأنسولين.</td>
+                <td data-label="الفحوصات الطارئة المطلوبة ( Mandatory ER Workup )">سحب وظائف كلى فورية (<span class="en-term">Serum Creatinine, BUN, eGFR, &amp; Serum Potassium</span>).</td>
               </tr>
               <tr>
-                <td><strong>3. Infection / Occult Sepsis</strong></td>
-                <td>التسمم الدموي يستهلك الجلوكوز بعنف (<span class="en-term">Hypermetabolism</span>) ويضرب تصنيع الجلوكوز الكبدي (خصوصاً في المسنين بدون حرارة).</td>
-                <td><span class="en-term">CBC (Leukocytosis / Bandemia), VBG/ABG for Serum Lactate (&ge; 2 mmol/L = Occult Sepsis Red Flag), &amp; Urinalysis</span>.</td>
+                <td data-label="المسبب الخفي ( The Four &#x27;I&#x27;s )"><strong>3. Infection / Occult Sepsis</strong></td>
+                <td data-label="الآلية الباثوفسيولوجية">التسمم الدموي يستهلك الجلوكوز بعنف (<span class="en-term">Hypermetabolism</span>) ويضرب تصنيع الجلوكوز الكبدي (خصوصاً في المسنين بدون حرارة).</td>
+                <td data-label="الفحوصات الطارئة المطلوبة ( Mandatory ER Workup )"><span class="en-term">CBC (Leukocytosis / Bandemia), VBG/ABG for Serum Lactate (&ge; 2 mmol/L = Occult Sepsis Red Flag), &amp; Urinalysis</span>.</td>
               </tr>
               <tr>
-                <td><strong>4. Ischemia / Silent MI</strong></td>
-                <td>هبوط السكر الحاد يطلق عاصفة كاتيكولامينات تسبب <span class="en-term">Silent Myocardial Infarction</span> أو أن الجلطة القلبية الصامتة سببت الهبوط.</td>
-                <td>رسم قلب فوري (<span class="en-term">12-Lead ECG</span>) + إنزيمات قلب (<span class="en-term">Cardiac Troponin</span>) عند الاشتباه.</td>
+                <td data-label="المسبب الخفي ( The Four &#x27;I&#x27;s )"><strong>4. Ischemia / Silent MI</strong></td>
+                <td data-label="الآلية الباثوفسيولوجية">هبوط السكر الحاد يطلق عاصفة كاتيكولامينات تسبب <span class="en-term">Silent Myocardial Infarction</span> أو أن الجلطة القلبية الصامتة سببت الهبوط.</td>
+                <td data-label="الفحوصات الطارئة المطلوبة ( Mandatory ER Workup )">رسم قلب فوري (<span class="en-term">12-Lead ECG</span>) + إنزيمات قلب (<span class="en-term">Cardiac Troponin</span>) عند الاشتباه.</td>
               </tr>
             </tbody>
           </table>
@@ -1485,28 +1541,28 @@
             </thead>
             <tbody>
               <tr>
-                <td><span class="generic-pill">Glimepiride</span></td>
-                <td><span class="brand-crown">👑 Amaryl</span> <span class="trade-pill">Glimaz</span> <span class="trade-pill">Glimaryl</span> <span class="trade-pill">Dolcyl</span></td>
-                <td>يمتد مفعوله لـ 24 ساعة؛ نواتج أيضه نشطة تتراكم في القصور الكلوي.</td>
-                <td><strong>حجز إلزامي بالمستشفى 24–48 ساعة</strong> + محلول جلوكوز مستمر ± <span class="generic-pill">Octreotide</span>.</td>
+                <td data-label="المادة الفعالة ( Generic Name )"><span class="generic-pill">Glimepiride</span></td>
+                <td data-label="الأسماء التجارية الشائعة بمصر ( Egyptian Market Brands )"><span class="brand-crown">👑 Amaryl</span> <span class="trade-pill">Glimaz</span> <span class="trade-pill">Glimaryl</span> <span class="trade-pill">Dolcyl</span></td>
+                <td data-label="خصائص الخطر الحركي ( Pharmacokinetic Risk )">يمتد مفعوله لـ 24 ساعة؛ نواتج أيضه نشطة تتراكم في القصور الكلوي.</td>
+                <td data-label="القرار الطبي الإلزامي ( Mandatory Action )"><strong>حجز إلزامي بالمستشفى 24–48 ساعة</strong> + محلول جلوكوز مستمر ± <span class="generic-pill">Octreotide</span>.</td>
               </tr>
               <tr>
-                <td><span class="generic-pill">Gliclazide / Gliclazide MR</span></td>
-                <td><span class="brand-crown">👑 Diamicron MR 30/60mg</span> <span class="trade-pill">Glizide</span></td>
-                <td>أقراص ممتدة المفعول (<span class="en-term">Modified Release</span>) تفرز الأنسولين على مدار 24 ساعة.</td>
-                <td><strong>حجز إلزامي 24–48 ساعة</strong> تحت الملاحظة اللصيقة.</td>
+                <td data-label="المادة الفعالة ( Generic Name )"><span class="generic-pill">Gliclazide / Gliclazide MR</span></td>
+                <td data-label="الأسماء التجارية الشائعة بمصر ( Egyptian Market Brands )"><span class="brand-crown">👑 Diamicron MR 30/60mg</span> <span class="trade-pill">Glizide</span></td>
+                <td data-label="خصائص الخطر الحركي ( Pharmacokinetic Risk )">أقراص ممتدة المفعول (<span class="en-term">Modified Release</span>) تفرز الأنسولين على مدار 24 ساعة.</td>
+                <td data-label="القرار الطبي الإلزامي ( Mandatory Action )"><strong>حجز إلزامي 24–48 ساعة</strong> تحت الملاحظة اللصيقة.</td>
               </tr>
               <tr>
-                <td><span class="generic-pill">Glibenclamide (Glyburide)</span></td>
-                <td><span class="brand-crown">👑 Daonil 5mg</span> <span class="trade-pill">Glibil</span> <span class="trade-pill">Glucovance</span></td>
-                <td><strong>الأخطر والأعنف إطلاقاً في المسنين!</strong> عمر نصف طويل جداً (24–36+ ساعة).</td>
-                <td><strong>حجز إلزامي بالعناية/الداخلي 48 ساعة</strong> + إيقاف الدواء نهائياً في المسنين.</td>
+                <td data-label="المادة الفعالة ( Generic Name )"><span class="generic-pill">Glibenclamide (Glyburide)</span></td>
+                <td data-label="الأسماء التجارية الشائعة بمصر ( Egyptian Market Brands )"><span class="brand-crown">👑 Daonil 5mg</span> <span class="trade-pill">Glibil</span> <span class="trade-pill">Glucovance</span></td>
+                <td data-label="خصائص الخطر الحركي ( Pharmacokinetic Risk )"><strong>الأخطر والأعنف إطلاقاً في المسنين!</strong> عمر نصف طويل جداً (24–36+ ساعة).</td>
+                <td data-label="القرار الطبي الإلزامي ( Mandatory Action )"><strong>حجز إلزامي بالعناية/الداخلي 48 ساعة</strong> + إيقاف الدواء نهائياً في المسنين.</td>
               </tr>
               <tr>
-                <td><span class="generic-pill">Glipizide</span></td>
-                <td><span class="trade-pill">Minidiab</span></td>
-                <td>يفرز أنسولين مستمر ويسبب ارتداداً متكرراً لهبوط السكر.</td>
-                <td><strong>حجز إلزامي 24 ساعة على الأقل</strong>.</td>
+                <td data-label="المادة الفعالة ( Generic Name )"><span class="generic-pill">Glipizide</span></td>
+                <td data-label="الأسماء التجارية الشائعة بمصر ( Egyptian Market Brands )"><span class="trade-pill">Minidiab</span></td>
+                <td data-label="خصائص الخطر الحركي ( Pharmacokinetic Risk )">يفرز أنسولين مستمر ويسبب ارتداداً متكرراً لهبوط السكر.</td>
+                <td data-label="القرار الطبي الإلزامي ( Mandatory Action )"><strong>حجز إلزامي 24 ساعة على الأقل</strong>.</td>
               </tr>
             </tbody>
           </table>
@@ -1940,46 +1996,46 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>جيل الجلوكوز الفموي السريع</strong></td>
-                <td><span class="generic-pill">Oral Dextrose / Glucose Gel</span></td>
-                <td><span class="brand-crown">👑 Gluco-Less Gel</span> <span class="trade-pill">Glutose Gel</span></td>
-                <td>كيس واحد بالفم (يعادل 15g كربوهيدرات سريعة) ويتبع بقاعدة الـ 15 دقيقة.</td>
-                <td>يُعطى للمريض الواعي فقط (<span class="en-term">GCS 15 &amp; Intact Gag</span>)؛ يوضع 3 أكياس في محفظة المريض دائماً.</td>
+                <td data-label="المجموعة الدوائية"><strong>جيل الجلوكوز الفموي السريع</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Oral Dextrose / Glucose Gel</span></td>
+                <td data-label="الاسم التجاري بمصر ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Gluco-Less Gel</span> <span class="trade-pill">Glutose Gel</span></td>
+                <td data-label="الجرعة الإكلينيكية في الطوارئ">كيس واحد بالفم (يعادل 15g كربوهيدرات سريعة) ويتبع بقاعدة الـ 15 دقيقة.</td>
+                <td data-label="الملاحظات والمحاذير الحاكمة">يُعطى للمريض الواعي فقط (<span class="en-term">GCS 15 &amp; Intact Gag</span>)؛ يوضع 3 أكياس في محفظة المريض دائماً.</td>
               </tr>
               <tr>
-                <td><strong>محلول الجلوكوز الوريدي القياسي للكبار والأطفال</strong></td>
-                <td><span class="generic-pill">Dextrose 10% in Water (D10W)</span></td>
-                <td><span class="brand-crown">👑 Dextrose 10% (Otsuka / Delta 500mL)</span></td>
-                <td>• للكبار: <strong>250 mL IV Bolus</strong> (25g).<br>• للأطفال: <strong>2–5 mL/kg IV Slow Bolus</strong>.<br>• استمراري: 75–125 mL/hr.</td>
-                <td>الخيار الأكثر أماناً للأوردة الطرفية؛ والوحيد المسموح به في إنعاش الأطفال!</td>
+                <td data-label="المجموعة الدوائية"><strong>محلول الجلوكوز الوريدي القياسي للكبار والأطفال</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Dextrose 10% in Water (D10W)</span></td>
+                <td data-label="الاسم التجاري بمصر ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Dextrose 10% (Otsuka / Delta 500mL)</span></td>
+                <td data-label="الجرعة الإكلينيكية في الطوارئ">• للكبار: <strong>250 mL IV Bolus</strong> (25g).<br>• للأطفال: <strong>2–5 mL/kg IV Slow Bolus</strong>.<br>• استمراري: 75–125 mL/hr.</td>
+                <td data-label="الملاحظات والمحاذير الحاكمة">الخيار الأكثر أماناً للأوردة الطرفية؛ والوحيد المسموح به في إنعاش الأطفال!</td>
               </tr>
               <tr>
-                <td><strong>محلول الجلوكوز الوريدي المركز للكبار</strong></td>
-                <td><span class="generic-pill">Dextrose 25% / Glucose 50%</span></td>
-                <td><span class="brand-crown">👑 Dextrose 25% (Otsuka 125mL)</span> <span class="trade-pill">Glucose 50% Amp (Sedico 10mL)</span></td>
-                <td>• D25W: <strong>100 mL IV over 3 min</strong>.<br>• D50W: 3–5 أمبولات ببطء شديد في وريد واسع.</td>
-                <td><strong>يُحظر في الأطفال!</strong> وفي الكبار يجب إتباعه فوراً بـ <strong>10 mL Normal Saline 0.9% Flush</strong> لمنع الـ <span class="en-term">Thrombophlebitis</span>.</td>
+                <td data-label="المجموعة الدوائية"><strong>محلول الجلوكوز الوريدي المركز للكبار</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Dextrose 25% / Glucose 50%</span></td>
+                <td data-label="الاسم التجاري بمصر ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Dextrose 25% (Otsuka 125mL)</span> <span class="trade-pill">Glucose 50% Amp (Sedico 10mL)</span></td>
+                <td data-label="الجرعة الإكلينيكية في الطوارئ">• D25W: <strong>100 mL IV over 3 min</strong>.<br>• D50W: 3–5 أمبولات ببطء شديد في وريد واسع.</td>
+                <td data-label="الملاحظات والمحاذير الحاكمة"><strong>يُحظر في الأطفال!</strong> وفي الكبار يجب إتباعه فوراً بـ <strong>10 mL Normal Saline 0.9% Flush</strong> لمنع الـ <span class="en-term">Thrombophlebitis</span>.</td>
               </tr>
               <tr>
-                <td><strong>حقنة الإنقاذ العضلي</strong></td>
-                <td><span class="generic-pill">Glucagon Hydrochloride</span></td>
-                <td><span class="brand-crown">👑 GlucaGen HypoKit 1 mg Vial</span></td>
-                <td><strong>1 mg IM or SC</strong> عند تعذر تركيب كانيولا وريدية.</td>
-                <td><strong>ممنوع في تسمم الـ Sulfonylureas!</strong> وعديم الفعالية في الكحوليات، المجاعة، وحديثي الولادة.</td>
+                <td data-label="المجموعة الدوائية"><strong>حقنة الإنقاذ العضلي</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Glucagon Hydrochloride</span></td>
+                <td data-label="الاسم التجاري بمصر ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 GlucaGen HypoKit 1 mg Vial</span></td>
+                <td data-label="الجرعة الإكلينيكية في الطوارئ"><strong>1 mg IM or SC</strong> عند تعذر تركيب كانيولا وريدية.</td>
+                <td data-label="الملاحظات والمحاذير الحاكمة"><strong>ممنوع في تسمم الـ Sulfonylureas!</strong> وعديم الفعالية في الكحوليات، المجاعة، وحديثي الولادة.</td>
               </tr>
               <tr>
-                <td><strong>الترياق النوعي للسلفونيل يوريا</strong></td>
-                <td><span class="generic-pill">Octreotide Acetate</span></td>
-                <td><span class="brand-crown">👑 Sandostatin 0.1 mg (100 mcg) Amp</span> <span class="trade-pill">Octreotide</span></td>
-                <td><strong>50–100 mcg SC or slow IV q6–12h</strong> مع محلول الجلوكوز المستمر.</td>
-                <td>يغلق إفراز الأنسولين من خلايا بيتا ويمنع الـ <span class="en-term">Rebound Hypoglycemia</span> القاتل.</td>
+                <td data-label="المجموعة الدوائية"><strong>الترياق النوعي للسلفونيل يوريا</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Octreotide Acetate</span></td>
+                <td data-label="الاسم التجاري بمصر ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Sandostatin 0.1 mg (100 mcg) Amp</span> <span class="trade-pill">Octreotide</span></td>
+                <td data-label="الجرعة الإكلينيكية في الطوارئ"><strong>50–100 mcg SC or slow IV q6–12h</strong> مع محلول الجلوكوز المستمر.</td>
+                <td data-label="الملاحظات والمحاذير الحاكمة">يغلق إفراز الأنسولين من خلايا بيتا ويمنع الـ <span class="en-term">Rebound Hypoglycemia</span> القاتل.</td>
               </tr>
               <tr>
-                <td><strong>درع الحماية من متلازمة ويرنيكي</strong></td>
-                <td><span class="generic-pill">Thiamine (Vitamin B1) Parenteral</span></td>
-                <td><span class="brand-crown">👑 Pabrinex IV</span> <span class="trade-pill">Depovit B1/B12 Amp</span> <span class="trade-pill">Neurobion Amp</span></td>
-                <td><strong>100 mg IV/IM</strong> قبل أو بالتزامن مع الجلوكوز الوريدي.</td>
-                <td>إلزامي في مرضى الكحوليات، سوء التغذية الحاد، أو القيء المستعصي لمنع <span class="en-term">Wernicke's Encephalopathy</span>.</td>
+                <td data-label="المجموعة الدوائية"><strong>درع الحماية من متلازمة ويرنيكي</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Thiamine (Vitamin B1) Parenteral</span></td>
+                <td data-label="الاسم التجاري بمصر ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Pabrinex IV</span> <span class="trade-pill">Depovit B1/B12 Amp</span> <span class="trade-pill">Neurobion Amp</span></td>
+                <td data-label="الجرعة الإكلينيكية في الطوارئ"><strong>100 mg IV/IM</strong> قبل أو بالتزامن مع الجلوكوز الوريدي.</td>
+                <td data-label="الملاحظات والمحاذير الحاكمة">إلزامي في مرضى الكحوليات، سوء التغذية الحاد، أو القيء المستعصي لمنع <span class="en-term">Wernicke's Encephalopathy</span>.</td>
               </tr>
             </tbody>
           </table>
