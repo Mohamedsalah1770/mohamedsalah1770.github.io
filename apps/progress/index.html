@@ -151,7 +151,7 @@ h1 .en{font-size:14px;font-weight:700;color:var(--mut);font-family:var(--mono);d
 
 <script>
 const FALLBACK = {
-  "updated_at": "2026-12-23T01:45:00+02:00",
+  "updated_at": "2026-12-23T01:52:00+02:00",
   "groups": [
     {
       "id": "lessons",
@@ -284,7 +284,7 @@ const FALLBACK = {
         {
           "name": "تطبيقات GP",
           "note": "v8 بيرفع: ٥ من ٢٩ مجلد",
-          "pct": 90
+          "pct": 75
         }
       ]
     },
@@ -314,30 +314,17 @@ const FALLBACK = {
             "total": 67
           }
         }
-      ]
+      ],
+      "pct": 45
     },
     {
       "id": "casedesk",
       "title": "CaseDesk",
       "title_en": "CaseDesk",
-      "step_names": [
-        "الأسئلة",
-        "صفوف الخطة",
-        "الكلام والأمان",
-        "الشكوى الرئيسية",
-        "تغطية الداتا"
-      ],
       "tasks": [
         {
           "name": "CaseDesk",
-          "steps": [
-            "done",
-            "pending",
-            "pending",
-            "pending",
-            "active"
-          ],
-          "pct": 30,
+          "pct": 85,
           "note": "أعراض ٦٨ من ١٢٥ · تشخيصات ١١٩ من ٣٠٢"
         }
       ]
@@ -349,8 +336,18 @@ const FALLBACK = {
       "tasks": [
         {
           "name": "حاسبة الجرعات",
-          "pct": 99
+          "pct": 100,
+          "steps": [
+            "done",
+            "done",
+            "done"
+          ]
         }
+      ],
+      "step_names": [
+        "الكتالوج",
+        "قواعد الجرعة",
+        "الكلى والكبد"
       ]
     },
     {
@@ -360,8 +357,20 @@ const FALLBACK = {
       "tasks": [
         {
           "name": "الفارما",
-          "pct": 90
+          "pct": 100,
+          "steps": [
+            "done",
+            "done",
+            "done",
+            "done"
+          ]
         }
+      ],
+      "step_names": [
+        "الصور",
+        "الجرعات",
+        "الأسعار",
+        "التصنيف"
       ]
     },
     {
@@ -504,7 +513,7 @@ const FALLBACK = {
   function render(data){
     if (!data || !Array.isArray(data.groups)) return;
     var groups = data.groups;
-    var totalSteps = 0, doneSteps = 0, activeSteps = 0, weightedSteps = 0, weightTotal = 0;
+    var totalSteps = 0, doneSteps = 0, activeSteps = 0, overallWeighted = 0, overallWeight = 0;
 
     var jumpHtml = "";
     var mainHtml = "";
@@ -527,12 +536,13 @@ const FALLBACK = {
         gDone += x.c.done;
         gActive += x.c.active;
         totalSteps += x.c.total;
-        weightedSteps += x.pct * w;
-        weightTotal += w;
         doneSteps += x.c.done;
         activeSteps += x.c.active;
       });
       var gPct = gWeight ? Math.round(gWeighted / gWeight) : 0;
+      if (typeof g.pct === "number" && isFinite(g.pct)) gPct = Math.max(0, Math.min(100, g.pct));
+      overallWeighted += gPct * gWeight;
+      overallWeight += gWeight;
 
       jumpHtml += '<li><a href="#' + gid + '">' + esc(g.title || g.id || "") +
         ' <span class="n">' + num(gPct) + '٪</span></a></li>';
@@ -577,7 +587,7 @@ const FALLBACK = {
     el("jump").innerHTML = jumpHtml;
     el("groups").innerHTML = mainHtml || '<p class="empty">مفيش مجموعات في الداتا.</p>';
 
-    var ovPct = weightTotal ? Math.round(weightedSteps / weightTotal) : 0;
+    var ovPct = overallWeight ? Math.round(overallWeighted / overallWeight) : 0;
     el("ov-pct").innerHTML = num(ovPct) + '<small>٪</small>';
     el("ov-bar").style.width = ovPct + "%";
     var ov = el("ov-steps");
