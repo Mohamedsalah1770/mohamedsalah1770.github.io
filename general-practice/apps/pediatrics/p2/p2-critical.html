@@ -308,7 +308,7 @@
 
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(215px, 100%), 1fr));
       gap: 0.7rem;
     }
 
@@ -581,7 +581,7 @@
 
     .domain-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(410px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(410px, 100%), 1fr));
       gap: 0.95rem;
       margin-bottom: 0.95rem;
     }
@@ -733,7 +733,7 @@
        ========================================================================== */
     .calc-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(410px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(410px, 100%), 1fr));
       gap: 1.2rem;
     }
 
@@ -767,7 +767,7 @@
 
     .form-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(145px, 100%), 1fr));
       gap: 0.58rem;
     }
 
@@ -899,7 +899,7 @@
        ========================================================================== */
     .atlas-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(480px, 100%), 1fr));
       gap: 1.2rem;
     }
 
@@ -993,7 +993,50 @@
       border-radius: 9px;
       cursor: pointer;
     }
-  </style>
+  
+    /* fix (measured <480): tables scrolled inside their card; stack each row with its column label instead */
+    @media (max-width: 480px) {
+      .table-responsive{overflow-x:visible}
+      table.clinical-table{display:block;width:100%}
+      table.clinical-table thead{display:none}
+      table.clinical-table tbody,table.clinical-table tr{display:block;width:100%}
+      table.clinical-table tr{border:1px solid var(--border);border-radius:10px;margin-bottom:0.6rem;padding:0.35rem 0.5rem;background:var(--bg-surface)}
+      table.clinical-table td{display:flex;flex-wrap:wrap;gap:0.35rem;border:0;border-bottom:1px dashed var(--border);padding:0.35rem 0;width:100%}
+      table.clinical-table td:last-child{border-bottom:0}
+      table.clinical-table td::before{content:attr(data-label);font-weight:800;color:var(--text-muted);flex:0 0 auto;max-width:100%}
+      table.clinical-table td:not([data-label])::before{content:none}
+    }
+
+    /* fix (measured 320/390): brand badge could not shrink inside the utility bar -> page-wide horizontal scroll */
+    .brand-badge{white-space:normal;overflow-wrap:anywhere;max-width:100%}
+    .brand-cluster{flex-wrap:wrap;min-width:0;max-width:100%}
+    .utility-inner{min-width:0;max-width:100%}
+    .util-btn{max-width:100%;white-space:normal}
+    .originator-pill{white-space:normal;max-width:100%}
+
+    /* fix (measured 320/390): .sub-heading could not wrap -> clipped text and page-wide overflow */
+    .sub-heading{white-space:normal;overflow-wrap:anywhere;max-width:100%;min-width:0}
+    .micro-card{min-width:0}
+    .micro-body{min-width:0}
+
+    /* fix (measured 320): tracker/utility inner rows could not shrink */
+    .study-tracker-inner,.utility-inner,.domain-grid{min-width:0;max-width:100%}
+    .study-tracker-inner{flex-wrap:wrap}
+    .study-tracker-bar{min-width:0;max-width:100%}
+
+    /* fix (measured 320): grid/flex children kept their min-content width and pushed the page */
+    .domain-grid > *,.study-tracker-inner > *,.tracker-stats > *,.case-header > *{min-width:0;max-width:100%}
+    .domain-box,.tracker-stats,.case-card,.case-header,.examiner-script-box,.viva-box{min-width:0;max-width:100%;overflow-wrap:anywhere}
+    .tracker-stats{flex-wrap:wrap}
+
+    /* fix (measured 320): utility bar children kept min-content width */
+    .utility-inner{flex-wrap:wrap;min-width:0;max-width:100%}
+    .utility-inner > *{min-width:0;max-width:100%}
+    .brand-cluster{min-width:0;max-width:100%;flex-wrap:wrap}
+    .brand-title{min-width:0;max-width:100%;overflow-wrap:anywhere}
+    .util-label,.util-btn{max-width:100%;white-space:normal;min-width:0}
+    .top-utility-bar{min-width:0;max-width:100%}
+</style>
 </head>
 <body>
 
@@ -1181,24 +1224,24 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>1. صدمة نقص الحجم (نزلات معوية / نزيف) (<span class="en-term">Hypovolemic Shock</span>)</strong></td>
-                <td><strong><span class="en-term">20 mL/kg Isotonic Crystalloid (0.9% NS or RL)</span> خلال 5–10 دقائق</strong> (تكرر حتى 2–3 مرات حسب الاستجابة).</td>
-                <td>تعويض الحجم المفقود داخل الأوعية؛ في الصدمة النزفية بعد أول بولس <span class="en-term">20 mL/kg</span> انقل دم فوراً (<span class="en-term">Packed RBCs 10–20 mL/kg</span>).</td>
+                <td data-label="نوع الصدمة أو الحالة الحرجة ( Clinical Scenario )"><strong>1. صدمة نقص الحجم (نزلات معوية / نزيف) (<span class="en-term">Hypovolemic Shock</span>)</strong></td>
+                <td data-label="حجم وسرعة بولس المحلول الوريدي ( Fluid Bolus Volume &amp; Rate )"><strong><span class="en-term">20 mL/kg Isotonic Crystalloid (0.9% NS or RL)</span> خلال 5–10 دقائق</strong> (تكرر حتى 2–3 مرات حسب الاستجابة).</td>
+                <td data-label="السبب الفسيولوجي وعلامة التوقف ( Physiological Rationale &amp; Stop Sign )">تعويض الحجم المفقود داخل الأوعية؛ في الصدمة النزفية بعد أول بولس <span class="en-term">20 mL/kg</span> انقل دم فوراً (<span class="en-term">Packed RBCs 10–20 mL/kg</span>).</td>
               </tr>
               <tr>
-                <td><strong>2. الصدمة الإنتانية (<span class="en-term">Pediatric Septic Shock</span>)</strong></td>
-                <td><strong><span class="en-term">10–20 mL/kg 0.9% NS or RL</span> خلال 10–20 دقيقة</strong> (بحد أقصى 40–60 مل/كجم في الساعة الأولى).</td>
-                <td><strong>توقف فوراً إذا ظهر تضخم بالكبد أو طقطقة بقاعدتي الرئة أو إيقاع خبب (<span class="en-term">Hepatomegaly, Basal Crackles, or S3 Gallop</span>)</strong> وابدأ الأدرينالين/النورأدرينالين.</td>
+                <td data-label="نوع الصدمة أو الحالة الحرجة ( Clinical Scenario )"><strong>2. الصدمة الإنتانية (<span class="en-term">Pediatric Septic Shock</span>)</strong></td>
+                <td data-label="حجم وسرعة بولس المحلول الوريدي ( Fluid Bolus Volume &amp; Rate )"><strong><span class="en-term">10–20 mL/kg 0.9% NS or RL</span> خلال 10–20 دقيقة</strong> (بحد أقصى 40–60 مل/كجم في الساعة الأولى).</td>
+                <td data-label="السبب الفسيولوجي وعلامة التوقف ( Physiological Rationale &amp; Stop Sign )"><strong>توقف فوراً إذا ظهر تضخم بالكبد أو طقطقة بقاعدتي الرئة أو إيقاع خبب (<span class="en-term">Hepatomegaly, Basal Crackles, or S3 Gallop</span>)</strong> وابدأ الأدرينالين/النورأدرينالين.</td>
               </tr>
               <tr>
-                <td><strong>3. الصدمة القلبية والتهاب عضلة القلب (<span class="en-term">Cardiogenic Shock / Myocarditis</span>)</strong></td>
-                <td><strong><span class="en-term">5 to 10 mL/kg ONLY</span> ببطء شديد على مدار 30 إلى 60 دقيقة!</strong></td>
-                <td>عضلة القلب ملتهبة وضعيفة الانقباض؛ إعطاء 20 مل/كجم سريع يفجر ارتشاحاً رئوياً حاداً وتوقف قلب!</td>
+                <td data-label="نوع الصدمة أو الحالة الحرجة ( Clinical Scenario )"><strong>3. الصدمة القلبية والتهاب عضلة القلب (<span class="en-term">Cardiogenic Shock / Myocarditis</span>)</strong></td>
+                <td data-label="حجم وسرعة بولس المحلول الوريدي ( Fluid Bolus Volume &amp; Rate )"><strong><span class="en-term">5 to 10 mL/kg ONLY</span> ببطء شديد على مدار 30 إلى 60 دقيقة!</strong></td>
+                <td data-label="السبب الفسيولوجي وعلامة التوقف ( Physiological Rationale &amp; Stop Sign )">عضلة القلب ملتهبة وضعيفة الانقباض؛ إعطاء 20 مل/كجم سريع يفجر ارتشاحاً رئوياً حاداً وتوقف قلب!</td>
               </tr>
               <tr>
-                <td><strong>4. غيبوبة السكر الكيتونية (<span class="en-term">DKA</span>) وسوء التغذية (<span class="en-term">SAM</span>)</strong></td>
-                <td>في DKA: <strong><span class="en-term">10–20 mL/kg 0.9% NS</span> على مدار ساعة كاملة</strong>؛ وفي SAM بدون صدمة: <strong>ممنوع المحاليل الوريدية</strong> (أعطِ <span class="en-term">ReSoMal PO/NG</span>).</td>
-                <td>منع الارتشاح المخي القاتل (<span class="en-term">Cerebral Edema</span>) في DKA ومنع فشل القلب الحاد في SAM.</td>
+                <td data-label="نوع الصدمة أو الحالة الحرجة ( Clinical Scenario )"><strong>4. غيبوبة السكر الكيتونية (<span class="en-term">DKA</span>) وسوء التغذية (<span class="en-term">SAM</span>)</strong></td>
+                <td data-label="حجم وسرعة بولس المحلول الوريدي ( Fluid Bolus Volume &amp; Rate )">في DKA: <strong><span class="en-term">10–20 mL/kg 0.9% NS</span> على مدار ساعة كاملة</strong>؛ وفي SAM بدون صدمة: <strong>ممنوع المحاليل الوريدية</strong> (أعطِ <span class="en-term">ReSoMal PO/NG</span>).</td>
+                <td data-label="السبب الفسيولوجي وعلامة التوقف ( Physiological Rationale &amp; Stop Sign )">منع الارتشاح المخي القاتل (<span class="en-term">Cerebral Edema</span>) في DKA ومنع فشل القلب الحاد في SAM.</td>
               </tr>
             </tbody>
           </table>
@@ -1239,29 +1282,29 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>الآلية الفسيولوجية (<span class="en-term">Pathophysiology</span>)</strong></td>
-                <td>هبوط النتاج القلبي + انقباض وعائي شديد (<span class="en-term">Low Cardiac Output [&darr;CO] + High Systemic Vascular Resistance [&uarr;SVR]</span>).</td>
-                <td>اتساع وعائي شللي + نتاج قلبي مرتفع (<span class="en-term">Vasoplegic Vasodilation [&darr;&darr;SVR] + High Cardiac Output [&uarr;CO]</span>).</td>
+                <td data-label="المعيار الهيموديناميكي ( Hemodynamic Parameter )"><strong>الآلية الفسيولوجية (<span class="en-term">Pathophysiology</span>)</strong></td>
+                <td data-label="الصدمة الباردة ( Cold Septic Shock — 80% of Children )">هبوط النتاج القلبي + انقباض وعائي شديد (<span class="en-term">Low Cardiac Output [&darr;CO] + High Systemic Vascular Resistance [&uarr;SVR]</span>).</td>
+                <td data-label="الصدمة الدافئة ( Warm Septic Shock — 20% of Children )">اتساع وعائي شللي + نتاج قلبي مرتفع (<span class="en-term">Vasoplegic Vasodilation [&darr;&darr;SVR] + High Cardiac Output [&uarr;CO]</span>).</td>
               </tr>
               <tr>
-                <td><strong>حرارة ولون الأطراف (<span class="en-term">Extremities &amp; Skin</span>)</strong></td>
-                <td>أطراف باردة، شاحبة، مبقعة رخامية (<span class="en-term">Cold, Pale, Mottled / Cutis Marmorata</span>).</td>
-                <td>أطراف دافئة ومحتقنة وردية (<span class="en-term">Warm, Flushed, Pink Extremities</span>).</td>
+                <td data-label="المعيار الهيموديناميكي ( Hemodynamic Parameter )"><strong>حرارة ولون الأطراف (<span class="en-term">Extremities &amp; Skin</span>)</strong></td>
+                <td data-label="الصدمة الباردة ( Cold Septic Shock — 80% of Children )">أطراف باردة، شاحبة، مبقعة رخامية (<span class="en-term">Cold, Pale, Mottled / Cutis Marmorata</span>).</td>
+                <td data-label="الصدمة الدافئة ( Warm Septic Shock — 20% of Children )">أطراف دافئة ومحتقنة وردية (<span class="en-term">Warm, Flushed, Pink Extremities</span>).</td>
               </tr>
               <tr>
-                <td><strong>زمن امتلاء الشعيرات (<span class="en-term">Capillary Refill Time — CRT</span>)</strong></td>
-                <td>مطول بطيء جداً (<span class="en-term">Prolonged CRT &gt; 3 Seconds</span>).</td>
-                <td>خاطف سريع جداً (<span class="en-term">Flash Capillary Refill &lt; 1 Second</span>).</td>
+                <td data-label="المعيار الهيموديناميكي ( Hemodynamic Parameter )"><strong>زمن امتلاء الشعيرات (<span class="en-term">Capillary Refill Time — CRT</span>)</strong></td>
+                <td data-label="الصدمة الباردة ( Cold Septic Shock — 80% of Children )">مطول بطيء جداً (<span class="en-term">Prolonged CRT &gt; 3 Seconds</span>).</td>
+                <td data-label="الصدمة الدافئة ( Warm Septic Shock — 20% of Children )">خاطف سريع جداً (<span class="en-term">Flash Capillary Refill &lt; 1 Second</span>).</td>
               </tr>
               <tr>
-                <td><strong>النبض الطرفي وفرق الضغط (<span class="en-term">Pulses &amp; Pulse Pressure</span>)</strong></td>
-                <td>نبض طرفي خيطي ضعيف وضغط نبض ضيق (<span class="en-term">Weak/Thready Pulses &amp; Narrow Pulse Pressure</span>).</td>
-                <td>نبض قافز ممتلئ وضغط نبض واسع (<span class="en-term">Bounding Water-Hammer Pulses &amp; Wide Pulse Pressure with Low DBP</span>).</td>
+                <td data-label="المعيار الهيموديناميكي ( Hemodynamic Parameter )"><strong>النبض الطرفي وفرق الضغط (<span class="en-term">Pulses &amp; Pulse Pressure</span>)</strong></td>
+                <td data-label="الصدمة الباردة ( Cold Septic Shock — 80% of Children )">نبض طرفي خيطي ضعيف وضغط نبض ضيق (<span class="en-term">Weak/Thready Pulses &amp; Narrow Pulse Pressure</span>).</td>
+                <td data-label="الصدمة الدافئة ( Warm Septic Shock — 20% of Children )">نبض قافز ممتلئ وضغط نبض واسع (<span class="en-term">Bounding Water-Hammer Pulses &amp; Wide Pulse Pressure with Low DBP</span>).</td>
               </tr>
               <tr>
-                <td><strong>دواء الدعم الوعائي الأول (<span class="en-term">First-Line Vasoactive Drug</span>)</strong></td>
-                <td><span class="generic-pill">IV/IO Epinephrine Infusion (0.05 – 0.3 mcg/kg/min)</span> (مقوي انقباض القلب <span class="en-term">Inotrope</span>).</td>
-                <td><span class="generic-pill">IV/IO Norepinephrine Infusion (0.05 – 0.3 mcg/kg/min)</span> (قابض وعائي <span class="en-term">Vasopressor</span>).</td>
+                <td data-label="المعيار الهيموديناميكي ( Hemodynamic Parameter )"><strong>دواء الدعم الوعائي الأول (<span class="en-term">First-Line Vasoactive Drug</span>)</strong></td>
+                <td data-label="الصدمة الباردة ( Cold Septic Shock — 80% of Children )"><span class="generic-pill">IV/IO Epinephrine Infusion (0.05 – 0.3 mcg/kg/min)</span> (مقوي انقباض القلب <span class="en-term">Inotrope</span>).</td>
+                <td data-label="الصدمة الدافئة ( Warm Septic Shock — 20% of Children )"><span class="generic-pill">IV/IO Norepinephrine Infusion (0.05 – 0.3 mcg/kg/min)</span> (قابض وعائي <span class="en-term">Vasopressor</span>).</td>
               </tr>
             </tbody>
           </table>
@@ -1332,39 +1375,39 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>1. فرط الإنسولين الخلقي أو IDM (<span class="en-term">Congenital Hyperinsulinism / Beckwith-Wiedemann</span>)</strong></td>
-                <td><strong>غائبة (<span class="en-term">Absent / Non-Ketotic</span>)</strong>.</td>
-                <td><strong>منخفضة (<span class="en-term">Low FFA &lt; 0.5 mmol/L</span>)</strong> (لأن الإنسولين يمنع تحلل الدهون!).</td>
-                <td><strong>إنسولين مرتفع (&gt; 2 &mu;U/mL) + C-Peptide مرتفع</strong>.</td>
-                <td>يحتاج <span class="en-term">High GIR &gt; 10–15 mg/kg/min</span>؛ <strong>يستجيب بقوة لحقنة الجلوكاجون (يرتفع السكر &gt; 30 mg/dL)</strong>؛ يعالج بـ <span class="generic-pill">Diazoxide / Octreotide</span>.</td>
+                <td data-label="المرض المسبب لهبوط السكر ( Etiology )"><strong>1. فرط الإنسولين الخلقي أو IDM (<span class="en-term">Congenital Hyperinsulinism / Beckwith-Wiedemann</span>)</strong></td>
+                <td data-label="الكيتونات بالدم والبول ( Ketones )"><strong>غائبة (<span class="en-term">Absent / Non-Ketotic</span>)</strong>.</td>
+                <td data-label="الأحماض الدهنية الحرة ( Free Fatty Acids )"><strong>منخفضة (<span class="en-term">Low FFA &lt; 0.5 mmol/L</span>)</strong> (لأن الإنسولين يمنع تحلل الدهون!).</td>
+                <td data-label="الإنسولين و C-Peptide وقت الهبوط"><strong>إنسولين مرتفع (&gt; 2 &mu;U/mL) + C-Peptide مرتفع</strong>.</td>
+                <td data-label="علامات مميزة واستجابة الجلوكاجون ( Key Clues &amp; Glucagon Response )">يحتاج <span class="en-term">High GIR &gt; 10–15 mg/kg/min</span>؛ <strong>يستجيب بقوة لحقنة الجلوكاجون (يرتفع السكر &gt; 30 mg/dL)</strong>؛ يعالج بـ <span class="generic-pill">Diazoxide / Octreotide</span>.</td>
               </tr>
               <tr>
-                <td><strong>2. حقن إنسولين خارجي متعمد (<span class="en-term">Factitious Exogenous Insulin / Abuse</span>)</strong></td>
-                <td><strong>غائبة (<span class="en-term">Non-Ketotic</span>)</strong>.</td>
-                <td><strong>منخفضة (<span class="en-term">Low FFA</span>)</strong>.</td>
-                <td><strong>إنسولين مرتفع جداً + <u>C-Peptide منخفض/غائب!</u></strong></td>
-                <td>الدليل القاطع على إعطاء إنسولين خارجي (بينما ابتلاع أقراص <span class="en-term">Sulfonylurea</span> يرفع الإنسولين والـ C-Peptide معاً!).</td>
+                <td data-label="المرض المسبب لهبوط السكر ( Etiology )"><strong>2. حقن إنسولين خارجي متعمد (<span class="en-term">Factitious Exogenous Insulin / Abuse</span>)</strong></td>
+                <td data-label="الكيتونات بالدم والبول ( Ketones )"><strong>غائبة (<span class="en-term">Non-Ketotic</span>)</strong>.</td>
+                <td data-label="الأحماض الدهنية الحرة ( Free Fatty Acids )"><strong>منخفضة (<span class="en-term">Low FFA</span>)</strong>.</td>
+                <td data-label="الإنسولين و C-Peptide وقت الهبوط"><strong>إنسولين مرتفع جداً + <u>C-Peptide منخفض/غائب!</u></strong></td>
+                <td data-label="علامات مميزة واستجابة الجلوكاجون ( Key Clues &amp; Glucagon Response )">الدليل القاطع على إعطاء إنسولين خارجي (بينما ابتلاع أقراص <span class="en-term">Sulfonylurea</span> يرفع الإنسولين والـ C-Peptide معاً!).</td>
               </tr>
               <tr>
-                <td><strong>3. عيوب أكسدة الأحماض الدهنية (<span class="en-term">Fatty Acid Oxidation Defects — MCAD</span>)</strong></td>
-                <td><strong>غائبة أو قليلة جداً (<span class="en-term">Hypoketotic</span>)</strong>.</td>
-                <td><strong>مرتفعة جداً (<span class="en-term">Markedly High FFA</span>)</strong> (الكبد عاجز عن تحويلها لكيتونات!).</td>
-                <td>إنسولين منخفض طبيعياً.</td>
-                <td>قيء وغيبوبة تشبه متلازمة راي بعد صيام؛ تشخص بـ <span class="en-term">Acylcarnitine Profile</span>؛ العلاج منع الصيام وإعطاء <span class="generic-pill">L-Carnitine</span>.</td>
+                <td data-label="المرض المسبب لهبوط السكر ( Etiology )"><strong>3. عيوب أكسدة الأحماض الدهنية (<span class="en-term">Fatty Acid Oxidation Defects — MCAD</span>)</strong></td>
+                <td data-label="الكيتونات بالدم والبول ( Ketones )"><strong>غائبة أو قليلة جداً (<span class="en-term">Hypoketotic</span>)</strong>.</td>
+                <td data-label="الأحماض الدهنية الحرة ( Free Fatty Acids )"><strong>مرتفعة جداً (<span class="en-term">Markedly High FFA</span>)</strong> (الكبد عاجز عن تحويلها لكيتونات!).</td>
+                <td data-label="الإنسولين و C-Peptide وقت الهبوط">إنسولين منخفض طبيعياً.</td>
+                <td data-label="علامات مميزة واستجابة الجلوكاجون ( Key Clues &amp; Glucagon Response )">قيء وغيبوبة تشبه متلازمة راي بعد صيام؛ تشخص بـ <span class="en-term">Acylcarnitine Profile</span>؛ العلاج منع الصيام وإعطاء <span class="generic-pill">L-Carnitine</span>.</td>
               </tr>
               <tr>
-                <td><strong>4. أمراض تخزين الجليكوجين (<span class="en-term">GSD Type I — Von Gierke Disease</span>)</strong></td>
-                <td><strong>مرتفعة (<span class="en-term">Ketotic</span>)</strong>.</td>
-                <td>مرتفعة + دهون ثلاثية مرتفعة.</td>
-                <td>إنسولين منخفض.</td>
-                <td>وجه الدمية (<span class="en-term">Doll-like Chubby Face</span>)، <strong>تضخم كبدي ضخم، حماض لاكتيكي شديد، ارتفاع حمض اليوريك</strong>، و<strong>لا يستجيب للجلوكاجون!</strong> يعالج بنشا الذرة الخام.</td>
+                <td data-label="المرض المسبب لهبوط السكر ( Etiology )"><strong>4. أمراض تخزين الجليكوجين (<span class="en-term">GSD Type I — Von Gierke Disease</span>)</strong></td>
+                <td data-label="الكيتونات بالدم والبول ( Ketones )"><strong>مرتفعة (<span class="en-term">Ketotic</span>)</strong>.</td>
+                <td data-label="الأحماض الدهنية الحرة ( Free Fatty Acids )">مرتفعة + دهون ثلاثية مرتفعة.</td>
+                <td data-label="الإنسولين و C-Peptide وقت الهبوط">إنسولين منخفض.</td>
+                <td data-label="علامات مميزة واستجابة الجلوكاجون ( Key Clues &amp; Glucagon Response )">وجه الدمية (<span class="en-term">Doll-like Chubby Face</span>)، <strong>تضخم كبدي ضخم، حماض لاكتيكي شديد، ارتفاع حمض اليوريك</strong>، و<strong>لا يستجيب للجلوكاجون!</strong> يعالج بنشا الذرة الخام.</td>
               </tr>
               <tr>
-                <td><strong>5. هبوط السكر الكيتوني ونقص الهرمونات (<span class="en-term">Ketotic Hypoglycemia / Cortisol or GH Deficiency</span>)</strong></td>
-                <td><strong>مرتفعة بشدة (<span class="en-term">Strongly Ketotic</span>)</strong>.</td>
-                <td>مرتفعة (<span class="en-term">High FFA</span>).</td>
-                <td>إنسولين منخفض + نقص كورتيزول أو هرمون النمو.</td>
-                <td>في الذكور: <span class="en-term">Micropenis + Midline Cleft + Optic Nerve Hypoplasia = Pan-Hypopituitarism</span>!</td>
+                <td data-label="المرض المسبب لهبوط السكر ( Etiology )"><strong>5. هبوط السكر الكيتوني ونقص الهرمونات (<span class="en-term">Ketotic Hypoglycemia / Cortisol or GH Deficiency</span>)</strong></td>
+                <td data-label="الكيتونات بالدم والبول ( Ketones )"><strong>مرتفعة بشدة (<span class="en-term">Strongly Ketotic</span>)</strong>.</td>
+                <td data-label="الأحماض الدهنية الحرة ( Free Fatty Acids )">مرتفعة (<span class="en-term">High FFA</span>).</td>
+                <td data-label="الإنسولين و C-Peptide وقت الهبوط">إنسولين منخفض + نقص كورتيزول أو هرمون النمو.</td>
+                <td data-label="علامات مميزة واستجابة الجلوكاجون ( Key Clues &amp; Glucagon Response )">في الذكور: <span class="en-term">Micropenis + Midline Cleft + Optic Nerve Hypoplasia = Pan-Hypopituitarism</span>!</td>
               </tr>
             </tbody>
           </table>
@@ -1516,25 +1559,25 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>المصدر والمسببات (<span class="en-term">Source &amp; Pathogens</span>)</strong></td>
-                <td>انتقال عمودي من قناة ولادة الأم (<span class="en-term">GBS, E. coli K1, Listeria monocytogenes</span>)؛ عوامل الخطر: <span class="en-term">PROM &gt; 18h, Chorioamnionitis</span>.</td>
-                <td>انتقال أفقي من الحضانة أو المجتمع (<span class="en-term">Coagulase-Negative Staph, S. aureus, Klebsiella, Pseudomonas, Candida, HSV</span>).</td>
-                <td>نقص الأكسجين والـ <span class="en-term">HIE</span> (الأشهر في أول 48 ساعة!)، نقص السكر/الكالسيوم، نزيف المخ، أو التهاب السحايا.</td>
-                <td>نقص السكر، نقص الكالسيوم، أم مصابة بالسكر، أو فسيولوجي في مولود سليم.</td>
+                <td data-label="وجه المقارنة"><strong>المصدر والمسببات (<span class="en-term">Source &amp; Pathogens</span>)</strong></td>
+                <td data-label="الإنتان الوليدي المبكر ( Early-Onset Sepsis — &lt; 72 Hours )">انتقال عمودي من قناة ولادة الأم (<span class="en-term">GBS, E. coli K1, Listeria monocytogenes</span>)؛ عوامل الخطر: <span class="en-term">PROM &gt; 18h, Chorioamnionitis</span>.</td>
+                <td data-label="الإنتان الوليدي المتأخر ( Late-Onset Sepsis — &gt; 72 Hours to 28 Days )">انتقال أفقي من الحضانة أو المجتمع (<span class="en-term">Coagulase-Negative Staph, S. aureus, Klebsiella, Pseudomonas, Candida, HSV</span>).</td>
+                <td data-label="التشنج الوليدي ( Neonatal Seizure )">نقص الأكسجين والـ <span class="en-term">HIE</span> (الأشهر في أول 48 ساعة!)، نقص السكر/الكالسيوم، نزيف المخ، أو التهاب السحايا.</td>
+                <td data-label="الرعشة الوليدية الحميدة ( Benign Jitteriness )">نقص السكر، نقص الكالسيوم، أم مصابة بالسكر، أو فسيولوجي في مولود سليم.</td>
               </tr>
               <tr>
-                <td><strong>التظاهرات والخصائص السريرية</strong></td>
-                <td>ضائقة تنفسية والتهاب رئوي وصدمة خاطفة في أول يومين.</td>
-                <td><strong>التهاب السحايا في 75%</strong>، خمول، رفض الرضاعة، تشنجات، وتوقف تنفس.</td>
-                <td><strong>لا يتوقف بثني الطرف (<span class="en-term">Not Stopped by Passive Flexion</span>)</strong> + مصحوب بحركات عين غير طبيعية وتغير بالنبض والتنفس.</td>
-                <td>يُستثار بالصوت أو اللمس، و<strong>يتوقف فوراً عند الإمساك بالطرف وثنيه بلطف (<span class="en-term">Stops with Passive Limb Flexion</span>)</strong>، ولا توجد حركات بالعين.</td>
+                <td data-label="وجه المقارنة"><strong>التظاهرات والخصائص السريرية</strong></td>
+                <td data-label="الإنتان الوليدي المبكر ( Early-Onset Sepsis — &lt; 72 Hours )">ضائقة تنفسية والتهاب رئوي وصدمة خاطفة في أول يومين.</td>
+                <td data-label="الإنتان الوليدي المتأخر ( Late-Onset Sepsis — &gt; 72 Hours to 28 Days )"><strong>التهاب السحايا في 75%</strong>، خمول، رفض الرضاعة، تشنجات، وتوقف تنفس.</td>
+                <td data-label="التشنج الوليدي ( Neonatal Seizure )"><strong>لا يتوقف بثني الطرف (<span class="en-term">Not Stopped by Passive Flexion</span>)</strong> + مصحوب بحركات عين غير طبيعية وتغير بالنبض والتنفس.</td>
+                <td data-label="الرعشة الوليدية الحميدة ( Benign Jitteriness )">يُستثار بالصوت أو اللمس، و<strong>يتوقف فوراً عند الإمساك بالطرف وثنيه بلطف (<span class="en-term">Stops with Passive Limb Flexion</span>)</strong>، ولا توجد حركات بالعين.</td>
               </tr>
               <tr>
-                <td><strong>العلاج المعتمد (<span class="en-term">First-Line Therapy</span>)</strong></td>
-                <td><span class="generic-pill">IV Ampicillin + Gentamicin (or Cefotaxime)</span> (ممنوع <span class="generic-pill">Ceftriaxone</span>!).</td>
-                <td>المجتمعي: <span class="generic-pill">Ampicillin + Cefotaxime</span>؛ الحضانات: <span class="generic-pill">Vancomycin + Meropenem/Amikacin</span>.</td>
-                <td>تصحيح السكر والكالسيوم ⬅ <strong><span class="generic-pill">IV Phenobarbital 20 mg/kg</span></strong> ⬅ <span class="generic-pill">Keppra / Phenytoin</span> ⬅ <span class="generic-pill">Pyridoxine B6 100 mg IV</span>.</td>
-                <td>الاطمئنان بعد قياس السكر والكالسيوم المتأين.</td>
+                <td data-label="وجه المقارنة"><strong>العلاج المعتمد (<span class="en-term">First-Line Therapy</span>)</strong></td>
+                <td data-label="الإنتان الوليدي المبكر ( Early-Onset Sepsis — &lt; 72 Hours )"><span class="generic-pill">IV Ampicillin + Gentamicin (or Cefotaxime)</span> (ممنوع <span class="generic-pill">Ceftriaxone</span>!).</td>
+                <td data-label="الإنتان الوليدي المتأخر ( Late-Onset Sepsis — &gt; 72 Hours to 28 Days )">المجتمعي: <span class="generic-pill">Ampicillin + Cefotaxime</span>؛ الحضانات: <span class="generic-pill">Vancomycin + Meropenem/Amikacin</span>.</td>
+                <td data-label="التشنج الوليدي ( Neonatal Seizure )">تصحيح السكر والكالسيوم ⬅ <strong><span class="generic-pill">IV Phenobarbital 20 mg/kg</span></strong> ⬅ <span class="generic-pill">Keppra / Phenytoin</span> ⬅ <span class="generic-pill">Pyridoxine B6 100 mg IV</span>.</td>
+                <td data-label="الرعشة الوليدية الحميدة ( Benign Jitteriness )">الاطمئنان بعد قياس السكر والكالسيوم المتأين.</td>
               </tr>
             </tbody>
           </table>
@@ -1569,34 +1612,34 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>1. فرط البوتاسيوم (<span class="en-term">Severe Hyperkalemia: K+ &gt; 6.0 mEq/L</span>)</strong></td>
-                <td>ضعف عضلي رخو، وتدرج رسم القلب: <span class="en-term">Tall Tented T Waves ➔ Flat P / Long PR ➔ Wide QRS ➔ Sine Wave &amp; VF/Asystole</span>.</td>
-                <td>إعطاء الإنسولين بدون جلوكوز، أو تأخير الكالسيوم الوريدي عند اتساع الـ <span class="en-term">QRS</span>.</td>
-                <td>1) <span class="generic-pill">10% Ca Gluconate 0.5–1 mL/kg IV</span>، 2) <span class="brand-crown">👑 Farcolin Neb</span> + <span class="generic-pill">Insulin 0.1 U/kg + D10W 5 mL/kg</span> + <span class="generic-pill">NaHCO3 1 mEq/kg</span>، 3) <span class="brand-crown">👑 Lasix</span> / غسيل كلوي.</td>
+                <td data-label="اضطراب الأملاح الحرج ( Electrolyte Emergency )"><strong>1. فرط البوتاسيوم (<span class="en-term">Severe Hyperkalemia: K+ &gt; 6.0 mEq/L</span>)</strong></td>
+                <td data-label="الصورة السريرية ورسم القلب ( Clinical &amp; ECG Hallmarks )">ضعف عضلي رخو، وتدرج رسم القلب: <span class="en-term">Tall Tented T Waves ➔ Flat P / Long PR ➔ Wide QRS ➔ Sine Wave &amp; VF/Asystole</span>.</td>
+                <td data-label="الخطر القاتل عند الخطأ في التصحيح ( Fatal Iatrogenic Trap )">إعطاء الإنسولين بدون جلوكوز، أو تأخير الكالسيوم الوريدي عند اتساع الـ <span class="en-term">QRS</span>.</td>
+                <td data-label="بروتوكول التصحيح الدقيق ( Exact Emergency Correction Protocol )">1) <span class="generic-pill">10% Ca Gluconate 0.5–1 mL/kg IV</span>، 2) <span class="brand-crown">👑 Farcolin Neb</span> + <span class="generic-pill">Insulin 0.1 U/kg + D10W 5 mL/kg</span> + <span class="generic-pill">NaHCO3 1 mEq/kg</span>، 3) <span class="brand-crown">👑 Lasix</span> / غسيل كلوي.</td>
               </tr>
               <tr>
-                <td><strong>2. نقص البوتاسيوم الشديد (<span class="en-term">Severe Hypokalemia: K+ &lt; 2.5 mEq/L</span>)</strong></td>
-                <td>شلل عضلي رخو، شلل الأمعاء وانتفاخ البطن (<span class="en-term">Paralytic Ileus</span>)، ضعف عضلات التنفس، ورسم القلب: <strong><span class="en-term">ST Depression, Flat T Wave, &amp; Prominent U Wave</span></strong>.</td>
-                <td>دفع البوتاسيوم بالوريد المباشر (<span class="en-term">Never IV Push KCl! Causes Immediate Fatal Cardiac Arrest!</span>).</td>
-                <td>التعويض الفموي هو الأفضل؛ وفي الحالات الحرجة يُعطى تسريب وريدي بطيء <span class="generic-pill">KCl 0.5–1 mEq/kg Infused over 1–2 Hours</span> تحت مونيتور القلب (بحد أقصى 40 mEq/L في الوريد الطرفي) مع تصحيح نقص المغنيسيوم.</td>
+                <td data-label="اضطراب الأملاح الحرج ( Electrolyte Emergency )"><strong>2. نقص البوتاسيوم الشديد (<span class="en-term">Severe Hypokalemia: K+ &lt; 2.5 mEq/L</span>)</strong></td>
+                <td data-label="الصورة السريرية ورسم القلب ( Clinical &amp; ECG Hallmarks )">شلل عضلي رخو، شلل الأمعاء وانتفاخ البطن (<span class="en-term">Paralytic Ileus</span>)، ضعف عضلات التنفس، ورسم القلب: <strong><span class="en-term">ST Depression, Flat T Wave, &amp; Prominent U Wave</span></strong>.</td>
+                <td data-label="الخطر القاتل عند الخطأ في التصحيح ( Fatal Iatrogenic Trap )">دفع البوتاسيوم بالوريد المباشر (<span class="en-term">Never IV Push KCl! Causes Immediate Fatal Cardiac Arrest!</span>).</td>
+                <td data-label="بروتوكول التصحيح الدقيق ( Exact Emergency Correction Protocol )">التعويض الفموي هو الأفضل؛ وفي الحالات الحرجة يُعطى تسريب وريدي بطيء <span class="generic-pill">KCl 0.5–1 mEq/kg Infused over 1–2 Hours</span> تحت مونيتور القلب (بحد أقصى 40 mEq/L في الوريد الطرفي) مع تصحيح نقص المغنيسيوم.</td>
               </tr>
               <tr>
-                <td><strong>3. نقص الصوديوم العرضي الحاد (<span class="en-term">Symptomatic Hyponatremia: Na+ &lt; 120–125 mEq/L</span>)</strong></td>
-                <td>ارتشاح مخي، تشنجات مستعصية، خمول، غيبوبة، وتوقف تنفس (<span class="en-term">Hyponatremic Encephalopathy &amp; Seizures</span>).</td>
-                <td>التصحيح السريع المفرط (&gt; 8–10 mEq/L في 24 ساعة) يدمر الميالين بجسر المخ (<span class="en-term">Osmotic Demyelination Syndrome / Central Pontine Myelinolysis</span>)!</td>
-                <td>لإيقاف التشنج فوراً: <strong><span class="generic-pill">3% Hypertonic Saline (513 mEq/L)</span> بجرعة <span class="en-term">3 to 5 mL/kg IV over 15–20 min</span></strong> (يرفع الصوديوم 3–4 درجات فيوقف التشنج)، ثم أكمل ببطء (&lt; 8–10 mEq/L/24h).</td>
+                <td data-label="اضطراب الأملاح الحرج ( Electrolyte Emergency )"><strong>3. نقص الصوديوم العرضي الحاد (<span class="en-term">Symptomatic Hyponatremia: Na+ &lt; 120–125 mEq/L</span>)</strong></td>
+                <td data-label="الصورة السريرية ورسم القلب ( Clinical &amp; ECG Hallmarks )">ارتشاح مخي، تشنجات مستعصية، خمول، غيبوبة، وتوقف تنفس (<span class="en-term">Hyponatremic Encephalopathy &amp; Seizures</span>).</td>
+                <td data-label="الخطر القاتل عند الخطأ في التصحيح ( Fatal Iatrogenic Trap )">التصحيح السريع المفرط (&gt; 8–10 mEq/L في 24 ساعة) يدمر الميالين بجسر المخ (<span class="en-term">Osmotic Demyelination Syndrome / Central Pontine Myelinolysis</span>)!</td>
+                <td data-label="بروتوكول التصحيح الدقيق ( Exact Emergency Correction Protocol )">لإيقاف التشنج فوراً: <strong><span class="generic-pill">3% Hypertonic Saline (513 mEq/L)</span> بجرعة <span class="en-term">3 to 5 mL/kg IV over 15–20 min</span></strong> (يرفع الصوديوم 3–4 درجات فيوقف التشنج)، ثم أكمل ببطء (&lt; 8–10 mEq/L/24h).</td>
               </tr>
               <tr>
-                <td><strong>4. فرط الصوديوم الجفافي (<span class="en-term">Hypernatremia: Na+ &gt; 150 mEq/L</span>)</strong></td>
-                <td>جلد عجيني أو مخملي الملمس (<span class="en-term">Doughy / Velvety Skin Turgor</span>)، عطش شديد، صراخ حاد عالي النبرة، ونزيف تحت العنكبوتية.</td>
-                <td>إنزال الصوديوم بسرعة (&gt; 0.5 mEq/L/hr) يدخل الماء لخلايا المخ التي كوّنت <span class="en-term">Idiogenic Osmoles</span> فيفجر <strong>ارتشاحاً مخياً وتشنجات (<span class="en-term">Fatal Cerebral Edema</span>)</strong>!</td>
-                <td>عوض الصدمة أولاً بـ <span class="en-term">0.9% Normal Saline</span>، ثم صحح عجز الماء الحر ببطء شديد على مدار <strong>48 إلى 72 ساعة</strong> بحيث لا ينزل الصوديوم أكثر من <strong><span class="en-term">0.5 mEq/L/hour (10–12 mEq/L/24h)</span></strong>!</td>
+                <td data-label="اضطراب الأملاح الحرج ( Electrolyte Emergency )"><strong>4. فرط الصوديوم الجفافي (<span class="en-term">Hypernatremia: Na+ &gt; 150 mEq/L</span>)</strong></td>
+                <td data-label="الصورة السريرية ورسم القلب ( Clinical &amp; ECG Hallmarks )">جلد عجيني أو مخملي الملمس (<span class="en-term">Doughy / Velvety Skin Turgor</span>)، عطش شديد، صراخ حاد عالي النبرة، ونزيف تحت العنكبوتية.</td>
+                <td data-label="الخطر القاتل عند الخطأ في التصحيح ( Fatal Iatrogenic Trap )">إنزال الصوديوم بسرعة (&gt; 0.5 mEq/L/hr) يدخل الماء لخلايا المخ التي كوّنت <span class="en-term">Idiogenic Osmoles</span> فيفجر <strong>ارتشاحاً مخياً وتشنجات (<span class="en-term">Fatal Cerebral Edema</span>)</strong>!</td>
+                <td data-label="بروتوكول التصحيح الدقيق ( Exact Emergency Correction Protocol )">عوض الصدمة أولاً بـ <span class="en-term">0.9% Normal Saline</span>، ثم صحح عجز الماء الحر ببطء شديد على مدار <strong>48 إلى 72 ساعة</strong> بحيث لا ينزل الصوديوم أكثر من <strong><span class="en-term">0.5 mEq/L/hour (10–12 mEq/L/24h)</span></strong>!</td>
               </tr>
               <tr>
-                <td><strong>5. نقص الكالسيوم العرضي (<span class="en-term">Symptomatic Hypocalcemia: Total Ca &lt; 7.5 / Ionized &lt; 1.0 mmol/L</span>)</strong></td>
-                <td>تكزز وتقلص اليدين والقدمين (<span class="en-term">Carpopedal Spasm, Chvostek &amp; Trousseau Signs</span>)، تشنج حنجري وصرير (<span class="en-term">Laryngospasm</span>)، تشنجات، و<strong>إطالة <span class="en-term">QTc Interval</span></strong>.</td>
-                <td>الحقن السريع للكالسيوم يسبب توقف القلب الانقباضي وبطء النبض (<span class="en-term">Sinus Bradycardia &amp; Cardiac Arrest</span>)، والتسرب تحت الجلد يسبب نخراً تكلسياً شديداً!</td>
-                <td><strong><span class="generic-pill">10% Calcium Gluconate 1–2 mL/kg (100–200 mg/kg) IV slowly over 10–15 min</span></strong> تحت مراقبة رسم القلب والسماعة (أوقف الحقن إذا نزل النبض &lt; 60–80/min) + فحص وتصحيح <strong>المغنيسيوم (<span class="generic-pill">MgSO4 25–50 mg/kg IV</span>)</strong>!</td>
+                <td data-label="اضطراب الأملاح الحرج ( Electrolyte Emergency )"><strong>5. نقص الكالسيوم العرضي (<span class="en-term">Symptomatic Hypocalcemia: Total Ca &lt; 7.5 / Ionized &lt; 1.0 mmol/L</span>)</strong></td>
+                <td data-label="الصورة السريرية ورسم القلب ( Clinical &amp; ECG Hallmarks )">تكزز وتقلص اليدين والقدمين (<span class="en-term">Carpopedal Spasm, Chvostek &amp; Trousseau Signs</span>)، تشنج حنجري وصرير (<span class="en-term">Laryngospasm</span>)، تشنجات، و<strong>إطالة <span class="en-term">QTc Interval</span></strong>.</td>
+                <td data-label="الخطر القاتل عند الخطأ في التصحيح ( Fatal Iatrogenic Trap )">الحقن السريع للكالسيوم يسبب توقف القلب الانقباضي وبطء النبض (<span class="en-term">Sinus Bradycardia &amp; Cardiac Arrest</span>)، والتسرب تحت الجلد يسبب نخراً تكلسياً شديداً!</td>
+                <td data-label="بروتوكول التصحيح الدقيق ( Exact Emergency Correction Protocol )"><strong><span class="generic-pill">10% Calcium Gluconate 1–2 mL/kg (100–200 mg/kg) IV slowly over 10–15 min</span></strong> تحت مراقبة رسم القلب والسماعة (أوقف الحقن إذا نزل النبض &lt; 60–80/min) + فحص وتصحيح <strong>المغنيسيوم (<span class="generic-pill">MgSO4 25–50 mg/kg IV</span>)</strong>!</td>
               </tr>
             </tbody>
           </table>
@@ -1629,24 +1672,24 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>التاريخ المرضي وبداية النوبة (<span class="en-term">History &amp; Onset</span>)</strong></td>
-                <td>سبب واضح لفقدان السوائل أو الحمى أو الألم أو البكاء؛ يبدأ وينتهي تدريجياً (<span class="en-term">Gradual Onset &amp; Offset</span>).</td>
-                <td>بداية ونهاية مفاجئة كالمفتاح (<span class="en-term">Abrupt Paroxysmal Onset &amp; Termination</span>)؛ وقد يتظاهر بفشل قلبي في الرضيع بعد 24–48 ساعة.</td>
+                <td data-label="وجه المقارنة ( Parameter )"><strong>التاريخ المرضي وبداية النوبة (<span class="en-term">History &amp; Onset</span>)</strong></td>
+                <td data-label="تسرع الجيب الطبيعي التفاعلي ( Sinus Tachycardia — ST )">سبب واضح لفقدان السوائل أو الحمى أو الألم أو البكاء؛ يبدأ وينتهي تدريجياً (<span class="en-term">Gradual Onset &amp; Offset</span>).</td>
+                <td data-label="تسرع القلب فوق البطيني ( Supraventricular Tachycardia — SVT )">بداية ونهاية مفاجئة كالمفتاح (<span class="en-term">Abrupt Paroxysmal Onset &amp; Termination</span>)؛ وقد يتظاهر بفشل قلبي في الرضيع بعد 24–48 ساعة.</td>
               </tr>
               <tr>
-                <td><strong>معدل ضربات القلب (<span class="en-term">Heart Rate Cutoff</span>)</strong></td>
-                <td><strong>الرضع: <span class="en-term">&lt; 220 bpm</span> | الأطفال: <span class="en-term">&lt; 180 bpm</span></strong>.</td>
-                <td><strong>الرضع: <span class="en-term">&ge; 220 bpm (often 240–300 bpm)</span> | الأطفال: <span class="en-term">&ge; 180 bpm</span></strong>.</td>
+                <td data-label="وجه المقارنة ( Parameter )"><strong>معدل ضربات القلب (<span class="en-term">Heart Rate Cutoff</span>)</strong></td>
+                <td data-label="تسرع الجيب الطبيعي التفاعلي ( Sinus Tachycardia — ST )"><strong>الرضع: <span class="en-term">&lt; 220 bpm</span> | الأطفال: <span class="en-term">&lt; 180 bpm</span></strong>.</td>
+                <td data-label="تسرع القلب فوق البطيني ( Supraventricular Tachycardia — SVT )"><strong>الرضع: <span class="en-term">&ge; 220 bpm (often 240–300 bpm)</span> | الأطفال: <span class="en-term">&ge; 180 bpm</span></strong>.</td>
               </tr>
               <tr>
-                <td><strong>موجة P وتغير المسافة R-R برسم القلب (<span class="en-term">ECG Features</span>)</strong></td>
-                <td>موجة <span class="en-term">P Wave</span> طبيعية موجبة في <span class="en-term">Lead I, II, aVF</span> قبل كل <span class="en-term">QRS</span>، ومعدل النبض يتغير مع التنفس والبكاء (<span class="en-term">Variable R-R Interval</span>).</td>
-                <td>موجة <span class="en-term">P Wave</span> غائبة أو مقلوبة بعد الـ <span class="en-term">QRS</span>، والمسافة <span class="en-term">R-R</span> ثابتة كالمسطرة لا تتغير بالبكاء (<span class="en-term">Beat-to-Beat Invariant Fixed R-R</span>)؛ وبعد عودة النظم الطبيعي افحص وجود <span class="en-term">Short PR + Delta Wave (Wolff-Parkinson-White [WPW] Syndrome)</span>!</td>
+                <td data-label="وجه المقارنة ( Parameter )"><strong>موجة P وتغير المسافة R-R برسم القلب (<span class="en-term">ECG Features</span>)</strong></td>
+                <td data-label="تسرع الجيب الطبيعي التفاعلي ( Sinus Tachycardia — ST )">موجة <span class="en-term">P Wave</span> طبيعية موجبة في <span class="en-term">Lead I, II, aVF</span> قبل كل <span class="en-term">QRS</span>، ومعدل النبض يتغير مع التنفس والبكاء (<span class="en-term">Variable R-R Interval</span>).</td>
+                <td data-label="تسرع القلب فوق البطيني ( Supraventricular Tachycardia — SVT )">موجة <span class="en-term">P Wave</span> غائبة أو مقلوبة بعد الـ <span class="en-term">QRS</span>، والمسافة <span class="en-term">R-R</span> ثابتة كالمسطرة لا تتغير بالبكاء (<span class="en-term">Beat-to-Beat Invariant Fixed R-R</span>)؛ وبعد عودة النظم الطبيعي افحص وجود <span class="en-term">Short PR + Delta Wave (Wolff-Parkinson-White [WPW] Syndrome)</span>!</td>
               </tr>
               <tr>
-                <td><strong>العلاج الصحيح (<span class="en-term">Management</span>)</strong></td>
-                <td><strong>عالج السبب الأصلي</strong> (خافض حرارة، محاليل للجفاف، مسكن ألم)؛ يُحظر إعطاء أدينوزين أو صدمة!</td>
-                <td>مناورات العصب الحائر (كمادة ثلج للوجه؛ <strong>يُمنع الضغط على مقلة العين <span class="en-term">No Ocular Pressure</span> لأنه يسبب انفصال الشبكية!</strong>) ⬅ <span class="generic-pill">Adenosine 0.1 ➔ 0.2 mg/kg IV Rapid Push</span> ⬅ <span class="en-term">Synchronized Cardioversion 0.5–2 J/kg</span>. (يُمنع <span class="generic-pill">Verapamil</span> في الرضع &lt; سنة!).</td>
+                <td data-label="وجه المقارنة ( Parameter )"><strong>العلاج الصحيح (<span class="en-term">Management</span>)</strong></td>
+                <td data-label="تسرع الجيب الطبيعي التفاعلي ( Sinus Tachycardia — ST )"><strong>عالج السبب الأصلي</strong> (خافض حرارة، محاليل للجفاف، مسكن ألم)؛ يُحظر إعطاء أدينوزين أو صدمة!</td>
+                <td data-label="تسرع القلب فوق البطيني ( Supraventricular Tachycardia — SVT )">مناورات العصب الحائر (كمادة ثلج للوجه؛ <strong>يُمنع الضغط على مقلة العين <span class="en-term">No Ocular Pressure</span> لأنه يسبب انفصال الشبكية!</strong>) ⬅ <span class="generic-pill">Adenosine 0.1 ➔ 0.2 mg/kg IV Rapid Push</span> ⬅ <span class="en-term">Synchronized Cardioversion 0.5–2 J/kg</span>. (يُمنع <span class="generic-pill">Verapamil</span> في الرضع &lt; سنة!).</td>
               </tr>
             </tbody>
           </table>
@@ -1812,32 +1855,32 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>الوصول بأصابع الفحص فوق الكتلة (<span class="en-term">Getting Above the Mass</span>)</strong></td>
-                <td><strong>لا يمكن الوصول فوق الكتلة (<span class="en-term">Cannot Get Above the Mass — Extends into Deep Inguinal Ring</span>)</strong>.</td>
-                <td><strong>يمكن الوصول فوق الكتلة عند الحبل المنوي (<span class="en-term">Can Get Above the Swelling</span>)</strong> (في النوع غير المتصل).</td>
-                <td>خصية مرتفعة بالعرض (<span class="en-term">High-Riding Transverse Testis — Bell-Clapper</span>).</td>
-                <td>تورم يبدأ في البربخ خلف الخصية بوضع طبيعي.</td>
+                <td data-label="معيار التفريق السريري ( Clinical Feature )"><strong>الوصول بأصابع الفحص فوق الكتلة (<span class="en-term">Getting Above the Mass</span>)</strong></td>
+                <td data-label="الفتق الإربي غير المباشر ( Indirect Inguinal Hernia )"><strong>لا يمكن الوصول فوق الكتلة (<span class="en-term">Cannot Get Above the Mass — Extends into Deep Inguinal Ring</span>)</strong>.</td>
+                <td data-label="القيلة المائية الخلقية ( Congenital Hydrocele )"><strong>يمكن الوصول فوق الكتلة عند الحبل المنوي (<span class="en-term">Can Get Above the Swelling</span>)</strong> (في النوع غير المتصل).</td>
+                <td data-label="التواء الخصية الحاد ( Acute Testicular Torsion )">خصية مرتفعة بالعرض (<span class="en-term">High-Riding Transverse Testis — Bell-Clapper</span>).</td>
+                <td data-label="التهاب البربخ والخصية ( Acute Epididymo-Orchitis )">تورم يبدأ في البربخ خلف الخصية بوضع طبيعي.</td>
               </tr>
               <tr>
-                <td><strong>الرد بالضغط والنفوذية الضوئية (<span class="en-term">Reducibility &amp; Transillumination</span>)</strong></td>
-                <td>يرتد للأعلى والجانبي بصوت قرقرة معوية (<span class="en-term">Reduces Superolaterally with Bowel Gurgle; Negative Transillumination</span>) ما لم يختنق.</td>
-                <td>غير قابل للرد الفوري و<strong>يضيء بشدة عند تسليط الكشاف (<span class="en-term">Brilliantly Positive Transillumination</span>)</strong>.</td>
-                <td>مؤلم بشدة، صلب، لا يضيء.</td>
-                <td>مؤلم مع حرارة وأعراض بولية (<span class="en-term">Dysuria / Pyuria</span>).</td>
+                <td data-label="معيار التفريق السريري ( Clinical Feature )"><strong>الرد بالضغط والنفوذية الضوئية (<span class="en-term">Reducibility &amp; Transillumination</span>)</strong></td>
+                <td data-label="الفتق الإربي غير المباشر ( Indirect Inguinal Hernia )">يرتد للأعلى والجانبي بصوت قرقرة معوية (<span class="en-term">Reduces Superolaterally with Bowel Gurgle; Negative Transillumination</span>) ما لم يختنق.</td>
+                <td data-label="القيلة المائية الخلقية ( Congenital Hydrocele )">غير قابل للرد الفوري و<strong>يضيء بشدة عند تسليط الكشاف (<span class="en-term">Brilliantly Positive Transillumination</span>)</strong>.</td>
+                <td data-label="التواء الخصية الحاد ( Acute Testicular Torsion )">مؤلم بشدة، صلب، لا يضيء.</td>
+                <td data-label="التهاب البربخ والخصية ( Acute Epididymo-Orchitis )">مؤلم مع حرارة وأعراض بولية (<span class="en-term">Dysuria / Pyuria</span>).</td>
               </tr>
               <tr>
-                <td><strong>منعكس المشمرة وعلامة برين (<span class="en-term">Cremasteric Reflex &amp; Prehn Sign</span>)</strong></td>
-                <td>منعكس المشمرة سليم.</td>
-                <td>منعكس المشمرة سليم.</td>
-                <td><strong>منعكس المشمرة غائب (<span class="en-term">Absent Cremasteric Reflex</span>) + <span class="en-term">Negative Prehn Sign</span></strong>.</td>
-                <td><strong>منعكس المشمرة موجود + <span class="en-term">Positive Prehn Sign (Pain decreases on scrotal elevation)</span></strong>.</td>
+                <td data-label="معيار التفريق السريري ( Clinical Feature )"><strong>منعكس المشمرة وعلامة برين (<span class="en-term">Cremasteric Reflex &amp; Prehn Sign</span>)</strong></td>
+                <td data-label="الفتق الإربي غير المباشر ( Indirect Inguinal Hernia )">منعكس المشمرة سليم.</td>
+                <td data-label="القيلة المائية الخلقية ( Congenital Hydrocele )">منعكس المشمرة سليم.</td>
+                <td data-label="التواء الخصية الحاد ( Acute Testicular Torsion )"><strong>منعكس المشمرة غائب (<span class="en-term">Absent Cremasteric Reflex</span>) + <span class="en-term">Negative Prehn Sign</span></strong>.</td>
+                <td data-label="التهاب البربخ والخصية ( Acute Epididymo-Orchitis )"><strong>منعكس المشمرة موجود + <span class="en-term">Positive Prehn Sign (Pain decreases on scrotal elevation)</span></strong>.</td>
               </tr>
               <tr>
-                <td><strong>القرار الجراحي وتوقيته (<span class="en-term">Surgical Timing Rule</span>)</strong></td>
-                <td>إصلاح جراحي قريب بعد التشخيص (<span class="en-term">Prompt Herniotomy</span>؛ وإذا انحشر بدون غرغرينا نرد يدوياً <span class="en-term">Manual Taxis</span> ثم جراحة خلال 24–48 ساعة؛ وإذا اختنق فجراحة طارئة فوراً!).</td>
-                <td>ملاحظة حتى عمر <strong>12–24 شهراً</strong> (تغلق تلقائياً)، ثم جراحة إذا استمرت.</td>
-                <td><strong>استكشاف جراحي وتثبيت الخصيتين خلال &lt; 6 ساعات (<span class="en-term">Bilateral Orchiopexy</span>)!</strong></td>
-                <td>علاج تحفظي بالمضادات الحيوية والمسكنات ورفع الصفن.</td>
+                <td data-label="معيار التفريق السريري ( Clinical Feature )"><strong>القرار الجراحي وتوقيته (<span class="en-term">Surgical Timing Rule</span>)</strong></td>
+                <td data-label="الفتق الإربي غير المباشر ( Indirect Inguinal Hernia )">إصلاح جراحي قريب بعد التشخيص (<span class="en-term">Prompt Herniotomy</span>؛ وإذا انحشر بدون غرغرينا نرد يدوياً <span class="en-term">Manual Taxis</span> ثم جراحة خلال 24–48 ساعة؛ وإذا اختنق فجراحة طارئة فوراً!).</td>
+                <td data-label="القيلة المائية الخلقية ( Congenital Hydrocele )">ملاحظة حتى عمر <strong>12–24 شهراً</strong> (تغلق تلقائياً)، ثم جراحة إذا استمرت.</td>
+                <td data-label="التواء الخصية الحاد ( Acute Testicular Torsion )"><strong>استكشاف جراحي وتثبيت الخصيتين خلال &lt; 6 ساعات (<span class="en-term">Bilateral Orchiopexy</span>)!</strong></td>
+                <td data-label="التهاب البربخ والخصية ( Acute Epididymo-Orchitis )">علاج تحفظي بالمضادات الحيوية والمسكنات ورفع الصفن.</td>
               </tr>
             </tbody>
           </table>
@@ -1869,22 +1912,22 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>المرحلة الأولى (<span class="en-term">Bell Stage IA / IB — Suspected NEC</span>)</strong></td>
-                <td>عدم استقرار الحرارة، خمول، توقف تنفس، بقايا معدية صفراوية، انتفاخ بطني بسيط، ودم خفي (IA) أو ظاهر (IB) بالبراز.</td>
-                <td>توسع بسيط غير نوعي بالأمعاء (<span class="en-term">Mild Ileus / Asymmetric Bowel Loops</span>).</td>
-                <td><span class="en-term">NPO for 3 days + Nasogastric Decompression + Blood Culture + Empirical IV Ampicillin &amp; Gentamicin</span>.</td>
+                <td data-label="مرحلة تصنيف بيل ( Modified Bell&#x27;s Stage )"><strong>المرحلة الأولى (<span class="en-term">Bell Stage IA / IB — Suspected NEC</span>)</strong></td>
+                <td data-label="العلامات الجهازية والمعوية ( Systemic &amp; Intestinal Signs )">عدم استقرار الحرارة، خمول، توقف تنفس، بقايا معدية صفراوية، انتفاخ بطني بسيط، ودم خفي (IA) أو ظاهر (IB) بالبراز.</td>
+                <td data-label="علامات أشعة البطن العادية ( Abdominal X-Ray Hallmarks )">توسع بسيط غير نوعي بالأمعاء (<span class="en-term">Mild Ileus / Asymmetric Bowel Loops</span>).</td>
+                <td data-label="خطة العلاج الدقيقة ( Stage-Specific Management )"><span class="en-term">NPO for 3 days + Nasogastric Decompression + Blood Culture + Empirical IV Ampicillin &amp; Gentamicin</span>.</td>
               </tr>
               <tr>
-                <td><strong>المرحلة الثانية (<span class="en-term">Bell Stage IIA / IIB — Definite Medical NEC</span>)</strong></td>
-                <td>اختفاء أصوات الأمعاء، مضض بطني واضح، وفي IIB: حماض أيضي، نقص صفائح (<span class="en-term">Thrombocytopenia</span>)، والتهاب خلوي بجدار البطن.</td>
-                <td><strong>البصمة القاطعة: فقاعات هواء داخل جدار الأمعاء (<span class="en-term">Pneumatosis Intestinalis</span>) و/أو هواء في الوريد البابي الكبدي (<span class="en-term">Portal Venous Gas</span>)</strong> + استسقاء بسيط.</td>
-                <td><strong><span class="en-term">Strict NPO for 10–14 Days + Replogle Tube + TPN + Triple IV Antibiotics (Ampicillin + Gentamicin/Cefotaxime + Metronidazole or Clindamycin)</span></strong> + أشعة بطن كل 6–12 ساعة.</td>
+                <td data-label="مرحلة تصنيف بيل ( Modified Bell&#x27;s Stage )"><strong>المرحلة الثانية (<span class="en-term">Bell Stage IIA / IIB — Definite Medical NEC</span>)</strong></td>
+                <td data-label="العلامات الجهازية والمعوية ( Systemic &amp; Intestinal Signs )">اختفاء أصوات الأمعاء، مضض بطني واضح، وفي IIB: حماض أيضي، نقص صفائح (<span class="en-term">Thrombocytopenia</span>)، والتهاب خلوي بجدار البطن.</td>
+                <td data-label="علامات أشعة البطن العادية ( Abdominal X-Ray Hallmarks )"><strong>البصمة القاطعة: فقاعات هواء داخل جدار الأمعاء (<span class="en-term">Pneumatosis Intestinalis</span>) و/أو هواء في الوريد البابي الكبدي (<span class="en-term">Portal Venous Gas</span>)</strong> + استسقاء بسيط.</td>
+                <td data-label="خطة العلاج الدقيقة ( Stage-Specific Management )"><strong><span class="en-term">Strict NPO for 10–14 Days + Replogle Tube + TPN + Triple IV Antibiotics (Ampicillin + Gentamicin/Cefotaxime + Metronidazole or Clindamycin)</span></strong> + أشعة بطن كل 6–12 ساعة.</td>
               </tr>
               <tr>
-                <td><strong>المرحلة الثالثة (<span class="en-term">Bell Stage IIIA / IIIB — Advanced Surgical NEC</span>)</strong></td>
-                <td>صدمة إنتانية وهبوط ضغط، فشل تنفسي، <span class="en-term">DIC</span>، قلة كرات الدم البيضاء، والتهاب بريتوني شامل مع تلون جدار البطن.</td>
-                <td>في IIIA: استسقاء شديد وعروة معوية ثابتة (<span class="en-term">Fixed Persistent Loop</span>)؛ وفي <strong>IIIB: هواء حر بالبريتون (<span class="en-term">Pneumoperitoneum — Football Sign / Rigler Sign</span>)!</strong></td>
-                <td><strong>تدخل جراحي فوري!</strong> إما درنقة بريتونية بجانب السرير (<span class="en-term">Primary Peritoneal Drainage in unstable ELBW &lt;1000g</span>) أو فتح بطن واستئصال الأمعاء الميتة مع فغر اللفائفي (<span class="en-term">Laparotomy &amp; Ileostomy</span>).</td>
+                <td data-label="مرحلة تصنيف بيل ( Modified Bell&#x27;s Stage )"><strong>المرحلة الثالثة (<span class="en-term">Bell Stage IIIA / IIIB — Advanced Surgical NEC</span>)</strong></td>
+                <td data-label="العلامات الجهازية والمعوية ( Systemic &amp; Intestinal Signs )">صدمة إنتانية وهبوط ضغط، فشل تنفسي، <span class="en-term">DIC</span>، قلة كرات الدم البيضاء، والتهاب بريتوني شامل مع تلون جدار البطن.</td>
+                <td data-label="علامات أشعة البطن العادية ( Abdominal X-Ray Hallmarks )">في IIIA: استسقاء شديد وعروة معوية ثابتة (<span class="en-term">Fixed Persistent Loop</span>)؛ وفي <strong>IIIB: هواء حر بالبريتون (<span class="en-term">Pneumoperitoneum — Football Sign / Rigler Sign</span>)!</strong></td>
+                <td data-label="خطة العلاج الدقيقة ( Stage-Specific Management )"><strong>تدخل جراحي فوري!</strong> إما درنقة بريتونية بجانب السرير (<span class="en-term">Primary Peritoneal Drainage in unstable ELBW &lt;1000g</span>) أو فتح بطن واستئصال الأمعاء الميتة مع فغر اللفائفي (<span class="en-term">Laparotomy &amp; Ileostomy</span>).</td>
               </tr>
             </tbody>
           </table>
@@ -2062,27 +2105,27 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>1. الفحص التشخيصي الذهبي (<span class="en-term">Gold Standard Imaging</span>)</strong></td>
-                <td><strong>أشعة الرنين المغناطيسي بالصبغة مع خاصية الانتشار (<span class="en-term">Contrast-Enhanced Brain MRI with DWI/ADC</span>) أو الأشعة المقطعية بالصبغة (<span class="en-term">Contrast Brain CT</span>):</strong> تُظهر <span class="en-term">Smooth Thin-Walled Ring-Enhancing Lesion + Central Restricted Diffusion (Bright on DWI) + Surrounding Finger-Like Vasogenic Edema</span>. (يُحظر البذل القطني <span class="en-term">LP Contraindicated</span>!).</td>
+                <td data-label="المحور العلاجي والتشخيصي"><strong>1. الفحص التشخيصي الذهبي (<span class="en-term">Gold Standard Imaging</span>)</strong></td>
+                <td data-label="التفاصيل الإكلينيكية والجرعات الدقيقة بالسوق المصري ( Exact Clinical Protocol )"><strong>أشعة الرنين المغناطيسي بالصبغة مع خاصية الانتشار (<span class="en-term">Contrast-Enhanced Brain MRI with DWI/ADC</span>) أو الأشعة المقطعية بالصبغة (<span class="en-term">Contrast Brain CT</span>):</strong> تُظهر <span class="en-term">Smooth Thin-Walled Ring-Enhancing Lesion + Central Restricted Diffusion (Bright on DWI) + Surrounding Finger-Like Vasogenic Edema</span>. (يُحظر البذل القطني <span class="en-term">LP Contraindicated</span>!).</td>
               </tr>
               <tr>
-                <td><strong>2. الثلاثي الذهبي للمضادات الحيوية الوريدية (لمدة 4 إلى 8 أسابيع) (<span class="en-term">Empirical Triple IV Antibiotics</span>)</strong></td>
-                <td>
+                <td data-label="المحور العلاجي والتشخيصي"><strong>2. الثلاثي الذهبي للمضادات الحيوية الوريدية (لمدة 4 إلى 8 أسابيع) (<span class="en-term">Empirical Triple IV Antibiotics</span>)</strong></td>
+                <td data-label="التفاصيل الإكلينيكية والجرعات الدقيقة بالسوق المصري ( Exact Clinical Protocol )">
                   1) <span class="generic-pill">Ceftriaxone IV</span> (<span class="brand-crown">👑 Rocephin 100 mg/kg/day divided q12h</span>) أو <span class="generic-pill">Cefotaxime IV (200–300 mg/kg/day)</span> (لتغطية الـ <span class="en-term">Streptococci &amp; Gram-Negatives</span>؛ وفي حال التهاب الأذن المزمن واشتباه <span class="en-term">Pseudomonas</span> استبدله بـ <span class="generic-pill">Cefepime 150 mg/kg/day</span> أو <span class="generic-pill">Meropenem 120 mg/kg/day</span>).<br>
                   2) <strong>+</strong> <span class="generic-pill">Vancomycin IV</span> (<strong>60 mg/kg/day divided q6h</strong>) (لتغطية الـ <span class="en-term">MRSA &amp; Staphylococci</span>).<br>
                   3) <strong>+</strong> <span class="generic-pill">Metronidazole IV</span> (<span class="brand-crown">👑 Flagyl 30–40 mg/kg/day divided q8h</span>) (يخترق كبسولة الخراج بامتياز للقضاء على اللاهوائيات <span class="en-term">Bacteroides &amp; Fusobacterium</span>!).
                 </td>
               </tr>
               <tr>
-                <td><strong>3. متى نتدخل جراحياً بالشفط الموجه مقابل العلاج الطبي وحده؟ (<span class="en-term">Surgical Stereotactic Aspiration vs Medical Alone</span>)</strong></td>
-                <td>
+                <td data-label="المحور العلاجي والتشخيصي"><strong>3. متى نتدخل جراحياً بالشفط الموجه مقابل العلاج الطبي وحده؟ (<span class="en-term">Surgical Stereotactic Aspiration vs Medical Alone</span>)</strong></td>
+                <td data-label="التفاصيل الإكلينيكية والجرعات الدقيقة بالسوق المصري ( Exact Clinical Protocol )">
                   • <strong>العلاج الدوائي وحده (مع متابعة CT أسبوعياً):</strong> إذا كان في طور <span class="en-term">Early Cerebritis</span>، أو حجم الخراج <strong>أصغر من 2.0 إلى 2.5 سم (<span class="en-term">Diameter &lt; 2.5 cm</span>)</strong>، أو خراجات متعددة صغيرة عميقة، والمريض واعي ومستقر.<br>
                   • <strong>الشفط الجراحي الموجه بالأشعة (<span class="en-term">CT-Guided Stereotactic Aspiration — الإجراء الجراحي المفضل</span>):</strong> إذا كان قطر الخراج <strong>&ge; 2.5 سم</strong>، أو يسبب انزياحاً لخط الوسط وضغطاً مخياً، أو قريباً من بطينات المخ (لمنع انفجاره بالبطين!)، أو فشل في الانكماش بعد أسبوعين من المضادات؛ بينما يُحجز الاستئصال الجراحي الكامل (<span class="en-term">Craniotomy Excision</span>) للخراجات المخيخية أو الفطرية أو متعددة الحجرات.
                 </td>
               </tr>
               <tr>
-                <td><strong>4. دور الكورتيزون ومضادات التشنج (<span class="en-term">Steroids &amp; Anticonvulsants</span>)</strong></td>
-                <td>
+                <td data-label="المحور العلاجي والتشخيصي"><strong>4. دور الكورتيزون ومضادات التشنج (<span class="en-term">Steroids &amp; Anticonvulsants</span>)</strong></td>
+                <td data-label="التفاصيل الإكلينيكية والجرعات الدقيقة بالسوق المصري ( Exact Clinical Protocol )">
                   • <strong><span class="generic-pill">IV Dexamethasone (0.15 mg/kg/dose q6h)</span>:</strong> يُعطى <strong>فقط</strong> عند وجود ارتشاح وعائي شديد يهدد بفتق المخ (<span class="en-term">Severe Mass Effect / Impending Herniation</span>) ويُوقف تدريجياً خلال أيام لأنه يقلل دخول المضادات للخراج ويؤخر تليف الكبسولة!<br>
                   • <strong>مضاد التشنجات:</strong> <span class="generic-pill">Levetiracetam</span> (<span class="brand-crown">👑 Keppra</span>) لعلاج ومنع التشنجات البؤرية.
                 </td>
@@ -2161,8 +2204,8 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>الخطوة 1: خلال أقل من 60 دقيقة من دخول الطوارئ (<span class="en-term">Golden &lt; 60-Min Door-to-Antibiotic Monotherapy</span>)</strong></td>
-                <td>
+                <td data-label="مرحلة البروتوكول الزمني"><strong>الخطوة 1: خلال أقل من 60 دقيقة من دخول الطوارئ (<span class="en-term">Golden &lt; 60-Min Door-to-Antibiotic Monotherapy</span>)</strong></td>
+                <td data-label="الأدوية والجرعات الدقيقة وشروط الإضافة ( Stepwise Antimicrobial &amp; Antifungal Escalation )">
                   بعد سحب مزرعتي دم (من جميع فتحات القسطرة المركزية + وريد طرفي) ومزرعة بول:<br>
                   • ابدأ فوراً <strong>مضاداً حيوياً وريدياً قاتلاً للـ <span class="en-term">Pseudomonas</span> (<span class="en-term">Anti-Pseudomonal Beta-Lactam Monotherapy</span>):</strong><br>
                   1) <span class="generic-pill">Piperacillin-Tazobactam IV</span> (<span class="brand-crown">👑 Tazocin 100 mg/kg/dose q6–8h</span>)، أو<br>
@@ -2172,15 +2215,15 @@
                 </td>
               </tr>
               <tr>
-                <td><strong>الخطوة 2: الدواعي الـ 6 لإضافة <span class="generic-pill">IV Vancomycin</span> في اليوم الأول (<span class="en-term">When to Add Gram-Positive Coverage</span>)</strong></td>
-                <td>
+                <td data-label="مرحلة البروتوكول الزمني"><strong>الخطوة 2: الدواعي الـ 6 لإضافة <span class="generic-pill">IV Vancomycin</span> في اليوم الأول (<span class="en-term">When to Add Gram-Positive Coverage</span>)</strong></td>
+                <td data-label="الأدوية والجرعات الدقيقة وشروط الإضافة ( Stepwise Antimicrobial &amp; Antifungal Escalation )">
                   نضيف <span class="generic-pill">Vancomycin IV (15 mg/kg/dose q6h)</span> (أو <span class="generic-pill">Teicoplanin / Linezolid</span>) <strong>فقط</strong> عند وجود أحد الدواعي الستة:<br>
                   1) صدمة إنتانية أو هبوط ضغط، 2) اشتباه عدوى القسطرة الوريدية المركزية (<span class="en-term">Port-a-Cath Chills/Tunnel Erythema</span>)، 3) تقرحات فموية شديدة (<span class="en-term">Severe Mucositis — Risk of Lethal Viridans Streptococcal Shock</span>)، 4) التهاب خلوي بالجلد، 5) التهاب رئوي واضح بالأشعة، 6) استعمار سابق بـ <span class="en-term">MRSA</span>. (ويُوقف الفانكومايسين بعد 48–72 ساعة إذا خرجت المزارع سلبية للـ Gram-positive!).
                 </td>
               </tr>
               <tr>
-                <td><strong>الخطوة 3: استمرار الحمى لأكثر من 4 إلى 5 أيام (96 ساعة) (<span class="en-term">Persistent Fever &ge; 4–5 Days ➔ Add Empirical Antifungal!</span>)</strong></td>
-                <td>
+                <td data-label="مرحلة البروتوكول الزمني"><strong>الخطوة 3: استمرار الحمى لأكثر من 4 إلى 5 أيام (96 ساعة) (<span class="en-term">Persistent Fever &ge; 4–5 Days ➔ Add Empirical Antifungal!</span>)</strong></td>
+                <td data-label="الأدوية والجرعات الدقيقة وشروط الإضافة ( Stepwise Antimicrobial &amp; Antifungal Escalation )">
                   في طفل لديه نقص عدلات مستمر وحمى لم تستجب للمضادات البكتيرية بعد 96 ساعة:<br>
                   • اطلب فوراً: <strong>مقطعية عالية الدقة على الصدر (<span class="en-term">High-Resolution Chest CT looking for "Halo Sign" or "Air-Crescent Sign" of Invasive Pulmonary Aspergillosis</span>)</strong> + سونار/مقطعية على البطن والكبد والطحال (<span class="en-term">Hepatosplenic Candidiasis "Bull's-Eye Lesions"</span>) + تحليل <span class="en-term">Serum Galactomannan</span>.<br>
                   • <strong>أضف مضاد الفطريات الوريدي الإمبيريقي (<span class="en-term">ADD-ON Empirical Systemic Antifungal</span>):</strong> <span class="generic-pill">Caspofungin IV</span> (<span class="brand-crown">👑 Cancidas 70 mg/m² loading Day 1, then 50 mg/m²/day</span>) أو <span class="generic-pill">Liposomal Amphotericin B</span> (<span class="trade-pill">AmBisome 3–5 mg/kg/day IV</span>) أو <span class="generic-pill">Voriconazole</span>.
@@ -2226,24 +2269,24 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>السبب وتصنيف ويلكوم للوزن (<span class="en-term">Etiology &amp; Wellcome Weight %</span>)</strong></td>
-                <td>نقص حاد شامل في السعرات الحرارية والبروتين (فطام مبكر وألبان مخففة)؛ <strong>الوزن &lt; 60% من الوزن القياسي للعمر بدون تورم</strong>.</td>
-                <td>نقص حاد في البروتين ومضادات الأكسدة مع استمرار نشويات فقيرة (بعد الفطام أو الحصبة)؛ <strong>الوزن 60%–80% من القياسي مع وجود تورم منطبع (<span class="en-term">Pitting Edema</span>)</strong>. (وإذا كان الوزن &lt; 60% + تورم يسمى <span class="en-term">Marasmic-Kwashiorkor</span>!).</td>
+                <td data-label="وجه المقارنة ( Feature )"><strong>السبب وتصنيف ويلكوم للوزن (<span class="en-term">Etiology &amp; Wellcome Weight %</span>)</strong></td>
+                <td data-label="السغل / الهزال الجاف ( Marasmus — Non-Edematous SAM )">نقص حاد شامل في السعرات الحرارية والبروتين (فطام مبكر وألبان مخففة)؛ <strong>الوزن &lt; 60% من الوزن القياسي للعمر بدون تورم</strong>.</td>
+                <td data-label="الكواشيوركور / المتورم ( Kwashiorkor — Edematous SAM )">نقص حاد في البروتين ومضادات الأكسدة مع استمرار نشويات فقيرة (بعد الفطام أو الحصبة)؛ <strong>الوزن 60%–80% من القياسي مع وجود تورم منطبع (<span class="en-term">Pitting Edema</span>)</strong>. (وإذا كان الوزن &lt; 60% + تورم يسمى <span class="en-term">Marasmic-Kwashiorkor</span>!).</td>
               </tr>
               <tr>
-                <td><strong>الوجه والدهون تحت الجلد والعضلات</strong></td>
-                <td>فقدان كامل للدهون تحت الجلد في البطن ثم الجذع ثم الأطراف وأخيراً دهن الخد (وجه القرد أو الرجل العجوز <span class="en-term">Wizened Old-Man / Monkey Facies</span>) + جلد متجعد على الأرداف (<span class="en-term">Baggy Pants Sign</span>) وهزال عضلي شديد.</td>
-                <td>وجه مستدير ممتلئ كالقمر (<span class="en-term">Rounded Moon Face</span>) مع احتفاظ نسبي ببعض الدهون تحت الجلد وتورم منطبع يبدأ بالقدمين والساقين ويمتد لليدين والوجه.</td>
+                <td data-label="وجه المقارنة ( Feature )"><strong>الوجه والدهون تحت الجلد والعضلات</strong></td>
+                <td data-label="السغل / الهزال الجاف ( Marasmus — Non-Edematous SAM )">فقدان كامل للدهون تحت الجلد في البطن ثم الجذع ثم الأطراف وأخيراً دهن الخد (وجه القرد أو الرجل العجوز <span class="en-term">Wizened Old-Man / Monkey Facies</span>) + جلد متجعد على الأرداف (<span class="en-term">Baggy Pants Sign</span>) وهزال عضلي شديد.</td>
+                <td data-label="الكواشيوركور / المتورم ( Kwashiorkor — Edematous SAM )">وجه مستدير ممتلئ كالقمر (<span class="en-term">Rounded Moon Face</span>) مع احتفاظ نسبي ببعض الدهون تحت الجلد وتورم منطبع يبدأ بالقدمين والساقين ويمتد لليدين والوجه.</td>
               </tr>
               <tr>
-                <td><strong>الحالة النفسية والشهية (<span class="en-term">Mental State &amp; Appetite</span>)</strong></td>
-                <td>الطفل متيقظ، عصبي، قلق، و<strong>شهيته مفتوحة يلتهم الطعام (<span class="en-term">Alert, Fretful, Voracious Good Appetite</span>)</strong>.</td>
-                <td><strong>خمول شديد، حزن ولا مبالاة، بكاء أنيني ضعيف، وفقدان تام للشهية (<span class="en-term">Extreme Apathy, Misery, Peeling Anorexia</span>)</strong> (وتحسن المزاج والابتسامة هو أول علامة للشفاء!).</td>
+                <td data-label="وجه المقارنة ( Feature )"><strong>الحالة النفسية والشهية (<span class="en-term">Mental State &amp; Appetite</span>)</strong></td>
+                <td data-label="السغل / الهزال الجاف ( Marasmus — Non-Edematous SAM )">الطفل متيقظ، عصبي، قلق، و<strong>شهيته مفتوحة يلتهم الطعام (<span class="en-term">Alert, Fretful, Voracious Good Appetite</span>)</strong>.</td>
+                <td data-label="الكواشيوركور / المتورم ( Kwashiorkor — Edematous SAM )"><strong>خمول شديد، حزن ولا مبالاة، بكاء أنيني ضعيف، وفقدان تام للشهية (<span class="en-term">Extreme Apathy, Misery, Peeling Anorexia</span>)</strong> (وتحسن المزاج والابتسامة هو أول علامة للشفاء!).</td>
               </tr>
               <tr>
-                <td><strong>الجلد والشعر والكبد (<span class="en-term">Skin, Hair &amp; Liver</span>)</strong></td>
-                <td>جلد رقيق جاف بدون تقرحات نوعية، والشعر خفيف، و<strong>لا يوجد تضخم بالكبد (<span class="en-term">No Hepatomegaly</span>)</strong>.</td>
-                <td>جلد كالطلاء المتقشر (<span class="en-term">Flaky-Paint / Crazy-Paving Dermatosis</span>)، شعر باهت محمر سهل الاقتلاع بدون ألم مع علامة العلم (<span class="en-term">Flag Sign</span>)، و<strong>تضخم كبدي دهني أملس (<span class="en-term">Smooth Fatty Hepatomegaly</span>)</strong>.</td>
+                <td data-label="وجه المقارنة ( Feature )"><strong>الجلد والشعر والكبد (<span class="en-term">Skin, Hair &amp; Liver</span>)</strong></td>
+                <td data-label="السغل / الهزال الجاف ( Marasmus — Non-Edematous SAM )">جلد رقيق جاف بدون تقرحات نوعية، والشعر خفيف، و<strong>لا يوجد تضخم بالكبد (<span class="en-term">No Hepatomegaly</span>)</strong>.</td>
+                <td data-label="الكواشيوركور / المتورم ( Kwashiorkor — Edematous SAM )">جلد كالطلاء المتقشر (<span class="en-term">Flaky-Paint / Crazy-Paving Dermatosis</span>)، شعر باهت محمر سهل الاقتلاع بدون ألم مع علامة العلم (<span class="en-term">Flag Sign</span>)، و<strong>تضخم كبدي دهني أملس (<span class="en-term">Smooth Fatty Hepatomegaly</span>)</strong>.</td>
               </tr>
             </tbody>
           </table>
