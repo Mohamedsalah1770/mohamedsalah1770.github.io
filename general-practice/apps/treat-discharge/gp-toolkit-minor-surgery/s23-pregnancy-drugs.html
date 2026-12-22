@@ -325,7 +325,7 @@
 
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
       gap: 0.75rem;
     }
 
@@ -691,7 +691,7 @@
        ========================================================================== */
     .calc-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(410px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(410px, 100%), 1fr));
       gap: 1.25rem;
     }
 
@@ -725,7 +725,7 @@
 
     .form-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr));
       gap: 0.65rem;
     }
 
@@ -881,7 +881,7 @@
        ========================================================================== */
     .atlas-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(480px, 100%), 1fr));
       gap: 1.25rem;
     }
 
@@ -982,7 +982,13 @@
     .btn-action:hover {
       background: var(--primary-hover);
     }
-  </style>
+  
+    /* fix (measured 390/320): utility bar children could not shrink -> page-wide horizontal overflow */
+    .utility-inner > * { min-width: 0; max-width: 100%; }
+    .brand-cluster { flex-wrap: wrap; min-width: 0; max-width: 100%; }
+    .brand-badge { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+    .util-btn { max-width: 100%; white-space: normal; }
+</style>
 </head>
 <body>
 
@@ -2452,7 +2458,7 @@
       document.getElementById('ridResultBox').innerHTML = `
         <div style="margin-bottom:0.45rem;"><strong>الدواء / النموذج الحالي:</strong> <span class="en-term">${currentRidDrugLabel}</span></div>
         ${badgeHtml}
-        <div style="margin-top:0.6rem; display:grid; grid-template-columns:repeat(auto-fit,minmax(175px,1fr)); gap:0.5rem;">
+        <div style="margin-top:0.6rem; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(175px, 100%), 1fr)); gap:0.5rem;">
           <div>• <strong>M/P Ratio:</strong> <span class="en-term">${mpRatio.toFixed(2)}</span> (${mpRatio < 1 ? 'محتجز ببلازما الأم &lt; 1.0' : 'تركيز لبني مرتفع &ge; 1.0'})</div>
           <div>• <strong>جرعة الرضيع المقدرة:</strong> <span class="en-term">${infantDailyDoseMgKg.toFixed(3)} mg/kg/day</span></div>
           <div>• <strong>جرعة الأم الموزونة:</strong> <span class="en-term">${matDoseMgKg.toFixed(2)} mg/kg/day</span></div>

@@ -521,7 +521,7 @@
 
     .level1-grid-6 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(350px, 100%), 1fr));
       gap: 1rem;
     }
 
@@ -777,13 +777,13 @@
     /* Grid Cards */
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(330px, 100%), 1fr));
       gap: 1rem;
     }
 
     .grid-3 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
       gap: 1rem;
     }
 
@@ -827,7 +827,7 @@
 
     .calc-kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(135px, 100%), 1fr));
       gap: 0.6rem;
       margin: 0.75rem 0;
     }
@@ -1104,7 +1104,7 @@
        ========================================================================== */
     .rx-pad-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(440px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr));
       gap: 1.25rem;
       margin-bottom: 1.5rem;
     }
@@ -1456,7 +1456,14 @@
     .scroll-top-fab:hover {
       background: var(--primary-dark);
     }
-  </style>
+  
+/* fix (measured 390): .micro-header-left could not shrink -> card header clipped inside .micro-card{overflow:hidden} */
+.micro-header{flex-wrap:wrap}
+.micro-header-left{min-width:0;flex-wrap:wrap;max-width:100%}
+.micro-header-left > *{min-width:0}
+.micro-num-badge{flex-shrink:1;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.micro-title{min-width:0;overflow-wrap:anywhere}
+</style>
 </head>
 <body>
 
