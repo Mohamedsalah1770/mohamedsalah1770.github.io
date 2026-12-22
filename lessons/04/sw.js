@@ -1,6 +1,6 @@
 // Service worker for /lessons/04/. Cache salah-lesson-04-v4.
-const CACHE = 'salah-lesson-04-v4';
-const PREV = 'salah-lesson-04-v3';
+const CACHE = 'salah-lesson-04-v5';
+const PREV = 'salah-lesson-04-v4';
 const START = '/lessons/04/';
 const SHELL = ['/lessons/04/', '/lessons/04/manifest.webmanifest', '/lessons/04/icons/icon-192.png', '/lessons/04/icons/icon-512.png'];
 self.addEventListener('install', e => {
@@ -22,7 +22,7 @@ self.addEventListener('fetch', e => {
     const c = await caches.open(CACHE);
     if (isDoc) {
       try {
-        const res = await fetch(r);
+        const res = await fetch(r, {cache: 'no-store'});
         if (res && res.ok) c.put(r, res.clone());
         return res;
       } catch (err) {
