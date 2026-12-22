@@ -892,6 +892,11 @@ details.pack-disc .pack-cap a{color:#1d4ed8;text-decoration:underline;text-under
 
   /* fix: dose labels were nowrap in an 86px column and spilled ~38px over their values at every width */
   .dose-lbl { white-space: normal; overflow-wrap: anywhere; }
+
+    /* brackets stay glued to the Latin term; the term itself may still wrap if it is very long */
+    bdi[dir="ltr"]{unicode-bidi:isolate}
+
+    .paren-unit{display:inline-block;max-width:100%;unicode-bidi:isolate}
 </style>
 </head>
 <body>
@@ -962,8 +967,7 @@ details.pack-disc .pack-cap a{color:#1d4ed8;text-decoration:underline;text-under
       </div>
       <h1 class="ophtho-hero-title">🫁 القسم العاشر: الالتهاب الشعبي الحاد وكوفيد-19 (Section 10: Acute Bronchitis &amp; COVID-19 — Egyptian Market GP Platform)</h1>
       <p class="ophtho-hero-subtitle">
-        المنصة الإكلينيكية المتكاملة لتشخيص وإدارة النزلة الشعبية الحادة وكوفيد-19: تحفظ 100% من المنهج المرجعي (10 محطات مجهرية)، 18 بطاقة دواء بالسوق المصري، 10 بروتوكولات وروشتات، 5 حاسبات قرار حية، التوثيق الدفاعي و<span class="en-term" style="background:rgba(255,255,255,0.18);color:#fff;border-color:rgba(255,255,255,0.35);">Z-Line</span>، محاكي النوبتجية، بنك 24 سؤالاً إكلينيكياً بنمط <span class="en-term" style="background:rgba(255,255,255,0.18);color:#fff;border-color:rgba(255,255,255,0.35);">SBA</span>، و72 بطاقة استدعاء نشط.
-      </p>
+        المنصة الإكلينيكية المتكاملة لتشخيص وإدارة النزلة الشعبية الحادة وكوفيد-19: تحفظ 100% من المنهج المرجعي (10 محطات مجهرية)، 18 بطاقة دواء بالسوق المصري، 10 بروتوكولات وروشتات، 5 حاسبات قرار حية، التوثيق الدفاعي و<span class="en-term" style="background:rgba(255,255,255,0.18);color:#fff;border-color:rgba(255,255,255,0.35);">Z-Line</span>. محاكي النوبتجية، بنك 24 سؤالاً إكلينيكياً بنمط <span class="en-term" style="background:rgba(255,255,255,0.18);color:#fff;border-color:rgba(255,255,255,0.35);">SBA</span>، و72 بطاقة استدعاء نشط. </p>
     </div>
   </section>
 
@@ -972,7 +976,7 @@ details.pack-disc .pack-cap a{color:#1d4ed8;text-decoration:underline;text-under
     <div class="progress-card">
       <div style="display:flex;align-items:center;gap:0.7rem;flex-wrap:wrap;">
         <span class="micro-badge" id="progress-count-badge" style="font-size:0.84rem;padding:4px 12px;">0 / 10 وحدات (0%)</span>
-        <strong style="font-size:0.9rem;">تقدم المذاكرة الفعلي (<span class="en-term">Study Progress</span>):</strong>
+        <strong style="font-size:0.9rem;">تقدم المذاكرة الفعلي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Study Progress</span>)</bdi>:</strong>
         <span style="font-size:0.78rem;color:var(--text-muted);">دليل الألوان: <span class="en-term">Medical Term</span> <span class="generic-pill">Generic</span> <span class="trade-pill">Egyptian Trade</span> <span class="math-pill">Threshold / Dose</span></span>
       </div>
       <div class="progress-bar-wrap">
@@ -1017,7 +1021,7 @@ details.pack-disc .pack-cap a{color:#1d4ed8;text-decoration:underline;text-under
     <!-- 5-COLOR MARKER STUDIO BAR -->
     <div class="marker-studio-bar no-print">
       <div class="marker-palette">
-        <span style="font-size:0.81rem; font-weight:800; color:var(--primary);">🖍️ قلم التظليل الخماسي (<span class="en-term">5-Color Highlighter</span>):</span>
+        <span style="font-size:0.81rem; font-weight:800; color:var(--primary);">🖍️ قلم التظليل الخماسي <bdi dir="ltr" class="paren-unit">(<span class="en-term">5-Color Highlighter</span>)</bdi>:</span>
         <button type="button" class="marker-btn" onclick="applyHighlight('yellow')"><span class="color-dot" style="background:#eab308"></span>أصفر (أساسي)</button>
         <button type="button" class="marker-btn" onclick="applyHighlight('green')"><span class="color-dot" style="background:#16a34a"></span>أخضر (أدوية)</button>
         <button type="button" class="marker-btn" onclick="applyHighlight('blue')"><span class="color-dot" style="background:#0284c7"></span>أزرق (تشخيص)</button>
@@ -1041,14 +1045,14 @@ details.pack-disc .pack-cap a{color:#1d4ed8;text-decoration:underline;text-under
         <div class="card-header" style="margin-bottom:14px;">
           <div>
             <span class="tag tag-purple">Master One-Page Cheat Sheet</span>
-            <div class="card-title" style="margin-top:4px; font-size:1.15rem;">⚡ الورقة الذهبية المختصرة — 6 بطاقات بصرية عالية العائد (<span class="en-term">Acute Bronchitis &amp; COVID-19</span>)</div>
+            <div class="card-title" style="margin-top:4px; font-size:1.15rem;">⚡ الورقة الذهبية المختصرة — 6 بطاقات بصرية عالية العائد <bdi dir="ltr" class="paren-unit">(<span class="en-term">Acute Bronchitis &amp; COVID-19</span>)</bdi></div>
           </div>
           <button type="button" class="btn-outline" onclick="switchTab('tab-meds', document.querySelector('[data-tab=tab-meds]'))">🇪🇬 صيدلية السوق المصري (18 دواء)</button>
         </div>
         <div class="grid-3">
           <div class="summary-card-6" style="border-top-color:var(--primary);">
             <h4>1. Core Concepts &amp; Pathophysiology</h4>
-            <p>أكثر من <span class="math-pill">90%</span> من النزلة الشعبية (<span class="en-term">Acute Viral Bronchitis</span>) فيروسية (<span class="en-term">Ciliary Stasis, Epithelial Sloughing &amp; Mucociliary Breakdown</span>). في <span class="en-term">SARS-CoV-2 / COVID-19</span> يغزو الفيروس مستقبلات <span class="en-term">ACE2</span> مسبباً <span class="en-term">Endotheliitis</span>، وشلال تجلط (<span class="en-term">Virchow's Triad &amp; Immunothrombosis</span>)، و<span class="en-term">Cytokine Storm</span>.</p>
+            <p>أكثر من <span class="math-pill">90%</span> من النزلة الشعبية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Acute Viral Bronchitis</span>)</bdi> فيروسية <bdi dir="ltr">(&#8288;<span class="en-term">Ciliary Stasis, Epithelial Sloughing &amp; Mucociliary Breakdown</span>&#8288;)</bdi>. في <span class="en-term">SARS-CoV-2 / COVID-19</span> يغزو الفيروس مستقبلات <span class="en-term">ACE2</span> مسبباً <span class="en-term">Endotheliitis</span>، وشلال تجلط <bdi dir="ltr">(&#8288;<span class="en-term">Virchow's Triad &amp; Immunothrombosis</span>&#8288;)</bdi>، و<span class="en-term">Cytokine Storm</span>.</p>
           </div>
           <div class="summary-card-6" style="border-top-color:var(--warn);">
             <h4>2. Essential Numbers &amp; Diagnostic Criteria</h4>
@@ -1056,19 +1060,19 @@ details.pack-disc .pack-cap a{color:#1d4ed8;text-decoration:underline;text-under
           </div>
           <div class="summary-card-6" style="border-top-color:var(--danger);">
             <h4>3. Clinical Presentation &amp; Red Flags</h4>
-            <p><span class="en-term">Pure Acute Bronchitis</span>: كحة مهيمنة (<span class="en-term">Predominant Cough 1–3 wks</span>) وحرارة خفيفة. <span class="en-term">COVID-19</span>: حمى، <span class="en-term">Severe Myalgia</span>، <span class="en-term">Anosmia/Ageusia</span>، و<span class="en-term">Silent/Happy Hypoxia</span>. استبعد فوراً المحاكيات الأربع: <span class="en-term">Acute Viral Myocarditis</span> (حظر <span class="en-term">NSAIDs</span>)، <span class="en-term">Silent PE</span> (<span class="en-term">Clear Auscultation</span> + <span class="math-pill">HR &gt;100</span>)، <span class="en-term">Atypical Pneumonia</span>، و<span class="en-term">AECOPD</span>.</p>
+            <p><span class="en-term">Pure Acute Bronchitis</span>: كحة مهيمنة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Predominant Cough 1–3 wks</span>)</bdi> وحرارة خفيفة. <span class="en-term">COVID-19</span>: حمى، <span class="en-term">Severe Myalgia</span>، <span class="en-term">Anosmia/Ageusia</span>، و<span class="en-term">Silent/Happy Hypoxia</span>. استبعد فوراً المحاكيات الأربع: <span class="en-term">Acute Viral Myocarditis</span> (حظر <span class="en-term">NSAIDs</span>)، <span class="en-term">Silent PE</span> <bdi dir="ltr" class="paren-unit">(<span class="en-term">Clear Auscultation</span> + <span class="math-pill">HR &gt;100</span>)</bdi>، <span class="en-term">Atypical Pneumonia</span>، و<span class="en-term">AECOPD</span>.</p>
           </div>
           <div class="summary-card-6" style="border-top-color:var(--accent);">
             <h4>4. Investigations &amp; Diagnosis</h4>
-            <p><span class="en-term">Cough Maneuver</span>: <span class="en-term">Rhonchi</span> تزول بالكحة مقابل <span class="en-term">Fine Crackles</span> ثابتة. <span class="en-term">HRCT</span> في نافذة <strong>اليوم 6–10</strong> (<span class="en-term">Subpleural GGO</span>). الـ <span class="en-term">RT-PCR</span> يحمل <span class="math-pill">20–30% False-Negative</span>، وصبغة جرام الصادقة: <span class="math-pill">&gt;25 PMNs / &lt;10 Epi</span>.</p>
+            <p><span class="en-term">Cough Maneuver</span>: <span class="en-term">Rhonchi</span> تزول بالكحة مقابل <span class="en-term">Fine Crackles</span> ثابتة. <span class="en-term">HRCT</span> في نافذة <strong>اليوم 6–10</strong> <bdi dir="ltr" class="paren-unit">(<span class="en-term">Subpleural GGO</span>)</bdi>. الـ <span class="en-term">RT-PCR</span> يحمل <span class="math-pill">20–30% False-Negative</span>، وصبغة جرام الصادقة: <span class="math-pill">&gt;25 PMNs / &lt;10 Epi</span>.</p>
           </div>
           <div class="summary-card-6" style="border-top-color:var(--success);">
             <h4>5. Treatment &amp; Management</h4>
-            <p>أول 5 أيام (<span class="math-pill">SpO2 ≥95%</span>): <span class="trade-pill">Molnupiravir 800mg q12h</span> (كل ١٢ ساعة) + <span class="trade-pill">Cetal 1g</span> (<span class="generic-pill">Paracetamol</span>) + <span class="trade-pill">Tussistop</span> (<span class="generic-pill">Levodropropizine</span>) (<strong>حظر الكورتيزون!</strong>). بعد اليوم 7 (<span class="math-pill">SpO2 &lt;94%</span>): <span class="trade-pill">Epidron</span> (<span class="generic-pill">Dexamethasone</span>) 6 مجم + <span class="trade-pill">Controloc 40mg</span> (<span class="generic-pill">Pantoprazole</span>) + مضاد تخثر يُعاير على وظائف الكلى (<span class="en-term">eGFR</span>): <span class="trade-pill">Clexane</span> (<span class="generic-pill">Enoxaparin</span>) <strong>40 مجم وقائية مرة يومياً</strong> أو <strong>1 مجم/كجم علاجية كل ١٢ ساعة</strong>؛ ويُستبدل بهيبارين غير مجزأ (<span class="en-term">UFH = Unfractionated Heparin</span>) لو <span class="math-pill">eGFR &lt; 15</span>.</p>
+            <p>أول 5 أيام (<span class="math-pill">SpO2 ≥95%</span>): <span class="trade-pill">Molnupiravir 800mg q12h</span> (كل ١٢ ساعة) + <span class="trade-pill">Cetal 1g</span> (<span class="generic-pill">Paracetamol</span>) + <span class="trade-pill">Tussistop</span> (<span class="generic-pill">Levodropropizine</span>) (<strong>حظر الكورتيزون!</strong>). بعد اليوم 7 (<span class="math-pill">SpO2 &lt;94%</span>): <span class="trade-pill">Epidron</span> (<span class="generic-pill">Dexamethasone</span>) 6 مجم + <span class="trade-pill">Controloc 40mg</span> (<span class="generic-pill">Pantoprazole</span>) + مضاد تخثر يُعاير على وظائف الكلى <bdi dir="ltr" class="paren-unit">(<span class="en-term">eGFR</span>)</bdi>: <span class="trade-pill">Clexane</span> (<span class="generic-pill">Enoxaparin</span>) <strong>40 مجم وقائية مرة يومياً</strong> أو <strong>1 مجم/كجم علاجية كل ١٢ ساعة</strong>. ويُستبدل بهيبارين غير مجزأ <bdi dir="ltr" class="paren-unit">(<span class="en-term">UFH = Unfractionated Heparin</span>)</bdi> لو <span class="math-pill">eGFR &lt; 15</span>.</p>
           </div>
           <div class="summary-card-6" style="border-top-color:var(--purple);">
             <h4>6. Clinical Pearls &amp; Examination Traps</h4>
-            <p>حظر «حقنة البرد 3×1» (<span class="en-term">AKI + Immunosuppression + AMR = antimicrobial resistance</span>)؛ دفّئ الأطراف قبل قرار <span class="en-term">Intubation</span> (<span class="en-term">False-Low SpO2</span>)؛ في <span class="en-term">COPD</span> استهدف <span class="math-pill">SpO2 88–92%</span> لمنع <span class="en-term">CO2 Narcosis</span>؛ في <span class="en-term">ARDS</span> طبق <strong><span class="en-term">Keep the Lungs Dry</span></strong>؛ وحذر من <span class="en-term">Hyperoxaluria / Calcium Oxalate Stones</span> (<span class="math-pill">Vit C &gt;2000mg</span>) وتبديل السيولة.</p>
+            <p>حظر «حقنة البرد 3×1» <bdi dir="ltr">(&#8288;<span class="en-term">AKI + Immunosuppression + AMR = antimicrobial resistance</span>&#8288;)</bdi>؛ دفّئ الأطراف قبل قرار <span class="en-term">Intubation</span> <bdi dir="ltr" class="paren-unit">(<span class="en-term">False-Low SpO2</span>)</bdi>؛ في <span class="en-term">COPD</span> استهدف <span class="math-pill">SpO2 88–92%</span> لمنع <span class="en-term">CO2 Narcosis</span>. في <span class="en-term">ARDS</span> طبق <strong><span class="en-term">Keep the Lungs Dry</span></strong>؛ وحذر من <span class="en-term">Hyperoxaluria / Calcium Oxalate Stones</span> (<span class="math-pill">Vit C &gt;2000mg</span>) وتبديل السيولة.</p>
           </div>
         </div>
       </div>
@@ -1110,15 +1114,15 @@ details.pack-disc .pack-cap a{color:#1d4ed8;text-decoration:underline;text-under
             <div class="grid-2" style="margin-bottom:0.85rem;">
               <div class="calc-card" style="border-top:4px solid var(--primary);">
                 <div class="calc-title">🧬 1. شلل السلم الكهربائي المخاطي (Ciliary Dysfunction &amp; Mucociliary Breakdown)</div>
-                <p style="font-size:0.85rem;">• <strong>الالتصاق الخلوي (<span class="en-term">Cellular Invasion via ACE2</span>):</strong> ترتبط الفيروسات التنفسية (<span class="en-term">Influenza, RSV, SARS-CoV-2</span>) بالخلايا الطلائية العمودية المهدبة (<span class="en-term">Ciliated Columnar Epithelium</span>).<br>
-                • <strong>شلل وتسلخ الأهداب (<span class="en-term">Ciliary Stasis &amp; Apoptosis</span>):</strong> يستهلك التكاثر الفيروسي طاقة الخلية فيشل حركة الأهداب ويتبعها تسلخ خلوي كامل.<br>
-                • <strong>انهيار السلم المخاطي (<span class="en-term">Mucociliary Escalator Breakdown</span>):</strong> تتراكم الإفرازات والخلايا الميتة فوق المستقبلات الميكانيكية مع تمدد وعائي (<span class="en-term">Hyperemia &amp; Edema</span>) فتنتج الكحة الانضغاطية (<span class="en-term">Paroxysmal Cough</span>)، التهاب الشعب الحاد (<span class="en-term">Tracheobronchial Inflammation</span>)، وأصوات الـ <span class="en-term">Low-Pitched Rhonchi</span>.</p>
+                <p style="font-size:0.85rem;">• <strong>الالتصاق الخلوي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Cellular Invasion via ACE2</span>)</bdi>:</strong> ترتبط الفيروسات التنفسية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Influenza, RSV, SARS-CoV-2</span>)</bdi> بالخلايا الطلائية العمودية المهدبة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Ciliated Columnar Epithelium</span>)</bdi>.<br>
+                • <strong>شلل وتسلخ الأهداب <bdi dir="ltr" class="paren-unit">(<span class="en-term">Ciliary Stasis &amp; Apoptosis</span>)</bdi>:</strong> يستهلك التكاثر الفيروسي طاقة الخلية فيشل حركة الأهداب ويتبعها تسلخ خلوي كامل.<br>
+                • <strong>انهيار السلم المخاطي <bdi dir="ltr">(&#8288;<span class="en-term">Mucociliary Escalator Breakdown</span>&#8288;)</bdi>:</strong> تتراكم الإفرازات والخلايا الميتة فوق المستقبلات الميكانيكية مع تمدد وعائي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hyperemia &amp; Edema</span>)</bdi> فتنتج الكحة الانضغاطية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Paroxysmal Cough</span>)</bdi>. التهاب الشعب الحاد <bdi dir="ltr" class="paren-unit">(<span class="en-term">Tracheobronchial Inflammation</span>)</bdi>، وأصوات الـ <span class="en-term">Low-Pitched Rhonchi</span>.</p>
               </div>
               <div class="calc-card" style="border-top:4px solid var(--danger);">
                 <div class="calc-title" style="color:var(--danger);">⚡ 2. النزلة الشعبية النقية مقابل العاصفة الجهازية للكوفيد-19</div>
-                <p style="font-size:0.85rem;">• <strong><span class="en-term">Pure Acute Bronchitis</span>:</strong> يومان من أعراض البرد العلوية ثم تتركز المعركة في الصدر كـ <strong>كحة هي العرض الأساسي (1–3 أسابيع)</strong> مع حرارة طفيفة أو منعدمة (<span class="en-term">Low-Grade or Absent Fever</span>) مع استقرار العلامات الحيوية (<span class="en-term">Stable Hemodynamics</span>).<br>
-                • <strong><span class="en-term">COVID-19 Suspicion</span>:</strong> مرض جهازي وعائي التهابي عاصف من اليوم الأول: حمى مرتفعة فجائية + تكسير عظام وعضلات شرس (<span class="en-term">Severe Myalgia</span>) + صداع جبهي + فقدان مفاجئ للشم والتذوق (<span class="en-term">Anosmia/Ageusia</span>) + إسهال ومغص.<br>
-                • <strong>فخ الأطراف الباردة ونقص الأكسجين الصامت (<span class="en-term">Cold Extremities False-Low vs Silent Hypoxia</span>):</strong> دفّئ يد المريض أو ضع الحساس بشحمة الأذن قبل قرار الأنبوبة الحنجرية، ولا تنخدع بمريض كوفيد يبتسم وأكسجينه 85%!</p>
+                <p style="font-size:0.85rem;">• <strong><span class="en-term">Pure Acute Bronchitis</span>:</strong> يومان من أعراض البرد العلوية ثم تتركز المعركة في الصدر كـ <strong>كحة هي العرض الأساسي (1–3 أسابيع)</strong> مع حرارة طفيفة أو منعدمة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Low-Grade or Absent Fever</span>)</bdi> مع استقرار العلامات الحيوية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Stable Hemodynamics</span>)</bdi>.<br>
+                • <strong><span class="en-term">COVID-19 Suspicion</span>:</strong> مرض جهازي وعائي التهابي عاصف من اليوم الأول: حمى مرتفعة فجائية + تكسير عظام وعضلات شرس <bdi dir="ltr" class="paren-unit">(<span class="en-term">Severe Myalgia</span>)</bdi> + صداع جبهي + فقدان مفاجئ للشم والتذوق <bdi dir="ltr" class="paren-unit">(<span class="en-term">Anosmia/Ageusia</span>)</bdi> + إسهال ومغص.<br>
+                • <strong>فخ الأطراف الباردة ونقص الأكسجين الصامت <bdi dir="ltr">(&#8288;<span class="en-term">Cold Extremities False-Low vs Silent Hypoxia</span>&#8288;)</bdi>:</strong> دفّئ يد المريض أو ضع الحساس بشحمة الأذن قبل قرار الأنبوبة الحنجرية. ولا تنخدع بمريض كوفيد يبتسم وأكسجينه 85%!</p>
               </div>
             </div>
 
@@ -1142,20 +1146,20 @@ details.pack-disc .pack-cap a{color:#1d4ed8;text-decoration:underline;text-under
                   <tr>
                     <td><strong>2. الحالة المتوسطة</strong><br><span class="en-term">Moderate Case</span></td>
                     <td>• علامات التهاب رئوي إكلينيكي.<br>• <span class="en-term">RR = 20–30 bpm</span>.<br>• <strong><span class="en-term">SpO2 = 92%–94% on Room Air</span></strong>.</td>
-                    <td>• تسارع تنفسي (<span class="en-term">&gt;40 Child, &gt;50 Infant</span>).<br>• <strong><span class="en-term">SpO2 = 92%–94%</span></strong> + سحب خفيف تحت الضلوع.</td>
-                    <td>إنهاء العزل المنزلي؛ عمل تحاليل وأشعة عاجلة، بدء أكسجين منخفض التدفق، والحجز بالقسم الداخلي (<span class="en-term">Ward Admission</span>).</td>
+                    <td>• تسارع تنفسي <bdi dir="ltr" class="paren-unit">(<span class="en-term">&gt;40 Child, &gt;50 Infant</span>)</bdi>.<br>• <strong><span class="en-term">SpO2 = 92%–94%</span></strong> + سحب خفيف تحت الضلوع.</td>
+                    <td>إنهاء العزل المنزلي؛ عمل تحاليل وأشعة عاجلة، بدء أكسجين منخفض التدفق، والحجز بالقسم الداخلي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Ward Admission</span>)</bdi>.</td>
                   </tr>
                   <tr>
                     <td><strong>3. الحالة الشديدة</strong><br><span class="en-term">Severe Case</span></td>
                     <td>• التهاب رئوي حاد وشرس.<br>• <strong><span class="en-term">RR &gt; 30 bpm</span></strong>.<br>• <strong><span class="en-term">SpO2 &lt; 92%</span></strong> (&lt;88% لمريض السدة).</td>
                     <td>• سحب عنيف بالرقبة والضلوع.<br>• <strong><span class="en-term">SpO2 &lt; 92%</span></strong> + زرقان مركزي بالشفاه واللسان.</td>
-                    <td>نقل فوري لغرفة الصدمات، أكسجين عالي التدفق، سحب غازات دم شريانية (<span class="en-term">ABG</span>)، وحجز بالرعاية المركزة (<span class="en-term">ICU</span>).</td>
+                    <td>نقل فوري لغرفة الصدمات، أكسجين عالي التدفق، سحب غازات دم شريانية <bdi dir="ltr" class="paren-unit">(<span class="en-term">ABG</span>)</bdi>، وحجز بالرعاية المركزة <bdi dir="ltr" class="paren-unit">(<span class="en-term">ICU</span>)</bdi>.</td>
                   </tr>
                   <tr>
                     <td><strong>4. الحالة الحرجة</strong><br><span class="en-term">Critical Case</span></td>
                     <td>• <span class="en-term">ARDS (PaO2/FiO2 &lt; 300)</span>.<br>• <span class="en-term">Septic Shock (SBP &lt; 90) / MODS</span>.</td>
-                    <td>• انقطاع النفس أو تمايل الرأس (<span class="en-term">Head Bobbing</span>).<br>• غيبوبة أو تشنجات نقص الأكسجة.</td>
-                    <td>تركيب أنبوبة حنجرية فورية (<span class="en-term">Endotracheal Intubation</span>) والتنفس الصناعي الميكانيكي ودعم الدورة الدموية.</td>
+                    <td>• انقطاع النفس أو تمايل الرأس <bdi dir="ltr" class="paren-unit">(<span class="en-term">Head Bobbing</span>)</bdi>.<br>• غيبوبة أو تشنجات نقص الأكسجة.</td>
+                    <td>تركيب أنبوبة حنجرية فورية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Endotracheal Intubation</span>)</bdi> والتنفس الصناعي الميكانيكي ودعم الدورة الدموية.</td>
                   </tr>
                 </tbody>
               </table>
@@ -1176,8 +1180,8 @@ details.pack-disc .pack-cap a{color:#1d4ed8;text-decoration:underline;text-under
           <div class="accordion-body">
             <div class="callout callout-danger">
               <div class="callout-title">🚫 تحذير المشرف القاطع: حظر حقن الفولتارين (NSAIDs) قبل رسم القلب، وحظر الأكسجين المفتوح في الـ COPD!</div>
-              <p>1) <strong>فخ الفولتارين في التهاب عضلة القلب الفيروسي (<span class="en-term">NSAIDs in Viral Myocarditis Trap</span>):</strong> إعطاء <span class="generic-pill">Diclofenac / Ibuprofen</span> لمريض يشكو من ألم بالصدر وأعراض فيروسية قبل عمل <span class="en-term">12-Lead ECG</span> يضاعف نخر خلايا القلب (<span class="en-term">Myocardial Necrosis</span>) ويفجر فشلاً قلبياً صاعقاً (<span class="en-term">Fulminant Heart Failure / Cardiogenic Shock</span>)!<br>
-              2) <strong>خطر الأكسجين العشوائي في مريض السدة (<span class="en-term">COPD CO2 Narcosis</span>):</strong> فتح الأكسجين بجرعة عالية لمريض <span class="en-term">COPD</span> يلغي الـ <span class="en-term">Hypoxemic Respiratory Drive</span> ويزيد <span class="en-term">V/Q Mismatch &amp; Haldane Effect</span> فيدخله في غيبوبة ثاني أكسيد الكربون (<span class="en-term">Hypercapnic Encephalopathy / CO2 Narcosis</span>)؛ اضبط الأكسجين عبر <span class="en-term">Venturi Mask</span> ليستهدف <strong>88% إلى 92% فقط</strong>.</p>
+              <p>1) <strong>فخ الفولتارين في التهاب عضلة القلب الفيروسي <bdi dir="ltr">(&#8288;<span class="en-term">NSAIDs in Viral Myocarditis Trap</span>&#8288;)</bdi>:</strong> إعطاء <span class="generic-pill">Diclofenac / Ibuprofen</span> لمريض يشكو من ألم بالصدر وأعراض فيروسية قبل عمل <span class="en-term">12-Lead ECG</span> يضاعف نخر خلايا القلب <bdi dir="ltr" class="paren-unit">(<span class="en-term">Myocardial Necrosis</span>)</bdi> ويفجر فشلاً قلبياً صاعقاً <bdi dir="ltr">(&#8288;<span class="en-term">Fulminant Heart Failure / Cardiogenic Shock</span>&#8288;)</bdi>!<br>
+              2) <strong>خطر الأكسجين العشوائي في مريض السدة <bdi dir="ltr" class="paren-unit">(<span class="en-term">COPD CO2 Narcosis</span>)</bdi>:</strong> فتح الأكسجين بجرعة عالية لمريض <span class="en-term">COPD</span> يلغي الـ <span class="en-term">Hypoxemic Respiratory Drive</span> ويزيد <span class="en-term">V/Q Mismatch &amp; Haldane Effect</span> فيدخله في غيبوبة ثاني أكسيد الكربون <bdi dir="ltr">(&#8288;<span class="en-term">Hypercapnic Encephalopathy / CO2 Narcosis</span>&#8288;)</bdi>. اضبط الأكسجين عبر <span class="en-term">Venturi Mask</span> ليستهدف <strong>88% إلى 92% فقط</strong>.</p>
             </div>
 
             <div class="table-responsive">
@@ -1193,27 +1197,27 @@ details.pack-disc .pack-cap a{color:#1d4ed8;text-decoration:underline;text-under
                 <tbody>
                   <tr>
                     <td><strong>1. التهاب عضلة القلب والتامور</strong><br><span class="en-term">Acute Myocarditis / Pericarditis</span></td>
-                    <td>ألم صدري حاد <strong>يزداد بالاستلقاء على الظهر (<span class="en-term">Supine</span>) ويتحسن بالجلوس والانحناء للأمام (<span class="en-term">Leaning Forward</span>)</strong>.</td>
-                    <td>صوت احتكاك التامور (<span class="en-term">Pericardial Friction Rub</span>) + رسم قلب يظهر <strong><span class="en-term">Diffuse Concave ST-Elevation &amp; PR Depression</span></strong> + ارتفاع <span class="en-term">Troponin</span>.</td>
+                    <td>ألم صدري حاد <strong>يزداد بالاستلقاء على الظهر <bdi dir="ltr" class="paren-unit">(<span class="en-term">Supine</span>)</bdi> ويتحسن بالجلوس والانحناء للأمام <bdi dir="ltr" class="paren-unit">(<span class="en-term">Leaning Forward</span>)</bdi></strong>.</td>
+                    <td>صوت احتكاك التامور <bdi dir="ltr" class="paren-unit">(<span class="en-term">Pericardial Friction Rub</span>)</bdi> + رسم قلب يظهر <strong><span class="en-term">Diffuse Concave ST-Elevation &amp; PR Depression</span></strong> + ارتفاع <span class="en-term">Troponin</span>.</td>
                     <td>حجز فوري بالرعاية القلبية، <strong>حظر الـ NSAIDs في التهاب عضلة القلب</strong>، منع المجهود تماماً، ومراقبة الإيكو ورسم القلب.</td>
                   </tr>
                   <tr>
                     <td><strong>2. الالتهاب الرئوي اللانموذجي</strong><br><span class="en-term">Atypical Pneumonia (Mycoplasma)</span></td>
                     <td>ثقل بالصدر مع كحة جافة عنيفة متواصلة لأسابيع وصداع وتكسير عظام.</td>
-                    <td><strong>تناقض إكلينيكي-إشعاعي صارخ:</strong> صدر نظيف بالسماعة مقابل ارتشاح خلالي شبكي منتشر بالأشعة (<span class="en-term">Bilateral Reticulonodular Infiltrates</span>).</td>
+                    <td><strong>تناقض إكلينيكي-إشعاعي صارخ:</strong> صدر نظيف بالسماعة مقابل ارتشاح خلالي شبكي منتشر بالأشعة <bdi dir="ltr">(&#8288;<span class="en-term">Bilateral Reticulonodular Infiltrates</span>&#8288;)</bdi>.</td>
                     <td>بكتيريا بلا جدار خلوي (لا تستجيب للأوجمنتين!)؛ ابدأ فوراً بماكروليد <span class="trade-pill">Claripro / Klacid 500mg</span> أو كينولون <span class="trade-pill">Tavanic 500mg</span>.</td>
                   </tr>
                   <tr>
                     <td><strong>3. جلطة الشريان الرئوي الصامتة</strong><br><span class="en-term">Acute Pulmonary Embolism (PE)</span></td>
-                    <td>ضيق صدر مفاجئ مع نهجان شرس غير مبرر (<span class="en-term">Sudden Disproportionate Dyspnea</span>).</td>
+                    <td>ضيق صدر مفاجئ مع نهجان شرس غير مبرر <bdi dir="ltr">(&#8288;<span class="en-term">Sudden Disproportionate Dyspnea</span>&#8288;)</bdi>.</td>
                     <td><strong>تسارع نبض ثابت <span class="en-term">HR &gt; 100 bpm</span> مع صدر نظيف تماماً بالسماعة</strong> في مريض كوفيد أو عزل منزلي راكد.</td>
                     <td>حساب <span class="en-term">Wells Score</span>، سحب <span class="en-term">ABG + D-dimer</span>، عمل <span class="en-term">CTPA</span> عاجل، وبدء جرعة علاجية من <span class="trade-pill">Clexane</span> (<span class="generic-pill">Enoxaparin</span> 1 مجم/كجم كل ١٢ ساعة).</td>
                   </tr>
                   <tr>
                     <td><strong>4. الهيجان الحاد للسدة الرئوية</strong><br><span class="en-term">Acute Exacerbation of COPD</span></td>
                     <td>ضيق صدر حرج وعجز عن التقاط الأنفاس في مدخن مزمن.</td>
-                    <td>تحول البلغم إلى <strong>صديدي أخضر كثيف</strong> مع تزييق زفيري منتشر بالرئتين (<span class="en-term">Generalized Expiratory Wheezes</span>).</td>
-                    <td>جلسات استنشاق <span class="trade-pill">Farcolin + Atrovent</span> كل 20 دقيقة + كورتيزون جهازي + مضاد حيوي + أكسجين محكوم (<span class="en-term">Target SpO2 88–92%</span>).</td>
+                    <td>تحول البلغم إلى <strong>صديدي أخضر كثيف</strong> مع تزييق زفيري منتشر بالرئتين <bdi dir="ltr">(&#8288;<span class="en-term">Generalized Expiratory Wheezes</span>&#8288;)</bdi>.</td>
+                    <td>جلسات استنشاق <span class="trade-pill">Farcolin + Atrovent</span> كل 20 دقيقة + كورتيزون جهازي + مضاد حيوي + أكسجين محكوم <bdi dir="ltr" class="paren-unit">(<span class="en-term">Target SpO2 88–92%</span>)</bdi>.</td>
                   </tr>
                 </tbody>
               </table>
@@ -1235,14 +1239,14 @@ details.pack-disc .pack-cap a{color:#1d4ed8;text-decoration:underline;text-under
             <div class="grid-2" style="margin-bottom:0.85rem;">
               <div class="calc-card" style="border-top:4px solid var(--primary);">
                 <div class="calc-title">🩺 1. مناورة الكحة للتفريق السمعي (The Forced Cough Auscultation Maneuver)</div>
-                <p style="font-size:0.85rem;">• <strong>الغطائط الشعبية (<span class="en-term">Rhonchi</span>):</strong> أصوات منخفضة التردد كالشخير في الشعب الكبيرة بسبب كتل المخاط؛ <strong>عند طلب كحة انضغاطية عنيفة من المريض تتغير نبرتها أو تختفي تماماً!</strong> (إياك وتشخيص التهاب رئوي مزدوج بسبب <span class="en-term">Rhonchi</span> لم تطلب من المريض أن يكح لإزالتها!).<br>
-                • <strong>التزييق الشعبي (<span class="en-term">Wheezes</span>):</strong> أصوات موسيقية عالية التردد من ضيق الشعيبات الطرفية (<span class="en-term">Bronchospasm</span>)؛ <strong>لا تختفي بالكحة</strong>.<br>
-                • <strong>التخرير الفقاعي الناعم (<span class="en-term">Late Inspiratory Fine Crackles</span>):</strong> صوت فتح شريط لاصق في نهاية الشهيق لا يتغير بالكحة؛ يعلن اجتياح الحويصلات والنسيج الخلالي (<span class="en-term">COVID-19 Alveolitis</span>).</p>
+                <p style="font-size:0.85rem;">• <strong>الغطائط الشعبية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Rhonchi</span>)</bdi>:</strong> أصوات منخفضة التردد كالشخير في الشعب الكبيرة بسبب كتل المخاط؛ <strong>عند طلب كحة انضغاطية عنيفة من المريض تتغير نبرتها أو تختفي تماماً!</strong> (إياك وتشخيص التهاب رئوي مزدوج بسبب <span class="en-term">Rhonchi</span> لم تطلب من المريض أن يكح لإزالتها!).<br>
+                • <strong>التزييق الشعبي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Wheezes</span>)</bdi>:</strong> أصوات موسيقية عالية التردد من ضيق الشعيبات الطرفية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Bronchospasm</span>)</bdi>. <strong>لا تختفي بالكحة</strong>.<br>
+                • <strong>التخرير الفقاعي الناعم <bdi dir="ltr">(&#8288;<span class="en-term">Late Inspiratory Fine Crackles</span>&#8288;)</bdi>:</strong> صوت فتح شريط لاصق في نهاية الشهيق لا يتغير بالكحة؛ يعلن اجتياح الحويصلات والنسيج الخلالي <bdi dir="ltr" class="paren-unit">(<span class="en-term">COVID-19 Alveolitis</span>)</bdi>.</p>
               </div>
               <div class="calc-card" style="border-top:4px solid var(--danger);">
                 <div class="calc-title" style="color:var(--danger);">🩸 2. ثالوث فيركو ورادار الجلطات اليومي في الكوفيد (Thromboembolic Radar)</div>
-                <p style="font-size:0.85rem;">• <strong>ثالوث التجلط (<span class="en-term">Virchow's Triad</span>):</strong> 1) <span class="en-term">Endotheliitis via ACE2</span>، 2) <span class="en-term">Cytokine Hypercoagulability</span>، 3) <span class="en-term">Venous Stasis during home isolation</span>.<br>
-                • <strong>مناورة هومان وفارق محيط السمانة (<span class="en-term">Homans' Sign &amp; Calf Asymmetry &gt; 3 cm</span>):</strong> ألم السمانة عند الثني الظهري للقدم أو وجود فارق محيط بين الساقين <strong>يتجاوز 3 سم</strong> مع سخونية موضعية (<span class="en-term">Localized Warmth &amp; Pitting Edema</span>) يعني <span class="en-term">Acute Deep Vein Thrombosis (DVT)</span> ⟵ حظر حركة المريض في السرير فوراً، بدء <span class="trade-pill">Clexane</span> علاجي، وطلب <span class="en-term">Venous Duplex</span> عاجل.</p>
+                <p style="font-size:0.85rem;">• <strong>ثالوث التجلط <bdi dir="ltr" class="paren-unit">(<span class="en-term">Virchow's Triad</span>)</bdi>:</strong> 1) <span class="en-term">Endotheliitis via ACE2</span>، 2) <span class="en-term">Cytokine Hypercoagulability</span>، 3) <span class="en-term">Venous Stasis during home isolation</span>.<br>
+                • <strong>مناورة هومان وفارق محيط السمانة <bdi dir="ltr">(&#8288;<span class="en-term">Homans' Sign &amp; Calf Asymmetry &gt; 3 cm</span>&#8288;)</bdi>:</strong> ألم السمانة عند الثني الظهري للقدم أو وجود فارق محيط بين الساقين <strong>يتجاوز 3 سم</strong> مع سخونية موضعية <bdi dir="ltr">(&#8288;<span class="en-term">Localized Warmth &amp; Pitting Edema</span>&#8288;)</bdi> يعني <span class="en-term">Acute Deep Vein Thrombosis (DVT)</span>. حظر حركة المريض في السرير فوراً، بدء <span class="trade-pill">Clexane</span> علاجي، وطلب <span class="en-term">Venous Duplex</span> عاجل.</p>
               </div>
             </div>
 
@@ -1272,13 +1276,13 @@ details.pack-disc .pack-cap a{color:#1d4ed8;text-decoration:underline;text-under
                   <tr>
                     <td><strong>Fine Crackles (تخرير ناعم بنهاية الشهيق)</strong></td>
                     <td>انفتاح انفجاري للحويصلات الملتصقة بالسوائل الالتهابية؛ <strong>ثابت لا يتغير بالكحة</strong>.</td>
-                    <td>ارتشاح حويصلي وخلالي حاد (<span class="en-term">Alveolar / Interstitial Pneumonia</span>).</td>
+                    <td>ارتشاح حويصلي وخلالي حاد <bdi dir="ltr">(&#8288;<span class="en-term">Alveolar / Interstitial Pneumonia</span>&#8288;)</bdi>.</td>
                     <td>قياس <span class="en-term">SpO2</span> وسحب <span class="en-term">ABG</span> وطلب <span class="en-term">HRCT Thorax</span>.</td>
                   </tr>
                   <tr>
                     <td><strong>Calf Asymmetry &gt; 3 cm / Unexplained HR &gt; 100</strong></td>
                     <td>ركود وريدي والتهاب بطاني وعائي مع ترسب الفيبرين.</td>
-                    <td>جلطة وريدية عميقة (<span class="en-term">Acute DVT</span>) أو جلطة رئوية صامتة (<span class="en-term">Silent PE</span>).</td>
+                    <td>جلطة وريدية عميقة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Acute DVT</span>)</bdi> أو جلطة رئوية صامتة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Silent PE</span>)</bdi>.</td>
                     <td>راحة مطلقة بالسرير، بدء <span class="trade-pill">Clexane</span>، وطلب <span class="en-term">Venous Duplex / CTPA</span> فوراً.</td>
                   </tr>
                 </tbody>
@@ -1300,8 +1304,8 @@ details.pack-disc .pack-cap a{color:#1d4ed8;text-decoration:underline;text-under
           <div class="accordion-body">
             <div class="callout callout-warning">
               <div class="callout-title">🧮 قاعدتان ذهبيتان لحماية المريض من النزيف والإشعاع: Age-Adjusted D-dimer &amp; HRCT Timing Window</div>
-              <p>1) <strong>معادلة الـ D-dimer المعدل بالسن للمسنين (&gt;50 عاماً):</strong> يرتفع الـ <span class="en-term">D-dimer (Cross-Linked Fibrin Degradation Product)</span> طبيعياً مع الشيخوخة الوعائية (<span class="en-term">Vascular Aging</span>)؛ في أي مريض فوق 50 عاماً، الحد الأقصى الطبيعي هو <strong>(العمر × 10 نانوغرام/مل) أو (العمر × 0.01 ميكروجرام/مل)</strong> — فالمريض ذو الـ 75 عاماً حده الطبيعي هو <strong>0.75 ميكروجرام/مل</strong> (فلا تعطه سيولة علاجية لرقم 0.65 فتقتله بنزيف داخلي!).<br>
-              2) <strong>التوقيت الذهبي للـ HRCT Thorax (اليوم 6 إلى 10):</strong> يُحظر طلب أشعة مقطعية في أول 3–5 أيام لمريض مستقر أكسجينه 98% (تمنح أماناً كاذباً لأن الـ GGO لم تتكون بعد، وتعرضه لإشعاع يعادل 300–400 أشعة عادية!).</p>
+              <p>1) <strong>معادلة الـ D-dimer المعدل بالسن للمسنين (&gt;50 عاماً):</strong> يرتفع الـ <span class="en-term">D-dimer (Cross-Linked Fibrin Degradation Product)</span> طبيعياً مع الشيخوخة الوعائية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Vascular Aging</span>)</bdi>. في أي مريض فوق 50 عاماً، الحد الأقصى الطبيعي هو <strong>(العمر × 10 نانوغرام/مل) أو (العمر × 0.01 ميكروجرام/مل)</strong> — فالمريض ذو الـ 75 عاماً حده الطبيعي هو <strong>0.75 ميكروجرام/مل</strong> (فلا تعطه سيولة علاجية لرقم 0.65 فتقتله بنزيف داخلي!).<br>
+              2) <strong>التوقيت الذهبي للـ HRCT Thorax (اليوم 6 إلى 10):</strong> يُحظر طلب أشعة مقطعية في أول 3–5 أيام لمريض مستقر أكسجينه 98% (تمنح أماناً كاذباً لأن الـ GGO لم تتكون بعد. وتعرضه لإشعاع يعادل 300–400 أشعة عادية!).</p>
             </div>
 
             <div class="table-responsive">
@@ -1325,25 +1329,25 @@ details.pack-disc .pack-cap a{color:#1d4ed8;text-decoration:underline;text-under
                     <td><strong>CRP (C-Reactive Protein)</strong></td>
                     <td>&lt; 20–30 mg/L في النزلة الشعبية<br><strong>&gt; 50–100 mg/L في العاصفة</strong></td>
                     <td>يرتفع بتحفيز <span class="en-term">Interleukin-6 (IL-6)</span> في الكبد.</td>
-                    <td>القفزة فوق 50–100 مجم/لتر تنذر ببدء المرحلة الالتهابية العاصفة (<span class="en-term">Hyperinflammatory Phase</span>).</td>
+                    <td>القفزة فوق 50–100 مجم/لتر تنذر ببدء المرحلة الالتهابية العاصفة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hyperinflammatory Phase</span>)</bdi>.</td>
                   </tr>
                   <tr>
                     <td><strong>Serum Ferritin</strong></td>
                     <td><strong><span class="en-term">Hyperferritinemia (&gt; 500–1000 ng/mL)</span></strong></td>
-                    <td>متلازمة تنشيط الخلايا البلعمية (<span class="en-term">Macrophage Activation Syndrome</span>).</td>
+                    <td>متلازمة تنشيط الخلايا البلعمية <bdi dir="ltr">(&#8288;<span class="en-term">Macrophage Activation Syndrome</span>&#8288;)</bdi>.</td>
                     <td>مؤشر خطورة مرتفع لتدهور وشيك نحو <span class="en-term">Cytokine Storm &amp; ARDS</span> يستلزم مراقبة بالمستشفى.</td>
                   </tr>
                   <tr>
                     <td><strong>D-dimer (Cross-linked Fibrin)</strong></td>
                     <td><strong>&gt; 0.5 µg/mL</strong> (أو فوق <span class="en-term">Age × 0.01</span> لمن فوق 50 سنة)</td>
-                    <td>نشاط جلطي مجهري وعائي مستمر (<span class="en-term">Microvascular Thrombosis</span>).</td>
+                    <td>نشاط جلطي مجهري وعائي مستمر <bdi dir="ltr" class="paren-unit">(<span class="en-term">Microvascular Thrombosis</span>)</bdi>.</td>
                     <td>بدء مضاد التجلط الوقائي (<span class="trade-pill">Clexane 40mg</span> أو <span class="trade-pill">Xarelto 10mg</span>) بعد مراجعة الـ GFR.</td>
                   </tr>
                   <tr>
                     <td><strong>HRCT Thorax (Days 6–10)</strong></td>
                     <td><strong><span class="en-term">Bilateral, Peripheral, Subpleural &amp; Basal GGO</span></strong></td>
                     <td>عتامة زجاج مغشى لا تطمس الأوعية خلفها، نتيجة امتلاء جزئي للحويصلات وتغلظ النسيج الخلالي.</td>
-                    <td>حساب نسبة إصابة الرئة (<span class="en-term">CT Severity Score</span>)؛ وإذا هبط <span class="en-term">SpO2 &lt; 94%</span> نبدأ الأكسجين و <span class="trade-pill">Dexamethasone 6mg</span>.</td>
+                    <td>حساب نسبة إصابة الرئة <bdi dir="ltr" class="paren-unit">(<span class="en-term">CT Severity Score</span>)</bdi>؛ وإذا هبط <span class="en-term">SpO2 &lt; 94%</span> نبدأ الأكسجين و <span class="trade-pill">Dexamethasone 6mg</span>.</td>
                   </tr>
                 </tbody>
               </table>
@@ -1365,12 +1369,12 @@ details.pack-disc .pack-cap a{color:#1d4ed8;text-decoration:underline;text-under
             <div class="grid-2" style="margin-bottom:0.85rem;">
               <div class="calc-card" style="border-top:4px solid var(--primary);">
                 <div class="calc-title">🧬 1. معادلة عتبة الدورة (Ct Value) وهامش السلبية الكاذبة (20–30%)</div>
-                <p style="font-size:0.85rem;">• <strong>علاقة عكسية صارمة (<span class="en-term">Inverse Ct–Viral Load Rule</span>):</strong> رقم الـ <span class="en-term">Ct (Cycle Threshold)</span> المنخفض <strong>(&lt; 25)</strong> يعني حملاً فيروسياً كثيفاً وشديد العدوى، بينما الرقم المرتفع <strong>(&gt; 35)</strong> يعني حملاً ضئيلاً أو بقايا جينية ميتة.<br>
-                • <strong>فخ السلبية الخادعة (<span class="en-term">20–30% False-Negative RT-PCR</span>):</strong> سحب المسحة مبكراً جداً أو متأخراً بعد هبوط الفيروس للرئة أو مسح مقدمة الأنف يعطي نتيجة سلبية كاذبة؛ <strong>الصورة الإكلينيكية وبصمة الـ GGO في الأشعة تجبّ أي مسحة سلبية!</strong></p>
+                <p style="font-size:0.85rem;">• <strong>علاقة عكسية صارمة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Inverse Ct–Viral Load Rule</span>)</bdi>:</strong> رقم الـ <span class="en-term">Ct (Cycle Threshold)</span> المنخفض <strong>(&lt; 25)</strong> يعني حملاً فيروسياً كثيفاً وشديد العدوى، بينما الرقم المرتفع <strong>(&gt; 35)</strong> يعني حملاً ضئيلاً أو بقايا جينية ميتة.<br>
+                • <strong>فخ السلبية الخادعة <bdi dir="ltr" class="paren-unit">(<span class="en-term">20–30% False-Negative RT-PCR</span>)</bdi>:</strong> سحب المسحة مبكراً جداً أو متأخراً بعد هبوط الفيروس للرئة أو مسح مقدمة الأنف يعطي نتيجة سلبية كاذبة. <strong>الصورة الإكلينيكية وبصمة الـ GGO في الأشعة تجبّ أي مسحة سلبية!</strong></p>
               </div>
               <div class="calc-card" style="border-top:4px solid var(--danger);">
                 <div class="calc-title" style="color:var(--danger);">🔬 2. صبغة جرام السريعة لرصد العدوى البكتيرية الفوقية (Secondary Superinfection)</div>
-                <p style="font-size:0.85rem;">• لا تنتظر مزرعة البلغم (48–72 ساعة) في مريض ينهار (<span class="en-term">Clinical Deterioration / Secondary Sepsis</span>)! اطلب <span class="en-term">Rapid Sputum Gram Stain</span> (تظهر في 10 دقائق):<br>
+                <p style="font-size:0.85rem;">• لا تنتظر مزرعة البلغم (48–72 ساعة) في مريض ينهار <bdi dir="ltr">(&#8288;<span class="en-term">Clinical Deterioration / Secondary Sepsis</span>&#8288;)</bdi>! اطلب <span class="en-term">Rapid Sputum Gram Stain</span> (تظهر في 10 دقائق):<br>
                 • <strong>شرط قبول العينة:</strong> <span class="en-term">&gt; 25 Neutrophils / LPF</span> و <span class="en-term">&lt; 10 Squamous Epithelial Cells</span>.<br>
                 • <strong>الأنماط البكتيرية الفوقية:</strong> <span class="en-term">Gram+ diplococci (S. pneumoniae)</span>، <span class="en-term">Gram- coccobacilli (H. influenzae)</span>، و <strong><span class="en-term">Gram+ clusters (Staph. aureus — الأشرس بعد الإنفلونزا والكوفيد!)</span></strong>.</p>
               </div>
@@ -1396,7 +1400,7 @@ details.pack-disc .pack-cap a{color:#1d4ed8;text-decoration:underline;text-under
                   <tr>
                     <td><strong>RT-PCR (Ct Value)</strong></td>
                     <td><strong><span class="en-term">Ct = 18 (&lt; 25)</span></strong></td>
-                    <td>حمل فيروسي غزير ونشط في قمة التكاثر (<span class="en-term">Peak Viral Load</span>).</td>
+                    <td>حمل فيروسي غزير ونشط في قمة التكاثر <bdi dir="ltr" class="paren-unit">(<span class="en-term">Peak Viral Load</span>)</bdi>.</td>
                     <td>عزل صارم، وبدء مضاد الفيروسات الفموي فوراً إذا كان في أول 5 أيام.</td>
                   </tr>
                   <tr>
@@ -1430,8 +1434,8 @@ details.pack-disc .pack-cap a{color:#1d4ed8;text-decoration:underline;text-under
             <div class="callout callout-danger">
               <div class="callout-title">☠️ التشريح الطبي والقانوني لجريمة «حقنة البرد السحرية / حقنة هتلر 3×1» (Ceftriaxone + Dexamethasone + Diclofenac)</div>
               <p>1) <strong>كارثة الكورتيزون المبكر (<span class="generic-pill">Dexamethasone</span>):</strong> يشل الخلايا التائية والإنترفيرون الطبيعي في أول أيام الفيروس فيتضاعف تكاثر الفيروس وينتشر لأعماق الرئة.<br>
-              2) <strong>كارثة الفشل الكلوي الحاد (<span class="generic-pill">Diclofenac / NSAIDs</span>):</strong> في مريض محموم يعاني من جفاف نسبي (<span class="en-term">Inapparent Dehydration</span>)، يغلق الفولتارين الشريان الوارد للكلية (<span class="en-term">Afferent Arteriolar Vasoconstriction</span>) مفجراً فشلاً كلوياً حاداً (<span class="en-term">Pre-Renal / Ischemic Acute Kidney Injury - AKI</span>) عبر تثبيط <span class="en-term">Renal Vasodilatory Prostaglandins (PGE2/PGI2)</span>.<br>
-              3) <strong>كارثة المقاومة والصدمة التحسسية (<span class="generic-pill">Single-Dose Ceftriaxone</span>):</strong> جرعة يتيمة لا تقتل بكتيريا بل تخلق سلالات مقاومة (<span class="en-term">AMR</span>)، وقد تفجر صدمة تحسسية قاتلة (<span class="en-term">Fatal Anaphylactic Shock</span>) في الصيدلية!</p>
+              2) <strong>كارثة الفشل الكلوي الحاد (<span class="generic-pill">Diclofenac / NSAIDs</span>):</strong> في مريض محموم يعاني من جفاف نسبي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Inapparent Dehydration</span>)</bdi>. يغلق الفولتارين الشريان الوارد للكلية <bdi dir="ltr">(&#8288;<span class="en-term">Afferent Arteriolar Vasoconstriction</span>&#8288;)</bdi> مفجراً فشلاً كلوياً حاداً <bdi dir="ltr">(&#8288;<span class="en-term">Pre-Renal / Ischemic Acute Kidney Injury - AKI</span>&#8288;)</bdi> عبر تثبيط <span class="en-term">Renal Vasodilatory Prostaglandins (PGE2/PGI2)</span>.<br>
+              3) <strong>كارثة المقاومة والصدمة التحسسية (<span class="generic-pill">Single-Dose Ceftriaxone</span>):</strong> جرعة يتيمة لا تقتل بكتيريا بل تخلق سلالات مقاومة <bdi dir="ltr" class="paren-unit">(<span class="en-term">AMR</span>)</bdi>. وقد تفجر صدمة تحسسية قاتلة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Fatal Anaphylactic Shock</span>)</bdi> في الصيدلية!</p>
             </div>
 
             <div class="callout callout-success">
@@ -1499,7 +1503,7 @@ details.pack-disc .pack-cap a{color:#1d4ed8;text-decoration:underline;text-under
                 <div class="calc-title" style="color:var(--danger);">⚖️ 2. الخط الفاصل للكورتيزون وحماية المعدة والسكر (RECOVERY Protocol)</div>
                 <p style="font-size:0.85rem;">• <strong>المرحلة الفيروسية (أول 5–7 أيام و <span class="en-term">SpO2 &ge; 95%</span>):</strong> <strong>يُحظر الكورتيزون تماماً!</strong> لأنه يثبط الـ T-cells ويضاعف تكاثر الفيروس 100 مرة.<br>
                 • <strong>المرحلة الالتهابية المناعية (بعد اليوم 7 مع هبوط <span class="en-term">SpO2 &lt; 94%</span> وظهور <span class="en-term">GGO</span>):</strong> الكورتيزون هنا منقذ للحياة: <span class="trade-pill">Epidron / Dexamethasone 6mg</span> حقنة وريدية/عضلية يومياً لمدة 5–10 أيام (أو <span class="trade-pill">Solu-Medrol 40–80mg IV q12h</span>).<br>
-                • <strong>درع الحماية التبعي الإلزامي:</strong> أضف دائماً <span class="trade-pill">Controloc 40mg IV/PO</span> يومياً + قياس سكر الدم كل 6 ساعات مع تغطية الإنسولين لمنع قرحة النزف المعدي (<span class="en-term">Stress-Induced GI Hemorrhage</span>) والـ <span class="en-term">Steroid-Induced Hyperglycemia / DKA</span>!</p>
+                • <strong>درع الحماية التبعي الإلزامي:</strong> أضف دائماً <span class="trade-pill">Controloc 40mg IV/PO</span> يومياً + قياس سكر الدم كل 6 ساعات مع تغطية الإنسولين لمنع قرحة النزف المعدي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Stress-Induced GI Hemorrhage</span>)</bdi> والـ <span class="en-term">Steroid-Induced Hyperglycemia / DKA</span>!</p>
               </div>
             </div>
 
@@ -1545,8 +1549,8 @@ details.pack-disc .pack-cap a{color:#1d4ed8;text-decoration:underline;text-under
           <div class="accordion-body">
             <div class="callout callout-danger">
               <div class="callout-title">🩸 فخ الجرعة العلاجية العشوائية ورادار النزيف الثلاثي (Therapeutic Overdose Trap &amp; Bleeding Radar)</div>
-              <p>1) <strong>الجرعة الوقائية مقابل العلاجية:</strong> لا تعطِ جرعة علاجية كاملة (<span class="trade-pill">Clexane 80mg SC q12h</span>) لمجرد ارتفاع رقم الـ D-dimer دون جلطة مشخصة بالدوبلكس (<span class="en-term">Confirmed Venous Duplex DVT</span>) أو الأشعة بالصبغة (<span class="en-term">Confirmed CTPA Pulmonary Embolism</span>)! التزم بالجرعة الوقائية (<span class="en-term">40 mg SC OD</span>) لحماية المريض من نزيف المخ والمعدة.<br>
-              2) <strong>رادار النزيف الثلاثي قبل أي وصفة سيولة:</strong> اسأل وافحص عن: دم بالبول (<span class="en-term">Hematuria</span>)، براز أسود مدمم (<span class="en-term">Melena</span>)، أو كدمات تحت الجلد (<span class="en-term">Ecchymosis</span>).</p>
+              <p>1) <strong>الجرعة الوقائية مقابل العلاجية:</strong> لا تعطِ جرعة علاجية كاملة (<span class="trade-pill">Clexane 80mg SC q12h</span>) لمجرد ارتفاع رقم الـ D-dimer دون جلطة مشخصة بالدوبلكس <bdi dir="ltr" class="paren-unit">(<span class="en-term">Confirmed Venous Duplex DVT</span>)</bdi> أو الأشعة بالصبغة <bdi dir="ltr">(&#8288;<span class="en-term">Confirmed CTPA Pulmonary Embolism</span>&#8288;)</bdi>! التزم بالجرعة الوقائية <bdi dir="ltr" class="paren-unit">(<span class="en-term">40 mg SC OD</span>)</bdi> لحماية المريض من نزيف المخ والمعدة.<br>
+              2) <strong>رادار النزيف الثلاثي قبل أي وصفة سيولة:</strong> اسأل وافحص عن: دم بالبول <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hematuria</span>)</bdi>، براز أسود مدمم <bdi dir="ltr" class="paren-unit">(<span class="en-term">Melena</span>)</bdi>، أو كدمات تحت الجلد <bdi dir="ltr" class="paren-unit">(<span class="en-term">Ecchymosis</span>)</bdi>.</p>
             </div>
 
             <div class="table-responsive">
@@ -1591,7 +1595,7 @@ details.pack-disc .pack-cap a{color:#1d4ed8;text-decoration:underline;text-under
           <div class="accordion-body">
             <div class="callout callout-warning">
               <div class="callout-title">💧 قاعدة الرعاية المركزة الذهبية في الـ ARDS: «أبقِ الرئتين جافتين» (Keep the Lungs Dry — Fluid Restriction Rule)</div>
-              <p>في مريض الـ <span class="en-term">COVID-19 ARDS</span>، الشعيرات الدموية الرئوية متهتكة وعالية النفاذية (<span class="en-term">Alveolar-Capillary Membrane Permeability &amp; Non-Cardiogenic Pulmonary Edema</span>)؛ فتح المحاليل الوريدية بجرعات كبيرة يغرق الحويصلات المتبقية ويدمر الأكسجة فوراً! حافظ على توازن سوائل محايد أو جاف، ولا تعطِ بولس محاليل إلا في وجود <span class="en-term">Septic Shock (SBP &lt; 90 / MAP &lt; 65)</span>.</p>
+              <p>في مريض الـ <span class="en-term">COVID-19 ARDS</span>، الشعيرات الدموية الرئوية متهتكة وعالية النفاذية <bdi dir="ltr">(&#8288;<span class="en-term">Alveolar-Capillary Membrane Permeability &amp; Non-Cardiogenic Pulmonary Edema</span>&#8288;)</bdi>؛ فتح المحاليل الوريدية بجرعات كبيرة يغرق الحويصلات المتبقية ويدمر الأكسجة فوراً! حافظ على توازن سوائل محايد أو جاف، ولا تعطِ بولس محاليل إلا في وجود <span class="en-term">Septic Shock (SBP &lt; 90 / MAP &lt; 65)</span>.</p>
             </div>
 
             <div class="table-responsive">
@@ -1609,13 +1613,13 @@ details.pack-disc .pack-cap a{color:#1d4ed8;text-decoration:underline;text-under
                     <td><strong>1. مستقر فسيولوجياً</strong></td>
                     <td><span class="en-term">SpO2 &ge; 95% RA</span>، <span class="en-term">RR &lt; 20 bpm</span>، <span class="en-term">GCS 15/15</span>.</td>
                     <td><span class="en-term">Mild Viral Bronchitis / Mild COVID-19</span></td>
-                    <td><strong>عزل منزلي منضبط (<span class="en-term">Home Isolation</span>)</strong> مع مراقبة الأكسجين والنبض مرتين يومياً.</td>
+                    <td><strong>عزل منزلي منضبط <bdi dir="ltr" class="paren-unit">(<span class="en-term">Home Isolation</span>)</bdi></strong> مع مراقبة الأكسجين والنبض مرتين يومياً.</td>
                   </tr>
                   <tr>
                     <td><strong>2. قصور تنفسي مبكر</strong></td>
                     <td><span class="en-term">SpO2 = 92%–94% RA</span>، <span class="en-term">RR = 22–30 bpm</span>، أو <span class="en-term">HRCT GGO &gt; 25–50%</span>.</td>
                     <td><span class="en-term">Moderate COVID-19 Pneumonia</span></td>
-                    <td><strong>حجز فوري بالقسم الداخلي (<span class="en-term">Ward Admission</span>)</strong> لبدء الأكسجين، <span class="trade-pill">Dexamethasone 6mg</span>، و <span class="trade-pill">Clexane 40mg</span>.</td>
+                    <td><strong>حجز فوري بالقسم الداخلي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Ward Admission</span>)</bdi></strong> لبدء الأكسجين، <span class="trade-pill">Dexamethasone 6mg</span>، و <span class="trade-pill">Clexane 40mg</span>.</td>
                   </tr>
                   <tr>
                     <td><strong>3. عاصفة السيتوكينات</strong></td>
@@ -1633,7 +1637,7 @@ details.pack-disc .pack-cap a{color:#1d4ed8;text-decoration:underline;text-under
                     <td><strong>5. الانهيار الهيموديناميكي</strong></td>
                     <td><strong><span class="en-term">SBP &lt; 90 or MAP &lt; 65 mmHg</span></strong> ثابت بعد 1 لتر محلول ملحي + <span class="en-term">CRT &gt; 3 sec &amp; Oliguria</span>.</td>
                     <td><strong><span class="en-term">Septic Shock</span></strong></td>
-                    <td><strong>نقل طارئ للـ ICU</strong> لتركيب خط مركزي (<span class="en-term">CVP</span>) وبدء قابضات الأوعية (<span class="generic-pill">Norepinephrine</span>).</td>
+                    <td><strong>نقل طارئ للـ ICU</strong> لتركيب خط مركزي <bdi dir="ltr" class="paren-unit">(<span class="en-term">CVP</span>)</bdi> وبدء قابضات الأوعية (<span class="generic-pill">Norepinephrine</span>).</td>
                   </tr>
                 </tbody>
               </table>
@@ -1657,13 +1661,13 @@ details.pack-disc .pack-cap a{color:#1d4ed8;text-decoration:underline;text-under
               <p>1) <strong>الاستقرار الهيموديناميكي والتنفسي بالوقت والدقيقة:</strong> <span class="en-term">Temp, BP, HR (&lt;100), RR (&lt;20 bpm)</span>.<br>
               2) <strong>نفي نقص الأكسجين الصامت موضوعياً:</strong> <span class="en-term">SpO2 &ge; 95% on Room Air, No Central Cyanosis</span>.<br>
               3) <strong>فحص الصدر عارياً وتفعيل مناورة الكحة:</strong> <span class="en-term">No accessory muscle use, Bilateral equal air entry, Transient Rhonchi cleared by cough, No fine basal crackles, No Stridor</span>.<br>
-              4) <strong>توثيق جرعة السيولة الوقائية وإغلاق الـ <span class="en-term">Z-Line</span>:</strong> تحديد الجرعة الوقائية كتابةً حسب الـ GFR وحظر رفعها لجرعة علاجية دون مراجعة الطبيب، مع إغلاق الأسطر الفارغة بشرطة <span class="en-term">Z-Line Medico-Legal Closure</span> لمنع التزوير اللاحق (<span class="en-term">Post-Discharge Chart Tampering</span>).</p>
+              4) <strong>توثيق جرعة السيولة الوقائية وإغلاق الـ <span class="en-term">Z-Line</span>:</strong> تحديد الجرعة الوقائية كتابةً حسب الـ GFR وحظر رفعها لجرعة علاجية دون مراجعة الطبيب. مع إغلاق الأسطر الفارغة بشرطة <span class="en-term">Z-Line Medico-Legal Closure</span> لمنع التزوير اللاحق <bdi dir="ltr">(&#8288;<span class="en-term">Post-Discharge Chart Tampering</span>&#8288;)</bdi>.</p>
             </div>
 
             <div class="grid-2" style="margin-top:0.85rem;">
               <div class="callout callout-danger" style="margin:0;">
                 <div class="callout-title">🚫 فخ مستنقع الروشتة الطويلة وخرافة الفيتامينات (Polypharmacy &amp; Vitamin Oxalate Stones)</div>
-                <p>أثبتت دراسات الـ <span class="en-term">NIH</span> أن تكديس الزنك وفيتامين C بجرعات عالية لا يقصر عمر الفيروس؛ بل الإفراط في الزنك يفجر التهاباً معدياً وغثياناً، والجرعات العالية من فيتامين C (&gt; 2000 مجم/يوم) تترسب في الكلى وتفجر <strong>حصوات أكسالات الكالسيوم (<span class="en-term">Hyperoxaluria &amp; Calcium Oxalate Stones</span>)</strong>! التزم بـ <span class="en-term">Minimalist Prescribing</span> والغذاء الطبيعي.</p>
+                <p>أثبتت دراسات الـ <span class="en-term">NIH</span> أن تكديس الزنك وفيتامين C بجرعات عالية لا يقصر عمر الفيروس. بل الإفراط في الزنك يفجر التهاباً معدياً وغثياناً، والجرعات العالية من فيتامين C (&gt; 2000 مجم/يوم) تترسب في الكلى وتفجر <strong>حصوات أكسالات الكالسيوم <bdi dir="ltr">(&#8288;<span class="en-term">Hyperoxaluria &amp; Calcium Oxalate Stones</span>&#8288;)</bdi></strong>! التزم بـ <span class="en-term">Minimalist Prescribing</span> والغذاء الطبيعي.</p>
               </div>
               <div class="callout callout-danger" style="margin:0;">
                 <div class="callout-title">🚫 فخ تبديل دواء السيولة الوقائي إلى جرعة علاجية قاتلة بالخارج</div>
@@ -1681,8 +1685,8 @@ details.pack-disc .pack-cap a{color:#1d4ed8;text-decoration:underline;text-under
     <section id="tab-meds" class="tab-panel">
       <div class="hero-banner">
         <div class="hero-text">
-          <h2>🇪🇬 صيدلية السوق المصري — البطاقات السريرية العميقة (<span class="en-term">18 Deep 10-Axis Clinical Drug Cards</span>)</h2>
-          <p>كل دواء من الأدوية الـ 18 مبني بالكامل على <strong>10 محاور سريرية عميقة</strong>: التصنيف الدوائي، آلية العمل (<span class="en-term">MOA</span>)، الطيف الميكروبي/الهدف، الحركية والنفاذية الرئوية والكلوية (<span class="en-term">PK &amp; Bronchopulmonary Penetration</span>)، الجرعات والأشكال الصيدلية بالإنجليزية (<span class="en-term">LTR</span>)، الأعراض الجانبية، الموانع، التداخلات الدوائية، المتابعة، ولؤلؤة الطبيب العام (<span class="en-term">GP Pearl</span>).</p>
+          <h2>🇪🇬 صيدلية السوق المصري — البطاقات السريرية العميقة <bdi dir="ltr">(&#8288;<span class="en-term">18 Deep 10-Axis Clinical Drug Cards</span>&#8288;)</bdi></h2>
+          <p>كل دواء من الأدوية الـ 18 مبني بالكامل على <strong>10 محاور سريرية عميقة</strong>: التصنيف الدوائي، آلية العمل <bdi dir="ltr" class="paren-unit">(<span class="en-term">MOA</span>)</bdi>، الطيف الميكروبي/الهدف، الحركية والنفاذية الرئوية والكلوية <bdi dir="ltr">(&#8288;<span class="en-term">PK &amp; Bronchopulmonary Penetration</span>&#8288;)</bdi>. الجرعات والأشكال الصيدلية بالإنجليزية <bdi dir="ltr" class="paren-unit">(<span class="en-term">LTR</span>)</bdi>، الأعراض الجانبية، الموانع، التداخلات الدوائية، المتابعة، ولؤلؤة الطبيب العام <bdi dir="ltr" class="paren-unit">(<span class="en-term">GP Pearl</span>)</bdi>.</p>
         </div>
         <div class="stat-pills">
           <div class="stat-pill"><span class="num">18</span><span class="lbl">بطاقة عميقة</span></div>
@@ -1716,7 +1720,7 @@ details.pack-disc .pack-cap a{color:#1d4ed8;text-decoration:underline;text-under
     <section id="tab-stepwise" class="tab-panel">
       <div class="hero-banner">
         <div class="hero-text">
-          <h2>🧭 الـ Stepwise Clinical Approach: خوارزميات القرار التدريجي للطبيب العام (<span class="en-term">ASSESS → START → ADD-ON → SWITCH → STOP → REFER</span>)</h2>
+          <h2>🧭 الـ Stepwise Clinical Approach: خوارزميات القرار التدريجي للطبيب العام <bdi dir="ltr">(&#8288;<span class="en-term">ASSESS → START → ADD-ON → SWITCH → STOP → REFER</span>&#8288;)</bdi></h2>
           <p>خريطة قرار عملية خطوة بخطوة تغطي جميع سيناريوهات الالتهاب الشعبي الحاد وكوفيد-19 والمحاكيات القاتلة ومسارات الـ ICU.</p>
         </div>
       </div>
@@ -1725,7 +1729,7 @@ details.pack-disc .pack-cap a{color:#1d4ed8;text-decoration:underline;text-under
         <div class="card">
           <div class="card-header">
             <div>
-              <div class="card-title">1. خوارزمية النزلة الشعبية الحادة (<span class="en-term">Pure Acute Bronchitis</span>)</div>
+              <div class="card-title">1. خوارزمية النزلة الشعبية الحادة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Pure Acute Bronchitis</span>)</bdi></div>
               <span class="card-subtitle">Antibiotic Stewardship &amp; Symptomatic Control</span>
             </div>
             <span class="tag tag-success">Primary Care</span>
@@ -1739,7 +1743,7 @@ details.pack-disc .pack-cap a{color:#1d4ed8;text-decoration:underline;text-under
         <div class="card">
           <div class="card-header">
             <div>
-              <div class="card-title">2. خوارزمية كوفيد-19 حسب المرحلة الزمنية (<span class="en-term">Viremic vs Hyperinflammatory</span>)</div>
+              <div class="card-title">2. خوارزمية كوفيد-19 حسب المرحلة الزمنية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Viremic vs Hyperinflammatory</span>)</bdi></div>
               <span class="card-subtitle">Days 1–5 Antivirals vs. &gt;Day 7 Steroids (RECOVERY)</span>
             </div>
             <span class="tag tag-blue">Time-Critical</span>
@@ -1753,12 +1757,12 @@ details.pack-disc .pack-cap a{color:#1d4ed8;text-decoration:underline;text-under
         <div class="card">
           <div class="card-header">
             <div>
-              <div class="card-title">3. خوارزمية السيولة والـ GFR والكبد (<span class="en-term">Anticoagulation Stewardship</span>)</div>
+              <div class="card-title">3. خوارزمية السيولة والـ GFR والكبد <bdi dir="ltr" class="paren-unit">(<span class="en-term">Anticoagulation Stewardship</span>)</bdi></div>
               <span class="card-subtitle">Age-Adjusted D-dimer &amp; Hepato-Renal Safety</span>
             </div>
             <span class="tag tag-danger">Bleeding Shield</span>
           </div>
-          <p style="font-size:0.88rem; margin-bottom:8px;"><span class="act-badge act-assess">INVESTIGATE</span> احسب <span class="math-pill">Age × 0.01 µg/mL</span> فوق 50 سنة، وافحص رادار النزيف الثلاثي (<span class="en-term">Hematuria / Melena / Ecchymosis</span>) والـ <span class="en-term">GFR</span>.</p>
+          <p style="font-size:0.88rem; margin-bottom:8px;"><span class="act-badge act-assess">INVESTIGATE</span> احسب <span class="math-pill">Age × 0.01 µg/mL</span> فوق 50 سنة، وافحص رادار النزيف الثلاثي <bdi dir="ltr">(&#8288;<span class="en-term">Hematuria / Melena / Ecchymosis</span>&#8288;)</bdi> والـ <span class="en-term">GFR</span>.</p>
           <p style="font-size:0.88rem; margin-bottom:8px;"><span class="act-badge act-start">START (GFR ≥30)</span> <span class="trade-pill">Clexane 40mg SC OD</span> أو <span class="trade-pill">Xarelto 10mg PO OD</span> (وقائي فقط ما لم تثبت جلطة بالدوبلكس/<span class="en-term">CTPA</span>).</p>
           <p style="font-size:0.88rem; margin-bottom:8px;"><span class="act-badge act-switch">SWITCH (GFR 15–29)</span> اخفض الكليكسان للنصف: <span class="trade-pill">Clexane 20mg SC OD</span>.</p>
           <p style="font-size:0.88rem;"><span class="act-badge act-stop">STOP / SWITCH (GFR &lt;15 or Child B/C)</span> حظر <span class="trade-pill">Clexane</span> و<span class="trade-pill">Xarelto</span> تحت <span class="math-pill">GFR 15</span> ⬅ حوّل فوراً إلى <span class="trade-pill">Cal-Heparin (UFH) 5000 IU SC q12h</span>؛ وحظر <span class="trade-pill">Xarelto</span> في تليف الكبد <span class="en-term">Child-Pugh B/C</span>.</p>
@@ -1767,7 +1771,7 @@ details.pack-disc .pack-cap a{color:#1d4ed8;text-decoration:underline;text-under
         <div class="card">
           <div class="card-header">
             <div>
-              <div class="card-title">4. خوارزمية الإحالة الطارئة للـ ICU والمحاكيات القاتلة (<span class="en-term">Emergency &amp; ICU Escalation</span>)</div>
+              <div class="card-title">4. خوارزمية الإحالة الطارئة للـ ICU والمحاكيات القاتلة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Emergency &amp; ICU Escalation</span>)</bdi></div>
               <span class="card-subtitle">Cytokine Storm • ARDS • Septic Shock • Mimics</span>
             </div>
             <span class="tag tag-danger">REFER / ICU</span>
@@ -1775,7 +1779,7 @@ details.pack-disc .pack-cap a{color:#1d4ed8;text-decoration:underline;text-under
           <p style="font-size:0.88rem; margin-bottom:8px;"><span class="act-badge act-stop">REFER (Cytokine Storm)</span> <span class="math-pill">CRP &gt;100 + Ferritin &gt;1000</span> ⬅ نقل للـ <span class="en-term">ICU</span> + <span class="trade-pill">Actemra (Tocilizumab 8 mg/kg IV)</span> بعد استبعاد الـ <span class="en-term">Sepsis</span>.</p>
           <p style="font-size:0.88rem; margin-bottom:8px;"><span class="act-badge act-stop">REFER (Severe ARDS)</span> <span class="math-pill">SpO2 &lt;90% / PaO2:FiO2 &lt;300</span> ⬅ <span class="en-term">HFNC / CPAP / Prone</span> + قاعدة <strong>Keep the Lungs Dry</strong>.</p>
           <p style="font-size:0.88rem; margin-bottom:8px;"><span class="act-badge act-stop">REFER (Septic Shock)</span> <span class="math-pill">SBP &lt;90 / MAP &lt;65</span> ثابت بعد 1L محلول ⬅ <span class="en-term">CVP</span> + <span class="trade-pill">Levophed (Norepinephrine)</span> + مضاد وريدي خلال ساعة.</p>
-          <p style="font-size:0.88rem;"><span class="act-badge act-assess">MONITOR MIMICS</span> <span class="en-term">ECG</span> قبل أي مسكن لألم الصدر (<span class="en-term">Myocarditis</span>)؛ <span class="en-term">Venturi 88–92%</span> في <span class="en-term">AECOPD</span>؛ <span class="trade-pill">Claripro/Tavanic</span> في <span class="en-term">Atypical PNA</span>.</p>
+          <p style="font-size:0.88rem;"><span class="act-badge act-assess">MONITOR MIMICS</span> <span class="en-term">ECG</span> قبل أي مسكن لألم الصدر <bdi dir="ltr" class="paren-unit">(<span class="en-term">Myocarditis</span>)</bdi>؛ <span class="en-term">Venturi 88–92%</span> في <span class="en-term">AECOPD</span>؛ <span class="trade-pill">Claripro/Tavanic</span> في <span class="en-term">Atypical PNA</span>.</p>
         </div>
       </div>
     </section>
@@ -1786,7 +1790,7 @@ details.pack-disc .pack-cap a{color:#1d4ed8;text-decoration:underline;text-under
     <section id="tab-rx" class="tab-panel">
       <div class="hero-banner">
         <div class="hero-text">
-          <h2>📋 الروشتات التطبيقية ومسارات الرعاية المركزة (<span class="en-term">10 Educational GP Prescriptions &amp; ICU Pathways</span>)</h2>
+          <h2>📋 الروشتات التطبيقية ومسارات الرعاية المركزة <bdi dir="ltr">(&#8288;<span class="en-term">10 Educational GP Prescriptions &amp; ICU Pathways</span>&#8288;)</bdi></h2>
           <p>نماذج تعليمية تطبيقية منضبطة بالجرعة والطريقة والتكرار والمدة وتعليمات الأمان والمتابعة (تُكيّف كل وصفة إكلينيكياً حسب حالة كل مريض ووظائف كلاه وكبده).</p>
         </div>
       </div>
@@ -1807,7 +1811,7 @@ details.pack-disc .pack-cap a{color:#1d4ed8;text-decoration:underline;text-under
     <section id="tab-engines" class="tab-panel">
       <div class="hero-banner">
         <div class="hero-text">
-          <h2>🧮 حاسبات القرار الإكلينيكي للالتهاب الشعبي وكوفيد-19 (<span class="en-term">5 Validated Interactive Clinical Engines</span>)</h2>
+          <h2>🧮 حاسبات القرار الإكلينيكي للالتهاب الشعبي وكوفيد-19 <bdi dir="ltr">(&#8288;<span class="en-term">5 Validated Interactive Clinical Engines</span>&#8288;)</bdi></h2>
           <p>جميع الحاسبات الخمس الأصلية مع التحقق الفوري من المدخلات وتنبيهات السلامة الكلوية والكبدية والـ ICU.</p>
         </div>
       </div>
@@ -1954,7 +1958,7 @@ details.pack-disc .pack-cap a{color:#1d4ed8;text-decoration:underline;text-under
 
       <!-- DEFENSIVE CHARTING STUDIO -->
       <div class="calc-card" style="margin-bottom:20px; border:2px solid var(--primary);">
-        <div class="calc-title">⚖️ مولد التوثيق الطبي القانوني الدفاعي وإغلاق Z-Line (<span class="en-term">Defensive Charting Studio</span>)</div>
+        <div class="calc-title">⚖️ مولد التوثيق الطبي القانوني الدفاعي وإغلاق Z-Line <bdi dir="ltr" class="paren-unit">(<span class="en-term">Defensive Charting Studio</span>)</bdi></div>
         <div class="grid-3" style="gap:10px; margin:12px 0;">
           <div class="form-group">
             <label class="form-label" for="ml-mode">نوع الوثيقة القانونية:</label>
@@ -2004,7 +2008,7 @@ details.pack-disc .pack-cap a{color:#1d4ed8;text-decoration:underline;text-under
         <div id="preExamChecklistContainer"></div>
       </div>
 
-      <h3 style="margin:14px 0 10px; color:var(--danger);">🚫 الفخاخ الإكلينيكية العشرة ولآلئ المشرف (<span class="en-term">Top 10 Clinical Traps</span>)</h3>
+      <h3 style="margin:14px 0 10px; color:var(--danger);">🚫 الفخاخ الإكلينيكية العشرة ولآلئ المشرف <bdi dir="ltr" class="paren-unit">(<span class="en-term">Top 10 Clinical Traps</span>)</bdi></h3>
       <div class="grid-2" id="pearls-grid"></div>
     </section>
 
@@ -2014,7 +2018,7 @@ details.pack-disc .pack-cap a{color:#1d4ed8;text-decoration:underline;text-under
     <section id="tab-cases" class="tab-panel">
       <div class="hero-banner">
         <div class="hero-text">
-          <h2>🩺 محاكي حالات النوبتجية والعيادة (<span class="en-term">12 Egyptian GP/ER Shift Simulator Vignettes</span>)</h2>
+          <h2>🩺 محاكي حالات النوبتجية والعيادة <bdi dir="ltr">(&#8288;<span class="en-term">12 Egyptian GP/ER Shift Simulator Vignettes</span>&#8288;)</bdi></h2>
           <p>12 سيناريو سريري واقعي محفوظ بالكامل من الملف الأصلي لاختبار اتخاذ القرار العملي الفوري.</p>
         </div>
         <div class="stat-pills">
@@ -2031,7 +2035,7 @@ details.pack-disc .pack-cap a{color:#1d4ed8;text-decoration:underline;text-under
     <section id="tab-quiz" class="tab-panel">
       <div class="hero-banner">
         <div class="hero-text">
-          <h2>⚖️ بنك الأسئلة الإكلينيكي المتقدم (<span class="en-term">24 Medical English SBA Questions — Learning &amp; Exam Modes</span>)</h2>
+          <h2>⚖️ بنك الأسئلة الإكلينيكي المتقدم <bdi dir="ltr">(&#8288;<span class="en-term">24 Medical English SBA Questions — Learning &amp; Exam Modes</span>&#8288;)</bdi></h2>
           <p>24 سؤال <span class="en-term">Single Best Answer</span> بالإنجليزية الطبية الصرفة مع 4 خيارات متقاربة الطول ومنطقية وموزعة بالتساوي على <span class="math-pill">A–D</span>، ومصنفة إلى 3 مستويات صعوبة مع تحليلات أداء ومراجعة الأخطاء.</p>
         </div>
         <div class="stat-pills">
@@ -2044,14 +2048,14 @@ details.pack-disc .pack-cap a{color:#1d4ed8;text-decoration:underline;text-under
       <div class="card" style="margin-bottom:16px;">
         <div class="grid-3" style="gap:10px; align-items:end;">
           <div class="form-group" style="margin-bottom:0;">
-            <label>وضع الاختبار (<span class="en-term">Assessment Mode</span>):</label>
+            <label>وضع الاختبار <bdi dir="ltr" class="paren-unit">(<span class="en-term">Assessment Mode</span>)</bdi>:</label>
             <select id="sbaModeSelect" class="form-control" onchange="restartSbaQuiz()">
               <option value="learning" selected>📘 Learning Mode (تصحيح وتعليل فوري بعد كل سؤال)</option>
               <option value="exam">⏱️ Exam Mode (تصحيح وتقييم شامل في نهاية الاختبار)</option>
             </select>
           </div>
           <div class="form-group" style="margin-bottom:0;">
-            <label>مستوى الصعوبة (<span class="en-term">Difficulty Level</span>):</label>
+            <label>مستوى الصعوبة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Difficulty Level</span>)</bdi>:</label>
             <select id="sbaLevelFilter" class="form-control" onchange="restartSbaQuiz()">
               <option value="all" selected>جميع المستويات (24 سؤالاً)</option>
               <option value="1">Level 1 — Essential GP Knowledge (8)</option>
@@ -2086,7 +2090,7 @@ details.pack-disc .pack-cap a{color:#1d4ed8;text-decoration:underline;text-under
     <section id="tab-notes" class="tab-panel">
       <div class="hero-banner">
         <div class="hero-text">
-          <h2>🔖 المحفظة الإكلينيكية، التظليلات المجمعة، والمفكرة الشخصية (<span class="en-term">Clinical Hub &amp; Print Studio</span>)</h2>
+          <h2>🔖 المحفظة الإكلينيكية، التظليلات المجمعة، والمفكرة الشخصية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Clinical Hub &amp; Print Studio</span>)</bdi></h2>
           <p>مراجعة جميع الجمل المظللة بالألوان الخمسة، المحطات والأدوية المحفوظة، مفكرة النوبتجية، وتصدير ملف HTML محدّث أو الطباعة كـ PDF.</p>
         </div>
         <div class="no-print" style="display:flex; gap:7px; flex-wrap:wrap;">
@@ -2098,7 +2102,7 @@ details.pack-disc .pack-cap a{color:#1d4ed8;text-decoration:underline;text-under
 
       <div class="card" style="margin-bottom:16px; border:2px solid var(--primary);">
         <div class="card-header">
-          <div class="card-title">🖍️ الجمل المظللة بالألوان الخمسة (<span class="en-term">Aggregated Highlights Hub</span>)</div>
+          <div class="card-title">🖍️ الجمل المظللة بالألوان الخمسة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Aggregated Highlights Hub</span>)</bdi></div>
           <div class="filter-bar" style="margin-bottom:0;" id="hlHubFilters">
             <button type="button" class="filter-pill active" onclick="setHlHubFilter('all', this)">الكل</button>
             <button type="button" class="filter-pill" onclick="setHlHubFilter('yellow', this)">🟨 أصفر</button>
@@ -2136,7 +2140,7 @@ details.pack-disc .pack-cap a{color:#1d4ed8;text-decoration:underline;text-under
     <section id="tab-flashcards" class="tab-panel">
       <div class="hero-banner">
         <div class="hero-text">
-          <h2>🧠 COMPREHENSIVE GP FLASHCARDS — ACTIVE RECALL &amp; CLINICAL REVISION (<span class="en-term">72 Source-Bound Atomic Cards</span>)</h2>
+          <h2>🧠 COMPREHENSIVE GP FLASHCARDS — ACTIVE RECALL &amp; CLINICAL REVISION <bdi dir="ltr" class="paren-unit">(<span class="en-term">72 Source-Bound Atomic Cards</span>)</bdi></h2>
           <p>72 بطاقة استدعاء نشط مرتبطة حصراً بالمحتوى العلمي للملف الأصلي (بدون إضافات خارجية أو أسماء مرضى خياليين)، مع سطر <strong>🎯 الهدف التعليمي</strong> لكل بطاقة، فلترة بـ 6 محاور و3 مستويات صعوبة، وتتبع الإتقان ومراجعة البطاقات الصعبة.</p>
         </div>
         <div class="stat-pills">
@@ -2192,7 +2196,7 @@ details.pack-disc .pack-cap a{color:#1d4ed8;text-decoration:underline;text-under
 
           <div class="flashcard-face flashcard-back">
             <div style="display:flex; justify-content:space-between; align-items:center;">
-              <span class="tag tag-success">✅ الإجابة النموذجية (<span class="en-term">Active Recall</span>)</span>
+              <span class="tag tag-success">✅ الإجابة النموذجية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Active Recall</span>)</bdi></span>
               <span class="math-pill" id="fcBackNum">Card 1 / 72</span>
             </div>
             <div id="fcAnswerText" style="margin:auto 0; padding:14px 0; font-size:0.96rem; color:var(--text-primary); line-height:1.85;"></div>
@@ -3557,19 +3561,19 @@ details.pack-disc .pack-cap a{color:#1d4ed8;text-decoration:underline;text-under
 
             <div class="med-axis-grid">
               <div class="med-axis-box">
-                <div class="med-axis-label">1. التصنيف الدوائي (<span class="en-term">Drug Class</span>)</div>
+                <div class="med-axis-label">1. التصنيف الدوائي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Drug Class</span>)</bdi></div>
                 <div>${med.drugClass}</div>
               </div>
               <div class="med-axis-box axis-purple">
-                <div class="med-axis-label">2. آلية العمل (<span class="en-term">Mechanism of Action — MOA</span>)</div>
+                <div class="med-axis-label">2. آلية العمل <bdi dir="ltr" class="paren-unit">(<span class="en-term">Mechanism of Action — MOA</span>)</bdi></div>
                 <div>${med.moa}</div>
               </div>
               <div class="med-axis-box axis-teal">
-                <div class="med-axis-label">3. الطيف والهدف السريري (<span class="en-term">Spectrum / Target</span>)</div>
+                <div class="med-axis-label">3. الطيف والهدف السريري <bdi dir="ltr" class="paren-unit">(<span class="en-term">Spectrum / Target</span>)</bdi></div>
                 <div>${med.spectrum}</div>
               </div>
               <div class="med-axis-box">
-                <div class="med-axis-label">4. الحركية والنفاذية الرئوية (<span class="en-term">PK &amp; Penetration</span>)</div>
+                <div class="med-axis-label">4. الحركية والنفاذية الرئوية <bdi dir="ltr" class="paren-unit">(<span class="en-term">PK &amp; Penetration</span>)</bdi></div>
                 <div>${med.pk}</div>
               </div>
             </div>
@@ -3584,25 +3588,25 @@ details.pack-disc .pack-cap a{color:#1d4ed8;text-decoration:underline;text-under
 
             <div class="med-axis-grid">
               <div class="med-axis-box axis-warn">
-                <div class="med-axis-label">6. الأعراض الجانبية (<span class="en-term">Adverse Effects</span>)</div>
+                <div class="med-axis-label">6. الأعراض الجانبية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Adverse Effects</span>)</bdi></div>
                 <div>${med.adverseEffects}</div>
               </div>
               <div class="med-axis-box axis-danger">
-                <div class="med-axis-label">7. الموانع والاحتياطات (<span class="en-term">Contraindications</span>)</div>
+                <div class="med-axis-label">7. الموانع والاحتياطات <bdi dir="ltr" class="paren-unit">(<span class="en-term">Contraindications</span>)</bdi></div>
                 <div>${med.contraindications}</div>
               </div>
               <div class="med-axis-box axis-warn">
-                <div class="med-axis-label">8. التداخلات الدوائية (<span class="en-term">Drug Interactions</span>)</div>
+                <div class="med-axis-label">8. التداخلات الدوائية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Drug Interactions</span>)</bdi></div>
                 <div>${med.interactions}</div>
               </div>
               <div class="med-axis-box axis-success">
-                <div class="med-axis-label">9. المتابعة والمراقبة (<span class="en-term">Clinical Monitoring</span>)</div>
+                <div class="med-axis-label">9. المتابعة والمراقبة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Clinical Monitoring</span>)</bdi></div>
                 <div>${med.monitoring}</div>
               </div>
             </div>
 
             <div class="med-pearl-banner">
-              <strong style="color:var(--purple);">💎 10. لؤلؤة الطبيب العام (<span class="en-term">GP Clinical Pearl</span>):</strong> ${med.gpPearl}
+              <strong style="color:var(--purple);">💎 10. لؤلؤة الطبيب العام <bdi dir="ltr" class="paren-unit">(<span class="en-term">GP Clinical Pearl</span>)</bdi>:</strong> ${med.gpPearl}
             </div>
 
             <div class="med-card-footer">
@@ -3700,7 +3704,7 @@ details.pack-disc .pack-cap a{color:#1d4ed8;text-decoration:underline;text-under
       }
       if (crit === "septic_shock") {
         out.style.borderColor = "var(--danger)";
-        out.innerHTML = `<strong style="color:var(--danger);">🔴 Critical — Septic Shock:</strong> نقل طارئ للـ <span class="en-term">ICU</span> + خط مركزي (<span class="en-term">CVP</span>) + <span class="trade-pill">Levophed (Norepinephrine)</span> + مضاد وريدي خلال ساعة.`;
+        out.innerHTML = `<strong style="color:var(--danger);">🔴 Critical — Septic Shock:</strong> نقل طارئ للـ <span class="en-term">ICU</span> + خط مركزي <bdi dir="ltr" class="paren-unit">(<span class="en-term">CVP</span>)</bdi> + <span class="trade-pill">Levophed (Norepinephrine)</span> + مضاد وريدي خلال ساعة.`;
       } else if (crit === "ards" || spo2 < 90) {
         out.style.borderColor = "var(--danger)";
         out.innerHTML = `<strong style="color:var(--danger);">🔴 Critical / Severe ARDS (SpO2 ${spo2}%):</strong> تنبيه <span class="en-term">Silent Hypoxia</span>! نقل فوري للـ <span class="en-term">ICU</span> + <span class="en-term">HFNC/CPAP/Prone</span> + <span class="trade-pill">Solu-Medrol/Epidron IV</span> + قاعدة <strong>Keep the Lungs Dry</strong>.`;
@@ -3712,7 +3716,7 @@ details.pack-disc .pack-cap a{color:#1d4ed8;text-decoration:underline;text-under
         out.innerHTML = `<strong style="color:var(--danger);">🟠 Severe Case (SpO2 ${spo2}%, RR ${rr}):</strong> غرفة الصدمات/الـ ICU + أكسجين عالي التدفق + <span class="en-term">ABG</span> + <span class="trade-pill">Epidron 6mg</span> + <span class="trade-pill">Clexane</span> + <span class="trade-pill">Controloc</span>.`;
       } else if (spo2 <= 94 || rr >= 20) {
         out.style.borderColor = "var(--warn)";
-        out.innerHTML = `<strong style="color:var(--warn);">🟡 Moderate Case (SpO2 ${spo2}%, RR ${rr}):</strong> إنهاء العزل المنزلي والحجز بالقسم الداخلي (<span class="en-term">Ward Admission</span>) + أكسجين منخفض التدفق + <span class="trade-pill">Epidron 6mg</span> (إذا SpO2 &lt;94%) + <span class="trade-pill">Clexane 40mg</span>.`;
+        out.innerHTML = `<strong style="color:var(--warn);">🟡 Moderate Case (SpO2 ${spo2}%, RR ${rr}):</strong> إنهاء العزل المنزلي والحجز بالقسم الداخلي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Ward Admission</span>)</bdi> + أكسجين منخفض التدفق + <span class="trade-pill">Epidron 6mg</span> (إذا SpO2 &lt;94%) + <span class="trade-pill">Clexane 40mg</span>.`;
       } else {
         out.style.borderColor = "var(--success)";
         out.innerHTML = `<strong style="color:var(--success);">🟢 Mild Stable Case (SpO2 ${spo2}%, RR ${rr}):</strong> مؤهل للعزل المنزلي (<span class="trade-pill">Cetal 1g</span> + <span class="trade-pill">Tussistop</span> + <span class="trade-pill">Molnupiravir</span> بأول 5 أيام للمعرضين للخطر). <strong>حظر الكورتيزون والمضاد الحيوي!</strong>`;
@@ -3951,7 +3955,7 @@ details.pack-disc .pack-cap a{color:#1d4ed8;text-decoration:underline;text-under
         ${showFeedback ? `
           <div class="callout ${chosen === q.correct ? 'success' : 'danger'}" style="margin-top:12px;">
             <div class="callout-title">${chosen === q.correct ? '✅ إجابة صحيحة!' : `❌ إجابة خاطئة — الإجابة الصحيحة هي (${letters[q.correct]})`}</div>
-            <p style="margin-bottom:5px;"><strong>المبدأ الإكلينيكي المختبر (<span class="en-term">Principle</span>):</strong> <span class="en-term">${q.principle}</span></p>
+            <p style="margin-bottom:5px;"><strong>المبدأ الإكلينيكي المختبر <bdi dir="ltr" class="paren-unit">(<span class="en-term">Principle</span>)</bdi>:</strong> <span class="en-term">${q.principle}</span></p>
             <p style="margin-bottom:5px;"><strong>التعليل:</strong> ${q.explanation}</p>
             <p style="font-size:0.84rem;color:var(--text-secondary);"><strong>تحليل المشتتات:</strong> ${q.distractor}</p>
           </div>` : ""}
@@ -4007,7 +4011,7 @@ details.pack-disc .pack-cap a{color:#1d4ed8;text-decoration:underline;text-under
       panel.innerHTML = `
         <div class="card" style="border:2px solid var(--primary);">
           <div class="card-header">
-            <div class="card-title">📊 التقييم النهائي وتحليلات الأداء (<span class="en-term">Performance Analytics</span>): ${correct} / ${sbaDeck.length} (${pct}%)</div>
+            <div class="card-title">📊 التقييم النهائي وتحليلات الأداء <bdi dir="ltr" class="paren-unit">(<span class="en-term">Performance Analytics</span>)</bdi>: ${correct} / ${sbaDeck.length} (${pct}%)</div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               ${wrongIds.length ? `<button type="button" class="btn btn-primary" onclick='retryWrongSba(${JSON.stringify(wrongIds)})'>🔥 إعادة الأسئلة الخاطئة فقط (${wrongIds.length})</button>` : ""}
               <button type="button" class="btn" onclick="restartSbaQuiz(false)">🔄 إعادة الاختبار كاملاً</button>
