@@ -1352,6 +1352,9 @@
       .brand-title h1 { font-size: 1.06rem; }
       .grid-2, .grid-3, .level1-grid { grid-template-columns: 1fr; }
     }
+  
+    /* fix: search box flex child overflow on 320px (measured 3-4px) */
+    .search-input-wrap { min-width: 0; max-width: 100%; }
   </style>
 <style id="exec-print-css">
 @media print {
@@ -1530,13 +1533,13 @@ details.pack-disc .pack-cap a{color:#1d4ed8;text-decoration:underline;text-under
             <h3 style="color:var(--primary);">🔍 1. ماذا تتوقع زمنياً؟ (What to Suspect?)</h3>
             <p>• <strong>حادة (<span class="en-term">Acute &lt; 3 wks</span>):</strong> عدوى فيروسية (<span class="en-term">Viral URTI / Acute Bronchitis</span>)، التهاب رئوي (<span class="en-term">Community-Acquired Pneumonia — CAP</span>)، أو تفاقم ربو/سدة (<span class="en-term">Asthma / COPD Exacerbation</span>).<br>
             • <strong>تحت حادة (<span class="en-term">Subacute 3–8 wks</span>):</strong> <span class="en-term">Post-infectious Airway Hyperresponsiveness</span> أو <span class="en-term">Pertussis</span>.<br>
-            • <strong>مزمنة (<span class="en-term">Chronic &gt; 8 wks</span>):</strong> الثلاثية الصامتة (90% مع أشعة سليمة): <span class="en-term">UACS (Post-nasal drip)</span>، <span class="en-term">Cough-Variant Asthma</span>، <span class="en-term">Silent GERD</span>، أو كحة دواء الضغط <span class="generic-pill">ACE Inhibitors</span>.</p>
+            • <strong>مزمنة (<span class="en-term">Chronic &gt; 8 wks</span>):</strong> الأسباب الصامتة الأربعة (90% مع أشعة سليمة): الثلاثية الصامتة — سيلان الأنف الخلفي (<span class="en-term">UACS = upper airway cough syndrome / post-nasal drip</span>)، والربو الكحّي (<span class="en-term">Cough-Variant Asthma</span>)، والارتجاع الصامت (<span class="en-term">Silent GERD</span>) — <strong>وزائدها سبب دوائي مش مرضي:</strong> كحة أدوية الضغط (<span class="generic-pill">ACE Inhibitors</span>).</p>
           </div>
 
           <div class="level1-card" style="border-top: 4px solid var(--danger);">
             <h3 style="color:var(--danger);">🚨 2. أخطر 4 محاكيات قاتلة (Rule Out First!)</h3>
             <p>• <strong><span class="en-term">Acute PE</span>:</strong> كحة جافة + نهجان مفاجئ + <span class="en-term">HR &gt; 100</span> مع <strong>صدر نظيف تماماً بالسماعة</strong>.<br>
-            • <strong><span class="en-term">Acute LV Failure (Pulm. Edema)</span>:</strong> كحة ليلية + <span class="en-term">Frothy Pink Sputum</span> + <span class="en-term">Bilateral Basal Crepitations &amp; S3</span>.<br>
+            • <strong><span class="en-term">Acute LV Failure (Pulm. Edema)</span>:</strong> كحة ليلية + <span class="en-term">Frothy Pink Sputum</span> + <span class="en-term">Bilateral Basal Crepitations &amp; S3 (third heart sound)</span>.<br>
             • <strong><span class="en-term">Thoracic Aortic Aneurysm</span>:</strong> كحة معدنية (<span class="en-term">Bovine Cough</span>) + <span class="en-term">Hoarseness</span> في مسن مدخن مريض ضغط.<br>
             • <strong><span class="en-term">Foreign Body Aspiration</span>:</strong> شرقان مفاجئ بطفل + <span class="en-term">Unilateral Weak Air Entry / Wheeze</span>.</p>
           </div>
@@ -1545,13 +1548,13 @@ details.pack-disc .pack-cap a{color:#1d4ed8;text-decoration:underline;text-under
             <h3 style="color:var(--warning);">🩺 3. مفاتيح الفحص والفحوصات (Key Benchmarks)</h3>
             <p>• <strong>الحلق الخلفي:</strong> <span class="en-term">Cobblestone Appearance</span> ⟵ <span class="en-term">UACS</span>.<br>
             • <strong>السبيرومتري (<span class="en-term">Spirometry</span>):</strong> انسدادي <span class="en-term">FEV1/FVC &lt; 70%</span> (يرتجع بـ <span class="en-term">&gt;12% &amp; &gt;200 mL</span> في الربو) مقابل تقييدي <span class="en-term">FVC &lt; 80%</span> (يتأكد بـ <span class="en-term">TLC</span>).<br>
-            • <strong>البلغم:</strong> جودة العينة (<span class="en-term">&gt;25 Neutrophils, &lt;10 Epithelial cells</span>)، صبغة <span class="en-term">Ziehl-Neelsen (AFB × 3 days)</span> لأي كحة &gt;2–3 أسابيع مع عرق ليلي ونقص وزن.</p>
+            • <strong>البلغم:</strong> جودة العينة (<span class="en-term">&gt;25 Neutrophils, &lt;10 Epithelial cells</span>)، صبغة <span class="en-term">Ziehl-Neelsen (AFB = acid-fast bacilli × 3 days)</span> لأي كحة &gt;2–3 أسابيع مع عرق ليلي ونقص وزن.</p>
           </div>
 
           <div class="level1-card" style="border-top: 4px solid var(--success);">
             <h3 style="color:var(--success);">💊 4. الخط الأول العلاجي ومتى تحول؟ (Rx &amp; Referral)</h3>
             <p>• <strong>جافة فقط (<span class="en-term">Non-Productive</span>):</strong> مهدئ محيطي <span class="trade-pill">Tussistop / OmegaCough</span> (<span class="generic-pill">Levodropropizine</span>) أو مركزي <span class="trade-pill">Codilar</span> (<span class="generic-pill">Dextromethorphan</span>).<br>
-            • <strong>بلغم فقط (<span class="en-term">Productive — Before 6 PM Rule</span>):</strong> مذيب <span class="trade-pill">Acetylcystein 600mg</span> (<span class="generic-pill">NAC</span>) أو <span class="trade-pill">Bronchopro / Mucosolvan</span> (<span class="generic-pill">Ambroxol</span>). <strong>يُحظر جمع المذيب والمهدئ (<span class="en-term">Mucolytic + Antitussive Ban</span>)!</strong><br>
+            • <strong>بلغم فقط (<span class="en-term">Productive</span> — قاعدة الـ٦ مساءً / <span class="en-term">Before 6 PM Rule</span>: آخر جرعة مذيبة أو طارد بلغم قبل ٦ م):</strong> مذيب <span class="trade-pill">Acetylcystein 600mg</span> (<span class="generic-pill">NAC</span>) أو <span class="trade-pill">Bronchopro / Mucosolvan</span> (<span class="generic-pill">Ambroxol</span>). <strong>يُحظر جمع المذيب والمهدئ (<span class="en-term">Mucolytic + Antitussive Ban</span>).</strong><br>
             • <strong>الأطفال &lt;6 سنوات:</strong> حظر أدوية الكحة المركبة (<span class="en-term">FDA Ban</span>)؛ عسل نحل (&gt;1 سنة) + <span class="trade-pill">Prospan</span> (&gt;2 سنة).<br>
             • <strong>حجز فوري:</strong> <span class="en-term">CURB-65 ≥ 2</span>، <span class="en-term">SpO2 &lt; 92%</span>، <span class="en-term">RR &gt; 30</span>، أو <span class="en-term">Massive Hemoptysis &gt; 100 mL</span>.</p>
           </div>

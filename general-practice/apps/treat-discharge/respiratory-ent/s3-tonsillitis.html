@@ -1278,6 +1278,9 @@
       .brand-title h1 { font-size: 1.08rem; }
       .grid-2, .grid-3 { grid-template-columns: 1fr; }
     }
+  
+    /* fix: search box flex child overflow on 320px (measured 3-4px) */
+    .search-input-wrap { min-width: 0; max-width: 100%; }
   </style>
 <style id="exec-print-css">
 @media print {
@@ -1444,7 +1447,8 @@ details.pack-disc .pack-cap a{color:#1d4ed8;text-decoration:underline;text-under
       <div class="section-hero">
         <div>
           <h2>📑 المنهج السريري المنظم — Section 3: Acute Tonsillitis &amp; Pharyngitis</h2>
-          <p>استيعاب شامل ومرتب للمحطات العشر (<span class="en-term">Pathophysiology, Triage, Centor/McIsaac &amp; FeverPAIN Scoring, Quinsy &amp; Epiglottitis Airway Emergencies, Diagnostic Stewardship, Weight-Based Pediatric Dosing, Maternal-Fetal Safety, 3 mL Bedside Swallow Screen, Post-Streptococcal ARF/PSGN Surveillance &amp; Medico-Legal AMA Charting</span>) مع كود السوق المصري (<strong>قاعدة الـ 4 السريعة لتركيز 457</strong>).</p>
+          <p>المحطات العشر بالترتيب: الفسيولوجيا المرضية (<span class="en-term">Pathophysiology</span>) · الفرز (<span class="en-term">Triage</span>) · معايير سنتور/ماك آيزا وفيفر باين (<span class="en-term">Centor/McIsaac &amp; FeverPAIN Scoring</span>) · طوارئ مجرى الهواء: الخراج حول اللوزة (Quinsy) والتهاب لسان المزمار (Epiglottitis).</p>
+          <p>وبعدها: ترشيد التشخيص (<span class="en-term">Diagnostic Stewardship</span>) · جرعات الأطفال بالوزن (<span class="en-term">Weight-Based Pediatric Dosing</span>) · أمان الأم والجنين (<span class="en-term">Maternal-Fetal Safety</span>) · اختبار البلع بسرنجة ٣ مل (<span class="en-term">3 mL Bedside Swallow Screen</span>) · متابعة حمى الروماتزم (<span class="en-term">ARF = acute rheumatic fever</span>) والتهاب الكلى بعد السبحي (<span class="en-term">PSGN = post-streptococcal glomerulonephritis</span>) · التوثيق القانوني والخروج ضد النصيحة الطبية (<span class="en-term">AMA = against medical advice</span>) — مع كود السوق المصري (<strong>قاعدة الـ 4 السريعة لتركيز ٤٥٧ مجم/٥ مل</strong>).</p>
         </div>
         <div style="display:flex; gap:0.6rem; flex-wrap:wrap; align-items:center;">
           <div class="search-input-wrap">
@@ -1536,7 +1540,7 @@ details.pack-disc .pack-cap a{color:#1d4ed8;text-decoration:underline;text-under
 
             <div class="callout callout-warning">
               <div class="callout-title">📋 خلاصة خيارات المضادات المرجعية في اللوحات العالمية (NICE / Provider Practice Essentials Diagrams)</div>
-              <p style="font-size:0.86rem;">• <strong>الخط المرجعي العالمي (<span class="en-term">Global Reference First-Choice</span>):</strong> <span class="en-term">PO Phenoxymethylpenicillin (Penicillin V) 500mg QDS or 1g BD for 5–10 days</span>، أو للأطفال/غير القادرين على بلع الأقراص: <span class="en-term">Amoxicillin 50 mg/kg/day × 10 days</span> (وفي الواقع المصري نفضل <span class="en-term">Amoxicillin-Clavulanate</span> لتغطية الـ <span class="en-term">Beta-lactamase co-pathogens</span>).<br>
+              <p style="font-size:0.86rem;">• <strong>الخط المرجعي العالمي (<span class="en-term">Global Reference First-Choice</span>):</strong> <span class="en-term">PO Phenoxymethylpenicillin (Penicillin V) 500mg QDS or 1g BD for 5–10 days</span>، أو للأطفال/غير القادرين على بلع الأقراص: <span class="en-term">Amoxicillin 50 mg/kg/day × 10 days</span>.<br><strong>الواقع المصري (ممارسة محلية، مش توصية دليل):</strong> نفضّل <span class="en-term">Amoxicillin-Clavulanate</span> لتغطية البكتيريا المشاركة المنتجة لإنزيم البيتا-لاكتاماز (<span class="en-term">Beta-lactamase co-pathogens</span>).<br>
               • <strong>بدائل حساسية البنسلين (<span class="en-term">Penicillin Allergy</span>):</strong> <span class="en-term">PO Clarithromycin 250–500mg BD × 5 days</span>، أو في <strong>الحوامل</strong>: <span class="en-term">PO Erythromycin 250–500mg QDS (or 500mg–1g BD) × 5 days</span> (أو <span class="en-term">Azithromycin</span>)، أو في الحساسية غير الصدمية (<span class="en-term">Non-anaphylactic</span>): <span class="en-term">Cephalexin 20 mg/kg/dose BD × 10d</span>، أو <span class="en-term">Clindamycin 7 mg/kg/dose TID (max 300mg/dose) × 5d</span>.<br>
               • <strong>قاعدة التوثيق:</strong> وثّق دائماً رقم الـ <span class="en-term">Centor Score</span> في تذكرة المريض لإثبات أن قرارك <span class="en-term">Evidence-based</span>.</p>
             </div>
@@ -2236,6 +2240,23 @@ details.pack-disc .pack-cap a{color:#1d4ed8;text-decoration:underline;text-under
         </div>
         <div class="search-input-wrap">
           <input type="text" id="pharma-search" class="search-input" placeholder="🔍 ابحث عن أي دواء أو مصطلح (CYP3A4, PBPs, 50S, QTc, Tonsillar, EBV, 457, Unictam, Catafast)..." />
+        </div>
+      </div>
+
+      <div class="callout" style="margin:0.6rem 0;">
+        <div class="callout-title">🔤 اختصارات الروشتة (Latin Sig Codes) — اقرأها مرة واحدة، وباقي التطبيق كله مكتوب بيها</div>
+        <div class="table-responsive">
+          <table class="clinical-table">
+            <thead><tr><th>الاختصار</th><th>معناه</th><th>مثال على الروشتة</th></tr></thead>
+            <tbody>
+              <tr><td><strong>QDS</strong></td><td>أربع مرات يومياً</td><td><span dir="ltr" style="unicode-bidi:isolate;display:inline-block;font-family:IBM Plex Mono,monospace;">500 mg QDS</span></td></tr>
+              <tr><td><strong>TDS</strong></td><td>ثلاث مرات يومياً</td><td><span dir="ltr" style="unicode-bidi:isolate;display:inline-block;font-family:IBM Plex Mono,monospace;">500 mg TDS</span></td></tr>
+              <tr><td><strong>BD</strong></td><td>مرتين يومياً</td><td><span dir="ltr" style="unicode-bidi:isolate;display:inline-block;font-family:IBM Plex Mono,monospace;">1 g BD</span></td></tr>
+              <tr><td><strong>OD</strong></td><td>مرة واحدة يومياً</td><td><span dir="ltr" style="unicode-bidi:isolate;display:inline-block;font-family:IBM Plex Mono,monospace;">40 mg OD</span></td></tr>
+              <tr><td><strong>PRN</strong></td><td>عند اللزوم</td><td><span dir="ltr" style="unicode-bidi:isolate;display:inline-block;font-family:IBM Plex Mono,monospace;">q8h PRN</span></td></tr>
+              <tr><td><strong>PO</strong></td><td>بالفم</td><td><span dir="ltr" style="unicode-bidi:isolate;display:inline-block;font-family:IBM Plex Mono,monospace;">PO</span> <span style="font-size:0.78rem;">= بالفم مش حقن</span></td></tr>
+            </tbody>
+          </table>
         </div>
       </div>
 
