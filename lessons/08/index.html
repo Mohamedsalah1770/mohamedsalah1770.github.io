@@ -1521,6 +1521,43 @@ th,td{overflow-wrap:break-word}
 @font-face{font-family:'Cairo';font-style:normal;font-weight:400 900;font-display:swap;src:url(/fonts/cairo-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
 @font-face{font-family:'Cairo';font-style:normal;font-weight:400 900;font-display:swap;src:url(/fonts/cairo-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
 </style>
+
+<style id="aa-fix">
+/* ===== aa-fix 2026-12-23: contrast + clipping ===== */
+:root{--on-primary:#ffffff}
+html[data-mode="dark"]{--on-primary:#04120c}
+html body .chip-btn.active,html body .subtab.active,html body .subtab-btn.active,
+html body .filter-pill.active,html body .nav-tab.active,
+html body header.app-header .util-btn.active,html body #tbx-big,
+html body #fcSrsStart,html body #fcSrsDueN,html body #font-cairo,
+html body .btn-primary,html body #btnSubmitQuiz{color:var(--on-primary)!important}
+html body .dxw-crit-h,html body .dxw-card h3,html body .dxw-h,
+html body .dx-title,html body .dx-sec-h,html body .dx-vtitle,
+html body table.dxw-table th{color:var(--dx-acc)}
+html[data-mode="light"] body .dxw-crit-h,html[data-mode="light"] body .dxw-card h3,
+html[data-mode="light"] body .dxw-h,html[data-mode="light"] body .dx-title,
+html[data-mode="light"] body .dx-sec-h,html[data-mode="light"] body .dx-vtitle,
+html[data-mode="light"] body table.dxw-table th{color:#0b5c45}
+html[data-mode="light"] body .tag.tag-teal{color:#0b6b4f}
+html[data-mode="light"] body .tag.tag-danger{color:#a51b1b}
+html[data-mode="light"] body .tag.tag-warn{color:#8a4a03}
+html[data-mode="dark"] body .tag.tag-blue,html[data-mode="dark"] body #marker-count-pill{color:#93c5fd}
+html[data-mode="light"] body .btn-outline{color:#b91c1c}
+html[data-theme="maudsley-sepia"][data-mode="light"]{--text-muted:#5f5038}
+html body .filter-pill:not(.active){color:var(--dx-acc)}
+html[data-mode="light"] body .filter-pill:not(.active){color:#0b5c45!important}
+html[data-mode="light"] body .dx-btn:not(.ghost){color:#0b5c45!important}
+html[data-mode="light"] body .dxw-h{color:#0b5c45!important}
+html[data-mode="light"] body .btn-outline{color:#b91c1c!important}
+@media (max-width:420px){
+  #tab-rx *,#tab-meds *{overflow-wrap:anywhere!important}
+  html body .tag,html body .en-term,html body .generic-pill,html body .trade-pill,
+  html body .math-pill,html body .tag-term,html body .micro-code,html body code,
+  html body .med-card .generic-pill,html body .table-wrap .generic-pill{
+    white-space:normal!important;overflow-wrap:anywhere!important;max-width:100%!important}
+}
+#tab-figs .fg-crit{font-size:11px}
+</style>
 </head>
 <body>
 <a id="home-back" href="/" aria-label="رجوع للصفحة الرئيسية" style="position:fixed;top:10px;inset-inline-start:12px;z-index:9999;display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:999px;background:rgba(13,23,39,.92);color:#e8eff9;border:1px solid #24405f;font:600 14px/1.2 Cairo,system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.35)">→ رجوع للرئيسية</a>
