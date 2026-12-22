@@ -308,7 +308,7 @@
 
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(215px, 100%), 1fr));
       gap: 0.7rem;
     }
 
@@ -591,7 +591,7 @@
 
     .domain-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(410px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(410px, 100%), 1fr));
       gap: 0.95rem;
       margin-bottom: 0.95rem;
     }
@@ -746,7 +746,7 @@
        ========================================================================== */
     .calc-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(410px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(410px, 100%), 1fr));
       gap: 1.25rem;
     }
 
@@ -780,7 +780,7 @@
 
     .form-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
       gap: 0.6rem;
     }
 
@@ -912,7 +912,7 @@
        ========================================================================== */
     .atlas-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(480px, 100%), 1fr));
       gap: 1.2rem;
     }
 
@@ -1006,7 +1006,50 @@
       border-radius: 9px;
       cursor: pointer;
     }
-  </style>
+  
+    /* fix (measured <480): tables scrolled inside their card; stack each row with its column label instead */
+    @media (max-width: 480px) {
+      .table-responsive{overflow-x:visible}
+      table.clinical-table{display:block;width:100%}
+      table.clinical-table thead{display:none}
+      table.clinical-table tbody,table.clinical-table tr{display:block;width:100%}
+      table.clinical-table tr{border:1px solid var(--border);border-radius:10px;margin-bottom:0.6rem;padding:0.35rem 0.5rem;background:var(--bg-surface)}
+      table.clinical-table td{display:flex;flex-wrap:wrap;gap:0.35rem;border:0;border-bottom:1px dashed var(--border);padding:0.35rem 0;width:100%}
+      table.clinical-table td:last-child{border-bottom:0}
+      table.clinical-table td::before{content:attr(data-label);font-weight:800;color:var(--text-muted);flex:0 0 auto;max-width:100%}
+      table.clinical-table td:not([data-label])::before{content:none}
+    }
+
+    /* fix (measured 320/390): brand badge could not shrink inside the utility bar -> page-wide horizontal scroll */
+    .brand-badge{white-space:normal;overflow-wrap:anywhere;max-width:100%}
+    .brand-cluster{flex-wrap:wrap;min-width:0;max-width:100%}
+    .utility-inner{min-width:0;max-width:100%}
+    .util-btn{max-width:100%;white-space:normal}
+    .originator-pill{white-space:normal;max-width:100%}
+
+    /* fix (measured 320/390): .sub-heading could not wrap -> clipped text and page-wide overflow */
+    .sub-heading{white-space:normal;overflow-wrap:anywhere;max-width:100%;min-width:0}
+    .micro-card{min-width:0}
+    .micro-body{min-width:0}
+
+    /* fix (measured 320): tracker/utility inner rows could not shrink */
+    .study-tracker-inner,.utility-inner,.domain-grid{min-width:0;max-width:100%}
+    .study-tracker-inner{flex-wrap:wrap}
+    .study-tracker-bar{min-width:0;max-width:100%}
+
+    /* fix (measured 320): grid/flex children kept their min-content width and pushed the page */
+    .domain-grid > *,.study-tracker-inner > *,.tracker-stats > *,.case-header > *{min-width:0;max-width:100%}
+    .domain-box,.tracker-stats,.case-card,.case-header,.examiner-script-box,.viva-box{min-width:0;max-width:100%;overflow-wrap:anywhere}
+    .tracker-stats{flex-wrap:wrap}
+
+    /* fix (measured 320): utility bar children kept min-content width */
+    .utility-inner{flex-wrap:wrap;min-width:0;max-width:100%}
+    .utility-inner > *{min-width:0;max-width:100%}
+    .brand-cluster{min-width:0;max-width:100%;flex-wrap:wrap}
+    .brand-title{min-width:0;max-width:100%;overflow-wrap:anywhere}
+    .util-label,.util-btn{max-width:100%;white-space:normal;min-width:0}
+    .top-utility-bar{min-width:0;max-width:100%}
+</style>
 </head>
 <body>
 
@@ -1651,40 +1694,40 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>1. الحالة العامة والوعي (<span class="en-term">General Appearance &amp; Sensorium</span>)</strong></td>
-                <td>منتبه ونشيط وواعي (<span class="en-term">Well, Alert, Active, &amp; Responsive</span>).</td>
-                <td>متهيج، قلق، كثير البكاء (<span class="en-term">Restless, Irritable, Fussy</span>)★.</td>
-                <td>خامل، مرتخٍ، أو فاقد الوعي (<span class="en-term">Lethargic, Listless, Floppy, Obtunded, or Unconscious</span>)★.</td>
+                <td data-label="العلامة السريرية ( Clinical Parameter )"><strong>1. الحالة العامة والوعي (<span class="en-term">General Appearance &amp; Sensorium</span>)</strong></td>
+                <td data-label="لا يوجد جفاف ( No Dehydration: &lt; 3%–5% Loss — WHO Plan A )">منتبه ونشيط وواعي (<span class="en-term">Well, Alert, Active, &amp; Responsive</span>).</td>
+                <td data-label="جفاف بسيط إلى متوسط ( Some Dehydration: 5%–9% Loss — WHO Plan B )">متهيج، قلق، كثير البكاء (<span class="en-term">Restless, Irritable, Fussy</span>)★.</td>
+                <td data-label="جفاف شديد وصدمة ( Severe Dehydration: ≥ 10% Loss — WHO Plan C )">خامل، مرتخٍ، أو فاقد الوعي (<span class="en-term">Lethargic, Listless, Floppy, Obtunded, or Unconscious</span>)★.</td>
               </tr>
               <tr>
-                <td><strong>2. العطش والقدرة على الشرب (<span class="en-term">Thirst &amp; Oral Intake</span>)</strong></td>
-                <td>يشرب بشكل طبيعي، ليس عطشاناً (<span class="en-term">Drinks Normally, Not Thirsty</span>).</td>
-                <td>عطشان جداً، يشرب بلهفة وشراهة (<span class="en-term">Thirsty, Drinks Eagerly / Avidly</span>)★.</td>
-                <td>غير قادر على الشرب أو يرضع بضعف شديد (<span class="en-term">Drinks Poorly or Unable to Drink / Absent Sucking</span>)★.</td>
+                <td data-label="العلامة السريرية ( Clinical Parameter )"><strong>2. العطش والقدرة على الشرب (<span class="en-term">Thirst &amp; Oral Intake</span>)</strong></td>
+                <td data-label="لا يوجد جفاف ( No Dehydration: &lt; 3%–5% Loss — WHO Plan A )">يشرب بشكل طبيعي، ليس عطشاناً (<span class="en-term">Drinks Normally, Not Thirsty</span>).</td>
+                <td data-label="جفاف بسيط إلى متوسط ( Some Dehydration: 5%–9% Loss — WHO Plan B )">عطشان جداً، يشرب بلهفة وشراهة (<span class="en-term">Thirsty, Drinks Eagerly / Avidly</span>)★.</td>
+                <td data-label="جفاف شديد وصدمة ( Severe Dehydration: ≥ 10% Loss — WHO Plan C )">غير قادر على الشرب أو يرضع بضعف شديد (<span class="en-term">Drinks Poorly or Unable to Drink / Absent Sucking</span>)★.</td>
               </tr>
               <tr>
-                <td><strong>3. العيون والدموع (<span class="en-term">Eyes &amp; Tears</span>)</strong></td>
-                <td>عيون طبيعية غير غائرة ودموع موجودة (<span class="en-term">Normal Eyes [No Sunken Eyes] &amp; Present Tears</span>).</td>
-                <td>عيون غائرة ودموع قليلة/غائبة (<span class="en-term">Sunken Eyes &amp; Decreased/Absent Tears</span>).</td>
-                <td>عيون غائرة بشدة وجافة (<span class="en-term">Deeply Sunken &amp; Dry Eyes, Absent Tears</span>).</td>
+                <td data-label="العلامة السريرية ( Clinical Parameter )"><strong>3. العيون والدموع (<span class="en-term">Eyes &amp; Tears</span>)</strong></td>
+                <td data-label="لا يوجد جفاف ( No Dehydration: &lt; 3%–5% Loss — WHO Plan A )">عيون طبيعية غير غائرة ودموع موجودة (<span class="en-term">Normal Eyes [No Sunken Eyes] &amp; Present Tears</span>).</td>
+                <td data-label="جفاف بسيط إلى متوسط ( Some Dehydration: 5%–9% Loss — WHO Plan B )">عيون غائرة ودموع قليلة/غائبة (<span class="en-term">Sunken Eyes &amp; Decreased/Absent Tears</span>).</td>
+                <td data-label="جفاف شديد وصدمة ( Severe Dehydration: ≥ 10% Loss — WHO Plan C )">عيون غائرة بشدة وجافة (<span class="en-term">Deeply Sunken &amp; Dry Eyes, Absent Tears</span>).</td>
               </tr>
               <tr>
-                <td><strong>4. الفم واللسان واليافوخ (<span class="en-term">Oral Mucosa &amp; Anterior Fontanelle</span>)</strong></td>
-                <td>أغشية مخاطية ولسان رطب، ويافوخ مستوٍ (<span class="en-term">Moist Buccal Mucosa &amp; Tongue, Flat Normotensive Fontanelle</span>).</td>
-                <td>أغشية فموية ولسان جاف، ويافوخ منخسف قليلاً (<span class="en-term">Dry Oral Mucous Membranes, Slightly Depressed Fontanelle</span>).</td>
-                <td>لسان متشقق شديد الجفاف ويافوخ غائر بشدة (<span class="en-term">Parched/Leathery Tongue &amp; Markedly Depressed Sunken Fontanelle</span>).</td>
+                <td data-label="العلامة السريرية ( Clinical Parameter )"><strong>4. الفم واللسان واليافوخ (<span class="en-term">Oral Mucosa &amp; Anterior Fontanelle</span>)</strong></td>
+                <td data-label="لا يوجد جفاف ( No Dehydration: &lt; 3%–5% Loss — WHO Plan A )">أغشية مخاطية ولسان رطب، ويافوخ مستوٍ (<span class="en-term">Moist Buccal Mucosa &amp; Tongue, Flat Normotensive Fontanelle</span>).</td>
+                <td data-label="جفاف بسيط إلى متوسط ( Some Dehydration: 5%–9% Loss — WHO Plan B )">أغشية فموية ولسان جاف، ويافوخ منخسف قليلاً (<span class="en-term">Dry Oral Mucous Membranes, Slightly Depressed Fontanelle</span>).</td>
+                <td data-label="جفاف شديد وصدمة ( Severe Dehydration: ≥ 10% Loss — WHO Plan C )">لسان متشقق شديد الجفاف ويافوخ غائر بشدة (<span class="en-term">Parched/Leathery Tongue &amp; Markedly Depressed Sunken Fontanelle</span>).</td>
               </tr>
               <tr>
-                <td><strong>5. مرونة وثنية جلد البطن (<span class="en-term">Abdominal Skin Pinch / Skin Turgor</span>)</strong></td>
-                <td>ثنية الجلد ترتد فوراً (<span class="en-term">Instant Skin Pinch Recoil / Normal Elastic Skin Turgor &lt; 1 sec</span>).</td>
-                <td>ثنية الجلد ترتد ببطء (<span class="en-term">Skin Pinch Goes Back Slowly: 1–2 sec</span>)★.</td>
-                <td>ثنية الجلد ترتد ببطء شديد وتظل واقفة كالخيمة (<span class="en-term">Skin Pinch Goes Back Very Slowly &ge; 2 sec / Skin Tenting</span>)★.</td>
+                <td data-label="العلامة السريرية ( Clinical Parameter )"><strong>5. مرونة وثنية جلد البطن (<span class="en-term">Abdominal Skin Pinch / Skin Turgor</span>)</strong></td>
+                <td data-label="لا يوجد جفاف ( No Dehydration: &lt; 3%–5% Loss — WHO Plan A )">ثنية الجلد ترتد فوراً (<span class="en-term">Instant Skin Pinch Recoil / Normal Elastic Skin Turgor &lt; 1 sec</span>).</td>
+                <td data-label="جفاف بسيط إلى متوسط ( Some Dehydration: 5%–9% Loss — WHO Plan B )">ثنية الجلد ترتد ببطء (<span class="en-term">Skin Pinch Goes Back Slowly: 1–2 sec</span>)★.</td>
+                <td data-label="جفاف شديد وصدمة ( Severe Dehydration: ≥ 10% Loss — WHO Plan C )">ثنية الجلد ترتد ببطء شديد وتظل واقفة كالخيمة (<span class="en-term">Skin Pinch Goes Back Very Slowly &ge; 2 sec / Skin Tenting</span>)★.</td>
               </tr>
               <tr>
-                <td><strong>6. التروية المحيطية والنبض والبول (<span class="en-term">Perfusion, Pulse, CRT, &amp; Urine Output</span>)</strong></td>
-                <td>أطراف دافئة، <span class="en-term">CRT &lt; 2 sec</span>، نبض طبيعي، تبول طبيعي (<span class="en-term">Normal Urine Output &gt; 1–2 mL/kg/hr</span>).</td>
-                <td>أطراف دافئة أو باردة قليلاً، تسرع نبض (<span class="en-term">Mild Tachycardia, CRT ~2 sec, Decreased Urine Output</span>).</td>
-                <td>أطراف باردة مبقعة، <span class="en-term">Prolonged CRT &gt; 3 sec</span>، نبض خيطي ضعيف (<span class="en-term">Weak Thready Pulse, Hypotension, &amp; Oliguria/Anuria</span>).</td>
+                <td data-label="العلامة السريرية ( Clinical Parameter )"><strong>6. التروية المحيطية والنبض والبول (<span class="en-term">Perfusion, Pulse, CRT, &amp; Urine Output</span>)</strong></td>
+                <td data-label="لا يوجد جفاف ( No Dehydration: &lt; 3%–5% Loss — WHO Plan A )">أطراف دافئة، <span class="en-term">CRT &lt; 2 sec</span>، نبض طبيعي، تبول طبيعي (<span class="en-term">Normal Urine Output &gt; 1–2 mL/kg/hr</span>).</td>
+                <td data-label="جفاف بسيط إلى متوسط ( Some Dehydration: 5%–9% Loss — WHO Plan B )">أطراف دافئة أو باردة قليلاً، تسرع نبض (<span class="en-term">Mild Tachycardia, CRT ~2 sec, Decreased Urine Output</span>).</td>
+                <td data-label="جفاف شديد وصدمة ( Severe Dehydration: ≥ 10% Loss — WHO Plan C )">أطراف باردة مبقعة، <span class="en-term">Prolonged CRT &gt; 3 sec</span>، نبض خيطي ضعيف (<span class="en-term">Weak Thready Pulse, Hypotension, &amp; Oliguria/Anuria</span>).</td>
               </tr>
             </tbody>
           </table>
@@ -1889,24 +1932,24 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>نوع وشكل النوبة (<span class="en-term">Seizure Semiologies</span>)</strong></td>
-                <td>متعمم تيبسي ارتجافي متماثل بالجانبين (<span class="en-term">Generalized Tonic-Clonic Symmetric Seizure</span>).</td>
-                <td>بؤري في نصف الجسم أو طرف واحد (<span class="en-term">Focal / Partial Onset or Asymmetric Lateralizing Seizure</span>).</td>
+                <td data-label="وجه المقارنة ( Feature )"><strong>نوع وشكل النوبة (<span class="en-term">Seizure Semiologies</span>)</strong></td>
+                <td data-label="التشنج الحراري البسيط ( Simple Febrile Seizure — 80% )">متعمم تيبسي ارتجافي متماثل بالجانبين (<span class="en-term">Generalized Tonic-Clonic Symmetric Seizure</span>).</td>
+                <td data-label="التشنج الحراري المركب ( Complex Febrile Seizure — 20% )">بؤري في نصف الجسم أو طرف واحد (<span class="en-term">Focal / Partial Onset or Asymmetric Lateralizing Seizure</span>).</td>
               </tr>
               <tr>
-                <td><strong>مدة النوبة (<span class="en-term">Duration</span>)</strong></td>
-                <td>أقل من <strong>15 دقيقة</strong> (<span class="en-term">&lt; 15 Minutes — usually 2 to 5 min</span>).</td>
-                <td>طويل الأمد يستمر <strong>15 دقيقة أو أكثر</strong> (<span class="en-term">Prolonged &ge; 15 Minutes</span>؛ وإذا تجاوز 30 دقيقة يُسمى <span class="en-term">Febrile Status Epilepticus</span>).</td>
+                <td data-label="وجه المقارنة ( Feature )"><strong>مدة النوبة (<span class="en-term">Duration</span>)</strong></td>
+                <td data-label="التشنج الحراري البسيط ( Simple Febrile Seizure — 80% )">أقل من <strong>15 دقيقة</strong> (<span class="en-term">&lt; 15 Minutes — usually 2 to 5 min</span>).</td>
+                <td data-label="التشنج الحراري المركب ( Complex Febrile Seizure — 20% )">طويل الأمد يستمر <strong>15 دقيقة أو أكثر</strong> (<span class="en-term">Prolonged &ge; 15 Minutes</span>؛ وإذا تجاوز 30 دقيقة يُسمى <span class="en-term">Febrile Status Epilepticus</span>).</td>
               </tr>
               <tr>
-                <td><strong>التكرار خلال 24 ساعة (<span class="en-term">Recurrence in 24 hrs</span>)</strong></td>
-                <td>تحدث <strong>مرة واحدة فقط خلال 24 ساعة</strong> (<span class="en-term">Single Episode within 24 Hours / Same Febrile Illness</span>).</td>
-                <td>يتكرر <strong>مرتين أو أكثر خلال 24 ساعة</strong> (<span class="en-term">Multiple Recurrent Episodes within 24 Hours</span>).</td>
+                <td data-label="وجه المقارنة ( Feature )"><strong>التكرار خلال 24 ساعة (<span class="en-term">Recurrence in 24 hrs</span>)</strong></td>
+                <td data-label="التشنج الحراري البسيط ( Simple Febrile Seizure — 80% )">تحدث <strong>مرة واحدة فقط خلال 24 ساعة</strong> (<span class="en-term">Single Episode within 24 Hours / Same Febrile Illness</span>).</td>
+                <td data-label="التشنج الحراري المركب ( Complex Febrile Seizure — 20% )">يتكرر <strong>مرتين أو أكثر خلال 24 ساعة</strong> (<span class="en-term">Multiple Recurrent Episodes within 24 Hours</span>).</td>
               </tr>
               <tr>
-                <td><strong>ما بعد النوبة والفحص العصبي (<span class="en-term">Post-Ictal State</span>)</strong></td>
-                <td>إفاقة سريعة كاملة بدون شلل بؤري (<span class="en-term">Rapid Recovery to Normal Baseline, No Todd's Paresis</span>).</td>
-                <td>قد يعقبه خمول مطول أو شلل تود البؤري العابر (<span class="en-term">Prolonged Post-Ictal Obtundation or Transient Unilateral Todd's Paralysis</span>).</td>
+                <td data-label="وجه المقارنة ( Feature )"><strong>ما بعد النوبة والفحص العصبي (<span class="en-term">Post-Ictal State</span>)</strong></td>
+                <td data-label="التشنج الحراري البسيط ( Simple Febrile Seizure — 80% )">إفاقة سريعة كاملة بدون شلل بؤري (<span class="en-term">Rapid Recovery to Normal Baseline, No Todd's Paresis</span>).</td>
+                <td data-label="التشنج الحراري المركب ( Complex Febrile Seizure — 20% )">قد يعقبه خمول مطول أو شلل تود البؤري العابر (<span class="en-term">Prolonged Post-Ictal Obtundation or Transient Unilateral Todd's Paralysis</span>).</td>
               </tr>
             </tbody>
           </table>
@@ -1965,32 +2008,32 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>المظهر والضغط (<span class="en-term">Appearance &amp; Pressure</span>)</strong></td>
-                <td>رائق كالماء (<span class="en-term">Crystal Clear, Normal Pressure</span>).</td>
-                <td>معكر/صديدي وضغط مرتفع جداً (<span class="en-term">Turbid / Purulent, Markedly Elevated Pressure</span>).</td>
-                <td>رائق أو متألق قليلاً (<span class="en-term">Clear, Normal/Slightly Elevated Pressure</span>).</td>
-                <td>أصفر قشّي يكون شبكة عنكبوتية عند تركه (<span class="en-term">Xanthochromic / Cobweb Coagulum on Standing</span>).</td>
+                <td data-label="تحليل سائل النخاع ( CSF Parameter )"><strong>المظهر والضغط (<span class="en-term">Appearance &amp; Pressure</span>)</strong></td>
+                <td data-label="طبيعي ( Normal CSF )">رائق كالماء (<span class="en-term">Crystal Clear, Normal Pressure</span>).</td>
+                <td data-label="بكتيري صديدي ( Acute Bacterial Meningitis )">معكر/صديدي وضغط مرتفع جداً (<span class="en-term">Turbid / Purulent, Markedly Elevated Pressure</span>).</td>
+                <td data-label="فيروسي عقيم ( Viral / Aseptic Meningitis )">رائق أو متألق قليلاً (<span class="en-term">Clear, Normal/Slightly Elevated Pressure</span>).</td>
+                <td data-label="درني ( Tuberculous Meningitis — TBM )">أصفر قشّي يكون شبكة عنكبوتية عند تركه (<span class="en-term">Xanthochromic / Cobweb Coagulum on Standing</span>).</td>
               </tr>
               <tr>
-                <td><strong>الخلايا ونوعها (<span class="en-term">WBC Count &amp; Differential</span>)</strong></td>
-                <td><span class="en-term">&lt; 5 cells/mm³ (Lymphocytes)</span>.</td>
-                <td><strong><span class="en-term">1,000 – &gt;10,000/mm³</span> (أغلبها خلايا متعادلة <span class="en-term">&gt;80% Polymorphonuclear Neutrophils — PMNs</span>)</strong>.</td>
-                <td><span class="en-term">10 – 500/mm³</span> (أغلبها خلايا لمفاوية <span class="en-term">Lymphocytic Predominance</span>).</td>
-                <td><span class="en-term">100 – 500/mm³</span> (<span class="en-term">Lymphocytic Predominance</span>).</td>
+                <td data-label="تحليل سائل النخاع ( CSF Parameter )"><strong>الخلايا ونوعها (<span class="en-term">WBC Count &amp; Differential</span>)</strong></td>
+                <td data-label="طبيعي ( Normal CSF )"><span class="en-term">&lt; 5 cells/mm³ (Lymphocytes)</span>.</td>
+                <td data-label="بكتيري صديدي ( Acute Bacterial Meningitis )"><strong><span class="en-term">1,000 – &gt;10,000/mm³</span> (أغلبها خلايا متعادلة <span class="en-term">&gt;80% Polymorphonuclear Neutrophils — PMNs</span>)</strong>.</td>
+                <td data-label="فيروسي عقيم ( Viral / Aseptic Meningitis )"><span class="en-term">10 – 500/mm³</span> (أغلبها خلايا لمفاوية <span class="en-term">Lymphocytic Predominance</span>).</td>
+                <td data-label="درني ( Tuberculous Meningitis — TBM )"><span class="en-term">100 – 500/mm³</span> (<span class="en-term">Lymphocytic Predominance</span>).</td>
               </tr>
               <tr>
-                <td><strong>البروتين (<span class="en-term">CSF Protein</span>)</strong></td>
-                <td><span class="en-term">15 – 45 mg/dL</span>.</td>
-                <td>مرتفع جداً (<span class="en-term">Markedly Elevated 100 – 500 mg/dL</span>).</td>
-                <td>طبيعي أو مرتفع قليلاً (<span class="en-term">Normal or Mildly Elevated 50 – 100 mg/dL</span>).</td>
-                <td>مرتفع بشدة فائقة (<span class="en-term">Extremely High 100 – &gt;1,000 mg/dL — Froin Syndrome</span>).</td>
+                <td data-label="تحليل سائل النخاع ( CSF Parameter )"><strong>البروتين (<span class="en-term">CSF Protein</span>)</strong></td>
+                <td data-label="طبيعي ( Normal CSF )"><span class="en-term">15 – 45 mg/dL</span>.</td>
+                <td data-label="بكتيري صديدي ( Acute Bacterial Meningitis )">مرتفع جداً (<span class="en-term">Markedly Elevated 100 – 500 mg/dL</span>).</td>
+                <td data-label="فيروسي عقيم ( Viral / Aseptic Meningitis )">طبيعي أو مرتفع قليلاً (<span class="en-term">Normal or Mildly Elevated 50 – 100 mg/dL</span>).</td>
+                <td data-label="درني ( Tuberculous Meningitis — TBM )">مرتفع بشدة فائقة (<span class="en-term">Extremely High 100 – &gt;1,000 mg/dL — Froin Syndrome</span>).</td>
               </tr>
               <tr>
-                <td><strong>السكر (<span class="en-term">CSF Glucose</span>)</strong></td>
-                <td><span class="en-term">50 – 80 mg/dL (&gt;60% of Serum Glucose)</span>.</td>
-                <td>منخفض جداً (<span class="en-term">Hypoglycorrhachia &lt; 40 mg/dL or &lt; 40% of Serum Glucose</span>).</td>
-                <td>طبيعي (<span class="en-term">Normal &gt; 50 mg/dL</span>).</td>
-                <td>منخفض جداً (<span class="en-term">Very Low &lt; 40 mg/dL + Low CSF Chloride</span>).</td>
+                <td data-label="تحليل سائل النخاع ( CSF Parameter )"><strong>السكر (<span class="en-term">CSF Glucose</span>)</strong></td>
+                <td data-label="طبيعي ( Normal CSF )"><span class="en-term">50 – 80 mg/dL (&gt;60% of Serum Glucose)</span>.</td>
+                <td data-label="بكتيري صديدي ( Acute Bacterial Meningitis )">منخفض جداً (<span class="en-term">Hypoglycorrhachia &lt; 40 mg/dL or &lt; 40% of Serum Glucose</span>).</td>
+                <td data-label="فيروسي عقيم ( Viral / Aseptic Meningitis )">طبيعي (<span class="en-term">Normal &gt; 50 mg/dL</span>).</td>
+                <td data-label="درني ( Tuberculous Meningitis — TBM )">منخفض جداً (<span class="en-term">Very Low &lt; 40 mg/dL + Low CSF Chloride</span>).</td>
               </tr>
             </tbody>
           </table>
@@ -2153,34 +2196,34 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>1. الشلل التشنجي المزدوج (<span class="en-term">Spastic Diplegic CP — Little's Disease</span>)</strong></td>
-                <td>إصابة المادة البيضاء حول البطينات الجانبية (<span class="en-term">Periventricular Leukomalacia — PVL</span>؛ تصيب ألياف الساقين القريبة من البطينات).</td>
-                <td><strong>الأطفال الخدج (<span class="en-term">Prematurity &lt; 32 weeks &amp; Intraventricular Hemorrhage — IVH</span>)</strong>.</td>
-                <td>تيبس الساقين أكثر بكثير من الذراعين (<span class="en-term">Lower Limbs Spasticity &gt;&gt; Upper Limbs</span>)، تقاطع الساقين كالمقص عند رفع الطفل (<span class="en-term">Scissoring Posture due to Adductor Spasm</span>)، المشي على أطراف الأصابع (<span class="en-term">Toe-Walking / Equinus Gait</span>)، ذكاء قريب من الطبيعي، وعيون حَوَل (<span class="en-term">Strabismus</span>).</td>
+                <td data-label="النوع الإكلينيكي للـ CP ( Clinical Subtype )"><strong>1. الشلل التشنجي المزدوج (<span class="en-term">Spastic Diplegic CP — Little's Disease</span>)</strong></td>
+                <td data-label="مكان الإصابة التشريحي بالمخ ( Neuroanatomical Site &amp; MRI Finding )">إصابة المادة البيضاء حول البطينات الجانبية (<span class="en-term">Periventricular Leukomalacia — PVL</span>؛ تصيب ألياف الساقين القريبة من البطينات).</td>
+                <td data-label="السبب الأشهر حول الولادة ( Classic Perinatal Etiology )"><strong>الأطفال الخدج (<span class="en-term">Prematurity &lt; 32 weeks &amp; Intraventricular Hemorrhage — IVH</span>)</strong>.</td>
+                <td data-label="علامات الفحص العصبي بالـ Medical Terms ( Key Neurological Examination Signs )">تيبس الساقين أكثر بكثير من الذراعين (<span class="en-term">Lower Limbs Spasticity &gt;&gt; Upper Limbs</span>)، تقاطع الساقين كالمقص عند رفع الطفل (<span class="en-term">Scissoring Posture due to Adductor Spasm</span>)، المشي على أطراف الأصابع (<span class="en-term">Toe-Walking / Equinus Gait</span>)، ذكاء قريب من الطبيعي، وعيون حَوَل (<span class="en-term">Strabismus</span>).</td>
               </tr>
               <tr>
-                <td><strong>2. الشلل التشنجي الرباعي (<span class="en-term">Spastic Quadriplegic CP — Most Severe!</span>)</strong></td>
-                <td>نخر قشري وتحت قشري شامل وتلين دماغي متعدد التكيسات (<span class="en-term">Diffuse Cortical-Subcortical Atrophy &amp; Multicystic Encephalomalacia</span>).</td>
-                <td><strong>الاختناق الوليدي الشديد (<span class="en-term">Severe Perinatal Birth Asphyxia / HIE</span>) أو التهاب السحايا</strong>.</td>
-                <td>تيبس الأطراف الأربعة مع ارتخاء الرقبة والجذع (<span class="en-term">Four-Limb UMNL Spasticity + Central Truncal Hypotonia</span>)، صغر حجم الرأس (<span class="en-term">Secondary Microcephaly</span>)، <strong>شلل بصلي كاذب وعسر بلع وشرقة (<span class="en-term">Pseudobulbar Palsy, Dysphagia, Sialorrhea, &amp; Aspiration</span>)</strong>، صرع (&gt;50%)، وإعاقة ذهنية.</td>
+                <td data-label="النوع الإكلينيكي للـ CP ( Clinical Subtype )"><strong>2. الشلل التشنجي الرباعي (<span class="en-term">Spastic Quadriplegic CP — Most Severe!</span>)</strong></td>
+                <td data-label="مكان الإصابة التشريحي بالمخ ( Neuroanatomical Site &amp; MRI Finding )">نخر قشري وتحت قشري شامل وتلين دماغي متعدد التكيسات (<span class="en-term">Diffuse Cortical-Subcortical Atrophy &amp; Multicystic Encephalomalacia</span>).</td>
+                <td data-label="السبب الأشهر حول الولادة ( Classic Perinatal Etiology )"><strong>الاختناق الوليدي الشديد (<span class="en-term">Severe Perinatal Birth Asphyxia / HIE</span>) أو التهاب السحايا</strong>.</td>
+                <td data-label="علامات الفحص العصبي بالـ Medical Terms ( Key Neurological Examination Signs )">تيبس الأطراف الأربعة مع ارتخاء الرقبة والجذع (<span class="en-term">Four-Limb UMNL Spasticity + Central Truncal Hypotonia</span>)، صغر حجم الرأس (<span class="en-term">Secondary Microcephaly</span>)، <strong>شلل بصلي كاذب وعسر بلع وشرقة (<span class="en-term">Pseudobulbar Palsy, Dysphagia, Sialorrhea, &amp; Aspiration</span>)</strong>، صرع (&gt;50%)، وإعاقة ذهنية.</td>
               </tr>
               <tr>
-                <td><strong>3. الشلل التشنجي الشقي (<span class="en-term">Spastic Hemiplegic CP</span>)</strong></td>
-                <td>جلطة في الشريان المخي الأوسط في جهة واحدة (<span class="en-term">Unilateral Middle Cerebral Artery [MCA] Perinatal Arterial Ischemic Stroke / Porencephalic Cyst</span>).</td>
-                <td>جلطة دماغية داخل الرحم أو حول الولادة (<span class="en-term">Perinatal Stroke / Thrombophilia</span>).</td>
-                <td>ضعف وتيبس في نصف الجسم (الذراع أشد إصابة من الساق <span class="en-term">Upper Limb &gt; Lower Limb</span>)، قبضة اليد المغلقة على الإبهام (<span class="en-term">Cortical Thumb / Fisted Hand</span>)، تفضيل استخدام يد واحدة مبكراً قبل عمر سنة (<span class="en-term">Early Hand Preference &lt; 12 months — Red Flag!</span>)، ومشية الحصد (<span class="en-term">Circumduction Gait</span>).</td>
+                <td data-label="النوع الإكلينيكي للـ CP ( Clinical Subtype )"><strong>3. الشلل التشنجي الشقي (<span class="en-term">Spastic Hemiplegic CP</span>)</strong></td>
+                <td data-label="مكان الإصابة التشريحي بالمخ ( Neuroanatomical Site &amp; MRI Finding )">جلطة في الشريان المخي الأوسط في جهة واحدة (<span class="en-term">Unilateral Middle Cerebral Artery [MCA] Perinatal Arterial Ischemic Stroke / Porencephalic Cyst</span>).</td>
+                <td data-label="السبب الأشهر حول الولادة ( Classic Perinatal Etiology )">جلطة دماغية داخل الرحم أو حول الولادة (<span class="en-term">Perinatal Stroke / Thrombophilia</span>).</td>
+                <td data-label="علامات الفحص العصبي بالـ Medical Terms ( Key Neurological Examination Signs )">ضعف وتيبس في نصف الجسم (الذراع أشد إصابة من الساق <span class="en-term">Upper Limb &gt; Lower Limb</span>)، قبضة اليد المغلقة على الإبهام (<span class="en-term">Cortical Thumb / Fisted Hand</span>)، تفضيل استخدام يد واحدة مبكراً قبل عمر سنة (<span class="en-term">Early Hand Preference &lt; 12 months — Red Flag!</span>)، ومشية الحصد (<span class="en-term">Circumduction Gait</span>).</td>
               </tr>
               <tr>
-                <td><strong>4. الشلل الحركي اللاتناسقي / الكنعي (<span class="en-term">Dyskinetic / Choreoathetoid / Dystonic CP</span>)</strong></td>
-                <td>إصابة النوى القاعدية والمهاد (<span class="en-term">Basal Ganglia [Globus Pallidus &amp; Putamen] &amp; Thalamus — Status Marmoratus</span>).</td>
-                <td><strong>اليرقان النووي (<span class="en-term">Severe Neonatal Hyperbilirubinemia / Kernicterus</span>) أو اختناق حاد مكتمل النمو</strong>.</td>
-                <td>ارتخاء عضلي في السنة الأولى يتحول لحركات لاإرادية التوائية بطيئة (<span class="en-term">Writhing Athetoid &amp; Abrupt Choreiform Movements</span>) تختفي أثناء النوم وتزداد بالانفعال، عسر النطق (<span class="en-term">Dysarthria</span>)، و<strong>صمم عصبي حسي (<span class="en-term">High-Frequency Sensorineural Deafness</span>)</strong> مع ذكاء محفوظ غالباً.</td>
+                <td data-label="النوع الإكلينيكي للـ CP ( Clinical Subtype )"><strong>4. الشلل الحركي اللاتناسقي / الكنعي (<span class="en-term">Dyskinetic / Choreoathetoid / Dystonic CP</span>)</strong></td>
+                <td data-label="مكان الإصابة التشريحي بالمخ ( Neuroanatomical Site &amp; MRI Finding )">إصابة النوى القاعدية والمهاد (<span class="en-term">Basal Ganglia [Globus Pallidus &amp; Putamen] &amp; Thalamus — Status Marmoratus</span>).</td>
+                <td data-label="السبب الأشهر حول الولادة ( Classic Perinatal Etiology )"><strong>اليرقان النووي (<span class="en-term">Severe Neonatal Hyperbilirubinemia / Kernicterus</span>) أو اختناق حاد مكتمل النمو</strong>.</td>
+                <td data-label="علامات الفحص العصبي بالـ Medical Terms ( Key Neurological Examination Signs )">ارتخاء عضلي في السنة الأولى يتحول لحركات لاإرادية التوائية بطيئة (<span class="en-term">Writhing Athetoid &amp; Abrupt Choreiform Movements</span>) تختفي أثناء النوم وتزداد بالانفعال، عسر النطق (<span class="en-term">Dysarthria</span>)، و<strong>صمم عصبي حسي (<span class="en-term">High-Frequency Sensorineural Deafness</span>)</strong> مع ذكاء محفوظ غالباً.</td>
               </tr>
               <tr>
-                <td><strong>5. الشلل الرنحي المخيخي (<span class="en-term">Ataxic CP — Rare 5%</span>)</strong></td>
-                <td>ضمور أو تشوه بالمخيخ (<span class="en-term">Cerebellar Vermis/Hemispheric Hypoplasia</span>).</td>
-                <td>تشوهات خلقية بالمخيخ أو إصابات ما قبل الولادة.</td>
-                <td>ارتخاء عضلي (<span class="en-term">Hypotonia</span>)، مشية ترنحية واسعة القاعدة (<span class="en-term">Wide-Based Ataxic Gait</span>)، رعشة قصدية (<span class="en-term">Intention Tremor, Dysmetria, &amp; Nystagmus</span>).</td>
+                <td data-label="النوع الإكلينيكي للـ CP ( Clinical Subtype )"><strong>5. الشلل الرنحي المخيخي (<span class="en-term">Ataxic CP — Rare 5%</span>)</strong></td>
+                <td data-label="مكان الإصابة التشريحي بالمخ ( Neuroanatomical Site &amp; MRI Finding )">ضمور أو تشوه بالمخيخ (<span class="en-term">Cerebellar Vermis/Hemispheric Hypoplasia</span>).</td>
+                <td data-label="السبب الأشهر حول الولادة ( Classic Perinatal Etiology )">تشوهات خلقية بالمخيخ أو إصابات ما قبل الولادة.</td>
+                <td data-label="علامات الفحص العصبي بالـ Medical Terms ( Key Neurological Examination Signs )">ارتخاء عضلي (<span class="en-term">Hypotonia</span>)، مشية ترنحية واسعة القاعدة (<span class="en-term">Wide-Based Ataxic Gait</span>)، رعشة قصدية (<span class="en-term">Intention Tremor, Dysmetria, &amp; Nystagmus</span>).</td>
               </tr>
             </tbody>
           </table>
