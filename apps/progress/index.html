@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b1220">
+<title>خط التقدم — Salah Psych</title>
+<style>
+:root{
+  --bg:#0b1220;--card:#111c2e;--tx:#e8eef7;--mut:#9fb0c6;--acc:#34d399;--bd:#22304a;
+  --blue:#60a5fa;--purple:#a78bfa;--warn:#fbbf24;--bad:#f87171;--deep:#0a1524;
+  --r-card:14px;--r-row:10px;--r-pill:999px;
+  --lift:0 4px 12px -4px rgba(0,0,0,.7),0 30px 64px -30px rgba(0,0,0,.95);
+  --hair:inset 0 1px 0 rgba(255,255,255,.10);
+  --mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:'Cairo','Segoe UI',Tahoma,system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.7;-webkit-text-size-adjust:100%}
+.wrap{max-width:880px;margin:0 auto;padding:16px 14px 56px}
+a{color:var(--blue)}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 10px}
+.back{font-size:12.5px;text-decoration:none;color:var(--mut);border:1px solid var(--bd);border-radius:var(--r-pill);padding:6px 11px;background:#101d30;min-height:32px;display:inline-flex;align-items:center}
+.back:hover,.back:focus-visible{color:var(--tx);border-color:var(--acc)}
+.btn{font:inherit;font-size:12.5px;font-weight:700;color:var(--tx);background:linear-gradient(180deg,#16273f,#111c2e);border:1px solid var(--bd);border-radius:var(--r-pill);padding:7px 13px;min-height:34px;cursor:pointer;box-shadow:var(--hair)}
+.btn:hover{border-color:var(--acc)}
+.btn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+h1{font-size:26px;line-height:1.35;margin:0 0 4px;color:#fff;font-weight:800;overflow-wrap:anywhere}
+h1 .en{font-size:14px;font-weight:700;color:var(--mut);font-family:var(--mono);direction:ltr;unicode-bidi:isolate;display:inline-block;margin-inline-start:6px}
+.sub{margin:0 0 14px;color:var(--mut);font-size:13.5px;overflow-wrap:anywhere}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:var(--r-card);box-shadow:var(--hair),0 10px 24px -18px #000;padding:14px}
+/* ===== overall ===== */
+.overall{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;margin-bottom:14px;background:linear-gradient(180deg,#13233a,#111c2e)}
+.ov-pct{font-family:var(--mono);font-size:38px;line-height:1;font-weight:700;color:var(--acc);direction:ltr;unicode-bidi:isolate}
+.ov-pct small{font-size:18px;color:var(--mut)}
+.ov-cap{font-size:12.5px;color:var(--mut);margin-top:6px}
+.ov-meta{font-size:12.5px;color:var(--mut);margin-top:7px}
+.ov-meta b{color:var(--tx);font-weight:700}
+.ov-status{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:9px;font-size:12.5px;color:var(--mut)}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:var(--r-pill);padding:3px 9px;font-size:12px;font-weight:700;border:1px solid #2b3d59;background:#0e1a2b;color:var(--mut)}
+.pill .d{width:8px;height:8px;border-radius:var(--r-pill);background:#5b6b82;flex:0 0 auto}
+.pill.ok{color:#8ff0c9;border-color:#1f5a45;background:rgba(52,211,153,.10)}
+.pill.ok .d{background:var(--acc);box-shadow:0 0 0 3px rgba(52,211,153,.18)}
+.pill.warn{color:#fcd34d;border-color:#5b4a1c;background:rgba(251,191,36,.10)}
+.pill.warn .d{background:var(--warn)}
+/* ===== bars ===== */
+.bar{height:8px;border-radius:var(--r-pill);background:var(--deep);overflow:hidden;border:1px solid #1b2940}
+.bar.big{height:12px}
+.bar>i{display:block;height:100%;width:0;border-radius:var(--r-pill);background:linear-gradient(270deg,var(--acc),#5fd6a8 60%,var(--blue));transition:width .45s ease}
+/* ===== jump ===== */
+.jump{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;padding:0;list-style:none}
+.jump a{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;text-decoration:none;color:var(--tx);background:linear-gradient(180deg,#16273f,#111c2e);border:1px solid var(--bd);border-radius:var(--r-pill);padding:6px 11px;min-height:32px;box-shadow:var(--hair)}
+.jump a:hover{border-color:var(--acc)}
+.jump a .n{font-family:var(--mono);font-size:12px;color:var(--acc);direction:ltr;unicode-bidi:isolate}
+/* ===== group ===== */
+.grp{margin:0 0 12px;scroll-margin-top:12px}
+.grp-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 12px;margin-bottom:9px}
+.grp-h h2{margin:0;font-size:16.5px;font-weight:800;color:#fff;overflow-wrap:anywhere}
+.grp-h h2 .en{font-size:12px;font-weight:700;color:var(--mut);font-family:var(--mono);direction:ltr;unicode-bidi:isolate;display:inline-block;margin-inline-start:6px}
+.grp-pct{display:flex;align-items:baseline;gap:8px;font-size:12.5px;color:var(--mut)}
+.grp-pct .p{font-family:var(--mono);font-size:15px;font-weight:700;color:var(--tx);direction:ltr;unicode-bidi:isolate}
+.grp>.bar{margin-bottom:12px}
+/* ===== task ===== */
+.task{padding:11px 0 0;border-top:1px solid #1b2940;margin-top:11px}
+.task:first-of-type{border-top:0;margin-top:0;padding-top:0}
+.t-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:6px}
+.t-name{font-size:14px;font-weight:700;color:var(--tx);overflow-wrap:anywhere}
+.t-pct{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--acc);direction:ltr;unicode-bidi:isolate;flex:0 0 auto}
+.t-pct.zero{color:var(--mut)}
+.bar.sm{height:6px;margin-bottom:9px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin:0;padding:0;list-style:none}
+.st{display:flex;align-items:center;gap:7px;padding:6px 9px;border-radius:var(--r-row);background:#0e1a2b;border:1px solid #1b2940;font-size:12.5px;line-height:1.4;color:var(--mut);overflow-wrap:anywhere}
+.st .sd{flex:0 0 auto;width:15px;height:15px;border-radius:var(--r-pill);display:grid;place-items:center;font-size:10px;line-height:1;border:1px solid #3b4a63;color:#7f90a6;background:transparent}
+.st.done{color:#dff5ec;border-color:#1f5a45;background:rgba(52,211,153,.09)}
+.st.done .sd{color:#0b1220;background:var(--acc);border-color:var(--acc);font-weight:900}
+.st.active{color:#fdf1cf;border-color:#5b4a1c;background:rgba(251,191,36,.09)}
+.st.active .sd{color:var(--warn);border-color:var(--warn);background:rgba(251,191,36,.16)}
+.st.active .sd i{width:6px;height:6px;border-radius:var(--r-pill);background:var(--warn);display:block;animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.7)}}
+.note{margin:9px 2px 0;font-size:12.5px;color:var(--mut);overflow-wrap:anywhere}
+.note::before{content:"↳ ";color:#5b6b82}
+.foot{margin:22px 2px 0;font-size:12.5px;color:var(--mut)}
+.foot code{font-family:var(--mono);font-size:12px;direction:ltr;unicode-bidi:isolate;color:#c3d0e0}
+.empty{font-size:13px;color:var(--mut);padding:10px 2px}
+@media (max-width:430px){
+  .overall{grid-template-columns:1fr;gap:10px}
+  .ov-pct{font-size:32px}
+  .steps{grid-template-columns:1fr 1fr}
+}
+@media (max-width:340px){.steps{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{
+  html,body{background:#fff;color:#000}
+  .wrap{max-width:none;padding:0}
+  .topline,.jump,.btn,.pill{display:none!important}
+  h1,h1 .en,.grp-h h2,.grp-h h2 .en,.t-name{color:#000}
+  .card{background:#fff;border:1px solid #b9c0cc;box-shadow:none;break-inside:avoid;page-break-inside:avoid;margin-bottom:10px}
+  .overall{background:#fff}
+  .bar{background:#e6e9ef;border-color:#b9c0cc}
+  .bar>i{background:#2f7d5f!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .st{background:#f6f7f9;border-color:#c8ced8;color:#111}
+  .st.done{background:#eaf6f0;border-color:#7fbfa5;color:#0d2b20}
+  .st.done .sd{background:#1f7a58;border-color:#1f7a58;color:#fff}
+  .st.active{background:#fdf6e3;border-color:#c9a94a;color:#3a2c05}
+  .st.active .sd{border-color:#a9822a;color:#a9822a}
+  .ov-pct,.t-pct,.grp-pct .p{color:#1f7a58}
+  .sub,.ov-cap,.ov-meta,.grp-pct,.note,.foot{color:#333}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topline">
+    <a class="back" href="/">→ الرئيسية</a>
+    <button class="btn" id="print" type="button">طباعة</button>
+  </div>
+
+  <header>
+    <h1>خط التقدم<span class="en">Progress</span></h1>
+    <p class="sub">كل التشيك ليستات في صفحة واحدة — بتتحدّث لوحدها كل دقيقة من غير ما تعمل حاجة.</p>
+  </header>
+
+  <section class="card overall" aria-label="الإجمالي">
+    <div>
+      <div class="ov-pct" id="ov-pct">—<small>٪</small></div>
+      <div class="ov-cap">إجمالي المشروع</div>
+    </div>
+    <div>
+      <div class="bar big"><i id="ov-bar"></i></div>
+      <div class="ov-meta" id="ov-steps">…</div>
+      <div class="ov-status">
+        <span class="pill" id="net"><span class="d"></span><span id="net-t">بيتصل…</span></span>
+        <span id="upd">آخر تحديث: —</span>
+      </div>
+    </div>
+  </section>
+
+  <nav aria-label="المجموعات"><ul class="jump" id="jump"></ul></nav>
+
+  <main id="groups"><p class="empty">بيحمّل…</p></main>
+
+  <footer class="foot">
+    <p>الصفحة دي بتقرا <code>progress.json</code> وبتحدّث نفسها كل ٦٠ ثانية. لو النت قطع بتفضل شغالة بآخر نسخة وصلت.</p>
+  </footer>
+</div>
+
+<noscript><div class="wrap"><p class="empty">الصفحة محتاجة JavaScript عشان تعرض النسب.</p></div></noscript>
+
+<script>
+const FALLBACK = {
+  "updated_at": "2026-12-22T21:30:00+02:00",
+  "groups": [
+    {
+      "id": "lessons",
+      "title": "الدروس",
+      "title_en": "Lessons",
+      "step_names": [
+        "مراجعة البنود",
+        "تطبيق الإصلاحات",
+        "المراجعة البصرية",
+        "الرفع"
+      ],
+      "tasks": [
+        {
+          "name": "درس ٠١",
+          "steps": [
+            "done",
+            "done",
+            "pending",
+            "done"
+          ],
+          "pct": 75
+        },
+        {
+          "name": "درس ٠٢",
+          "steps": [
+            "done",
+            "done",
+            "pending",
+            "done"
+          ],
+          "pct": 75
+        },
+        {
+          "name": "درس ٠٣",
+          "steps": [
+            "done",
+            "active",
+            "pending",
+            "pending"
+          ],
+          "pct": 38
+        },
+        {
+          "name": "درس ٠٧",
+          "steps": [
+            "done",
+            "active",
+            "pending",
+            "pending"
+          ],
+          "pct": 38
+        },
+        {
+          "name": "درس ١١",
+          "steps": [
+            "done",
+            "active",
+            "pending",
+            "pending"
+          ],
+          "pct": 38
+        },
+        {
+          "name": "درس ٠٤",
+          "steps": [
+            "done",
+            "pending",
+            "pending",
+            "pending"
+          ],
+          "pct": 25
+        },
+        {
+          "name": "درس ٠٥",
+          "steps": [
+            "done",
+            "pending",
+            "pending",
+            "pending"
+          ],
+          "pct": 25
+        },
+        {
+          "name": "درس ٠٦",
+          "steps": [
+            "done",
+            "pending",
+            "pending",
+            "pending"
+          ],
+          "pct": 25
+        },
+        {
+          "name": "درس ٠٨",
+          "steps": [
+            "done",
+            "pending",
+            "pending",
+            "pending"
+          ],
+          "pct": 25
+        },
+        {
+          "name": "درس ١٠",
+          "steps": [
+            "done",
+            "pending",
+            "pending",
+            "pending"
+          ],
+          "pct": 25
+        },
+        {
+          "name": "درس ١٢",
+          "steps": [
+            "done",
+            "pending",
+            "pending",
+            "pending"
+          ],
+          "pct": 25
+        }
+      ]
+    },
+    {
+      "id": "gp",
+      "title": "تطبيقات GP",
+      "title_en": "General Practice",
+      "step_names": [
+        "البنود",
+        "الإصلاحات",
+        "المراجعة البصرية",
+        "v8",
+        "الرفع",
+        "الدرايف"
+      ],
+      "tasks": [
+        {
+          "name": "تطبيقات GP",
+          "steps": [
+            "active",
+            "active",
+            "pending",
+            "pending",
+            "done",
+            "pending"
+          ],
+          "note": "الرفع خلص ٢٧ + ٢ مستبعدين · البنود ٧ من ٩٨"
+        }
+      ]
+    },
+    {
+      "id": "photos",
+      "title": "صور الأدوية",
+      "title_en": "Drug box photos",
+      "step_names": [
+        "بحث Drug Eye",
+        "صورة ≥٤٠٠px",
+        "الدرايف",
+        "الكارت",
+        "صف في الشيت"
+      ],
+      "tasks": [
+        {
+          "name": "صور العبوات",
+          "steps": [
+            "done",
+            "done",
+            "done",
+            "done",
+            "done"
+          ],
+          "pct": 93,
+          "note": "١٩٣ من ٢٠٨ · القلق والذهان صفر"
+        }
+      ]
+    },
+    {
+      "id": "casedesk",
+      "title": "CaseDesk",
+      "title_en": "CaseDesk",
+      "step_names": [
+        "الأسئلة",
+        "صفوف الخطة",
+        "الكلام والأمان",
+        "الشكوى الرئيسية",
+        "تغطية الداتا"
+      ],
+      "tasks": [
+        {
+          "name": "CaseDesk",
+          "steps": [
+            "done",
+            "pending",
+            "pending",
+            "pending",
+            "active"
+          ],
+          "pct": 25,
+          "note": "أعراض ٦٨ من ١٢٥ · تشخيصات ١١٩ من ٣٠٢"
+        }
+      ]
+    },
+    {
+      "id": "dose",
+      "title": "حاسبة الجرعات",
+      "title_en": "Dose calculator",
+      "step_names": [
+        "الكتالوج",
+        "قواعد الجرعة",
+        "الكلى والكبد"
+      ],
+      "tasks": [
+        {
+          "name": "حاسبة الجرعات",
+          "steps": [
+            "done",
+            "done",
+            "done"
+          ],
+          "pct": 100
+        }
+      ]
+    },
+    {
+      "id": "pharma",
+      "title": "الفارما",
+      "title_en": "Pharma",
+      "step_names": [
+        "الصور",
+        "الجرعات",
+        "الأسعار",
+        "التصنيف"
+      ],
+      "tasks": [
+        {
+          "name": "الفارما",
+          "steps": [
+            "active",
+            "active",
+            "active",
+            "pending"
+          ],
+          "pct": 89
+        }
+      ]
+    },
+    {
+      "id": "tools",
+      "title": "الأدوات",
+      "title_en": "Tools",
+      "tasks": [
+        {
+          "name": "سلّم التدرج",
+          "step_names": [
+            "البناء",
+            "البنود",
+            "الرفع"
+          ],
+          "steps": [
+            "done",
+            "pending",
+            "pending"
+          ],
+          "pct": 33
+        },
+        {
+          "name": "أداة التقييم المعرفي",
+          "step_names": [
+            "البناء",
+            "البنود",
+            "الرفع"
+          ],
+          "steps": [
+            "done",
+            "done",
+            "done"
+          ],
+          "pct": 100
+        },
+        {
+          "name": "جرد مصادر الأرقام",
+          "step_names": [
+            "الحصر",
+            "التحقق",
+            "التقرير"
+          ],
+          "steps": [
+            "done",
+            "active",
+            "pending"
+          ],
+          "pct": 40
+        },
+        {
+          "name": "صفحة اليوم في نوشن",
+          "step_names": [
+            "الصفحة"
+          ],
+          "steps": [
+            "done"
+          ],
+          "pct": 100
+        }
+      ]
+    },
+    {
+      "id": "tasks",
+      "title": "مهام",
+      "title_en": "Tasks",
+      "tasks": [
+        {
+          "name": "فولدر سالم",
+          "step_names": [
+            "التجميع",
+            "الرفع"
+          ],
+          "steps": [
+            "done",
+            "pending"
+          ],
+          "pct": 50
+        }
+      ]
+    }
+  ]
+};
+</script>
+<script>
+(function(){
+  "use strict";
+  var AR = "٠١٢٣٤٥٦٧٨٩";
+  var el = function(id){ return document.getElementById(id); };
+  function ar(v){ return String(v).replace(/[0-9]/g, function(d){ return AR[+d]; }); }
+  function num(n){ return ar(n); }
+  function pctText(p){ return num(Math.round(p)) + "٪"; }
+
+  var state = { data: null, lastFetchOk: null, online: null, timer: null };
+
+  function stepState(s){ return (s === "done" || s === "active") ? s : "pending"; }
+
+  function taskPct(t, group){
+    if (typeof t.pct === "number" && isFinite(t.pct)) return Math.max(0, Math.min(100, t.pct));
+    var st = Array.isArray(t.steps) ? t.steps : [];
+    if (!st.length) return 0;
+    var score = 0;
+    st.forEach(function(s){ var v = stepState(s); if (v === "done") score += 1; else if (v === "active") score += 0.5; });
+    return Math.round(score / st.length * 100);
+  }
+  function stepNames(t, group){
+    if (Array.isArray(t.step_names) && t.step_names.length) return t.step_names;
+    if (group && Array.isArray(group.step_names) && group.step_names.length) return group.step_names;
+    return [];
+  }
+  function countsOf(t, group){
+    var st = Array.isArray(t.steps) ? t.steps : [];
+    var names = stepNames(t, group);
+    var out = { done: 0, active: 0, total: st.length, items: [] };
+    st.forEach(function(s, i){
+      var v = stepState(s);
+      if (v === "done") out.done++;
+      else if (v === "active") out.active++;
+      out.items.push({ state: v, name: names[i] || ("خطوة " + num(i + 1)) });
+    });
+    return out;
+  }
+
+  function esc(s){
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
+    });
+  }
+
+  function fmtUpdated(iso){
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return "آخر تحديث: —";
+    var parts;
+    try {
+      parts = new Intl.DateTimeFormat("ar-EG", {
+        timeZone: "Africa/Cairo", day: "numeric", month: "long",
+        hour: "2-digit", minute: "2-digit", hour12: true
+      }).formatToParts(d);
+    } catch (e) { return "آخر تحديث: —"; }
+    var m = {};
+    parts.forEach(function(p){ m[p.type] = p.value; });
+    var time = (m.hour || "") + ":" + (m.minute || "") + (m.dayPeriod ? " " + m.dayPeriod : "");
+    return "آخر تحديث: " + (m.day || "") + " " + (m.month || "") + " · " + time;
+  }
+
+  function render(data){
+    if (!data || !Array.isArray(data.groups)) return;
+    var groups = data.groups;
+    var totalSteps = 0, doneSteps = 0, activeSteps = 0;
+
+    var jumpHtml = "";
+    var mainHtml = "";
+
+    groups.forEach(function(g, gi){
+      var gid = "g-" + (g.id || gi);
+      var tasks = Array.isArray(g.tasks) ? g.tasks.slice() : [];
+      var scored = tasks.map(function(t){
+        var c = countsOf(t, g);
+        return { t: t, c: c, pct: taskPct(t, g) };
+      });
+      scored.sort(function(a, b){ return b.pct - a.pct; });
+
+      var gTotal = 0, gScore = 0, gDone = 0, gActive = 0;
+      scored.forEach(function(x){
+        gTotal += x.c.total;
+        gScore += x.c.done + x.c.active * 0.5;
+        gDone += x.c.done;
+        gActive += x.c.active;
+        totalSteps += x.c.total;
+        doneSteps += x.c.done;
+        activeSteps += x.c.active;
+      });
+      var gPct = gTotal ? Math.round(gScore / gTotal * 100) : 0;
+
+      jumpHtml += '<li><a href="#' + gid + '">' + esc(g.title || g.id || "") +
+        ' <span class="n">' + num(gPct) + '٪</span></a></li>';
+
+      var tasksHtml = "";
+      scored.forEach(function(x){
+        var t = x.t, c = x.c;
+        var stepsHtml = "";
+        c.items.forEach(function(it){
+          var inner = it.state === "done" ? "✓" : (it.state === "active" ? "<i></i>" : "·");
+          stepsHtml += '<li class="st ' + it.state + '"><span class="sd" aria-hidden="true">' +
+            inner + '</span><span>' + esc(it.name) + '</span></li>';
+        });
+        var sameName = (t.name || "") === (g.title || "");
+        tasksHtml +=
+          '<div class="task">' +
+            '<div class="t-h">' + (sameName ? '<span></span>' : '<span class="t-name">' + esc(t.name) + '</span>') +
+            '<span class="t-pct' + (x.pct === 0 ? " zero" : "") + '">' + pctText(x.pct) + '</span></div>' +
+            '<div class="bar sm" role="progressbar" aria-valuenow="' + Math.round(x.pct) +
+              '" aria-valuemin="0" aria-valuemax="100" aria-label="' + esc(t.name) + '"><i style="width:' + x.pct + '%"></i></div>' +
+            (stepsHtml ? '<ul class="steps">' + stepsHtml + '</ul>' : '') +
+            (t.note ? '<p class="note">' + esc(t.note) + '</p>' : '') +
+          '</div>';
+      });
+
+      mainHtml +=
+        '<section class="card grp" id="' + gid + '" aria-label="' + esc(g.title || "") + '">' +
+          '<div class="grp-h"><h2>' + esc(g.title || g.id || "") +
+            (g.title_en ? '<span class="en">' + esc(g.title_en) + '</span>' : '') + '</h2>' +
+            '<div class="grp-pct"><span class="p">' + pctText(gPct) + '</span>' +
+            '<span>' + num(gDone) + ' من ' + num(gTotal) + ' خطوة' +
+            (gActive ? ' · ' + num(gActive) + ' شغالة' : '') + '</span></div>' +
+          '</div>' +
+          '<div class="bar" role="progressbar" aria-valuenow="' + gPct + '" aria-valuemin="0" aria-valuemax="100" aria-label="' +
+            esc(g.title || "") + '"><i style="width:' + gPct + '%"></i></div>' +
+          '<div class="tasks">' + tasksHtml + '</div>' +
+        '</section>';
+    });
+
+    el("jump").innerHTML = jumpHtml;
+    el("groups").innerHTML = mainHtml || '<p class="empty">مفيش مجموعات في الداتا.</p>';
+
+    var ovPct = totalSteps ? Math.round((doneSteps + activeSteps * 0.5) / totalSteps * 100) : 0;
+    el("ov-pct").innerHTML = num(ovPct) + '<small>٪</small>';
+    el("ov-bar").style.width = ovPct + "%";
+    var ov = el("ov-steps");
+    ov.innerHTML = '<b>' + num(doneSteps) + '</b> خطوة خلصت من <b>' + num(totalSteps) + '</b>' +
+      (activeSteps ? ' · <b>' + num(activeSteps) + '</b> شغالين دلوقتي' : '');
+
+    el("upd").textContent = fmtUpdated(data.updated_at);
+  }
+
+  function setNet(ok, why){
+    var pill = el("net"), label = el("net-t");
+    pill.classList.remove("ok", "warn");
+    if (ok === true) { pill.classList.add("ok"); label.textContent = "متصل"; }
+    else if (ok === false) { pill.classList.add("warn"); label.textContent = why || "مش متصل — بآخر نسخة"; }
+    else { label.textContent = "بيتصل…"; }
+  }
+
+  function load(){
+    if (state.inFlight) return;
+    state.inFlight = true;
+    var url = "progress.json?t=" + Date.now();
+    var p;
+    try { p = fetch(url, { cache: "no-store" }); } catch (e) { p = Promise.reject(e); }
+    p.then(function(r){
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    }).then(function(d){
+      if (!d || !Array.isArray(d.groups)) throw new Error("bad shape");
+      state.data = d;
+      state.lastFetchOk = Date.now();
+      render(d);
+      setNet(true);
+    }).catch(function(){
+      setNet(false);
+      if (state.data) { render(state.data); }
+      else if (!state.shownFallback) { state.shownFallback = true; render(FALLBACK); }
+    }).then(function(){
+      state.inFlight = false;
+    });
+  }
+
+  el("print").addEventListener("click", function(){ window.print(); });
+
+  render(FALLBACK);
+  setNet(null);
+  load();
+  state.timer = setInterval(load, 60000);
+  document.addEventListener("visibilitychange", function(){
+    if (!document.hidden) load();
+  });
+})();
+</script>
+</body>
+</html>
