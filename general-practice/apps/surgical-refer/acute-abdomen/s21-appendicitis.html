@@ -523,7 +523,7 @@
 
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
       gap: 0.75rem;
     }
 
@@ -861,7 +861,7 @@
        ========================================================================== */
     .calc-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(410px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(410px, 100%), 1fr));
       gap: 1.25rem;
     }
 
@@ -895,7 +895,7 @@
 
     .form-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr));
       gap: 0.65rem;
     }
 
@@ -933,7 +933,7 @@
 
     .check-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
       gap: 0.45rem;
     }
 
@@ -1046,7 +1046,7 @@
        ========================================================================== */
     .atlas-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(480px, 100%), 1fr));
       gap: 1.25rem;
     }
 
@@ -1248,7 +1248,7 @@
 
     .fc-grid-container {
       display: none;
-      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(350px, 100%), 1fr));
       gap: 1rem;
       margin-top: 1rem;
     }
@@ -1304,7 +1304,7 @@
 
     .cheat-grid-6 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr));
       gap: 1rem;
     }
 
@@ -1377,7 +1377,7 @@
        ========================================================================== */
     .med-cards-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(430px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(430px, 100%), 1fr));
       gap: 1.25rem;
       margin: 1.15rem 0 1.6rem;
     }
@@ -1507,7 +1507,66 @@
     .btn-action:hover {
       background: var(--primary-hover);
     }
-  </style>
+  
+    /* fix (measured <480): tables scrolled inside their card; stack each row with its column label instead */
+    @media (max-width: 480px) {
+      .table-responsive{overflow-x:visible}
+      table.clinical-table{display:block;width:100%}
+      table.clinical-table thead{display:none}
+      table.clinical-table tbody,table.clinical-table tr{display:block;width:100%}
+      table.clinical-table tr{border:1px solid var(--border);border-radius:10px;margin-bottom:0.6rem;padding:0.35rem 0.5rem;background:var(--bg-surface)}
+      table.clinical-table td{display:flex;flex-wrap:wrap;gap:0.35rem;border:0;border-bottom:1px dashed var(--border);padding:0.35rem 0;width:100%}
+      table.clinical-table td:last-child{border-bottom:0}
+      table.clinical-table td::before{content:attr(data-label);font-weight:800;color:var(--text-muted);flex:0 0 auto;max-width:100%}
+      table.clinical-table td:not([data-label])::before{content:none}
+    }
+
+    /* fix (measured 320/390): brand badge could not shrink inside the utility bar -> page-wide horizontal scroll */
+    .brand-badge{white-space:normal;overflow-wrap:anywhere;max-width:100%}
+    .brand-cluster{flex-wrap:wrap;min-width:0;max-width:100%}
+    .utility-inner{min-width:0;max-width:100%}
+    .util-btn{max-width:100%;white-space:normal}
+    .originator-pill{white-space:normal;max-width:100%}
+
+    /* fix (measured 320/390): .sub-heading could not wrap -> clipped text and page-wide overflow */
+    .sub-heading{white-space:normal;overflow-wrap:anywhere;max-width:100%;min-width:0}
+    .micro-card{min-width:0}
+    .micro-body{min-width:0}
+
+    /* fix (measured 320): tracker/utility inner rows could not shrink */
+    .study-tracker-inner,.utility-inner,.domain-grid{min-width:0;max-width:100%}
+    .study-tracker-inner{flex-wrap:wrap}
+    .study-tracker-bar{min-width:0;max-width:100%}
+
+    /* fix (measured 320): grid/flex children kept their min-content width and pushed the page */
+    .domain-grid > *,.study-tracker-inner > *,.tracker-stats > *,.case-header > *{min-width:0;max-width:100%}
+    .domain-box,.tracker-stats,.case-card,.case-header,.examiner-script-box,.viva-box{min-width:0;max-width:100%;overflow-wrap:anywhere}
+    .tracker-stats{flex-wrap:wrap}
+
+    /* fix (measured 320): utility bar children kept min-content width */
+    .utility-inner{flex-wrap:wrap;min-width:0;max-width:100%}
+    .utility-inner > *{min-width:0;max-width:100%}
+    .brand-cluster{min-width:0;max-width:100%;flex-wrap:wrap}
+    .brand-title{min-width:0;max-width:100%;overflow-wrap:anywhere}
+    .util-label,.util-btn{max-width:100%;white-space:normal;min-width:0}
+    .top-utility-bar{min-width:0;max-width:100%}
+</style>
+<style id="gp-mobile-fix">
+/* measured 320: utility bar children kept their min-content width and widened the page */
+.utility-inner{flex-wrap:wrap!important;min-width:0!important;max-width:100%!important}
+.utility-inner>*{min-width:0!important;max-width:100%!important}
+.brand-cluster{flex-wrap:wrap!important;min-width:0!important;max-width:100%!important}
+.brand-badge{white-space:normal!important;overflow-wrap:anywhere!important;max-width:100%!important}
+.brand-title{min-width:0!important;max-width:100%!important;overflow-wrap:anywhere!important}
+.util-label,.util-btn{max-width:100%!important;white-space:normal!important;min-width:0!important}
+</style>
+<style>.theme-pills{flex-wrap:wrap!important;min-width:0!important;max-width:100%!important}
+.theme-pills>*{min-width:0!important;max-width:100%!important}
+.controls-cluster{flex-wrap:wrap!important;min-width:0!important;max-width:100%!important}
+.search-box{min-width:0!important;max-width:100%!important}
+</style><style>.hl-cluster{flex-wrap:wrap!important;min-width:0!important;max-width:100%!important}
+.hl-cluster>*{min-width:0!important;max-width:100%!important}
+</style>
 </head>
 <body>
 
@@ -1822,44 +1881,44 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>M — <span class="en-term">Migration of Pain to RLQ</span></strong></td>
-                <td>هجرة وانتقال الألم الحشوي من حول السرة (<span class="en-term">Periumbilical Visceral Pain — T10</span>) إلى الربع السفلي الأيمن (<span class="en-term">Right Lower Quadrant Somatic Pain</span>).</td>
-                <td><strong>1 نقطة (<span class="en-term">+1 pt</span>)</strong></td>
+                <td data-label="المعيار السريري والمعمل ( MANTRELS Variable )"><strong>M — <span class="en-term">Migration of Pain to RLQ</span></strong></td>
+                <td data-label="البصمة والوصف السريري ( Bedside &amp; Laboratory Definition )">هجرة وانتقال الألم الحشوي من حول السرة (<span class="en-term">Periumbilical Visceral Pain — T10</span>) إلى الربع السفلي الأيمن (<span class="en-term">Right Lower Quadrant Somatic Pain</span>).</td>
+                <td data-label="النقاط المحتسبة ( Score Weight )"><strong>1 نقطة (<span class="en-term">+1 pt</span>)</strong></td>
               </tr>
               <tr>
-                <td><strong>A — <span class="en-term">Anorexia (Loss of Appetite)</span></strong></td>
-                <td>فقدان تام وشهير للشهية للطعام وعزوف عن الأكل (<span class="en-term">Anorexia / Negative Hamburger Sign</span>).</td>
-                <td><strong>1 نقطة (<span class="en-term">+1 pt</span>)</strong></td>
+                <td data-label="المعيار السريري والمعمل ( MANTRELS Variable )"><strong>A — <span class="en-term">Anorexia (Loss of Appetite)</span></strong></td>
+                <td data-label="البصمة والوصف السريري ( Bedside &amp; Laboratory Definition )">فقدان تام وشهير للشهية للطعام وعزوف عن الأكل (<span class="en-term">Anorexia / Negative Hamburger Sign</span>).</td>
+                <td data-label="النقاط المحتسبة ( Score Weight )"><strong>1 نقطة (<span class="en-term">+1 pt</span>)</strong></td>
               </tr>
               <tr>
-                <td><strong>N — <span class="en-term">Nausea &amp; Vomiting</span></strong></td>
-                <td>الغثيان أو حدوث قيء انعكاسي (<span class="en-term">Reflex Vagal Vomiting</span>) يأتي <strong>بعد</strong> بدء الألم بصرامة.</td>
-                <td><strong>1 نقطة (<span class="en-term">+1 pt</span>)</strong></td>
+                <td data-label="المعيار السريري والمعمل ( MANTRELS Variable )"><strong>N — <span class="en-term">Nausea &amp; Vomiting</span></strong></td>
+                <td data-label="البصمة والوصف السريري ( Bedside &amp; Laboratory Definition )">الغثيان أو حدوث قيء انعكاسي (<span class="en-term">Reflex Vagal Vomiting</span>) يأتي <strong>بعد</strong> بدء الألم بصرامة.</td>
+                <td data-label="النقاط المحتسبة ( Score Weight )"><strong>1 نقطة (<span class="en-term">+1 pt</span>)</strong></td>
               </tr>
               <tr>
-                <td><strong>T — <span class="en-term">Tenderness in RLQ</span></strong></td>
-                <td>إيلام موضعي عنيف عند لمس أسفل يمين البطن (<span class="en-term">Direct Localized McBurney's Point Tenderness</span>).</td>
-                <td><strong>2 نقطة (<span class="en-term">+2 pts — Heavy Weight</span>)</strong></td>
+                <td data-label="المعيار السريري والمعمل ( MANTRELS Variable )"><strong>T — <span class="en-term">Tenderness in RLQ</span></strong></td>
+                <td data-label="البصمة والوصف السريري ( Bedside &amp; Laboratory Definition )">إيلام موضعي عنيف عند لمس أسفل يمين البطن (<span class="en-term">Direct Localized McBurney's Point Tenderness</span>).</td>
+                <td data-label="النقاط المحتسبة ( Score Weight )"><strong>2 نقطة (<span class="en-term">+2 pts — Heavy Weight</span>)</strong></td>
               </tr>
               <tr>
-                <td><strong>R — <span class="en-term">Rebound Tenderness</span></strong></td>
-                <td>ألم ارتدادي حاد عند رفع اليد فجأة بعد الضغط العميق (<span class="en-term">Blumberg's Sign / Parietal Peritoneal Irritation</span>).</td>
-                <td><strong>1 نقطة (<span class="en-term">+1 pt</span>)</strong></td>
+                <td data-label="المعيار السريري والمعمل ( MANTRELS Variable )"><strong>R — <span class="en-term">Rebound Tenderness</span></strong></td>
+                <td data-label="البصمة والوصف السريري ( Bedside &amp; Laboratory Definition )">ألم ارتدادي حاد عند رفع اليد فجأة بعد الضغط العميق (<span class="en-term">Blumberg's Sign / Parietal Peritoneal Irritation</span>).</td>
+                <td data-label="النقاط المحتسبة ( Score Weight )"><strong>1 نقطة (<span class="en-term">+1 pt</span>)</strong></td>
               </tr>
               <tr>
-                <td><strong>E — <span class="en-term">Elevation of Temperature</span></strong></td>
-                <td>ارتفاع طفيف في درجة الحرارة الفموية (<span class="en-term">Low-Grade Fever / Pyrexia &ge; 37.3°C</span>).</td>
-                <td><strong>1 نقطة (<span class="en-term">+1 pt</span>)</strong></td>
+                <td data-label="المعيار السريري والمعمل ( MANTRELS Variable )"><strong>E — <span class="en-term">Elevation of Temperature</span></strong></td>
+                <td data-label="البصمة والوصف السريري ( Bedside &amp; Laboratory Definition )">ارتفاع طفيف في درجة الحرارة الفموية (<span class="en-term">Low-Grade Fever / Pyrexia &ge; 37.3°C</span>).</td>
+                <td data-label="النقاط المحتسبة ( Score Weight )"><strong>1 نقطة (<span class="en-term">+1 pt</span>)</strong></td>
               </tr>
               <tr>
-                <td><strong>L — <span class="en-term">Leukocytosis</span></strong></td>
-                <td>ارتفاع تعداد كرات الدم البيضاء في صورة الدم الكاملة (<span class="en-term">WBC Count &gt; 10,000 /mm³</span>).</td>
-                <td><strong>2 نقطة (<span class="en-term">+2 pts — Heavy Weight</span>)</strong></td>
+                <td data-label="المعيار السريري والمعمل ( MANTRELS Variable )"><strong>L — <span class="en-term">Leukocytosis</span></strong></td>
+                <td data-label="البصمة والوصف السريري ( Bedside &amp; Laboratory Definition )">ارتفاع تعداد كرات الدم البيضاء في صورة الدم الكاملة (<span class="en-term">WBC Count &gt; 10,000 /mm³</span>).</td>
+                <td data-label="النقاط المحتسبة ( Score Weight )"><strong>2 نقطة (<span class="en-term">+2 pts — Heavy Weight</span>)</strong></td>
               </tr>
               <tr>
-                <td><strong>S — <span class="en-term">Shift to the Left (Neutrophilia)</span></strong></td>
-                <td>زيادة نسبة الخلايا المتعادلة والأنوية العصوية غير الناضجة (<span class="en-term">Polymorphonuclear Neutrophilia &gt; 75% / Bandemia</span>).</td>
-                <td><strong>1 نقطة (<span class="en-term">+1 pt</span>)</strong></td>
+                <td data-label="المعيار السريري والمعمل ( MANTRELS Variable )"><strong>S — <span class="en-term">Shift to the Left (Neutrophilia)</span></strong></td>
+                <td data-label="البصمة والوصف السريري ( Bedside &amp; Laboratory Definition )">زيادة نسبة الخلايا المتعادلة والأنوية العصوية غير الناضجة (<span class="en-term">Polymorphonuclear Neutrophilia &gt; 75% / Bandemia</span>).</td>
+                <td data-label="النقاط المحتسبة ( Score Weight )"><strong>1 نقطة (<span class="en-term">+1 pt</span>)</strong></td>
               </tr>
             </tbody>
           </table>
@@ -1912,28 +1971,28 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>1. <span class="en-term">Mesenteric Lymphadenitis</span></strong><br>(مصيدة الأطفال الكبرى)</td>
-                <td>طفل 6–12 سنة بألم أسفل يمين البطن (<span class="en-term">RLQ Pain</span>) وحرارة عالية (<span class="en-term">&gt; 38.8°C</span>).</td>
-                <td>تاريخ دور برد أو التهاب لوزتين/بلعوم (<span class="en-term">Preceding Viral URTI / Pharyngitis</span>) قبلها بأيام + ألم متنقل عند تقليب الطفل (<span class="en-term">Positive Klein's Sign</span>) وغير محدد بنقطة ماكبيرني.</td>
-                <td><span class="en-term">Graded-Compression US</span> يظهر زائدة سليمة (<span class="en-term">&lt; 6 mm</span>) وتضخم عناقيد الغدد الليمفاوية المساريقية (<span class="en-term">Enlarged Mesenteric Nodes &gt; 8–10 mm</span>) ➔ <strong>علاج تحفظي باطني (ممنوع الفتح الجراحي)</strong>.</td>
+                <td data-label="المحاكيات الخطرة ( Dangerous Mimic )"><strong>1. <span class="en-term">Mesenteric Lymphadenitis</span></strong><br>(مصيدة الأطفال الكبرى)</td>
+                <td data-label="السيناريو السريري الخادع ( Deceptive Clinical Presentation )">طفل 6–12 سنة بألم أسفل يمين البطن (<span class="en-term">RLQ Pain</span>) وحرارة عالية (<span class="en-term">&gt; 38.8°C</span>).</td>
+                <td data-label="بصمة التفريق الحاسمة ( Distinguishing Diagnostic Clues )">تاريخ دور برد أو التهاب لوزتين/بلعوم (<span class="en-term">Preceding Viral URTI / Pharyngitis</span>) قبلها بأيام + ألم متنقل عند تقليب الطفل (<span class="en-term">Positive Klein's Sign</span>) وغير محدد بنقطة ماكبيرني.</td>
+                <td data-label="الفحص الفيصل والتدبير الصحيح ( Definitive Workup &amp; Action )"><span class="en-term">Graded-Compression US</span> يظهر زائدة سليمة (<span class="en-term">&lt; 6 mm</span>) وتضخم عناقيد الغدد الليمفاوية المساريقية (<span class="en-term">Enlarged Mesenteric Nodes &gt; 8–10 mm</span>) ➔ <strong>علاج تحفظي باطني (ممنوع الفتح الجراحي)</strong>.</td>
               </tr>
               <tr>
-                <td><strong>2. <span class="en-term">Ruptured Ectopic Pregnancy</span></strong><br>(كارثة النزيف الداخلي)</td>
-                <td>أنثى في سن الخصوبة بألم حاد وصاعق أسفل البطن والحوض (<span class="en-term">Acute Pelvic/RLQ Pain</span>) وإغماء.</td>
-                <td>تأخر الدورة الشهرية (<span class="en-term">Amenorrhea / Missed Period</span>) + شحوب وهبوط ضغط وتسارع نبض (<span class="en-term">Hypovolemic Hemorrhagic Shock</span>) + ألم تحريك عنق الرحم (<span class="en-term">Chandelier Sign / Cervical Motion Tenderness</span>).</td>
-                <td><strong>إلزامي اختبار حمل رقمي بالدم (<span class="en-term">Quantitative Serum Beta-hCG</span>) + <span class="en-term">Transvaginal US</span></strong> ➔ استدعاء فوري لجراحة النساء (<span class="en-term">Emergent Laparoscopy/Laparotomy</span>).</td>
+                <td data-label="المحاكيات الخطرة ( Dangerous Mimic )"><strong>2. <span class="en-term">Ruptured Ectopic Pregnancy</span></strong><br>(كارثة النزيف الداخلي)</td>
+                <td data-label="السيناريو السريري الخادع ( Deceptive Clinical Presentation )">أنثى في سن الخصوبة بألم حاد وصاعق أسفل البطن والحوض (<span class="en-term">Acute Pelvic/RLQ Pain</span>) وإغماء.</td>
+                <td data-label="بصمة التفريق الحاسمة ( Distinguishing Diagnostic Clues )">تأخر الدورة الشهرية (<span class="en-term">Amenorrhea / Missed Period</span>) + شحوب وهبوط ضغط وتسارع نبض (<span class="en-term">Hypovolemic Hemorrhagic Shock</span>) + ألم تحريك عنق الرحم (<span class="en-term">Chandelier Sign / Cervical Motion Tenderness</span>).</td>
+                <td data-label="الفحص الفيصل والتدبير الصحيح ( Definitive Workup &amp; Action )"><strong>إلزامي اختبار حمل رقمي بالدم (<span class="en-term">Quantitative Serum Beta-hCG</span>) + <span class="en-term">Transvaginal US</span></strong> ➔ استدعاء فوري لجراحة النساء (<span class="en-term">Emergent Laparoscopy/Laparotomy</span>).</td>
               </tr>
               <tr>
-                <td><strong>3. <span class="en-term">Acute Ovarian Torsion</span></strong><br>(اختناق المبيض الشرياني)</td>
-                <td>فتاة بألم حاد وعنيف في أسفل اليمين يتسمع للفخذ مع قيء متكرر.</td>
-                <td>بداية مفاجئة كالصاعقة في ثانية واحدة (<span class="en-term">Sudden Abrupt Thunderclap Onset</span>) وليس تدريجياً كالزائدة، غالباً مع كيس أو ورم مسخي على المبيض (<span class="en-term">Adnexal Cyst / Dermoid Mass &gt; 5 cm</span>).</td>
-                <td><span class="en-term">Pelvic Color Doppler Ultrasound</span> (انقطاع التروية وعلامة الدوامة <span class="en-term">Absent Ovarian Flow &amp; Twisted Pedicle Whirlpool Sign</span>) ➔ <strong>منظار نساء طارئ لفك الالتواء (<span class="en-term">Urgent Laparoscopic Detorsion</span>)</strong>.</td>
+                <td data-label="المحاكيات الخطرة ( Dangerous Mimic )"><strong>3. <span class="en-term">Acute Ovarian Torsion</span></strong><br>(اختناق المبيض الشرياني)</td>
+                <td data-label="السيناريو السريري الخادع ( Deceptive Clinical Presentation )">فتاة بألم حاد وعنيف في أسفل اليمين يتسمع للفخذ مع قيء متكرر.</td>
+                <td data-label="بصمة التفريق الحاسمة ( Distinguishing Diagnostic Clues )">بداية مفاجئة كالصاعقة في ثانية واحدة (<span class="en-term">Sudden Abrupt Thunderclap Onset</span>) وليس تدريجياً كالزائدة، غالباً مع كيس أو ورم مسخي على المبيض (<span class="en-term">Adnexal Cyst / Dermoid Mass &gt; 5 cm</span>).</td>
+                <td data-label="الفحص الفيصل والتدبير الصحيح ( Definitive Workup &amp; Action )"><span class="en-term">Pelvic Color Doppler Ultrasound</span> (انقطاع التروية وعلامة الدوامة <span class="en-term">Absent Ovarian Flow &amp; Twisted Pedicle Whirlpool Sign</span>) ➔ <strong>منظار نساء طارئ لفك الالتواء (<span class="en-term">Urgent Laparoscopic Detorsion</span>)</strong>.</td>
               </tr>
               <tr>
-                <td><strong>4. <span class="en-term">Right Ureteric Calculus</span></strong><br>(المغص الكلوي الحاد)</td>
-                <td>ألم شديد بالجانب الأيمن وأسفل البطن مع غثيان وقيء وعرق.</td>
-                <td>المريض يتلوى ويتحرك بلا توقف (<span class="en-term">Restless, Writhing Patient unable to find comfort</span>) عكس مريض الزائدة الساكن تماماً! والألم يتسمع للعانة والخصية/الشفرين (<span class="en-term">Loin-to-Groin Radiation</span>).</td>
-                <td>تحليل بول (<span class="en-term">Frank or Microscopic Hematuria</span>) + أشعة مقطعية بدون صبغة (<span class="en-term">Non-Contrast Helical CT KUB</span>).</td>
+                <td data-label="المحاكيات الخطرة ( Dangerous Mimic )"><strong>4. <span class="en-term">Right Ureteric Calculus</span></strong><br>(المغص الكلوي الحاد)</td>
+                <td data-label="السيناريو السريري الخادع ( Deceptive Clinical Presentation )">ألم شديد بالجانب الأيمن وأسفل البطن مع غثيان وقيء وعرق.</td>
+                <td data-label="بصمة التفريق الحاسمة ( Distinguishing Diagnostic Clues )">المريض يتلوى ويتحرك بلا توقف (<span class="en-term">Restless, Writhing Patient unable to find comfort</span>) عكس مريض الزائدة الساكن تماماً! والألم يتسمع للعانة والخصية/الشفرين (<span class="en-term">Loin-to-Groin Radiation</span>).</td>
+                <td data-label="الفحص الفيصل والتدبير الصحيح ( Definitive Workup &amp; Action )">تحليل بول (<span class="en-term">Frank or Microscopic Hematuria</span>) + أشعة مقطعية بدون صبغة (<span class="en-term">Non-Contrast Helical CT KUB</span>).</td>
               </tr>
             </tbody>
           </table>
@@ -1993,22 +2052,22 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>1. <span class="en-term">Graded-Compression Ultrasound (US)</span></strong></td>
-                <td><strong>الأطفال، المراهقون، والنساء الحوامل</strong> (منع الإشعاع المؤين <span class="en-term">ALARA Principle</span>).</td>
-                <td>• أنبوبة مسدودة الطرف عديمة الحركة وغير قابلة للانضغاط (<span class="en-term">Aperistaltic Non-Compressible Blind-Ending Tubular Structure</span>).<br>• القطر الخارجي من الجدار للجدار <strong><span class="en-term">Outer-to-Outer Diameter &gt; 6 mm</span></strong>.<br>• علامة الهدف/عين الثور (<span class="en-term">Target / Bullseye Sign in Transverse View</span>) + زيادة الدم بالدوبلر (<span class="en-term">Mural Hyperemia on Color Doppler</span>) + حصوة تلقي ظلاً صوتياً (<span class="en-term">Echogenic Appendicolith with Posterior Acoustic Shadowing</span>).</td>
-                <td>نوعية عالية لتأكيد التشخيص (<span class="en-term">High Specificity to Rule-In</span>)، لكنه يعتمد على الفاحص (<span class="en-term">Operator-Dependent</span>) وقد يعجز عن رؤية الزائدة خلف الأعور (<span class="en-term">Retrocecal Appendix</span>) أو مع الغازات والسمنة.</td>
+                <td data-label="الفحص الإشعاعي ( Imaging Modality )"><strong>1. <span class="en-term">Graded-Compression Ultrasound (US)</span></strong></td>
+                <td data-label="الفئة المستهدفة كخيار أول ( First-Line Target Population )"><strong>الأطفال، المراهقون، والنساء الحوامل</strong> (منع الإشعاع المؤين <span class="en-term">ALARA Principle</span>).</td>
+                <td data-label="البصمة الإشعاعية التشخيصية الحاسمة ( Pathognomonic Diagnostic Benchmarks )">• أنبوبة مسدودة الطرف عديمة الحركة وغير قابلة للانضغاط (<span class="en-term">Aperistaltic Non-Compressible Blind-Ending Tubular Structure</span>).<br>• القطر الخارجي من الجدار للجدار <strong><span class="en-term">Outer-to-Outer Diameter &gt; 6 mm</span></strong>.<br>• علامة الهدف/عين الثور (<span class="en-term">Target / Bullseye Sign in Transverse View</span>) + زيادة الدم بالدوبلر (<span class="en-term">Mural Hyperemia on Color Doppler</span>) + حصوة تلقي ظلاً صوتياً (<span class="en-term">Echogenic Appendicolith with Posterior Acoustic Shadowing</span>).</td>
+                <td data-label="نقاط القوة والقصور الإكلينيكي ( Clinical Strengths &amp; Pitfalls )">نوعية عالية لتأكيد التشخيص (<span class="en-term">High Specificity to Rule-In</span>)، لكنه يعتمد على الفاحص (<span class="en-term">Operator-Dependent</span>) وقد يعجز عن رؤية الزائدة خلف الأعور (<span class="en-term">Retrocecal Appendix</span>) أو مع الغازات والسمنة.</td>
               </tr>
               <tr>
-                <td><strong>2. <span class="en-term">CT Abdomen &amp; Pelvis with IV Contrast</span></strong></td>
-                <td><strong>البالغون، كبار السن، ومرضى السمنة</strong> (أو بعد سونار غير حاسم في غير الحوامل).</td>
-                <td>• قطر الزائدة المتمدد <strong><span class="en-term">Outer Diameter &gt; 6 mm</span></strong> مع زيادة سمك الجدار وتوهجه بالصبغة (<span class="en-term">Mural Thickening &gt; 2 mm &amp; Targetoid Enhancement</span>).<br>• تغبر وتورم الدهون المساريقية المحيطة (<span class="en-term">Periappendiceal Mesenteric Fat Stranding</span>).<br>• رصد الانفجار: هواء حر خارج التجويف (<span class="en-term">Extraluminal Air</span>)، عيب في الجدار (<span class="en-term">Focal Wall Defect</span>)، أو خراج (<span class="en-term">Abscess</span>).</td>
-                <td>المعيار الذهبي الأعلى دقة (<span class="en-term">Sensitivity &amp; Specificity &gt; 95%–98%</span>)؛ يُحظر في النساء الحوامل (<span class="en-term">Contraindicated in Pregnancy due to Fetal Ionizing Radiation</span>).</td>
+                <td data-label="الفحص الإشعاعي ( Imaging Modality )"><strong>2. <span class="en-term">CT Abdomen &amp; Pelvis with IV Contrast</span></strong></td>
+                <td data-label="الفئة المستهدفة كخيار أول ( First-Line Target Population )"><strong>البالغون، كبار السن، ومرضى السمنة</strong> (أو بعد سونار غير حاسم في غير الحوامل).</td>
+                <td data-label="البصمة الإشعاعية التشخيصية الحاسمة ( Pathognomonic Diagnostic Benchmarks )">• قطر الزائدة المتمدد <strong><span class="en-term">Outer Diameter &gt; 6 mm</span></strong> مع زيادة سمك الجدار وتوهجه بالصبغة (<span class="en-term">Mural Thickening &gt; 2 mm &amp; Targetoid Enhancement</span>).<br>• تغبر وتورم الدهون المساريقية المحيطة (<span class="en-term">Periappendiceal Mesenteric Fat Stranding</span>).<br>• رصد الانفجار: هواء حر خارج التجويف (<span class="en-term">Extraluminal Air</span>)، عيب في الجدار (<span class="en-term">Focal Wall Defect</span>)، أو خراج (<span class="en-term">Abscess</span>).</td>
+                <td data-label="نقاط القوة والقصور الإكلينيكي ( Clinical Strengths &amp; Pitfalls )">المعيار الذهبي الأعلى دقة (<span class="en-term">Sensitivity &amp; Specificity &gt; 95%–98%</span>)؛ يُحظر في النساء الحوامل (<span class="en-term">Contraindicated in Pregnancy due to Fetal Ionizing Radiation</span>).</td>
               </tr>
               <tr>
-                <td><strong>3. <span class="en-term">Non-Contrast Abdominal &amp; Pelvic MRI</span></strong></td>
-                <td><strong>النساء الحوامل</strong> عند عدم حسم السونار (<span class="en-term">Equivocal / Non-Visualized US in Pregnancy</span>).</td>
-                <td>• قطر الزائدة <span class="en-term">&gt; 7 mm</span> مع وذمة عالية الإشارة حول الزائدة في مقاطع (<span class="en-term">Hyperintense Periappendiceal Edema on T2-Weighted Fat-Suppressed Sequences</span>).</td>
-                <td>دقة تقارب المقطعية (<span class="en-term">Sensitivity ~96%, Specificity ~96%</span>) بدون أي إشعاع مؤين أو صبغة جادولينيوم (<span class="en-term">No Gadolinium Contrast Required</span>).</td>
+                <td data-label="الفحص الإشعاعي ( Imaging Modality )"><strong>3. <span class="en-term">Non-Contrast Abdominal &amp; Pelvic MRI</span></strong></td>
+                <td data-label="الفئة المستهدفة كخيار أول ( First-Line Target Population )"><strong>النساء الحوامل</strong> عند عدم حسم السونار (<span class="en-term">Equivocal / Non-Visualized US in Pregnancy</span>).</td>
+                <td data-label="البصمة الإشعاعية التشخيصية الحاسمة ( Pathognomonic Diagnostic Benchmarks )">• قطر الزائدة <span class="en-term">&gt; 7 mm</span> مع وذمة عالية الإشارة حول الزائدة في مقاطع (<span class="en-term">Hyperintense Periappendiceal Edema on T2-Weighted Fat-Suppressed Sequences</span>).</td>
+                <td data-label="نقاط القوة والقصور الإكلينيكي ( Clinical Strengths &amp; Pitfalls )">دقة تقارب المقطعية (<span class="en-term">Sensitivity ~96%, Specificity ~96%</span>) بدون أي إشعاع مؤين أو صبغة جادولينيوم (<span class="en-term">No Gadolinium Contrast Required</span>).</td>
               </tr>
             </tbody>
           </table>
@@ -2757,53 +2816,53 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>محاليل الإنعاش الوريدي بالطوارئ</strong></td>
-                <td><span class="generic-pill">Balanced Crystalloid (Ringer's Lactate / Normal Saline 0.9%)</span></td>
-                <td><span class="brand-crown">👑 Ringer's Lactate 500mL</span> <span class="trade-pill">Normal Saline 0.9%</span></td>
-                <td>البالغون: 1–2 لتر سريعاً (20–30 مل/كجم) ثم 100–125 مل/ساعة صيانة.</td>
-                <td><strong>ممنوع الجلوكوز 5% (<span class="en-term">D5W</span>)</strong> لأنه يتحول لماء حر يهرب خارج الأوعية ويسبب نقص صوديوم.</td>
+                <td data-label="المرحلة والغرض السريري"><strong>محاليل الإنعاش الوريدي بالطوارئ</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Balanced Crystalloid (Ringer's Lactate / Normal Saline 0.9%)</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Ringer's Lactate 500mL</span> <span class="trade-pill">Normal Saline 0.9%</span></td>
+                <td data-label="الجرعة المعتمدة للبالغين والأطفال">البالغون: 1–2 لتر سريعاً (20–30 مل/كجم) ثم 100–125 مل/ساعة صيانة.</td>
+                <td data-label="القاعدة الجراحية الحاكمة"><strong>ممنوع الجلوكوز 5% (<span class="en-term">D5W</span>)</strong> لأنه يتحول لماء حر يهرب خارج الأوعية ويسبب نقص صوديوم.</td>
               </tr>
               <tr>
-                <td><strong>مسكن الطوارئ الآمن قبل الجراحة</strong></td>
-                <td><span class="generic-pill">Paracetamol IV Infusion</span></td>
-                <td><span class="brand-crown">👑 Perfalgan 1g/100mL Vial</span> <span class="trade-pill">Injectmol 1g IV</span></td>
-                <td>البالغون: 1 جرام وريدياً؛ الأطفال: 15 مجم/كجم وريدياً.</td>
-                <td>يخفف الألم المركزي دون إخفاء التخشب البريتوني (<strong>ممنوع Voltaren / Ketofan IM قبل مناظرة الجراح!</strong>).</td>
+                <td data-label="المرحلة والغرض السريري"><strong>مسكن الطوارئ الآمن قبل الجراحة</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Paracetamol IV Infusion</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Perfalgan 1g/100mL Vial</span> <span class="trade-pill">Injectmol 1g IV</span></td>
+                <td data-label="الجرعة المعتمدة للبالغين والأطفال">البالغون: 1 جرام وريدياً؛ الأطفال: 15 مجم/كجم وريدياً.</td>
+                <td data-label="القاعدة الجراحية الحاكمة">يخفف الألم المركزي دون إخفاء التخشب البريتوني (<strong>ممنوع Voltaren / Ketofan IM قبل مناظرة الجراح!</strong>).</td>
               </tr>
               <tr>
-                <td><strong>مضاد حيوي وقائي قبل المشرط (سالب الجرام)</strong></td>
-                <td><span class="generic-pill">Cefotaxime</span> / <span class="generic-pill">Ceftriaxone</span></td>
-                <td><span class="brand-crown">👑 Claforan / Cefotax 1g IV</span> <span class="brand-crown">👑 Rocephin / Cefaxone 1–2g IV</span></td>
-                <td>1–2 جرام وريدياً (الأطفال: 50 مجم/كجم) خلال <strong>30–60 دقيقة قبل شق الجلد</strong>.</td>
-                <td>لا يُعطى عشوائياً قبل قرار الجراح حتى لا يضلل التشخيص.</td>
+                <td data-label="المرحلة والغرض السريري"><strong>مضاد حيوي وقائي قبل المشرط (سالب الجرام)</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Cefotaxime</span> / <span class="generic-pill">Ceftriaxone</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Claforan / Cefotax 1g IV</span> <span class="brand-crown">👑 Rocephin / Cefaxone 1–2g IV</span></td>
+                <td data-label="الجرعة المعتمدة للبالغين والأطفال">1–2 جرام وريدياً (الأطفال: 50 مجم/كجم) خلال <strong>30–60 دقيقة قبل شق الجلد</strong>.</td>
+                <td data-label="القاعدة الجراحية الحاكمة">لا يُعطى عشوائياً قبل قرار الجراح حتى لا يضلل التشخيص.</td>
               </tr>
               <tr>
-                <td><strong>مضاد حيوي وقائي قبل المشرط (لاهوائيات)</strong></td>
-                <td><span class="generic-pill">Metronidazole IV</span></td>
-                <td><span class="brand-crown">👑 Flagyl 500mg/100mL IV</span> <span class="trade-pill">Amrizole IV</span></td>
-                <td>500 مجم بالتنقيط الوريدي على مدار 20 دقيقة (الأطفال: 10 مجم/كجم).</td>
-                <td>أساسي لسحق بكتيريا الـ <span class="en-term">Bacteroides fragilis</span> اللاهوائية داخل الزائدة.</td>
+                <td data-label="المرحلة والغرض السريري"><strong>مضاد حيوي وقائي قبل المشرط (لاهوائيات)</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Metronidazole IV</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Flagyl 500mg/100mL IV</span> <span class="trade-pill">Amrizole IV</span></td>
+                <td data-label="الجرعة المعتمدة للبالغين والأطفال">500 مجم بالتنقيط الوريدي على مدار 20 دقيقة (الأطفال: 10 مجم/كجم).</td>
+                <td data-label="القاعدة الجراحية الحاكمة">أساسي لسحق بكتيريا الـ <span class="en-term">Bacteroides fragilis</span> اللاهوائية داخل الزائدة.</td>
               </tr>
               <tr>
-                <td><strong>مضاد حيوي فموي في روشتة الخروج</strong></td>
-                <td><span class="generic-pill">Amoxicillin + Clavulanic Acid</span></td>
-                <td><span class="brand-crown">👑 Augmentin 1g Tab</span> <span class="trade-pill">Megamox 1g</span> <span class="trade-pill">Hibiotic 1g</span></td>
-                <td>قرص 1 جرام كل 12 ساعة بعد الأكل لمدة 5–7 أيام (الأطفال: 45 مجم/كجم/يوم مقسمة كل 12 ساعة).</td>
-                <td>يؤمّن الجرح ويغطي البكتيريا الهوائية واللاهوائية بعد الخروج.</td>
+                <td data-label="المرحلة والغرض السريري"><strong>مضاد حيوي فموي في روشتة الخروج</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Amoxicillin + Clavulanic Acid</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Augmentin 1g Tab</span> <span class="trade-pill">Megamox 1g</span> <span class="trade-pill">Hibiotic 1g</span></td>
+                <td data-label="الجرعة المعتمدة للبالغين والأطفال">قرص 1 جرام كل 12 ساعة بعد الأكل لمدة 5–7 أيام (الأطفال: 45 مجم/كجم/يوم مقسمة كل 12 ساعة).</td>
+                <td data-label="القاعدة الجراحية الحاكمة">يؤمّن الجرح ويغطي البكتيريا الهوائية واللاهوائية بعد الخروج.</td>
               </tr>
               <tr>
-                <td><strong>مسكنات روشتة الخروج بعد الجراحة</strong></td>
-                <td><span class="generic-pill">Paracetamol</span> ± <span class="generic-pill">Diclofenac K / Celecoxib</span></td>
-                <td><span class="brand-crown">👑 Panadol Advance 500mg</span> <span class="brand-crown">👑 Cataflam 50mg</span> <span class="trade-pill">Celebrex 200mg</span></td>
-                <td>بنادول قرصين كل 8 ساعات + كتافلام 50 مجم أو سلبريكس 200 مجم كل 12 ساعة بعد الأكل (حد أقصى 5 أيام).</td>
-                <td>يُوقف الـ NSAID بمجرد هدوء الألم والاكتفاء بالباراسيتامول لحماية المعدة والكلى.</td>
+                <td data-label="المرحلة والغرض السريري"><strong>مسكنات روشتة الخروج بعد الجراحة</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Paracetamol</span> ± <span class="generic-pill">Diclofenac K / Celecoxib</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Panadol Advance 500mg</span> <span class="brand-crown">👑 Cataflam 50mg</span> <span class="trade-pill">Celebrex 200mg</span></td>
+                <td data-label="الجرعة المعتمدة للبالغين والأطفال">بنادول قرصين كل 8 ساعات + كتافلام 50 مجم أو سلبريكس 200 مجم كل 12 ساعة بعد الأكل (حد أقصى 5 أيام).</td>
+                <td data-label="القاعدة الجراحية الحاكمة">يُوقف الـ NSAID بمجرد هدوء الألم والاكتفاء بالباراسيتامول لحماية المعدة والكلى.</td>
               </tr>
               <tr>
-                <td><strong>ملين أسموزي لحماية غرز الأعور</strong></td>
-                <td><span class="generic-pill">Lactulose Osmotic Syrup</span></td>
-                <td><span class="brand-crown">👑 Duphalac Syrup</span> <span class="trade-pill">Lactulose Syrup</span></td>
-                <td>ملعقة كبيرة (15 مل) 2 إلى 3 مرات يومياً بعد الأكل.</td>
-                <td>يمنع الإمساك والحزق؛ <strong>يُحظر تماماً السنا والبيساكوديل (<span class="trade-pill">Senalax / Purgen</span>) لخطر تفجير غرز قاعدة الزائدة!</strong></td>
+                <td data-label="المرحلة والغرض السريري"><strong>ملين أسموزي لحماية غرز الأعور</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Lactulose Osmotic Syrup</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Duphalac Syrup</span> <span class="trade-pill">Lactulose Syrup</span></td>
+                <td data-label="الجرعة المعتمدة للبالغين والأطفال">ملعقة كبيرة (15 مل) 2 إلى 3 مرات يومياً بعد الأكل.</td>
+                <td data-label="القاعدة الجراحية الحاكمة">يمنع الإمساك والحزق؛ <strong>يُحظر تماماً السنا والبيساكوديل (<span class="trade-pill">Senalax / Purgen</span>) لخطر تفجير غرز قاعدة الزائدة!</strong></td>
               </tr>
             </tbody>
           </table>

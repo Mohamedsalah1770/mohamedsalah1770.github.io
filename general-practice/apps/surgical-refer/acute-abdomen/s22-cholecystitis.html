@@ -318,7 +318,7 @@
 
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
       gap: 0.75rem;
     }
 
@@ -851,7 +851,7 @@
        ========================================================================== */
     .calc-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(410px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(410px, 100%), 1fr));
       gap: 1.25rem;
     }
 
@@ -885,7 +885,7 @@
 
     .form-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(155px, 100%), 1fr));
       gap: 0.65rem;
     }
 
@@ -1017,7 +1017,7 @@
        ========================================================================== */
     .atlas-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(480px, 100%), 1fr));
       gap: 1.25rem;
     }
 
@@ -1118,8 +1118,64 @@
     .btn-action:hover {
       background: var(--primary-hover);
     }
-  </style>
-</head>
+  
+    /* fix (measured <480): tables scrolled inside their card; stack each row with its column label instead */
+    @media (max-width: 480px) {
+      .table-responsive{overflow-x:visible}
+      table.clinical-table{display:block;width:100%}
+      table.clinical-table thead{display:none}
+      table.clinical-table tbody,table.clinical-table tr{display:block;width:100%}
+      table.clinical-table tr{border:1px solid var(--border);border-radius:10px;margin-bottom:0.6rem;padding:0.35rem 0.5rem;background:var(--bg-surface)}
+      table.clinical-table td{display:flex;flex-wrap:wrap;gap:0.35rem;border:0;border-bottom:1px dashed var(--border);padding:0.35rem 0;width:100%}
+      table.clinical-table td:last-child{border-bottom:0}
+      table.clinical-table td::before{content:attr(data-label);font-weight:800;color:var(--text-muted);flex:0 0 auto;max-width:100%}
+      table.clinical-table td:not([data-label])::before{content:none}
+    }
+
+    /* fix (measured 320/390): brand badge could not shrink inside the utility bar -> page-wide horizontal scroll */
+    .brand-badge{white-space:normal;overflow-wrap:anywhere;max-width:100%}
+    .brand-cluster{flex-wrap:wrap;min-width:0;max-width:100%}
+    .utility-inner{min-width:0;max-width:100%}
+    .util-btn{max-width:100%;white-space:normal}
+    .originator-pill{white-space:normal;max-width:100%}
+
+    /* fix (measured 320/390): .sub-heading could not wrap -> clipped text and page-wide overflow */
+    .sub-heading{white-space:normal;overflow-wrap:anywhere;max-width:100%;min-width:0}
+    .micro-card{min-width:0}
+    .micro-body{min-width:0}
+
+    /* fix (measured 320): tracker/utility inner rows could not shrink */
+    .study-tracker-inner,.utility-inner,.domain-grid{min-width:0;max-width:100%}
+    .study-tracker-inner{flex-wrap:wrap}
+    .study-tracker-bar{min-width:0;max-width:100%}
+
+    /* fix (measured 320): grid/flex children kept their min-content width and pushed the page */
+    .domain-grid > *,.study-tracker-inner > *,.tracker-stats > *,.case-header > *{min-width:0;max-width:100%}
+    .domain-box,.tracker-stats,.case-card,.case-header,.examiner-script-box,.viva-box{min-width:0;max-width:100%;overflow-wrap:anywhere}
+    .tracker-stats{flex-wrap:wrap}
+
+    /* fix (measured 320): utility bar children kept min-content width */
+    .utility-inner{flex-wrap:wrap;min-width:0;max-width:100%}
+    .utility-inner > *{min-width:0;max-width:100%}
+    .brand-cluster{min-width:0;max-width:100%;flex-wrap:wrap}
+    .brand-title{min-width:0;max-width:100%;overflow-wrap:anywhere}
+    .util-label,.util-btn{max-width:100%;white-space:normal;min-width:0}
+    .top-utility-bar{min-width:0;max-width:100%}
+</style>
+<style id="gp-mobile-fix">
+/* measured 320: utility bar children kept their min-content width and widened the page */
+.utility-inner{flex-wrap:wrap!important;min-width:0!important;max-width:100%!important}
+.utility-inner>*{min-width:0!important;max-width:100%!important}
+.brand-cluster{flex-wrap:wrap!important;min-width:0!important;max-width:100%!important}
+.brand-badge{white-space:normal!important;overflow-wrap:anywhere!important;max-width:100%!important}
+.brand-title{min-width:0!important;max-width:100%!important;overflow-wrap:anywhere!important}
+.util-label,.util-btn{max-width:100%!important;white-space:normal!important;min-width:0!important}
+</style>
+<style>.theme-pills{flex-wrap:wrap!important;min-width:0!important;max-width:100%!important}
+.theme-pills>*{min-width:0!important;max-width:100%!important}
+.controls-cluster{flex-wrap:wrap!important;min-width:0!important;max-width:100%!important}
+.search-box{min-width:0!important;max-width:100%!important}
+</style></head>
 <body>
 
   <!-- ==========================================================================
@@ -1343,19 +1399,19 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>Grade I (Mild Acute Cholecystitis)</strong></td>
-                <td>مريض مستقر حيوياً، لا يستوفي معايير الدرجة الثانية أو الثالثة، ولا يوجد فشل عضوي، والالتهاب المراري أولي بسيط.</td>
-                <td>حجز بالقسم الجراحي العام + صيام <span class="en-term">NPO</span> + محاليل ومضادات حيوية وريدية + <strong>استئصال مبكر بالمنظار (<span class="en-term">Early Laparoscopic Cholecystectomy &le; 72h</span>)</strong>.</td>
+                <td data-label="درجة الخطورة ( TG26 Severity Grade )"><strong>Grade I (Mild Acute Cholecystitis)</strong></td>
+                <td data-label="المعايير السريرية والمخبرية الفاصلة ( Defining Criteria )">مريض مستقر حيوياً، لا يستوفي معايير الدرجة الثانية أو الثالثة، ولا يوجد فشل عضوي، والالتهاب المراري أولي بسيط.</td>
+                <td data-label="توجيه المسار الجراحي والإنعاشي ( Triage &amp; Management Pathway )">حجز بالقسم الجراحي العام + صيام <span class="en-term">NPO</span> + محاليل ومضادات حيوية وريدية + <strong>استئصال مبكر بالمنظار (<span class="en-term">Early Laparoscopic Cholecystectomy &le; 72h</span>)</strong>.</td>
               </tr>
               <tr>
-                <td><strong>Grade II (Moderate Acute Cholecystitis)</strong></td>
-                <td>وجود أي معيار واحد من الأربعة:<br>1. <span class="en-term">WBC &gt; 18,000 /µL</span>.<br>2. كتلة مؤلمة محسوسة بالربع العلوي الأيمن (<span class="en-term">Palpable Tender RUQ Mass</span>).<br>3. استمرار الأعراض <span class="en-term">&gt; 72 Hours</span>.<br>4. علامات التهاب موضعي شديد (<span class="en-term">Gangrenous / Emphysematous Cholecystitis, Pericholecystic or Hepatic Abscess, Biliary Peritonitis</span>).</td>
-                <td>استدعاء عاجل لنائب أول/استشاري الجراحة؛ استئصال بالمنظار في مركز متمرس أو تصريف مراري عاجل إذا كانت حالة المريض لا تسمح.</td>
+                <td data-label="درجة الخطورة ( TG26 Severity Grade )"><strong>Grade II (Moderate Acute Cholecystitis)</strong></td>
+                <td data-label="المعايير السريرية والمخبرية الفاصلة ( Defining Criteria )">وجود أي معيار واحد من الأربعة:<br>1. <span class="en-term">WBC &gt; 18,000 /µL</span>.<br>2. كتلة مؤلمة محسوسة بالربع العلوي الأيمن (<span class="en-term">Palpable Tender RUQ Mass</span>).<br>3. استمرار الأعراض <span class="en-term">&gt; 72 Hours</span>.<br>4. علامات التهاب موضعي شديد (<span class="en-term">Gangrenous / Emphysematous Cholecystitis, Pericholecystic or Hepatic Abscess, Biliary Peritonitis</span>).</td>
+                <td data-label="توجيه المسار الجراحي والإنعاشي ( Triage &amp; Management Pathway )">استدعاء عاجل لنائب أول/استشاري الجراحة؛ استئصال بالمنظار في مركز متمرس أو تصريف مراري عاجل إذا كانت حالة المريض لا تسمح.</td>
               </tr>
               <tr>
-                <td><strong>Grade III (Severe Acute Cholecystitis)</strong></td>
-                <td>حدوث <strong>فشل في أحد الأعضاء الستة (<span class="en-term">End-Organ Dysfunction</span>)</strong>:<br>1. <strong>قلبي وعائي:</strong> هبوط ضغط يتطلب <span class="en-term">Norepinephrine</span> أو <span class="en-term">Dopamine &ge; 5 µg/kg/min</span>.<br>2. <strong>عصبي:</strong> اضطراب الوعي (<span class="en-term">Decreased Consciousness</span>).<br>3. <strong>تنفسي:</strong> <span class="en-term">PaO2/FiO2 &lt; 300</span>.<br>4. <strong>كلوي:</strong> قلة البول أو <span class="en-term">Creatinine &gt; 2.0 mg/dL</span>.<br>5. <strong>كبدي:</strong> <span class="en-term">PT-INR &gt; 1.5</span>.<br>6. <strong>دموي:</strong> <span class="en-term">Platelets &lt; 100,000 /µL</span>.</td>
-                <td><strong>نقل فوري لغرفة العناية الجراحية (<span class="en-term">Surgical ICU</span>):</strong> إنعاش الأعضاء + مضادات واسعة الطيف + <strong>تصريف المرارة العاجل عبر الجلد تحت السونار (<span class="en-term">Urgent Percutaneous Cholecystostomy — PTGBD</span>)</strong> لإنقاذ الحياة قبل أي جراحة.</td>
+                <td data-label="درجة الخطورة ( TG26 Severity Grade )"><strong>Grade III (Severe Acute Cholecystitis)</strong></td>
+                <td data-label="المعايير السريرية والمخبرية الفاصلة ( Defining Criteria )">حدوث <strong>فشل في أحد الأعضاء الستة (<span class="en-term">End-Organ Dysfunction</span>)</strong>:<br>1. <strong>قلبي وعائي:</strong> هبوط ضغط يتطلب <span class="en-term">Norepinephrine</span> أو <span class="en-term">Dopamine &ge; 5 µg/kg/min</span>.<br>2. <strong>عصبي:</strong> اضطراب الوعي (<span class="en-term">Decreased Consciousness</span>).<br>3. <strong>تنفسي:</strong> <span class="en-term">PaO2/FiO2 &lt; 300</span>.<br>4. <strong>كلوي:</strong> قلة البول أو <span class="en-term">Creatinine &gt; 2.0 mg/dL</span>.<br>5. <strong>كبدي:</strong> <span class="en-term">PT-INR &gt; 1.5</span>.<br>6. <strong>دموي:</strong> <span class="en-term">Platelets &lt; 100,000 /µL</span>.</td>
+                <td data-label="توجيه المسار الجراحي والإنعاشي ( Triage &amp; Management Pathway )"><strong>نقل فوري لغرفة العناية الجراحية (<span class="en-term">Surgical ICU</span>):</strong> إنعاش الأعضاء + مضادات واسعة الطيف + <strong>تصريف المرارة العاجل عبر الجلد تحت السونار (<span class="en-term">Urgent Percutaneous Cholecystostomy — PTGBD</span>)</strong> لإنقاذ الحياة قبل أي جراحة.</td>
               </tr>
             </tbody>
           </table>
@@ -1422,28 +1478,28 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>1. جلطة جدار القلب السفلي الحادة<br>(<span class="en-term">Acute Inferior Wall STEMI</span>)</strong></td>
-                <td>الجدار السفلي للقلب يرتكز فوق الحجاب الحاجز؛ انسداد الـ <span class="en-term">RCA</span> يسبب ألم أعلى البطن + غثيان وقيء في المسنين ومرضى السكر.</td>
-                <td>الألم لا يقطع الشهيق (<span class="en-term">Negative Murphy</span>)، مع عرق بارد غزير (<span class="en-term">Diaphoresis</span>) وهبوط ضغط أو بطء نبض.</td>
-                <td><strong><span class="en-term">12-Lead ECG</span> (<span class="en-term">ST Elevation in II, III, aVF</span>) + <span class="en-term">Troponin</span></strong> لكل مريض &gt; 40 سنة أو سكري قبل لمس بطنه!</td>
+                <td data-label="المحاكي القاتل ( Dangerous Mimic )"><strong>1. جلطة جدار القلب السفلي الحادة<br>(<span class="en-term">Acute Inferior Wall STEMI</span>)</strong></td>
+                <td data-label="آلية الخداع السريري ( Deceptive Presentation )">الجدار السفلي للقلب يرتكز فوق الحجاب الحاجز؛ انسداد الـ <span class="en-term">RCA</span> يسبب ألم أعلى البطن + غثيان وقيء في المسنين ومرضى السكر.</td>
+                <td data-label="العلامة السريرية المفرقة ( Bedside Differentiator )">الألم لا يقطع الشهيق (<span class="en-term">Negative Murphy</span>)، مع عرق بارد غزير (<span class="en-term">Diaphoresis</span>) وهبوط ضغط أو بطء نبض.</td>
+                <td data-label="الفيصل التشخيصي الفوري ( Mandatory Gold Filter )"><strong><span class="en-term">12-Lead ECG</span> (<span class="en-term">ST Elevation in II, III, aVF</span>) + <span class="en-term">Troponin</span></strong> لكل مريض &gt; 40 سنة أو سكري قبل لمس بطنه!</td>
               </tr>
               <tr>
-                <td><strong>2. الالتهاب الرئوي الفصي السفلي الأيمن<br>(<span class="en-term">Right Lower Lobe Pneumonia</span>)</strong></td>
-                <td>التهاب الفص السفلي يهيج الحجاب الحاجز من الأعلى فيعكس ألماً حاداً بالربع العلوي الأيمن يزداد مع النفس (<span class="en-term">Pleuritic Pain</span>).</td>
-                <td>سماع خشخشة وفقاقيع بقاعدة الرئة اليمنى (<span class="en-term">Basal Crackles / Bronchial Breathing</span>) + كحة ببلغم صديدي + <span class="en-term">SpO2 &lt; 93%</span>.</td>
-                <td><strong>أشعة عادية على الصدر (<span class="en-term">Chest X-Ray — RLL Consolidation</span>)</strong>.</td>
+                <td data-label="المحاكي القاتل ( Dangerous Mimic )"><strong>2. الالتهاب الرئوي الفصي السفلي الأيمن<br>(<span class="en-term">Right Lower Lobe Pneumonia</span>)</strong></td>
+                <td data-label="آلية الخداع السريري ( Deceptive Presentation )">التهاب الفص السفلي يهيج الحجاب الحاجز من الأعلى فيعكس ألماً حاداً بالربع العلوي الأيمن يزداد مع النفس (<span class="en-term">Pleuritic Pain</span>).</td>
+                <td data-label="العلامة السريرية المفرقة ( Bedside Differentiator )">سماع خشخشة وفقاقيع بقاعدة الرئة اليمنى (<span class="en-term">Basal Crackles / Bronchial Breathing</span>) + كحة ببلغم صديدي + <span class="en-term">SpO2 &lt; 93%</span>.</td>
+                <td data-label="الفيصل التشخيصي الفوري ( Mandatory Gold Filter )"><strong>أشعة عادية على الصدر (<span class="en-term">Chest X-Ray — RLL Consolidation</span>)</strong>.</td>
               </tr>
               <tr>
-                <td><strong>3. قرحة الاثني عشر المنفجرة<br>(<span class="en-term">Perforated Duodenal Ulcer</span>)</strong></td>
-                <td>الاثني عشر ملاصق للمرارة؛ تسرب الحمض يكوي البريتون الأيمن العلوي.</td>
-                <td>بداية صاعقة بالثانية كطعنة السكين (<span class="en-term">Thunderclap Sudden Onset</span>) + <strong>تخشب كامل للبطن (<span class="en-term">Board-like Rigidity</span>)</strong>.</td>
-                <td><strong>أشعة بطن/صدر واقف (<span class="en-term">Erect CXR / AXR</span>): هواء حر تحت الحجاب الحاجز (<span class="en-term">Pneumoperitoneum</span>)</strong>.</td>
+                <td data-label="المحاكي القاتل ( Dangerous Mimic )"><strong>3. قرحة الاثني عشر المنفجرة<br>(<span class="en-term">Perforated Duodenal Ulcer</span>)</strong></td>
+                <td data-label="آلية الخداع السريري ( Deceptive Presentation )">الاثني عشر ملاصق للمرارة؛ تسرب الحمض يكوي البريتون الأيمن العلوي.</td>
+                <td data-label="العلامة السريرية المفرقة ( Bedside Differentiator )">بداية صاعقة بالثانية كطعنة السكين (<span class="en-term">Thunderclap Sudden Onset</span>) + <strong>تخشب كامل للبطن (<span class="en-term">Board-like Rigidity</span>)</strong>.</td>
+                <td data-label="الفيصل التشخيصي الفوري ( Mandatory Gold Filter )"><strong>أشعة بطن/صدر واقف (<span class="en-term">Erect CXR / AXR</span>): هواء حر تحت الحجاب الحاجز (<span class="en-term">Pneumoperitoneum</span>)</strong>.</td>
               </tr>
               <tr>
-                <td><strong>4. التهاب الكبد الفيروسي الحاد<br>(<span class="en-term">Acute Viral Hepatitis A/B/E</span>)</strong></td>
-                <td>تضخم الكبد الحاد يشد محفظة جليسون (<span class="en-term">Glisson's Capsule Distension</span>) مسبباً ألم وثقل بالربع العلوي الأيمن.</td>
-                <td>يرقان صريح بالعين (<span class="en-term">Scleral Icterus</span>) + بول بلون الشاي الداكن + تضخم كبدي أملس مؤلم (<span class="en-term">Tender Hepatomegaly</span>).</td>
-                <td><strong>إنزيمات الكبد تقفز للألوف (<span class="en-term">ALT &amp; AST &gt; 1,000 U/L</span>)</strong> — مسار باطني بحت وحظر الجراحة!</td>
+                <td data-label="المحاكي القاتل ( Dangerous Mimic )"><strong>4. التهاب الكبد الفيروسي الحاد<br>(<span class="en-term">Acute Viral Hepatitis A/B/E</span>)</strong></td>
+                <td data-label="آلية الخداع السريري ( Deceptive Presentation )">تضخم الكبد الحاد يشد محفظة جليسون (<span class="en-term">Glisson's Capsule Distension</span>) مسبباً ألم وثقل بالربع العلوي الأيمن.</td>
+                <td data-label="العلامة السريرية المفرقة ( Bedside Differentiator )">يرقان صريح بالعين (<span class="en-term">Scleral Icterus</span>) + بول بلون الشاي الداكن + تضخم كبدي أملس مؤلم (<span class="en-term">Tender Hepatomegaly</span>).</td>
+                <td data-label="الفيصل التشخيصي الفوري ( Mandatory Gold Filter )"><strong>إنزيمات الكبد تقفز للألوف (<span class="en-term">ALT &amp; AST &gt; 1,000 U/L</span>)</strong> — مسار باطني بحت وحظر الجراحة!</td>
               </tr>
             </tbody>
           </table>
@@ -1549,28 +1605,28 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong><span class="en-term">Total &amp; Direct Bilirubin</span></strong></td>
-                <td>طبيعي أو ارتفاع طفيف عابر (<span class="en-term">&lt; 2.0 mg/dL</span>).</td>
-                <td>قفزة صريحة للـ <span class="en-term">Direct Bilirubin &gt; 2–4 mg/dL</span> + اتساع <span class="en-term">CBD &gt; 6 mm</span>.</td>
-                <td>اشتباه قوي لـ <span class="en-term">Choledocholithiasis</span> ➔ طلب <span class="en-term">MRCP</span> أو تحويل مباشر لـ <span class="en-term">Pre-op ERCP</span> قبل استئصال المرارة.</td>
+                <td data-label="المؤشر المعملي ( Biomarker )"><strong><span class="en-term">Total &amp; Direct Bilirubin</span></strong></td>
+                <td data-label="القراءة في التهاب المرارة الحاد البسيط">طبيعي أو ارتفاع طفيف عابر (<span class="en-term">&lt; 2.0 mg/dL</span>).</td>
+                <td data-label="القراءة المنذرة بكارثة إضافية ( Red Flag Cut-off )">قفزة صريحة للـ <span class="en-term">Direct Bilirubin &gt; 2–4 mg/dL</span> + اتساع <span class="en-term">CBD &gt; 6 mm</span>.</td>
+                <td data-label="القرار الإكلينيكي وتغيير المسار ( Action Plan )">اشتباه قوي لـ <span class="en-term">Choledocholithiasis</span> ➔ طلب <span class="en-term">MRCP</span> أو تحويل مباشر لـ <span class="en-term">Pre-op ERCP</span> قبل استئصال المرارة.</td>
               </tr>
               <tr>
-                <td><strong><span class="en-term">ALP &amp; GGT</span></strong></td>
-                <td>طبيعي أو ارتفاع طفيف.</td>
-                <td>ارتفاع حاد (<span class="en-term">&gt; 2–3x ULN</span>).</td>
-                <td>يدل على ضغط انسدادي داخل الشجرة الصفراوية (<span class="en-term">Biliary Epithelial Stretch</span>)؛ فحص الـ <span class="en-term">CBD</span> بدقة.</td>
+                <td data-label="المؤشر المعملي ( Biomarker )"><strong><span class="en-term">ALP &amp; GGT</span></strong></td>
+                <td data-label="القراءة في التهاب المرارة الحاد البسيط">طبيعي أو ارتفاع طفيف.</td>
+                <td data-label="القراءة المنذرة بكارثة إضافية ( Red Flag Cut-off )">ارتفاع حاد (<span class="en-term">&gt; 2–3x ULN</span>).</td>
+                <td data-label="القرار الإكلينيكي وتغيير المسار ( Action Plan )">يدل على ضغط انسدادي داخل الشجرة الصفراوية (<span class="en-term">Biliary Epithelial Stretch</span>)؛ فحص الـ <span class="en-term">CBD</span> بدقة.</td>
               </tr>
               <tr>
-                <td><strong><span class="en-term">ALT &amp; AST</span></strong></td>
-                <td>طبيعية أو ارتفاع طفيف (<span class="en-term">&lt; 2–3x ULN</span>).</td>
-                <td>قفزة جنونية بالألوف (<span class="en-term">&gt; 1,000 U/L</span>).</td>
-                <td>تشخيص <span class="en-term">Acute Viral / Ischemic Hepatitis</span> ➔ <strong>إلغاء الجراحة فوراً</strong> وتحويل للمسار الباطني!</td>
+                <td data-label="المؤشر المعملي ( Biomarker )"><strong><span class="en-term">ALT &amp; AST</span></strong></td>
+                <td data-label="القراءة في التهاب المرارة الحاد البسيط">طبيعية أو ارتفاع طفيف (<span class="en-term">&lt; 2–3x ULN</span>).</td>
+                <td data-label="القراءة المنذرة بكارثة إضافية ( Red Flag Cut-off )">قفزة جنونية بالألوف (<span class="en-term">&gt; 1,000 U/L</span>).</td>
+                <td data-label="القرار الإكلينيكي وتغيير المسار ( Action Plan )">تشخيص <span class="en-term">Acute Viral / Ischemic Hepatitis</span> ➔ <strong>إلغاء الجراحة فوراً</strong> وتحويل للمسار الباطني!</td>
               </tr>
               <tr>
-                <td><strong><span class="en-term">Serum Lipase &amp; Amylase</span></strong></td>
-                <td>طبيعي (<span class="en-term">&lt; 3x Upper Limit of Normal</span>).</td>
-                <td>ارتفاع <span class="en-term">Lipase &gt; 3x ULN</span> مع ألم الحزام الظهري.</td>
-                <td>تشخيص <span class="en-term">Acute Gallstone Pancreatitis</span> ➔ إنعاش سوائل مكثف وتقييم <span class="en-term">BISAP / Ranson</span>.</td>
+                <td data-label="المؤشر المعملي ( Biomarker )"><strong><span class="en-term">Serum Lipase &amp; Amylase</span></strong></td>
+                <td data-label="القراءة في التهاب المرارة الحاد البسيط">طبيعي (<span class="en-term">&lt; 3x Upper Limit of Normal</span>).</td>
+                <td data-label="القراءة المنذرة بكارثة إضافية ( Red Flag Cut-off )">ارتفاع <span class="en-term">Lipase &gt; 3x ULN</span> مع ألم الحزام الظهري.</td>
+                <td data-label="القرار الإكلينيكي وتغيير المسار ( Action Plan )">تشخيص <span class="en-term">Acute Gallstone Pancreatitis</span> ➔ إنعاش سوائل مكثف وتقييم <span class="en-term">BISAP / Ranson</span>.</td>
               </tr>
             </tbody>
           </table>
@@ -1674,14 +1730,14 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>أول 72 ساعة (حتى 7 أيام במراكز متمرسة)<br>(<span class="en-term">Golden Window &le; 72 Hours</span>)</strong></td>
-                <td><strong>المرحلة الوذمية الطرية (<span class="en-term">Edematous / Hyperemic Phase</span>):</strong> السوائل الارتشاحية تصنع مستوى تشريح طبيعي سهل (<span class="en-term">Natural Hydro-Dissection Plane</span>) بين المرارة والكبد مع وضوح كامل لمثلث كالو (<span class="en-term">Critical View of Safety</span>).</td>
-                <td><strong>الاستئصال المبكر بالمنظار (<span class="en-term">Early Laparoscopic Cholecystectomy — ELC</span>)</strong> أثناء نفس الحجزة! (يُحظر تأجيل مريض حضر في أول 72 ساعة).</td>
+                <td data-label="النافذة الزمنية من بدء الألم"><strong>أول 72 ساعة (حتى 7 أيام במراكز متمرسة)<br>(<span class="en-term">Golden Window &le; 72 Hours</span>)</strong></td>
+                <td data-label="الطبيعة النسيجية والتشريحية لمثلث كالو ( Calot&#x27;s Triangle Pathology )"><strong>المرحلة الوذمية الطرية (<span class="en-term">Edematous / Hyperemic Phase</span>):</strong> السوائل الارتشاحية تصنع مستوى تشريح طبيعي سهل (<span class="en-term">Natural Hydro-Dissection Plane</span>) بين المرارة والكبد مع وضوح كامل لمثلث كالو (<span class="en-term">Critical View of Safety</span>).</td>
+                <td data-label="القرار الجراحي المعتمد ( TG26 / WSES Surgical Decision )"><strong>الاستئصال المبكر بالمنظار (<span class="en-term">Early Laparoscopic Cholecystectomy — ELC</span>)</strong> أثناء نفس الحجزة! (يُحظر تأجيل مريض حضر في أول 72 ساعة).</td>
               </tr>
               <tr>
-                <td><strong>بعد 72 ساعة إلى 4 أسابيع<br>(<span class="en-term">Subacute Fibrous / Necrotic Cement Phase</span>)</strong></td>
-                <td><strong>المرحلة الليفية الإسمنتية (<span class="en-term">Dense Fibrous Adhesions &amp; Friable Tissue</span>):</strong> يلتصق جدار المرارة بالقولون والاثني عشر والكبد، وتطمس معالم <span class="en-term">Calot's Triangle</span> مما يرفع خطر <strong>قطع القناة الصفراوية العامة (<span class="en-term">Iatrogenic CBD Injury</span>)</strong> والتحول لفتح بطن جراحي (<span class="en-term">Open Conversion</span>).</td>
-                <td>إذا حضر المريض متأخراً بكتلة ملتهبة متحجرة: علاج تحفظي بالمضادات الحيوية (<span class="en-term">Cooling Down</span>) ثم <strong>استئصال بالمنظار مؤجل بعد 6 إلى 8 أسابيع (<span class="en-term">Delayed Interval Cholecystectomy at 6–8 Weeks</span>)</strong>.</td>
+                <td data-label="النافذة الزمنية من بدء الألم"><strong>بعد 72 ساعة إلى 4 أسابيع<br>(<span class="en-term">Subacute Fibrous / Necrotic Cement Phase</span>)</strong></td>
+                <td data-label="الطبيعة النسيجية والتشريحية لمثلث كالو ( Calot&#x27;s Triangle Pathology )"><strong>المرحلة الليفية الإسمنتية (<span class="en-term">Dense Fibrous Adhesions &amp; Friable Tissue</span>):</strong> يلتصق جدار المرارة بالقولون والاثني عشر والكبد، وتطمس معالم <span class="en-term">Calot's Triangle</span> مما يرفع خطر <strong>قطع القناة الصفراوية العامة (<span class="en-term">Iatrogenic CBD Injury</span>)</strong> والتحول لفتح بطن جراحي (<span class="en-term">Open Conversion</span>).</td>
+                <td data-label="القرار الجراحي المعتمد ( TG26 / WSES Surgical Decision )">إذا حضر المريض متأخراً بكتلة ملتهبة متحجرة: علاج تحفظي بالمضادات الحيوية (<span class="en-term">Cooling Down</span>) ثم <strong>استئصال بالمنظار مؤجل بعد 6 إلى 8 أسابيع (<span class="en-term">Delayed Interval Cholecystectomy at 6–8 Weeks</span>)</strong>.</td>
               </tr>
             </tbody>
           </table>
@@ -2146,60 +2202,60 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>مضاد حيوي وريدي مراري (1)</strong></td>
-                <td><span class="generic-pill">Ceftriaxone Sodium</span></td>
-                <td><span class="brand-crown">👑 Rocephin 1g</span> <span class="trade-pill">Cefaxone 1g</span> <span class="trade-pill">Epicephin 1g</span> <span class="trade-pill">Xone 1g</span></td>
-                <td>1 جرام وريدياً كل 12 ساعة (أو 2 جرام يومياً).</td>
-                <td>تركيز صفراوي فائق؛ <strong>يُحظر تماماً خلطه أو تزامنه مع محاليل الرينجر (الكالسيوم)!</strong></td>
+                <td data-label="الفئة الدوائية"><strong>مضاد حيوي وريدي مراري (1)</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Ceftriaxone Sodium</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Rocephin 1g</span> <span class="trade-pill">Cefaxone 1g</span> <span class="trade-pill">Epicephin 1g</span> <span class="trade-pill">Xone 1g</span></td>
+                <td data-label="الجرعة الإكلينيكية المعتمدة">1 جرام وريدياً كل 12 ساعة (أو 2 جرام يومياً).</td>
+                <td data-label="الملاحظة الفسيولوجية والتحذيرات">تركيز صفراوي فائق؛ <strong>يُحظر تماماً خلطه أو تزامنه مع محاليل الرينجر (الكالسيوم)!</strong></td>
               </tr>
               <tr>
-                <td><strong>مضاد حيوي وريدي مراري (2)</strong></td>
-                <td><span class="generic-pill">Metronidazole IV</span></td>
-                <td><span class="brand-crown">👑 Flagyl 500mg/100ml IV</span> <span class="trade-pill">Amrizole IV</span></td>
-                <td>500 مجم تنقيط وريدي على مدار 20 دقيقة كل 8 ساعات.</td>
-                <td>سلاح أساسي لسحق اللاهوائيات (<span class="en-term">Bacteroides fragilis &amp; Clostridium</span>).</td>
+                <td data-label="الفئة الدوائية"><strong>مضاد حيوي وريدي مراري (2)</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Metronidazole IV</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Flagyl 500mg/100ml IV</span> <span class="trade-pill">Amrizole IV</span></td>
+                <td data-label="الجرعة الإكلينيكية المعتمدة">500 مجم تنقيط وريدي على مدار 20 دقيقة كل 8 ساعات.</td>
+                <td data-label="الملاحظة الفسيولوجية والتحذيرات">سلاح أساسي لسحق اللاهوائيات (<span class="en-term">Bacteroides fragilis &amp; Clostridium</span>).</td>
               </tr>
               <tr>
-                <td><strong>مضاد حيوي للحالات الحرجة Grade III</strong></td>
-                <td><span class="generic-pill">Piperacillin-Tazobactam</span> / <span class="generic-pill">Meropenem</span></td>
-                <td><span class="brand-crown">👑 Tazocin 4.5g IV</span> <span class="trade-pill">Meronem 1g IV</span></td>
-                <td>Tazocin 4.5g IV كل 6–8 ساعات أو Meronem 1g كل 8 ساعات.</td>
-                <td>للالتهاب الشديد <span class="en-term">Grade III</span> والتهاب القنوات الصاعد (<span class="en-term">Ascending Cholangitis</span>).</td>
+                <td data-label="الفئة الدوائية"><strong>مضاد حيوي للحالات الحرجة Grade III</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Piperacillin-Tazobactam</span> / <span class="generic-pill">Meropenem</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Tazocin 4.5g IV</span> <span class="trade-pill">Meronem 1g IV</span></td>
+                <td data-label="الجرعة الإكلينيكية المعتمدة">Tazocin 4.5g IV كل 6–8 ساعات أو Meronem 1g كل 8 ساعات.</td>
+                <td data-label="الملاحظة الفسيولوجية والتحذيرات">للالتهاب الشديد <span class="en-term">Grade III</span> والتهاب القنوات الصاعد (<span class="en-term">Ascending Cholangitis</span>).</td>
               </tr>
               <tr>
-                <td><strong>مضاد التقلصات المرارية</strong></td>
-                <td><span class="generic-pill">Hyoscine Butylbromide</span></td>
-                <td><span class="brand-crown">👑 Buscopan 20mg Amp</span> <span class="trade-pill">Spasmocin</span></td>
-                <td>أمبول 20 مجم وريدياً ببطء.</td>
-                <td>يرخي عضلات القناة المرارية؛ يستخدم أيضاً في اختبار الـ 45 دقيقة التفريقي.</td>
+                <td data-label="الفئة الدوائية"><strong>مضاد التقلصات المرارية</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Hyoscine Butylbromide</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Buscopan 20mg Amp</span> <span class="trade-pill">Spasmocin</span></td>
+                <td data-label="الجرعة الإكلينيكية المعتمدة">أمبول 20 مجم وريدياً ببطء.</td>
+                <td data-label="الملاحظة الفسيولوجية والتحذيرات">يرخي عضلات القناة المرارية؛ يستخدم أيضاً في اختبار الـ 45 دقيقة التفريقي.</td>
               </tr>
               <tr>
-                <td><strong>مسكن وريدي آمن قبل الجراحة</strong></td>
-                <td><span class="generic-pill">Paracetamol IV</span></td>
-                <td><span class="brand-crown">👑 Perfalgan 1g/100ml Vial</span> <span class="trade-pill">Infulgan</span></td>
-                <td>1 جرام تنقيط وريدي خلال 15 دقيقة كل 6–8 ساعات.</td>
-                <td>خافض حرارة ومسكن آمن لا يسبب تشنج صمام أودي ولا يطمس البطن الجراحية.</td>
+                <td data-label="الفئة الدوائية"><strong>مسكن وريدي آمن قبل الجراحة</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Paracetamol IV</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Perfalgan 1g/100ml Vial</span> <span class="trade-pill">Infulgan</span></td>
+                <td data-label="الجرعة الإكلينيكية المعتمدة">1 جرام تنقيط وريدي خلال 15 دقيقة كل 6–8 ساعات.</td>
+                <td data-label="الملاحظة الفسيولوجية والتحذيرات">خافض حرارة ومسكن آمن لا يسبب تشنج صمام أودي ولا يطمس البطن الجراحية.</td>
               </tr>
               <tr>
-                <td><strong>بديل أفيوني آمن لصمام أودي</strong></td>
-                <td><span class="generic-pill">Pethidine</span> / <span class="generic-pill">Nalbuphine</span></td>
-                <td><span class="brand-crown">👑 Nalufin 20mg Amp</span> <span class="trade-pill">Pethidine 50/100mg Amp</span></td>
-                <td>Nalufin 10–20mg IV/IM أو Pethidine 50mg IV/IM.</td>
-                <td>بديل آمن بعد إتمام الفحص؛ بينما <strong>يُحظر المورفين</strong> لتسببه في <span class="en-term">Sphincter of Oddi Spasm</span>.</td>
+                <td data-label="الفئة الدوائية"><strong>بديل أفيوني آمن لصمام أودي</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Pethidine</span> / <span class="generic-pill">Nalbuphine</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Nalufin 20mg Amp</span> <span class="trade-pill">Pethidine 50/100mg Amp</span></td>
+                <td data-label="الجرعة الإكلينيكية المعتمدة">Nalufin 10–20mg IV/IM أو Pethidine 50mg IV/IM.</td>
+                <td data-label="الملاحظة الفسيولوجية والتحذيرات">بديل آمن بعد إتمام الفحص؛ بينما <strong>يُحظر المورفين</strong> لتسببه في <span class="en-term">Sphincter of Oddi Spasm</span>.</td>
               </tr>
               <tr>
-                <td><strong>مضاد حيوي فموي للخروج</strong></td>
-                <td><span class="generic-pill">Cefuroxime Axetil</span></td>
-                <td><span class="brand-crown">👑 Zinnat 500mg Tab</span> <span class="trade-pill">Zinatil 500mg</span> <span class="trade-pill">Cefox 500mg</span></td>
-                <td>قرص 500 مجم كل 12 ساعة بعد الأكل لمدة 5–7 أيام.</td>
-                <td>لحماية المسار الصفراوي وفتحات منظار البطن بعد العملية.</td>
+                <td data-label="الفئة الدوائية"><strong>مضاد حيوي فموي للخروج</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Cefuroxime Axetil</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Zinnat 500mg Tab</span> <span class="trade-pill">Zinatil 500mg</span> <span class="trade-pill">Cefox 500mg</span></td>
+                <td data-label="الجرعة الإكلينيكية المعتمدة">قرص 500 مجم كل 12 ساعة بعد الأكل لمدة 5–7 أيام.</td>
+                <td data-label="الملاحظة الفسيولوجية والتحذيرات">لحماية المسار الصفراوي وفتحات منظار البطن بعد العملية.</td>
               </tr>
               <tr>
-                <td><strong>منظم الأحماض الصفراوية بعد الاستئصال</strong></td>
-                <td><span class="generic-pill">Ursodeoxycholic Acid (UDCA)</span></td>
-                <td><span class="brand-crown">👑 Ursofalk 250mg Cap</span> <span class="trade-pill">Ursotwin 250mg</span> <span class="trade-pill">Ursogall</span></td>
-                <td>كبسولة 250 مجم مرتين يومياً وسط الأكل لمدة 1–3 أشهر.</td>
-                <td>يمنع عسر الهضم الدهني والانتفاخات خلال فترة تكيف القناة العامة (4–6 أسابيع).</td>
+                <td data-label="الفئة الدوائية"><strong>منظم الأحماض الصفراوية بعد الاستئصال</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Ursodeoxycholic Acid (UDCA)</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Ursofalk 250mg Cap</span> <span class="trade-pill">Ursotwin 250mg</span> <span class="trade-pill">Ursogall</span></td>
+                <td data-label="الجرعة الإكلينيكية المعتمدة">كبسولة 250 مجم مرتين يومياً وسط الأكل لمدة 1–3 أشهر.</td>
+                <td data-label="الملاحظة الفسيولوجية والتحذيرات">يمنع عسر الهضم الدهني والانتفاخات خلال فترة تكيف القناة العامة (4–6 أسابيع).</td>
               </tr>
             </tbody>
           </table>
