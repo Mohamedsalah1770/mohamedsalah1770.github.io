@@ -1,5 +1,5 @@
 // Service worker for /lessons/similar/. Cache salah-similar-v1.
-const CACHE = 'salah-similar-v1';
+const CACHE = 'salah-similar-v2';
 const START = '/lessons/similar/';
 const SHELL = [START, '/lessons/similar/manifest.webmanifest', '/lessons/similar/icons/icon-192.png', '/lessons/similar/icons/icon-512.png'];
 self.addEventListener('install', e => {
@@ -18,7 +18,7 @@ self.addEventListener('fetch', e => {
     const c = await caches.open(CACHE);
     if (isDoc) {
       try {
-        const res = await fetch(r);
+        const res = await fetch(r, {cache: 'no-store'});
         if (res && res.ok) c.put(r, res.clone());
         return res;
       } catch (err) {
