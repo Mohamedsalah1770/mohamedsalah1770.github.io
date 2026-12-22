@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تقييم معرفي منظم — أداة الطبيب</title>
+<style>
+:root{
+  --bg:#0a1020; --panel:#111a2e; --panel2:#0d1628; --line:#25334f;
+  --text:#e9eff8; --muted:#a9b7cd; --dim:#8fa1bd;
+  --teal:#2dd4bf; --blue:#7cc0f8; --amber:#fbbf24; --rose:#fb8a9a; --violet:#b49bfb; --green:#6ee7a0;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;max-width:100%;overflow-x:clip}
+body{background:var(--bg);color:var(--text);font-family:"Segoe UI","Noto Naskh Arabic",Tahoma,"Helvetica Neue",sans-serif;font-size:15px;line-height:1.75;-webkit-text-size-adjust:100%}
+.hdr{position:sticky;top:0;z-index:20;background:rgba(10,16,32,.97);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+.hdr-in{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;max-width:1020px;margin:0 auto;padding:10px 12px 6px}
+.brand{display:flex;gap:10px;align-items:center;min-width:0;text-align:right}
+.logo{width:36px;height:36px;flex:0 0 36px;display:inline-flex;align-items:center;justify-content:center;font-size:19px;border-radius:11px;background:#16233c;border:1px solid var(--line)}
+h1{font-size:17px;margin:0;font-weight:700;letter-spacing:.2px;text-align:right}
+.sub{font-size:12px;color:var(--muted);margin:0}
+.hdr-btns{display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:7px 11px;font-size:13px}
+button:active{transform:translateY(1px)}
+button.pri{background:#164e63;border-color:#1e7f9c;color:#dff8ff}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;max-width:1020px;margin:0 auto;padding:4px 12px 10px}
+.tab{font-size:12.5px;padding:6px 9px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);color:var(--muted);white-space:nowrap}
+.tab b{font-weight:700;color:var(--dim);margin-left:4px}
+.tab.on{background:#1b2a45;color:#fff;border-color:#3b82f6}
+.tab.done{border-color:#2f6b4f;color:#9ff0c0}
+.strip{display:flex;gap:6px;flex-wrap:wrap;max-width:1020px;margin:0 auto;padding:0 12px 8px;font-size:12px;color:var(--muted)}
+.kv{background:#0d1628;border:1px solid var(--line);border-radius:999px;padding:2px 8px;white-space:nowrap}
+.kv b{color:#fff;font-weight:700}
+main{max-width:1020px;margin:0 auto;padding:14px 12px 80px}
+.step{display:none}
+.step.on{display:block}
+.step-h{display:flex;gap:10px;align-items:baseline;margin:2px 0 12px;flex-wrap:wrap}
+.step-n{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;border-radius:9px;background:#1b2a45;color:#fff;font-size:14px;font-weight:700;padding:0 6px}
+.step-h h2{font-size:17px;margin:0;font-weight:700}
+.step-h .en{font-size:12.5px;color:var(--dim)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin:0 0 12px}
+.card>h3{font-size:15px;margin:0 0 6px;font-weight:700;display:block;line-height:1.6}
+.card>h3 .en{font-weight:400;font-size:12.5px;margin-inline-start:6px}
+.lead{font-size:13px;color:var(--muted);margin:0 0 10px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.f{flex:1 1 190px;min-width:0}
+.f.wide{flex:1 1 100%}
+label.lbl{display:block;font-size:12.5px;color:var(--muted);margin-bottom:5px}
+input[type=text],input[type=number],select,textarea{width:100%;max-width:100%;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px 9px;font:inherit;font-size:14px}
+input:focus,select:focus,textarea:focus{outline:2px solid #2563eb;outline-offset:1px}
+textarea{min-height:64px;resize:vertical}
+.en{direction:ltr;unicode-bidi:isolate;display:inline-block;color:#a8cdf2;font-size:.9em}
+.src{font-size:12px;color:var(--dim);margin:8px 0 0;line-height:1.6}
+.chk{display:flex;gap:9px;align-items:flex-start;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);font-size:13.5px;cursor:pointer}
+.chk input{margin:3px 0 0;width:17px;height:17px;accent-color:#22d3ee;flex:0 0 auto}
+.chk span{min-width:0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}
+.out{border-radius:12px;padding:11px 12px;font-size:14px;margin:10px 0 0;border:1px solid var(--line);background:#0d1628}
+.out.ok{border-right:4px solid #4ade80;background:#0e2419}
+.out.warn{border-right:4px solid #fb8a9a;background:#2a1520}
+.out.amber{border-right:4px solid #fbbf24;background:#2a2109}
+.out.info{border-right:4px solid #7cc0f8;background:#0f1d33}
+.out b{color:#fff}
+.item{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:start;padding:9px 0;border-bottom:1px dashed #1e2b45}
+.item:last-child{border-bottom:0}
+.item .q{font-size:13.5px}
+.item .q small{display:block;color:var(--muted);font-size:12px;line-height:1.6}
+.item select{width:86px;flex:0 0 auto}
+.domh{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin:12px 0 2px;font-size:13px;color:var(--teal);border-bottom:1px solid var(--line);padding-bottom:4px}
+.domh span{font-size:12px;color:var(--muted)}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;background:#1b2a45;border:1px solid var(--line);color:#cfe0f7}
+.med{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:7px 9px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);font-size:13px;margin:0 0 6px}
+.med button{padding:3px 8px;font-size:12px;border-radius:8px}
+.acb-list{max-height:280px;overflow-y:auto;border:1px solid var(--line);border-radius:12px;padding:6px;background:#0b1324;margin-top:8px}
+.acb-row{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:7px 8px;border-radius:8px;font-size:13px;cursor:pointer}
+.acb-row:hover{background:#16233c}
+.acb-row .s{font-size:11.5px;color:#0a1020;background:#7cc0f8;border-radius:6px;padding:1px 7px;font-weight:700}
+.acb-row .s3{background:#fb8a9a}.acb-row .s2{background:#fbbf24}.acb-row .s1{background:#9cc9f5}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:right;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:12px}
+.tw{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.big{font-size:26px;font-weight:800;letter-spacing:.5px}
+.hint{font-size:12px;color:var(--dim)}
+.sep{height:1px;background:var(--line);margin:12px 0}
+ul.tight{margin:6px 0 0;padding-inline-start:18px;font-size:13.5px}
+ul.tight li{margin:4px 0}
+details{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--panel2);margin:0 0 12px}
+summary{cursor:pointer;font-size:14px;font-weight:600}
+.foot{font-size:12px;color:var(--dim);text-align:center;padding:18px 0 0}
+.printonly{display:none}
+@media print{
+  body{background:#fff;color:#000;font-size:11.5pt}
+  .hdr,.tabs,.strip,.hdr-btns,.no-print,button{display:none!important}
+  .step{display:block!important;page-break-inside:avoid}
+  .card{border:1px solid #bbb;background:#fff;color:#000;page-break-inside:avoid}
+  .card>h3,.step-h h2,.item .q,.chk,.med,.out,th,td,label.lbl,small,.src,.hint,.lead{color:#000}
+  .en{color:#333}
+  input,select,textarea{border:1px solid #999;background:#fff;color:#000}
+  .out{background:#f4f4f4}
+  .printonly{display:block}
+  a{color:#000}
+}
+</style>
+</head>
+<body>
+<header class="hdr">
+  <div class="hdr-in">
+    <div class="brand">
+      <span class="logo">🧠</span>
+      <div>
+        <h1>تقييم معرفي منظم</h1>
+        <p class="sub">لكبار السن — خطوة بخطوة · أداة مساعدة للطبيب</p>
+      </div>
+    </div>
+    <div class="hdr-btns">
+      <button id="btnPrint" class="pri">طباعة / PDF</button>
+      <button id="btnReset">مسح البيانات</button>
+    </div>
+  </div>
+  <nav class="tabs" id="tabs"></nav>
+  <div class="strip" id="strip">
+    <span class="kv">MoCA <b id="kv-moca">—</b></span>
+    <span class="kv">ACB <b id="kv-acb">—</b></span>
+    <span class="kv">ADL <b id="kv-adl">—</b></span>
+    <span class="kv">IADL <b id="kv-iadl">—</b></span>
+    <span class="kv">ACT <b id="kv-act">—</b></span>
+    <span class="kv">التصنيف <b id="kv-dx">—</b></span>
+  </div>
+</header>
+<main id="main"></main>
+<script>
+/* ===== helpers ===== */
+const AR='٠١٢٣٤٥٦٧٨٩';
+const ar=v=>(v===null||v===undefined||v==='')?'—':String(v).replace(/[0-9]/g,d=>AR[+d]);
+const $=id=>document.getElementById(id);
+const val=id=>{const e=$(id);return e?e.value:'';};
+const num=id=>{const v=val(id);if(v===''||v===null)return null;const n=Number(v);return isNaN(n)?null:n;};
+const chk=id=>{const e=$(id);return !!(e&&e.checked);};
+
+const STEPS=[
+ {id:'s1',n:'١',t:'البيانات الأساسية',en:'Basics'},
+ {id:'s2',n:'٢',t:'التاريخ والمسار',en:'History & course'},
+ {id:'s3',n:'٣',t:'الأسباب القابلة للعلاج',en:'Reversible causes'},
+ {id:'s4',n:'٤',t:'الأدوية والعبء الكوليني',en:'Meds & ACB'},
+ {id:'s5',n:'٥',t:'التقييم المعرفي',en:'MoCA'},
+ {id:'s6',n:'٦',t:'التقييم الوظيفي',en:'ADL & IADL'},
+ {id:'s7',n:'٧',t:'الربو',en:'Asthma · ACT'},
+ {id:'s8',n:'٨',t:'التشخيص والتصنيف',en:'Classification'},
+ {id:'s9',n:'٩',t:'القرار العلاجي',en:'Treatment'},
+ {id:'s10',n:'١٠',t:'خطة المتابعة',en:'Follow-up'},
+ {id:'sum',n:'★',t:'الملخص والطباعة',en:'Summary'}
+];
+
+const MOCA=[
+ {k:'المهارات البصرية المكانية والتنفيذية',en:'Visuospatial / Executive',items:[
+  {id:'mtrail',n:'الترابط المتناوب بين الأرقام والحروف',en:'Trail making',max:1,h:'«ارسم خط من ١ إلى أ إلى ٢ لحد هـ». نقطة لو الترتيب صح من غير خطوط متقاطعة؛ أي غلط مش مصحح فورًا = صفر.'},
+  {id:'mcube',n:'نسخ المكعب',en:'Cube copy',max:1,h:'ثلاثي الأبعاد + كل الخطوط موجودة + مفيش خط زيادة + الخطوط شبه متوازية.'},
+  {id:'mclock',n:'رسم الساعة (الساعة ١١:١٠)',en:'Clock drawing',max:3,h:'٣ نقاط: الحدود (١) + الأرقام (١) + العقارب (١). سجّل المجموع من ٠ لـ٣.'}
+ ]},
+ {k:'التسمية',en:'Naming',items:[
+  {id:'mname',n:'تسمية ٣ حيوانات (جمل · أسد · وحيد قرن)',en:'Naming',max:3,h:'نقطة لكل حيوان صح.'}
+ ]},
+ {k:'الانتباه والتركيز والحساب',en:'Attention',items:[
+  {id:'mdigf',n:'تكرار أرقام للأمام (٥ أرقام)',en:'Digit span forward',max:1,h:''},
+  {id:'mdigb',n:'تكرار أرقام للخلف (٣ أرقام)',en:'Digit span backward',max:1,h:''},
+  {id:'mvig',n:'الانتباه لحرف «أ» بالطرق',en:'Vigilance',max:1,h:'نقطة لو الأخطاء ٠ أو ١.'},
+  {id:'msev',n:'الطرح المتسلسل ٧ من ١٠٠',en:'Serial 7s',max:3,h:'٣ = أربع أو خمس طرح صح · ٢ = اثنين لثلاثة · ١ = واحد · ٠ = ولا واحد.'}
+ ]},
+ {k:'اللغة',en:'Language',items:[
+  {id:'mrep',n:'تكرار جملتين حرفيًا',en:'Sentence repetition',max:2,h:'نقطة لكل جملة تتكرر بالحرف.'},
+  {id:'mflu',n:'الطلاقة اللفظية — ٦٠ ثانية بحرف واحد',en:'Verbal fluency',max:1,h:'نقطة لو ١١ كلمة أو أكتر.'}
+ ]},
+ {k:'التجريد',en:'Abstraction',items:[
+  {id:'mabs',n:'القاسم المشترك (قطر/عجلة · مسطرة/ساعة)',en:'Abstraction',max:2,h:'«وسيلة مواصلات» و«أدوات قياس». «فيهم عجل» أو «فيهم أرقام» = صفر.'}
+ ]},
+ {k:'الاستدعاء المتأخر',en:'Delayed recall',items:[
+  {id:'mrec',n:'استدعاء الكلمات الخمس (وش · مخمل · كنيسة · ديزي · أحمر)',en:'Delayed recall',max:5,h:'نقطة لكل كلمة بدون تلميح. التلميح للتفسير فقط، مش للدرجة.'}
+ ]},
+ {k:'التوجه',en:'Orientation',items:[
+  {id:'mori',n:'التوجه للزمان والمكان (٦ بنود)',en:'Orientation',max:6,h:'التاريخ · الشهر · السنة · اليوم · المكان · المدينة. غلط يوم واحد = صفر للبند.'}
+ ]}
+];
+
+const KATZ=[
+ ['الاستحمام','Bathing','كيف بيستحمى لوحده'],
+ ['اللبس','Dressing','بيختار هدومه ويلبس لوحده'],
+ ['دخول الحمام','Toileting','يدخل ويخرج وينضف نفسه'],
+ ['الانتقال','Transferring','من السرير للكرسي ويرجع'],
+ ['التحكم','Continence','تحكم كامل في البول والبراز'],
+ ['الأكل','Feeding','ياكل لوحده']
+];
+
+const LAWTON=[
+ ['استخدام التليفون','Telephone','بيتصل ويرد لوحده'],
+ ['التسوق','Shopping','بيشتري احتياجاته لوحده'],
+ ['إعداد الطعام','Food preparation','بيطبخ أو يجهز أكله'],
+ ['أعمال البيت','Housekeeping','تنظيف وترتيب'],
+ ['الغسيل','Laundry','غسيل هدومه'],
+ ['المواصلات','Transportation','بيتنقل لوحده'],
+ ['مسؤولية الأدوية','Medications','بياخد دواه في ميعاده صح'],
+ ['إدارة الفلوس','Finances','بيتصرف في فلوسه ويحسب']
+];
+
+const ACTQ=[
+ ['خلال الـ٤ أسابيع الأخيرة، الربو كانت بتحدد أنشطتك اليومية قد إيه؟','Activity limitation',['دايمًا','غالبًا','أحيانًا','قليلًا','أبدًا']],
+ ['خلال الـ٤ أسابيع، إزاي حسيت بضيق النفس؟','Shortness of breath',['أكتر من مرة كل يوم','مرة كل يوم','٣–٦ مرات في الأسبوع','مرة أو مرتين في الأسبوع','ولا مرة']],
+ ['خلال الـ٤ أسابيع، الربو صحّتك من النوم قد إيه؟','Night waking',['٤ ليالي أو أكتر في الأسبوع','٢–٣ ليالي في الأسبوع','مرة في الأسبوع','مرة أو مرتين بس','ولا مرة']],
+ ['خلال الـ٤ أسابيع، استخدمت دوا الإغاثة (SABA) قد إيه؟','Reliever use',['٣ مرات أو أكتر في اليوم','مرة أو مرتين في اليوم','٢–٣ مرات في الأسبوع','مرة في الأسبوع أو أقل','ولا مرة']],
+ ['إزاي تقيّم تحكم الربو في الفترة اللي فاتت؟','Self-rated control',['مش متحكمة خالص','ضعيف التحكم','متوسطة','متحكمة كويس','متحكمة تمامًا']]
+];
+
+const REV=[
+ {id:'tsh',n:'وظائف الغدة الدرقية',en:'TSH',w:'الخمول الدرقي من أشهر أسباب التراجع المعرفي القابل للعلاج.'},
+ {id:'b12',n:'فيتامين ب١٢ وحمض الفوليك',en:'B12 · Folate',w:'نقص ب١٢ شائع في كبار السن وممكن يقلد dementia.'},
+ {id:'na',n:'الصوديوم',en:'Sodium',w:'نقص أو زيادة الصوديوم بتلخبط الوعي والإدراك.'},
+ {id:'ca',n:'الكالسيوم',en:'Calcium',w:'فرط كالسيوم الدم يسبب اكتئاب وتشوش وضعف تركيز.'},
+ {id:'glu',n:'سكر صائم / HbA1c',en:'Glucose · HbA1c',w:'السكر غير المتحكم بيسرّع التراجع المعرفي.'},
+ {id:'kid',n:'وظائف كلى وكبد',en:'Renal · Liver',w:'اليوريميا والاعتلال الكبدي بيأثروا على الإدراك.'},
+ {id:'cbc',n:'صورة دم كاملة',en:'CBC',w:'الأنيميا = توصيل أكسجين أقل للمخ.'},
+ {id:'dep',n:'فحص الاكتئاب (GDS-15)',en:'Depression screen',w:'Pseudodementia — اكتئاب كبار السن بيقلد dementia ويرجع بالعلاج.'},
+ {id:'ox',n:'الأكسجين (SpO2 / ABG)',en:'Oxygenation',w:'مهم مع الربو: نقص أكسجين مزمن أو ليلي بيأثر على الذاكرة والانتباه.'},
+ {id:'osa',n:'فحص انقطاع النفس النومي (STOP-BANG)',en:'OSA screen',w:'نقص أكسجين ليلي متكرر ونوم متقطع = ضعف تنفيذي وذاكرة.'},
+ {id:'meds',n:'مراجعة الأدوية (الخطوة ٤)',en:'Medication review',w:'دوا واحد غلط ممكن يكون السبب كله — وأسهل حاجة تتصلح.'},
+ {id:'img',n:'صورة مخ (CT / MRI)',en:'Neuroimaging',w:'مش روتينية لكل مريض. تتعمل لو فيه علامات بؤرية، بداية غير نمطية، سقوط، صدقاع جديد، أو مشية غير طبيعية.'}
+];
+
+const RF=[
+ ['rf_sudden','بداية فجائية (أيام لأسابيع)','Acute onset'],
+ ['rf_delir','تقلب خلال اليوم أو اضطراب انتباه واضح','Fluctuation · inattention'],
+ ['rf_wt','فقدان وزن غير مبرر','Weight loss'],
+ ['rf_fall','سقوط متكرر أو مشية غير طبيعية','Falls · gait'],
+ ['rf_seiz','تشنجات أو فقدان وعي','Seizures'],
+ ['rf_head','صداع جديد أو تغير في الرؤية','New headache'],
+ ['rf_pers','تغير شخصية سريع (أسابيع)','Rapid personality change'],
+ ['rf_hall','هلوسات بصرية','Visual hallucinations'],
+ ['rf_park','رعشة أو بطء أو تيبس','Parkinsonism'],
+ ['rf_urine','عدم تحكم في البول مبكر','Early incontinence'],
+ ['rf_dep','أعراض اكتئابية غالبة','Prominent depression'],
+ ['rf_alc','كحول أو مهدئات','Alcohol · sedatives']
+];
+
+const ACB=[
+ ['Alimemazine','Theralen',1],['Alverine','Spasmonal',1],['Alprazolam','Xanax',1],['Aripiprazole','Abilify',1],
+ ['Asenapine','Saphris',1],['Atenolol','Tenormin',1],['Bupropion','Wellbutrin',1],['Captopril','Capoten',1],
+ ['Cetirizine','Zyrtec',1],['Chlorthalidone','Hygroton',1],['Cimetidine','Tagamet',1],['Clidinium','Librax',1],
+ ['Clorazepate','Tranxene',1],['Codeine','',1],['Colchicine','Colcrys',1],['Desloratadine','Clarinex',1],
+ ['Diazepam','Valium',1],['Digoxin','Lanoxin',1],['Dipyridamole','Persantine',1],['Disopyramide','Norpace',1],
+ ['Fentanyl','',1],['Fluvoxamine','Luvox',1],['Furosemide','Lasix',1],['Haloperidol','Haldol',1],
+ ['Hydralazine','Apresoline',1],['Hydrocortisone','Cortef',1],['Iloperidone','Fanapt',1],['Isosorbide','Isordil',1],
+ ['Levocetirizine','Xyzal',1],['Loperamide','Imodium',1],['Loratadine','Claritin',1],['Metoprolol','Lopressor',1],
+ ['Morphine','',1],['Nifedipine','Adalat',1],['Paliperidone','Invega',1],['Prednisone','Deltasone',1],
+ ['Quinidine','Quinaglute',1],['Ranitidine','Zantac',1],['Risperidone','Risperdal',1],['Theophylline','Theodur',1],
+ ['Trazodone','Desyrel',1],['Triamterene','Dyrenium',1],['Venlafaxine','Effexor',1],['Warfarin','Coumadin',1],
+ ['Amantadine','Symmetrel',2],['Belladonna','',2],['Carbamazepine','Tegretol',2],['Cyclobenzaprine','Flexeril',2],
+ ['Cyproheptadine','Periactin',2],['Loxapine','Loxitane',2],['Meperidine','Demerol',2],['Methotrimeprazine','Levoprome',2],
+ ['Molindone','Moban',2],['Nefopam','Nefogesic',2],['Oxcarbazepine','Trileptal',2],['Pimozide','Orap',2],
+ ['Amitriptyline','Tryptizol',3],['Amoxapine','Asendin',3],['Atropine','',3],['Benztropine','Cogentin',3],
+ ['Brompheniramine','',3],['Carbinoxamine','',3],['Chlorpheniramine','',3],['Chlorpromazine','Largactil',3],
+ ['Clemastine','Tavist',3],['Clomipramine','Anafranil',3],['Clozapine','Clozaril',3],['Darifenacin','Enablex',3],
+ ['Desipramine','Norpramin',3],['Dicyclomine','Bentyl',3],['Dimenhydrinate','Dramamine',3],['Diphenhydramine','',3],
+ ['Doxepin','Sinequan',3],['Doxylamine','Unisom',3],['Fesoterodine','Toviaz',3],['Flavoxate','Urispas',3],
+ ['Hydroxyzine','Atarax',3],['Hyoscyamine','Levsin',3],['Imipramine','Tofranil',3],['Meclizine','Antivert',3],
+ ['Methocarbamol','Robaxin',3],['Nortriptyline','Pamelor',3],['Olanzapine','Zyprexa',3],['Orphenadrine','Norflex',3],
+ ['Oxybutynin','Ditropan',3],['Paroxetine','Seroxat',3],['Perphenazine','Trilafon',3],['Promethazine','Phenergan',3],
+ ['Propantheline','Pro-Banthine',3],['Propiverine','Detrunorm',3],['Quetiapine','Seroquel',3],['Scopolamine','',3],
+ ['Solifenacin','Vesicare',3],['Thioridazine','Mellaril',3],['Tolterodine','Detrusitol',3],['Trifluoperazine','Stelazine',3],
+ ['Trihexyphenidyl','Artane',3],['Trimipramine','Surmontil',3],['Trospium','Sanctura',3]
+];
+
+const state={tab:'s1',acb:[]};
+/* ===== builders ===== */
+function head(s){return `<div class="step-h"><span class="step-n">${s.n}</span><h2>${s.t}</h2><span class="en">${s.en}</span></div>`;}
+function pt(max){let o='<option value="">—</option>';for(let i=0;i<=max;i++)o+=`<option value="${i}">${ar(i)}</option>`;return o;}
+function card(t,en,body,cls){return `<div class="card ${cls||''}"><h3>${t}${en?` <span class="en">${en}</span>`:''}</h3>${body}</div>`;}
+
+function s1(){
+ return head(STEPS[0])+`
+ <details>
+  <summary>إزاي تستخدم الأداة — وحدودها</summary>
+  <p class="lead" style="margin-top:8px">الأداة دي تنظيم للخطوات اللي بتعملها في العيادة، من أول الشكوى لحد خطة المتابعة. بتجمّع الدرجات ببعضها وتقولك التصنيف والسبب، لكنها <b>مش تشخيص آلي</b>: القرار النهائي للطبيب المعالج، ومفيش دوا يبدأ أو يتوقف بناءً على درجة على شاشة.</p>
+  <ul class="tight">
+   <li>امشي على التابات بالترتيب من ١ لـ١٠. كل تاب فيه اللي تكتبه واللي المفروض يطلع منه.</li>
+   <li>البيانات بتتحفظ تلقائيًا على الجهاز (localStorage) — تقدر تقفل وتكمل بعدين. «مسح البيانات» بيبدأ حالة جديدة.</li>
+   <li>في الآخر: تاب <b>الملخص</b> فيه تقرير كامل قابل للطباعة أو الحفظ PDF.</li>
+  </ul>
+ </details>
+ ${card('بيانات المريض','Patient',`
+  <div class="row">
+   <div class="f"><label class="lbl" for="age">العمر (سنة)</label><input type="number" id="age" min="40" max="110" inputmode="numeric" placeholder="مثال: 74"></div>
+   <div class="f"><label class="lbl" for="edu">سنوات التعليم النظامي</label><input type="number" id="edu" min="0" max="25" inputmode="numeric" placeholder="مثال: 12"></div>
+   <div class="f"><label class="lbl" for="dur">مدة الشكوى (شهور)</label><input type="number" id="dur" min="0" max="400" inputmode="numeric" placeholder="مثال: 18"></div>
+  </div>
+  <div class="row" style="margin-top:10px">
+   <div class="f"><label class="lbl" for="informant">مين اللي بيشتكي؟</label>
+    <select id="informant"><option value="">—</option><option>المريض نفسه</option><option>مرافق (زوجة/ابن)</option><option>الاتنين</option></select></div>
+   <div class="f"><label class="lbl" for="live">بيعيش مع مين؟</label>
+    <select id="live"><option value="">—</option><option>لوحده</option><option>مع الزوجة/الزوج</option><option>مع حد من العيلة</option><option>بيت رعاية</option></select></div>
+   <div class="f"><label class="lbl" for="sense">سمع ونظر</label>
+    <select id="sense"><option value="">—</option><option>سليمين</option><option>ضعف سمع</option><option>ضعف نظر</option><option>الاثنين ضعيفين</option><option>بيستخدم سماعة/نظارة</option></select></div>
+  </div>
+  <p class="src">التعليم مش تشخيص، لكنه بيغيّر تفسير درجة MoCA: نقطة إضافية لو التعليم ١٢ سنة أو أقل. المصدر: MoCA Administration &amp; Scoring Instructions (Nasreddine) — التصحيح حسب التعليم.</p>
+  <div id="out-edu"></div>
+ `)}
+ ${card('قبل ما تبدأ — ٣ قواعد','Before you start',`
+  <ul class="tight">
+   <li><b>النسيان مش = dementia.</b> لازم ضعف موضوعي (اختبار) + تأثير على الوظائف اليومية (ADL/IADL) + مش بسبب delirium أو دوا.</li>
+   <li><b>ابدأ بالأسباب القابلة للعلاج</b> قبل أي تصنيف — الغدة، ب١٢، الصوديوم، الاكتئاب، والأدوية.</li>
+   <li><b>خد التاريخ من مرافق</b> مش من المريض لوحده: المريض بيقلل من مشاكله أو مش واخد باله.</li>
+  </ul>
+  <p class="src">الإطار: NICE NG97 (Dementia: assessment, management and support) — التشخيص لازم يكون على أساس تاريخ + تقييم معرفي + تقييم وظيفي، بعد استبعاد الأسباب الثانوية.</p>
+ `)}`;
+}
+
+function s2(){
+ const doms=[['d_mem','الذاكرة الحديثة','Recent memory'],['d_lang','اللغة','Language'],['d_exe','التنفيذي (تخطيط وحل مشاكل)','Executive'],['d_vis','المكاني (التوهان)','Visuospatial'],['d_beh','السلوك والشخصية','Behaviour'],['d_calc','الفلوس والحساب','Calculation'],['d_prax','المهارات الحركية (استخدام الأدوات)','Praxis']];
+ return head(STEPS[1])+`
+ ${card('بداية الأعراض ومسارها','Onset & course',`
+  <div class="row">
+   <div class="f"><label class="lbl" for="onset">البداية</label>
+    <select id="onset"><option value="">—</option><option value="sudden">فجائية (أيام)</option><option value="sub">تحت الحادة (أسابيع)</option><option value="grad">تدريجية (شهور لسنين)</option></select></div>
+   <div class="f"><label class="lbl" for="course">المسار</label>
+    <select id="course"><option value="">—</option><option value="stable">ثابتة</option><option value="slow">بتدهور ببطء</option><option value="fast">بتدهور بسرعة</option><option value="fluc">متقلبة يوم بيوم</option><option value="step">بتدهور بخطوات مع تحسن بينها</option></select></div>
+   <div class="f"><label class="lbl" for="first">أول حاجة اتأثرت</label>
+    <select id="first"><option value="">—</option><option>الذاكرة</option><option>اللغة</option><option>السلوك والشخصية</option><option>المكان والتوهان</option><option>الفلوس</option></select></div>
+  </div>
+  <p class="src">التدريجي (شهور لسنين) يوجّه لتنكس عصبي؛ الفجائي (أيام) يوجّه لـdelirium أو سبب وعائي أو دوائي أو عدوى. المصدر: NICE NG97 §1.2 (تشخيص dementia و delirium).</p>
+ `)}
+ ${card('المجالات المتأثرة','Domains',`<div class="grid2">${doms.map(d=>`<label class="chk"><input type="checkbox" id="${d[0]}"><span>${d[1]} <span class="en">${d[2]}</span></span></label>`).join('')}</div>`)}
+ ${card('علامات منذرة (Red flags)','Red flags',`<div class="grid2">${RF.map(r=>`<label class="chk"><input type="checkbox" id="${r[0]}"><span>${r[1]} <span class="en">${r[2]}</span></span></label>`).join('')}</div>
+  <p class="src">وجود أي علامة من دول معناه: أوقف مسار dementia وابحث عن سبب قابل للعلاج (delirium، وعائي، ضغط دماغي، استسقاء دماغي، دوا، غدة). المصدر: NICE NG97 §1.2 + SIGN 168.</p>
+  <div id="out-rf"></div>
+ `)}
+ ${card('ملاحظات سريرية حرة','Notes',`<textarea id="notes" placeholder="مثال: بدأ ينسى أسماء أولاد أخواته، وبقى يسأل نفس السؤال مرتين. ابنته لاحظت من سنة تقريبًا..."></textarea>`)}`;
+}
+
+function s3(){
+ return head(STEPS[2])+`
+ ${card('تشيك ليست الأسباب القابلة للعلاج','Reversible causes',`
+  <p class="lead">لكل بند: اتعمل؟ والنتيجة إيه؟ وهل غيرت الصورة؟ البنود اللي مش طبيعية ولازم تتعالج قبل أي تصنيف.</p>
+  <div id="revlist"></div>
+  <p class="src">الفحوصات دي هي الأساسية في تقييم تراجع معرفي — مش كلها إلزامية، لكن لازم تعرف لكل واحدة اتعملت ولا لأ. المصدر: NICE NG97 §1.2.1–1.2.6 (فحوصات الدم الأساسية) · AAFP Cognitive Impairment in Older Adults (2020).</p>
+  <div id="out-rev"></div>
+ `)}`;
+}
+
+function s4(){
+ return head(STEPS[3])+`
+ ${card('حاسبة العبء الكوليني (ACB)','Anticholinergic Cognitive Burden',`
+  <p class="lead">اختار كل دوا بياخده المريض من القايمة. المجموع فوق ٣ معناه عبء كوليني إكلينيكي مهم.</p>
+  <div class="row"><div class="f wide"><input type="text" id="acbSearch" placeholder="دوّر باسم الدوا (عربي أو إنجليزي)…"></div></div>
+  <div class="acb-list" id="acbList"></div>
+  <div style="margin-top:12px"><div class="hint" style="margin-bottom:6px">أدوية المريض:</div><div id="acbSel"></div></div>
+  <div class="row" style="margin-top:10px">
+   <div class="f"><label class="lbl" for="acbCustom">دوا مش في القايمة</label><input type="text" id="acbCustom" placeholder="اسم الدوا"></div>
+   <div class="f" style="flex:0 0 120px"><label class="lbl" for="acbCustomS">درجته</label><select id="acbCustomS"><option value="1">١ (محتمل)</option><option value="2">٢ (مؤكد)</option><option value="3">٣ (مؤكد + خطر delirium)</option></select></div>
+   <div class="f" style="flex:0 0 110px"><label class="lbl">&nbsp;</label><button id="acbAdd" class="pri" style="width:100%">إضافة</button></div>
+  </div>
+  <div id="out-acb"></div>
+  <p class="src">ACB Scale 2012 Update — Regenstrief Institute / Aging Brain Care (Boustani et al., Aging Health 2008;4:311-20). تصنيف الدرجات: ١ = نشاط مضاد كوليني معملي فقط، ٢ = تأثير إكلينيكي، ٣ = ممكن يسبب delirium.</p>
+ `)}
+ ${card('تحذير خاص: مضادات الكولين المستنشقة والربو','Inhaled anticholinergics',`
+  <div class="out amber">
+   <b>لو المريض بياخد ipratropium أو tiotropium (Atrovent · Spiriva) — ده أول حاجة تشوفها.</b>
+   <p style="margin:6px 0 0;font-size:13.5px">مضادات الكولين المستنشقة <b>مش على مقياس ACB</b> (المقياس بيقيس العبء الجهازي)، لكن في دراسات كوهورت كبيرة في كبار السن اتربطت بزيادة خطر التشخيص بالخرف والتراجع المعرفي — خصوصًا مع الاستخدام المزمن والجرعات العالية. في مريض عنده ربو ونسيان تدريجي، راجع:</p>
+   <ul class="tight">
+    <li>هل فيه بديل بيحقق نفس التحكم؟ (LABA/ICS بدل مضاد الكولين المستنشق)</li>
+    <li>بدأ النسيان مع بداية البخاخ؟ سجّل التواريخ.</li>
+    <li>الستيرويدات المستنشقة (inhaled steroids) والـ LABA <b>مش</b> مرتبطين بالتراجع المعرفي.</li>
+   </ul>
+  </div>
+  <p class="src">Coupland CAC et al., JAMA Intern Med 2019;179(8):1084-1093 — ارتباط مضادات الكولين المستنشقة بزيادة خطر الخرف في كبار السن (دراسة أتراب بريطانية).</p>
+  <div class="row" style="margin-top:8px">
+   <div class="f"><label class="lbl" for="inh">بياخد مضاد كولين مستنشق؟</label><select id="inh"><option value="">—</option><option value="no">لا</option><option value="yes">نعم — ipratropium</option><option value="yes2">نعم — tiotropium</option><option value="both">الاثنين</option></select></div>
+   <div class="f"><label class="lbl" for="inhStart">بدأ امتى بالنسبة للنسيان؟</label><select id="inhStart"><option value="">—</option><option>قبل النسيان</option><option>مع بداية النسيان</option><option>بعد النسيان</option><option>مش معروف</option></select></div>
+  </div>
+ `)}
+ ${card('أدوية تانية بتزود التراجع (بره ACB)','Other contributors',`
+  <div class="grid2">
+   <label class="chk"><input type="checkbox" id="o_bzd"><span>بنزوديازيبينات <span class="en">Benzodiazepines</span></span></label>
+   <label class="chk"><input type="checkbox" id="o_z"><span>Z-drugs (zolpidem · zopiclone)</span></label>
+   <label class="chk"><input type="checkbox" id="o_op"><span>أفيونات <span class="en">Opioids</span></span></label>
+   <label class="chk"><input type="checkbox" id="o_ap"><span>مضادات ذهان <span class="en">Antipsychotics</span></span></label>
+   <label class="chk"><input type="checkbox" id="o_ster"><span>ستيرويدات بجرعة عالية <span class="en">Steroids</span></span></label>
+   <label class="chk"><input type="checkbox" id="o_poly"><span>٥ أدوية أو أكتر <span class="en">Polypharmacy</span></span></label>
+   <label class="chk"><input type="checkbox" id="o_alc"><span>كحول <span class="en">Alcohol</span></span></label>
+  </div>
+  <p class="src">البنزوديازيبينات والـZ-drugs والأفيونات ومضادات الذهان مرتبطة بتراجع معرفي وسقوط في كبار السن — وهي مش محسوبة في ACB. المصدر: Beers Criteria 2023 (AGS).</p>
+  <div id="out-other"></div>
+ `)}`;
+}
+function s5(){
+ let body='';
+ MOCA.forEach((d,i)=>{
+  body+=`<div class="domh"><b>${d.k}</b><span class="en">${d.en}</span></div>`;
+  d.items.forEach(it=>{
+   body+=`<div class="item"><div class="q">${it.n} <span class="en">${it.en}</span>${it.h?`<small>${it.h}</small>`:''}</div>
+   <select class="pt" id="${it.id}" data-max="${it.max}">${pt(it.max)}</select></div>`;
+  });
+ });
+ return head(STEPS[4])+`
+ ${card('MoCA — النسخة الكاملة (٣٠ نقطة)','Montreal Cognitive Assessment',`
+  <p class="lead">سجّل درجة كل بند. سيب البند على «—» لو ما اتعملش. البنود اللي بتتحسب على ٣ أو ٥ أو ٦ درجات (الساعة · الطرح · التكرار · الاستدعاء · التوجه) اختار المجموع.</p>
+  <div class="row" style="margin-bottom:6px">
+   <div class="f"><label class="lbl" for="mdate">تاريخ التقييم</label><input type="text" id="mdate" placeholder="مثال: ٢٢/١٢/٢٠٢٦"></div>
+   <div class="f"><label class="lbl" for="mtime">وقت التقييم</label><input type="text" id="mtime" placeholder="مثال: ٦ م"></div>
+  </div>
+  ${body}
+  <div id="out-moca"></div>
+  <p class="src">MoCA © Z. Nasreddine — النسخة الرسمية وتعليمات التصحيح من mocacognition.com؛ مسموح بالاستخدام الإكلينيكي والتعليمي غير التجاري بعد التسجيل المجاني. القطع عند ٢٦/٣٠، ونقطة إضافية لو التعليم ≤ ١٢ سنة (MoCA manual; Bansal et al., 2013).</p>
+ `)}
+ ${card('لو مش متاح MoCA — بدائل','Alternatives',`
+  <div class="out info">
+   <b>MMSE محمي بحقوق نشر (PAR)</b> — الاستخدام بيتطلب شراء ترخيص، فمش منزّل هنا. البدائل المجانية:
+   <ul class="tight">
+    <li><b>Mini-Cog</b> — ٣ كلمات + رسم ساعة، ٣ دقايق، حساسية عالية في كبار السن. الدرجة من ٥: ≤ ٢ غير طبيعي.</li>
+    <li><b>RUDAS</b> — ٦ بنود، مصمم للي تعليمهم قليل ومش متأثر باللغة والثقافة.</li>
+    <li><b>Mini-Mental السريع (AMT-10)</b> — سريع جدًا، لكن حساسيته للـMCI ضعيفة.</li>
+   </ul>
+   <p style="margin:6px 0 0;font-size:13px">لو استخدمت Mini-Cog، سجّل الدرجة هنا عشان تظهر في الملخص — لكن التصنيف نفسه بيحتاج MoCA كامل.</p>
+  </div>
+  <div class="row" style="margin-top:10px">
+   <div class="f"><label class="lbl" for="minicog">Mini-Cog (من ٥)</label><select id="minicog"><option value="">—</option><option value="5">٥ — طبيعي</option><option value="4">٤ — طبيعي</option><option value="3">٣ — حدّي</option><option value="2">٢ — غير طبيعي</option><option value="1">١ — غير طبيعي</option><option value="0">٠ — غير طبيعي</option></select></div>
+  </div>
+  <p class="src">Mini-Cog: Borson et al., Int J Geriatr Psychiatry 2000. RUDAS: Storey et al., 2004. MMSE: Folstein 1975 — حقوق النشر لـPAR.</p>
+ `)}`;
+}
+
+function s6(){
+ return head(STEPS[5])+`
+ ${card('ADL — Katz (٦ بنود)','Activities of Daily Living',`
+  <p class="lead">كل بند: مستقل = ١ · محتاج مساعدة = ٠. المجموع من ٦ (مستقل تمامًا) لـ٠ (اعتماد كامل).</p>
+  ${KATZ.map((k,i)=>`<div class="item"><div class="q">${k[0]} <span class="en">${k[1]}</span><small>${k[2]}</small></div>
+   <select class="katz" id="kz${i}"><option value="">—</option><option value="1">مستقل ١</option><option value="0">محتاج مساعدة ٠</option></select></div>`).join('')}
+  <div id="out-katz"></div>
+  <p class="src">Katz S, et al. Studies of illness in the aged: the index of ADL. JAMA 1963;185:914-919.</p>
+ `)}
+ ${card('IADL — Lawton (٨ بنود)','Instrumental ADL',`
+  <p class="lead">أول حاجة بتضيع في dementia هي IADL (الفلوس والدوا). كل بند: مستقل = ١ · تابع = ٠. المجموع من ٨ لـ٠.</p>
+  ${LAWTON.map((k,i)=>`<div class="item"><div class="q">${k[0]} <span class="en">${k[1]}</span><small>${k[2]}</small></div>
+   <select class="lawton" id="lw${i}"><option value="">—</option><option value="1">مستقل ١</option><option value="0">تابع ٠</option></select></div>`).join('')}
+  <div id="out-lawton"></div>
+  <p class="src">Lawton MP, Brody EM. Assessment of older people: self-maintaining and instrumental activities of daily living. Gerontologist 1969;9:179-186.</p>
+ `)}
+ ${card('الفرق اللي بيحسم التصنيف','Why it matters',`
+  <div class="out info">ADL سليمة + IADL متأثرة = <b>mild</b> · ADL اتأثرت = <b>moderate</b> · مساعدة في الأكل والحمام والحركة = <b>severe</b>. ولو الاتنين سليمين مع درجة MoCA منخفضة، راجع الاختبار تاني قبل ما تصنّف.</div>
+ `)}`;
+}
+
+function s7(){
+ return head(STEPS[6])+`
+ ${card('Asthma Control Test (ACT) — آخر ٤ أسابيع','Asthma control',`
+  ${ACTQ.map((q,i)=>`<div class="item"><div class="q">${q[0]} <span class="en">${q[1]}</span></div>
+   <select class="act" id="act${i}"><option value="">—</option>${q[2].map((o,j)=>`<option value="${5-j}">${o} (${ar(5-j)})</option>`).join('')}</select></div>`).join('')}
+  <div id="out-act"></div>
+  <p class="src">ACT: Nathan RA et al., J Allergy Clin Immunol 2004;113:59-65. التفسير: ٢٠–٢٥ متحكم · ١٦–١٩ غير متحكم كفاية · ٥–١٥ غير متحكم خالص (GINA 2024).</p>
+ `)}
+ ${card('مؤشرات إضافية مهمة للإدراك','Additional markers',`
+  <div class="row">
+   <div class="f"><label class="lbl" for="saba">بخاخ الإغاثة (SABA) — بخة/شهر</label><input type="number" id="saba" min="0" max="200" inputmode="numeric" placeholder="مثال: 60"></div>
+   <div class="f"><label class="lbl" for="exac">نوبات احتاجت ستيرويد/طوارئ في آخر سنة</label><input type="number" id="exac" min="0" max="30" inputmode="numeric"></div>
+   <div class="f"><label class="lbl" for="spo2">SpO2 وقت الراحة (%)</label><input type="number" id="spo2" min="50" max="100" inputmode="numeric" placeholder="مثال: 94"></div>
+   <div class="f"><label class="lbl" for="pf">Peak flow (% من المتوقع)</label><input type="number" id="pf" min="20" max="120" inputmode="numeric"></div>
+  </div>
+  <div id="out-asthma"></div>
+  <p class="src">استخدام SABA أكتر من ٢ عبوة في السنة = تحكم غير كافي (GINA 2024). نقص أكسجين مزمن (SpO2 < ٩٠٪) أو ليلي بيأثر على الانتباه والذاكرة — ولو فيه شخير/توقف نفس في النوم اعمل فحص OSA (STOP-BANG: Chung et al., Anesthesiology 2008).</p>
+ `)}`;
+}
+
+function s8(){
+ return head(STEPS[7])+`
+ ${card('التصنيف','Classification',`<div id="dxBox"></div>`)}
+ ${card('اعتبارات تفريقية (مش تشخيص آلي)','Differential hints',`
+  <ul class="tight">
+   <li><b>تدهور بخطوات + علامات بؤرية أو مشية غير طبيعية</b> → فكّر في Vascular dementia، وراجع عوامل الخطر الوعائية والصور.</li>
+   <li><b>تقلب في الانتباه + هلوسات بصرية + parkinsonism</b> → فكّر في Lewy Body dementia (وحذاري من مضادات الذهان).</li>
+   <li><b>تغير شخصية وسلوك مبكر مع ذاكرة محفوظة نسبيًا</b> → فكّر في Frontotemporal dementia (غالبًا في سن أصغر).</li>
+   <li><b>نسيان مع بطء حركة ورعشة وتيبس</b> → parkinson-plus.</li>
+   <li><b>اكتئاب غالب مع شكوى ذاكرة كبيرة ودرجة اختبار أقل من المتوقع</b> → pseudodementia: عالج الاكتئاب وأعد التقييم.</li>
+   <li><b>بداية فجائية خلال أيام مع تقلب</b> → delirium: ده مش dementia، ولازم تعالج السبب (عدوى، دوا، جفاف، نقص أكسجين).</li>
+  </ul>
+  <p class="src">NICE NG97 §1.2 — التصنيف بيعتمد على التاريخ والفحص والتقييم المعرفي والوظيفي، والتفريق بين الأنواع بيتطلب تقييم متخصص.</p>
+ `)}`;
+}
+
+function s9(){
+ return head(STEPS[8])+`
+ ${card('القرار العلاجي','Treatment decision',`<div id="txBox"></div>`)}
+ ${card('الجرعات والتدرّج','Dosing',`
+  <div class="tw"><table>
+   <tr><th>الدوا</th><th>البداية</th><th>التدرّج</th><th>الجرعة القصوى</th></tr>
+   <tr><td><b>Donepezil</b><br><span class="hint">Donazil · Donheimer · Alzimer</span></td><td>٥ مجم ليلًا لمدة ٤ أسابيع</td><td>بعد ٤ أسابيع → ١٠ مجم ليلًا</td><td>١٠ مجم/يوم</td></tr>
+   <tr><td><b>Rivastigmine</b> (أقراص)</td><td>١.٥ مجم مرتين يوميًا</td><td>زيادة ١.٥ مجم كل أسبوعين: ٣ ← ٤.٥ ← ٦ مرتين</td><td>١٢ مجم/يوم</td></tr>
+   <tr><td><b>Rivastigmine</b> (لصقة)</td><td>٤.٦ مجم/٢٤ ساعة</td><td>بعد ٤ أسابيع → ٩.٥ مجم/٢٤ ساعة</td><td>١٣.٣ مجم/٢٤ ساعة</td></tr>
+   <tr><td><b>Galantamine</b> (ER)</td><td>٨ مجم يوميًا ٤ أسابيع</td><td>→ ١٦ مجم → بعد ٤ أسابيع ٢٤ مجم</td><td>٢٤ مجم/يوم</td></tr>
+   <tr><td><b>Memantine</b></td><td>٥ مجم صباحًا</td><td>+٥ مجم كل أسبوع: ١٠ ← ١٥ ← ٢٠</td><td>٢٠ مجم/يوم</td></tr>
+  </table></div>
+  <p class="src">الجرعات من BNF (British National Formulary) — أقسام Donepezil hydrochloride · Rivastigmine · Galantamine · Memantine hydrochloride. الأسماء التجارية المصرية بتختلف من صيدلية لصيدلية.</p>
+ `)}
+ ${card('تحذيرات الربو','Asthma cautions',`
+  <div class="out warn">
+   <b>مثبطات الكولينستريز (donepezil · rivastigmine · galantamine) بترفع الأستيل كولين:</b> ممكن تسبب كحة، تزييق، وزيادة إفرازات — وبالتالي تدهور الربو. في مريض ربو:
+   <ul class="tight">
+    <li>ابدأ بأقل جرعة واطلع بالتدريج، وقيس الأعراض والـpeak flow قبل وبعد أسبوعين.</li>
+    <li>راقب النبض: بطء القلب والأغماء من الأعراض الجانبية المهمة.</li>
+    <li>لو الربو غير متحكم أو شديد: <b>memantine</b> أنسب — مفيش له تأثير كوليني على الشعب.</li>
+    <li>قلل مضادات الكولين المستنشقة لو فيه بديل بيحقق نفس التحكم (بالاتفاق مع أخصائي الصدر).</li>
+   </ul>
+  </div>
+  <p class="src">BNF: cholinesterase inhibitors — cautions in asthma/COPD (bronchospasm), bradycardia, sick sinus syndrome. Memantine ليس له تأثير كوليني.</p>
+ `)}
+ ${card('غير الدوا + اللي مش مفيد','Non-drug',`
+  <ul class="tight">
+   <li><b>فعّال:</b> cognitive stimulation therapy للمراحل الخفيفة والمتوسطة · نشاط بدني منتظم · ضبط الضغط والسكر والدهون · تصحيح ضعف السمع · علاج الأرق والاكتئاب · دعم الراعي.</li>
+   <li><b>مش مفيد — NICE بتقول لا:</b> فيتامين E · جينسينج · خلاصات أعشاب · إبر صينية · cognitive training لعلاج Alzheimer's خفيف/متوسط · تحفيز المخ الكهربائي خارج التجارب.</li>
+  </ul>
+  <p class="src">NICE NG97 §1.4.5–1.4.9 (توصيات «لا تعمل»).</p>
+ `)}`;
+}
+
+function s10(){
+ return head(STEPS[9])+`
+ ${card('جدول المتابعة','Follow-up schedule',`
+  <div class="tw"><table>
+   <tr><th>التوقيت</th><th>إيه اللي تتابعه</th></tr>
+   <tr><td>قبل بدء الدوا</td><td>MoCA + ADL/IADL + نبض + وزن + ACT/SpO2 + ACB</td></tr>
+   <tr><td>٢–٤ أسابيع بعد بدء الجرعة</td><td>أعراض جانبية (غثيان، كحة، بطء نبض، أغماء) + تحمل الجرعة + أعراض الربو</td></tr>
+   <tr><td>٣ شهور</td><td>هل فيه فايدة؟ (MoCA أو ملاحظة الراعي) — لو مفيش فايدة ولا تحمل، راجع الدوا</td></tr>
+   <tr><td>كل ٦ شهور</td><td>MoCA + ADL/IADL + الوزن + السقوط + عبء الراعي (Zarit)</td></tr>
+   <tr><td>سنويًا</td><td>إعادة مراجعة الأدوية و ACB + الفحوصات القابلة للعلاج (TSH · B12) + التطعيمات + تقييم القدرة على السواقة</td></tr>
+  </table></div>
+  <p class="src">الإطار من NICE NG97 §1.5.5–1.5.6 (مراجعة دورية للفايدة) + ممارسة سريرية شائعة في متابعة AChEI.</p>
+ `)}
+ ${card('أرقام المتابعة في الزيارة القادمة','Next visit targets',`
+  <div class="row">
+   <div class="f"><label class="lbl" for="fuDate">تاريخ الزيارة القادمة</label><input type="text" id="fuDate" placeholder="مثال: ٢٢/١/٢٠٢٧"></div>
+   <div class="f"><label class="lbl" for="fuNote">هدف الزيارة</label><input type="text" id="fuNote" placeholder="مثال: إعادة MoCA بعد ٣ شهور + مراجعة البخاخ"></div>
+  </div>
+  <p class="src">حط الأرقام اللي هتقيسها في الزيارة القادمة في الملخص — عشان المقارنة تكون بنفس الأداة ونفس الظروف.</p>
+ `)}
+ ${card('علامات تستدعي زيارة عاجلة','Red flags for review',`
+  <ul class="tight">
+   <li>تدهور سريع خلال أسابيع (مش شهور) — استبعد سبب حاد أو وعائي أو دوا جديد.</li>
+   <li>أعراض جانبية شديدة من الدوا: قيء مستمر، بطء نبض، إغماء، تزييق صدر.</li>
+   <li>هلوسات أو هياج جديد — راجع الأدوية قبل ما تضيف مضاد ذهان.</li>
+   <li>سقوط أو كسر — راجع ACB والأدوية المسببة للسقوط.</li>
+  </ul>
+ `)}`;
+}
+
+function sumSec(){
+ return head(STEPS[10])+`
+ ${card('الملخص','Report',`<div id="sumBox"></div>
+  <div class="no-print" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+   <button id="btnPrint2" class="pri">طباعة / حفظ PDF</button>
+   <button id="btnCopy">نسخ الملخص كنص</button>
+  </div>
+  <p class="src">الملخص ده أداة تنظيمية — مش تشخيص آلي. القرار النهائي للطبيب المعالج.</p>
+ `)}`;
+}
+/* ===== UI build ===== */
+function buildUI(){
+  $('tabs').innerHTML=STEPS.map(s=>`<button class="tab" data-t="${s.id}"><b>${s.n}</b>${s.t}</button>`).join('');
+  $('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;go(b.dataset.t);});
+  $('main').innerHTML=[s1(),s2(),s3(),s4(),s5(),s6(),s7(),s8(),s9(),s10(),sumSec()].map((h,i)=>`<section class="step" id="${STEPS[i].id}">${h}</section>`).join('');
+  $('revlist').innerHTML=REV.map(r=>`
+   <div style="padding:10px 0;border-bottom:1px dashed #1e2b45">
+     <div style="font-size:14px">${r.n} <span class="en">${r.en}</span></div>
+     <div class="hint" style="margin:2px 0 6px">${r.w}</div>
+     <div class="row">
+       <div class="f" style="flex:1 1 104px"><select class="revs" id="rev_${r.id}"><option value="">—</option><option value="todo">لسه ما اتعملش</option><option value="norm">طبيعية</option><option value="abn">غير طبيعية</option></select></div>
+       <div class="f" style="flex:1 1 104px"><input type="text" id="revv_${r.id}" placeholder="النتيجة / الرقم"></div>
+       <div class="f" style="flex:1 1 104px"><select id="revt_${r.id}"><option value="">اتعالجت؟</option><option value="yes">اتعالجت</option><option value="no">لسه ما اتعالجتش</option></select></div>
+     </div>
+   </div>`).join('');
+  renderACB();
+  $('acbSearch').addEventListener('input',renderACB);
+  $('acbAdd').addEventListener('click',()=>{
+    const n=val('acbCustom').trim(); if(!n)return;
+    state.acb.push([n,'',Number(val('acbCustomS'))||1]); $('acbCustom').value=''; renderACBSel(); save(); recalc();
+  });
+  $('btnPrint').addEventListener('click',()=>window.print());
+  $('btnReset').addEventListener('click',()=>{ if(confirm('مسح كل البيانات والبدء من جديد؟')){localStorage.removeItem('cogTool_v1');location.reload();} });
+  document.addEventListener('input',()=>{save();recalc();});
+  document.addEventListener('change',()=>{save();recalc();});
+}
+
+function renderACB(){
+  const q=(val('acbSearch')||'').toLowerCase().trim();
+  const rows=ACB.map((d,i)=>[d,i]).filter(([d])=>!q||d[0].toLowerCase().includes(q)||d[1].toLowerCase().includes(q));
+  $('acbList').innerHTML=rows.map(([d,i])=>`<div class="acb-row" data-i="${i}"><span>${d[0]}${d[1]?` <span class="hint">${d[1]}</span>`:''}</span><span class="s s${d[2]}">${ar(d[2])}</span></div>`).join('')||'<div class="hint" style="padding:8px">مفيش نتيجة</div>';
+  $('acbList').querySelectorAll('.acb-row').forEach(r=>r.addEventListener('click',()=>{
+    const d=ACB[Number(r.dataset.i)]; state.acb.push([d[0],d[1],d[2]]); renderACBSel(); save(); recalc();
+  }));
+}
+function renderACBSel(){
+  const box=$('acbSel'); if(!box)return;
+  box.innerHTML=state.acb.length?state.acb.map((d,i)=>`<div class="med"><span>${d[0]}${d[1]?` <span class="hint">${d[1]}</span>`:''}</span><span style="display:flex;gap:6px;align-items:center"><span class="pill">${ar(d[2])}</span><button data-del="${i}">حذف</button></span></div>`).join(''):'<div class="hint">لسه ما اخترتش أدوية.</div>';
+  box.querySelectorAll('button[data-del]').forEach(b=>b.addEventListener('click',()=>{state.acb.splice(Number(b.dataset.del),1);renderACBSel();save();recalc();}));
+}
+
+function go(id){
+  state.tab=id;
+  document.querySelectorAll('.step').forEach(s=>s.classList.toggle('on',s.id===id));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.t===id));
+  window.scrollTo(0,0);
+  save();
+}
+
+/* ===== scoring ===== */
+function mocaState(){
+  let total=0,filled=0,count=0;
+  document.querySelectorAll('.pt').forEach(s=>{count++;if(s.value!==''){total+=Number(s.value);filled++;}});
+  return {total,filled,count};
+}
+function selScore(cls,n){
+  let total=0,filled=0;
+  for(let i=0;i<n;i++){const e=$(cls+i);if(e&&e.value!==''){total+=Number(e.value);filled++;}}
+  return {total,filled,n};
+}
+function katzState(){return selScore('kz',6);}
+function lawtonState(){return selScore('lw',8);}
+function actState(){return selScore('act',5);}
+function acbTotal(){return state.acb.reduce((a,d)=>a+Number(d[2]),0);}
+
+function revState(){
+  const out={done:0,norm:0,abn:0,unresolved:[]};
+  REV.forEach(r=>{
+    const s=val('rev_'+r.id);
+    if(s==='norm'){out.done++;out.norm++;}
+    if(s==='abn'){out.done++;out.abn++;if(val('revt_'+r.id)!=='yes')out.unresolved.push(r.n);}
+  });
+  return out;
+}
+function redFlags(){return RF.filter(r=>chk(r[0]));}
+
+function mocaBand(s){
+  if(s>=26)return['طبيعي','ok'];
+  if(s>=18)return['ضعف خفيف (نمط MCI)','amber'];
+  if(s>=10)return['ضعف متوسط','warn'];
+  return['ضعف شديد','warn'];
+}
+
+function classify(){
+  const m=mocaState(), edu=num('edu'), k=katzState(), l=lawtonState();
+  const mocaDone=(m.filled===m.count);
+  let adj=null;
+  if(mocaDone){adj=m.total+((edu!==null&&edu<=12)?1:0); if(adj>30)adj=30;}
+  const rv=revState(), rf=redFlags();
+  const reasons=[];
+  if(adj!==null)reasons.push('MoCA معدّل: '+ar(adj)+'/٣٠');
+  if(k.filled===6)reasons.push('ADL: '+ar(k.total)+'/٦');
+  if(l.filled===8)reasons.push('IADL: '+ar(l.total)+'/٨');
+
+  if(rf.some(r=>r[0]==='rf_sudden'||r[0]==='rf_delir'))
+    return {key:'acute',label:'أوقف التصنيف — اشتباه حالة حادة',cls:'warn',adj,mocaDone,k,l,rv,rf,
+      reasons:['فيه بداية فجائية أو تقلب/اضطراب انتباه — دي صورة delirium مش dementia.','delirium حالة طارئة: عالج السبب (عدوى · دوا · جفاف · نقص أكسجين) وأعد التقييم بعد ما يتحسن.']};
+  if(rv.unresolved.length)
+    return {key:'rev',label:'أوقف التصنيف — سبب قابل للعلاج لسه ما اتعالجش',cls:'amber',adj,mocaDone,k,l,rv,rf,
+      reasons:['نتائج غير طبيعية لسه ما اتعالجتش: '+rv.unresolved.join(' · '),'عالجها وأعد التقييم بعد ٣ شهور قبل أي تصنيف dementia.']};
+  if(!mocaDone)
+    return {key:'incomplete',label:'التقييم لسه ناقص',cls:'info',adj,mocaDone,k,l,rv,rf,
+      reasons:['فاضل '+ar(m.count-m.filled)+' بند من MoCA.'].concat(reasons)};
+  if(k.filled<6||l.filled<8)
+    return {key:'incomplete2',label:'التقييم الوظيفي ناقص',cls:'info',adj,mocaDone,k,l,rv,rf,
+      reasons:['ADL: '+ar(k.filled)+'/٦ · IADL: '+ar(l.filled)+'/٨ — كملهم عشان التفريق بين MCI وdementia.'].concat(reasons)};
+
+  const adl=k.total, iadl=l.total;
+  if(adl<=2)
+    return {key:'sev',label:'dementia شديد (Severe)',cls:'warn',adj,mocaDone,k,l,rv,rf,
+      reasons:['ADL '+ar(adl)+'/٦ — اعتماد في أنشطة الحياة الأساسية · MoCA '+ar(adj)+'/٣٠.']};
+  if(adl<=4)
+    return {key:'mod',label:'dementia متوسط (Moderate)',cls:'warn',adj,mocaDone,k,l,rv,rf,
+      reasons:['ADL '+ar(adl)+'/٦ (اتأثرت أنشطة أساسية) · MoCA '+ar(adj)+'/٣٠.']};
+  if(adl===5&&adj<26)
+    return {key:'mod',label:'dementia متوسط (Moderate)',cls:'warn',adj,mocaDone,k,l,rv,rf,
+      reasons:['ADL '+ar(adl)+'/٦ (بند أساسي واحد محتاج مساعدة) مع MoCA '+ar(adj)+'/٣٠.']};
+  if(iadl<8&&adj<26)
+    return {key:'mild',label:'dementia خفيف (Mild)',cls:'amber',adj,mocaDone,k,l,rv,rf,
+      reasons:['IADL '+ar(iadl)+'/٨ (متأثرة) مع ADL '+ar(adl)+'/٦ (سليمة) · MoCA '+ar(adj)+'/٣٠.','ضعف الإدراك + تأثر الوظائف اليومية = dementia مش MCI.']};
+  if(iadl<8&&adj>=26)
+    return {key:'funcimp',label:'ضعف وظيفي بدون ضعف معرفي — دوّر على سبب تاني',cls:'amber',adj,mocaDone,k,l,rv,rf,
+      reasons:['MoCA '+ar(adj)+'/٣٠ طبيعي لكن IADL '+ar(iadl)+'/٨ متأثرة.','ابحث عن سبب غير معرفي: اكتئاب · ألم · ضعف سمع/نظر · مشاكل عضلية أو مفصلية · دوا مهدئ.']};
+  if(adj>=26)
+    return {key:'normal',label:'طبيعي معرفيًا (Normal)',cls:'ok',adj,mocaDone,k,l,rv,rf,
+      reasons:['MoCA '+ar(adj)+'/٣٠ ≥ ٢٦ · ADL '+ar(adl)+'/٦ · IADL '+ar(iadl)+'/٨.']};
+  if(adj>=18)
+    return {key:'mci',label:'ضعف معرفي خفيف (MCI)',cls:'amber',adj,mocaDone,k,l,rv,rf,
+      reasons:['MoCA '+ar(adj)+'/٣٠ أقل من ٢٦ مع وظائف محفوظة (ADL '+ar(adl)+'/٦ · IADL '+ar(iadl)+'/٨).','MCI مش dementia — متابعة سنوية، ولو الوظائف اتأثرت يتغير التصنيف.']};
+  return {key:'mciplus',label:'ضعف معرفي واضح بوظائف محفوظة — راجع التقييم',cls:'amber',adj,mocaDone,k,l,rv,rf,
+    reasons:['MoCA '+ar(adj)+'/٣٠ منخفض مع وظائف محفوظة — نمط غير معتاد.','راجع التعليم، اللغة، السمع، والانتباه، وأعد الاختبار.']};
+}
+/* ===== outputs ===== */
+function setOut(id,html,cls){const e=$(id);if(!e)return;e.className='out '+(cls||'info');e.innerHTML=html;}
+
+function txFor(c){
+  const a=actState(), spo=num('spo2');
+  const asthmaBad=(a.filled===5&&a.total<20)||(spo!==null&&spo<92);
+  let h='';
+  if(c.key==='normal'){
+    h=`<b>مفيش دوا ذاكرة.</b> طمأنة + تصحيح السمع/النظر + علاج الأرق والاكتئاب لو موجودين. أعد التقييم بعد سنة لو الشكوى مستمرة أو زادت.`;
+  }else if(c.key==='mci'){
+    h=`<b>مفيش دوا معتمد لـMCI.</b> الخطة: ضبط الضغط والسكر والدهون · نشاط بدني ١٥٠ دقيقة/أسبوع · نوم كافي · علاج الاكتئاب · تصحيح السمع · إعادة MoCA بعد ٦–١٢ شهر.`;
+  }else if(c.key==='mild'||c.key==='mod'){
+    h=`<b>مثبط كولينستريز (AChEI)</b> — donepezil أو rivastigmine أو galantamine، حسب التحمل والسعر.<ul class="tight">
+    <li>ابدأ بأقل جرعة واطلع بالتدريج (الجرعات في الكارت اللي تحت).</li>
+    <li>راجع الفايدة بعد ٢–٣ شهور: الدرجة + الوظائف + ملاحظة الراعي. لو مفيش فايدة → راجع الدوا.</li>
+    <li>NICE: البدء بقرار أخصائي (نفس/أعصاب/شيخوخة)، والأولوية للأرخص سعرًا (donepezil عادة).</li></ul>`;
+  }else if(c.key==='sev'){
+    h=`<b>Memantine</b> (١٥–٢٠ مجم/يوم بعد التدرّج). لو كان على AChEI → كمّله، لأن NICE بتقول ما توقفوش لمجرد شدة المرض.`;
+  }else if(c.key==='acute'){
+    h=`<b>ما تبدأش دوا ذاكرة دلوقتي.</b> عالج الـdelirium الأول: عدوى (صدر/بول) · دوا جديد · جفاف · نقص أكسجين من الربو · ألم · احتباس بول. أعد التقييم بعد ٤–٦ أسابيع من التحسن.`;
+  }else if(c.key==='funcimp'){
+    h=`<b>مفيش دوا ذاكرة.</b> الضعف الوظيفي هنا مش معرفي: راجع الاكتئاب والألم والسمع والنظر والمفاصل، وراجع الأدوية المهدئة (بنزوديازيبين · أفيونات) — دي أشهر أسباب سقوط IADL مع درجة MoCA طبيعية.`;
+  }else if(c.key==='rev'){
+    h=`<b>ما تصنّفش ولا تبدأ دوا ذاكرة قبل علاج السبب.</b> عالج النتيجة غير الطبيعية (غدة · ب١٢ · صوديوم · اكتئاب · دوا) وأعد التقييم بعد ٣ شهور.`;
+  }else{
+    h=`كمل التقييم الأول (MoCA + ADL/IADL) عشان يطلع قرار مبني على أرقام.`;
+  }
+  if(asthmaBad)h+=`<div class="out amber" style="margin-top:10px"><b>الربو مش متحكم.</b> ظبط الربو الأول: نقص الأكسجين المزمن بيضعّف الانتباه والذاكرة وبيغلط نتيجة الاختبار. راجع البخاخات ومضادات الكولين المستنشقة قبل ما تحكم على الإدراك.</div>`;
+  return h;
+}
+
+function recalc(){
+  const c=classify();
+  const m=mocaState(), edu=num('edu'), k=katzState(), l=lawtonState(), a=actState(), acb=acbTotal(), rv=revState();
+
+  if(edu!==null&&edu<=12)setOut('out-edu',`<b>تصحيح التعليم:</b> التعليم ${ar(edu)} سنة أو أقل → <b>+١ نقطة</b> على MoCA (بحد أقصى ٣٠).`, 'amber');
+  else if(edu!==null)setOut('out-edu',`التعليم ${ar(edu)} سنة — مفيش تصحيح إضافي.`,'info');
+  else setOut('out-edu','اكتب سنوات التعليم عشان تعرف لو محتاج تصحيح MoCA.','info');
+
+  const rf=c.rf;
+  if(rf.length)setOut('out-rf',`<b>${ar(rf.length)} علامة منذرة:</b> ${rf.map(r=>r[1]).join(' · ')}<br><span style="font-size:13px">كل علامة من دول بتفتح باب تشخيص تاني غير dementia — اتعامل معاها قبل التصنيف.</span>`,'warn');
+  else setOut('out-rf','مفيش علامات منذرة محددة. كمّل على مسار dementia المعتاد.','ok');
+
+  if(rv.abn)setOut('out-rev',`<b>${ar(rv.abn)} نتيجة غير طبيعية</b>${rv.unresolved.length?` — منها ${ar(rv.unresolved.length)} لسه ما اتعالجتش: ${rv.unresolved.join(' · ')}`:' — كلها اتعالجت.'}<br><span style="font-size:13px">اتعمل ${ar(rv.done)} من ${ar(REV.length)} بند.</span>`, rv.unresolved.length?'warn':'amber');
+  else setOut('out-rev',`اتعمل ${ar(rv.done)} من ${ar(REV.length)} بند، ومفيش نتائج غير طبيعية مسجّلة.`,'info');
+
+  const total=acb;
+  const lvl= total===0?'لا عبء كوليني':(total<=2?'عبء محتمل':'عبء إكلينيكي مهم');
+  const cls= total===0?'ok':(total<=2?'amber':'warn');
+  setOut('out-acb',`<b>ACB = ${ar(total)}</b> — ${lvl}.<br><span style="font-size:13px">${total>=3?'كل نقطة زيادة في ACB مرتبطة بتراجع في MMSE وزيادة خطر الوفاة — راجع كل دوا ولو ممكن استبدله.':'راجع الأدوية تاني بعد ٦ شهور.'}</span>${state.acb.length?`<br><span style="font-size:13px">الأدوية: ${state.acb.map(d=>d[0]+' ('+ar(d[2])+')').join(' · ')}</span>`:''}`,cls);
+  const oth=[['o_bzd','بنزوديازيبينات'],['o_z','Z-drugs'],['o_op','أفيونات'],['o_ap','مضادات ذهان'],['o_ster','ستيرويدات'],['o_poly','أكثر من ٥ أدوية'],['o_alc','كحول']].filter(x=>chk(x[0])).map(x=>x[1]);
+  setOut('out-other',oth.length?`<b>عوامل إضافية:</b> ${oth.join(' · ')}<br><span style="font-size:13px">دي مش محسوبة في ACB لكنها بتزود خطر التراجع والسقوط — راجعها واحدة واحدة.</span>`:'مفيش عوامل إضافية محددة.','info');
+
+  if(m.filled){
+    const adjRaw=m.total+((edu!==null&&edu<=12)?1:0);
+    const adj=Math.min(30,adjRaw);
+    const b=mocaBand(adj);
+    setOut('out-moca',`<b class="big">${ar(adj)}<span style="font-size:16px">/٣٠</span></b> — ${b[0]}${edu!==null&&edu<=12?` <span class="hint">(المجموع ${ar(m.total)} + ١ تصحيح تعليم)</span>`:''}<br>
+     <span style="font-size:13px">بنود مكتملة: ${ar(m.filled)}/${ar(m.count)}${m.filled<m.count?` — فاضل ${ar(m.count-m.filled)}`:''}</span>
+     <div class="tw" style="margin-top:8px"><table><tr><th>النطاق</th><th>التفسير</th></tr>
+     <tr><td>٢٦–٣٠</td><td>طبيعي</td></tr><tr><td>١٨–٢٥</td><td>ضعف معرفي خفيف</td></tr>
+     <tr><td>١٠–١٧</td><td>ضعف متوسط</td></tr><tr><td>أقل من ١٠</td><td>ضعف شديد</td></tr></table></div>`,b[1]);
+  } else setOut('out-moca','ابدأ تسجيل بنود MoCA.','info');
+
+  if(k.filled){
+    const kk=k.total, kt=kk===6?'مستقل تمامًا':(kk>=5?'اعتماد خفيف':(kk>=3?'اعتماد متوسط':'اعتماد شديد'));
+    setOut('out-katz',`<b>ADL = ${ar(kk)}/٦</b> — ${kt}${k.filled<6?` <span class="hint">(${ar(k.filled)}/٦ بند مسجّل)</span>`:''}`,kk>=5?'ok':(kk>=3?'amber':'warn'));
+  } else setOut('out-katz','سجّل الستة بنود.','info');
+  if(l.filled){
+    const ll=l.total, lt=ll===8?'مستقل تمامًا':(ll>=6?'مستقل نسبيًا':(ll>=3?'محتاج مساعدة':'اعتماد شديد'));
+    setOut('out-lawton',`<b>IADL = ${ar(ll)}/٨</b> — ${lt}${l.filled<8?` <span class="hint">(${ar(l.filled)}/٨ بند مسجّل)</span>`:''}`,ll>=7?'ok':(ll>=4?'amber':'warn'));
+  } else setOut('out-lawton','سجّل التمانية بنود.','info');
+
+  if(a.filled){
+    const t=a.total, lbl=t>=20?'متحكم':(t>=16?'غير متحكم كفاية':'غير متحكم خالص');
+    setOut('out-act',`<b>ACT = ${ar(t)}/٢٥</b> — ${lbl}.${a.filled<5?` <span class="hint">(${ar(a.filled)}/٥ أسئلة)</span>`:''}`,t>=20?'ok':(t>=16?'amber':'warn'));
+  } else setOut('out-act','جاوب الخمس أسئلة.','info');
+  const saba=num('saba'), spo=num('spo2'), pf=num('pf'), exac=num('exac');
+  const flags=[];
+  if(saba!==null&&saba>24)flags.push('استخدام SABA عالي (أكتر من ٢ عبوة/شهر) — تحكم غير كافي');
+  if(spo!==null&&spo<92)flags.push('نقص أكسجين (SpO2 '+ar(spo)+'٪) — بيأثر على الإدراك ولازم يتظبط');
+  if(pf!==null&&pf<70)flags.push('Peak flow '+ar(pf)+'٪ من المتوقع — تحكم ضعيف');
+  if(exac!==null&&exac>=2)flags.push(ar(exac)+' نوبات في السنة — راجع خطة العلاج');
+  setOut('out-asthma',flags.length?'<b>ملاحظات:</b><br>'+flags.map(f=>'• '+f).join('<br>'):'مفيش مؤشرات خطر من الأرقام المسجّلة.','info');
+
+  const dxBox=$('dxBox');
+  if(dxBox){
+    dxBox.innerHTML=`<div class="out ${c.cls}"><div style="font-size:18px;font-weight:800;margin-bottom:4px">${c.label}</div>
+      <ul class="tight">${c.reasons.map(r=>`<li>${r}</li>`).join('')}</ul></div>
+      <p class="src">القرار مبني على: MoCA (Nasreddine) · ADL (Katz 1963) · IADL (Lawton 1969) · استبعاد الأسباب القابلة للعلاج. أداة تنظيمية — القرار النهائي للطبيب.</p>`;
+  }
+  const txBox=$('txBox');
+  if(txBox)txBox.innerHTML=`<div class="out ${c.cls}"><b>التصنيف: ${c.label}</b><div style="margin-top:6px;font-size:14px">${txFor(c)}</div></div>`;
+
+  $('kv-moca').textContent=m.filled?ar(c.adj)+'/٣٠':'—';
+  $('kv-acb').textContent=state.acb.length?ar(total):'—';
+  $('kv-adl').textContent=k.filled?ar(k.total)+'/٦':'—';
+  $('kv-iadl').textContent=l.filled?ar(l.total)+'/٨':'—';
+  $('kv-act').textContent=a.filled?ar(a.total)+'/٢٥':'—';
+  $('kv-dx').textContent=(c.key==='incomplete'||c.key==='incomplete2')?'—':c.label.split('(')[0].trim();
+
+  const done={s1:(num('age')!==null||edu!==null),s2:(val('onset')!==''||['d_mem','d_lang','d_exe','d_vis','d_beh','d_calc','d_prax'].some(chk)),s3:rv.done>0,s4:state.acb.length>0,s5:m.filled>0,s6:(k.filled+l.filled)>0,s7:a.filled>0};
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('done',!!done[t.dataset.t]));
+
+  renderSummary(c);
+}
+
+function renderSummary(c){
+  const box=$('sumBox'); if(!box)return;
+  const m=mocaState(), k=katzState(), l=lawtonState(), a=actState(), rv=revState(), edu=num('edu');
+  const rf=c.rf;
+  const rows=[
+    ['العمر',num('age')!==null?ar(num('age'))+' سنة':'—'],
+    ['سنوات التعليم',edu!==null?ar(edu):'—'],
+    ['مدة الشكوى',num('dur')!==null?ar(num('dur'))+' شهر':'—'],
+    ['المشتكي',val('informant')||'—'],
+    ['البداية',val('onset')==='sudden'?'فجائية':(val('onset')==='sub'?'تحت الحادة':(val('onset')==='grad'?'تدريجية':'—'))],
+    ['MoCA معدّل',c.adj!==null?ar(c.adj)+'/٣٠':'—'],
+    ['ADL (Katz)',k.filled?ar(k.total)+'/٦':'—'],
+    ['IADL (Lawton)',l.filled?ar(l.total)+'/٨':'—'],
+    ['ACB',ar(acbTotal())],
+    ['ACT',a.filled?ar(a.total)+'/٢٥':'—'],
+    ['SpO2',num('spo2')!==null?ar(num('spo2'))+'٪':'—']
+  ];
+  box.innerHTML=`<div class="out ${c.cls}" style="margin:0 0 12px"><div style="font-size:19px;font-weight:800">${c.label}</div>
+   <ul class="tight">${c.reasons.map(r=>`<li>${r}</li>`).join('')}</ul></div>
+   <div class="tw"><table>${rows.map(r=>`<tr><th style="width:40%">${r[0]}</th><td>${r[1]}</td></tr>`).join('')}</table></div>
+   <div class="sep"></div>
+   <b>الخطة:</b><div style="font-size:13.5px;margin-top:4px">${txFor(c)}</div>
+   ${state.acb.length?`<div class="sep"></div><b>أدوية المريض (ACB):</b><div style="font-size:13.5px;margin-top:4px">${state.acb.map(d=>d[0]+' ('+ar(d[2])+')').join(' · ')}</div>`:''}
+   ${rf.length?`<div class="sep"></div><b>علامات منذرة:</b><div style="font-size:13.5px;margin-top:4px">${rf.map(r=>r[1]).join(' · ')}</div>`:''}
+   ${rv.abn?`<div class="sep"></div><b>فحوصات غير طبيعية:</b><div style="font-size:13.5px;margin-top:4px">${rv.unresolved.length?rv.unresolved.join(' · ')+' (لسه ما اتعالجتش)':'اتعالجت'}</div>`:''}
+   ${val('notes')?`<div class="sep"></div><b>ملاحظات:</b><div style="font-size:13.5px;margin-top:4px">${val('notes').replace(/</g,'&lt;')}</div>`:''}
+   ${val('fuDate')?`<div class="sep"></div><b>الزيارة القادمة:</b> ${val('fuDate')} — ${val('fuNote')||''}`:''}`;
+}
+
+function summaryText(){
+  const c=classify(), m=mocaState(), k=katzState(), l=lawtonState(), a=actState();
+  let t='تقييم معرفي منظم\n';
+  t+='العمر: '+(num('age')!==null?ar(num('age')):'—')+' · التعليم: '+(num('edu')!==null?ar(num('edu')):'—')+' سنة\n';
+  t+='التصنيف: '+c.label+'\n';
+  t+=c.reasons.map(r=>'- '+r).join('\n')+'\n';
+  t+='MoCA: '+(c.adj!==null?ar(c.adj)+'/30':'—')+' · ADL: '+(k.filled?ar(k.total)+'/6':'—')+' · IADL: '+(l.filled?ar(l.total)+'/8':'—')+' · ACB: '+ar(acbTotal())+' · ACT: '+(a.filled?ar(a.total)+'/25':'—')+'\n';
+  if(state.acb.length)t+='الأدوية: '+state.acb.map(d=>d[0]+'('+ar(d[2])+')').join(', ')+'\n';
+  t+='\nملاحظة: أداة تنظيمية — القرار النهائي للطبيب.\n';
+  return t;
+}
+
+function save(){
+  const o={};
+  document.querySelectorAll('input,select,textarea').forEach(e=>{
+    if(!e.id)return;
+    o[e.id]=(e.type==='checkbox')?e.checked:e.value;
+  });
+  o.__acb=state.acb; o.__tab=state.tab;
+  try{localStorage.setItem('cogTool_v1',JSON.stringify(o));}catch(e){}
+}
+function restore(){
+  let o=null;
+  try{o=JSON.parse(localStorage.getItem('cogTool_v1')||'null');}catch(e){}
+  if(!o)return;
+  Object.keys(o).forEach(id=>{
+    if(id.indexOf('__')===0)return;
+    const e=$(id); if(!e)return;
+    if(e.type==='checkbox')e.checked=!!o[id]; else e.value=o[id];
+  });
+  if(Array.isArray(o.__acb))state.acb=o.__acb;
+  if(o.__tab)state.tab=o.__tab;
+}
+
+buildUI();
+restore();
+renderACBSel();
+var hs=location.hash.replace('#','');
+if(STEPS.some(function(x){return x.id===hs;}))state.tab=hs;
+go(state.tab||'s1');
+recalc();
+setTimeout(function(){window.scrollTo(0,0);},60);
+var p2=$('btnPrint2'); if(p2)p2.addEventListener('click',function(){window.print();});
+var cp=$('btnCopy'); if(cp)cp.addEventListener('click',function(){
+  var t=summaryText();
+  navigator.clipboard.writeText(t).then(function(){cp.textContent='اتنسخ ✓';setTimeout(function(){cp.textContent='نسخ الملخص كنص';},1600);});
+});
+</script>
+</body>
+</html>
