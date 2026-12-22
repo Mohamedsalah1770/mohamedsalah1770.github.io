@@ -43,15 +43,19 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      # أرقام الرئيسية (الأقسام والتابات والكروت) وتاريخ آخر تحديث — بتتحسب من الملف نفسه
+      - name: Refresh home page numbers
+        run: node scripts/build-home-stats.mjs
+
       - name: Commit if changed
         run: |
-          if git diff --quiet -- content-updates.json reports/live.json; then
-            echo "content-updates.json و reports/live.json محدَّثين"
+          if git diff --quiet -- content-updates.json reports/live.json index.html; then
+            echo "content-updates.json و reports/live.json و index.html محدَّثين"
             exit 0
           fi
           git config user.name "content-updates-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add content-updates.json reports/live.json
+          git add content-updates.json reports/live.json index.html
           git commit -m "content-updates: regenerate (auto)"
           # ممكن يكون فيه workflow تاني بيـ push في نفس اللحظة — بنجرّب تاني بدل ما الشغلانة تفشل
           for i in 1 2 3; do
