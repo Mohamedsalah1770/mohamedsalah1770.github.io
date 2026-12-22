@@ -52,7 +52,7 @@
       --accent-soft: #e0f2fe;
       --danger: #dc2626;
       --danger-soft: #fee2e2;
-      --warning: #d97706;
+      --warning: #b45309;
       --warning-soft: #fef3c7;
       --success: #15803d;
       --success-soft: #dcfce7;
@@ -700,10 +700,7 @@
     }
 
     .search-input-wrap {
-      position: relative;
-      min-width: 280px;
-      flex: 1;
-      max-width: 420px;
+      position: relative; min-width: 0; max-width: 100%; flex: 1;
     }
 
     .search-input {
@@ -1225,7 +1222,33 @@
       .grid-2, .grid-3, .level1-grid-6 { grid-template-columns: 1fr; }
       .marker-studio-bar { top: auto; }
     }
-  </style>
+  
+/* fix (measured 390/320): .callout-title is a flex row that could not shrink -> 62-132px of text clipped inside the open accordion */
+.callout-title{flex-wrap:wrap;min-width:0;max-width:100%}
+.callout-title > *{min-width:0;max-width:100%}
+.callout{max-width:100%;min-width:0}
+.accordion-body{min-width:0}
+
+    /* brackets stay glued to the Latin term; the term itself may still wrap if it is very long */
+    bdi[dir="ltr"]{unicode-bidi:isolate}
+
+    .paren-unit{display:inline-block;max-width:100%;unicode-bidi:isolate}
+
+    .paren-unit .en-term{padding-inline:0;padding-left:0;padding-right:0;margin:0}
+
+    /* fix (measured <480): tables scrolled inside their card; stack each row with its column label instead */
+    @media (max-width: 480px) {
+      .table-responsive{overflow-x:visible}
+      table.clinical-table{display:block;width:100%}
+      table.clinical-table thead{display:none}
+      table.clinical-table tbody,table.clinical-table tr{display:block;width:100%}
+      table.clinical-table tr{border:1px solid var(--border);border-radius:10px;margin-bottom:0.6rem;padding:0.35rem 0.5rem;background:var(--bg-surface)}
+      table.clinical-table td{display:flex;flex-wrap:wrap;gap:0.35rem;border:0;border-bottom:1px dashed var(--border);padding:0.35rem 0;width:100%}
+      table.clinical-table td:last-child{border-bottom:0}
+      table.clinical-table td::before{content:attr(data-label);font-weight:800;color:var(--text-muted);flex:0 0 auto;max-width:100%}
+      table.clinical-table td:not([data-label])::before{content:none}
+    }
+</style>
 </head>
 <body>
   <!-- Top Clinical Header -->
@@ -1352,8 +1375,7 @@
               ⚡ المستوى الأول الموسع (Master One-Page Cheat Sheet): الورقة الشاملة لإدارة احتباس البول الحاد (AUR)، القسطرة، والـ TWOC
             </div>
             <p style="font-size:0.86rem; color:var(--text-secondary); margin-top:0.2rem;">
-              خلاصة جيب الطوارئ والعيادة (<span class="en-term">IMG Bedside Master Sheet</span>): تضم تفرقة <span class="en-term">AUR vs. Anuria</span>، متلازمة ذيل الفرس (<span class="en-term">Cauda Equina</span>)، فخ أدوية البرد المصرية (<span class="trade-pill">Congestal / Comtrex</span>)، مقاسات القسطرة (<span class="en-term">Foley vs. Coudé Tip</span>)، قاعدة التفريغ التدريجي (<span class="en-term">Gradual Decompression</span>)، وإدرار ما بعد الانسداد (<span class="en-term">Post-Obstructive Diuresis</span>).
-            </p>
+              خلاصة جيب الطوارئ والعيادة <bdi dir="ltr" class="paren-unit">(<span class="en-term">IMG Bedside Master Sheet</span>)</bdi>: تضم تفرقة <span class="en-term">AUR vs. Anuria</span>، متلازمة ذيل الفرس <bdi dir="ltr" class="paren-unit">(<span class="en-term">Cauda Equina</span>)</bdi>، فخ أدوية البرد المصرية (<span class="trade-pill">Congestal / Comtrex</span>)، مقاسات القسطرة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Foley vs. Coudé Tip</span>)</bdi>، قاعدة التفريغ التدريجي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Gradual Decompression</span>)</bdi>، وإدرار ما بعد الانسداد <bdi dir="ltr" class="paren-unit">(<span class="en-term">Post-Obstructive Diuresis</span>)</bdi>. </p>
           </div>
           <div style="display:flex; gap:0.5rem; flex-wrap:wrap;" class="no-print">
             <button type="button" class="btn btn-primary" id="btn-open-calc-top">🧮 افتح حاسبة القسطرة وإدرار ما بعد الانسداد</button>
@@ -1368,43 +1390,40 @@
           <div class="level1-card" style="border-top: 5px solid var(--danger);">
             <h3 style="color:var(--danger);">🚨 1. التفريق الفسيولوجي (AUR vs. Anuria)، الفرز، وخطر الـ Post-Renal AKI</h3>
             <div class="formula-box" style="border-right-color:var(--danger);">
-              <strong>المفتاح السريري الفاصل: الرغبة الملحة في التبول (<span class="en-term">Desire for Micturition</span>):</strong><br>
-              • <strong>1) احتباس البول الحاد (<span class="en-term">Acute Urinary Retention - AUR</span>):</strong> الكلية تصنع البول بكفاءة، لكن المخرج مسدود (<span class="en-term">Bladder Outlet Obstruction</span>) ⟵ <strong>رغبة عارمة ومؤلمة في التبول + كتلة مثانة محسوسة ومؤلمة وأصمية بالقرع فوق العانة (<span class="math-pill">Palpable Dull Bladder &gt; 500–1000 mL</span>)</strong>.<br>
-              • <strong>2) انقطاع تصنيع البول (<span class="en-term">Anuria / Oliguria</span>):</strong> فشل قبل كلوي (<span class="en-term">Shock</span>) أو كلوي (<span class="en-term">ATN</span>) ⟵ <strong>لا توجد أي رغبة في التبول + مثانة فارغة غير محسوسة!</strong>
+              <strong>المفتاح السريري الفاصل: الرغبة الملحة في التبول <bdi dir="ltr" class="paren-unit">(<span class="en-term">Desire for Micturition</span>)</bdi>:</strong><br>
+              • <strong>1) احتباس البول الحاد <bdi dir="ltr" class="paren-unit">(<span class="en-term">Acute Urinary Retention - AUR</span>)</bdi>:</strong> الكلية تصنع البول بكفاءة، لكن المخرج مسدود <bdi dir="ltr" class="paren-unit">(<span class="en-term">Bladder Outlet Obstruction</span>)</bdi> ⟵ <strong>رغبة عارمة ومؤلمة في التبول + كتلة مثانة محسوسة ومؤلمة وأصمية بالقرع فوق العانة (<span class="math-pill">Palpable Dull Bladder &gt; 500–1000 mL</span>)</strong>.<br>
+              • <strong>2) انقطاع تصنيع البول <bdi dir="ltr" class="paren-unit">(<span class="en-term">Anuria / Oliguria</span>)</bdi>:</strong> فشل قبل كلوي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Shock</span>)</bdi> أو كلوي <bdi dir="ltr" class="paren-unit">(<span class="en-term">ATN</span>)</bdi> ⟵ <strong>لا توجد أي رغبة في التبول + مثانة فارغة غير محسوسة!</strong>
             </div>
             <p>
-              • <strong>خطر الارتداد المائي والفشل الكلوي (<span class="en-term">Post-Renal AKI &amp; Hyperkalemia</span>):</strong><br>
-              &nbsp;&nbsp;— ارتداد الضغط عبر الحالبين يصنع <span class="en-term">Bilateral Hydronephrosis</span> ويوقف الـ <span class="en-term">GFR</span> ويفجر <strong>ارتفاع بوتاسيوم قاتل (<span class="en-term">Hyperkalemia</span>)</strong>.<br>
-              • <strong>تصنيف الترياج:</strong> <span class="en-term">Uncomplicated AUR</span> = <span class="math-pill">Yellow Zone</span>؛ أما <span class="en-term">AUR + Fever/Rigors/Hypotension (Urosepsis)</span> = <span class="math-pill">Red Zone Resuscitation</span> (<span class="trade-pill">NS 0.9% + Ceftriaxone 2g IV</span>).
-            </p>
+              • <strong>خطر الارتداد المائي والفشل الكلوي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Post-Renal AKI &amp; Hyperkalemia</span>)</bdi>:</strong><br>
+              &nbsp;&nbsp;— ارتداد الضغط عبر الحالبين يصنع <span class="en-term">Bilateral Hydronephrosis</span> ويوقف الـ <span class="en-term">GFR</span> ويفجر <strong>ارتفاع بوتاسيوم قاتل <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hyperkalemia</span>)</bdi></strong>.<br>
+              • <strong>تصنيف الترياج:</strong> <span class="en-term">Uncomplicated AUR</span> = <span class="math-pill">Yellow Zone</span>. أما <span class="en-term">AUR + Fever/Rigors/Hypotension (Urosepsis)</span> = <span class="math-pill">Red Zone Resuscitation</span> (<span class="trade-pill">NS 0.9% + Ceftriaxone 2g IV</span>). </p>
           </div>
 
           <!-- Card 2: Dangerous Mimics, Cauda Equina & Egyptian Cold Medication Trap -->
           <div class="level1-card" style="border-top: 5px solid var(--primary);">
             <h3 style="color:var(--primary);">🕵️ 2. الكوارث المحاكية، متلازمة ذيل الفرس (Cauda Equina)، وفخ أدوية البرد بمصر</h3>
             <p>
-              • <strong>1. متلازمة ذيل الفرس (<span class="en-term">Cauda Equina Syndrome — Surgical Emergency</span>):</strong> احتباس بولي <strong>غير مؤلم نسبياً (<span class="en-term">Painless/Minimally painful retention</span>)</strong> + <strong>تخدير منطقة السرج (<span class="en-term">Saddle Anesthesia</span>)</strong> + ضعف الطرفين السفليين + ارتخاء العضلة العاصرة الشرجية بالـ <span class="en-term">DRE</span> ⟵ <strong><span class="math-pill">Urgent MRI Spine</span> خلال &lt;24 ساعة!</strong><br>
-              • <strong>2. ضيق مجرى البول (<span class="en-term">Urethral Stricture &amp; Meatal Stenosis</span>):</strong> شاب له تاريخ حادث سقوط على العجان (<span class="en-term">Straddle injury</span>) أو قسطرة عنيفة أو سيلان سابق (افحص فتحة الإحليل <span class="en-term">Meatus</span> بالعين دائماً!).<br>
-              • <strong>3. فخ أدوية البرد والاحتقان المصرية (<span class="en-term">OTC Cold Combo Trap</span>):</strong><br>
-              &nbsp;&nbsp;— تناول <span class="trade-pill">Congestal / Comtrex / Night &amp; Day / Nova-C</span> (تجمع بين <span class="generic-pill">Chlorpheniramine</span> المضاد للكولين الذي يشل عضلة <span class="en-term">Detrusor</span>، و<span class="generic-pill">Pseudoephedrine</span> القابض لـ <span class="en-term">Alpha-1</span> في عنق المثانة والبروستاتا) يفجر احتباساً حاداً في مريض الـ <span class="en-term">BPH</span>!
-            </p>
+              • <strong>1. متلازمة ذيل الفرس <bdi dir="ltr">(&#8288;<span class="en-term">Cauda Equina Syndrome — Surgical Emergency</span>&#8288;)</bdi>:</strong> احتباس بولي <strong>غير مؤلم نسبياً <bdi dir="ltr">(&#8288;<span class="en-term">Painless/Minimally painful retention</span>&#8288;)</bdi></strong> + <strong>تخدير منطقة السرج <bdi dir="ltr" class="paren-unit">(<span class="en-term">Saddle Anesthesia</span>)</bdi></strong> + ضعف الطرفين السفليين + ارتخاء العضلة العاصرة الشرجية بالـ <span class="en-term">DRE</span> ⟵ <strong><span class="math-pill">Urgent MRI Spine</span> خلال &lt;24 ساعة!</strong><br>
+              • <strong>2. ضيق مجرى البول <bdi dir="ltr">(&#8288;<span class="en-term">Urethral Stricture &amp; Meatal Stenosis</span>&#8288;)</bdi>:</strong> شاب له تاريخ حادث سقوط على العجان <bdi dir="ltr" class="paren-unit">(<span class="en-term">Straddle injury</span>)</bdi> أو قسطرة عنيفة أو سيلان سابق (افحص فتحة الإحليل <span class="en-term">Meatus</span> بالعين دائماً!).<br>
+              • <strong>3. فخ أدوية البرد والاحتقان المصرية <bdi dir="ltr" class="paren-unit">(<span class="en-term">OTC Cold Combo Trap</span>)</bdi>:</strong><br>
+              &nbsp;&nbsp;— تناول <span class="trade-pill">Congestal / Comtrex / Night &amp; Day / Nova-C</span> (تجمع بين <span class="generic-pill">Chlorpheniramine</span> المضاد للكولين الذي يشل عضلة <span class="en-term">Detrusor</span>، و<span class="generic-pill">Pseudoephedrine</span> القابض لـ <span class="en-term">Alpha-1</span> في عنق المثانة والبروستاتا) يفجر احتباساً حاداً في مريض الـ <span class="en-term">BPH</span>! </p>
           </div>
 
           <!-- Card 3: Foley Catheter Sizing, Coudé Tip & Gradual Decompression Rule -->
           <div class="level1-card" style="border-top: 5px solid var(--accent);">
             <h3 style="color:var(--accent);">🛡️ 3. مقاسات القسطرة (Foley vs. Coudé)، التفريغ التدريجي، وإدرار ما بعد الانسداد</h3>
             <div class="formula-box" style="border-right-color:var(--accent);">
-              <strong>قواعد اختيار مقاس القسطرة (<span class="en-term">Foley Size Selection — French Gauge Fr</span>):</strong><br>
+              <strong>قواعد اختيار مقاس القسطرة <bdi dir="ltr">(&#8288;<span class="en-term">Foley Size Selection — French Gauge Fr</span>&#8288;)</bdi>:</strong><br>
               • <strong>البالغ القياسي:</strong> ابدأ بـ <span class="math-pill">14–16 Fr</span> مع تخدير وتزليق بـ <span class="trade-pill">Lidocaine Gel 2%</span> والانتظار 2–3 دقائق.<br>
               • <strong>اشتباه ضيق مجرى البول أو مسن هزيل:</strong> ابدأ بـ <span class="math-pill">12–14 Fr</span>.<br>
-              • <strong>تضخم الفص الأوسط للبروستاتا (<span class="en-term">BPH Median Lobe</span>):</strong> استخدم القسطرة ذات الطرف المنحني <strong><span class="math-pill">Coudé-Tip Catheter</span></strong>.<br>
-              • <strong>نزيف وجلطات (<span class="en-term">Clot Retention</span>):</strong> قسطرة ثلاثية <span class="math-pill">18–20 Fr</span> للغسيل (بشرط نفي الضيق!). ⛔ <strong>إياك واستخدام القوة (<span class="en-term">Never force ➔ False Passage</span>)!</strong>
+              • <strong>تضخم الفص الأوسط للبروستاتا <bdi dir="ltr" class="paren-unit">(<span class="en-term">BPH Median Lobe</span>)</bdi>:</strong> استخدم القسطرة ذات الطرف المنحني <strong><span class="math-pill">Coudé-Tip Catheter</span></strong>.<br>
+              • <strong>نزيف وجلطات <bdi dir="ltr" class="paren-unit">(<span class="en-term">Clot Retention</span>)</bdi>:</strong> قسطرة ثلاثية <span class="math-pill">18–20 Fr</span> للغسيل (بشرط نفي الضيق!). ⛔ <strong>إياك واستخدام القوة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Never force ➔ False Passage</span>)</bdi>!</strong>
             </div>
             <p>
-              • <strong>قاعدة التفريغ التدريجي (<span class="en-term">Gradual Decompression Rule</span>):</strong><br>
-              &nbsp;&nbsp;— التفريغ السريع لمثانة مزمنة يفجر <strong>نزيفاً حاداً (<span class="en-term">Hematuria ex-vacuo</span>) وهبوطاً عصبياً/وعائياً بالضغط!</strong> فرّغ <span class="math-pill">500–1000 mL</span> ثم اغلق القسطرة (<span class="en-term">Clamping</span>) لمدة 15–30 دقيقة على مراحل.<br>
-              • <strong>إدرار ما بعد فك الانسداد (<span class="en-term">Post-Obstructive Diuresis</span>):</strong> خروج بول <span class="math-pill">&gt; 200–300 mL/hour</span> (أو 5–10 لتر/يوم) بعد القسطرة يستلزم خريطة سوائل وتعويض وريدي دقيق لمنع الصدمة ونقص البوتاسيوم!
-            </p>
+              • <strong>قاعدة التفريغ التدريجي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Gradual Decompression Rule</span>)</bdi>:</strong><br>
+              &nbsp;&nbsp;— التفريغ السريع لمثانة مزمنة يفجر <strong>نزيفاً حاداً <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hematuria ex-vacuo</span>)</bdi> وهبوطاً عصبياً/وعائياً بالضغط!</strong> فرّغ <span class="math-pill">500–1000 mL</span> ثم اغلق القسطرة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Clamping</span>)</bdi> لمدة 15–30 دقيقة على مراحل.<br>
+              • <strong>إدرار ما بعد فك الانسداد <bdi dir="ltr" class="paren-unit">(<span class="en-term">Post-Obstructive Diuresis</span>)</bdi>:</strong> خروج بول <span class="math-pill">&gt; 200–300 mL/hour</span> (أو 5–10 لتر/يوم) بعد القسطرة يستلزم خريطة سوائل وتعويض وريدي دقيق لمنع الصدمة ونقص البوتاسيوم! </p>
           </div>
 
           <!-- Card 4: Preparing for TWOC (Omnic / Xatral) & Prostate Cancer Rule-Out -->
@@ -1412,13 +1431,12 @@
             <h3 style="color:var(--success);">💊 4. التحضير الدوائي لنزع القسطرة (TWOC) واستبعاد سرطان البروستاتا</h3>
             <p>
               • <strong>بروتوكول التحضير لـ <span class="en-term">Trial Without Catheter (TWOC)</span> في مصر:</strong><br>
-              &nbsp;&nbsp;1) <strong>حجر الزاوية (<span class="en-term">Uro-selective Alpha-1A Blockers</span>):</strong> <span class="trade-pill">Omnic OCAS / Tamsulin 0.4mg</span> أو <span class="trade-pill">Xatral XL 10mg</span> (<span class="generic-pill">Alfuzosin</span>) قرص واحد يومياً بعد العشاء (مع التحذير من <span class="en-term">Postural hypotension</span>).<br>
+              &nbsp;&nbsp;1) <strong>حجر الزاوية <bdi dir="ltr">(&#8288;<span class="en-term">Uro-selective Alpha-1A Blockers</span>&#8288;)</bdi>:</strong> <span class="trade-pill">Omnic OCAS / Tamsulin 0.4mg</span> أو <span class="trade-pill">Xatral XL 10mg</span> (<span class="generic-pill">Alfuzosin</span>) قرص واحد يومياً بعد العشاء (مع التحذير من <span class="en-term">Postural hypotension</span>).<br>
               &nbsp;&nbsp;2) <strong>مضاد احتقان ووذمة عنق البروستاتا (لو الكرياتينين سليم وبدون قرحة):</strong> <span class="trade-pill">Catafast 50mg Sachet</span> أو <span class="trade-pill">Voltaren 50mg Tab</span> مرتين يومياً لمدة 3–5 أيام فقط.<br>
-              &nbsp;&nbsp;3) <strong>عند وجود صديد أو التهاب بروستاتا مصاحب:</strong> <span class="trade-pill">Ciprofar / Ciprobay 500mg</span> كل 12 ساعة لمدة 7–10 أيام.
-            </p>
+              &nbsp;&nbsp;3) <strong>عند وجود صديد أو التهاب بروستاتا مصاحب:</strong> <span class="trade-pill">Ciprofar / Ciprobay 500mg</span> كل 12 ساعة لمدة 7–10 أيام. </p>
             <div class="formula-box" style="border-right-color:var(--danger);">
-              <strong>🎗️ فخ سرطان البروستاتا (<span class="en-term">Prostate Cancer Exclusion on DRE</span>):</strong><br>
-              افحص البروستاتا شرجياً (<span class="en-term">DRE</span>)؛ إذا وجدتها <strong>صلبة متحجرة غير منتظمة (<span class="en-term">Hard Craggy Nodular Prostate</span>) أو كان الـ <span class="en-term">PSA</span> مرتفعاً بشدة</strong>، حوّل المريض فوراً لـ <span class="en-term">Prostate Biopsy</span>!
+              <strong>🎗️ فخ سرطان البروستاتا <bdi dir="ltr">(&#8288;<span class="en-term">Prostate Cancer Exclusion on DRE</span>&#8288;)</bdi>:</strong><br>
+              افحص البروستاتا شرجياً <bdi dir="ltr" class="paren-unit">(<span class="en-term">DRE</span>)</bdi>؛ إذا وجدتها <strong>صلبة متحجرة غير منتظمة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hard Craggy Nodular Prostate</span>)</bdi> أو كان الـ <span class="en-term">PSA</span> مرتفعاً بشدة</strong>، حوّل المريض فوراً لـ <span class="en-term">Prostate Biopsy</span>!
             </div>
           </div>
 
@@ -1426,32 +1444,30 @@
           <div class="level1-card" style="border-top: 5px solid var(--purple);">
             <h3 style="color:var(--purple);">👶🤰 5. صمامات الإحليل الخلفية بالأطفال (PUV &amp; SPA) والرحم المرتجع بالحامل</h3>
             <div class="formula-box" style="border-right-color:var(--purple);">
-              <strong>أ. احتباس البول في الأطفال (<span class="en-term">Nelson Pediatric Layer</span>):</strong><br>
-              • الاحتباس في طفل نادر وخطير جداً! فكر فوراً في: 1) <strong>صمامات الإحليل الخلفية (<span class="en-term">Posterior Urethral Valves - PUV</span>)</strong> في الرضع الذكور (تضخم مثانة + كتلتي كلى بالجانبين <span class="en-term">Bilateral hydronephrosis</span>)، أو 2) جسم غريب/حصوة.<br>
+              <strong>أ. احتباس البول في الأطفال <bdi dir="ltr" class="paren-unit">(<span class="en-term">Nelson Pediatric Layer</span>)</bdi>:</strong><br>
+              • الاحتباس في طفل نادر وخطير جداً! فكر فوراً في: 1) <strong>صمامات الإحليل الخلفية <bdi dir="ltr">(&#8288;<span class="en-term">Posterior Urethral Valves - PUV</span>&#8288;)</bdi></strong> في الرضع الذكور (تضخم مثانة + كتلتي كلى بالجانبين <span class="en-term">Bilateral hydronephrosis</span>)، أو 2) جسم غريب/حصوة.<br>
               • <strong>المقاس الآمن للطفل:</strong> قسطرة صغيرة جداً <span class="math-pill">6–8 Fr</span>.<br>
-              • <strong>البزل فوق العانة بالطوارئ (<span class="en-term">Suprapubic Aspiration - SPA</span>):</strong> عند تعذر القسطرة أو إصابة الإحليل، ادخل بإبرة <span class="en-term">Spinal needle</span> في خط المنتصف <strong><span class="math-pill">2–3 cm فوق الارتفاق العاني بزاوية 45 درجة</span></strong> مع السحب المستمر، وحوّل لجراحة الأطفال. (للتغطية البكتيرية: <span class="trade-pill">Cefotax / Triaxone</span> وممنوع <span class="trade-pill">Cipro</span>!).
+              • <strong>البزل فوق العانة بالطوارئ <bdi dir="ltr" class="paren-unit">(<span class="en-term">Suprapubic Aspiration - SPA</span>)</bdi>:</strong> عند تعذر القسطرة أو إصابة الإحليل، ادخل بإبرة <span class="en-term">Spinal needle</span> في خط المنتصف <strong><span class="math-pill">2–3 cm فوق الارتفاق العاني بزاوية 45 درجة</span></strong> مع السحب المستمر، وحوّل لجراحة الأطفال. (للتغطية البكتيرية: <span class="trade-pill">Cefotax / Triaxone</span> وممنوع <span class="trade-pill">Cipro</span>!).
             </div>
             <p>
-              • <strong>ب. احتباس البول في الحامل (<span class="en-term">Incarcerated Retroverted Gravid Uterus — Weeks 12–16</span>):</strong><br>
+              • <strong>ب. احتباس البول في الحامل <bdi dir="ltr">(&#8288;<span class="en-term">Incarcerated Retroverted Gravid Uterus — Weeks 12–16</span>&#8288;)</bdi>:</strong><br>
               &nbsp;&nbsp;— الرحم المرتجع ينحشر تحت الـ <span class="en-term">Sacral Promontory</span> ويزيح عنق الرحم للأمام ضاغطاً على الإحليل!<br>
-              &nbsp;&nbsp;— <strong>العلاج:</strong> قسطرة معقمة <span class="math-pill">12–14 Fr</span> بتفريغ تدريجي + <strong>رد الرحم يدوياً في وضعية الركبة والصدر (<span class="en-term">Knee-Chest Position Manual Reduction</span>)</strong> (وممنوع الـ <span class="generic-pill">Alpha-blockers</span> إلا للضرورة القصوى!).
-            </p>
+              &nbsp;&nbsp;— <strong>العلاج:</strong> قسطرة معقمة <span class="math-pill">12–14 Fr</span> بتفريغ تدريجي + <strong>رد الرحم يدوياً في وضعية الركبة والصدر <bdi dir="ltr">(&#8288;<span class="en-term">Knee-Chest Position Manual Reduction</span>&#8288;)</bdi></strong> (وممنوع الـ <span class="generic-pill">Alpha-blockers</span> إلا للضرورة القصوى!). </p>
           </div>
 
           <!-- Card 6: Catheter Care, 4 Outpatient Red Flags (Teach-Back) & Medico-Legal Log -->
           <div class="level1-card" style="border-top: 5px solid var(--warning);">
             <h3 style="color:var(--warning);">⚖️ 6. العناية بالقسطرة، علامات الخطر الـ 4 (Teach-Back)، والتوثيق القانوني</h3>
             <div class="formula-box" style="border-right-color:var(--warning);">
-              <strong>نظام الإنذار المبكر لمريض القسطرة بالمنزل (<span class="en-term">The 4 Outpatient Catheter Red Flags</span>):</strong><br>
-              1) <strong>انسداد القسطرة المفاجئ (<span class="en-term">Sudden Blockage</span>):</strong> توقف نزول البول بالكيس &gt; ساعتين مع ألم وامتلاء فوق العانة.<br>
-              2) <strong>البول الدموي الصريح والجلطات (<span class="en-term">Gross Hematuria ex-vacuo</span>).</strong><br>
+              <strong>نظام الإنذار المبكر لمريض القسطرة بالمنزل <bdi dir="ltr">(&#8288;<span class="en-term">The 4 Outpatient Catheter Red Flags</span>&#8288;)</bdi>:</strong><br>
+              1) <strong>انسداد القسطرة المفاجئ <bdi dir="ltr" class="paren-unit">(<span class="en-term">Sudden Blockage</span>)</bdi>:</strong> توقف نزول البول بالكيس &gt; ساعتين مع ألم وامتلاء فوق العانة.<br>
+              2) <strong>البول الدموي الصريح والجلطات <bdi dir="ltr" class="paren-unit">(<span class="en-term">Gross Hematuria ex-vacuo</span>)</bdi>.</strong><br>
               3) <strong>الحمى الجديدة والرعشة (<span class="math-pill">Fever &gt; 38°C &amp; Rigors = CAUTI Urosepsis</span>).</strong><br>
-              4) <strong>تسرب البول من حول القسطرة (<span class="en-term">Pericatheter Bypassing</span>):</strong> بسبب تشنج المثانة (يعالج بـ <span class="trade-pill">Visceralgine / Spasmofree</span> بشرط التأكد من عدم انسداد القسطرة!).
+              4) <strong>تسرب البول من حول القسطرة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Pericatheter Bypassing</span>)</bdi>:</strong> بسبب تشنج المثانة (يعالج بـ <span class="trade-pill">Visceralgine / Spasmofree</span> بشرط التأكد من عدم انسداد القسطرة!).
             </div>
             <p>
-              • <strong>التوثيق القانوني الدفاعي بالتذكرة (<span class="en-term">Mandatory Catheterization Log</span>):</strong><br>
-              &nbsp;&nbsp;وثّق إجبارياً: <strong>1) نوع ومقاس القسطرة (<span class="en-term">e.g., 16 Fr Foley / 14 Fr Coudé</span>)، 2) حجم ولون البول المفرغ فوراً (<span class="en-term">e.g., 800 mL clear amber</span>)، 3) غياب المقاومة أو الدم عند الفتحة (<span class="en-term">No resistance, no blood at meatus</span>)، 4) التفريغ التدريجي</strong>، وأغلق التذكرة بـ <span class="en-term">Z-Line</span>!
-            </p>
+              • <strong>التوثيق القانوني الدفاعي بالتذكرة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Mandatory Catheterization Log</span>)</bdi>:</strong><br>
+              &nbsp;&nbsp;وثّق إجبارياً: <strong>1) نوع ومقاس القسطرة <bdi dir="ltr">(&#8288;<span class="en-term">e.g., 16 Fr Foley / 14 Fr Coudé</span>&#8288;)</bdi>. 2) حجم ولون البول المفرغ فوراً <bdi dir="ltr" class="paren-unit">(<span class="en-term">e.g., 800 mL clear amber</span>)</bdi>، 3) غياب المقاومة أو الدم عند الفتحة <bdi dir="ltr">(&#8288;<span class="en-term">No resistance, no blood at meatus</span>&#8288;)</bdi>، 4) التفريغ التدريجي</strong>، وأغلق التذكرة بـ <span class="en-term">Z-Line</span>! </p>
           </div>
         </div>
 
@@ -1463,39 +1479,39 @@
                 <th>السيناريو السريري للاحتباس البولي</th>
                 <th>مقاس ونوع القسطرة / التدخل المعتمد</th>
                 <th>البروتوكول الدوائي والمراقبة في مصر</th>
-                <th>الفخ القاتل الذي يجب تجنبه (<span class="en-term">Fatal Trap</span>)</th>
+                <th>الفخ القاتل الذي يجب تجنبه <bdi dir="ltr" class="paren-unit">(<span class="en-term">Fatal Trap</span>)</bdi></th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>1. مسن بتضخم بروستاتا حميد (<span class="en-term">BPH</span>) بعد تناول <span class="trade-pill">Congestal</span></strong></td>
-                <td>قسطرة <span class="math-pill">14–16 Fr Foley</span> (أو <span class="math-pill">Coudé-tip</span> عند مقاومة الفص الأوسط) مع <span class="trade-pill">Lidocaine Gel 2%</span> وتفريغ تدريجي.</td>
-                <td>إيقاف دواء البرد + <span class="trade-pill">Omnic OCAS 0.4mg</span> أو <span class="trade-pill">Xatral XL 10mg</span> مساءً + <span class="trade-pill">Catafast 50mg</span> (لو الكرياتينين سليم) للتحضير لـ <span class="en-term">TWOC</span>.</td>
-                <td>تفريغ 1500 مل دفعة واحدة بدون <span class="en-term">Clamping</span> فيحدث <span class="en-term">Hematuria ex-vacuo</span> وهبوط ضغط!</td>
+                <td data-label="السيناريو السريري للاحتباس البولي"><strong>1. مسن بتضخم بروستاتا حميد <bdi dir="ltr" class="paren-unit">(<span class="en-term">BPH</span>)</bdi> بعد تناول <span class="trade-pill">Congestal</span></strong></td>
+                <td data-label="مقاس ونوع القسطرة / التدخل المعتمد">قسطرة <span class="math-pill">14–16 Fr Foley</span> (أو <span class="math-pill">Coudé-tip</span> عند مقاومة الفص الأوسط) مع <span class="trade-pill">Lidocaine Gel 2%</span> وتفريغ تدريجي.</td>
+                <td data-label="البروتوكول الدوائي والمراقبة في مصر">إيقاف دواء البرد + <span class="trade-pill">Omnic OCAS 0.4mg</span> أو <span class="trade-pill">Xatral XL 10mg</span> مساءً + <span class="trade-pill">Catafast 50mg</span> (لو الكرياتينين سليم) للتحضير لـ <span class="en-term">TWOC</span>.</td>
+                <td data-label="الفخ القاتل الذي يجب تجنبه ( Fatal Trap )">تفريغ 1500 مل دفعة واحدة بدون <span class="en-term">Clamping</span> فيحدث <span class="en-term">Hematuria ex-vacuo</span> وهبوط ضغط!</td>
               </tr>
               <tr>
-                <td><strong>2. شاب له تاريخ حادث عجان أو سيلان سابق (<span class="en-term">Urethral Stricture</span>)</strong></td>
-                <td>محاولة لطيفة جداً بقسطرة رفيعة <span class="math-pill">12–14 Fr</span>؛ وعند أي مقاومة: <strong>توقف فوراً واطلب استشارة المسالك لقسطرة فوق العانة (<span class="en-term">Suprapubic Catheter</span>)!</strong></td>
-                <td>سحب <span class="en-term">Creatinine &amp; K+</span> وعمل أشعة صاعدة على مجرى البول لاحقاً (<span class="en-term">Retrograde Urethrogram</span>).</td>
-                <td>استخدام القوة ودفش القسطرة عبر الضيق مما يمزق الإحليل ويصنع <span class="en-term">False Passage</span>!</td>
+                <td data-label="السيناريو السريري للاحتباس البولي"><strong>2. شاب له تاريخ حادث عجان أو سيلان سابق <bdi dir="ltr" class="paren-unit">(<span class="en-term">Urethral Stricture</span>)</bdi></strong></td>
+                <td data-label="مقاس ونوع القسطرة / التدخل المعتمد">محاولة لطيفة جداً بقسطرة رفيعة <span class="math-pill">12–14 Fr</span>؛ وعند أي مقاومة: <strong>توقف فوراً واطلب استشارة المسالك لقسطرة فوق العانة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Suprapubic Catheter</span>)</bdi>!</strong></td>
+                <td data-label="البروتوكول الدوائي والمراقبة في مصر">سحب <span class="en-term">Creatinine &amp; K+</span> وعمل أشعة صاعدة على مجرى البول لاحقاً <bdi dir="ltr" class="paren-unit">(<span class="en-term">Retrograde Urethrogram</span>)</bdi>.</td>
+                <td data-label="الفخ القاتل الذي يجب تجنبه ( Fatal Trap )">استخدام القوة ودفش القسطرة عبر الضيق مما يمزق الإحليل ويصنع <span class="en-term">False Passage</span>!</td>
               </tr>
               <tr>
-                <td><strong>3. احتباس غير مؤلم مع تخدير السرج وضعف الساقين (<span class="en-term">Cauda Equina</span>)</strong></td>
-                <td>تركيب قسطرة لتفريغ المثانة + فحص عاصرة الشرج بالـ <span class="en-term">DRE</span> + <strong><span class="math-pill">Urgent MRI Lumbosacral Spine</span> فوري!</strong></td>
-                <td>تحويل جراحة مخ وأعصاب/عمود فقري عاجل خلال &lt; 24 ساعة لإزالة الضغط عن الجذور العصبية.</td>
-                <td>الاكتفاء بتركيب القسطرة وعمل سونار للمثانة وصرف المريض فيصاب بشلل وسلس دائم!</td>
+                <td data-label="السيناريو السريري للاحتباس البولي"><strong>3. احتباس غير مؤلم مع تخدير السرج وضعف الساقين <bdi dir="ltr" class="paren-unit">(<span class="en-term">Cauda Equina</span>)</bdi></strong></td>
+                <td data-label="مقاس ونوع القسطرة / التدخل المعتمد">تركيب قسطرة لتفريغ المثانة + فحص عاصرة الشرج بالـ <span class="en-term">DRE</span> + <strong><span class="math-pill">Urgent MRI Lumbosacral Spine</span> فوري!</strong></td>
+                <td data-label="البروتوكول الدوائي والمراقبة في مصر">تحويل جراحة مخ وأعصاب/عمود فقري عاجل خلال &lt; 24 ساعة لإزالة الضغط عن الجذور العصبية.</td>
+                <td data-label="الفخ القاتل الذي يجب تجنبه ( Fatal Trap )">الاكتفاء بتركيب القسطرة وعمل سونار للمثانة وصرف المريض فيصاب بشلل وسلس دائم!</td>
               </tr>
               <tr>
-                <td><strong>4. رضيع ذكر بمثانة متضخمة وكليتين محسوستين (<span class="en-term">Pediatric PUV</span>)</strong></td>
-                <td>قسطرة أطفال ناعمة <span class="math-pill">6–8 Fr</span> (أو بزل فوق العانة <span class="en-term">SPA</span> بزاوية 45 درجة إذا تعذرت) + تحويل جراحة أطفال فوري.</td>
-                <td>تغطية بكتيرية وريدية بـ <span class="trade-pill">Cefotax</span> أو <span class="trade-pill">Triaxone</span> ومتابعة الكرياتينين والبوتاسيوم.</td>
-                <td>إدخال قسطرة كبيرة أو إعطاء <span class="trade-pill">Cipro</span> أو <span class="trade-pill">Tamsulosin</span> للرضيع!</td>
+                <td data-label="السيناريو السريري للاحتباس البولي"><strong>4. رضيع ذكر بمثانة متضخمة وكليتين محسوستين <bdi dir="ltr" class="paren-unit">(<span class="en-term">Pediatric PUV</span>)</bdi></strong></td>
+                <td data-label="مقاس ونوع القسطرة / التدخل المعتمد">قسطرة أطفال ناعمة <span class="math-pill">6–8 Fr</span> (أو بزل فوق العانة <span class="en-term">SPA</span> بزاوية 45 درجة إذا تعذرت) + تحويل جراحة أطفال فوري.</td>
+                <td data-label="البروتوكول الدوائي والمراقبة في مصر">تغطية بكتيرية وريدية بـ <span class="trade-pill">Cefotax</span> أو <span class="trade-pill">Triaxone</span> ومتابعة الكرياتينين والبوتاسيوم.</td>
+                <td data-label="الفخ القاتل الذي يجب تجنبه ( Fatal Trap )">إدخال قسطرة كبيرة أو إعطاء <span class="trade-pill">Cipro</span> أو <span class="trade-pill">Tamsulosin</span> للرضيع!</td>
               </tr>
               <tr>
-                <td><strong>5. حامل في الأسبوع 12–16 باحتباس حاد (<span class="en-term">Retroverted Gravid Uterus</span>)</strong></td>
-                <td>قسطرة معقمة <span class="math-pill">12–14 Fr</span> بتفريغ تدريجي + <strong>رد الرحم يدوياً بوضعية الركبة والصدر (<span class="en-term">Knee-Chest Position</span>)</strong>.</td>
-                <td>متابعة محافظة؛ وعند وجود عدوى بولية: <span class="trade-pill">Cephoral / Augmentin / Uvamin</span>.</td>
-                <td>وصف <span class="trade-pill">Omnic / Xatral</span> أو <span class="trade-pill">Cipro</span> للحامل دون استشارة التوليد!</td>
+                <td data-label="السيناريو السريري للاحتباس البولي"><strong>5. حامل في الأسبوع 12–16 باحتباس حاد <bdi dir="ltr" class="paren-unit">(<span class="en-term">Retroverted Gravid Uterus</span>)</bdi></strong></td>
+                <td data-label="مقاس ونوع القسطرة / التدخل المعتمد">قسطرة معقمة <span class="math-pill">12–14 Fr</span> بتفريغ تدريجي + <strong>رد الرحم يدوياً بوضعية الركبة والصدر <bdi dir="ltr" class="paren-unit">(<span class="en-term">Knee-Chest Position</span>)</bdi></strong>.</td>
+                <td data-label="البروتوكول الدوائي والمراقبة في مصر">متابعة محافظة؛ وعند وجود عدوى بولية: <span class="trade-pill">Cephoral / Augmentin / Uvamin</span>.</td>
+                <td data-label="الفخ القاتل الذي يجب تجنبه ( Fatal Trap )">وصف <span class="trade-pill">Omnic / Xatral</span> أو <span class="trade-pill">Cipro</span> للحامل دون استشارة التوليد!</td>
               </tr>
             </tbody>
           </table>
@@ -1510,7 +1526,7 @@
               ✅ متتبع إنجاز المحطات الإكلينيكية الـ 12 (Micro-sections Study Progress Tracker)
             </div>
             <p style="font-size:0.83rem; color:var(--text-secondary); margin-top:0.15rem;">
-              ضع علامة صح (<span class="en-term">Checkbox</span>) أمام كل محطة من المحطات الـ 12 تنتهي من مذاكرتها ومراجعتها لتعرف بدقة ما أنجزته وما تبقى لك (يُحفظ تلقائياً في متصفحك).
+              ضع علامة صح <bdi dir="ltr" class="paren-unit">(<span class="en-term">Checkbox</span>)</bdi> أمام كل محطة من المحطات الـ 12 تنتهي من مذاكرتها ومراجعتها لتعرف بدقة ما أنجزته وما تبقى لك (يُحفظ تلقائياً في متصفحك).
             </p>
           </div>
           <div class="micro-progress-stats">
@@ -1562,34 +1578,31 @@
               </label>
               <span class="micro-badge">Micro-section 1</span>
               <span class="sub-badge">Pathophysiology &amp; Triage</span>
-              <span class="acc-title">التمييز الفسيولوجي المرضي (<span class="en-term">AUR vs. Anuria/Oliguria</span>)، فرز الطوارئ، ومخاطر الـ <span class="en-term">Post-Renal AKI &amp; Hyperkalemia</span></span>
+              <span class="acc-title">التمييز الفسيولوجي المرضي <bdi dir="ltr" class="paren-unit">(<span class="en-term">AUR vs. Anuria/Oliguria</span>)</bdi>، فرز الطوارئ، ومخاطر الـ <span class="en-term">Post-Renal AKI &amp; Hyperkalemia</span></span>
             </div>
             <span class="acc-chevron">▼</span>
           </div>
           <div class="accordion-body">
             <div class="grid-2" style="margin-bottom:0.85rem;">
               <div class="calc-card" style="border-top:4px solid var(--primary);">
-                <div class="calc-title">🚽 1. احتباس البول الحاد (<span class="en-term">Acute Urinary Retention - AUR</span>)</div>
+                <div class="calc-title">🚽 1. احتباس البول الحاد <bdi dir="ltr" class="paren-unit">(<span class="en-term">Acute Urinary Retention - AUR</span>)</bdi></div>
                 <p style="font-size:0.85rem;">
-                  • <strong>الآلية الفسيولوجية:</strong> الكلية تعمل بكفاءة وتصنع البول، والحالبان ينقلانه للمثانة، لكن يوجد انسداد ميكانيكي أو ديناميكي عند مخرج المثانة (<span class="en-term">Bladder Outlet Obstruction - BOO</span>) أو الإحليل (<span class="en-term">Urethra</span>).<br>
-                  • <strong>المفتاح السريري الحاسم (<span class="en-term">The Urgent Desire for Micturition</span>):</strong> المريض يصرخ من رغبة عارمة ومؤلمة في التبول مع عجز تام عن إخراج قطرة واحدة، وبفحص البطن تجد <strong>كتلة مثانة ممتلئة ومؤلمة وأصمية بالقرع فوق العانة (<span class="en-term">Palpable, Tender, Dull Suprapubic Mass &gt; 500–1000 mL</span>)</strong>.
-                </p>
+                  • <strong>الآلية الفسيولوجية:</strong> الكلية تعمل بكفاءة وتصنع البول، والحالبان ينقلانه للمثانة، لكن يوجد انسداد ميكانيكي أو ديناميكي عند مخرج المثانة <bdi dir="ltr">(&#8288;<span class="en-term">Bladder Outlet Obstruction - BOO</span>&#8288;)</bdi> أو الإحليل <bdi dir="ltr" class="paren-unit">(<span class="en-term">Urethra</span>)</bdi>.<br>
+                  • <strong>المفتاح السريري الحاسم <bdi dir="ltr">(&#8288;<span class="en-term">The Urgent Desire for Micturition</span>&#8288;)</bdi>:</strong> المريض يصرخ من رغبة عارمة ومؤلمة في التبول مع عجز تام عن إخراج قطرة واحدة. وبفحص البطن تجد <strong>كتلة مثانة ممتلئة ومؤلمة وأصمية بالقرع فوق العانة <bdi dir="ltr">(&#8288;<span class="en-term">Palpable, Tender, Dull Suprapubic Mass &gt; 500–1000 mL</span>&#8288;)</bdi></strong>. </p>
               </div>
               <div class="calc-card" style="border-top:4px solid var(--danger);">
-                <div class="calc-title" style="color:var(--danger);">🛑 2. انقطاع أو قلة تصنيع البول (<span class="en-term">Anuria / Oliguria</span>)</div>
+                <div class="calc-title" style="color:var(--danger);">🛑 2. انقطاع أو قلة تصنيع البول <bdi dir="ltr" class="paren-unit">(<span class="en-term">Anuria / Oliguria</span>)</bdi></div>
                 <p style="font-size:0.85rem;">
-                  • <strong>الآلية الفسيولوجية:</strong> المشكلة <span class="en-term">Pre-renal</span> (صدمة أو جفاف حاد <span class="en-term">Hypovolemia/Shock</span>) أو <span class="en-term">Intrinsic Renal</span> (<span class="en-term">Acute Tubular Necrosis - ATN</span>)؛ الكلية فقدت القدرة على تصنيع البول من الأساس!<br>
-                  • <strong>المفتاح السريري الحاسم:</strong> المريض <strong>لا يشعر بأي رغبة في التبول (<span class="en-term">No desire to void</span>)، والمثانة فارغة تماماً وغير محسوسة فوق العانة</strong>؛ القسطرة هنا لن تخرج بولاً وتُركب فقط لمراقبة الـ <span class="en-term">Hourly Urine Output</span> لتقييم الصدمة.
-                </p>
+                  • <strong>الآلية الفسيولوجية:</strong> المشكلة <span class="en-term">Pre-renal</span> (صدمة أو جفاف حاد <span class="en-term">Hypovolemia/Shock</span>) أو <span class="en-term">Intrinsic Renal</span> <bdi dir="ltr" class="paren-unit">(<span class="en-term">Acute Tubular Necrosis - ATN</span>)</bdi>. الكلية فقدت القدرة على تصنيع البول من الأساس!<br>
+                  • <strong>المفتاح السريري الحاسم:</strong> المريض <strong>لا يشعر بأي رغبة في التبول <bdi dir="ltr" class="paren-unit">(<span class="en-term">No desire to void</span>)</bdi>، والمثانة فارغة تماماً وغير محسوسة فوق العانة</strong>. القسطرة هنا لن تخرج بولاً وتُركب فقط لمراقبة الـ <span class="en-term">Hourly Urine Output</span> لتقييم الصدمة. </p>
               </div>
             </div>
 
             <div class="callout callout-danger">
-              <div class="callout-title">⚡ الارتداد الهيدروستاتيكي والفشل الكلوي ما بعد الكلوي (<span class="en-term">Retrograde Hydrostatic Pressure &amp; Post-Renal AKI</span>)</div>
+              <div class="callout-title">⚡ الارتداد الهيدروستاتيكي والفشل الكلوي ما بعد الكلوي <bdi dir="ltr">(&#8288;<span class="en-term">Retrograde Hydrostatic Pressure &amp; Post-Renal AKI</span>&#8288;)</bdi></div>
               <p style="font-size:0.86rem;">
-                • كل دقيقة تظل فيها المثانة ممتلئة يرتد الضغط للأعلى عبر الحالبين إلى حويضة الكلية (<span class="en-term">Renal Pelvis</span>) مسبباً <strong><span class="en-term">Bilateral Hydronephrosis</span></strong> وتوقف معدل الترشيح الكبيبي (<span class="en-term">Decreased GFR</span>) وفشلاً كلوياً حاداً (<span class="en-term">Post-renal AKI</span>) مصحوباً بـ <strong>ارتفاع قاتل في البوتاسيوم (<span class="en-term">Life-threatening Hyperkalemia</span>)</strong>.<br>
-                • <strong>الفروق العمرية الجذرية:</strong> في البالغين السبب غالباً <span class="en-term">Acute-on-Chronic</span> (<span class="en-term">BPH</span>، ضيق إحليل، أو أدوية برد)؛ أما في الأطفال فالـ <span class="en-term">AUR</span> نادر وطارئ ويتجه فوراً لـ <strong>صمامات الإحليل الخلفية (<span class="en-term">Posterior Urethral Valves - PUV</span>)</strong> أو جسم غريب/حصوة بالإحليل.
-              </p>
+                • كل دقيقة تظل فيها المثانة ممتلئة يرتد الضغط للأعلى عبر الحالبين إلى حويضة الكلية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Renal Pelvis</span>)</bdi> مسبباً <strong><span class="en-term">Bilateral Hydronephrosis</span></strong> وتوقف معدل الترشيح الكبيبي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Decreased GFR</span>)</bdi> وفشلاً كلوياً حاداً <bdi dir="ltr" class="paren-unit">(<span class="en-term">Post-renal AKI</span>)</bdi> مصحوباً بـ <strong>ارتفاع قاتل في البوتاسيوم <bdi dir="ltr" class="paren-unit">(<span class="en-term">Life-threatening Hyperkalemia</span>)</bdi></strong>.<br>
+                • <strong>الفروق العمرية الجذرية:</strong> في البالغين السبب غالباً <span class="en-term">Acute-on-Chronic</span> <bdi dir="ltr">(&#8288;<span class="en-term">BPH</span>، ضيق إحليل، أو أدوية برد). أما في الأطفال فالـ <span class="en-term">AUR</span> نادر وطارئ ويتجه فوراً لـ <strong>صمامات الإحليل الخلفية (<span class="en-term">Posterior Urethral Valves - PUV</span>&#8288;)</bdi></strong> أو جسم غريب/حصوة بالإحليل. </p>
             </div>
           </div>
         </article>
@@ -1604,7 +1617,7 @@
               </label>
               <span class="micro-badge">Micro-section 2</span>
               <span class="sub-badge">Clinical Presentations &amp; Cold Drug Trap</span>
-              <span class="acc-title">تفكيك اللوحة السريرية، الكوارث المحاكية الخمسة (<span class="en-term">BPH, Stricture, Meatal Stenosis, Pelvic Mass, Neurogenic</span>)، وفخ أدوية البرد المصرية (<span class="trade-pill">Congestal</span>)</span>
+              <span class="acc-title">تفكيك اللوحة السريرية، الكوارث المحاكية الخمسة <bdi dir="ltr">(&#8288;<span class="en-term">BPH, Stricture, Meatal Stenosis, Pelvic Mass, Neurogenic</span>&#8288;)</bdi>، وفخ أدوية البرد المصرية (<span class="trade-pill">Congestal</span>)</span>
             </div>
             <span class="acc-chevron">▼</span>
           </div>
@@ -1613,36 +1626,36 @@
               <table class="clinical-table">
                 <thead>
                   <tr>
-                    <th>السبب / المحاكي الخطير (<span class="en-term">The Dangerous Mimic</span>)</th>
+                    <th>السبب / المحاكي الخطير <bdi dir="ltr" class="paren-unit">(<span class="en-term">The Dangerous Mimic</span>)</bdi></th>
                     <th>النمط السريري ومفتاح التاريخ المرضي</th>
                     <th>الخطر الإكلينيكي أو الفحص الإلزامي</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <td><strong>1. تضخم البروستاتا الحميد (<span class="en-term">Benign Prostatic Hyperplasia - BPH</span>)</strong></td>
-                    <td>رجل مسن (&gt;50 سنة) لديه تاريخ أعراض انسدادية مزمنة (<span class="en-term">Weak stream, Hesitancy, Nocturia</span>) تعرض لبرد شديد أو إمساك أو تناول دواء برد.</td>
-                    <td>احتقان حاد بالبروستاتا (<span class="en-term">Acute Prostatic Congestion</span>)؛ استبعد سرطان البروستاتا بفحص الـ <span class="en-term">DRE</span>!</td>
+                    <td data-label="السبب / المحاكي الخطير ( The Dangerous Mimic )"><strong>1. تضخم البروستاتا الحميد <bdi dir="ltr">(&#8288;<span class="en-term">Benign Prostatic Hyperplasia - BPH</span>&#8288;)</bdi></strong></td>
+                    <td data-label="النمط السريري ومفتاح التاريخ المرضي">رجل مسن (&gt;50 سنة) لديه تاريخ أعراض انسدادية مزمنة <bdi dir="ltr">(&#8288;<span class="en-term">Weak stream, Hesitancy, Nocturia</span>&#8288;)</bdi> تعرض لبرد شديد أو إمساك أو تناول دواء برد.</td>
+                    <td data-label="الخطر الإكلينيكي أو الفحص الإلزامي">احتقان حاد بالبروستاتا <bdi dir="ltr" class="paren-unit">(<span class="en-term">Acute Prostatic Congestion</span>)</bdi>؛ استبعد سرطان البروستاتا بفحص الـ <span class="en-term">DRE</span>!</td>
                   </tr>
                   <tr>
-                    <td><strong>2. ضيق مجرى البول (<span class="en-term">Urethral Stricture</span>)</strong></td>
-                    <td>شاب أو متوسط العمر له تاريخ إصابة عجان (<span class="en-term">Straddle injury</span>)، أو قسطرة سابقة عنيفة، أو عدوى سيلان قديمة (<span class="en-term">Gonococcal urethritis</span>).</td>
-                    <td>⛔ محاولة إدخال قسطرة بقوة هنا تسبب تمزق مجرى البول (<span class="en-term">Urethral Rupture / False Passage</span>)!</td>
+                    <td data-label="السبب / المحاكي الخطير ( The Dangerous Mimic )"><strong>2. ضيق مجرى البول <bdi dir="ltr" class="paren-unit">(<span class="en-term">Urethral Stricture</span>)</bdi></strong></td>
+                    <td data-label="النمط السريري ومفتاح التاريخ المرضي">شاب أو متوسط العمر له تاريخ إصابة عجان <bdi dir="ltr" class="paren-unit">(<span class="en-term">Straddle injury</span>)</bdi>، أو قسطرة سابقة عنيفة، أو عدوى سيلان قديمة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Gonococcal urethritis</span>)</bdi>.</td>
+                    <td data-label="الخطر الإكلينيكي أو الفحص الإلزامي">⛔ محاولة إدخال قسطرة بقوة هنا تسبب تمزق مجرى البول <bdi dir="ltr">(&#8288;<span class="en-term">Urethral Rupture / False Passage</span>&#8288;)</bdi>!</td>
                   </tr>
                   <tr>
-                    <td><strong>3. ضيق فتحة الإحليل الخارجية (<span class="en-term">Meatal Stenosis</span>)</strong></td>
-                    <td>ضيق خلقي أو تليفي في الفتحة الخارجية لمجرى البول يمنع خروج البول.</td>
-                    <td>افحص دائماً الـ <span class="en-term">External Urethral Meatus</span> بالعين المجردة قبل لمس القسطرة!</td>
+                    <td data-label="السبب / المحاكي الخطير ( The Dangerous Mimic )"><strong>3. ضيق فتحة الإحليل الخارجية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Meatal Stenosis</span>)</bdi></strong></td>
+                    <td data-label="النمط السريري ومفتاح التاريخ المرضي">ضيق خلقي أو تليفي في الفتحة الخارجية لمجرى البول يمنع خروج البول.</td>
+                    <td data-label="الخطر الإكلينيكي أو الفحص الإلزامي">افحص دائماً الـ <span class="en-term">External Urethral Meatus</span> بالعين المجردة قبل لمس القسطرة!</td>
                   </tr>
                   <tr>
-                    <td><strong>4. كتل الحوض الانسدادية في النساء (<span class="en-term">Pelvic Masses</span>)</strong></td>
-                    <td>ورم ليفي رحمي ضخم (<span class="en-term">Uterine Fibroid</span>)، كيس مبيض، أو رحم حامل مرتجع منحبس (<span class="en-term">Retroverted Gravid Uterus</span>) في الثلث الأول.</td>
-                    <td>فحص الحوض والسونار؛ في الحامل يكون عنق الرحم منزاحاً للأمام خلف الارتفاق العاني.</td>
+                    <td data-label="السبب / المحاكي الخطير ( The Dangerous Mimic )"><strong>4. كتل الحوض الانسدادية في النساء <bdi dir="ltr" class="paren-unit">(<span class="en-term">Pelvic Masses</span>)</bdi></strong></td>
+                    <td data-label="النمط السريري ومفتاح التاريخ المرضي">ورم ليفي رحمي ضخم <bdi dir="ltr" class="paren-unit">(<span class="en-term">Uterine Fibroid</span>)</bdi>، كيس مبيض، أو رحم حامل مرتجع منحبس <bdi dir="ltr" class="paren-unit">(<span class="en-term">Retroverted Gravid Uterus</span>)</bdi> في الثلث الأول.</td>
+                    <td data-label="الخطر الإكلينيكي أو الفحص الإلزامي">فحص الحوض والسونار؛ في الحامل يكون عنق الرحم منزاحاً للأمام خلف الارتفاق العاني.</td>
                   </tr>
                   <tr>
-                    <td><strong>5. المثانة العصبية الحادة (<span class="en-term">Acute Neurogenic Bladder</span>)</strong></td>
-                    <td>احتباس بولي <strong>غير مؤلم أو قليل الألم نسبياً (<span class="en-term">Painless Retention</span>)</strong> مقارنة بحجم المثانة المتمددة.</td>
-                    <td>🚨 يخفي انضغاط الحبل الشوكي (<span class="en-term">Spinal Cord Compression / Cauda Equina</span>) — افحص الأعصاب فوراً!</td>
+                    <td data-label="السبب / المحاكي الخطير ( The Dangerous Mimic )"><strong>5. المثانة العصبية الحادة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Acute Neurogenic Bladder</span>)</bdi></strong></td>
+                    <td data-label="النمط السريري ومفتاح التاريخ المرضي">احتباس بولي <strong>غير مؤلم أو قليل الألم نسبياً <bdi dir="ltr" class="paren-unit">(<span class="en-term">Painless Retention</span>)</bdi></strong> مقارنة بحجم المثانة المتمددة.</td>
+                    <td data-label="الخطر الإكلينيكي أو الفحص الإلزامي">🚨 يخفي انضغاط الحبل الشوكي <bdi dir="ltr">(&#8288;<span class="en-term">Spinal Cord Compression / Cauda Equina</span>&#8288;)</bdi> — افحص الأعصاب فوراً!</td>
                   </tr>
                 </tbody>
               </table>
@@ -1651,11 +1664,10 @@
             <div class="callout callout-warning">
               <div class="callout-title">💊 لقطة الواقع الصيدلاني المصري: كيف تفجر أقراص البرد (<span class="trade-pill">Congestal / Comtrex</span>) احتباس البول الحاد؟</div>
               <p style="font-size:0.86rem;">
-                • أسأل كل مريض احتباس بولي في مصر عن أدوية البرد التي اشتراها من الصيدلية خلال الـ 24 ساعة الماضية مثل: <span class="trade-pill">Congestal</span>، <span class="trade-pill">Comtrex</span>، <span class="trade-pill">Night &amp; Day</span>، <span class="trade-pill">Nova-C</span>، أو <span class="trade-pill">123</span>.<br>
+                • أسأل كل مريض احتباس بولي في مصر عن أدوية البرد التي اشتراها من الصيدلية خلال الـ 24 ساعة الماضية مثل: <span class="trade-pill">Congestal</span>، <span class="trade-pill">Comtrex</span>، <span class="trade-pill">Night &amp; Day</span>، <span class="trade-pill">Nova-C</span>. أو <span class="trade-pill">123</span>.<br>
                 • <strong>الميكانيكا الفارماكولوجية المزدوجة:</strong><br>
-                &nbsp;&nbsp;1) تحتوي على مضادات هيستامين الجيل الأول مثل <span class="generic-pill">Chlorpheniramine</span> ذات التأثير القوي المضاد للكولين (<span class="en-term">Potent Anticholinergic effect</span>) الذي يغلق مستقبلات <span class="en-term">M3</span> فيسبب <strong>شلل عضلة المثانة الدافعة (<span class="en-term">Detrusor muscle paralysis</span>)</strong>.<br>
-                &nbsp;&nbsp;2) تحتوي على قابضات الأوعية السمبثاوية مثل <span class="generic-pill">Pseudoephedrine</span> التي تحفز مستقبلات <span class="en-term">Alpha-1 adrenergic receptors</span> في عنق المثانة والبروستاتا فتغلق المخرج بإحكام!
-              </p>
+                &nbsp;&nbsp;1) تحتوي على مضادات هيستامين الجيل الأول مثل <span class="generic-pill">Chlorpheniramine</span> ذات التأثير القوي المضاد للكولين <bdi dir="ltr" class="paren-unit">(<span class="en-term">Potent Anticholinergic effect</span>)</bdi> الذي يغلق مستقبلات <span class="en-term">M3</span> فيسبب <strong>شلل عضلة المثانة الدافعة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Detrusor muscle paralysis</span>)</bdi></strong>.<br>
+                &nbsp;&nbsp;2) تحتوي على قابضات الأوعية السمبثاوية مثل <span class="generic-pill">Pseudoephedrine</span> التي تحفز مستقبلات <span class="en-term">Alpha-1 adrenergic receptors</span> في عنق المثانة والبروستاتا فتغلق المخرج بإحكام! </p>
             </div>
           </div>
         </article>
@@ -1670,7 +1682,7 @@
               </label>
               <span class="micro-badge">Micro-section 3</span>
               <span class="sub-badge">Red Flags: Urosepsis &amp; Cauda Equina</span>
-              <span class="acc-title">الخطوط الحمراء القصوى: الـ <span class="en-term">Urosepsis</span>، متلازمة ذيل الفرس (<span class="en-term">Cauda Equina Syndrome</span>)، واعتلال الدماغ اليوريمي (<span class="en-term">Uremic Encephalopathy</span>)</span>
+              <span class="acc-title">الخطوط الحمراء القصوى: الـ <span class="en-term">Urosepsis</span>، متلازمة ذيل الفرس <bdi dir="ltr" class="paren-unit">(<span class="en-term">Cauda Equina Syndrome</span>)</bdi>، واعتلال الدماغ اليوريمي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Uremic Encephalopathy</span>)</bdi></span>
             </div>
             <span class="acc-chevron">▼</span>
           </div>
@@ -1679,21 +1691,21 @@
               <div class="calc-card" style="border-top:4px solid var(--danger);">
                 <div class="calc-title" style="color:var(--danger);">🔥 1. علامات الـ Urosepsis (Red Zone)</div>
                 <p style="font-size:0.84rem;">
-                  • احتباس بولي + حمى عالية ورعشة (<span class="en-term">Rigors</span>) + هبوط ضغط وتسارع نبض.<br>
+                  • احتباس بولي + حمى عالية ورعشة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Rigors</span>)</bdi> + هبوط ضغط وتسارع نبض.<br>
                   • <strong>الإجراء الفوري:</strong> خطان وريديان واسعان + إرواء <span class="trade-pill">Normal Saline 0.9%</span> + مضاد وريدي في الساعة الأولى (<span class="trade-pill">Ceftriaxone 2g IV</span> أو <span class="trade-pill">Ciprofloxacin 400mg IV</span>) مع تفريغ المثانة.
                 </p>
               </div>
               <div class="calc-card" style="border-top:4px solid var(--purple);">
-                <div class="calc-title" style="color:var(--purple);">🧠 2. متلازمة ذيل الفرس (<span class="en-term">Cauda Equina</span>)</div>
+                <div class="calc-title" style="color:var(--purple);">🧠 2. متلازمة ذيل الفرس <bdi dir="ltr" class="paren-unit">(<span class="en-term">Cauda Equina</span>)</bdi></div>
                 <p style="font-size:0.84rem;">
-                  • 1) <strong>تخدير منطقة السرج (<span class="en-term">Saddle Anesthesia</span>)</strong> في العجان والأرداف، 2) <strong>ضعف الطرفين السفليين</strong>، 3) <strong>سلس برازي أو ارتخاء عاصرة الشرج بالـ <span class="en-term">DRE</span></strong>.<br>
+                  • 1) <strong>تخدير منطقة السرج <bdi dir="ltr" class="paren-unit">(<span class="en-term">Saddle Anesthesia</span>)</bdi></strong> في العجان والأرداف، 2) <strong>ضعف الطرفين السفليين</strong>، 3) <strong>سلس برازي أو ارتخاء عاصرة الشرج بالـ <span class="en-term">DRE</span></strong>.<br>
                   • <strong>الإجراء الفوري:</strong> اطلب <strong><span class="math-pill">Urgent MRI Spine</span></strong> فوراً! التأخر &gt;24–48 ساعة يسبب شللاً دائماً.
                 </p>
               </div>
               <div class="calc-card" style="border-top:4px solid var(--warning);">
                 <div class="calc-title" style="color:var(--warning);">⚡ 3. اليوريميا وإدرار ما بعد الانسداد</div>
                 <p style="font-size:0.84rem;">
-                  • توهان المسن (<span class="en-term">Uremic Encephalopathy</span>) + تنفس عميق وسريع (<span class="en-term">Kussmaul Breathing</span>) من الحموضة الأيضية.<br>
+                  • توهان المسن <bdi dir="ltr" class="paren-unit">(<span class="en-term">Uremic Encephalopathy</span>)</bdi> + تنفس عميق وسريع <bdi dir="ltr" class="paren-unit">(<span class="en-term">Kussmaul Breathing</span>)</bdi> من الحموضة الأيضية.<br>
                   • اسحب <span class="en-term">Creatinine, Urea &amp; Potassium (K+)</span> فوراً، وراقب <strong><span class="en-term">Post-obstructive diuresis</span></strong> (قد يفرغ 5–10 لتر/يوم فيدخل في صدمة جفاف!).
                 </p>
               </div>
@@ -1711,7 +1723,7 @@
               </label>
               <span class="micro-badge">Micro-section 4</span>
               <span class="sub-badge">Post-Decompression Investigations &amp; Diuresis</span>
-              <span class="acc-title">خريطة الفحوصات بعد تفريغ المثانة (<span class="en-term">Post-Catheterization Diagnostics</span>) وبروتوكول مراقبة إدرار ما بعد الانسداد (<span class="en-term">Post-Obstructive Diuresis</span>)</span>
+              <span class="acc-title">خريطة الفحوصات بعد تفريغ المثانة <bdi dir="ltr">(&#8288;<span class="en-term">Post-Catheterization Diagnostics</span>&#8288;)</bdi> وبروتوكول مراقبة إدرار ما بعد الانسداد <bdi dir="ltr" class="paren-unit">(<span class="en-term">Post-Obstructive Diuresis</span>)</bdi></span>
             </div>
             <span class="acc-chevron">▼</span>
           </div>
@@ -1720,16 +1732,14 @@
               <div class="calc-card" style="border-top:4px solid var(--primary);">
                 <div class="calc-title">🔬 1. خريطة الاستقصاءات بعد فك الاحتباس مباشرة</div>
                 <p style="font-size:0.85rem;">
-                  • <strong>التحاليل البيوكيميائية العاجلة (<span class="en-term">Urea, Creatinine, K+, Na+</span>):</strong> لتقييم وجود <span class="en-term">Post-renal AKI</span> ووضع خط أساس (<span class="en-term">Baseline</span>) لمتابعة التحسن.<br>
-                  • <strong>سونار البطن والحوض والمسالك (<span class="en-term">Pelvi-Abdominal &amp; Renal US</span>):</strong> يُجرى بعد التفريغ لرصد <strong>تمدد حويضات الكلى الثنائي (<span class="en-term">Bilateral Hydronephrosis</span>)</strong>، قياس حجم البروستاتا، ورصد سمك جدار المثانة (<span class="en-term">Bladder wall thickening / Trabeculations</span>) الذي يكشف الاحتباس المزمن.
-                </p>
+                  • <strong>التحاليل البيوكيميائية العاجلة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Urea, Creatinine, K+, Na+</span>)</bdi>:</strong> لتقييم وجود <span class="en-term">Post-renal AKI</span> ووضع خط أساس <bdi dir="ltr" class="paren-unit">(<span class="en-term">Baseline</span>)</bdi> لمتابعة التحسن.<br>
+                  • <strong>سونار البطن والحوض والمسالك <bdi dir="ltr" class="paren-unit">(<span class="en-term">Pelvi-Abdominal &amp; Renal US</span>)</bdi>:</strong> يُجرى بعد التفريغ لرصد <strong>تمدد حويضات الكلى الثنائي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Bilateral Hydronephrosis</span>)</bdi></strong>. قياس حجم البروستاتا، ورصد سمك جدار المثانة <bdi dir="ltr">(&#8288;<span class="en-term">Bladder wall thickening / Trabeculations</span>&#8288;)</bdi> الذي يكشف الاحتباس المزمن. </p>
               </div>
               <div class="calc-card" style="border-top:4px solid var(--danger);">
-                <div class="calc-title" style="color:var(--danger);">💧 2. بروتوكول مراقبة إدرار ما بعد الانسداد (<span class="en-term">Post-Obstructive Diuresis</span>)</div>
+                <div class="calc-title" style="color:var(--danger);">💧 2. بروتوكول مراقبة إدرار ما بعد الانسداد <bdi dir="ltr" class="paren-unit">(<span class="en-term">Post-Obstructive Diuresis</span>)</bdi></div>
                 <p style="font-size:0.85rem;">
                   • <strong>التعريف الرقمي الحاسم:</strong> إذا تجاوز خارج البول بعد تركيب القسطرة <strong><span class="math-pill">&gt; 200–300 mL/hour</span></strong>، فالمريض دخل في إدرار ما بعد الانسداد الذي يفقده لترات من الماء والصوديوم والبوتاسيوم!<br>
-                  • <strong>المراقبة والتعويض:</strong> قس العلامات الحيوية كل ساعة لأول 4–6 ساعات؛ وإذا خرجت كمية بول أولية كبيرة (<span class="math-pill">&gt; 1.5 Liter</span>)، عوض السوائل وريدياً بحذر شديد خاصة في المسنين ومرضى القلب لمنع الـ <span class="en-term">Cardiovascular Collapse</span>.
-                </p>
+                  • <strong>المراقبة والتعويض:</strong> قس العلامات الحيوية كل ساعة لأول 4–6 ساعات. وإذا خرجت كمية بول أولية كبيرة (<span class="math-pill">&gt; 1.5 Liter</span>)، عوض السوائل وريدياً بحذر شديد خاصة في المسنين ومرضى القلب لمنع الـ <span class="en-term">Cardiovascular Collapse</span>. </p>
               </div>
             </div>
           </div>
@@ -1745,7 +1755,7 @@
               </label>
               <span class="micro-badge">Micro-section 5</span>
               <span class="sub-badge">Urethral Catheterization Protocol</span>
-              <span class="acc-title">بروتوكول تركيب القسطرة البولية: اختيار المقاس (<span class="en-term">Foley Sizing &amp; Coudé Tip</span>) وقاعدة التفريغ التدريجي (<span class="en-term">Gradual Decompression Rule</span>)</span>
+              <span class="acc-title">بروتوكول تركيب القسطرة البولية: اختيار المقاس <bdi dir="ltr" class="paren-unit">(<span class="en-term">Foley Sizing &amp; Coudé Tip</span>)</bdi> وقاعدة التفريغ التدريجي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Gradual Decompression Rule</span>)</bdi></span>
             </div>
             <span class="acc-chevron">▼</span>
           </div>
@@ -1755,41 +1765,40 @@
                 <thead>
                   <tr>
                     <th>الحالة الإكلينيكية للمريض</th>
-                    <th>المقاس والنوع المعتمد (<span class="en-term">French Gauge - Fr</span>)</th>
+                    <th>المقاس والنوع المعتمد <bdi dir="ltr" class="paren-unit">(<span class="en-term">French Gauge - Fr</span>)</bdi></th>
                     <th>التعليل الفني والمهاري</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <td><strong>1. البالغ القياسي (<span class="en-term">Standard Adult AUR</span>)</strong></td>
-                    <td><span class="math-pill">14–16 Fr Standard Foley Catheter</span></td>
-                    <td>المقاس المثالي لتأمين التصريف دون إحداث إصابة بمخاطية الإحليل.</td>
+                    <td data-label="الحالة الإكلينيكية للمريض"><strong>1. البالغ القياسي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Standard Adult AUR</span>)</bdi></strong></td>
+                    <td data-label="المقاس والنوع المعتمد ( French Gauge - Fr )"><span class="math-pill">14–16 Fr Standard Foley Catheter</span></td>
+                    <td data-label="التعليل الفني والمهاري">المقاس المثالي لتأمين التصريف دون إحداث إصابة بمخاطية الإحليل.</td>
                   </tr>
                   <tr>
-                    <td><strong>2. اشتباه ضيق مجرى البول أو المسن الهزيل (<span class="en-term">Stricture / Elderly</span>)</strong></td>
-                    <td><span class="math-pill">12–14 Fr Small Foley Catheter</span></td>
-                    <td>تقليل الاحتكاك والرضح (<span class="en-term">Trauma</span>) على جدار الإحليل الضيق.</td>
+                    <td data-label="الحالة الإكلينيكية للمريض"><strong>2. اشتباه ضيق مجرى البول أو المسن الهزيل <bdi dir="ltr" class="paren-unit">(<span class="en-term">Stricture / Elderly</span>)</bdi></strong></td>
+                    <td data-label="المقاس والنوع المعتمد ( French Gauge - Fr )"><span class="math-pill">12–14 Fr Small Foley Catheter</span></td>
+                    <td data-label="التعليل الفني والمهاري">تقليل الاحتكاك والرضح <bdi dir="ltr" class="paren-unit">(<span class="en-term">Trauma</span>)</bdi> على جدار الإحليل الضيق.</td>
                   </tr>
                   <tr>
-                    <td><strong>3. تضخم البروستاتا مع مقاومة عند الإحليل الغشائي (<span class="en-term">BPH Median Lobe</span>)</strong></td>
-                    <td><span class="math-pill">14–16 Fr Coudé-Tip Catheter</span> (ذات الطرف الملتوي)</td>
-                    <td>طرفها المنحني للأعلى يتخطى الفص الأوسط المتضخم للبروستاتا بسلاسة دون إحداث <span class="en-term">False passage</span>.</td>
+                    <td data-label="الحالة الإكلينيكية للمريض"><strong>3. تضخم البروستاتا مع مقاومة عند الإحليل الغشائي <bdi dir="ltr" class="paren-unit">(<span class="en-term">BPH Median Lobe</span>)</bdi></strong></td>
+                    <td data-label="المقاس والنوع المعتمد ( French Gauge - Fr )"><span class="math-pill">14–16 Fr Coudé-Tip Catheter</span> (ذات الطرف الملتوي)</td>
+                    <td data-label="التعليل الفني والمهاري">طرفها المنحني للأعلى يتخطى الفص الأوسط المتضخم للبروستاتا بسلاسة دون إحداث <span class="en-term">False passage</span>.</td>
                   </tr>
                   <tr>
-                    <td><strong>4. نزيف مثاني مع جلطات دموية (<span class="en-term">Gross Hematuria with Clots</span>)</strong></td>
-                    <td><span class="math-pill">18–20 Fr (3-Way Foley Catheter)</span></td>
-                    <td>تمنع انسداد القسطرة بالجلطات وتسمح بالغسيل المثاني المستمر (بشرط التأكد من عدم وجود ضيق بالإحليل!).</td>
+                    <td data-label="الحالة الإكلينيكية للمريض"><strong>4. نزيف مثاني مع جلطات دموية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Gross Hematuria with Clots</span>)</bdi></strong></td>
+                    <td data-label="المقاس والنوع المعتمد ( French Gauge - Fr )"><span class="math-pill">18–20 Fr (3-Way Foley Catheter)</span></td>
+                    <td data-label="التعليل الفني والمهاري">تمنع انسداد القسطرة بالجلطات وتسمح بالغسيل المثاني المستمر (بشرط التأكد من عدم وجود ضيق بالإحليل!).</td>
                   </tr>
                 </tbody>
               </table>
             </div>
 
             <div class="callout callout-danger">
-              <div class="callout-title">🛑 البروتوكول السريري للتفريغ التدريجي (<span class="en-term">Gradual Decompression Rule to Prevent Hematuria ex-vacuo</span>)</div>
+              <div class="callout-title">🛑 البروتوكول السريري للتفريغ التدريجي <bdi dir="ltr">(&#8288;<span class="en-term">Gradual Decompression Rule to Prevent Hematuria ex-vacuo</span>&#8288;)</bdi></div>
               <p style="font-size:0.86rem;">
-                • في الاحتباس المزمن والمثانة المتمددة بشدة، يؤدي التفريغ الكامل دفعة واحدة إلى سقوط مفاجئ في ضغط المثانة فتتمدد وتنفجر الأوعية الدموية في جدارها مسببة <strong>نزيفاً حاداً (<span class="en-term">Decompression Hematuria / Hematuria ex-vacuo</span>) وهبوطاً حاداً بالضغط (<span class="en-term">Syncope/Shock</span>)!</strong><br>
-                • <strong>الخطوات الصحيحة:</strong> 1) حقن <span class="trade-pill">Lidocaine Gel 2%</span> والانتظار 2–3 دقائق وعدم استخدام القوة أبداً، 2) تفريغ <span class="math-pill">500–1000 mL</span> فقط في المرحلة الأولى، 3) إغلاق القسطرة (<span class="en-term">Clamping</span>) لمدة <span class="math-pill">15–30 دقيقة</span>، 4) استكمال التفريغ تدريجياً على مراحل.
-              </p>
+                • في الاحتباس المزمن والمثانة المتمددة بشدة، يؤدي التفريغ الكامل دفعة واحدة إلى سقوط مفاجئ في ضغط المثانة فتتمدد وتنفجر الأوعية الدموية في جدارها مسببة <strong>نزيفاً حاداً <bdi dir="ltr">(&#8288;<span class="en-term">Decompression Hematuria / Hematuria ex-vacuo</span>&#8288;)</bdi> وهبوطاً حاداً بالضغط <bdi dir="ltr" class="paren-unit">(<span class="en-term">Syncope/Shock</span>)</bdi>!</strong><br>
+                • <strong>الخطوات الصحيحة:</strong> 1) حقن <span class="trade-pill">Lidocaine Gel 2%</span> والانتظار 2–3 دقائق وعدم استخدام القوة أبداً. 2) تفريغ <span class="math-pill">500–1000 mL</span> فقط في المرحلة الأولى، 3) إغلاق القسطرة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Clamping</span>)</bdi> لمدة <span class="math-pill">15–30 دقيقة</span>، 4) استكمال التفريغ تدريجياً على مراحل. </p>
             </div>
           </div>
         </article>
@@ -1804,7 +1813,7 @@
               </label>
               <span class="micro-badge">Micro-section 6</span>
               <span class="sub-badge">Adult Prescribing &amp; TWOC Preparation</span>
-              <span class="acc-title">التحضير الدوائي لنزع القسطرة (<span class="en-term">Trial Without Catheter - TWOC</span>)، علاج الاحتقان الحاد بالـ <span class="generic-pill">Alpha-Blockers</span>، ونفي سرطان البروستاتا</span>
+              <span class="acc-title">التحضير الدوائي لنزع القسطرة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Trial Without Catheter - TWOC</span>)</bdi>، علاج الاحتقان الحاد بالـ <span class="generic-pill">Alpha-Blockers</span>، ونفي سرطان البروستاتا</span>
             </div>
             <span class="acc-chevron">▼</span>
           </div>
@@ -1813,21 +1822,19 @@
               <div class="calc-card" style="border-top:4px solid var(--success);">
                 <div class="calc-title" style="color:var(--success);">💊 1. مثلث التحضير الدوائي لـ TWOC في الصيدلية المصرية</div>
                 <p style="font-size:0.85rem;">
-                  • <strong>1) حاصرات ألفا الانتقائية (<span class="en-term">Uro-selective Alpha-1 Blockers</span>):</strong><br>
-                  &nbsp;&nbsp;— <span class="trade-pill">Omnic OCAS 0.4mg</span> (<span class="generic-pill">Tamsulosin</span>) أو <span class="trade-pill">Xatral XL 10mg</span> (<span class="generic-pill">Alfuzosin</span>) قرص واحد يومياً بعد العشاء (تقلل نبرة العضلات الملساء في عنق المثانة والبروستاتا؛ حذّر المريض من <span class="en-term">Postural hypotension</span> عند الاستيقاظ).<br>
-                  • <strong>2) مضاد التورم والاحتقان (<span class="en-term">Anti-edema NSAID</span> — بشرط سلامة الكرياتينين وغياب القرحة):</strong><br>
+                  • <strong>1) حاصرات ألفا الانتقائية <bdi dir="ltr">(&#8288;<span class="en-term">Uro-selective Alpha-1 Blockers</span>&#8288;)</bdi>:</strong><br>
+                  &nbsp;&nbsp;— <span class="trade-pill">Omnic OCAS 0.4mg</span> (<span class="generic-pill">Tamsulosin</span>) أو <span class="trade-pill">Xatral XL 10mg</span> (<span class="generic-pill">Alfuzosin</span>) قرص واحد يومياً بعد العشاء (تقلل نبرة العضلات الملساء في عنق المثانة والبروستاتا. حذّر المريض من <span class="en-term">Postural hypotension</span> عند الاستيقاظ).<br>
+                  • <strong>2) مضاد التورم والاحتقان <bdi dir="ltr">(&#8288;<span class="en-term">Anti-edema NSAID</span> — بشرط سلامة الكرياتينين وغياب القرحة):</strong><br>
                   &nbsp;&nbsp;— <span class="trade-pill">Catafast 50mg Sachet</span> أو <span class="trade-pill">Voltaren 50mg Tab</span> مرتين يومياً بعد الأكل لمدة <strong>3–5 أيام فقط</strong>.<br>
                   • <strong>3) المضاد الحيوي (عند وجود صديد أو التهاب بروستاتا/حمى):</strong><br>
-                  &nbsp;&nbsp;— <span class="trade-pill">Ciprofar 500mg</span> أو <span class="trade-pill">Ciprobay 500mg</span> قرص كل 12 ساعة لمدة 7–10 أيام.
-                </p>
+                  &nbsp;&nbsp;— <span class="trade-pill">Ciprofar 500mg</span> أو <span class="trade-pill">Ciprobay 500mg</span> قرص كل 12 ساعة لمدة 7–10 أيام. </p>
               </div>
               <div class="calc-card" style="border-top:4px solid var(--danger);">
-                <div class="calc-title" style="color:var(--danger);">🎗️ 2. قاعدة المشرف الذهبية: استبعاد سرطان البروستاتا (<span class="en-term">Prostate Cancer Check</span>)</div>
+                <div class="calc-title" style="color:var(--danger);">🎗️ 2. قاعدة المشرف الذهبية: استبعاد سرطان البروستاتا (<span class="en-term">Prostate Cancer Check</span>&#8288;)</bdi></div>
                 <p style="font-size:0.85rem;">
                   • قد يكون الاحتباس البولي الحاد هو العرض الأول لسرطان البروستاتا المتقدم موضعياً!<br>
-                  • لا تكتفِ بكتابة <span class="trade-pill">Omnic</span>؛ افحص البروستاتا بالإصبع شرجياً (<span class="en-term">Digital Rectal Exam - DRE</span>) واطلب <span class="en-term">PSA</span>.<br>
-                  • إذا وجدت البروستاتا <strong>صلبة متحجرة ذات عقد غير منتظمة (<span class="en-term">Hard Nodular Craggy Prostate</span>)</strong> أو كان الـ <span class="en-term">PSA</span> مرتفعاً، حوّل المريض فوراً لأخذ <strong>خزعة من البروستاتا (<span class="en-term">Prostate Biopsy</span>)</strong>!
-                </p>
+                  • لا تكتفِ بكتابة <span class="trade-pill">Omnic</span>. افحص البروستاتا بالإصبع شرجياً <bdi dir="ltr" class="paren-unit">(<span class="en-term">Digital Rectal Exam - DRE</span>)</bdi> واطلب <span class="en-term">PSA</span>.<br>
+                  • إذا وجدت البروستاتا <strong>صلبة متحجرة ذات عقد غير منتظمة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hard Nodular Craggy Prostate</span>)</bdi></strong> أو كان الـ <span class="en-term">PSA</span> مرتفعاً، حوّل المريض فوراً لأخذ <strong>خزعة من البروستاتا <bdi dir="ltr" class="paren-unit">(<span class="en-term">Prostate Biopsy</span>)</bdi></strong>! </p>
               </div>
             </div>
           </div>
@@ -1843,26 +1850,24 @@
               </label>
               <span class="micro-badge">Micro-section 7</span>
               <span class="sub-badge">Pediatric Layer: PUV &amp; Suprapubic Aspiration</span>
-              <span class="acc-title">احتباس البول في الأطفال (<span class="en-term">Pediatric AUR</span>): صمامات الإحليل الخلفية (<span class="en-term">PUV</span>)، مقاسات <span class="math-pill">6–8 Fr</span>، وتقنية البزل فوق العانة (<span class="en-term">SPA</span>)</span>
+              <span class="acc-title">احتباس البول في الأطفال <bdi dir="ltr" class="paren-unit">(<span class="en-term">Pediatric AUR</span>)</bdi>: صمامات الإحليل الخلفية <bdi dir="ltr" class="paren-unit">(<span class="en-term">PUV</span>)</bdi>، مقاسات <span class="math-pill">6–8 Fr</span>، وتقنية البزل فوق العانة <bdi dir="ltr" class="paren-unit">(<span class="en-term">SPA</span>)</bdi></span>
             </div>
             <span class="acc-chevron">▼</span>
           </div>
           <div class="accordion-body">
             <div class="grid-2" style="margin-bottom:0.85rem;">
               <div class="calc-card" style="border-top:4px solid var(--purple);">
-                <div class="calc-title" style="color:var(--purple);">👶 1. صمامات الإحليل الخلفية (<span class="en-term">Posterior Urethral Valves - PUV</span>)</div>
+                <div class="calc-title" style="color:var(--purple);">👶 1. صمامات الإحليل الخلفية <bdi dir="ltr">(&#8288;<span class="en-term">Posterior Urethral Valves - PUV</span>&#8288;)</bdi></div>
                 <p style="font-size:0.85rem;">
-                  • في الرضع والأطفال الذكور الذين يعانون من احتباس بولي، ضعف تيار البول (<span class="en-term">Weak stream</span>)، أو عدوى مسالك متكررة مع مثانة متمددة محسوسة وتضخم بالكليتين (<span class="en-term">Bilateral flank masses / Hydronephrosis</span>)، فإن <strong>الـ <span class="en-term">PUV</span> هو التشخيص الأخطر الذي لا يُسمح بتفويته!</strong><br>
-                  • إهماله يؤدي لتدمير دائم لوظائف الكلى (<span class="en-term">End-stage CKD</span>).
-                </p>
+                  • في الرضع والأطفال الذكور الذين يعانون من احتباس بولي، ضعف تيار البول <bdi dir="ltr" class="paren-unit">(<span class="en-term">Weak stream</span>)</bdi>، أو عدوى مسالك متكررة مع مثانة متمددة محسوسة وتضخم بالكليتين <bdi dir="ltr">(&#8288;<span class="en-term">Bilateral flank masses / Hydronephrosis</span>&#8288;)</bdi>. فإن <strong>الـ <span class="en-term">PUV</span> هو التشخيص الأخطر الذي لا يُسمح بتفويته!</strong><br>
+                  • إهماله يؤدي لتدمير دائم لوظائف الكلى <bdi dir="ltr" class="paren-unit">(<span class="en-term">End-stage CKD</span>)</bdi>. </p>
               </div>
               <div class="calc-card" style="border-top:4px solid var(--danger);">
-                <div class="calc-title" style="color:var(--danger);">💉 2. مقاس القسطرة وتقنية البزل فوق العانة (<span class="en-term">Suprapubic Aspiration - SPA</span>)</div>
+                <div class="calc-title" style="color:var(--danger);">💉 2. مقاس القسطرة وتقنية البزل فوق العانة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Suprapubic Aspiration - SPA</span>)</bdi></div>
                 <p style="font-size:0.85rem;">
                   • <strong>القسطرة الإحليلية للطفل:</strong> استخدم مقاساً صغيراً جداً <span class="math-pill">6–8 Fr</span> بدون أي عنف.<br>
-                  • <strong>البزل فوق العانة بالطوارئ (<span class="en-term">SPA</span> — عند تعذر القسطرة أو إصابة الإحليل):</strong> إدخال إبرة <span class="en-term">Spinal needle</span> في خط المنتصف <strong>على بعد <span class="math-pill">2–3 cm</span> فوق الارتفاق العاني بزاوية <span class="math-pill">45 درجة</span></strong> مع السحب المستمر للسرنجة حتى خروج البول، كإجراء مؤقت منقذ للكلى قبل التحويل الفوري لجراحة الأطفال.<br>
-                  • <strong>الدواء الآمن للطفل:</strong> لا تستخدم <span class="generic-pill">Alpha-blockers</span> كروتين، و<strong>يُحظر الـ <span class="trade-pill">Cipro</span> قطعياً</strong>؛ استخدم <span class="trade-pill">Cefotax 1g</span> (<span class="math-pill">50–100 mg/kg/day</span>) أو <span class="trade-pill">Triaxone 1g</span> (<span class="math-pill">50 mg/kg/day OD</span>).
-                </p>
+                  • <strong>البزل فوق العانة بالطوارئ <bdi dir="ltr">(&#8288;<span class="en-term">SPA</span> — عند تعذر القسطرة أو إصابة الإحليل):</strong> إدخال إبرة <span class="en-term">Spinal needle</span> في خط المنتصف <strong>على بعد <span class="math-pill">2–3 cm</span> فوق الارتفاق العاني بزاوية <span class="math-pill">45 درجة</span></strong> مع السحب المستمر للسرنجة حتى خروج البول، كإجراء مؤقت منقذ للكلى قبل التحويل الفوري لجراحة الأطفال.<br>
+                  • <strong>الدواء الآمن للطفل:</strong> لا تستخدم <span class="generic-pill">Alpha-blockers</span> كروتين، و<strong>يُحظر الـ <span class="trade-pill">Cipro</span> قطعياً</strong>. استخدم <span class="trade-pill">Cefotax 1g</span> (<span class="math-pill">50–100 mg/kg/day</span>&#8288;)</bdi> أو <span class="trade-pill">Triaxone 1g</span> (<span class="math-pill">50 mg/kg/day OD</span>). </p>
               </div>
             </div>
           </div>
@@ -1878,20 +1883,19 @@
               </label>
               <span class="micro-badge">Micro-section 8</span>
               <span class="sub-badge">Pregnancy &amp; Lactation Layer</span>
-              <span class="acc-title">احتباس البول في الحامل (<span class="en-term">AUR in Pregnancy</span>): الرحم المرتجع المنحبس (<span class="en-term">Retroverted Gravid Uterus</span>) وردّه في وضعية الركبة والصدر</span>
+              <span class="acc-title">احتباس البول في الحامل <bdi dir="ltr" class="paren-unit">(<span class="en-term">AUR in Pregnancy</span>)</bdi>: الرحم المرتجع المنحبس <bdi dir="ltr" class="paren-unit">(<span class="en-term">Retroverted Gravid Uterus</span>)</bdi> وردّه في وضعية الركبة والصدر</span>
             </div>
             <span class="acc-chevron">▼</span>
           </div>
           <div class="accordion-body">
             <div class="callout callout-purple" style="margin-top:0;">
-              <div class="callout-title">🤰 الآلية التشريحية وإدارة الرحم الحامل المرتجع (<span class="en-term">Incarcerated Retroverted Gravid Uterus — Weeks 12 to 16</span>)</div>
+              <div class="callout-title">🤰 الآلية التشريحية وإدارة الرحم الحامل المرتجع <bdi dir="ltr">(&#8288;<span class="en-term">Incarcerated Retroverted Gravid Uterus — Weeks 12 to 16</span>&#8288;)</bdi></div>
               <p style="font-size:0.86rem;">
-                • <strong>الآلية التشريحية:</strong> بين الأسبوع 12 و16 من الحمل، قد يعلق الرحم المرتجع للخلف تحت بروز العجز (<span class="en-term">Sacral promontory</span>) بدلاً من الصعود للبطن، فيندفع عنق الرحم للأمام ويضغط مباشرة على الإحليل وعنق المثانة ضد الارتفاق العاني (<span class="en-term">Symphysis pubis</span>).<br>
+                • <strong>الآلية التشريحية:</strong> بين الأسبوع 12 و16 من الحمل، قد يعلق الرحم المرتجع للخلف تحت بروز العجز <bdi dir="ltr" class="paren-unit">(<span class="en-term">Sacral promontory</span>)</bdi> بدلاً من الصعود للبطن، فيندفع عنق الرحم للأمام ويضغط مباشرة على الإحليل وعنق المثانة ضد الارتفاق العاني <bdi dir="ltr" class="paren-unit">(<span class="en-term">Symphysis pubis</span>)</bdi>.<br>
                 • <strong>الإدارة السريرية على السرير:</strong><br>
                 &nbsp;&nbsp;1) <strong>تفريغ المثانة ببطء وتدرج:</strong> تركيب قسطرة معقمة مقاس <span class="math-pill">12–14 Fr</span> لتجنب <span class="en-term">Decompression hematuria</span>.<br>
-                &nbsp;&nbsp;2) <strong>رد الرحم يدوياً (<span class="en-term">Manual Repositioning</span>):</strong> بواسطة أخصائي النساء مع وضع المريضة في <strong>وضعية الركبة والصدر (<span class="en-term">Knee-Chest Position</span>)</strong>.<br>
-                &nbsp;&nbsp;3) <strong>الأمان الدوائي:</strong> تجنب الـ <span class="generic-pill">Alpha-blockers</span> (<span class="en-term">Category C</span>)؛ وإذا وجدت عدوى بولية مصاحبة استخدم <span class="trade-pill">Cephoral / Augmentin</span> أو <span class="trade-pill">Uvamin Retard</span> (مع تجنب اليوفامين والسلفا في أواخر الحمل وحظر الكينولونات والتتراسايكلين).
-              </p>
+                &nbsp;&nbsp;2) <strong>رد الرحم يدوياً <bdi dir="ltr" class="paren-unit">(<span class="en-term">Manual Repositioning</span>)</bdi>:</strong> بواسطة أخصائي النساء مع وضع المريضة في <strong>وضعية الركبة والصدر <bdi dir="ltr" class="paren-unit">(<span class="en-term">Knee-Chest Position</span>)</bdi></strong>.<br>
+                &nbsp;&nbsp;3) <strong>الأمان الدوائي:</strong> تجنب الـ <span class="generic-pill">Alpha-blockers</span> <bdi dir="ltr" class="paren-unit">(<span class="en-term">Category C</span>)</bdi>. وإذا وجدت عدوى بولية مصاحبة استخدم <span class="trade-pill">Cephoral / Augmentin</span> أو <span class="trade-pill">Uvamin Retard</span> (مع تجنب اليوفامين والسلفا في أواخر الحمل وحظر الكينولونات والتتراسايكلين). </p>
             </div>
           </div>
         </article>
@@ -1906,18 +1910,17 @@
               </label>
               <span class="micro-badge">Micro-section 9</span>
               <span class="sub-badge">Discharge Checklist &amp; Catheter Care</span>
-              <span class="acc-title">إرشادات الخروج والعناية المنزلية بالقسطرة (<span class="en-term">Catheter Care, Bag Positioning &amp; CAUTI Prevention</span>)</span>
+              <span class="acc-title">إرشادات الخروج والعناية المنزلية بالقسطرة <bdi dir="ltr">(&#8288;<span class="en-term">Catheter Care, Bag Positioning &amp; CAUTI Prevention</span>&#8288;)</bdi></span>
             </div>
             <span class="acc-chevron">▼</span>
           </div>
           <div class="accordion-body">
             <div class="callout callout-success" style="margin-top:0;">
-              <div class="callout-title">🏠 قائمة فحص خروج المريض بالقسطرة المنزلية (<span class="en-term">Outpatient Catheter Care Checklist</span>)</div>
+              <div class="callout-title">🏠 قائمة فحص خروج المريض بالقسطرة المنزلية <bdi dir="ltr">(&#8288;<span class="en-term">Outpatient Catheter Care Checklist</span>&#8288;)</bdi></div>
               <p style="font-size:0.86rem;">
-                1) <strong>مستوى كيس جمع البول (<span class="en-term">Gravity Drainage Rule</span>):</strong> إبقاء كيس البول دائماً <strong>أقل من مستوى المثانة والورك</strong> لمنع ارتجاع البول الملوث للمثانة، مع عدم ملامسة الكيس للأرض.<br>
-                2) <strong>قياس وتدوين خارج البول اليومي (<span class="en-term">Measuring Bag Output</span>):</strong> تدريب المريض/الأهل على تفريغ الكيس بانتظام وحساب الكمية بالساعة واليوم.<br>
-                3) <strong>النظافة الشخصية ومنع الـ <span class="en-term">CAUTI</span>:</strong> غسل فتحة مجرى البول والجزء الخارجي من القسطرة يومياً بالماء الدافئ والصابون، وتثبيت أنبوب القسطرة على الفخذ لمنع شد البالون على عنق المثانة.
-              </p>
+                1) <strong>مستوى كيس جمع البول <bdi dir="ltr" class="paren-unit">(<span class="en-term">Gravity Drainage Rule</span>)</bdi>:</strong> إبقاء كيس البول دائماً <strong>أقل من مستوى المثانة والورك</strong> لمنع ارتجاع البول الملوث للمثانة. مع عدم ملامسة الكيس للأرض.<br>
+                2) <strong>قياس وتدوين خارج البول اليومي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Measuring Bag Output</span>)</bdi>:</strong> تدريب المريض/الأهل على تفريغ الكيس بانتظام وحساب الكمية بالساعة واليوم.<br>
+                3) <strong>النظافة الشخصية ومنع الـ <span class="en-term">CAUTI</span>:</strong> غسل فتحة مجرى البول والجزء الخارجي من القسطرة يومياً بالماء الدافئ والصابون. وتثبيت أنبوب القسطرة على الفخذ لمنع شد البالون على عنق المثانة. </p>
             </div>
           </div>
         </article>
@@ -1932,7 +1935,7 @@
               </label>
               <span class="micro-badge">Micro-section 10</span>
               <span class="sub-badge">Outpatient Warning System &amp; Teach-Back</span>
-              <span class="acc-title">علامات الخطر الأربعة للعودة الفورية للطوارئ (<span class="en-term">Sudden Blockage, Hematuria ex-vacuo, Fever &amp; Bypassing</span>) وطريقة <span class="en-term">Teach-Back</span></span>
+              <span class="acc-title">علامات الخطر الأربعة للعودة الفورية للطوارئ <bdi dir="ltr">(&#8288;<span class="en-term">Sudden Blockage, Hematuria ex-vacuo, Fever &amp; Bypassing</span>&#8288;)</bdi> وطريقة <span class="en-term">Teach-Back</span></span>
             </div>
             <span class="acc-chevron">▼</span>
           </div>
@@ -1941,14 +1944,13 @@
               <div class="calc-card" style="border-top:4px solid var(--danger);">
                 <div class="calc-title" style="color:var(--danger);">🚨 العلامات الـ 4 الحرجة للعودة الفورية للمستشفى</div>
                 <p style="font-size:0.85rem;">
-                  1) <strong>انسداد القسطرة المفاجئ (<span class="en-term">Sudden Catheter Blockage</span>):</strong> توقف نزول البول بالكيس لأكثر من ساعتين مع ألم أو امتلاء فوق العانة.<br>
-                  2) <strong>البول الدموي الصريح (<span class="en-term">Hematuria ex-vacuo / Blood Clots</span>):</strong> تحول البول للون الأحمر القاني أو وجود جلطات تسد الأنبوب.<br>
-                  3) <strong>الحمى والرعشة الجديدة (<span class="math-pill">Fever &gt; 38°C &amp; Rigors</span>):</strong> أخطر علامة لانتقال البكتيريا للدم (<span class="en-term">CAUTI Urosepsis</span>).<br>
-                  4) <strong>تسرب البول حول القسطرة (<span class="en-term">Bypassing</span>):</strong> يشير لتشنج المثانة (<span class="en-term">Bladder spasms</span>) أو انسداد القسطرة (إذا كانت سالكة وبدون عدوى، يعالج التشنج بـ <span class="trade-pill">Visceralgine / Spasmofree</span>).
-                </p>
+                  1) <strong>انسداد القسطرة المفاجئ <bdi dir="ltr" class="paren-unit">(<span class="en-term">Sudden Catheter Blockage</span>)</bdi>:</strong> توقف نزول البول بالكيس لأكثر من ساعتين مع ألم أو امتلاء فوق العانة.<br>
+                  2) <strong>البول الدموي الصريح <bdi dir="ltr">(&#8288;<span class="en-term">Hematuria ex-vacuo / Blood Clots</span>&#8288;)</bdi>:</strong> تحول البول للون الأحمر القاني أو وجود جلطات تسد الأنبوب.<br>
+                  3) <strong>الحمى والرعشة الجديدة (<span class="math-pill">Fever &gt; 38°C &amp; Rigors</span>):</strong> أخطر علامة لانتقال البكتيريا للدم <bdi dir="ltr" class="paren-unit">(<span class="en-term">CAUTI Urosepsis</span>)</bdi>.<br>
+                  4) <strong>تسرب البول حول القسطرة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Bypassing</span>)</bdi>:</strong> يشير لتشنج المثانة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Bladder spasms</span>)</bdi> أو انسداد القسطرة (إذا كانت سالكة وبدون عدوى. يعالج التشنج بـ <span class="trade-pill">Visceralgine / Spasmofree</span>). </p>
               </div>
               <div class="calc-card" style="border-top:4px solid var(--primary);">
-                <div class="calc-title">🗣️ مهارة المشرف: طريقة التلقين العكسي (<span class="en-term">The Teach-Back Method</span>)</div>
+                <div class="calc-title">🗣️ مهارة المشرف: طريقة التلقين العكسي <bdi dir="ltr" class="paren-unit">(<span class="en-term">The Teach-Back Method</span>)</bdi></div>
                 <p style="font-size:0.85rem;">
                   • لا تكتفِ بتسليم ورقة مطبوعة؛ اطلب من المريض أو مرافقه أن يعيد على مسامعك بلغته البسيطة ماذا سيفعل إذا توقفت القسطرة عن إخراج البول لمدة ساعتين أو إذا شعر برعشة وسخونة.<br>
                   • هذه المهارة تخفض معدل عودة المريض بمضاعفات قاتلة بنسبة تتجاوز 60%!
@@ -1968,7 +1970,7 @@
               </label>
               <span class="micro-badge">Micro-section 11</span>
               <span class="sub-badge">Supervisor Pearls &amp; Intern Mistakes</span>
-              <span class="acc-title">لآلئ المشرف والفخاخ الثلاثة القاتلة: التفريغ السريع (<span class="en-term">Rapid Decompression</span>)، المسار الخاطئ (<span class="en-term">False Passage</span>)، والمثانة العصبية</span>
+              <span class="acc-title">لآلئ المشرف والفخاخ الثلاثة القاتلة: التفريغ السريع <bdi dir="ltr" class="paren-unit">(<span class="en-term">Rapid Decompression</span>)</bdi>، المسار الخاطئ <bdi dir="ltr" class="paren-unit">(<span class="en-term">False Passage</span>)</bdi>، والمثانة العصبية</span>
             </div>
             <span class="acc-chevron">▼</span>
           </div>
@@ -1976,10 +1978,10 @@
             <div class="grid-3">
               <div class="callout callout-danger" style="margin:0;">
                 <div class="callout-title">🩸 1. فخ التفريغ السريع</div>
-                <p style="font-size:0.84rem;">فتح القسطرة بالكامل في مثانة متمددة مزمنة يخلق ضغطاً سلبياً يفجر أوعية جدار المثانة (<span class="en-term">Hematuria ex-vacuo</span>) ويسبب هبوطاً حاداً بالضغط (<span class="en-term">Syncope/Shock</span>). فرّغ 500 مل ثم اغلق 10–15 دقيقة بالتدريج!</p>
+                <p style="font-size:0.84rem;">فتح القسطرة بالكامل في مثانة متمددة مزمنة يخلق ضغطاً سلبياً يفجر أوعية جدار المثانة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hematuria ex-vacuo</span>)</bdi> ويسبب هبوطاً حاداً بالضغط <bdi dir="ltr" class="paren-unit">(<span class="en-term">Syncope/Shock</span>)</bdi>. فرّغ 500 مل ثم اغلق 10–15 دقيقة بالتدريج!</p>
               </div>
               <div class="callout callout-warning" style="margin:0;">
-                <div class="callout-title">🛑 2. فخ المسار الخاطئ (<span class="en-term">False Passage</span>)</div>
+                <div class="callout-title">🛑 2. فخ المسار الخاطئ <bdi dir="ltr" class="paren-unit">(<span class="en-term">False Passage</span>)</bdi></div>
                 <p style="font-size:0.84rem;">الإصرار على دفع القسطرة بالقوة عند مواجهة مقاومة يثقب جدار الإحليل ويصنع <span class="en-term">False passage</span> ونزيفاً وضيقاً مستديماً! توقف فوراً، جرب <span class="en-term">Coudé-tip</span> أو استدعِ المسالك.</p>
               </div>
               <div class="callout callout-purple" style="margin:0;">
@@ -2000,19 +2002,18 @@
               </label>
               <span class="micro-badge">Micro-section 12</span>
               <span class="sub-badge">Medico-Legal Documentation &amp; Z-Line</span>
-              <span class="acc-title">التوثيق الطبي القانوني الصارم (<span class="en-term">Defensive Charting</span>): توثيق حجم البول المفرغ، مقاس القسطرة، غياب الرضح، والوعي الجنائي</span>
+              <span class="acc-title">التوثيق الطبي القانوني الصارم <bdi dir="ltr" class="paren-unit">(<span class="en-term">Defensive Charting</span>)</bdi>: توثيق حجم البول المفرغ، مقاس القسطرة، غياب الرضح، والوعي الجنائي</span>
             </div>
             <span class="acc-chevron">▼</span>
           </div>
           <div class="accordion-body">
             <div class="callout callout-purple" style="margin-top:0;">
-              <div class="callout-title">⚖️ الأركان الأربعة الإلزامية في محضر تركيب القسطرة بتذكرة الطوارئ (<span class="en-term">Mandatory Catheterization Log</span>)</div>
+              <div class="callout-title">⚖️ الأركان الأربعة الإلزامية في محضر تركيب القسطرة بتذكرة الطوارئ <bdi dir="ltr" class="paren-unit">(<span class="en-term">Mandatory Catheterization Log</span>)</bdi></div>
               <p style="font-size:0.86rem;">
-                1) <strong>نوع ومقاس القسطرة وتقنية التعقيم (<span class="en-term">Catheter Type &amp; Size</span>):</strong> مثال: <em>"Inserted 16 Fr Foley catheter using strict sterile technique, lubricated with 2% lidocaine gel"</em>.<br>
-                2) <strong>حجم ولون البول المفرغ فوراً (<span class="en-term">Immediate Volume Drained</span> — أهم رقم قانوني!):</strong> مثال: <em>"Immediate output of 800 mL clear amber urine (with gradual stepwise clamping decompression)"</em>.<br>
-                3) <strong>إثبات غياب الإصابات الإحليلية (<span class="en-term">Absence of Trauma</span>):</strong> <em>"No resistance encountered, no blood at meatus after procedure"</em> (أو في التركيب الصعب: توثيق استخدام <span class="en-term">Coudé-tip 14 Fr</span> واستدعاء نائب المسالك).<br>
-                4) <strong>الوعي الجنائي (<span class="en-term">Forensic Awareness</span>):</strong> التمييز كتابةً بين البول الدموي الموجود مسبقاً بسبب إصابة/تعدٍ (<span class="en-term">Pre-existing gross hematuria</span>) وبين البول الصافي، مع التاريخ والساعة والاسم الثلاثي والتوقيع وإغلاق <span class="en-term">Z-Line</span>.
-              </p>
+                1) <strong>نوع ومقاس القسطرة وتقنية التعقيم <bdi dir="ltr" class="paren-unit">(<span class="en-term">Catheter Type &amp; Size</span>)</bdi>:</strong> مثال: <em>"Inserted 16 Fr Foley catheter using strict sterile technique, lubricated with 2% lidocaine gel"</em>.<br>
+                2) <strong>حجم ولون البول المفرغ فوراً <bdi dir="ltr">(&#8288;<span class="en-term">Immediate Volume Drained</span> — أهم رقم قانوني!):</strong> مثال: <em>"Immediate output of 800 mL clear amber urine (with gradual stepwise clamping decompression)"</em>.<br>
+                3) <strong>إثبات غياب الإصابات الإحليلية (<span class="en-term">Absence of Trauma</span>&#8288;)</bdi>:</strong> <em>"No resistance encountered, no blood at meatus after procedure"</em> (أو في التركيب الصعب: توثيق استخدام <span class="en-term">Coudé-tip 14 Fr</span> واستدعاء نائب المسالك).<br>
+                4) <strong>الوعي الجنائي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Forensic Awareness</span>)</bdi>:</strong> التمييز كتابةً بين البول الدموي الموجود مسبقاً بسبب إصابة/تعدٍ <bdi dir="ltr" class="paren-unit">(<span class="en-term">Pre-existing gross hematuria</span>)</bdi> وبين البول الصافي. مع التاريخ والساعة والاسم الثلاثي والتوقيع وإغلاق <span class="en-term">Z-Line</span>. </p>
             </div>
           </div>
         </article>
@@ -2027,7 +2028,7 @@
       <div class="section-hero">
         <div>
           <h2>🧮 محركات قرار احتباس البول الحاد، اختيار القسطرة، وإدرار ما بعد الانسداد (5 Interactive Decision Engines)</h2>
-          <p>أدوات تفاعلية للتفريق بين <span class="en-term">AUR vs. Anuria</span>، اختيار مقاس ونوع القسطرة (<span class="en-term">Foley vs. Coudé vs. SPA</span>)، حساب <span class="en-term">Post-Obstructive Diuresis</span>، وتجهيز الـ <span class="en-term">TWOC</span>.</p>
+          <p>أدوات تفاعلية للتفريق بين <span class="en-term">AUR vs. Anuria</span>، اختيار مقاس ونوع القسطرة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Foley vs. Coudé vs. SPA</span>)</bdi>، حساب <span class="en-term">Post-Obstructive Diuresis</span>، وتجهيز الـ <span class="en-term">TWOC</span>.</p>
         </div>
       </div>
 
@@ -2064,7 +2065,7 @@
         <div class="calc-card" style="border-top: 5px solid var(--primary);">
           <div class="calc-title" style="color:var(--primary);">🛡️ 2. مستشار اختيار مقاس ونوع القسطرة وخطة التفريغ التدريجي (Catheter &amp; Clamping Advisor)</div>
           <p style="font-size:0.83rem; color:var(--text-secondary); margin-bottom:0.75rem;">
-            اختر فئة المريض وحجم البول المتوقع لتحديد المقاس الدقيق (<span class="en-term">Fr</span>) وبروتوكول الـ <span class="en-term">Gradual Decompression</span>.
+            اختر فئة المريض وحجم البول المتوقع لتحديد المقاس الدقيق <bdi dir="ltr" class="paren-unit">(<span class="en-term">Fr</span>)</bdi> وبروتوكول الـ <span class="en-term">Gradual Decompression</span>.
           </p>
 
           <div class="form-group">
@@ -2190,7 +2191,7 @@
       <div class="section-hero">
         <div>
           <h2>📋 الروشتات الذكية وبروتوكولات احتباس البول والـ TWOC الجاهزة للنسخ (10 Complete Prescriptions)</h2>
-          <p>روشتات إكلينيكية مفصلة لتركيب القسطرة والتفريغ التدريجي، التحضير لـ <span class="en-term">TWOC</span>، احتقان البروستاتا الحاد، إدرار ما بعد الانسداد، الأطفال (<span class="en-term">PUV/SPA</span>)، والرحم المرتجع في الحامل.</p>
+          <p>روشتات إكلينيكية مفصلة لتركيب القسطرة والتفريغ التدريجي، التحضير لـ <span class="en-term">TWOC</span>، احتقان البروستاتا الحاد، إدرار ما بعد الانسداد، الأطفال <bdi dir="ltr" class="paren-unit">(<span class="en-term">PUV/SPA</span>)</bdi>، والرحم المرتجع في الحامل.</p>
         </div>
       </div>
 
@@ -3689,9 +3690,8 @@
         out.innerHTML = `
           <div style="font-weight:800; font-size:0.99rem; color:var(--danger);">🛑 تشخيص انقطاع تصنيع البول (Pre-Renal / Intrinsic Anuria — NOT Urinary Retention)!</div>
           <p style="font-size:0.85rem; margin-top:0.25rem;">
-            • <strong>التفسير الفسيولوجي:</strong> غياب الرغبة في التبول مع خلو المثانة فوق العانة يعني أن الكلية لا تصنع البول أصلاً (<span class="en-term">Shock / ATN</span>).<br>
-            • <strong>الإجراء:</strong> لا تعاملها كانسداد مخرج مثانة؛ ركّب قسطرة فولي فقط لمراقبة خارج البول بالساعة (<span class="en-term">Hourly Urine Output Monitoring</span>)، واسحب <span class="en-term">Creatinine, Urea, K+</span>، وابدأ إنعاش الصدمة/السبب الكلوي فوراً!
-          </p>
+            • <strong>التفسير الفسيولوجي:</strong> غياب الرغبة في التبول مع خلو المثانة فوق العانة يعني أن الكلية لا تصنع البول أصلاً <bdi dir="ltr" class="paren-unit">(<span class="en-term">Shock / ATN</span>)</bdi>.<br>
+            • <strong>الإجراء:</strong> لا تعاملها كانسداد مخرج مثانة. ركّب قسطرة فولي فقط لمراقبة خارج البول بالساعة <bdi dir="ltr">(&#8288;<span class="en-term">Hourly Urine Output Monitoring</span>&#8288;)</bdi>، واسحب <span class="en-term">Creatinine, Urea, K+</span>، وابدأ إنعاش الصدمة/السبب الكلوي فوراً! </p>
         `;
         return;
       }
@@ -3701,9 +3701,8 @@
         out.innerHTML = `
           <div style="font-weight:800; font-size:0.99rem; color:var(--danger);">🧠 طوارئ عصبية جراحية قصوى: اشتباه متلازمة ذيل الفرس (Cauda Equina Syndrome)!</div>
           <p style="font-size:0.85rem; margin-top:0.25rem;">
-            • الاحتباس قليل الألم مع تخدير السرج (<span class="en-term">Saddle Anesthesia</span>) وضعف الساقين وارتخاء عاصرة الشرج بالـ <span class="en-term">DRE</span> هو انضغاط حاد بالحبل الشوكي.<br>
-            • <strong>الإجراء الفوري:</strong> تفريغ المثانة بالقسطرة + <strong>طلب <span class="math-pill">Urgent MRI Lumbosacral Spine</span> فوراً</strong> واستدعاء جراحة العمود الفقري/المخ والأعصاب خلال &lt; 24 ساعة!
-          </p>
+            • الاحتباس قليل الألم مع تخدير السرج <bdi dir="ltr" class="paren-unit">(<span class="en-term">Saddle Anesthesia</span>)</bdi> وضعف الساقين وارتخاء عاصرة الشرج بالـ <span class="en-term">DRE</span> هو انضغاط حاد بالحبل الشوكي.<br>
+            • <strong>الإجراء الفوري:</strong> تفريغ المثانة بالقسطرة + <strong>طلب <span class="math-pill">Urgent MRI Lumbosacral Spine</span> فوراً</strong> واستدعاء جراحة العمود الفقري/المخ والأعصاب خلال &lt; 24 ساعة! </p>
         `;
         return;
       }
@@ -3721,7 +3720,7 @@
         out.innerHTML = `
           <div style="font-weight:800; font-size:0.98rem; color:var(--warning);">⚡ اعتلال دماغي يوريمي وفشل كلوي ما بعد كلوي (Post-Renal AKI &amp; Hyperkalemia Alert):</div>
           <p style="font-size:0.85rem; margin-top:0.25rem;">
-            • افحص رسم القلب والبوتاسيوم (<span class="en-term">K+</span>) فوراً (أعطِ <span class="trade-pill">Calcium Gluconate 10% IV</span> عند وجود تغيرات برسم القلب)، وفرّغ المثانة بالتدريج مع مراقبة <span class="en-term">Post-obstructive diuresis</span>!
+            • افحص رسم القلب والبوتاسيوم <bdi dir="ltr" class="paren-unit">(<span class="en-term">K+</span>)</bdi> فوراً (أعطِ <span class="trade-pill">Calcium Gluconate 10% IV</span> عند وجود تغيرات برسم القلب)، وفرّغ المثانة بالتدريج مع مراقبة <span class="en-term">Post-obstructive diuresis</span>!
           </p>
         `;
       } else {
@@ -3751,7 +3750,7 @@
       const map = {
         bph_median_lobe: {
           title: "🎯 تضخم الفص الأوسط للبروستاتا (BPH Median Lobe) — قسطرة Coudé-Tip مقاس 14–16 Fr:",
-          body: '• احقن <span class="trade-pill">Lidocaine Gel 2%</span> وانتظر 3 دقائق؛ استخدم <strong>قسطرة ذات طرف منحني (<span class="en-term">Coudé-Tip Catheter 14–16 Fr</span>)</strong> لتتخطى الفص الأوسط للبروستاتا بسلاسة دون إحداث <span class="en-term">False passage</span>.'
+          body: '• احقن <span class="trade-pill">Lidocaine Gel 2%</span> وانتظر 3 دقائق؛ استخدم <strong>قسطرة ذات طرف منحني <bdi dir="ltr" class="paren-unit">(<span class="en-term">Coudé-Tip Catheter 14–16 Fr</span>)</bdi></strong> لتتخطى الفص الأوسط للبروستاتا بسلاسة دون إحداث <span class="en-term">False passage</span>.'
         },
         standard_adult: {
           title: "✅ البالغ القياسي — قسطرة فولي قياسية مقاس 14–16 Fr:",
@@ -3759,7 +3758,7 @@
         },
         stricture_suspect: {
           title: "⚠️ اشتباه ضيق مجرى البول (Urethral Stricture) — مقاس رفيع 12–14 Fr بدون أي عنف!",
-          body: '• ابدأ بقسطرة رفيعة <span class="math-pill">12–14 Fr</span> برفق شديد؛ <strong>إذا واجهت مقاومة توقف فوراً (Never force!)</strong> واستدعِ أخصائي المسالك لتركيب قسطرة فوق العانة (<span class="en-term">Suprapubic Catheter</span>).'
+          body: '• ابدأ بقسطرة رفيعة <span class="math-pill">12–14 Fr</span> برفق شديد؛ <strong>إذا واجهت مقاومة توقف فوراً (Never force!)</strong> واستدعِ أخصائي المسالك لتركيب قسطرة فوق العانة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Suprapubic Catheter</span>)</bdi>.'
         },
         clot_hematuria: {
           title: "🩸 احتباس مدمم بجلطات (Clot Retention) — قسطرة ثلاثية 18–20 Fr للغسيل:",
@@ -3767,11 +3766,11 @@
         },
         pediatric_puv: {
           title: "👶 رضيع / طفل (اشتباه PUV) — مقاس 6–8 Fr أو البزل فوق العانة (SPA):",
-          body: '• استخدم قسطرة أطفال ناعمة <span class="math-pill">6–8 Fr</span>؛ وإذا تعذر الإدخال الجأ فوراً لـ <strong>البزل فوق العانة (<span class="en-term">Suprapubic Aspiration</span>) بإبرة Spinal على بعد 2–3 سم فوق العانة بزاوية 45 درجة</strong> وحوّل لجراحة الأطفال!'
+          body: '• استخدم قسطرة أطفال ناعمة <span class="math-pill">6–8 Fr</span>؛ وإذا تعذر الإدخال الجأ فوراً لـ <strong>البزل فوق العانة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Suprapubic Aspiration</span>)</bdi> بإبرة Spinal على بعد 2–3 سم فوق العانة بزاوية 45 درجة</strong> وحوّل لجراحة الأطفال!'
         },
         pregnant_retroverted: {
           title: "🤰 حامل في الأسبوع 12–16 (الرحم المرتجع المنحبس) — قسطرة 12–14 Fr + وضعية الركبة والصدر:",
-          body: '• ركّب قسطرة معقمة <span class="math-pill">12–14 Fr</span> بتفريغ تدريجي، مع <strong>رد الرحم يدوياً في وضعية الركبة والصدر (<span class="en-term">Knee-Chest Position</span>)</strong> بواسطة أخصائي النساء.'
+          body: '• ركّب قسطرة معقمة <span class="math-pill">12–14 Fr</span> بتفريغ تدريجي، مع <strong>رد الرحم يدوياً في وضعية الركبة والصدر <bdi dir="ltr" class="paren-unit">(<span class="en-term">Knee-Chest Position</span>)</bdi></strong> بواسطة أخصائي النساء.'
         }
       };
 
@@ -3799,7 +3798,7 @@
         out.innerHTML = `
           <div style="font-weight:800; font-size:0.96rem; color:var(--danger); margin-bottom:0.25rem;">🚨 إنذار إدرار ما بعد فك الانسداد (Pathological Post-Obstructive Diuresis = ${hrOut} mL/hr ≈ ${estDaily} L/day)!</div>
           <div style="font-size:0.84rem; line-height:1.62;">
-            • المريض تخطى حاجز الـ <span class="math-pill">200–300 mL/hr</span> وهو معرض لـ <strong>صدمة جفاف حادة (<span class="en-term">Hypovolemic Shock</span>) وفقدان قاتل للصوديوم والبوتاسيوم!</strong><br>
+            • المريض تخطى حاجز الـ <span class="math-pill">200–300 mL/hr</span> وهو معرض لـ <strong>صدمة جفاف حادة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hypovolemic Shock</span>)</bdi> وفقدان قاتل للصوديوم والبوتاسيوم!</strong><br>
             • <strong>الإجراء:</strong> حجز المريض، قياس العلامات الحيوية كل ساعة لأول 4–6 ساعات، وتعويض وريدي حذر بـ <span class="trade-pill">Normal Saline 0.9%</span> بمعدل تقريبي <span class="math-pill">~${replaceRate} mL/hr</span> ${risk === "elderly_cardiac" ? "(مع الحذر الشديد في هذا المريض المسن/مريض القلب لتجنب الـ Cardiovascular collapse أو وذمة الرئة!)" : ""} ومتابعة الكرياتينين والأملاح.
           </div>
         `;
@@ -3824,7 +3823,7 @@
         out.innerHTML = `
           <div style="font-weight:800; font-size:0.96rem; color:var(--danger); margin-bottom:0.25rem;">🎗️ إنذار أورام: اشتباه سرطان البروستاتا (Hard Nodular Prostate on DRE / High PSA)!</div>
           <div style="font-size:0.84rem; line-height:1.62;">
-            • لا تكتفِ ببروتوكول الـ <span class="en-term">TWOC</span> العادي! ابدأ <span class="trade-pill">Omnic OCAS 0.4mg</span> وحوّل المريض فوراً لأخصائي جراحة المسالك لعمل <strong>خزعة من البروستاتا (<span class="en-term">Prostate Biopsy</span>)</strong> لاستبعاد الأورام.
+            • لا تكتفِ ببروتوكول الـ <span class="en-term">TWOC</span> العادي! ابدأ <span class="trade-pill">Omnic OCAS 0.4mg</span> وحوّل المريض فوراً لأخصائي جراحة المسالك لعمل <strong>خزعة من البروستاتا <bdi dir="ltr" class="paren-unit">(<span class="en-term">Prostate Biopsy</span>)</bdi></strong> لاستبعاد الأورام.
           </div>
         `;
         return;
@@ -3903,10 +3902,10 @@
             📄 1. محضر تركيب القسطرة البولية الدفاعي والتفريغ التدريجي والتحضير لـ TWOC (Defensive Catheterization Log)
           </div>
           <p><strong>التاريخ والتوقيت والبيانات (${time}):</strong> حضر المريض يشكو من احتباس بولي حاد ومؤلم مع مثانة محسوسة فوق العانة (تاريخ تناول أقراص برد <span class="en-term">Congestal</span>).</p>
-          <p style="margin-top:0.25rem;"><strong>1. تفاصيل الإجراء ونوع ومقاس القسطرة (<span class="en-term">Procedure &amp; Catheter Log</span>):</strong> (${cath}).</p>
-          <p style="margin-top:0.25rem;"><strong>2. حجم البول المفرغ، التفريغ التدريجي، ونفي الإصابات (<span class="en-term">Volume Drained &amp; Absence of Trauma</span>):</strong> (${volTrauma}) — تم سحب عينة دم لقياس (<span class="en-term">Urea, Creatinine, K+</span>) وتوجيه المريض لعمل سونار بطن وحوض ومسالك.</p>
+          <p style="margin-top:0.25rem;"><strong>1. تفاصيل الإجراء ونوع ومقاس القسطرة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Procedure &amp; Catheter Log</span>)</bdi>:</strong> (${cath}).</p>
+          <p style="margin-top:0.25rem;"><strong>2. حجم البول المفرغ، التفريغ التدريجي، ونفي الإصابات <bdi dir="ltr">(&#8288;<span class="en-term">Volume Drained &amp; Absence of Trauma</span>&#8288;)</bdi>:</strong> (${volTrauma}) — تم سحب عينة دم لقياس <bdi dir="ltr" class="paren-unit">(<span class="en-term">Urea, Creatinine, K+</span>)</bdi> وتوجيه المريض لعمل سونار بطن وحوض ومسالك.</p>
           <p style="margin-top:0.25rem; background:#e0e7ff; padding:0.55rem 0.75rem; border-radius:8px; border-right:4px solid #4338ca; font-weight:700;">
-            <strong>3. خطة الـ TWOC وشبكة الأمان (<span class="en-term">Teach-Back Warning System</span>):</strong> «تم وصف العلاج التحضيري (<span class="en-term">Alpha-blocker</span>) وإيقاف أدوية البرد، وتوثيق تعليمات الخروج: (${redflags}).»
+            <strong>3. خطة الـ TWOC وشبكة الأمان <bdi dir="ltr" class="paren-unit">(<span class="en-term">Teach-Back Warning System</span>)</bdi>:</strong> «تم وصف العلاج التحضيري <bdi dir="ltr" class="paren-unit">(<span class="en-term">Alpha-blocker</span>)</bdi> وإيقاف أدوية البرد، وتوثيق تعليمات الخروج: (${redflags}).»
           </p>
           <div style="margin-top:0.45rem; font-weight:800;">الاسم الثلاثي للطبيب والتوقيع والختم: ${doc}</div>
           <div class="z-line-visual">Z ———————— تم إغلاق الأسطر البيضاء الفارغة بشرطة مائلة (Blank-Row Z-Line Closure) لمنع أي إضافة لاحقة ———————— Z</div>
@@ -3917,7 +3916,7 @@
             🛡️ 2. محضر التوثيق الدفاعي لقسطرة صعبة واستدعاء نائب جراحة المسالك (Difficult Catheterization &amp; Urology Consult Note)
           </div>
           <p><strong>التوقيت والبيانات:</strong> ${time}</p>
-          <p style="margin-top:0.25rem;"><strong>توثيق عدم استخدام القوة وطلب الاستشارة (<span class="en-term">Defensive Escalation Protocol</span>):</strong> بعد التعقيم وحقن جيل الليدوكايين 2% والانتظار 3 دقائق، تمت محاولة إدخال القسطرة برفق فلوحظ وجود مقاومة عند مجرى البول؛ <strong>تم التوقف فوراً دون استخدام أي قوة (<span class="en-term">Never forced to prevent false passage</span>)</strong>، وتمت الاستعانة بقسطرة <span class="en-term">Coudé-tip size 14 Fr</span> واستدعاء نائب/أخصائي جراحة المسالك البولية د. (..................) لتقييم الحالة وتركيب القسطرة أو عمل قسطرة فوق العانة (<span class="en-term">Suprapubic catheter</span>).</p>
+          <p style="margin-top:0.25rem;"><strong>توثيق عدم استخدام القوة وطلب الاستشارة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Defensive Escalation Protocol</span>)</bdi>:</strong> بعد التعقيم وحقن جيل الليدوكايين 2% والانتظار 3 دقائق، تمت محاولة إدخال القسطرة برفق فلوحظ وجود مقاومة عند مجرى البول. <strong>تم التوقف فوراً دون استخدام أي قوة <bdi dir="ltr">(&#8288;<span class="en-term">Never forced to prevent false passage</span>&#8288;)</bdi></strong>، وتمت الاستعانة بقسطرة <span class="en-term">Coudé-tip size 14 Fr</span> واستدعاء نائب/أخصائي جراحة المسالك البولية د. (..................) لتقييم الحالة وتركيب القسطرة أو عمل قسطرة فوق العانة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Suprapubic catheter</span>)</bdi>.</p>
           <div style="margin-top:0.45rem; font-weight:800;">الاسم الثلاثي للطبيب والتوقيع: ${doc}</div>
           <div class="z-line-visual">Z ———————— تم إغلاق التذكرة بـ Z-Line ———————— Z</div>
         `;
@@ -3927,7 +3926,7 @@
             🧠 3. محضر طوارئ اشتباه متلازمة ذيل الفرس وإحالة الرنين المغناطيسي العاجل (Cauda Equina Emergency Note)
           </div>
           <p><strong>التوقيت والبيانات:</strong> ${time}</p>
-          <p style="margin-top:0.25rem;"><strong>الفحص العصبي والتوجيه الجراحي الفوري:</strong> حضر المريض باحتباس بولي ومثانة متمددة مع وجود علامات عصبية حمراء (تخدير منطقة السرج <span class="en-term">Saddle anesthesia</span>، ضعف بالطرفين السفليين، وارتخاء نبرة عاصرة الشرج بالـ <span class="en-term">DRE</span>). تم تركيب قسطرة بولية لتفريغ المثانة وحمايتها، <strong>وتم توجيه المريض بصفة طارئة قصوى لعمل رنين مغناطيسي على العمود الفقري القطني والعجزي (<span class="en-term">Urgent MRI Spine</span>) واستدعاء جراحة المخ والأعصاب/العمود الفقري للتدخل الجراحي العاجل</strong>.</p>
+          <p style="margin-top:0.25rem;"><strong>الفحص العصبي والتوجيه الجراحي الفوري:</strong> حضر المريض باحتباس بولي ومثانة متمددة مع وجود علامات عصبية حمراء (تخدير منطقة السرج <span class="en-term">Saddle anesthesia</span>، ضعف بالطرفين السفليين، وارتخاء نبرة عاصرة الشرج بالـ <span class="en-term">DRE</span>). تم تركيب قسطرة بولية لتفريغ المثانة وحمايتها، <strong>وتم توجيه المريض بصفة طارئة قصوى لعمل رنين مغناطيسي على العمود الفقري القطني والعجزي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Urgent MRI Spine</span>)</bdi> واستدعاء جراحة المخ والأعصاب/العمود الفقري للتدخل الجراحي العاجل</strong>.</p>
           <div style="margin-top:0.45rem; font-weight:800;">الاسم الثلاثي للطبيب والتوقيع: ${doc}</div>
           <div class="z-line-visual">Z ———————— تم إغلاق التذكرة بـ Z-Line ———————— Z</div>
         `;

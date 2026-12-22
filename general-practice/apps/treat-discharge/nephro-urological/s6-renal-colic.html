@@ -19,13 +19,13 @@
       --primary: #0369a1;
       --primary-dark: #075985;
       --primary-soft: #e0f2fe;
-      --accent: #0d9488;
+      --accent: #0f766e;
       --accent-soft: #ccfbf1;
       --danger: #dc2626;
       --danger-soft: #fee2e2;
-      --warning: #d97706;
+      --warning: #b45309;
       --warning-soft: #fef3c7;
-      --success: #16a34a;
+      --success: #15803d;
       --success-soft: #dcfce7;
       --purple: #7c3aed;
       --purple-soft: #ede9fe;
@@ -664,10 +664,7 @@
     }
 
     .search-input-wrap {
-      position: relative;
-      min-width: 280px;
-      flex: 1;
-      max-width: 420px;
+      position: relative; min-width: 0; max-width: 100%; flex: 1;
     }
 
     .search-input {
@@ -1187,7 +1184,33 @@
       .grid-2, .grid-3, .level1-grid-6 { grid-template-columns: 1fr; }
       .marker-studio-bar { top: auto; }
     }
-  </style>
+  
+/* fix (measured 390/320): .callout-title is a flex row that could not shrink -> 62-132px of text clipped inside the open accordion */
+.callout-title{flex-wrap:wrap;min-width:0;max-width:100%}
+.callout-title > *{min-width:0;max-width:100%}
+.callout{max-width:100%;min-width:0}
+.accordion-body{min-width:0}
+
+    /* brackets stay glued to the Latin term; the term itself may still wrap if it is very long */
+    bdi[dir="ltr"]{unicode-bidi:isolate}
+
+    .paren-unit{display:inline-block;max-width:100%;unicode-bidi:isolate}
+
+    .paren-unit .en-term{padding-inline:0;padding-left:0;padding-right:0;margin:0}
+
+    /* fix (measured <480): tables scrolled inside their card; stack each row with its column label instead */
+    @media (max-width: 480px) {
+      .table-responsive{overflow-x:visible}
+      table.clinical-table{display:block;width:100%}
+      table.clinical-table thead{display:none}
+      table.clinical-table tbody,table.clinical-table tr{display:block;width:100%}
+      table.clinical-table tr{border:1px solid var(--border);border-radius:10px;margin-bottom:0.6rem;padding:0.35rem 0.5rem;background:var(--bg-surface)}
+      table.clinical-table td{display:flex;flex-wrap:wrap;gap:0.35rem;border:0;border-bottom:1px dashed var(--border);padding:0.35rem 0;width:100%}
+      table.clinical-table td:last-child{border-bottom:0}
+      table.clinical-table td::before{content:attr(data-label);font-weight:800;color:var(--text-muted);flex:0 0 auto;max-width:100%}
+      table.clinical-table td:not([data-label])::before{content:none}
+    }
+</style>
 </head>
 <body>
   <!-- Top Clinical Header -->
@@ -1311,8 +1334,7 @@
               ⚡ المستوى الأول الموسع (Master One-Page Cheat Sheet): الورقة الشاملة لإدارة المغص الكلوي، الانسداد البولي الحاد، وبروتوكول الطرد الدوائي (MET)
             </div>
             <p style="font-size:0.86rem; color:var(--text-secondary); margin-top:0.2rem;">
-              خلاصة جيب الطوارئ والعيادة (<span class="en-term">IMG Bedside Master Sheet</span>): تضم ثالوث الحصوة الملتهبة (<span class="en-term">Infected Stone Triad</span>)، استبعاد انفجار الشريان الأورطي (<span class="en-term">Ruptured AAA</span>) وانفتال الخصية (<span class="en-term">Testicular Torsion</span>)، خريطة التصوير (<span class="en-term">NCCT vs US vs KUB vs MRI</span>)، كشكول محاليل ومسكنات الطوارئ، بروتوكول <span class="trade-pill">Tamsulin / Omnic (MET)</span>، وتفكيك الخرافات الغذائية.
-            </p>
+              خلاصة جيب الطوارئ والعيادة <bdi dir="ltr" class="paren-unit">(<span class="en-term">IMG Bedside Master Sheet</span>)</bdi>: تضم ثالوث الحصوة الملتهبة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Infected Stone Triad</span>)</bdi>، استبعاد انفجار الشريان الأورطي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Ruptured AAA</span>)</bdi> وانفتال الخصية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Testicular Torsion</span>)</bdi>. خريطة التصوير <bdi dir="ltr" class="paren-unit">(<span class="en-term">NCCT vs US vs KUB vs MRI</span>)</bdi>، كشكول محاليل ومسكنات الطوارئ، بروتوكول <span class="trade-pill">Tamsulin / Omnic (MET)</span>، وتفكيك الخرافات الغذائية. </p>
           </div>
           <div style="display:flex; gap:0.5rem; flex-wrap:wrap;" class="no-print">
             <button type="button" class="btn btn-primary" id="btn-open-calc-top">🧮 افتح رادار الحصوات وحاسبة الـ MET والأطفال</button>
@@ -1327,11 +1349,11 @@
           <div class="level1-card" style="border-top: 5px solid var(--danger);">
             <h3 style="color:var(--danger);">🚨 1. فرز الطوارئ: ثالوث الحصوة الملتهبة، الـ Anuria، واستبعاد انفجار الأورطي (AAA)</h3>
             <div class="formula-box" style="border-right-color:var(--danger);">
-              <strong>الخطوط الحمراء الثلاثة القاتلة في المغص الكلوي (<span class="en-term">The 3 Surgical Red Flags</span>):</strong><br>
-              • <strong>1) ثالوث الحصوة الملتهبة (<span class="en-term">The "Infected Stone" Triad = Urosepsis Time-Bomb</span>):</strong><br>
-              &nbsp;&nbsp;<span class="math-pill">حصوة سادة + حمى (&gt;38°C)/رعشة + ألم مستعصٍ</span> ⟵ صديد محبوس تحت ضغط (<span class="en-term">Pyonephrosis</span>)! <strong>حجز فوري + سوائل وريدية + <span class="trade-pill">Ceftriaxone 1–2g IV</span> + تدخل مسالك طارئ لتركيب <span class="en-term">Double-J Stent</span> أو <span class="en-term">PCN</span>!</strong><br>
-              • <strong>2) انقطاع البول أو الكلية الواحدة (<span class="en-term">Anuria &lt;100 mL/24h or Solitary Kidney</span>):</strong> انسداد ثنائي أو انسداد كلية وحيدة = <span class="en-term">Obstructive AKI</span> فوري (⛔ <strong>يُحظر إعطاء <span class="trade-pill">Ketolac/Voltaren</span> في الكلية الوحيدة!</strong>).<br>
-              • <strong>3) انفجار تمدد الشريان الأورطي البطني (<span class="en-term">Ruptured AAA / Aortic Dissection</span>):</strong> مريض &gt;60 سنة أو مريض ضغط يشكو من ألم جنب/ظهر تمزيقي (<span class="en-term">Tearing pain</span>) + <strong>هبوط ضغط (<span class="en-term">Hypotension</span>) أو كتلة نابضة (<span class="en-term">Pulsatile Mass</span>)</strong> ⟵ <strong>FAST Scan / CT Angiography</strong> فوراً!
+              <strong>الخطوط الحمراء الثلاثة القاتلة في المغص الكلوي <bdi dir="ltr" class="paren-unit">(<span class="en-term">The 3 Surgical Red Flags</span>)</bdi>:</strong><br>
+              • <strong>1) ثالوث الحصوة الملتهبة <bdi dir="ltr">(&#8288;<span class="en-term">The "Infected Stone" Triad = Urosepsis Time-Bomb</span>&#8288;)</bdi>:</strong><br>
+              &nbsp;&nbsp;<span class="math-pill">حصوة سادة + حمى (&gt;38°C)/رعشة + ألم مستعصٍ</span> ⟵ صديد محبوس تحت ضغط <bdi dir="ltr" class="paren-unit">(<span class="en-term">Pyonephrosis</span>)</bdi>! <strong>حجز فوري + سوائل وريدية + <span class="trade-pill">Ceftriaxone 1–2g IV</span> + تدخل مسالك طارئ لتركيب <span class="en-term">Double-J Stent</span> أو <span class="en-term">PCN</span>!</strong><br>
+              • <strong>2) انقطاع البول أو الكلية الواحدة <bdi dir="ltr">(&#8288;<span class="en-term">Anuria &lt;100 mL/24h or Solitary Kidney</span>&#8288;)</bdi>:</strong> انسداد ثنائي أو انسداد كلية وحيدة = <span class="en-term">Obstructive AKI</span> فوري (⛔ <strong>يُحظر إعطاء <span class="trade-pill">Ketolac/Voltaren</span> في الكلية الوحيدة!</strong>).<br>
+              • <strong>3) انفجار تمدد الشريان الأورطي البطني <bdi dir="ltr">(&#8288;<span class="en-term">Ruptured AAA / Aortic Dissection</span>&#8288;)</bdi>:</strong> مريض &gt;60 سنة أو مريض ضغط يشكو من ألم جنب/ظهر تمزيقي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Tearing pain</span>)</bdi> + <strong>هبوط ضغط <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hypotension</span>)</bdi> أو كتلة نابضة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Pulsatile Mass</span>)</bdi></strong> ⟵ <strong>FAST Scan / CT Angiography</strong> فوراً!
             </div>
           </div>
 
@@ -1339,30 +1361,28 @@
           <div class="level1-card" style="border-top: 5px solid var(--primary);">
             <h3 style="color:var(--primary);">🔭 2. قصة الـ Loin-to-Groin، المحاكيات الجراحية، وخارطة التصوير (NCCT vs US)</h3>
             <p>
-              • <strong>اللوحة الكلاسيكية:</strong> ألم مغصي متموج (<span class="en-term">Crescendo-decrescendo colic</span>) يمتد من الخاصرة إلى المنطقة الإربية والخصية/الشفرتين (<span class="en-term">Loin-to-Groin radiation</span>)، والمريض <strong>يتلوى ولا يستقر في سريره (<span class="en-term">Restless patient</span>)</strong> عكس مريض التهاب البريتون الساكن!<br>
-              • <strong>المحاكيات الخطيرة (<span class="en-term">Dangerous Mimics</span>):</strong> 1) الزائدة خلف الأعور (<span class="en-term">Retrocecal Appendicitis</span>)، 2) الحمل خارج الرحم أو التواء المبيض (<span class="en-term">Ectopic / Ovarian Torsion ➔ Mandatory Urine β-hCG!</span>)، 3) <strong>انفتال الخصية في الأطفال (<span class="en-term">Testicular Torsion ➔ Mandatory Scrotal Exam!</span>)</strong>.<br>
-              • <strong>خارطة اختيار الأشعة (<span class="en-term">Imaging Roadmap</span>):</strong><br>
+              • <strong>اللوحة الكلاسيكية:</strong> ألم مغصي متموج <bdi dir="ltr" class="paren-unit">(<span class="en-term">Crescendo-decrescendo colic</span>)</bdi> يمتد من الخاصرة إلى المنطقة الإربية والخصية/الشفرتين <bdi dir="ltr" class="paren-unit">(<span class="en-term">Loin-to-Groin radiation</span>)</bdi>، والمريض <strong>يتلوى ولا يستقر في سريره <bdi dir="ltr" class="paren-unit">(<span class="en-term">Restless patient</span>)</bdi></strong> عكس مريض التهاب البريتون الساكن!<br>
+              • <strong>المحاكيات الخطيرة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Dangerous Mimics</span>)</bdi>:</strong> 1) الزائدة خلف الأعور <bdi dir="ltr" class="paren-unit">(<span class="en-term">Retrocecal Appendicitis</span>)</bdi>، 2) الحمل خارج الرحم أو التواء المبيض <bdi dir="ltr">(&#8288;<span class="en-term">Ectopic / Ovarian Torsion ➔ Mandatory Urine β-hCG!</span>&#8288;)</bdi>. 3) <strong>انفتال الخصية في الأطفال <bdi dir="ltr">(&#8288;<span class="en-term">Testicular Torsion ➔ Mandatory Scrotal Exam!</span>&#8288;)</bdi></strong>.<br>
+              • <strong>خارطة اختيار الأشعة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Imaging Roadmap</span>)</bdi>:</strong><br>
               &nbsp;&nbsp;— <strong>المعيار الذهبي للبالغين (<span class="math-pill">Non-Contrast CT - NCCT &gt;95% Sens/Spec</span>):</strong> يرصد جميع الحصوات وحجمها ومكانها (⛔ <strong>إياك وطلب <span class="en-term">CT with Contrast</span> لأن الصبغة تخفي الحصوة!</strong>).<br>
-              &nbsp;&nbsp;— <strong>السونار (<span class="en-term">Ultrasound</span>):</strong> الخيار الأول في <strong>الحوامل والأطفال والمتابعة</strong> لرصد <span class="en-term">Hydronephrosis</span> (لكنه قليل الحساسية لحصوات منتصف الحالب).<br>
-              &nbsp;&nbsp;— <strong>أشعة <span class="en-term">KUB</span>:</strong> تفوت حصوات حمض اليوريك الشفافة للأشعة (<span class="en-term">Radiolucent Uric Acid Stones</span>)!
-            </p>
+              &nbsp;&nbsp;— <strong>السونار <bdi dir="ltr" class="paren-unit">(<span class="en-term">Ultrasound</span>)</bdi>:</strong> الخيار الأول في <strong>الحوامل والأطفال والمتابعة</strong> لرصد <span class="en-term">Hydronephrosis</span> (لكنه قليل الحساسية لحصوات منتصف الحالب).<br>
+              &nbsp;&nbsp;— <strong>أشعة <span class="en-term">KUB</span>:</strong> تفوت حصوات حمض اليوريك الشفافة للأشعة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Radiolucent Uric Acid Stones</span>)</bdi>! </p>
           </div>
 
           <!-- Card 3: ER Pain Control, Fluid Challenge Box & Fatal Syringe Traps -->
           <div class="level1-card" style="border-top: 5px solid var(--accent);">
             <h3 style="color:var(--accent);">💉 3. السيطرة على الألم بالطوارئ، كشكول المحاليل، وفخ خلط Spasmofen</h3>
             <div class="formula-box" style="border-right-color:var(--accent);">
-              <strong>الخط الأول السببي للألم (<span class="en-term">First-Line Parenteral NSAIDs</span> — تقلل <span class="en-term">PGE2</span> والضغط داخل الكلية ووذمة الحالب):</strong><br>
+              <strong>الخط الأول السببي للألم <bdi dir="ltr">(&#8288;<span class="en-term">First-Line Parenteral NSAIDs</span> — تقلل <span class="en-term">PGE2</span> والضغط داخل الكلية ووذمة الحالب):</strong><br>
               • <span class="trade-pill">Ketolac 30mg Amp</span> (عضل أو وريد ببطء) أو <span class="trade-pill">Voltaren / Epifenac 75mg Amp</span> (عضل عميق).<br>
-              • ⛔ <strong>موانع مطلقة للـ NSAIDs:</strong> 1) <span class="math-pill">Creatinine &gt; 1.5 mg/dL</span> أو كلية وحيدة، 2) قرحة معدة نشطة، 3) حساسية الصدر (<span class="en-term">Bronchial Asthma ➔ Leukotriene bronchospasm</span>)، 4) الحمل والأطفال &lt;16 سنة.<br>
-              • <strong>كشكول محاليل الطوارئ (<span class="en-term">ER Fluid Challenge Protocol</span> — لغير مرضى القلب/الضغط):</strong><br>
+              • ⛔ <strong>موانع مطلقة للـ NSAIDs:</strong> 1) <span class="math-pill">Creatinine &gt; 1.5 mg/dL</span> أو كلية وحيدة، 2) قرحة معدة نشطة، 3) حساسية الصدر (<span class="en-term">Bronchial Asthma ➔ Leukotriene bronchospasm</span>&#8288;)</bdi>، 4) الحمل والأطفال &lt;16 سنة.<br>
+              • <strong>كشكول محاليل الطوارئ <bdi dir="ltr">(&#8288;<span class="en-term">ER Fluid Challenge Protocol</span> — لغير مرضى القلب/الضغط):</strong><br>
               &nbsp;&nbsp;<span class="math-pill">500 mL Normal Saline 0.9% + 1 Amp Ketolac (30mg) + 1 Amp Visceralgine</span> على مدار 20–30 دقيقة.
             </div>
             <p>
               • <strong>فخاخ الحقن القاتلة بالطوارئ:</strong><br>
-              &nbsp;&nbsp;— ⛔ <strong>فخ خلط <span class="trade-pill">Spasmofen Amp</span>:</strong> يحتوي على (<span class="generic-pill">Ketoprofen + Hyoscine</span>)؛ إياك وخلطه في نفس السرنجة مع أي دواء آخر لأنه يترسب فوراً ويسبب <span class="en-term">Embolism / Tissue Necrosis</span>!<br>
-              &nbsp;&nbsp;— <strong>التصعيد عند عدم الاستجابة بعد 30 دقيقة:</strong> لا تكرر حقنة الـ NSAID! صعّد لـ <span class="trade-pill">Nalufin 10mg Slow IV</span> (<span class="generic-pill">Nalbuphine</span>) تحت مراقبة التنفس.
-            </p>
+              &nbsp;&nbsp;— ⛔ <strong>فخ خلط <span class="trade-pill">Spasmofen Amp</span>:</strong> يحتوي على (<span class="generic-pill">Ketoprofen + Hyoscine</span>&#8288;)</bdi>. إياك وخلطه في نفس السرنجة مع أي دواء آخر لأنه يترسب فوراً ويسبب <span class="en-term">Embolism / Tissue Necrosis</span>!<br>
+              &nbsp;&nbsp;— <strong>التصعيد عند عدم الاستجابة بعد 30 دقيقة:</strong> لا تكرر حقنة الـ NSAID! صعّد لـ <span class="trade-pill">Nalufin 10mg Slow IV</span> (<span class="generic-pill">Nalbuphine</span>) تحت مراقبة التنفس. </p>
           </div>
 
           <!-- Card 4: Medical Expulsive Therapy (MET — Tamsulosin) & Silent Obstruction Trap -->
@@ -1372,10 +1392,9 @@
               • <strong>فلسفة الـ <span class="en-term">Medical Expulsive Therapy (MET)</span> (لحصوات أسفل الحالب <span class="math-pill">Distal Ureter &lt; 10 mm</span>):</strong><br>
               &nbsp;&nbsp;1) <strong>غلق مستقبلات <span class="en-term">Alpha-1A</span> بالحالب السفلي:</strong> <span class="trade-pill">Tamsulin 0.4mg / Omnic OCAS 0.4mg</span> (أو البديل الاقتصادي <span class="trade-pill">Tamso / Blockalpha 0.4mg</span>) كبسولة واحدة يومياً <strong>بعد العشاء قبل النوم مباشرة</strong> لمدة 2–4 أسابيع (⚠️ في المسنين: يُؤخذ على السرير لمنع <span class="en-term">Orthostatic Hypotension</span>!).<br>
               &nbsp;&nbsp;2) <strong>مضاد وذمة الحالب (لو الكرياتينين ≤ 1.5):</strong> <span class="trade-pill">Cataflam / Voltaren 50mg</span> كل 12 ساعة بانتظام لأول 3–5 أيام ثم عند اللزوم (لو الكرياتينين &gt; 1.5 استبدله بـ <span class="trade-pill">Doliprane 1g TID</span>!).<br>
-              &nbsp;&nbsp;3) <strong>موسعات ومطهرات الحالب:</strong> <span class="trade-pill">Rowatinex caps</span> TID قبل الأكل + <span class="trade-pill">Proximol tabs / Proximal eff</span> TID بعد الأكل.
-            </p>
+              &nbsp;&nbsp;3) <strong>موسعات ومطهرات الحالب:</strong> <span class="trade-pill">Rowatinex caps</span> TID قبل الأكل + <span class="trade-pill">Proximol tabs / Proximal eff</span> TID بعد الأكل. </p>
             <div class="formula-box" style="border-right-color:var(--danger);">
-              <strong>☠️ فخ الانسداد الصامت وموت الكلية (<span class="en-term">The Silent Obstruction / Silent Hydronephrosis Trap</span>):</strong><br>
+              <strong>☠️ فخ الانسداد الصامت وموت الكلية <bdi dir="ltr">(&#8288;<span class="en-term">The Silent Obstruction / Silent Hydronephrosis Trap</span>&#8288;)</bdi>:</strong><br>
               اختفاء الألم بعد أيام قد يعني توقف الكلية عن الترشيح تماماً وليس نزول الحصوة! <strong>إلزامي إعادة السونار وتحليل البول بعد أسبوعين حتى لو اختفى الألم!</strong>
             </div>
           </div>
@@ -1384,32 +1403,30 @@
           <div class="level1-card" style="border-top: 5px solid var(--purple);">
             <h3 style="color:var(--purple);">👶🤰 5. مغص الأطفال (معادلة Perfalgan وفحص الخصية) وبروتوكول الحوامل</h3>
             <div class="formula-box" style="border-right-color:var(--purple);">
-              <strong>أ. دستور مغص الأطفال (<span class="en-term">Nelson Pediatric Layer</span>):</strong><br>
-              • 🚨 <strong>جريمة إغفال فحص الخصية (<span class="en-term">Mandatory Scrotal Exam</span>):</strong> اخلع الملابس السفلية وافحص الخصيتين في كل طفل ذكر يشكو من ألم بطن/جنب لاستبعاد <span class="en-term">Testicular Torsion</span> (تلف خلال 6 ساعات)!<br>
+              <strong>أ. دستور مغص الأطفال <bdi dir="ltr" class="paren-unit">(<span class="en-term">Nelson Pediatric Layer</span>)</bdi>:</strong><br>
+              • 🚨 <strong>جريمة إغفال فحص الخصية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Mandatory Scrotal Exam</span>)</bdi>:</strong> اخلع الملابس السفلية وافحص الخصيتين في كل طفل ذكر يشكو من ألم بطن/جنب لاستبعاد <span class="en-term">Testicular Torsion</span> (تلف خلال 6 ساعات)!<br>
               • <strong>المسكن الوريدي الأول الآمن (<span class="trade-pill">Perfalgan 1g/100mL IV</span>):</strong><br>
               &nbsp;&nbsp;<span class="math-pill">الجرعة بالـ سم (mL) = وزن الطفل (كجم) × 1.5</span> بالوريد ببطء على مدار 15 دقيقة (مثال: 10 كجم ⟵ 15 سم وريدياً).<br>
               • <strong>عند غياب الجفاف فقط:</strong> <span class="trade-pill">Brufen Syrup</span> (<span class="math-pill">الوزن ÷ 4</span> كل 8 ساعات) + <span class="trade-pill">Visceralgine Syrup</span> (<span class="math-pill">الوزن ÷ 6</span> كل 8 ساعات) + <span class="trade-pill">Dolphin 12.5mg</span> (1–3 سنوات) أو <span class="trade-pill">25mg</span> (&gt;3 سنوات).
             </div>
             <p>
-              • <strong>ب. دستور الحامل (<span class="en-term">Pregnancy Renal Colic</span>):</strong><br>
-              &nbsp;&nbsp;— استبعد أولاً: <span class="en-term">Ruptured Ectopic</span>، <span class="en-term">Placental Abruption</span>، و<strong>الزائدة المرتفعة بالرحم للجنب الأيمن</strong>، والتوسع الفسيولوجي للحالب الأيمن (<span class="en-term">90% Dextrorotation</span>).<br>
-              &nbsp;&nbsp;— <strong>التصوير:</strong> 1) <span class="en-term">Ultrasound</span>، 2) <strong><span class="math-pill">Non-Contrast MRI</span></strong> (ممنوع <span class="en-term">CT / KUB</span>!).<br>
-              &nbsp;&nbsp;— <strong>العلاج الآمن:</strong> <span class="trade-pill">Perfalgan IV / Paramol</span> + <span class="trade-pill">Visceralgine / Buscopan Amp</span> + <span class="trade-pill">Navidoxine / Zofran</span> (⛔ <strong>ممنوع <span class="trade-pill">Ketolac/Voltaren</span> وممنوع <span class="trade-pill">Omnic</span>!</strong> وعند الفشل: <span class="en-term">DJ Stent / PCN</span>).
-            </p>
+              • <strong>ب. دستور الحامل <bdi dir="ltr" class="paren-unit">(<span class="en-term">Pregnancy Renal Colic</span>)</bdi>:</strong><br>
+              &nbsp;&nbsp;— استبعد أولاً: <span class="en-term">Ruptured Ectopic</span>، <span class="en-term">Placental Abruption</span>، و<strong>الزائدة المرتفعة بالرحم للجنب الأيمن</strong>، والتوسع الفسيولوجي للحالب الأيمن <bdi dir="ltr" class="paren-unit">(<span class="en-term">90% Dextrorotation</span>)</bdi>.<br>
+              &nbsp;&nbsp;— <strong>التصوير:</strong> 1) <span class="en-term">Ultrasound</span>. 2) <strong><span class="math-pill">Non-Contrast MRI</span></strong> (ممنوع <span class="en-term">CT / KUB</span>!).<br>
+              &nbsp;&nbsp;— <strong>العلاج الآمن:</strong> <span class="trade-pill">Perfalgan IV / Paramol</span> + <span class="trade-pill">Visceralgine / Buscopan Amp</span> + <span class="trade-pill">Navidoxine / Zofran</span> (⛔ <strong>ممنوع <span class="trade-pill">Ketolac/Voltaren</span> وممنوع <span class="trade-pill">Omnic</span>!</strong> وعند الفشل: <span class="en-term">DJ Stent / PCN</span>). </p>
           </div>
 
           <!-- Card 6: Hydration/Calcium Myths, Secondary Prevention & Medico-Legal DAMA/NAI -->
           <div class="level1-card" style="border-top: 5px solid var(--warning);">
             <h3 style="color:var(--warning);">⚖️ 6. تصحيح خرافات المياه والكالسيوم، الوقاية، وبروتوكول DAMA القانوني</h3>
             <div class="formula-box" style="border-right-color:var(--warning);">
-              <strong>تفكيك الخرافات الغذائية والوقائية (<span class="en-term">Clinical Myths Deconstruction</span>):</strong><br>
+              <strong>تفكيك الخرافات الغذائية والوقائية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Clinical Myths Deconstruction</span>)</bdi>:</strong><br>
               1) <strong>خرافة شرب لترات ماء أثناء قمة المغص:</strong> يرفع الضغط الهيدروستاتيكي داخل الكلية المسدودة ويفاقم الألم! اشرب باعتدال وقت الألم، وابدأ الإرواء المكثف (<span class="math-pill">Urine Output ≥ 2 L/day = 2.5–3 L intake</span>) بعد سكون النوبة.<br>
-              2) <strong>خرافة منع الكالسيوم والألبان:</strong> منع الكالسيوم يترك الأوكسالات حرة في الأمعاء فيزيد امتصاصها للبول (<span class="en-term">Hyperoxaluria</span>) ويزيد الحصوات! حافظ على الكالسيوم الطبيعي وقلل <strong>الأوكسالات والملح والمشروبات الغازية الغامقة (<span class="en-term">Phosphoric acid</span>)</strong>.
+              2) <strong>خرافة منع الكالسيوم والألبان:</strong> منع الكالسيوم يترك الأوكسالات حرة في الأمعاء فيزيد امتصاصها للبول <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hyperoxaluria</span>)</bdi> ويزيد الحصوات! حافظ على الكالسيوم الطبيعي وقلل <strong>الأوكسالات والملح والمشروبات الغازية الغامقة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Phosphoric acid</span>)</bdi></strong>.
             </div>
             <p>
-              • <strong>الوقاية الدوائية من التكرار (<span class="en-term">Secondary Prevention</span>):</strong> تصفية البول بشاش لتحليل الحصوة + <span class="en-term">24h Urine &amp; Serum Ca (PTH)</span>؛ للأوكسالات/الكالسيوم: <span class="trade-pill">Epimag eff</span> + <span class="trade-pill">Esidrex 25mg</span>؛ لليوريك: <span class="trade-pill">Urivin eff</span> + <span class="trade-pill">Zyloric 100/300mg</span>.<br>
-              • <strong>القانون الطبي (<span class="en-term">DAMA &amp; Charting</span>):</strong> فحص الأهلية العقلية قبل توقيع الخروج ضد النصح (<span class="en-term">DAMA</span>)، منع المزيل الأبيض (<span class="en-term">Single line + "Error"</span>)، وعدم كتابة ألفاظ غير طبية كـ «متمارض»، وإغلاق <span class="en-term">Z-Line</span>.
-            </p>
+              • <strong>الوقاية الدوائية من التكرار <bdi dir="ltr" class="paren-unit">(<span class="en-term">Secondary Prevention</span>)</bdi>:</strong> تصفية البول بشاش لتحليل الحصوة + <span class="en-term">24h Urine &amp; Serum Ca (PTH)</span>؛ للأوكسالات/الكالسيوم: <span class="trade-pill">Epimag eff</span> + <span class="trade-pill">Esidrex 25mg</span>. لليوريك: <span class="trade-pill">Urivin eff</span> + <span class="trade-pill">Zyloric 100/300mg</span>.<br>
+              • <strong>القانون الطبي <bdi dir="ltr" class="paren-unit">(<span class="en-term">DAMA &amp; Charting</span>)</bdi>:</strong> فحص الأهلية العقلية قبل توقيع الخروج ضد النصح <bdi dir="ltr" class="paren-unit">(<span class="en-term">DAMA</span>)</bdi>، منع المزيل الأبيض <bdi dir="ltr" class="paren-unit">(<span class="en-term">Single line + "Error"</span>)</bdi>، وعدم كتابة ألفاظ غير طبية كـ «متمارض»، وإغلاق <span class="en-term">Z-Line</span>. </p>
           </div>
         </div>
 
@@ -1421,39 +1438,39 @@
                 <th>الموقف الإكلينيكي في الطوارئ أو العيادة</th>
                 <th>أداة التصوير والفحص الإلزامي</th>
                 <th>البروتوكول الدوائي أو الجراحي المعتمد في مصر</th>
-                <th>الفخ القاتل الذي يجب تجنبه (<span class="en-term">Fatal Trap</span>)</th>
+                <th>الفخ القاتل الذي يجب تجنبه <bdi dir="ltr" class="paren-unit">(<span class="en-term">Fatal Trap</span>)</bdi></th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>1. نوبة مغص كلوي حادة في بالغ مستقر (Creatinine ≤ 1.5)</strong></td>
-                <td>فحص النبض والضغط + <span class="en-term">Urinalysis &amp; Creatinine</span> + <span class="en-term">Ultrasound / NCCT</span>.</td>
-                <td><span class="math-pill">500mL NS + Ketolac 30mg + Visceralgine Amp</span> على 20–30 دقيقة؛ وعند عدم الاستجابة <span class="trade-pill">Nalufin 10mg Slow IV</span>.</td>
-                <td>خلط <span class="trade-pill">Spasmofen</span> مع أدوية أخرى بنفس السرنجة، أو تكرار حقن الـ NSAIDs، أو إعطاء محاليل سريعة لمريض فشل قلب!</td>
+                <td data-label="الموقف الإكلينيكي في الطوارئ أو العيادة"><strong>1. نوبة مغص كلوي حادة في بالغ مستقر (Creatinine ≤ 1.5)</strong></td>
+                <td data-label="أداة التصوير والفحص الإلزامي">فحص النبض والضغط + <span class="en-term">Urinalysis &amp; Creatinine</span> + <span class="en-term">Ultrasound / NCCT</span>.</td>
+                <td data-label="البروتوكول الدوائي أو الجراحي المعتمد في مصر"><span class="math-pill">500mL NS + Ketolac 30mg + Visceralgine Amp</span> على 20–30 دقيقة؛ وعند عدم الاستجابة <span class="trade-pill">Nalufin 10mg Slow IV</span>.</td>
+                <td data-label="الفخ القاتل الذي يجب تجنبه ( Fatal Trap )">خلط <span class="trade-pill">Spasmofen</span> مع أدوية أخرى بنفس السرنجة، أو تكرار حقن الـ NSAIDs، أو إعطاء محاليل سريعة لمريض فشل قلب!</td>
               </tr>
               <tr>
-                <td><strong>2. حصوة أسفل الحالب &lt; 10 مم بعد استقرار الألم (MET)</strong></td>
-                <td>تصفية البول بشاش + <strong>إعادة السونار وتحليل البول بعد أسبوعين إجبارياً</strong>.</td>
-                <td><span class="trade-pill">Tamsulin / Omnic OCAS 0.4mg</span> مساءً قبل النوم + <span class="trade-pill">Cataflam 50mg BID × 3–5d</span> + <span class="trade-pill">Rowatinex</span> + <span class="trade-pill">Proximol</span>.</td>
-                <td>اعتبار اختفاء الألم شفاءً وإهمال سونار الأسبوعين (فخ الانسداد الصامت وموت الكلية <span class="en-term">Silent Hydronephrosis</span>)!</td>
+                <td data-label="الموقف الإكلينيكي في الطوارئ أو العيادة"><strong>2. حصوة أسفل الحالب &lt; 10 مم بعد استقرار الألم (MET)</strong></td>
+                <td data-label="أداة التصوير والفحص الإلزامي">تصفية البول بشاش + <strong>إعادة السونار وتحليل البول بعد أسبوعين إجبارياً</strong>.</td>
+                <td data-label="البروتوكول الدوائي أو الجراحي المعتمد في مصر"><span class="trade-pill">Tamsulin / Omnic OCAS 0.4mg</span> مساءً قبل النوم + <span class="trade-pill">Cataflam 50mg BID × 3–5d</span> + <span class="trade-pill">Rowatinex</span> + <span class="trade-pill">Proximol</span>.</td>
+                <td data-label="الفخ القاتل الذي يجب تجنبه ( Fatal Trap )">اعتبار اختفاء الألم شفاءً وإهمال سونار الأسبوعين (فخ الانسداد الصامت وموت الكلية <span class="en-term">Silent Hydronephrosis</span>)!</td>
               </tr>
               <tr>
-                <td><strong>3. ثالوث الحصوة الملتهبة (<span class="en-term">Stone + Fever/Rigors + Pain</span>) أو <span class="en-term">Anuria</span></strong></td>
-                <td>سونار عاجل / <span class="en-term">NCCT</span> + مزارع دم وبول + <span class="en-term">Creatinine &amp; K+</span>.</td>
-                <td><strong>طوارئ مسالك قصوى:</strong> محاليل وريدية + <span class="trade-pill">Ceftriaxone 1–2g IV</span> + <strong>تصريف جراحي فوري بـ <span class="en-term">DJ Stent</span> أو <span class="en-term">PCN</span>!</strong></td>
-                <td>تسكين المريض بالأفيونات وصرفه للمنزل أو الاكتفاء بالمضاد الحيوي دون فك الانسداد الجراحي!</td>
+                <td data-label="الموقف الإكلينيكي في الطوارئ أو العيادة"><strong>3. ثالوث الحصوة الملتهبة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Stone + Fever/Rigors + Pain</span>)</bdi> أو <span class="en-term">Anuria</span></strong></td>
+                <td data-label="أداة التصوير والفحص الإلزامي">سونار عاجل / <span class="en-term">NCCT</span> + مزارع دم وبول + <span class="en-term">Creatinine &amp; K+</span>.</td>
+                <td data-label="البروتوكول الدوائي أو الجراحي المعتمد في مصر"><strong>طوارئ مسالك قصوى:</strong> محاليل وريدية + <span class="trade-pill">Ceftriaxone 1–2g IV</span> + <strong>تصريف جراحي فوري بـ <span class="en-term">DJ Stent</span> أو <span class="en-term">PCN</span>!</strong></td>
+                <td data-label="الفخ القاتل الذي يجب تجنبه ( Fatal Trap )">تسكين المريض بالأفيونات وصرفه للمنزل أو الاكتفاء بالمضاد الحيوي دون فك الانسداد الجراحي!</td>
               </tr>
               <tr>
-                <td><strong>4. طفل يصرخ من ألم بالجنب أو البطن (<span class="en-term">Pediatric Colic</span>)</strong></td>
-                <td><strong>فحص الخصيتين إلزامياً (<span class="en-term">Scrotal Exam</span>)</strong> + بطن + <span class="en-term">Ultrasound</span> (بدون CT).</td>
-                <td><span class="trade-pill">Perfalgan IV</span> بجرعة <span class="math-pill">الوزن × 1.5 سم</span> وريدياً ببطء + <span class="trade-pill">Visceralgine Syrup</span> (<span class="math-pill">الوزن ÷ 6</span>) + <span class="trade-pill">Brufen</span> (لو مرتوٍ تماماً).</td>
-                <td>نسيان كشف الخصية وتفويت <span class="en-term">Testicular Torsion</span>، أو حقن <span class="trade-pill">Ketolac/Voltaren</span> لطفل &lt;16 سنة أو طفل جاف!</td>
+                <td data-label="الموقف الإكلينيكي في الطوارئ أو العيادة"><strong>4. طفل يصرخ من ألم بالجنب أو البطن <bdi dir="ltr" class="paren-unit">(<span class="en-term">Pediatric Colic</span>)</bdi></strong></td>
+                <td data-label="أداة التصوير والفحص الإلزامي"><strong>فحص الخصيتين إلزامياً <bdi dir="ltr" class="paren-unit">(<span class="en-term">Scrotal Exam</span>)</bdi></strong> + بطن + <span class="en-term">Ultrasound</span> (بدون CT).</td>
+                <td data-label="البروتوكول الدوائي أو الجراحي المعتمد في مصر"><span class="trade-pill">Perfalgan IV</span> بجرعة <span class="math-pill">الوزن × 1.5 سم</span> وريدياً ببطء + <span class="trade-pill">Visceralgine Syrup</span> (<span class="math-pill">الوزن ÷ 6</span>) + <span class="trade-pill">Brufen</span> (لو مرتوٍ تماماً).</td>
+                <td data-label="الفخ القاتل الذي يجب تجنبه ( Fatal Trap )">نسيان كشف الخصية وتفويت <span class="en-term">Testicular Torsion</span>، أو حقن <span class="trade-pill">Ketolac/Voltaren</span> لطفل &lt;16 سنة أو طفل جاف!</td>
               </tr>
               <tr>
-                <td><strong>5. امرأة حامل بألم خاصرة حاد (<span class="en-term">Pregnant Flank Pain</span>)</strong></td>
-                <td>نفي <span class="en-term">Ectopic / Abruption</span> + <strong>1) <span class="en-term">Ultrasound</span>، 2) <span class="en-term">Non-Contrast MRI</span></strong>.</td>
-                <td><span class="trade-pill">Perfalgan 1g IV / Paramol</span> + <span class="trade-pill">Visceralgine / Buscopan Amp</span> + <span class="trade-pill">Navidoxine / Zofran</span> (أو <span class="en-term">DJ Stent</span>).</td>
-                <td>طلب أشعة <span class="en-term">CT / KUB</span> للحامل، أو إعطاؤها <span class="trade-pill">Ketolac / Voltaren / Cataflam</span> (غلق <span class="en-term">Ductus Arteriosus</span>) أو <span class="trade-pill">Omnic</span>!</td>
+                <td data-label="الموقف الإكلينيكي في الطوارئ أو العيادة"><strong>5. امرأة حامل بألم خاصرة حاد <bdi dir="ltr" class="paren-unit">(<span class="en-term">Pregnant Flank Pain</span>)</bdi></strong></td>
+                <td data-label="أداة التصوير والفحص الإلزامي">نفي <span class="en-term">Ectopic / Abruption</span> + <strong>1) <span class="en-term">Ultrasound</span>، 2) <span class="en-term">Non-Contrast MRI</span></strong>.</td>
+                <td data-label="البروتوكول الدوائي أو الجراحي المعتمد في مصر"><span class="trade-pill">Perfalgan 1g IV / Paramol</span> + <span class="trade-pill">Visceralgine / Buscopan Amp</span> + <span class="trade-pill">Navidoxine / Zofran</span> (أو <span class="en-term">DJ Stent</span>).</td>
+                <td data-label="الفخ القاتل الذي يجب تجنبه ( Fatal Trap )">طلب أشعة <span class="en-term">CT / KUB</span> للحامل، أو إعطاؤها <span class="trade-pill">Ketolac / Voltaren / Cataflam</span> (غلق <span class="en-term">Ductus Arteriosus</span>) أو <span class="trade-pill">Omnic</span>!</td>
               </tr>
             </tbody>
           </table>
@@ -1468,7 +1485,7 @@
               ✅ متتبع إنجاز المحطات الإكلينيكية الـ 11 (Micro-sections Study Progress Tracker)
             </div>
             <p style="font-size:0.83rem; color:var(--text-secondary); margin-top:0.15rem;">
-              ضع علامة صح (<span class="en-term">Checkbox</span>) أمام كل محطة من المحطات الـ 11 تنتهي من مذاكرتها ومراجعتها لتعرف بدقة ما أنجزته وما تبقى لك (يُحفظ تلقائياً في متصفحك).
+              ضع علامة صح <bdi dir="ltr" class="paren-unit">(<span class="en-term">Checkbox</span>)</bdi> أمام كل محطة من المحطات الـ 11 تنتهي من مذاكرتها ومراجعتها لتعرف بدقة ما أنجزته وما تبقى لك (يُحفظ تلقائياً في متصفحك).
             </p>
           </div>
           <div class="micro-progress-stats">
@@ -1520,33 +1537,31 @@
               </label>
               <span class="micro-badge">Micro-section 1</span>
               <span class="sub-badge">Subsection 6.1: Triage &amp; Surgical Emergencies</span>
-              <span class="acc-title">الفرز والتثبيت الأولي (<span class="en-term">Triage &amp; Stabilization</span>): اصطياد الكوارث الجراحية والوعائية (<span class="en-term">Ruptured AAA &amp; Infected Obstructed Kidney</span>)</span>
+              <span class="acc-title">الفرز والتثبيت الأولي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Triage &amp; Stabilization</span>)</bdi>: اصطياد الكوارث الجراحية والوعائية <bdi dir="ltr">(&#8288;<span class="en-term">Ruptured AAA &amp; Infected Obstructed Kidney</span>&#8288;)</bdi></span>
             </div>
             <span class="acc-chevron">▼</span>
           </div>
           <div class="accordion-body">
             <div class="grid-2" style="margin-bottom:0.85rem;">
               <div class="calc-card" style="border-top:4px solid var(--danger);">
-                <div class="calc-title" style="color:var(--danger);">💓 1. عقلية الفرز وفحص الـ ABCDE والعلامات الحيوية (<span class="en-term">The Triage Mindset</span>)</div>
+                <div class="calc-title" style="color:var(--danger);">💓 1. عقلية الفرز وفحص الـ ABCDE والعلامات الحيوية <bdi dir="ltr" class="paren-unit">(<span class="en-term">The Triage Mindset</span>)</bdi></div>
                 <p style="font-size:0.85rem;">
                   • القاعدة الذهبية من <span class="en-term">Oxford Handbook of Emergency Medicine</span>: <strong>«لا تشخص المغص الكلوي إلا بعد استبعاد الكوارث!»</strong><br>
-                  • مريض المغص الكلوي الحقيقي يكون ضغطه مرتفعاً أو طبيعياً بسبب نشاط الجهاز السمبثاوي؛ فإذا وجدت المريض يعاني من <strong>هبوط في الضغط (<span class="en-term">Hypotension</span>) وتسارع في النبض (<span class="en-term">Tachycardia</span>)</strong> مع ألم الجنب، فهذه ليست حصوة عادية بل <strong>انفجار تمدد الشريان الأورطي (<span class="en-term">Ruptured AAA</span>) أو صدمة تسممية (<span class="en-term">Urosepsis</span>)!</strong>
+                  • مريض المغص الكلوي الحقيقي يكون ضغطه مرتفعاً أو طبيعياً بسبب نشاط الجهاز السمبثاوي. فإذا وجدت المريض يعاني من <strong>هبوط في الضغط <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hypotension</span>)</bdi> وتسارع في النبض <bdi dir="ltr" class="paren-unit">(<span class="en-term">Tachycardia</span>)</bdi></strong> مع ألم الجنب، فهذه ليست حصوة عادية بل <strong>انفجار تمدد الشريان الأورطي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Ruptured AAA</span>)</bdi> أو صدمة تسممية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Urosepsis</span>)</bdi>!</strong>
                 </p>
               </div>
               <div class="calc-card" style="border-top:4px solid var(--primary);">
-                <div class="calc-title">🔪 2. الكارثتان الجراحيتان اللتان لا يُسمح بتفويتهما (<span class="en-term">Must-Not-Miss Emergencies</span>)</div>
+                <div class="calc-title">🔪 2. الكارثتان الجراحيتان اللتان لا يُسمح بتفويتهما <bdi dir="ltr" class="paren-unit">(<span class="en-term">Must-Not-Miss Emergencies</span>)</bdi></div>
                 <p style="font-size:0.85rem;">
-                  • <strong>1) تسلخ أو انفجار الشريان الأورطي البطني (<span class="en-term">Aortic Dissection / Ruptured AAA</span>):</strong> خاصة في كبار السن (<span class="math-pill">&gt; 60 Years</span>) أو مرضى الضغط الذين يصابون بـ «أول نوبة مغص كلوي في حياتهم» بألم تمزيقي (<span class="en-term">Tearing/Ripping back pain</span>)؛ أوقف التفكير في الحصوات وافحص البطن للكتلة النابضة (<span class="en-term">Pulsatile abdominal mass</span>) واطلب <span class="en-term">Bedside FAST / CT Angiography</span>.<br>
-                  • <strong>2) الكلية المسدودة الملتهبة (<span class="en-term">Infected Obstructed Kidney</span>):</strong> حصوة + حرارة (<span class="en-term">Fever</span>) = <span class="en-term">Urosepsis</span> تتطلب تصريفاً جراحياً عاجلاً (<span class="en-term">Urgent Urological Decompression</span>).
-                </p>
+                  • <strong>1) تسلخ أو انفجار الشريان الأورطي البطني <bdi dir="ltr">(&#8288;<span class="en-term">Aortic Dissection / Ruptured AAA</span>&#8288;)</bdi>:</strong> خاصة في كبار السن (<span class="math-pill">&gt; 60 Years</span>) أو مرضى الضغط الذين يصابون بـ «أول نوبة مغص كلوي في حياتهم» بألم تمزيقي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Tearing/Ripping back pain</span>)</bdi>. أوقف التفكير في الحصوات وافحص البطن للكتلة النابضة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Pulsatile abdominal mass</span>)</bdi> واطلب <span class="en-term">Bedside FAST / CT Angiography</span>.<br>
+                  • <strong>2) الكلية المسدودة الملتهبة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Infected Obstructed Kidney</span>)</bdi>:</strong> حصوة + حرارة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Fever</span>)</bdi> = <span class="en-term">Urosepsis</span> تتطلب تصريفاً جراحياً عاجلاً <bdi dir="ltr">(&#8288;<span class="en-term">Urgent Urological Decompression</span>&#8288;)</bdi>. </p>
               </div>
             </div>
 
             <div class="callout callout-purple">
-              <div class="callout-title">⚖️ قاعدة التوثيق الدفاعي منذ الدقيقة الأولى (<span class="en-term">Defensive ER Log Rule</span>)</div>
+              <div class="callout-title">⚖️ قاعدة التوثيق الدفاعي منذ الدقيقة الأولى <bdi dir="ltr" class="paren-unit">(<span class="en-term">Defensive ER Log Rule</span>)</bdi></div>
               <p style="font-size:0.86rem;">
-                • عند تدوين الحالة في تذكرة الطوارئ، اكتب نصاً: <strong>«تم نفي وجود علامات التهاب بريتوني (<span class="en-term">No peritonitis</span>) ونفي وجود كتلة بطنية نابضة (<span class="en-term">No pulsatile abdominal mass</span>) بالفحص السريري»</strong>، وانتبه لأي مريض مسن يأتي بأول نوبة مغص كلوي في حياته (<span class="en-term">First-ever attack in elderly</span>).
-              </p>
+                • عند تدوين الحالة في تذكرة الطوارئ، اكتب نصاً: <strong>«تم نفي وجود علامات التهاب بريتوني <bdi dir="ltr" class="paren-unit">(<span class="en-term">No peritonitis</span>)</bdi> ونفي وجود كتلة بطنية نابضة <bdi dir="ltr" class="paren-unit">(<span class="en-term">No pulsatile abdominal mass</span>)</bdi> بالفحص السريري»</strong>. وانتبه لأي مريض مسن يأتي بأول نوبة مغص كلوي في حياته <bdi dir="ltr" class="paren-unit">(<span class="en-term">First-ever attack in elderly</span>)</bdi>. </p>
             </div>
           </div>
         </article>
@@ -1561,28 +1576,26 @@
               </label>
               <span class="micro-badge">Micro-section 2</span>
               <span class="sub-badge">Subsection 6.1: Loin-to-Groin &amp; Mimics</span>
-              <span class="acc-title">اللوحة السريرية: قصة الـ <span class="en-term">Loin-to-Groin</span>، المريض المتلوي مقابل الساكن، والتشخيص التفريقي (<span class="en-term">Retrocecal Appendicitis, Ectopic &amp; Torsion</span>)</span>
+              <span class="acc-title">اللوحة السريرية: قصة الـ <span class="en-term">Loin-to-Groin</span>، المريض المتلوي مقابل الساكن، والتشخيص التفريقي <bdi dir="ltr">(&#8288;<span class="en-term">Retrocecal Appendicitis, Ectopic &amp; Torsion</span>&#8288;)</bdi></span>
             </div>
             <span class="acc-chevron">▼</span>
           </div>
           <div class="accordion-body">
             <div class="grid-2" style="margin-bottom:0.85rem;">
               <div class="calc-card" style="border-top:4px solid var(--primary);">
-                <div class="calc-title">🎯 1. اللحن السريري للمغص الكلوي (<span class="en-term">80% History-Driven Diagnosis</span>)</div>
+                <div class="calc-title">🎯 1. اللحن السريري للمغص الكلوي <bdi dir="ltr" class="paren-unit">(<span class="en-term">80% History-Driven Diagnosis</span>)</bdi></div>
                 <p style="font-size:0.85rem;">
-                  • <strong>إشعاع الألم الكلاسيكي (<span class="en-term">Loin-to-Groin Radiation</span>):</strong> يبدأ الألم في الخاصرة (<span class="en-term">Flank</span>) وينتقل مع حركة الحصوة في الحالب إلى المنطقة الإربية (<span class="en-term">Groin</span>) أو الخصية/الشفرين عبر العصب التناسلي الفخذي (<span class="en-term">Genitofemoral nerve</span>).<br>
-                  • <strong>طبيعة الألم وحركة المريض:</strong> ألم مغصي متموج (<span class="en-term">Crescendo-decrescendo waves</span>)؛ المريض <strong>يتلوى ولا يجد أي وضعية مريحة (<span class="en-term">Restless / Writhes in pain</span>)</strong>، على عكس مريض التهاب البريتون (<span class="en-term">Peritonitis</span>) الذي يظل ساكناً تماماً!<br>
-                  • <strong>الأعراض المصاحبة:</strong> غثيان وقيء بسبب التنبيه المبهمي (<span class="en-term">Vagal stimulation</span>)، وأعراض تهيجية بولية (<span class="en-term">Frequency, Urgency, Dysuria</span>) عندما تقترب الحصوة من المثانة في أسفل الحالب (<span class="en-term">Distal Ureter / VUJ</span>).
-                </p>
+                  • <strong>إشعاع الألم الكلاسيكي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Loin-to-Groin Radiation</span>)</bdi>:</strong> يبدأ الألم في الخاصرة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Flank</span>)</bdi> وينتقل مع حركة الحصوة في الحالب إلى المنطقة الإربية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Groin</span>)</bdi> أو الخصية/الشفرين عبر العصب التناسلي الفخذي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Genitofemoral nerve</span>)</bdi>.<br>
+                  • <strong>طبيعة الألم وحركة المريض:</strong> ألم مغصي متموج <bdi dir="ltr" class="paren-unit">(<span class="en-term">Crescendo-decrescendo waves</span>)</bdi>. المريض <strong>يتلوى ولا يجد أي وضعية مريحة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Restless / Writhes in pain</span>)</bdi></strong>، على عكس مريض التهاب البريتون <bdi dir="ltr" class="paren-unit">(<span class="en-term">Peritonitis</span>)</bdi> الذي يظل ساكناً تماماً!<br>
+                  • <strong>الأعراض المصاحبة:</strong> غثيان وقيء بسبب التنبيه المبهمي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Vagal stimulation</span>)</bdi>. وأعراض تهيجية بولية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Frequency, Urgency, Dysuria</span>)</bdi> عندما تقترب الحصوة من المثانة في أسفل الحالب <bdi dir="ltr" class="paren-unit">(<span class="en-term">Distal Ureter / VUJ</span>)</bdi>. </p>
               </div>
               <div class="calc-card" style="border-top:4px solid var(--danger);">
-                <div class="calc-title" style="color:var(--danger);">🕵️ 2. المحاكيات القاتلة وفخ طبيب الامتياز (<span class="en-term">Differential Diagnosis &amp; Intern Trap</span>)</div>
+                <div class="calc-title" style="color:var(--danger);">🕵️ 2. المحاكيات القاتلة وفخ طبيب الامتياز <bdi dir="ltr">(&#8288;<span class="en-term">Differential Diagnosis &amp; Intern Trap</span>&#8288;)</bdi></div>
                 <p style="font-size:0.85rem;">
-                  • <strong>الجهاز الهضمي:</strong> التهاب الزائدة الدودية خلف الأعور (<span class="en-term">Retrocecal Appendicitis</span>) يحاكي ألم الكلية اليمنى!<br>
+                  • <strong>الجهاز الهضمي:</strong> التهاب الزائدة الدودية خلف الأعور <bdi dir="ltr" class="paren-unit">(<span class="en-term">Retrocecal Appendicitis</span>)</bdi> يحاكي ألم الكلية اليمنى!<br>
                   • <strong>الأوعية الدموية:</strong> <span class="en-term">Aortic Dissection / Ruptured AAA</span> في المسنين.<br>
-                  • <strong>الجهاز التناسلي للأنثى:</strong> الحمل خارج الرحم (<span class="en-term">Ectopic Pregnancy</span>) أو التواء المبيض (<span class="en-term">Ovarian Torsion</span>) ⟵ <strong>اطلب <span class="math-pill">Urine β-hCG</span> فوراً قبل أي أشعة مقطعية!</strong><br>
-                  • 🚨 <strong>فخ الامتياز (<span class="en-term">Intern Trap</span>):</strong> التسرع بتشخيص <span class="en-term">UTI</span> وصرف مضاد حيوي لمجرد وجود حرقان بول (<span class="en-term">Dysuria</span>) مع حصوة أسفل الحالب؛ الحصوة تسبب تهيجاً ميكانيكياً (<span class="en-term">Irritative symptoms</span>) وليس بالضرورة عدوى بكتيرية!
-                </p>
+                  • <strong>الجهاز التناسلي للأنثى:</strong> الحمل خارج الرحم <bdi dir="ltr" class="paren-unit">(<span class="en-term">Ectopic Pregnancy</span>)</bdi> أو التواء المبيض <bdi dir="ltr" class="paren-unit">(<span class="en-term">Ovarian Torsion</span>)</bdi> ⟵ <strong>اطلب <span class="math-pill">Urine β-hCG</span> فوراً قبل أي أشعة مقطعية!</strong><br>
+                  • 🚨 <strong>فخ الامتياز <bdi dir="ltr" class="paren-unit">(<span class="en-term">Intern Trap</span>)</bdi>:</strong> التسرع بتشخيص <span class="en-term">UTI</span> وصرف مضاد حيوي لمجرد وجود حرقان بول <bdi dir="ltr" class="paren-unit">(<span class="en-term">Dysuria</span>)</bdi> مع حصوة أسفل الحالب. الحصوة تسبب تهيجاً ميكانيكياً <bdi dir="ltr" class="paren-unit">(<span class="en-term">Irritative symptoms</span>)</bdi> وليس بالضرورة عدوى بكتيرية! </p>
               </div>
             </div>
           </div>
@@ -1598,37 +1611,36 @@
               </label>
               <span class="micro-badge">Micro-section 3</span>
               <span class="sub-badge">Subsection 6.1: Red Flags &amp; Infected Stone Triad</span>
-              <span class="acc-title">علامات الخطر القصوى: انقطاع البول (<span class="en-term">Anuria</span>)، الكلية الوحيدة (<span class="en-term">Solitary Kidney</span>)، وثالوث الحصوة الملتهبة (<span class="en-term">The "Infected Stone" Triad</span>)</span>
+              <span class="acc-title">علامات الخطر القصوى: انقطاع البول <bdi dir="ltr" class="paren-unit">(<span class="en-term">Anuria</span>)</bdi>، الكلية الوحيدة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Solitary Kidney</span>)</bdi>، وثالوث الحصوة الملتهبة <bdi dir="ltr" class="paren-unit">(<span class="en-term">The "Infected Stone" Triad</span>)</bdi></span>
             </div>
             <span class="acc-chevron">▼</span>
           </div>
           <div class="accordion-body">
             <div class="grid-3" style="margin-bottom:0.85rem;">
               <div class="calc-card" style="border-top:4px solid var(--danger);">
-                <div class="calc-title" style="color:var(--danger);">🛑 1. انقطاع البول (<span class="en-term">Anuria &lt; 100 mL/24h</span>)</div>
+                <div class="calc-title" style="color:var(--danger);">🛑 1. انقطاع البول <bdi dir="ltr" class="paren-unit">(<span class="en-term">Anuria &lt; 100 mL/24h</span>)</bdi></div>
                 <p style="font-size:0.84rem;">
-                  • يعني انسداد الحالبين معاً (<span class="en-term">Bilateral obstruction</span>) أو انسداد كلية وحيدة عاملة (<span class="en-term">Obstruction of a solitary functioning kidney</span>) = فشل كلوي حاد انسدادي!<br>
+                  • يعني انسداد الحالبين معاً <bdi dir="ltr" class="paren-unit">(<span class="en-term">Bilateral obstruction</span>)</bdi> أو انسداد كلية وحيدة عاملة <bdi dir="ltr">(&#8288;<span class="en-term">Obstruction of a solitary functioning kidney</span>&#8288;)</bdi> = فشل كلوي حاد انسدادي!<br>
                   • لا تنتظر التحاليل؛ اطلب <strong><span class="en-term">Urgent Ultrasound</span></strong> واستدعِ المسالك فوراً لتركيب <span class="en-term">PCN</span> أو <span class="en-term">Ureteral Stent</span>.
                 </p>
               </div>
               <div class="calc-card" style="border-top:4px solid var(--warning);">
-                <div class="calc-title" style="color:var(--warning);">🛡️ 2. مريض الكلية الوحيدة (<span class="en-term">Solitary Kidney</span>)</div>
+                <div class="calc-title" style="color:var(--warning);">🛡️ 2. مريض الكلية الوحيدة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Solitary Kidney</span>)</bdi></div>
                 <p style="font-size:0.84rem;">
-                  • أي انسداد بسيط في الكلية الوحيدة يدمر 100% من الكتلة الكلوية فوراً (<span class="en-term">Rapid AKI</span>).<br>
+                  • أي انسداد بسيط في الكلية الوحيدة يدمر 100% من الكتلة الكلوية فوراً <bdi dir="ltr" class="paren-unit">(<span class="en-term">Rapid AKI</span>)</bdi>.<br>
                   • ⛔ <strong>يُحظر إعطاؤه مسكنات <span class="generic-pill">NSAIDs</span> (<span class="trade-pill">Ketolac / Voltaren</span>)</strong> لأنها تقبض الشريان الوارد وتقلل <span class="en-term">Renal Blood Flow</span> فتفاقم الـ <span class="en-term">AKI</span>!
                 </p>
               </div>
               <div class="calc-card" style="border-top:4px solid var(--danger);">
-                <div class="calc-title" style="color:var(--danger);">💣 3. ثالوث الحصوة الملتهبة (<span class="en-term">Infected Stone Triad</span>)</div>
+                <div class="calc-title" style="color:var(--danger);">💣 3. ثالوث الحصوة الملتهبة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Infected Stone Triad</span>)</bdi></div>
                 <p style="font-size:0.84rem;">
-                  • 1) <strong>حصوة مؤكدة</strong> + 2) <strong>حمى (&gt;38°C) أو رعشة (<span class="en-term">Rigors</span>)</strong> + 3) <strong>ألم لا يستجيب للمسكنات (<span class="en-term">Intractable pain</span>)</strong>.<br>
-                  • الصديد المحبوس خلف الحصوة (<span class="en-term">Pyonephrosis</span>) يضخ السموم للدم؛ ابدأ <span class="trade-pill">Normal Saline / Ringer's</span> + <span class="trade-pill">Ceftriaxone 1–2g IV</span> + <strong>تصريف جراحي فوري (<span class="en-term">Emergent Decompression</span>)</strong>.
-                </p>
+                  • 1) <strong>حصوة مؤكدة</strong> + 2) <strong>حمى (&gt;38°C) أو رعشة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Rigors</span>)</bdi></strong> + 3) <strong>ألم لا يستجيب للمسكنات <bdi dir="ltr" class="paren-unit">(<span class="en-term">Intractable pain</span>)</bdi></strong>.<br>
+                  • الصديد المحبوس خلف الحصوة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Pyonephrosis</span>)</bdi> يضخ السموم للدم. ابدأ <span class="trade-pill">Normal Saline / Ringer's</span> + <span class="trade-pill">Ceftriaxone 1–2g IV</span> + <strong>تصريف جراحي فوري <bdi dir="ltr" class="paren-unit">(<span class="en-term">Emergent Decompression</span>)</bdi></strong>. </p>
               </div>
             </div>
 
             <div class="callout callout-danger">
-              <div class="callout-title">⚠️ فخ المسكنات الأفيونية في الحصوة الملتهبة (<span class="en-term">The Opioid Masking Trap</span>)</div>
+              <div class="callout-title">⚠️ فخ المسكنات الأفيونية في الحصوة الملتهبة <bdi dir="ltr" class="paren-unit">(<span class="en-term">The Opioid Masking Trap</span>)</bdi></div>
               <p style="font-size:0.86rem;">
                 • لا تخدعك المسكنات القوية (مثل <span class="trade-pill">Nalufin</span>)؛ فقد يبدو المريض هادئاً ومرتاحاً بعد الحقنة بينما الـ <span class="en-term">Sepsis</span> تتطور بصمت تحت الغطاء! راقب الحرارة والنبض والضغط باستمرار.
               </p>
@@ -1655,30 +1667,30 @@
               <table class="clinical-table">
                 <thead>
                   <tr>
-                    <th>أداة التصوير (<span class="en-term">Imaging Modality</span>)</th>
+                    <th>أداة التصوير <bdi dir="ltr" class="paren-unit">(<span class="en-term">Imaging Modality</span>)</bdi></th>
                     <th>الدور الإكلينيكي ومتى تختارها؟</th>
-                    <th>القوة التشخيصية (<span class="en-term">Sensitivity / Specificity</span>)</th>
-                    <th>الفخ السريري الشهير (<span class="en-term">Intern Trap</span>)</th>
+                    <th>القوة التشخيصية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Sensitivity / Specificity</span>)</bdi></th>
+                    <th>الفخ السريري الشهير <bdi dir="ltr" class="paren-unit">(<span class="en-term">Intern Trap</span>)</bdi></th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <td><strong>1. الأشعة المقطعية بدون صبغة (<span class="en-term">Non-Contrast CT Abdomen &amp; Pelvis - NCCT</span>)</strong></td>
-                    <td><strong>المعيار الذهبي الأول (<span class="en-term">Gold Standard</span>)</strong> في الطوارئ لألم الجنب الحاد ولنفي <span class="en-term">Appendicitis / AAA</span>.</td>
-                    <td>حساسية ونوعية <span class="math-pill">&gt; 95%</span>؛ تحدد مكان الحصوة وحجمها بالملليمتر وكثافتها ودرجة الـ <span class="en-term">Hydronephrosis</span>.</td>
-                    <td>⛔ <strong>إياك وطلب <span class="en-term">CT with Contrast</span></strong> لأن الصبغة المفرزة في الحالب تظهر بنفس كثافة الحصوة وتخفيها!</td>
+                    <td data-label="أداة التصوير ( Imaging Modality )"><strong>1. الأشعة المقطعية بدون صبغة <bdi dir="ltr">(&#8288;<span class="en-term">Non-Contrast CT Abdomen &amp; Pelvis - NCCT</span>&#8288;)</bdi></strong></td>
+                    <td data-label="الدور الإكلينيكي ومتى تختارها؟"><strong>المعيار الذهبي الأول <bdi dir="ltr" class="paren-unit">(<span class="en-term">Gold Standard</span>)</bdi></strong> في الطوارئ لألم الجنب الحاد ولنفي <span class="en-term">Appendicitis / AAA</span>.</td>
+                    <td data-label="القوة التشخيصية ( Sensitivity / Specificity )">حساسية ونوعية <span class="math-pill">&gt; 95%</span>؛ تحدد مكان الحصوة وحجمها بالملليمتر وكثافتها ودرجة الـ <span class="en-term">Hydronephrosis</span>.</td>
+                    <td data-label="الفخ السريري الشهير ( Intern Trap )">⛔ <strong>إياك وطلب <span class="en-term">CT with Contrast</span></strong> لأن الصبغة المفرزة في الحالب تظهر بنفس كثافة الحصوة وتخفيها!</td>
                   </tr>
                   <tr>
-                    <td><strong>2. الموجات الصوتية على البطن والحوض (<span class="en-term">Ultrasound - U/S</span>)</strong></td>
-                    <td><strong>الخيار الأول في الحوامل والأطفال</strong>، وفي المتابعة بعد أسبوعين، وكـ <span class="en-term">FAST scan</span> في المريض غير المستقر.</td>
-                    <td>ممتازة لرصد تضخم حوض الكلية (<span class="en-term">Hydronephrosis</span>) بدون إشعاع وبتكلفة اقتصادية في مصر.</td>
-                    <td>قليلة الحساسية لحصوات منتصف الحالب (<span class="en-term">Mid-ureter</span>) بسبب غازات الأمعاء؛ السونار السليم لا ينفي حصوة الحالب!</td>
+                    <td data-label="أداة التصوير ( Imaging Modality )"><strong>2. الموجات الصوتية على البطن والحوض <bdi dir="ltr" class="paren-unit">(<span class="en-term">Ultrasound - U/S</span>)</bdi></strong></td>
+                    <td data-label="الدور الإكلينيكي ومتى تختارها؟"><strong>الخيار الأول في الحوامل والأطفال</strong>، وفي المتابعة بعد أسبوعين، وكـ <span class="en-term">FAST scan</span> في المريض غير المستقر.</td>
+                    <td data-label="القوة التشخيصية ( Sensitivity / Specificity )">ممتازة لرصد تضخم حوض الكلية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hydronephrosis</span>)</bdi> بدون إشعاع وبتكلفة اقتصادية في مصر.</td>
+                    <td data-label="الفخ السريري الشهير ( Intern Trap )">قليلة الحساسية لحصوات منتصف الحالب <bdi dir="ltr" class="paren-unit">(<span class="en-term">Mid-ureter</span>)</bdi> بسبب غازات الأمعاء؛ السونار السليم لا ينفي حصوة الحالب!</td>
                   </tr>
                   <tr>
-                    <td><strong>3. الأشعة العادية على المسالك (<span class="en-term">Plain KUB X-Ray</span>)</strong></td>
-                    <td>دورها محدود جداً؛ تستخدم فقط لمتابعة حصوة معروفة سابقاً أنها معتمة للأشعة (<span class="en-term">Radiopaque</span>).</td>
-                    <td>ترى حصوات الكالسيوم (<span class="en-term">Calcium Oxalate/Phosphate</span>) فقط بحساسية 45–60%.</td>
-                    <td>⛔ <strong>حصوات حمض اليوريك (<span class="en-term">Uric Acid Stones</span>) شفافة للأشعة (<span class="en-term">Radiolucent</span>)</strong> ولا تظهر في الـ KUB أبداً!</td>
+                    <td data-label="أداة التصوير ( Imaging Modality )"><strong>3. الأشعة العادية على المسالك <bdi dir="ltr" class="paren-unit">(<span class="en-term">Plain KUB X-Ray</span>)</bdi></strong></td>
+                    <td data-label="الدور الإكلينيكي ومتى تختارها؟">دورها محدود جداً؛ تستخدم فقط لمتابعة حصوة معروفة سابقاً أنها معتمة للأشعة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Radiopaque</span>)</bdi>.</td>
+                    <td data-label="القوة التشخيصية ( Sensitivity / Specificity )">ترى حصوات الكالسيوم <bdi dir="ltr" class="paren-unit">(<span class="en-term">Calcium Oxalate/Phosphate</span>)</bdi> فقط بحساسية 45–60%.</td>
+                    <td data-label="الفخ السريري الشهير ( Intern Trap )">⛔ <strong>حصوات حمض اليوريك <bdi dir="ltr" class="paren-unit">(<span class="en-term">Uric Acid Stones</span>)</bdi> شفافة للأشعة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Radiolucent</span>)</bdi></strong> ولا تظهر في الـ KUB أبداً!</td>
                   </tr>
                 </tbody>
               </table>
@@ -1696,7 +1708,7 @@
               </label>
               <span class="micro-badge">Micro-section 5</span>
               <span class="sub-badge">Subsection 6.2: Ruling Out Obstructive AKI</span>
-              <span class="acc-title">شبكة الأمان (<span class="en-term">The Safety Net</span>): استبعاد الاعتلال البولي الانسدادي والفشل الكلوي الحاد (<span class="en-term">Obstructive Uropathy &amp; AKI</span>)</span>
+              <span class="acc-title">شبكة الأمان <bdi dir="ltr" class="paren-unit">(<span class="en-term">The Safety Net</span>)</bdi>: استبعاد الاعتلال البولي الانسدادي والفشل الكلوي الحاد <bdi dir="ltr" class="paren-unit">(<span class="en-term">Obstructive Uropathy &amp; AKI</span>)</bdi></span>
             </div>
             <span class="acc-chevron">▼</span>
           </div>
@@ -1704,9 +1716,8 @@
             <div class="callout callout-warning" style="margin-top:0;">
               <div class="callout-title">🧪 الفحصان المعمليان الإلزاميان قبل خروج مريض المغص الكلوي من الطوارئ</div>
               <p style="font-size:0.86rem;">
-                1) <strong>وظائف الكلى (<span class="en-term">Serum Creatinine, Urea &amp; eGFR</span>):</strong> إلزامي لكل مريض مغص كلوي متوسط إلى شديد لاكتشاف الـ <span class="en-term">Obstructive AKI</span> ولتحديد أمان إعطاء الـ <span class="generic-pill">NSAIDs</span> (تذكر: قد يكون الكرياتينين طبيعياً في البداية إذا كانت الكلية الأخرى سليمة!).<br>
-                2) <strong>تحليل البول الكامل (<span class="en-term">Urine Analysis</span>):</strong> للبحث عن <span class="en-term">Microscopic Hematuria</span> (تذكر أن غياب الدم في 15% لا ينفي الحصوة إذا سدت الحالب بالكامل!) والأهم: البحث عن <strong><span class="en-term">Pyuria &amp; Nitrites</span></strong> لاستبعاد الحصوة الملتهبة (<span class="en-term">Infected Stone</span>).
-              </p>
+                1) <strong>وظائف الكلى <bdi dir="ltr" class="paren-unit">(<span class="en-term">Serum Creatinine, Urea &amp; eGFR</span>)</bdi>:</strong> إلزامي لكل مريض مغص كلوي متوسط إلى شديد لاكتشاف الـ <span class="en-term">Obstructive AKI</span> ولتحديد أمان إعطاء الـ <span class="generic-pill">NSAIDs</span> (تذكر: قد يكون الكرياتينين طبيعياً في البداية إذا كانت الكلية الأخرى سليمة!).<br>
+                2) <strong>تحليل البول الكامل <bdi dir="ltr" class="paren-unit">(<span class="en-term">Urine Analysis</span>)</bdi>:</strong> للبحث عن <span class="en-term">Microscopic Hematuria</span> (تذكر أن غياب الدم في 15% لا ينفي الحصوة إذا سدت الحالب بالكامل!) والأهم: البحث عن <strong><span class="en-term">Pyuria &amp; Nitrites</span></strong> لاستبعاد الحصوة الملتهبة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Infected Stone</span>)</bdi>. </p>
             </div>
           </div>
         </article>
@@ -1721,44 +1732,41 @@
               </label>
               <span class="micro-badge">Micro-section 6</span>
               <span class="sub-badge">Subsection 6.3: ER Pain Control &amp; Fluid Challenge</span>
-              <span class="acc-title">السيطرة على الألم في الطوارئ المصرية (<span class="en-term">NSAIDs, Antispasmodics &amp; ER Fluid Challenge</span>) وفخ خلط <span class="trade-pill">Spasmofen</span></span>
+              <span class="acc-title">السيطرة على الألم في الطوارئ المصرية <bdi dir="ltr">(&#8288;<span class="en-term">NSAIDs, Antispasmodics &amp; ER Fluid Challenge</span>&#8288;)</bdi> وفخ خلط <span class="trade-pill">Spasmofen</span></span>
             </div>
             <span class="acc-chevron">▼</span>
           </div>
           <div class="accordion-body">
             <div class="grid-2" style="margin-bottom:0.85rem;">
               <div class="calc-card" style="border-top:4px solid var(--primary);">
-                <div class="calc-title">💉 1. الخط الأول السببي: مضادات الالتهاب (<span class="en-term">Parenteral NSAIDs</span>) وموانعها</div>
+                <div class="calc-title">💉 1. الخط الأول السببي: مضادات الالتهاب <bdi dir="ltr" class="paren-unit">(<span class="en-term">Parenteral NSAIDs</span>)</bdi> وموانعها</div>
                 <p style="font-size:0.85rem;">
-                  • <strong>الآلية السببية:</strong> تمنع تصنيع الـ <span class="en-term">Prostaglandins (PGE2)</span> فتقلل تدفق الدم الزائد والضغط داخل حويضة الكلية (<span class="en-term">Intrarenal pressure</span>) وتزيل وذمة وتقلص الحالب.<br>
+                  • <strong>الآلية السببية:</strong> تمنع تصنيع الـ <span class="en-term">Prostaglandins (PGE2)</span> فتقلل تدفق الدم الزائد والضغط داخل حويضة الكلية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Intrarenal pressure</span>)</bdi> وتزيل وذمة وتقلص الحالب.<br>
                   • <strong>الأدوية المصرية:</strong> <span class="trade-pill">Ketolac 30mg Amp</span> (عضل أو وريد بطيء) أو <span class="trade-pill">Voltaren / Epifenac 75mg Amp</span> (عضل عميق).<br>
-                  • ⛔ <strong>موانع الاستعمال المطلقة (<span class="en-term">Strict Contraindications</span>):</strong><br>
+                  • ⛔ <strong>موانع الاستعمال المطلقة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Strict Contraindications</span>)</bdi>:</strong><br>
                   &nbsp;&nbsp;1) قصور الكلى (<span class="math-pill">Creatinine &gt; 1.5 mg/dL</span>) أو كلية وحيدة (تقبض <span class="en-term">Afferent arteriole</span> وتفجر <span class="en-term">AKI</span>).<br>
-                  &nbsp;&nbsp;2) قرحة المعدة أو النزيف الهضمي النشط (<span class="en-term">PUD / GI Bleeding</span>).<br>
-                  &nbsp;&nbsp;3) مرضى الربو الشعبي (<span class="en-term">Bronchial Asthma</span> — تحول حمض الأراشيدونيك للـ <span class="en-term">Leukotrienes</span> فتسبب ضيق شعب حاد!).<br>
-                  &nbsp;&nbsp;4) الحوامل والأطفال &lt; 16 سنة.
-                </p>
+                  &nbsp;&nbsp;2) قرحة المعدة أو النزيف الهضمي النشط <bdi dir="ltr" class="paren-unit">(<span class="en-term">PUD / GI Bleeding</span>)</bdi>.<br>
+                  &nbsp;&nbsp;3) مرضى الربو الشعبي <bdi dir="ltr">(&#8288;<span class="en-term">Bronchial Asthma</span> — تحول حمض الأراشيدونيك للـ <span class="en-term">Leukotrienes</span> فتسبب ضيق شعب حاد!).<br>
+                  &nbsp;&nbsp;4) الحوامل والأطفال &lt; 16 سنة. </p>
               </div>
               <div class="calc-card" style="border-top:4px solid var(--accent);">
-                <div class="calc-title" style="color:var(--accent);">💧 2. الخط الثاني وكشكول محاليل الطوارئ (<span class="en-term">Antispasmodics &amp; ER Fluid Protocol</span>)</div>
+                <div class="calc-title" style="color:var(--accent);">💧 2. الخط الثاني وكشكول محاليل الطوارئ (<span class="en-term">Antispasmodics &amp; ER Fluid Protocol</span>&#8288;)</bdi></div>
                 <p style="font-size:0.85rem;">
                   • <strong>مضادات التقلص الداعمة:</strong> <span class="trade-pill">Visceralgine Amp</span> (<span class="generic-pill">Tiropramide</span> — عضل أو وريد ببطء شديد لمنع هبوط الضغط) أو <span class="trade-pill">Spasmofree / Buscopan Amp</span> (<span class="generic-pill">Hyoscine</span> — نبّه المريض بالاستلقاء 10 دقائق بعد الحقن).<br>
-                  • <strong>كشكول محاليل الطوارئ (<span class="en-term">ER Fluid Challenge Protocol</span>):</strong><br>
+                  • <strong>كشكول محاليل الطوارئ <bdi dir="ltr" class="paren-unit">(<span class="en-term">ER Fluid Challenge Protocol</span>)</bdi>:</strong><br>
                   &nbsp;&nbsp;<span class="math-pill">1. 500 mL Normal Saline 0.9% or Ringer's Acetate</span><br>
                   &nbsp;&nbsp;<span class="math-pill">2. Add: 1 Amp Ketolac (30mg) + 1 Amp Visceralgine</span><br>
                   &nbsp;&nbsp;<span class="math-pill">3. Run over 20–30 minutes</span><br>
-                  • ⚠️ <em>تنبيه MGH Pocket Medicine:</em> تجنب تعليق المحاليل السريعة في مرضى الضغط المرتفع أو فشل القلب (<span class="en-term">Heart Failure ➔ Acute Pulmonary Edema</span>)!
-                </p>
+                  • ⚠️ <em>تنبيه MGH Pocket Medicine:</em> تجنب تعليق المحاليل السريعة في مرضى الضغط المرتفع أو فشل القلب <bdi dir="ltr">(&#8288;<span class="en-term">Heart Failure ➔ Acute Pulmonary Edema</span>&#8288;)</bdi>! </p>
               </div>
             </div>
 
             <div class="callout callout-danger">
               <div class="callout-title">☠️ فخاخ النوبتجية الثلاثة في تسكين المغص الكلوي</div>
               <p style="font-size:0.86rem;">
-                1) <strong>فخ خلط <span class="trade-pill">Spasmofen Amp</span> في السرنجة:</strong> يحتوي على (<span class="generic-pill">Ketoprofen + Hyoscine</span>)؛ يُحظر خلطه مع أي دواء آخر لأنه يترسب فوراً ويسبب جلطة دوائية أو نخر أنسجة (<span class="en-term">Tissue necrosis</span>)!<br>
-                2) <strong>فخ حجب ألم الزائدة أو الحمل خارج الرحم (<span class="en-term">RLQ Masking Trap</span>):</strong> لا تحقن <span class="trade-pill">Ketolac</span> لألم الربع السفلي الأيمن قبل فحص البطن الجراحي الدقيق.<br>
-                3) <strong>فخ تكرار الـ NSAIDs والتصعيد الأفيوني:</strong> إذا لم يستجب الألم بعد 30 دقيقة، لا تكرر حقنة الـ NSAID! استشر الأقدم وصعّد لـ <span class="trade-pill">Nalufin 10mg Slow IV</span> تحت مراقبة معدل التنفس.
-              </p>
+                1) <strong>فخ خلط <span class="trade-pill">Spasmofen Amp</span> في السرنجة:</strong> يحتوي على (<span class="generic-pill">Ketoprofen + Hyoscine</span>). يُحظر خلطه مع أي دواء آخر لأنه يترسب فوراً ويسبب جلطة دوائية أو نخر أنسجة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Tissue necrosis</span>)</bdi>!<br>
+                2) <strong>فخ حجب ألم الزائدة أو الحمل خارج الرحم <bdi dir="ltr" class="paren-unit">(<span class="en-term">RLQ Masking Trap</span>)</bdi>:</strong> لا تحقن <span class="trade-pill">Ketolac</span> لألم الربع السفلي الأيمن قبل فحص البطن الجراحي الدقيق.<br>
+                3) <strong>فخ تكرار الـ NSAIDs والتصعيد الأفيوني:</strong> إذا لم يستجب الألم بعد 30 دقيقة، لا تكرر حقنة الـ NSAID! استشر الأقدم وصعّد لـ <span class="trade-pill">Nalufin 10mg Slow IV</span> تحت مراقبة معدل التنفس. </p>
             </div>
           </div>
         </article>
@@ -1773,27 +1781,26 @@
               </label>
               <span class="micro-badge">Micro-section 7</span>
               <span class="sub-badge">Subsection 6.3: Medical Expulsive Therapy (MET)</span>
-              <span class="acc-title">العلاج الدوائي الطارد للحصوات (<span class="en-term">Medical Expulsive Therapy - MET</span>): بروتوكول <span class="trade-pill">Tamsulosin</span> وفخ «الانسداد الصامت» (<span class="en-term">Silent Obstruction</span>)</span>
+              <span class="acc-title">العلاج الدوائي الطارد للحصوات <bdi dir="ltr">(&#8288;<span class="en-term">Medical Expulsive Therapy - MET</span>&#8288;)</bdi>: بروتوكول <span class="trade-pill">Tamsulosin</span> وفخ «الانسداد الصامت» <bdi dir="ltr" class="paren-unit">(<span class="en-term">Silent Obstruction</span>)</bdi></span>
             </div>
             <span class="acc-chevron">▼</span>
           </div>
           <div class="accordion-body">
             <div class="grid-2" style="margin-bottom:0.85rem;">
               <div class="calc-card" style="border-top:4px solid var(--success);">
-                <div class="calc-title" style="color:var(--success);">🎯 1. فلسفة الـ MET والروشتة النموذجية للخروج (<span class="en-term">Distal Stones &lt; 10 mm</span>)</div>
+                <div class="calc-title" style="color:var(--success);">🎯 1. فلسفة الـ MET والروشتة النموذجية للخروج <bdi dir="ltr" class="paren-unit">(<span class="en-term">Distal Stones &lt; 10 mm</span>)</bdi></div>
                 <p style="font-size:0.85rem;">
-                  • أسفل الحالب (<span class="en-term">Distal ureter &amp; VUJ</span>) غني بمستقبلات <span class="en-term">Alpha-1A adrenergic receptors</span>؛ غلقها يرخي عضلات الحالب ويوسع لمعته لطرد الحصوات <span class="math-pill">&lt; 10 mm</span>:<br>
+                  • أسفل الحالب <bdi dir="ltr" class="paren-unit">(<span class="en-term">Distal ureter &amp; VUJ</span>)</bdi> غني بمستقبلات <span class="en-term">Alpha-1A adrenergic receptors</span>. غلقها يرخي عضلات الحالب ويوسع لمعته لطرد الحصوات <span class="math-pill">&lt; 10 mm</span>:<br>
                   &nbsp;&nbsp;1) <strong>حاصر ألفا الانتقائي:</strong> <span class="trade-pill">Tamsulin 0.4mg MR</span> أو <span class="trade-pill">Omnic OCAS 0.4mg</span> (أو البديل الاقتصادي <span class="trade-pill">Tamso / Blockalpha 0.4mg</span>) كبسولة واحدة يومياً <strong>بعد العشاء أو قبل النوم مباشرة على السرير</strong> لمدة 2–4 أسابيع.<br>
-                  &nbsp;&nbsp;2) <strong>مضاد الوذمة والألم (لو الكرياتينين ≤ 1.5):</strong> <span class="trade-pill">Cataflam / Voltaren 50mg</span> قرص كل 12 ساعة بانتظام لأول 3–5 أيام لتقليل الوذمة حول الحصوة (<span class="en-term">Periureteral edema</span>) ثم عند اللزوم (لو الكرياتينين &gt; 1.5 استبدله بـ <span class="trade-pill">Doliprane 1g TID</span>).<br>
-                  &nbsp;&nbsp;3) <strong>المطهرات وموسعات الحالب العشبية:</strong> <span class="trade-pill">Rowatinex caps</span> كبسولة 3 مرات قبل الأكل + <span class="trade-pill">Proximol tabs</span> قرص يذاب في ربع كوب ماء 3 مرات بعد الأكل (+ فوار <span class="trade-pill">Epimag</span> للأوكسالات أو <span class="trade-pill">Urivin</span> لليورات حسب تحليل البول).
-                </p>
+                  &nbsp;&nbsp;2) <strong>مضاد الوذمة والألم (لو الكرياتينين ≤ 1.5):</strong> <span class="trade-pill">Cataflam / Voltaren 50mg</span> قرص كل 12 ساعة بانتظام لأول 3–5 أيام لتقليل الوذمة حول الحصوة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Periureteral edema</span>)</bdi> ثم عند اللزوم (لو الكرياتينين &gt; 1.5 استبدله بـ <span class="trade-pill">Doliprane 1g TID</span>).<br>
+                  &nbsp;&nbsp;3) <strong>المطهرات وموسعات الحالب العشبية:</strong> <span class="trade-pill">Rowatinex caps</span> كبسولة 3 مرات قبل الأكل + <span class="trade-pill">Proximol tabs</span> قرص يذاب في ربع كوب ماء 3 مرات بعد الأكل (+ فوار <span class="trade-pill">Epimag</span> للأوكسالات أو <span class="trade-pill">Urivin</span> لليورات حسب تحليل البول). </p>
               </div>
               <div class="calc-card" style="border-top:4px solid var(--danger);">
                 <div class="calc-title" style="color:var(--danger);">🚨 2. محاذير المسنين والحوامل وفخ «الانسداد الصامت» القاتل</div>
                 <p style="font-size:0.85rem;">
-                  • <strong>هبوط الضغط الانتصابي في المسنين (<span class="en-term">Orthostatic Hypotension</span>):</strong> نبّه المريض أن يأخذ الـ <span class="trade-pill">Tamsulin</span> وهو على السرير قبل النوم، وعند الاستيقاظ يجلس دقيقة على طرف السرير قبل الوقوف.<br>
+                  • <strong>هبوط الضغط الانتصابي في المسنين <bdi dir="ltr" class="paren-unit">(<span class="en-term">Orthostatic Hypotension</span>)</bdi>:</strong> نبّه المريض أن يأخذ الـ <span class="trade-pill">Tamsulin</span> وهو على السرير قبل النوم. وعند الاستيقاظ يجلس دقيقة على طرف السرير قبل الوقوف.<br>
                   • <strong>حظر الـ MET في الحوامل:</strong> يُمنع تماماً كتابة <span class="trade-pill">Tamsulosin / Omnic</span> للمرأة الحامل.<br>
-                  • ☠️ <strong>فخ الانسداد الصامت (<span class="en-term">The Silent Obstruction Trap</span>):</strong> اختفاء الألم بعد عدة أيام لا يعني بالضرورة نزول الحصوة! قد يعني أن الكلية توقفت عن الترشيح واستسلمت في <strong>انسداد صامت (<span class="en-term">Silent Hydronephrosis</span>)</strong> ينتهي بضمور الكلية. ألزم المريض بـ <strong>إعادة السونار وتحليل البول بعد أسبوعين بالتمام والكمال حتى لو اختفى الألم!</strong>
+                  • ☠️ <strong>فخ الانسداد الصامت <bdi dir="ltr" class="paren-unit">(<span class="en-term">The Silent Obstruction Trap</span>)</bdi>:</strong> اختفاء الألم بعد عدة أيام لا يعني بالضرورة نزول الحصوة! قد يعني أن الكلية توقفت عن الترشيح واستسلمت في <strong>انسداد صامت <bdi dir="ltr" class="paren-unit">(<span class="en-term">Silent Hydronephrosis</span>)</bdi></strong> ينتهي بضمور الكلية. ألزم المريض بـ <strong>إعادة السونار وتحليل البول بعد أسبوعين بالتمام والكمال حتى لو اختفى الألم!</strong>
                 </p>
               </div>
             </div>
@@ -1810,34 +1817,32 @@
               </label>
               <span class="micro-badge">Micro-section 8</span>
               <span class="sub-badge">Subsection 6.3: Pediatric Renal Colic (Nelson Layer)</span>
-              <span class="acc-title">المغص الكلوي في الأطفال (<span class="en-term">Pediatric Renal Colic</span>): فحص الخصية الإلزامي (<span class="en-term">Testicular Torsion</span>)، معادلة <span class="trade-pill">Perfalgan</span>، وحظر حقن الـ <span class="generic-pill">NSAIDs</span></span>
+              <span class="acc-title">المغص الكلوي في الأطفال <bdi dir="ltr" class="paren-unit">(<span class="en-term">Pediatric Renal Colic</span>)</bdi>: فحص الخصية الإلزامي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Testicular Torsion</span>)</bdi>، معادلة <span class="trade-pill">Perfalgan</span>، وحظر حقن الـ <span class="generic-pill">NSAIDs</span></span>
             </div>
             <span class="acc-chevron">▼</span>
           </div>
           <div class="accordion-body">
             <div class="grid-2" style="margin-bottom:0.85rem;">
               <div class="calc-card" style="border-top:4px solid var(--danger);">
-                <div class="calc-title" style="color:var(--danger);">👶 1. الكوارث الجراحية الثلاث في الطفل المتألم (<span class="en-term">Must-Not-Miss Pediatric Emergencies</span>)</div>
+                <div class="calc-title" style="color:var(--danger);">👶 1. الكوارث الجراحية الثلاث في الطفل المتألم <bdi dir="ltr">(&#8288;<span class="en-term">Must-Not-Miss Pediatric Emergencies</span>&#8288;)</bdi></div>
                 <p style="font-size:0.85rem;">
                   ضع المغص الكلوي في أسفل القائمة عند الطفل حتى تستبعد أولاً:<br>
-                  1) <strong>انفتال الخصية (<span class="en-term">Testicular Torsion</span> — فخ إهمال الفحص الموضعي):</strong> أي طفل ذكر يشكو من ألم بطن أو جنب، <strong>أنت ملزم قانونياً وإكلينيكياً بخلع ملابسه السفلية وفحص الخصيتين!</strong> إهمال الانفتال يدمر الخصية خلال <span class="math-pill">6 ساعات</span>.<br>
-                  2) <strong>التهاب الزائدة الدودية الحاد (<span class="en-term">Acute Appendicitis</span>).</strong><br>
-                  3) <strong>انغلاف الأمعاء (<span class="en-term">Intussusception</span>):</strong> نوبات صراخ مغصي مع ثني الركبتين نحو البطن.<br>
-                  • <strong>التصوير في الأطفال:</strong> <strong><span class="en-term">Ultrasound</span> هو الخيار الأول المطلق</strong> لتفادي إشعاع الـ <span class="en-term">CT</span> على الأنسجة النامية، مع البحث عن العيوب التشريحية أو الأيضية المسببة للحصوة.
-                </p>
+                  1) <strong>انفتال الخصية <bdi dir="ltr">(&#8288;<span class="en-term">Testicular Torsion</span> — فخ إهمال الفحص الموضعي):</strong> أي طفل ذكر يشكو من ألم بطن أو جنب. <strong>أنت ملزم قانونياً وإكلينيكياً بخلع ملابسه السفلية وفحص الخصيتين!</strong> إهمال الانفتال يدمر الخصية خلال <span class="math-pill">6 ساعات</span>.<br>
+                  2) <strong>التهاب الزائدة الدودية الحاد (<span class="en-term">Acute Appendicitis</span>&#8288;)</bdi>.</strong><br>
+                  3) <strong>انغلاف الأمعاء <bdi dir="ltr" class="paren-unit">(<span class="en-term">Intussusception</span>)</bdi>:</strong> نوبات صراخ مغصي مع ثني الركبتين نحو البطن.<br>
+                  • <strong>التصوير في الأطفال:</strong> <strong><span class="en-term">Ultrasound</span> هو الخيار الأول المطلق</strong> لتفادي إشعاع الـ <span class="en-term">CT</span> على الأنسجة النامية. مع البحث عن العيوب التشريحية أو الأيضية المسببة للحصوة. </p>
               </div>
               <div class="calc-card" style="border-top:4px solid var(--purple);">
-                <div class="calc-title" style="color:var(--purple);">🧮 2. معادلات المسكنات ومضادات التقلص الآمنة للأطفال (<span class="en-term">Safe Pediatric Dosing</span>)</div>
+                <div class="calc-title" style="color:var(--purple);">🧮 2. معادلات المسكنات ومضادات التقلص الآمنة للأطفال <bdi dir="ltr" class="paren-unit">(<span class="en-term">Safe Pediatric Dosing</span>)</bdi></div>
                 <p style="font-size:0.85rem;">
                   • <strong>1) الخيار الوريدي الأول الآمن مطلقاً (<span class="trade-pill">Perfalgan 1g/100mL IV Infusion</span>):</strong><br>
-                  &nbsp;&nbsp;<span class="math-pill">الجرعة بالـ سم (mL) = وزن الطفل (كجم) × 1.5</span> تُحقن وريدياً ببطء على مدار 15 دقيقة (يعادل <span class="math-pill">15 mg/kg</span> — مثال: طفل 10 كجم ⟵ <span class="math-pill">10 × 1.5 = 15 سم</span> وريدياً).<br>
+                  &nbsp;&nbsp;<span class="math-pill">الجرعة بالـ سم (mL) = وزن الطفل (كجم) × 1.5</span> تُحقن وريدياً ببطء على مدار 15 دقيقة (يعادل <span class="math-pill">15 mg/kg</span> — مثال: طفل 10 كجم. <span class="math-pill">10 × 1.5 = 15 سم</span> وريدياً).<br>
                   • <strong>2) مضاد التقلص الآمن (<span class="trade-pill">Visceralgine Syrup</span>):</strong><br>
                   &nbsp;&nbsp;<span class="math-pill">الجرعة بالـ سم (mL) = وزن الطفل (كجم) ÷ 6</span> بالفم كل 8 ساعات.<br>
                   • <strong>3) المسكنات غير الستيرويدية (شرط مطلق: غياب الجفاف!):</strong><br>
                   &nbsp;&nbsp;— <span class="trade-pill">Brufen Syrup</span>: <span class="math-pill">الوزن ÷ 4</span> سم كل 8 ساعات.<br>
                   &nbsp;&nbsp;— <span class="trade-pill">Dolphin Supp</span>: تركيز 12.5 مجم (من سنة لـ 3 سنوات) و25 مجم (فوق 3 سنوات) كل 12 ساعة.<br>
-                  • ⛔ <strong>محظور قطعياً:</strong> حقن <span class="trade-pill">Ketolac / Voltaren</span> دون 16 سنة، أو إعطاء <span class="trade-pill">Brufen/Dolphin</span> لطفل يعاني من قيء وجفاف، أو تعبئة السوائل العشوائية!
-                </p>
+                  • ⛔ <strong>محظور قطعياً:</strong> حقن <span class="trade-pill">Ketolac / Voltaren</span> دون 16 سنة. أو إعطاء <span class="trade-pill">Brufen/Dolphin</span> لطفل يعاني من قيء وجفاف، أو تعبئة السوائل العشوائية! </p>
               </div>
             </div>
           </div>
@@ -1853,7 +1858,7 @@
               </label>
               <span class="micro-badge">Micro-section 9</span>
               <span class="sub-badge">Subsection 6.4: Pregnancy &amp; Lactation Protocol</span>
-              <span class="acc-title">المغص الكلوي في الحامل والمرضع: التوسع الفسيولوجي الأيمن، سلم التصوير (<span class="en-term">US ➔ MRI</span>)، حظر الـ <span class="generic-pill">NSAIDs &amp; MET</span>، ودعامة <span class="en-term">DJ Stent</span></span>
+              <span class="acc-title">المغص الكلوي في الحامل والمرضع: التوسع الفسيولوجي الأيمن، سلم التصوير <bdi dir="ltr" class="paren-unit">(<span class="en-term">US ➔ MRI</span>)</bdi>، حظر الـ <span class="generic-pill">NSAIDs &amp; MET</span>، ودعامة <span class="en-term">DJ Stent</span></span>
             </div>
             <span class="acc-chevron">▼</span>
           </div>
@@ -1862,23 +1867,22 @@
               <div class="calc-card" style="border-top:4px solid var(--primary);">
                 <div class="calc-title">🤰 1. الفسيولوجيا والمحاكيات القاتلة وسلم التصوير الآمن في الحامل</div>
                 <p style="font-size:0.85rem;">
-                  • <strong>التوسع الفسيولوجي للحمل (<span class="en-term">Physiological Hydronephrosis — 90% Right Side</span>):</strong> ضغط الرحم المائل لليمين (<span class="en-term">Dextrorotation</span>) يوسع الحالب الأيمن طبيعياً دون حصوة.<br>
-                  • <strong>المحاكيات الخطيرة في الحامل:</strong> 1) <span class="en-term">Ruptured Ectopic</span> (أول الحمل)، 2) انفصال المشيمة (<span class="en-term">Placental Abruption</span> — أواخر الحمل)، 3) <strong>التهاب الزائدة المرتفعة بالرحم نحو الجنب الأيمن (<span class="en-term">Superiorly displaced appendicitis</span>)</strong>، 4) <span class="en-term">Acute Pyelonephritis</span>.<br>
-                  • <strong>سلم التصوير الآمن:</strong> 1) الخيار الأول: <strong><span class="en-term">Ultrasound</span></strong>، 2) الخيار الثاني الذهبي عند عدم وضوح السونار: <strong><span class="math-pill">Non-Contrast MRI</span></strong> (حساسية &gt;90% بدون إشعاع). ⛔ <strong>يُحظر تماماً عمل <span class="en-term">NCCT</span> أو <span class="en-term">KUB</span> للحامل!</strong>
+                  • <strong>التوسع الفسيولوجي للحمل <bdi dir="ltr">(&#8288;<span class="en-term">Physiological Hydronephrosis — 90% Right Side</span>&#8288;)</bdi>:</strong> ضغط الرحم المائل لليمين <bdi dir="ltr" class="paren-unit">(<span class="en-term">Dextrorotation</span>)</bdi> يوسع الحالب الأيمن طبيعياً دون حصوة.<br>
+                  • <strong>المحاكيات الخطيرة في الحامل:</strong> 1) <span class="en-term">Ruptured Ectopic</span> (أول الحمل)، 2) انفصال المشيمة <bdi dir="ltr">(&#8288;<span class="en-term">Placental Abruption</span> — أواخر الحمل). 3) <strong>التهاب الزائدة المرتفعة بالرحم نحو الجنب الأيمن (<span class="en-term">Superiorly displaced appendicitis</span>&#8288;)</bdi></strong>، 4) <span class="en-term">Acute Pyelonephritis</span>.<br>
+                  • <strong>سلم التصوير الآمن:</strong> 1) الخيار الأول: <strong><span class="en-term">Ultrasound</span></strong>. 2) الخيار الثاني الذهبي عند عدم وضوح السونار: <strong><span class="math-pill">Non-Contrast MRI</span></strong> (حساسية &gt;90% بدون إشعاع). ⛔ <strong>يُحظر تماماً عمل <span class="en-term">NCCT</span> أو <span class="en-term">KUB</span> للحامل!</strong>
                 </p>
               </div>
               <div class="calc-card" style="border-top:4px solid var(--danger);">
-                <div class="calc-title" style="color:var(--danger);">🛡️ 2. الأدوية الآمنة والممنوعات ومسار الكونسلتو الثلاثي (<span class="en-term">DJ Stent / PCN</span>)</div>
+                <div class="calc-title" style="color:var(--danger);">🛡️ 2. الأدوية الآمنة والممنوعات ومسار الكونسلتو الثلاثي <bdi dir="ltr" class="paren-unit">(<span class="en-term">DJ Stent / PCN</span>)</bdi></div>
                 <p style="font-size:0.85rem;">
                   • <strong>الأدوية الآمنة للحامل:</strong><br>
                   &nbsp;&nbsp;— المسكن الذهبي: <span class="trade-pill">Perfalgan 1g IV</span> أو <span class="trade-pill">Paramol / Cetal 500mg</span> (بحد أقصى 4 جرام/يوم).<br>
                   &nbsp;&nbsp;— مضاد التقلص: <span class="trade-pill">Visceralgine Amp</span> أو <span class="trade-pill">Buscopan Amp</span>.<br>
                   &nbsp;&nbsp;— مضاد القيء: <span class="trade-pill">Cortiplex Amp / Navidoxine</span> أو <span class="trade-pill">Zofran / Emetrex 4–8mg Amp</span>.<br>
-                  • ⛔ <strong>المنطقة المحرمة في الحامل (<span class="en-term">Forbidden Zone</span>):</strong><br>
-                  &nbsp;&nbsp;1) <strong>ممنوع <span class="trade-pill">Ketolac / Voltaren / Cataflam</span>:</strong> تغلق القناة الشريانية للجنين (<span class="en-term">Premature closure of Ductus Arteriosus</span>) وتسبب قصور كلى الجنين ونقص الماء (<span class="en-term">Oligohydramnios</span>)!<br>
+                  • ⛔ <strong>المنطقة المحرمة في الحامل <bdi dir="ltr" class="paren-unit">(<span class="en-term">Forbidden Zone</span>)</bdi>:</strong><br>
+                  &nbsp;&nbsp;1) <strong>ممنوع <span class="trade-pill">Ketolac / Voltaren / Cataflam</span>:</strong> تغلق القناة الشريانية للجنين <bdi dir="ltr">(&#8288;<span class="en-term">Premature closure of Ductus Arteriosus</span>&#8288;)</bdi> وتسبب قصور كلى الجنين ونقص الماء <bdi dir="ltr" class="paren-unit">(<span class="en-term">Oligohydramnios</span>)</bdi>!<br>
                   &nbsp;&nbsp;2) <strong>ممنوع <span class="trade-pill">Omnic / Tamsulosin (MET)</span>.</strong><br>
-                  • <strong>عند فشل التحفظ أو وجود انسداد/عدوى:</strong> تنسيق ثلاثي فوري (<span class="en-term">ER + Urology + Obstetrics</span>) لتركيب <span class="en-term">Double-J Stent</span> أو <span class="en-term">PCN</span> تحت السونار.
-                </p>
+                  • <strong>عند فشل التحفظ أو وجود انسداد/عدوى:</strong> تنسيق ثلاثي فوري <bdi dir="ltr" class="paren-unit">(<span class="en-term">ER + Urology + Obstetrics</span>)</bdi> لتركيب <span class="en-term">Double-J Stent</span> أو <span class="en-term">PCN</span> تحت السونار. </p>
               </div>
             </div>
           </div>
@@ -1894,7 +1898,7 @@
               </label>
               <span class="micro-badge">Micro-section 10</span>
               <span class="sub-badge">Subsection 6.4: Myths, Straining &amp; Prevention</span>
-              <span class="acc-title">تثقيف المريض وتفكيك الخرافات (<span class="en-term">Over-Hydration &amp; Calcium Myths</span>)، تصفية البول، والوقاية الدوائية (<span class="trade-pill">Esidrex &amp; Zyloric</span>)</span>
+              <span class="acc-title">تثقيف المريض وتفكيك الخرافات <bdi dir="ltr">(&#8288;<span class="en-term">Over-Hydration &amp; Calcium Myths</span>&#8288;)</bdi>، تصفية البول، والوقاية الدوائية (<span class="trade-pill">Esidrex &amp; Zyloric</span>)</span>
             </div>
             <span class="acc-chevron">▼</span>
           </div>
@@ -1903,21 +1907,19 @@
               <div class="calc-card" style="border-top:4px solid var(--warning);">
                 <div class="calc-title" style="color:var(--warning);">💡 1. تفكيك الخرافتين الطبيتين الأشهر في مصر</div>
                 <p style="font-size:0.85rem;">
-                  • <strong>الخرافة 1 (شرب لترات مياه دفعة واحدة أثناء قمة المغص الكلوي):</strong> شرب كميات ضخمة والحالب مسدود يرفع الضغط الهيدروستاتيكي داخل حويضة الكلية (<span class="en-term">Increases Intrarenal Hydrostatic Pressure</span>) فيفاقم الألم وقد يسبب تمزقاً بقبو الكلية (<span class="en-term">Forniceal rupture</span>)!<br>
-                  &nbsp;&nbsp;✅ <em>التصحيح:</em> ارتواء طبيعي معتدل أثناء الألم (<span class="en-term">Euvolemia</span>)، وبعد زوال النوبة نبدأ الإرواء المكثف لتحقيق خارج بول <span class="math-pill">Urinary Output ≥ 2 L/day</span> (شرب 2.5–3 لتر/يوم).<br>
-                  • <strong>الخرافة 2 (منع الألبان والجبن والكالسيوم في حصوات أوكسالات الكالسيوم):</strong> منع الكالسيوم الغذائي يترك الأوكسالات حرة في الأمعاء فيمتصها القولون بغزارة وتفرز في البول (<span class="en-term">Enteric Hyperoxaluria</span>) فتزيد الحصوات!<br>
-                  &nbsp;&nbsp;✅ <em>التصحيح:</em> تناول الكالسيوم الطبيعي، مع تقليل <strong>الأوكسالات (السبانخ، المانجو، الطماطم، الفراولة، الشوكولاتة)</strong>، وتقليل <strong>ملح الطعام والمخللات</strong> (الصوديوم يطرد الكالسيوم في البول <span class="en-term">Hypercalciuria</span>)، ومنع <strong>المشروبات الغازية الغامقة (<span class="en-term">Cola Phosphoric Acid</span>)</strong>.
-                </p>
+                  • <strong>الخرافة 1 (شرب لترات مياه دفعة واحدة أثناء قمة المغص الكلوي):</strong> شرب كميات ضخمة والحالب مسدود يرفع الضغط الهيدروستاتيكي داخل حويضة الكلية <bdi dir="ltr">(&#8288;<span class="en-term">Increases Intrarenal Hydrostatic Pressure</span>&#8288;)</bdi> فيفاقم الألم وقد يسبب تمزقاً بقبو الكلية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Forniceal rupture</span>)</bdi>!<br>
+                  &nbsp;&nbsp;✅ <em>التصحيح:</em> ارتواء طبيعي معتدل أثناء الألم <bdi dir="ltr" class="paren-unit">(<span class="en-term">Euvolemia</span>)</bdi>. وبعد زوال النوبة نبدأ الإرواء المكثف لتحقيق خارج بول <span class="math-pill">Urinary Output ≥ 2 L/day</span> (شرب 2.5–3 لتر/يوم).<br>
+                  • <strong>الخرافة 2 (منع الألبان والجبن والكالسيوم في حصوات أوكسالات الكالسيوم):</strong> منع الكالسيوم الغذائي يترك الأوكسالات حرة في الأمعاء فيمتصها القولون بغزارة وتفرز في البول <bdi dir="ltr" class="paren-unit">(<span class="en-term">Enteric Hyperoxaluria</span>)</bdi> فتزيد الحصوات!<br>
+                  &nbsp;&nbsp;✅ <em>التصحيح:</em> تناول الكالسيوم الطبيعي. مع تقليل <strong>الأوكسالات (السبانخ، المانجو، الطماطم، الفراولة، الشوكولاتة)</strong>، وتقليل <strong>ملح الطعام والمخللات</strong> (الصوديوم يطرد الكالسيوم في البول <span class="en-term">Hypercalciuria</span>)، ومنع <strong>المشروبات الغازية الغامقة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Cola Phosphoric Acid</span>)</bdi></strong>. </p>
               </div>
               <div class="calc-card" style="border-top:4px solid var(--success);">
-                <div class="calc-title" style="color:var(--success);">🛡️ 2. تصفية البول، فحوصات التكرار، والوقاية الدوائية (<span class="en-term">Secondary Prevention</span>)</div>
+                <div class="calc-title" style="color:var(--success);">🛡️ 2. تصفية البول، فحوصات التكرار، والوقاية الدوائية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Secondary Prevention</span>)</bdi></div>
                 <p style="font-size:0.85rem;">
-                  • <strong>تصفية البول (<span class="en-term">Stone Straining</span>):</strong> التبول عبر شاش أو مصفاة ضيقة لالتقاط الحصوة وتحليلها كيميائياً.<br>
-                  • <strong>فحوصات الحصوات المتكررة:</strong> تجميع بول 24 ساعة (<span class="en-term">24-Hour Urine Collection</span>) + قياس <strong>الكالسيوم بالدم (<span class="en-term">Serum Calcium &amp; PTH</span>)</strong> لاستبعاد نشاط الجار درقية الأولي (<span class="en-term">Primary Hyperparathyroidism</span>).<br>
+                  • <strong>تصفية البول <bdi dir="ltr" class="paren-unit">(<span class="en-term">Stone Straining</span>)</bdi>:</strong> التبول عبر شاش أو مصفاة ضيقة لالتقاط الحصوة وتحليلها كيميائياً.<br>
+                  • <strong>فحوصات الحصوات المتكررة:</strong> تجميع بول 24 ساعة <bdi dir="ltr" class="paren-unit">(<span class="en-term">24-Hour Urine Collection</span>)</bdi> + قياس <strong>الكالسيوم بالدم <bdi dir="ltr" class="paren-unit">(<span class="en-term">Serum Calcium &amp; PTH</span>)</bdi></strong> لاستبعاد نشاط الجار درقية الأولي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Primary Hyperparathyroidism</span>)</bdi>.<br>
                   • <strong>الوقاية الدوائية الموجهة:</strong><br>
                   &nbsp;&nbsp;— <strong>لحصوات الكالسيوم والأوكسالات:</strong> <span class="trade-pill">Epimag eff</span> TID + <span class="trade-pill">Esidrex 25mg tabs</span> (<span class="generic-pill">Hydrochlorothiazide</span> قرص صباحاً — يقلل إفراز الكالسيوم في البول!).<br>
-                  &nbsp;&nbsp;— <strong>لحصوات حمض اليوريك:</strong> <span class="trade-pill">Urivin / Proximal eff</span> TID + <span class="trade-pill">Zyloric 100/300mg tabs</span> (<span class="generic-pill">Allopurinol</span> قرص يومياً).
-                </p>
+                  &nbsp;&nbsp;— <strong>لحصوات حمض اليوريك:</strong> <span class="trade-pill">Urivin / Proximal eff</span> TID + <span class="trade-pill">Zyloric 100/300mg tabs</span> (<span class="generic-pill">Allopurinol</span> قرص يومياً). </p>
               </div>
             </div>
           </div>
@@ -1933,24 +1935,23 @@
               </label>
               <span class="micro-badge">Micro-section 11</span>
               <span class="sub-badge">Subsection 6.4: Medico-Legal &amp; DAMA Protocol</span>
-              <span class="acc-title">التوثيق الطبي القانوني (<span class="en-term">Defensive Charting</span>): السلبيات الهامة، بروتوكول الخروج ضد النصح (<span class="en-term">DAMA &amp; Capacity</span>)، وتصحيح الأخطاء بدون مزيل</span>
+              <span class="acc-title">التوثيق الطبي القانوني <bdi dir="ltr" class="paren-unit">(<span class="en-term">Defensive Charting</span>)</bdi>: السلبيات الهامة، بروتوكول الخروج ضد النصح <bdi dir="ltr" class="paren-unit">(<span class="en-term">DAMA &amp; Capacity</span>)</bdi>، وتصحيح الأخطاء بدون مزيل</span>
             </div>
             <span class="acc-chevron">▼</span>
           </div>
           <div class="accordion-body">
             <div class="callout callout-purple" style="margin-top:0;">
-              <div class="callout-title">⚖️ الأركان القانونية لحماية طبيب الطوارئ والعيادة (<span class="en-term">"If it is not documented, it was not done"</span>)</div>
+              <div class="callout-title">⚖️ الأركان القانونية لحماية طبيب الطوارئ والعيادة <bdi dir="ltr">(&#8288;<span class="en-term">"If it is not documented, it was not done"</span>&#8288;)</bdi></div>
               <p style="font-size:0.86rem;">
-                1) <strong>توثيق السلبيات الهامة ومصدر التاريخ المرضي (<span class="en-term">Relevant Negatives &amp; Source of History</span>):</strong> وثّق غياب علامات البريتون، غياب الكتلة النابضة (<span class="en-term">AAA</span>)، وسلامة فحص الخصية، وحدد مصدر التاريخ (المريض الواعي أم قريبه من الدرجة الأولى).<br>
-                2) <strong>التوقيت بالدقيقة والأرقام الكاملة والاستشارات (<span class="en-term">Time-Stamping &amp; Consults</span>):</strong> سجل ساعة الفحص وساعة إعطاء الحقنة، واكتب العلامات الحيوية بالأرقام (<span class="en-term">BP, HR, RR, Temp, GCS, SpO2</span>)، واسم ودرجة الطبيب الأخصائي المستشار.<br>
-                3) <strong>بروتوكول الخروج ضد النصح الطبي (<span class="en-term">Discharge Against Medical Advice - DAMA</span>):</strong><br>
-                &nbsp;&nbsp;— <strong>أولاً (تقييم الأهلية العقلية <span class="en-term">Mental Capacity</span>):</strong> المريض غير الواعي أو المصاب بهذيان تسممي (<span class="en-term">Delirium</span>) لا يملك الأهلية القانونية للتوقيع ويُمنع من المغادرة حفاظاً على حياته!<br>
+                1) <strong>توثيق السلبيات الهامة ومصدر التاريخ المرضي <bdi dir="ltr">(&#8288;<span class="en-term">Relevant Negatives &amp; Source of History</span>&#8288;)</bdi>:</strong> وثّق غياب علامات البريتون، غياب الكتلة النابضة <bdi dir="ltr" class="paren-unit">(<span class="en-term">AAA</span>)</bdi>، وسلامة فحص الخصية، وحدد مصدر التاريخ (المريض الواعي أم قريبه من الدرجة الأولى).<br>
+                2) <strong>التوقيت بالدقيقة والأرقام الكاملة والاستشارات <bdi dir="ltr" class="paren-unit">(<span class="en-term">Time-Stamping &amp; Consults</span>)</bdi>:</strong> سجل ساعة الفحص وساعة إعطاء الحقنة، واكتب العلامات الحيوية بالأرقام <bdi dir="ltr" class="paren-unit">(<span class="en-term">BP, HR, RR, Temp, GCS, SpO2</span>)</bdi>، واسم ودرجة الطبيب الأخصائي المستشار.<br>
+                3) <strong>بروتوكول الخروج ضد النصح الطبي <bdi dir="ltr">(&#8288;<span class="en-term">Discharge Against Medical Advice - DAMA</span>&#8288;)</bdi>:</strong><br>
+                &nbsp;&nbsp;— <strong>أولاً (تقييم الأهلية العقلية <span class="en-term">Mental Capacity</span>):</strong> المريض غير الواعي أو المصاب بهذيان تسممي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Delirium</span>)</bdi> لا يملك الأهلية القانونية للتوقيع ويُمنع من المغادرة حفاظاً على حياته!<br>
                 &nbsp;&nbsp;— <strong>ثانياً:</strong> توثيق شرح المخاطر صراحةً (احتمالية الوفاة أو الفشل الكلوي الدائم) وتوقيع المريض والشهود على إقرار الخروج ودبسه في التذكرة.<br>
                 4) <strong>فخاخ التدوين الجنائية:</strong><br>
-                &nbsp;&nbsp;— <strong>إساءة معاملة الأطفال (<span class="en-term">Non-Accidental Injury - NAI</span>):</strong> وثّق التناقض السريري وبلغ فوراً عند وجود كدمات/كسور غير مبررة.<br>
-                &nbsp;&nbsp;— <strong>حظر الألفاظ المهينة (<span class="en-term">No Judgmental Language</span>):</strong> إياك وكتابة «متمارض / <span class="en-term">Malingerer / Drunk</span>»؛ صف السلوك طبياً بموضوعية.<br>
-                &nbsp;&nbsp;— <strong>حظر المزيل الأبيض (<span class="en-term">The Alteration Trap</span>):</strong> لا تستخدم الكوريكتور أبداً! اشطب الكلمة الخاطئة <strong>بخط واحد رفيع بحيث تظل مقروءة</strong> واكتب فوقها <span class="en-term">"Error"</span> مع توقيعك الصغير ثم اكتب الصواب وأغلق بـ <span class="en-term">Z-Line</span>.
-              </p>
+                &nbsp;&nbsp;— <strong>إساءة معاملة الأطفال <bdi dir="ltr" class="paren-unit">(<span class="en-term">Non-Accidental Injury - NAI</span>)</bdi>:</strong> وثّق التناقض السريري وبلغ فوراً عند وجود كدمات/كسور غير مبررة.<br>
+                &nbsp;&nbsp;— <strong>حظر الألفاظ المهينة <bdi dir="ltr" class="paren-unit">(<span class="en-term">No Judgmental Language</span>)</bdi>:</strong> إياك وكتابة «متمارض / <span class="en-term">Malingerer / Drunk</span>». صف السلوك طبياً بموضوعية.<br>
+                &nbsp;&nbsp;— <strong>حظر المزيل الأبيض <bdi dir="ltr" class="paren-unit">(<span class="en-term">The Alteration Trap</span>)</bdi>:</strong> لا تستخدم الكوريكتور أبداً! اشطب الكلمة الخاطئة <strong>بخط واحد رفيع بحيث تظل مقروءة</strong> واكتب فوقها <span class="en-term">"Error"</span> مع توقيعك الصغير ثم اكتب الصواب وأغلق بـ <span class="en-term">Z-Line</span>. </p>
             </div>
           </div>
         </article>
@@ -1965,7 +1966,7 @@
       <div class="section-hero">
         <div>
           <h2>🧮 رادار طوارئ المغص الكلوي، حاسبة الـ MET، ومعادلات الأطفال والحوامل (5 Interactive Decision Engines)</h2>
-          <p>أدوات تفاعلية لفرز ثالوث الحصوة الملتهبة وانفجار الأورطي (<span class="en-term">AAA</span>)، اختيار الأشعة (<span class="en-term">NCCT vs US vs MRI</span>)، ضبط مسكن الطوارئ والـ <span class="en-term">MET</span>، وحساب جرعة <span class="trade-pill">Perfalgan</span> للأطفال.</p>
+          <p>أدوات تفاعلية لفرز ثالوث الحصوة الملتهبة وانفجار الأورطي <bdi dir="ltr" class="paren-unit">(<span class="en-term">AAA</span>)</bdi>، اختيار الأشعة <bdi dir="ltr" class="paren-unit">(<span class="en-term">NCCT vs US vs MRI</span>)</bdi>، ضبط مسكن الطوارئ والـ <span class="en-term">MET</span>، وحساب جرعة <span class="trade-pill">Perfalgan</span> للأطفال.</p>
         </div>
       </div>
 
@@ -3618,8 +3619,7 @@
           <div style="font-weight:800; font-size:0.99rem; color:var(--danger);">🩸 طوارئ وعائية قصوى: اشتباه انفجار تمدد الشريان الأورطي البطني (Ruptured AAA / Aortic Dissection)!</div>
           <p style="font-size:0.85rem; margin-top:0.25rem;">
             • أوقف التفكير في الحصوات فوراً! مريض المغص الكلوي يرتفع ضغطه من الألم؛ وجود هبوط ضغط (Hypotension) أو كتلة بطنية نابضة في مسن &gt;60 سنة يعني كارثة وعائية.<br>
-            • <strong>الإجراء الفوري:</strong> نقل لغرفة الإنعاش + 2 كانيولا واسعة + حجز دم عاجل + <span class="en-term">Bedside FAST Scan / CT Angiography</span> واستدعاء جراحة الأوعية الدموية فوراً!
-          </p>
+            • <strong>الإجراء الفوري:</strong> نقل لغرفة الإنعاش + 2 كانيولا واسعة + حجز دم عاجل + <span class="en-term">Bedside FAST Scan / CT Angiography</span> واستدعاء جراحة الأوعية الدموية فوراً! </p>
         `;
         return;
       }
@@ -3629,12 +3629,11 @@
         out.innerHTML = `
           <div style="font-weight:800; font-size:0.99rem; color:var(--danger);">💣 إنذار ثالوث الحصوة الملتهبة (The "Infected Stone" Triad = Obstructed Urosepsis)!</div>
           <p style="font-size:0.85rem; margin-top:0.25rem;">
-            • الصديد المحبوس خلف الحصوة (<span class="en-term">Pyonephrosis</span>) يضخ السموم والبكتيريا للدم كقنبلة موقوتة!<br>
+            • الصديد المحبوس خلف الحصوة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Pyonephrosis</span>)</bdi> يضخ السموم والبكتيريا للدم كقنبلة موقوتة!<br>
             • <strong>الخطة الثلاثية الفورية:</strong><br>
             1) إرواء وريدي مكثف بـ <span class="trade-pill">Normal Saline 0.9% / Ringer's</span> وسحب مزارع دم وبول.<br>
             2) مضاد حيوي وريدي فوري: <span class="trade-pill">Ceftriaxone 1–2g IV</span> (أو <span class="trade-pill">Meronem 1g IV</span>).<br>
-            3) <strong>تصريف جراحي طارئ (<span class="en-term">Emergent Urological Decompression</span>):</strong> استدعاء المسالك فوراً لتركيب <span class="en-term">Double-J Stent</span> أو <span class="en-term">PCN</span> (يُمنع خروج المريض من الطوارئ!).
-          </p>
+            3) <strong>تصريف جراحي طارئ <bdi dir="ltr">(&#8288;<span class="en-term">Emergent Urological Decompression</span>&#8288;)</bdi>:</strong> استدعاء المسالك فوراً لتركيب <span class="en-term">Double-J Stent</span> أو <span class="en-term">PCN</span> (يُمنع خروج المريض من الطوارئ!). </p>
         `;
         return;
       }
@@ -3645,7 +3644,7 @@
           <div style="font-weight:800; font-size:0.99rem; color:var(--danger);">🛑 طوارئ انقطاع البول أو انسداد الكلية الوحيدة (Anuria / Solitary Kidney AKI)!</div>
           <p style="font-size:0.85rem; margin-top:0.25rem;">
             • ⛔ <strong>يُحظر تماماً إعطاء <span class="trade-pill">Ketolac / Voltaren / Cataflam</span></strong> لأنها تقبض الشريان الكلوي الوارد وتدمر الكلية الوحيدة!<br>
-            • سكّن الألم بـ <span class="trade-pill">Perfalgan 1g IV</span>، اطلب <strong>سونار عاجل (<span class="en-term">Urgent U/S</span>)</strong>، واستدعِ جراحة المسالك فوراً لتركيب دعامة حالب (<span class="en-term">DJ Stent</span>) أو <span class="en-term">PCN</span>.
+            • سكّن الألم بـ <span class="trade-pill">Perfalgan 1g IV</span>، اطلب <strong>سونار عاجل <bdi dir="ltr" class="paren-unit">(<span class="en-term">Urgent U/S</span>)</bdi></strong>، واستدعِ جراحة المسالك فوراً لتركيب دعامة حالب <bdi dir="ltr" class="paren-unit">(<span class="en-term">DJ Stent</span>)</bdi> أو <span class="en-term">PCN</span>.
           </p>
         `;
         return;
@@ -3666,7 +3665,7 @@
         out.innerHTML = `
           <div style="font-weight:800; font-size:0.98rem; color:var(--warning);">🫀 مريض فشل قلب أو ضغط مرتفع غير منضبط (Avoid Fluid Overload &amp; NSAIDs):</div>
           <p style="font-size:0.85rem; margin-top:0.25rem;">
-            • <strong>تنبيه Pocket Medicine:</strong> لا تعلق 500 مل محلول ملح سريع لتجنب دخوله في سدة رئوية حادة (<span class="en-term">Acute Cardiogenic Pulmonary Edema</span>)! اكتفِ بـ <span class="trade-pill">Perfalgan IV / Visceralgine IM</span> ببطء.
+            • <strong>تنبيه Pocket Medicine:</strong> لا تعلق 500 مل محلول ملح سريع لتجنب دخوله في سدة رئوية حادة <bdi dir="ltr">(&#8288;<span class="en-term">Acute Cardiogenic Pulmonary Edema</span>&#8288;)</bdi>! اكتفِ بـ <span class="trade-pill">Perfalgan IV / Visceralgine IM</span> ببطء.
           </p>
         `;
       } else {
@@ -3692,7 +3691,7 @@
         adult_acute_flank: '🔭 <strong>اختيار الأشعة للبالغ:</strong> المعيار الذهبي هو <strong><span class="math-pill">Non-Contrast CT (NCCT)</span></strong> بحساسية &gt;95% (⛔ لا تطلب CT بالصبغة!). وفي المريض المستقر بمصر يمكن البدء بـ <span class="en-term">Ultrasound + Urinalysis</span>.',
         pregnant_flank: '🤰 <strong>اختيار الأشعة للحامل:</strong> الخيار الأول هو <strong><span class="en-term">Ultrasound</span></strong>، وإذا كان غير حاسم نلجأ للخيار الثاني الذهبي <strong><span class="math-pill">Non-Contrast MRI</span></strong> (⛔ يُحظر الـ CT والـ KUB تماماً!).',
         pediatric_flank: '👶 <strong>اختيار الأشعة للطفل:</strong> الخيار الأول المطلق هو <strong><span class="en-term">Pelvo-abdominal Ultrasound</span></strong> لحماية الأنسجة النامية من إشعاع الـ CT (مع فحص الخصيتين إلزامياً!).',
-        uric_acid_kub_trap: '⚠️ <strong>فخ أشعة KUB في حصوات اليوريك:</strong> حصوات حمض اليوريك شفافة للأشعة (<span class="en-term">Radiolucent</span>) ولا تظهر في الـ KUB أبداً! استخدم <span class="en-term">Ultrasound</span> أو <span class="en-term">NCCT</span>.'
+        uric_acid_kub_trap: '⚠️ <strong>فخ أشعة KUB في حصوات اليوريك:</strong> حصوات حمض اليوريك شفافة للأشعة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Radiolucent</span>)</bdi> ولا تظهر في الـ KUB أبداً! استخدم <span class="en-term">Ultrasound</span> أو <span class="en-term">NCCT</span>.'
       };
 
       let metHtml = "";
@@ -3708,7 +3707,7 @@
         borderCol = "var(--warning)";
         metHtml = `
           <div style="font-weight:800; color:var(--warning); margin-top:0.45rem;">⚠️ حصوة كبيرة (&gt; 10 مم): لا ينجح معها الطرد الدوائي (MET) غالباً!</div>
-          <p style="font-size:0.84rem;">تتطلب إحالة لأخصائي جراحة المسالك للتفتيت بالموجات التصادمية (<span class="en-term">ESWL</span>) أو منظار الحالب بالليزر (<span class="en-term">Ureteroscopy - URS</span>) أو تركيب <span class="en-term">DJ Stent</span>.</p>
+          <p style="font-size:0.84rem;">تتطلب إحالة لأخصائي جراحة المسالك للتفتيت بالموجات التصادمية <bdi dir="ltr" class="paren-unit">(<span class="en-term">ESWL</span>)</bdi> أو منظار الحالب بالليزر <bdi dir="ltr" class="paren-unit">(<span class="en-term">Ureteroscopy - URS</span>)</bdi> أو تركيب <span class="en-term">DJ Stent</span>.</p>
         `;
       } else {
         borderCol = "var(--success)";
@@ -3741,7 +3740,7 @@
         out.innerHTML = `
           <div style="font-weight:800; font-size:0.97rem; color:var(--danger);">🚨 توقف فوراً: جريمة إهمال فحص الخصية (The Scrotal Neglect Disaster)!</div>
           <p style="font-size:0.84rem; margin-top:0.2rem;">
-            • أي طفل ذكر يشكو من ألم بطن أو خاصرة يجب <strong>خلع ملابسه السفلية وفحص الخصيتين أولاً</strong> لاستبعاد انفتال الخصية (<span class="en-term">Testicular Torsion</span>) الذي يدمر الخصية خلال 6 ساعات، مع فحص البطن لنفي الزائدة والانغلاف المعوي!
+            • أي طفل ذكر يشكو من ألم بطن أو خاصرة يجب <strong>خلع ملابسه السفلية وفحص الخصيتين أولاً</strong> لاستبعاد انفتال الخصية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Testicular Torsion</span>)</bdi> الذي يدمر الخصية خلال 6 ساعات، مع فحص البطن لنفي الزائدة والانغلاف المعوي!
           </p>
         `;
         return;
@@ -3863,10 +3862,10 @@
             📄 1. وثيقة التوثيق الدفاعي لصرف مريض مغص كلوي مستقر على MET بعد نفي الكوارث الجراحية والـ AKI (Defensive Renal Colic Discharge Note)
           </div>
           <p><strong>التوقيت الزمني ومصدر التاريخ (${time}):</strong> تم فحص وتقييم المريض سريرياً ومخبرياً وتوثيق الدفوع الطبية القانونية التالية:</p>
-          <p style="margin-top:0.25rem;"><strong>1. خريطة العلامات الحيوية الكاملة (<span class="en-term">Full Numerical Vitals</span>):</strong> (${vitals}) — المريض مستقر هيموديناميكياً، لا توجد حمى أو رعشة (<span class="en-term">No fever/rigors</span>).</p>
-          <p style="margin-top:0.25rem;"><strong>2. توثيق السلبيات الهامة والفحوصات (<span class="en-term">Relevant Negatives &amp; AKI Screen</span>):</strong> (${negLabs}) — تم نفي التهاب البريتون، نفي الكتلة البطنية النابضة (<span class="en-term">AAA</span>)، تأكيد سلامة فحص الخصية، نفي الكلية الوحيدة، وتأكيد سلامة وظائف الكلى وخلو البول من العدوى الصديدية.</p>
+          <p style="margin-top:0.25rem;"><strong>1. خريطة العلامات الحيوية الكاملة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Full Numerical Vitals</span>)</bdi>:</strong> (${vitals}) — المريض مستقر هيموديناميكياً، لا توجد حمى أو رعشة <bdi dir="ltr" class="paren-unit">(<span class="en-term">No fever/rigors</span>)</bdi>.</p>
+          <p style="margin-top:0.25rem;"><strong>2. توثيق السلبيات الهامة والفحوصات <bdi dir="ltr">(&#8288;<span class="en-term">Relevant Negatives &amp; AKI Screen</span>&#8288;)</bdi>:</strong> (${negLabs}) — تم نفي التهاب البريتون، نفي الكتلة البطنية النابضة <bdi dir="ltr" class="paren-unit">(<span class="en-term">AAA</span>)</bdi>، تأكيد سلامة فحص الخصية، نفي الكلية الوحيدة، وتأكيد سلامة وظائف الكلى وخلو البول من العدوى الصديدية.</p>
           <p style="margin-top:0.25rem; background:#e0f2fe; padding:0.55rem 0.75rem; border-radius:8px; border-right:4px solid #0284c7; font-weight:700;">
-            <strong>3. خطة الخروج وشبكة الأمان (<span class="en-term">MET &amp; Safety Netting</span>):</strong> «استجاب الألم تماماً للعلاج بالطوارئ. تقرر صرف بروتوكول الطرد الدوائي (<span class="en-term">MET</span>) مع توعية المريض شفهياً وكتابياً بالتعليمات وعلامات الخطر: (${redflags}).»
+            <strong>3. خطة الخروج وشبكة الأمان <bdi dir="ltr" class="paren-unit">(<span class="en-term">MET &amp; Safety Netting</span>)</bdi>:</strong> «استجاب الألم تماماً للعلاج بالطوارئ. تقرر صرف بروتوكول الطرد الدوائي <bdi dir="ltr" class="paren-unit">(<span class="en-term">MET</span>)</bdi> مع توعية المريض شفهياً وكتابياً بالتعليمات وعلامات الخطر: (${redflags}).»
           </p>
           <div style="margin-top:0.45rem; font-weight:800;">الاسم الثلاثي للطبيب والتوقيع المقروء: ${doc}</div>
           <div class="z-line-visual">Z ———————— تم إغلاق الأسطر البيضاء الفارغة بشرطة مائلة (Blank-Row Z-Line Closure — دون استخدام مزيل أبيض) ———————— Z</div>
@@ -3877,7 +3876,7 @@
             🚨 2. وثيقة طوارئ «الحصوة الملتهبة / انقطاع البول الانسدادي» واستدعاء المسالك الفوري (Obstructed Infected Kidney Emergency Note)
           </div>
           <p><strong>التوقيت الزمني (Time-Stamp):</strong> ${time} | <strong>العلامات الحيوية:</strong> (${vitals})</p>
-          <p style="margin-top:0.25rem;"><strong>الإجراءات الإسعافية والتنسيق الجراحي (<span class="en-term">Urgent Urological Decompression</span>):</strong> حضر المريض بثالوث الحصوة الملتهبة (<span class="en-term">Obstructing stone + Fever/Rigors + Pain</span>) أو انقطاع بول (<span class="en-term">Anuria / Obstructive AKI</span>). تم منع الخروج، تركيب خطين وريديين، سحب مزارع الدم والبول ووظائف الكلى، البدء بمحاليل الإنعاش الوريدية والمضاد الوريدي الواسع (<span class="en-term">IV Ceftriaxone / Meropenem</span>)، <strong>وتم التواصل الفوري مع نائب/أخصائي جراحة المسالك البولية للتدخل الجراحي العاجل وتصريف الكلية (<span class="en-term">Double-J Stent / PCN</span>)</strong>.</p>
+          <p style="margin-top:0.25rem;"><strong>الإجراءات الإسعافية والتنسيق الجراحي <bdi dir="ltr">(&#8288;<span class="en-term">Urgent Urological Decompression</span>&#8288;)</bdi>:</strong> حضر المريض بثالوث الحصوة الملتهبة <bdi dir="ltr">(&#8288;<span class="en-term">Obstructing stone + Fever/Rigors + Pain</span>&#8288;)</bdi> أو انقطاع بول <bdi dir="ltr" class="paren-unit">(<span class="en-term">Anuria / Obstructive AKI</span>)</bdi>. تم منع الخروج، تركيب خطين وريديين، سحب مزارع الدم والبول ووظائف الكلى، البدء بمحاليل الإنعاش الوريدية والمضاد الوريدي الواسع <bdi dir="ltr" class="paren-unit">(<span class="en-term">IV Ceftriaxone / Meropenem</span>)</bdi>. <strong>وتم التواصل الفوري مع نائب/أخصائي جراحة المسالك البولية للتدخل الجراحي العاجل وتصريف الكلية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Double-J Stent / PCN</span>)</bdi></strong>.</p>
           <div style="margin-top:0.45rem; font-weight:800;">الاسم الثلاثي للطبيب والتوقيع: ${doc}</div>
           <div class="z-line-visual">Z ———————— تم إغلاق التذكرة بـ Z-Line ———————— Z</div>
         `;
@@ -3887,8 +3886,8 @@
             ⚖️ 3. محضر الخروج ضد النصح الطبي (DAMA) بعد إثبات الأهلية العقلية الكاملة (Discharge Against Medical Advice Form)
           </div>
           <p><strong>التوقيت الزمني:</strong> ${time} | <strong>العلامات الحيوية:</strong> (${vitals})</p>
-          <p style="margin-top:0.25rem;"><strong>1. تقييم الأهلية العقلية (<span class="en-term">Assessment of Mental Capacity</span>):</strong> تم فحص المريض وتبين أنه واعي ومدرك للزمان والمكان والأشخاص (<span class="en-term">GCS 15/15, Full mental capacity</span>) ويملك الأهلية القانونية لاتخاذ القرار.</p>
-          <p style="margin-top:0.25rem;"><strong>2. نص الإقرار الرسمي بالتحذير من المخاطر:</strong> «أقر أنا الموقع أدناه بأنني أخرج من المستشفى على مسؤوليتي الشخصية ضد النصح الطبي الصريح، وقد شرح لي الطبيب المعالج بالتفصيل المخاطر الجسيمة المترتبة على ذلك بما فيها احتمالية حدوث فشل كلوي دائم، تسمم دموي قاتل (<span class="en-term">Urosepsis</span>)، أو الوفاة.»</p>
+          <p style="margin-top:0.25rem;"><strong>1. تقييم الأهلية العقلية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Assessment of Mental Capacity</span>)</bdi>:</strong> تم فحص المريض وتبين أنه واعي ومدرك للزمان والمكان والأشخاص <bdi dir="ltr">(&#8288;<span class="en-term">GCS 15/15, Full mental capacity</span>&#8288;)</bdi> ويملك الأهلية القانونية لاتخاذ القرار.</p>
+          <p style="margin-top:0.25rem;"><strong>2. نص الإقرار الرسمي بالتحذير من المخاطر:</strong> «أقر أنا الموقع أدناه بأنني أخرج من المستشفى على مسؤوليتي الشخصية ضد النصح الطبي الصريح، وقد شرح لي الطبيب المعالج بالتفصيل المخاطر الجسيمة المترتبة على ذلك بما فيها احتمالية حدوث فشل كلوي دائم، تسمم دموي قاتل <bdi dir="ltr" class="paren-unit">(<span class="en-term">Urosepsis</span>)</bdi>، أو الوفاة.»</p>
           <div style="margin-top:0.45rem; font-weight:800;">توقيع المريض: ................. | توقيع الشهود (التمريض/الأمن): ................. | الطبيب: ${doc}</div>
           <div class="z-line-visual">Z ———————— تم إغلاق التذكرة بـ Z-Line وتدبيس الإقرار بالتذكرة ———————— Z</div>
         `;
