@@ -1976,7 +1976,27 @@
   
     /* fix: search box flex child overflow on 320px (measured 3-4px) */
     .search-input-wrap { min-width: 0; max-width: 100%; }
-  </style>
+  
+    /* brackets stay glued to the Latin term; the term itself may still wrap if it is very long */
+    bdi[dir="ltr"]{unicode-bidi:isolate}
+
+    .paren-unit{display:inline-block;max-width:100%;unicode-bidi:isolate}
+
+    .paren-unit .en-term{padding-inline:0;padding-left:0;padding-right:0;margin:0}
+
+    /* fix (measured <480): tables scrolled inside their card; stack each row with its column label instead */
+    @media (max-width: 480px) {
+      .table-responsive{overflow-x:visible}
+      table.clinical-table{display:block;width:100%}
+      table.clinical-table thead{display:none}
+      table.clinical-table tbody,table.clinical-table tr{display:block;width:100%}
+      table.clinical-table tr{border:1px solid var(--border);border-radius:10px;margin-bottom:0.6rem;padding:0.35rem 0.5rem;background:var(--bg-surface)}
+      table.clinical-table td{display:flex;flex-wrap:wrap;gap:0.35rem;border:0;border-bottom:1px dashed var(--border);padding:0.35rem 0;width:100%}
+      table.clinical-table td:last-child{border-bottom:0}
+      table.clinical-table td::before{content:attr(data-label);font-weight:800;color:var(--text-muted);flex:0 0 auto;max-width:100%}
+      table.clinical-table td:not([data-label])::before{content:none}
+    }
+</style>
 </head>
 <body>
   <!-- Top Clinical Header -->
@@ -2125,7 +2145,7 @@
               ⚡ المستوى الأول الموسع (Master One-Page Cheat Sheet): الورقة الشاملة لارتجاع المريء، قرح المعدة، وجرثومة المعدة
             </div>
             <p style="font-size:0.86rem; color:var(--text-secondary); margin-top:0.2rem;">
-              خلاصة جيب الطوارئ والعيادة (<span class="en-term">IMG Bedside Master Sheet</span>): تضم الفسيولوجيا المرضية، علامات الخطر الـ 7 للمنظار العاجل، الكوارث القلبية والجراحية المتنكرة، شروط تحليل وعلاج <span class="en-term">H. pylori</span>، تصنيف <span class="en-term">Los Angeles &amp; Barrett's</span>، وفخاخ الـ <span class="en-term">Plavix &amp; Effervescent Antacids</span>. </p>
+              خلاصة جيب الطوارئ والعيادة <bdi dir="ltr" class="paren-unit">(<span class="en-term">IMG Bedside Master Sheet</span>)</bdi>: تضم الفسيولوجيا المرضية، علامات الخطر الـ 7 للمنظار العاجل، الكوارث القلبية والجراحية المتنكرة، شروط تحليل وعلاج <span class="en-term">H. pylori</span>، تصنيف <span class="en-term">Los Angeles &amp; Barrett's</span>، وفخاخ الـ <span class="en-term">Plavix &amp; Effervescent Antacids</span>. </p>
           </div>
           <div style="display:flex; gap:0.5rem; flex-wrap:wrap;" class="no-print">
             <button type="button" class="btn btn-primary" id="btn-open-calc-top">🧮 افتح الحاسبات التفاعلية</button>
@@ -2141,31 +2161,31 @@
             <h3 style="color:var(--danger);">🚨 1. الفسيولوجيا المرضية والـ 7 علامات الحمراء للمنظار العاجل (Alarm Features)</h3>
             <div class="formula-box" style="border-right-color:var(--danger);">
               <strong>آلية المرض:</strong><br>
-              • <strong><span class="en-term">GERD Mechanics</span>:</strong> السبب الأساسي هو ارتخاء الصمام السفلي العابر (<span class="en-term">Transient LES Relaxations - TLESRs</span>) المحفز بتمدد المعدة (<span class="en-term">Gastric distension</span>)، فيرتد <span class="en-term">HCl, Pepsin &amp; Bile</span> ليحرق الظهارة الحرشفية للمريء (<span class="en-term">Stratified squamous epithelium</span>).<br>
-              • <strong><span class="en-term">Gastritis / PUD Mechanics</span>:</strong> مسكنات العظام (<span class="en-term">NSAIDs</span>) والجرثومة (<span class="en-term">H. pylori</span>) تغلق إنزيم <span class="en-term">COX-1</span> فتمنع إنتاج البروستاجلاندين الحامي (<span class="en-term">PGE2 &amp; PGI2</span>) فينهار حاجز المخاط والبيكربونات والتدفق الدموي (<span class="en-term">Mucus-Bicarbonate Barrier &amp; Mucosal Blood Flow</span>) وتحدث عملية الهضم الذاتي (<span class="en-term">Auto-digestion</span>).
+              • <strong><span class="en-term">GERD Mechanics</span>:</strong> السبب الأساسي هو ارتخاء الصمام السفلي العابر <bdi dir="ltr">(&#8288;<span class="en-term">Transient LES Relaxations - TLESRs</span>&#8288;)</bdi> المحفز بتمدد المعدة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Gastric distension</span>)</bdi>، فيرتد <span class="en-term">HCl, Pepsin &amp; Bile</span> ليحرق الظهارة الحرشفية للمريء <bdi dir="ltr">(&#8288;<span class="en-term">Stratified squamous epithelium</span>&#8288;)</bdi>.<br>
+              • <strong><span class="en-term">Gastritis / PUD Mechanics</span>:</strong> مسكنات العظام <bdi dir="ltr" class="paren-unit">(<span class="en-term">NSAIDs</span>)</bdi> والجرثومة <bdi dir="ltr" class="paren-unit">(<span class="en-term">H. pylori</span>)</bdi> تغلق إنزيم <span class="en-term">COX-1</span> فتمنع إنتاج البروستاجلاندين الحامي <bdi dir="ltr" class="paren-unit">(<span class="en-term">PGE2 &amp; PGI2</span>)</bdi> فينهار حاجز المخاط والبيكربونات والتدفق الدموي <bdi dir="ltr">(&#8288;<span class="en-term">Mucus-Bicarbonate Barrier &amp; Mucosal Blood Flow</span>&#8288;)</bdi> وتحدث عملية الهضم الذاتي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Auto-digestion</span>)</bdi>.
             </div>
             <p>
-              • <strong>متى يُحظر الـ <span class="en-term">Empiric PPI Trial</span> ويُحول المريض فوراً لمنظار علوي عاجل (<span class="en-term">Urgent EGD</span>)؟</strong><br>
+              • <strong>متى يُحظر الـ <span class="en-term">Empiric PPI Trial</span> ويُحول المريض فوراً لمنظار علوي عاجل <bdi dir="ltr" class="paren-unit">(<span class="en-term">Urgent EGD</span>)</bdi>؟</strong><br>
               &nbsp;&nbsp;1) <strong>السن الحرج:</strong> <span class="math-pill">عسر هضم جديد فوق ٥٥ سنة (New-Onset Dyspepsia &gt; 55 Years)</span> (خوفاً من سرطان المعدة <span class="en-term">Gastric Adenocarcinoma</span>).<br>
-              &nbsp;&nbsp;2) <strong>صعوبة بلع متزايدة (<span class="en-term">Progressive Dysphagia</span>):</strong> صعوبة بلع الصلب ثم السوائل (<span class="en-term">Peptic Stricture / Esophageal Carcinoma</span>).<br>
-              &nbsp;&nbsp;3) <strong>ألم طاعن مع البلع (<span class="en-term">Odynophagia</span>):</strong> ألم طاعن مع البلع (قرحة عميقة أو <span class="en-term">Candida/CMV/HSV Esophagitis</span>).<br>
-              &nbsp;&nbsp;4) <strong>فقدان وزن غير مفسر أكثر من عشرة بالمئة (<span class="en-term">Unexplained Weight Loss</span>)</strong> أو شبع مبكر (<span class="en-term">Early Satiety</span>).<br>
-              &nbsp;&nbsp;5) <strong>أنيميا نقص حديد (<span class="en-term">IDA = iron deficiency anemia</span>)</strong> (نزيف ميكروسكوبي صامت <span class="en-term">Occult GI Bleeding</span>).<br>
-              &nbsp;&nbsp;6) <strong>قيء دم (<span class="en-term">Hematemesis</span>) أو قيء بلون بُن القهوة (<span class="en-term">Coffee-Ground Emesis</span>) أو براز أسود (<span class="en-term">Melena</span>)</strong> (أكسدة الهيموجلوبين إلى <span class="en-term">Acid Hematin</span> ذات الرائحة النفاذة!).<br>
-              &nbsp;&nbsp;7) <strong>قيء مستمر لا يستجيب للعلاج (<span class="en-term">Persistent Intractable Vomiting</span>)</strong> بسبب انسداد مخرج المعدة (<span class="en-term">GOO = gastric outlet obstruction</span>). </p>
+              &nbsp;&nbsp;2) <strong>صعوبة بلع متزايدة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Progressive Dysphagia</span>)</bdi>:</strong> صعوبة بلع الصلب ثم السوائل <bdi dir="ltr">(&#8288;<span class="en-term">Peptic Stricture / Esophageal Carcinoma</span>&#8288;)</bdi>.<br>
+              &nbsp;&nbsp;3) <strong>ألم طاعن مع البلع <bdi dir="ltr" class="paren-unit">(<span class="en-term">Odynophagia</span>)</bdi>:</strong> ألم طاعن مع البلع (قرحة عميقة أو <span class="en-term">Candida/CMV/HSV Esophagitis</span>).<br>
+              &nbsp;&nbsp;4) <strong>فقدان وزن غير مفسر أكثر من عشرة بالمئة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Unexplained Weight Loss</span>)</bdi></strong> أو شبع مبكر <bdi dir="ltr" class="paren-unit">(<span class="en-term">Early Satiety</span>)</bdi>.<br>
+              &nbsp;&nbsp;5) <strong>أنيميا نقص حديد <bdi dir="ltr" class="paren-unit">(<span class="en-term">IDA = iron deficiency anemia</span>)</bdi></strong> (نزيف ميكروسكوبي صامت <span class="en-term">Occult GI Bleeding</span>).<br>
+              &nbsp;&nbsp;6) <strong>قيء دم <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hematemesis</span>)</bdi> أو قيء بلون بُن القهوة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Coffee-Ground Emesis</span>)</bdi> أو براز أسود <bdi dir="ltr" class="paren-unit">(<span class="en-term">Melena</span>)</bdi></strong> (أكسدة الهيموجلوبين إلى <span class="en-term">Acid Hematin</span> ذات الرائحة النفاذة!).<br>
+              &nbsp;&nbsp;7) <strong>قيء مستمر لا يستجيب للعلاج <bdi dir="ltr">(&#8288;<span class="en-term">Persistent Intractable Vomiting</span>&#8288;)</bdi></strong> بسبب انسداد مخرج المعدة <bdi dir="ltr">(&#8288;<span class="en-term">GOO = gastric outlet obstruction</span>&#8288;)</bdi>. </p>
           </div>
 
           <!-- Card 2: Dangerous Mimics & Bedside Carnett's Sign -->
           <div class="level1-card" style="border-top: 5px solid var(--primary);">
             <h3 style="color:var(--primary);">🫀 2. الكوارث الـ 5 المتنكرة في زي حموضة + مناورة Carnett's Test</h3>
             <p>
-              • <strong>1. الجلطة القلبية السفلية الصامتة (<span class="en-term">Acute Inferior STEMI / ACS</span>):</strong> تهيج الحجاب الحاجز (<span class="en-term">Diaphragmatic vagal irritation</span>) يظهر كحرقان فم المعدة، تجشؤ، غثيان، وعرق بارد (<span class="en-term">Diaphoresis</span>). ⛔ <strong>لا تفرج عن مريض &gt;40 سنة أو سكري/مدخن قبل عمل <span class="en-term">12-Lead ECG (II, III, aVF + V4R)</span> و <span class="en-term">Serial Troponin</span>!</strong><br>
-              • <strong>2. انثقاب القرحة الجراحي (<span class="en-term">Perforated Peptic Ulcer</span>):</strong> ألم مفاجئ طاعن مع <strong>بطن خشبية صلبة (<span class="en-term">Board-like rigidity, Guarding &amp; Rebound tenderness</span>)</strong> وغياب أصوات الأمعاء ⟵ اطلب <strong><span class="en-term">Erect Chest X-Ray</span> لرصد الهواء الحر تحت الحجاب الحاجز (<span class="en-term">Pneumoperitoneum</span>)</strong>!<br>
-              • <strong>3. المرارة والبنكرياس والشريان الأورطي:</strong> ألم <span class="en-term">RUQ</span> يمتد للكتف الأيمن مع <span class="en-term">Positive Murphy's Sign</span> (<span class="en-term">Cholecystitis</span>) | ألم فم المعدة يخترق للظهر ويخف بالانحناء للأمام (<span class="en-term">Pancreatitis ⟵ Serum Lipase أعلى من ٣ أضعاف الحد الطبيعي (ULN = upper limit of normal)</span>) | ألم ممزق للظهر مع فرق نبض/ضغط (<span class="en-term">Aortic Dissection</span>). </p>
+              • <strong>1. الجلطة القلبية السفلية الصامتة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Acute Inferior STEMI / ACS</span>)</bdi>:</strong> تهيج الحجاب الحاجز <bdi dir="ltr">(&#8288;<span class="en-term">Diaphragmatic vagal irritation</span>&#8288;)</bdi> يظهر كحرقان فم المعدة، تجشؤ، غثيان، وعرق بارد <bdi dir="ltr" class="paren-unit">(<span class="en-term">Diaphoresis</span>)</bdi>. ⛔ <strong>لا تفرج عن مريض &gt;40 سنة أو سكري/مدخن قبل عمل <span class="en-term">12-Lead ECG (II, III, aVF + V4R)</span> و <span class="en-term">Serial Troponin</span>!</strong><br>
+              • <strong>2. انثقاب القرحة الجراحي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Perforated Peptic Ulcer</span>)</bdi>:</strong> ألم مفاجئ طاعن مع <strong>بطن خشبية صلبة <bdi dir="ltr">(&#8288;<span class="en-term">Board-like rigidity, Guarding &amp; Rebound tenderness</span>&#8288;)</bdi></strong> وغياب أصوات الأمعاء ⟵ اطلب <strong><span class="en-term">Erect Chest X-Ray</span> لرصد الهواء الحر تحت الحجاب الحاجز <bdi dir="ltr" class="paren-unit">(<span class="en-term">Pneumoperitoneum</span>)</bdi></strong>!<br>
+              • <strong>3. المرارة والبنكرياس والشريان الأورطي:</strong> ألم <span class="en-term">RUQ</span> يمتد للكتف الأيمن مع <span class="en-term">Positive Murphy's Sign</span> <bdi dir="ltr" class="paren-unit">(<span class="en-term">Cholecystitis</span>)</bdi> | ألم فم المعدة يخترق للظهر ويخف بالانحناء للأمام <bdi dir="ltr">(&#8288;<span class="en-term">Pancreatitis ⟵ Serum Lipase أعلى من ٣ أضعاف الحد الطبيعي (ULN = upper limit of normal)</span>&#8288;)</bdi> | ألم ممزق للظهر مع فرق نبض/ضغط <bdi dir="ltr" class="paren-unit">(<span class="en-term">Aortic Dissection</span>)</bdi>. </p>
             <div class="formula-box" style="border-right-color:var(--primary);">
               <strong>مناورة <span class="en-term">Carnett's Sign</span> بجانب السرير (رفع الرأس/الرجلين لشد عضلات البطن):</strong><br>
-              • <strong><span class="en-term">Positive Carnett's</span> (الألم يزداد أو يثبت):</strong> ألم جداري عضلي سطحي (<span class="en-term">Myofascial Abdominal Wall Pain</span> أو تقلص عضلي بسبب <span class="en-term">Severe Hypokalemia</span>) ⟵ لا تعالج المعدة!<br>
-              • <strong><span class="en-term">Negative Carnett's</span> (الألم يختفي أو يقل):</strong> ألم حشوي عميق (<span class="en-term">Visceral Epigastric Tenderness</span>) لأن العضلات المنقبضة حمت المعدة من يدك!
+              • <strong><span class="en-term">Positive Carnett's</span> (الألم يزداد أو يثبت):</strong> ألم جداري عضلي سطحي <bdi dir="ltr">(&#8288;<span class="en-term">Myofascial Abdominal Wall Pain</span> أو تقلص عضلي بسبب <span class="en-term">Severe Hypokalemia</span>&#8288;)</bdi> ⟵ لا تعالج المعدة!<br>
+              • <strong><span class="en-term">Negative Carnett's</span> (الألم يختفي أو يقل):</strong> ألم حشوي عميق <bdi dir="ltr">(&#8288;<span class="en-term">Visceral Epigastric Tenderness</span>&#8288;)</bdi> لأن العضلات المنقبضة حمت المعدة من يدك!
             </div>
           </div>
 
@@ -2173,50 +2193,50 @@
           <div class="level1-card" style="border-top: 5px solid var(--accent);">
             <h3 style="color:var(--accent);">🔬 3. ضوابط تحاليل الجرثومة (Washout) وفك شفرة تقارير المناظير</h3>
             <div class="formula-box" style="border-right-color:var(--accent);">
-              <strong>تحاليل <span class="en-term">H. pylori</span> النشطة ومنع السلبية الكاذبة (<span class="en-term">False-Negative Shield</span>):</strong><br>
-              • الفحوصات المعتمدة للتشخيص وتأكيد الشفاء (<span class="en-term">Test of Cure</span>): <strong><span class="en-term">Monoclonal Stool Antigen</span></strong> أو <strong><span class="en-term">Urea Breath Test (UBT)</span></strong> <span class="math-pill">(NH2)2CO + H2O ⟷ 2NH3 + Labeled CO2</span> (بينما <span class="en-term">Serology IgG</span> لا يفرق بين العدوى القديمة والنشطة!).<br>
-              • <strong>شروط التوقف الإجباري قبل العينة (<span class="en-term">Washout Periods</span>):</strong><br>
-              &nbsp;&nbsp;1) إيقاف <strong>المضادات الحيوية والبزموت (<span class="en-term">Antibiotics &amp; Bismuth</span>)</strong> لمدة <span class="math-pill">4 أسابيع كاملة (28 يوماً)</span>.<br>
-              &nbsp;&nbsp;2) إيقاف <strong>مثبطات المضخة (<span class="en-term">PPIs</span>)</strong> لمدة <span class="math-pill">أسبوعين كاملين (14 يوماً)</span> (يمكن التغطية بـ <span class="trade-pill">Antodine</span> أو <span class="trade-pill">Gaviscon</span> حتى 48 ساعة قبل الفحص).
+              <strong>تحاليل <span class="en-term">H. pylori</span> النشطة ومنع السلبية الكاذبة <bdi dir="ltr" class="paren-unit">(<span class="en-term">False-Negative Shield</span>)</bdi>:</strong><br>
+              • الفحوصات المعتمدة للتشخيص وتأكيد الشفاء <bdi dir="ltr" class="paren-unit">(<span class="en-term">Test of Cure</span>)</bdi>: <strong><span class="en-term">Monoclonal Stool Antigen</span></strong> أو <strong><span class="en-term">Urea Breath Test (UBT)</span></strong> <span class="math-pill">(NH2)2CO + H2O ⟷ 2NH3 + Labeled CO2</span> (بينما <span class="en-term">Serology IgG</span> لا يفرق بين العدوى القديمة والنشطة!).<br>
+              • <strong>شروط التوقف الإجباري قبل العينة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Washout Periods</span>)</bdi>:</strong><br>
+              &nbsp;&nbsp;1) إيقاف <strong>المضادات الحيوية والبزموت <bdi dir="ltr" class="paren-unit">(<span class="en-term">Antibiotics &amp; Bismuth</span>)</bdi></strong> لمدة <span class="math-pill">4 أسابيع كاملة (28 يوماً)</span>.<br>
+              &nbsp;&nbsp;2) إيقاف <strong>مثبطات المضخة <bdi dir="ltr" class="paren-unit">(<span class="en-term">PPIs</span>)</bdi></strong> لمدة <span class="math-pill">أسبوعين كاملين (14 يوماً)</span> (يمكن التغطية بـ <span class="trade-pill">Antodine</span> أو <span class="trade-pill">Gaviscon</span> حتى 48 ساعة قبل الفحص).
             </div>
             <p>
-              • <strong>تصنيف لوس أنجلوس (<span class="en-term">LA Classification of Erosive Esophagitis</span>):</strong><br>
+              • <strong>تصنيف لوس أنجلوس <bdi dir="ltr">(&#8288;<span class="en-term">LA Classification of Erosive Esophagitis</span>&#8288;)</bdi>:</strong><br>
               &nbsp;&nbsp;— <strong><span class="en-term">Grade A (≤5mm) &amp; Grade B (&gt;5mm non-confluent)</span>:</strong> كورس <span class="en-term">PPI</span> لمدة 8 أسابيع دون إعادة منظار روتينية.<br>
               &nbsp;&nbsp;— <strong><span class="en-term">Grade C (Confluent &lt;75%) &amp; Grade D (Confluent ≥75% circumference)</span>:</strong> جرعة <span class="en-term">PPI</span> مضاعفة + 🚨 <strong>إعادة المنظار إجبارياً بعد 8 أسابيع</strong> لاستبعاد <span class="en-term">Peptic Stricture</span> وكشف <span class="en-term">Barrett's Esophagus</span> المستتر تحت الالتهاب!<br>
-              • <strong>مريء باريت (<span class="en-term">Barrett's = Specialized Intestinal Metaplasia</span>) وبروتوكول سياتل (<span class="math-pill">4-Quadrant Biopsies q1–2 cm</span>):</strong><br>
+              • <strong>مريء باريت <bdi dir="ltr">(&#8288;<span class="en-term">Barrett's = Specialized Intestinal Metaplasia</span>&#8288;)</bdi> وبروتوكول سياتل (<span class="math-pill">4-Quadrant Biopsies q1–2 cm</span>):</strong><br>
               &nbsp;&nbsp;— <strong><span class="en-term">No Dysplasia</span>:</strong> <span class="en-term">PPI</span> مدى الحياة + منظار كل <strong>3–5 سنوات</strong>.<br>
-              &nbsp;&nbsp;— <strong><span class="en-term">Low-Grade Dysplasia (LGD)</span>:</strong> منظار كل <strong>6–12 شهراً</strong> أو كي بالتردد الحراري (<span class="en-term">RFA</span>).<br>
-              &nbsp;&nbsp;— <strong><span class="en-term">High-Grade Dysplasia (HGD)</span>:</strong> تدخل فوري بالكي أو استئصال الغشاء المخاطي (<span class="en-term">EMR / RFA</span>).<br>
-              &nbsp;&nbsp;— <strong><span class="en-term">Severe Atrophic Gastritis</span>:</strong> فقدان <span class="en-term">Parietal cells</span> (<span class="en-term">Achlorhydria + Pernicious Anemia / B12 deficiency</span>) ⟵ استئصال <span class="en-term">H. pylori</span> + منظار كل <strong>3 سنوات</strong>. </p>
+              &nbsp;&nbsp;— <strong><span class="en-term">Low-Grade Dysplasia (LGD)</span>:</strong> منظار كل <strong>6–12 شهراً</strong> أو كي بالتردد الحراري <bdi dir="ltr" class="paren-unit">(<span class="en-term">RFA</span>)</bdi>.<br>
+              &nbsp;&nbsp;— <strong><span class="en-term">High-Grade Dysplasia (HGD)</span>:</strong> تدخل فوري بالكي أو استئصال الغشاء المخاطي <bdi dir="ltr" class="paren-unit">(<span class="en-term">EMR / RFA</span>)</bdi>.<br>
+              &nbsp;&nbsp;— <strong><span class="en-term">Severe Atrophic Gastritis</span>:</strong> فقدان <span class="en-term">Parietal cells</span> <bdi dir="ltr">(&#8288;<span class="en-term">Achlorhydria + Pernicious Anemia / B12 deficiency</span>&#8288;)</bdi> ⟵ استئصال <span class="en-term">H. pylori</span> + منظار كل <strong>3 سنوات</strong>. </p>
           </div>
 
           <!-- Card 4: PPI Pharmacokinetics, H2RAs & Long-Term Stewardship -->
           <div class="level1-card" style="border-top: 5px solid var(--success);">
             <h3 style="color:var(--success);">💊 4. ديناميكية الـ PPIs مقابل H2-Blockers وترشيد الاستخدام المزمن</h3>
             <div class="formula-box" style="border-right-color:var(--success);">
-              <strong>قاعدة التوقيت الحركي الذهبية (<span class="en-term">The Pharmacokinetic Prodrug Rule</span>):</strong><br>
-              • أدوية الـ <span class="en-term">PPIs</span> (<span class="trade-pill">Controloc / Nexium / Gastrostop / Pariet</span>) هي <span class="en-term">Prodrugs</span> تمتص من الأمعاء الدقيقة وتصل للخلية الجدارية (<span class="en-term">Parietal cell canaliculi</span>) عبر الدم لترتبط تساهمياً غير عكسي (<span class="en-term">Irreversible covalent binding</span>) بمضخات <span class="en-term">H+/K+ ATPase</span> <strong>النشطة فقط</strong>.<br>
+              <strong>قاعدة التوقيت الحركي الذهبية <bdi dir="ltr">(&#8288;<span class="en-term">The Pharmacokinetic Prodrug Rule</span>&#8288;)</bdi>:</strong><br>
+              • أدوية الـ <span class="en-term">PPIs</span> (<span class="trade-pill">Controloc / Nexium / Gastrostop / Pariet</span>) هي <span class="en-term">Prodrugs</span> تمتص من الأمعاء الدقيقة وتصل للخلية الجدارية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Parietal cell canaliculi</span>)</bdi> عبر الدم لترتبط تساهمياً غير عكسي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Irreversible covalent binding</span>)</bdi> بمضخات <span class="en-term">H+/K+ ATPase</span> <strong>النشطة فقط</strong>.<br>
               • <strong>التعليمات الإلزامية للمريض:</strong> يُبلع القرص <span class="math-pill">قبل وجبة الإفطار بـ 30 إلى 60 دقيقة على معدة فارغة تماماً</span> (بلعه بعد الأكل أو «عند اللزوم» يفقد أكثر من 50% من مفعوله!).<br>
-              • <strong>مضادات <span class="en-term">H2-Receptors</span> (<span class="trade-pill">Antodine / Gastrodin</span> — <span class="generic-pill">Famotidine</span>):</strong> ممتازة قبل النوم لمنع <span class="en-term">Nocturnal Acid Breakthrough</span>، لكنها تفقد كفاءتها خلال أيام بالاستخدام المستمر بسبب ظاهرة التحمل الدوائي (<span class="en-term">Tachyphylaxis / Tolerance</span>).
+              • <strong>مضادات <span class="en-term">H2-Receptors</span> (<span class="trade-pill">Antodine / Gastrodin</span> — <span class="generic-pill">Famotidine</span>):</strong> ممتازة قبل النوم لمنع <span class="en-term">Nocturnal Acid Breakthrough</span>، لكنها تفقد كفاءتها خلال أيام بالاستخدام المستمر بسبب ظاهرة التحمل الدوائي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Tachyphylaxis / Tolerance</span>)</bdi>.
             </div>
             <p>
-              • <strong>المخاطر الـ 4 للإفراط المزمن في الـ <span class="en-term">PPIs</span> بدون داعي (<span class="en-term">PPI Stewardship</span>):</strong><br>
+              • <strong>المخاطر الـ 4 للإفراط المزمن في الـ <span class="en-term">PPIs</span> بدون داعي <bdi dir="ltr" class="paren-unit">(<span class="en-term">PPI Stewardship</span>)</bdi>:</strong><br>
               &nbsp;&nbsp;1) <strong>عدوى <span class="en-term">Clostridioides difficile (CDI)</span></strong> وإسهال غشائي كاذب لغياب تعقيم الـ <span class="en-term">HCl</span>.<br>
-              &nbsp;&nbsp;2) <strong>هشاشة العظام وكسور الفخذ (<span class="en-term">Osteoporosis &amp; Hip Fractures</span>)</strong> لسوء امتصاص الكالسيوم.<br>
-              &nbsp;&nbsp;3) <strong>نقص المغنسيوم الحاد (<span class="en-term">Severe Hypomagnesemia &lt;1.0 mg/dL. Tetany &amp; QTc Prolongation</span>)</strong>.<br>
-              &nbsp;&nbsp;4) <strong>ارتداد الحمض العنيف (<span class="en-term">Rebound Acid Hypersecretion</span>):</strong> بسبب <span class="en-term">Hypergastrinemia</span> عند الإيقاف المفاجئ — اسحب الدواء تدريجياً (<span class="en-term">Tapering over 2–4 weeks</span>) مع جسر <span class="trade-pill">Antodine</span>! </p>
+              &nbsp;&nbsp;2) <strong>هشاشة العظام وكسور الفخذ <bdi dir="ltr" class="paren-unit">(<span class="en-term">Osteoporosis &amp; Hip Fractures</span>)</bdi></strong> لسوء امتصاص الكالسيوم.<br>
+              &nbsp;&nbsp;3) <strong>نقص المغنسيوم الحاد <bdi dir="ltr">(&#8288;<span class="en-term">Severe Hypomagnesemia &lt;1.0 mg/dL. Tetany &amp; QTc Prolongation</span>&#8288;)</bdi></strong>.<br>
+              &nbsp;&nbsp;4) <strong>ارتداد الحمض العنيف <bdi dir="ltr" class="paren-unit">(<span class="en-term">Rebound Acid Hypersecretion</span>)</bdi>:</strong> بسبب <span class="en-term">Hypergastrinemia</span> عند الإيقاف المفاجئ — اسحب الدواء تدريجياً <bdi dir="ltr" class="paren-unit">(<span class="en-term">Tapering over 2–4 weeks</span>)</bdi> مع جسر <span class="trade-pill">Antodine</span>! </p>
           </div>
 
           <!-- Card 5: H. pylori 14-Day Eradication Regimens in Egypt -->
           <div class="level1-card" style="border-top: 5px solid var(--purple);">
             <h3 style="color:var(--purple);">🦠 5. بروتوكولات استئصال جرثومة المعدة في مصر (14-Day Mandatory Rule)</h3>
             <p>
-              ⛔ <strong>قاعدة حاكمة في مصر:</strong> يُحظر كتابة كورس 7 أو 10 أيام! المدة الإلزامية هي <span class="math-pill">14 يوماً كاملة</span> لأن الكورسات القصيرة تولد سلالات مقاومة (<span class="en-term">Multi-drug resistant H. pylori</span>). وبسبب تخطي مقاومة الـ <span class="generic-pill">Clarithromycin</span> حاجز الـ 15% في مصر:
+              ⛔ <strong>قاعدة حاكمة في مصر:</strong> يُحظر كتابة كورس 7 أو 10 أيام! المدة الإلزامية هي <span class="math-pill">14 يوماً كاملة</span> لأن الكورسات القصيرة تولد سلالات مقاومة <bdi dir="ltr">(&#8288;<span class="en-term">Multi-drug resistant H. pylori</span>&#8288;)</bdi>. وبسبب تخطي مقاومة الـ <span class="generic-pill">Clarithromycin</span> حاجز الـ 15% في مصر:
             </p>
             <div class="formula-box" style="border-right-color:var(--purple);">
-              <strong>1) المعيار الذهبي الأول في مصر (<span class="en-term">14-Day Bismuth Quadruple Therapy</span>):</strong><br>
+              <strong>1) المعيار الذهبي الأول في مصر <bdi dir="ltr">(&#8288;<span class="en-term">14-Day Bismuth Quadruple Therapy</span>&#8288;)</bdi>:</strong><br>
               • <span class="trade-pill">Controloc 40mg / Nexium 40mg</span> (<span class="generic-pill">Double-Dose PPI</span>): قرص كل 12 ساعة (قبل الإفطار والعشاء بـ 45 د).<br>
-              • <span class="trade-pill">Pecto / Bismuth Subsalicylate 524mg</span>: 4 مرات يومياً (يكسر الـ <span class="en-term">Biofilm</span> ويشل <span class="en-term">Urease</span>). ⚠️ <strong>طمئن المريض:</strong> يسبب تلون البراز واللسان باللون الأسود الكيميائي الآمن (<span class="en-term">Bismuth Sulfide</span>) وليس نزيفاً (<span class="en-term">Melena</span>)!<br>
+              • <span class="trade-pill">Pecto / Bismuth Subsalicylate 524mg</span>: 4 مرات يومياً (يكسر الـ <span class="en-term">Biofilm</span> ويشل <span class="en-term">Urease</span>). ⚠️ <strong>طمئن المريض:</strong> يسبب تلون البراز واللسان باللون الأسود الكيميائي الآمن <bdi dir="ltr" class="paren-unit">(<span class="en-term">Bismuth Sulfide</span>)</bdi> وليس نزيفاً <bdi dir="ltr" class="paren-unit">(<span class="en-term">Melena</span>)</bdi>!<br>
               • <span class="trade-pill">Flagyl / Amrizole 500mg</span> (<span class="generic-pill">Metronidazole</span>): قرص 3 إلى 4 مرات يومياً بعد الأكل.<br>
               • <span class="trade-pill">Tetracid 500mg</span> (<span class="generic-pill">Tetracycline</span>): كبسولة كل 6 ساعات (4 مرات يومياً) بعد الأكل.
             </div>
@@ -2232,13 +2252,13 @@
           <div class="level1-card" style="border-top: 5px solid var(--warning);">
             <h3 style="color:var(--warning);">⚖️ 6. وقاية المسكنات، فخ البلافيكس والفوار، والدرع القانوني بالتذكرة</h3>
             <p>
-              • <strong>حماية المعدة من المسكنات (<span class="en-term">NSAID Gastropathy</span>):</strong><br>
-              &nbsp;&nbsp;— ⛔ <strong>خرافة حقنة العضل واللبوس:</strong> حقن <span class="trade-pill">Voltaren / Ketolac IM/IV</span> تدمر المعدة عبر الدم (<span class="en-term">Systemic COX-1 inhibition</span>) تماماً مثل الأقراص. وتفجر <strong>قرحاً صامتة عديمة الألم (<span class="en-term">Silent Ulcer Bleed</span>)</strong>!<br>
+              • <strong>حماية المعدة من المسكنات <bdi dir="ltr" class="paren-unit">(<span class="en-term">NSAID Gastropathy</span>)</bdi>:</strong><br>
+              &nbsp;&nbsp;— ⛔ <strong>خرافة حقنة العضل واللبوس:</strong> حقن <span class="trade-pill">Voltaren / Ketolac IM/IV</span> تدمر المعدة عبر الدم <bdi dir="ltr" class="paren-unit">(<span class="en-term">Systemic COX-1 inhibition</span>)</bdi> تماماً مثل الأقراص. وتفجر <strong>قرحاً صامتة عديمة الألم <bdi dir="ltr" class="paren-unit">(<span class="en-term">Silent Ulcer Bleed</span>)</bdi></strong>!<br>
               &nbsp;&nbsp;— <strong>الوقاية:</strong> أضف <span class="trade-pill">Controloc 40mg OD</span>، وفي الخطورة العالية جداً (تاريخ قرحة نازفة أو مسكن + كورتيزون/سيولة) استبدل المسكن التقليدي بـ <span class="generic-pill">Selective COX-2 Inhibitor</span> (<span class="trade-pill">Celebrex 200mg</span>) + <span class="generic-pill">PPI</span>. (تذكر: <span class="trade-pill">Cytotec 200mcg</span> [<span class="generic-pill">Misoprostol</span>] <strong>مجرم ومحظور قطعياً في الحوامل والسيدات في سن الإنجاب</strong> لخطر الإجهاض وتمزق الرحم!). </p>
             <div class="formula-box" style="border-right-color:var(--danger);">
               <strong>☠️ فخان قاتلان في روشتات القلب والضغط بمصر:</strong><br>
-              1) <strong>فخ البلافيكس (<span class="en-term">Omeprazole + Clopidogrel Trap</span>):</strong> <span class="generic-pill">Omeprazole &amp; Esomeprazole</span> يغلقان إنزيم الكبد <span class="math-pill">CYP2C19</span> المسؤول عن تنشيط <span class="trade-pill">Plavix 75mg</span> ⟵ جلطة حادة في دعامة القلب (<span class="en-term">Acute Stent Thrombosis</span>)! البديل الآمن إجبارياً هو <strong><span class="trade-pill">Controloc / Pantoloc</span> (<span class="generic-pill">Pantoprazole</span>)</strong> أو <span class="trade-pill">Pariet</span> (<span class="generic-pill">Rabeprazole</span>).<br>
-              2) <strong>فخ فوار الحموضة (<span class="en-term">Sodium Bicarbonate Effervescent Trap</span>):</strong> فوار الفواكه/الحموضة مشبع بالصوديوم ويفجر <strong>ارتفاع ضغط جنوني وارتشاح رئوي حاد (<span class="en-term">Acute Pulmonary Edema</span>)</strong> في مريض الضغط وضعف عضلة القلب! استبدله بـ <span class="trade-pill">Gaviscon Advance</span> أو <span class="trade-pill">Mucogel</span>.<br>
+              1) <strong>فخ البلافيكس <bdi dir="ltr" class="paren-unit">(<span class="en-term">Omeprazole + Clopidogrel Trap</span>)</bdi>:</strong> <span class="generic-pill">Omeprazole &amp; Esomeprazole</span> يغلقان إنزيم الكبد <span class="math-pill">CYP2C19</span> المسؤول عن تنشيط <span class="trade-pill">Plavix 75mg</span> ⟵ جلطة حادة في دعامة القلب <bdi dir="ltr" class="paren-unit">(<span class="en-term">Acute Stent Thrombosis</span>)</bdi>! البديل الآمن إجبارياً هو <strong><span class="trade-pill">Controloc / Pantoloc</span> (<span class="generic-pill">Pantoprazole</span>)</strong> أو <span class="trade-pill">Pariet</span> (<span class="generic-pill">Rabeprazole</span>).<br>
+              2) <strong>فخ فوار الحموضة <bdi dir="ltr">(&#8288;<span class="en-term">Sodium Bicarbonate Effervescent Trap</span>&#8288;)</bdi>:</strong> فوار الفواكه/الحموضة مشبع بالصوديوم ويفجر <strong>ارتفاع ضغط جنوني وارتشاح رئوي حاد <bdi dir="ltr" class="paren-unit">(<span class="en-term">Acute Pulmonary Edema</span>)</bdi></strong> في مريض الضغط وضعف عضلة القلب! استبدله بـ <span class="trade-pill">Gaviscon Advance</span> أو <span class="trade-pill">Mucogel</span>.<br>
               3) <strong>الدرع القانوني بالتذكرة:</strong> وثّق نفي الأزمة القلبية بـ <span class="en-term">12-Lead ECG + Negative Troponin</span>، ونفي البطن الجراحية، وغياب الـ <span class="en-term">Alarm Features</span>، وأغلق التذكرة بـ <span class="en-term">Z-Line</span>!
             </div>
           </div>
@@ -2257,34 +2277,34 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>السن الفاصل لعسر الهضم الحديث</strong></td>
-                <td><span class="math-pill">Age &gt; 55 Years</span> (أو أي <span class="en-term">Alarm Feature</span>)</td>
-                <td>إحالة فورية لمنظار علوي (<span class="en-term">Urgent EGD</span>) قبل كتابة أي <span class="en-term">PPI</span>.</td>
-                <td>إعطاء <span class="trade-pill">Nexium / Controloc</span> تجريبياً يطمس أعراض <span class="en-term">Gastric Cancer</span>!</td>
+                <td data-label="المحور السريري أو الصيدلاني"><strong>السن الفاصل لعسر الهضم الحديث</strong></td>
+                <td data-label="القاعدة الذهبية / الرقم الفاصل (Cutoff / Rule)"><span class="math-pill">Age &gt; 55 Years</span> (أو أي <span class="en-term">Alarm Feature</span>)</td>
+                <td data-label="التطبيق الميداني في السوق المصري">إحالة فورية لمنظار علوي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Urgent EGD</span>)</bdi> قبل كتابة أي <span class="en-term">PPI</span>.</td>
+                <td data-label="الخطأ القاتل الذي يجب تجنبه (Fatal Trap)">إعطاء <span class="trade-pill">Nexium / Controloc</span> تجريبياً يطمس أعراض <span class="en-term">Gastric Cancer</span>!</td>
               </tr>
               <tr>
-                <td><strong>التوقيت الحركي لقرص الـ PPI</strong></td>
-                <td><span class="math-pill">30–60 Minutes Pre-Breakfast</span></td>
-                <td>على معدة فارغة تماماً لشل مضخات <span class="en-term">H+/K+ ATPase</span> فور تنشيطها بالأكل.</td>
-                <td>بلع القرص بعد الأكل أو «عند اللزوم» يفقد أكثر من 50% من كفاءته.</td>
+                <td data-label="المحور السريري أو الصيدلاني"><strong>التوقيت الحركي لقرص الـ PPI</strong></td>
+                <td data-label="القاعدة الذهبية / الرقم الفاصل (Cutoff / Rule)"><span class="math-pill">30–60 Minutes Pre-Breakfast</span></td>
+                <td data-label="التطبيق الميداني في السوق المصري">على معدة فارغة تماماً لشل مضخات <span class="en-term">H+/K+ ATPase</span> فور تنشيطها بالأكل.</td>
+                <td data-label="الخطأ القاتل الذي يجب تجنبه (Fatal Trap)">بلع القرص بعد الأكل أو «عند اللزوم» يفقد أكثر من 50% من كفاءته.</td>
               </tr>
               <tr>
-                <td><strong>فترة التوقف قبل تحليل الجرثومة</strong></td>
-                <td><span class="math-pill">4w Abx/Bismuth | 2w PPI Washout</span></td>
-                <td>قبل عمل <span class="en-term">Stool Antigen</span> أو <span class="en-term">Urea Breath Test (UBT)</span>.</td>
-                <td>إجراء التحليل والمريض يبلع <span class="en-term">PPI</span> يعطي <span class="en-term">False-Negative</span> خادعاً!</td>
+                <td data-label="المحور السريري أو الصيدلاني"><strong>فترة التوقف قبل تحليل الجرثومة</strong></td>
+                <td data-label="القاعدة الذهبية / الرقم الفاصل (Cutoff / Rule)"><span class="math-pill">4w Abx/Bismuth | 2w PPI Washout</span></td>
+                <td data-label="التطبيق الميداني في السوق المصري">قبل عمل <span class="en-term">Stool Antigen</span> أو <span class="en-term">Urea Breath Test (UBT)</span>.</td>
+                <td data-label="الخطأ القاتل الذي يجب تجنبه (Fatal Trap)">إجراء التحليل والمريض يبلع <span class="en-term">PPI</span> يعطي <span class="en-term">False-Negative</span> خادعاً!</td>
               </tr>
               <tr>
-                <td><strong>مريض دعامات قلبية على Plavix</strong></td>
-                <td><span class="math-pill">Avoid CYP2C19 Inhibitors</span></td>
-                <td>استخدم <span class="trade-pill">Controloc 40mg</span> (<span class="generic-pill">Pantoprazole</span>) أو <span class="trade-pill">Pariet 20mg</span>.</td>
-                <td>كتابة <span class="trade-pill">Gastrostop / Omez / Nexium</span> تلغي مفعول البلافيكس وتجلط الدعامة!</td>
+                <td data-label="المحور السريري أو الصيدلاني"><strong>مريض دعامات قلبية على Plavix</strong></td>
+                <td data-label="القاعدة الذهبية / الرقم الفاصل (Cutoff / Rule)"><span class="math-pill">Avoid CYP2C19 Inhibitors</span></td>
+                <td data-label="التطبيق الميداني في السوق المصري">استخدم <span class="trade-pill">Controloc 40mg</span> (<span class="generic-pill">Pantoprazole</span>) أو <span class="trade-pill">Pariet 20mg</span>.</td>
+                <td data-label="الخطأ القاتل الذي يجب تجنبه (Fatal Trap)">كتابة <span class="trade-pill">Gastrostop / Omez / Nexium</span> تلغي مفعول البلافيكس وتجلط الدعامة!</td>
               </tr>
               <tr>
-                <td><strong>مريض ضغط أو فشل قلبي بحموضة</strong></td>
-                <td><span class="math-pill">Zero Sodium Bicarbonate Load</span></td>
-                <td>استخدم <span class="trade-pill">Gaviscon Advance</span> أو <span class="trade-pill">Mucogel Susp</span>.</td>
-                <td>فوار الحموضة (<span class="en-term">NaHCO3</span>) يرفع الصوديوم ويفجر <span class="en-term">Acute Pulmonary Edema</span>!</td>
+                <td data-label="المحور السريري أو الصيدلاني"><strong>مريض ضغط أو فشل قلبي بحموضة</strong></td>
+                <td data-label="القاعدة الذهبية / الرقم الفاصل (Cutoff / Rule)"><span class="math-pill">Zero Sodium Bicarbonate Load</span></td>
+                <td data-label="التطبيق الميداني في السوق المصري">استخدم <span class="trade-pill">Gaviscon Advance</span> أو <span class="trade-pill">Mucogel Susp</span>.</td>
+                <td data-label="الخطأ القاتل الذي يجب تجنبه (Fatal Trap)">فوار الحموضة <bdi dir="ltr" class="paren-unit">(<span class="en-term">NaHCO3</span>)</bdi> يرفع الصوديوم ويفجر <span class="en-term">Acute Pulmonary Edema</span>!</td>
               </tr>
             </tbody>
           </table>
@@ -2299,7 +2319,7 @@
               ✅ متتبع إنجاز المحطات الإكلينيكية (Micro-sections Study Progress Tracker)
             </div>
             <p style="font-size:0.83rem; color:var(--text-secondary); margin-top:0.15rem;">
-              ضع علامة صح (<span class="en-term">Checkbox</span>) أمام كل محطة تنتهي من مذاكرتها ومراجعتها لتعرف بدقة ما أنجزته وما تبقى لك (يُحفظ تلقائياً في متصفحك).
+              ضع علامة صح <bdi dir="ltr" class="paren-unit">(<span class="en-term">Checkbox</span>)</bdi> أمام كل محطة تنتهي من مذاكرتها ومراجعتها لتعرف بدقة ما أنجزته وما تبقى لك (يُحفظ تلقائياً في متصفحك).
             </p>
           </div>
           <div class="micro-progress-stats">
@@ -2351,70 +2371,70 @@
               </label>
               <span class="micro-badge">Micro-section 1</span>
               <span class="sub-badge">Subsection A: Pathophysiology &amp; Red Flags</span>
-              <span class="acc-title">ميكانيكا ارتخاء الصمام (<span class="en-term">TLESRs</span>)، انهيار الحاجز المخاطي (<span class="en-term">COX-1</span>)، وعلامات الخطر للمنظار العاجل (<span class="en-term">Alarm Features</span>)</span>
+              <span class="acc-title">ميكانيكا ارتخاء الصمام <bdi dir="ltr" class="paren-unit">(<span class="en-term">TLESRs</span>)</bdi>، انهيار الحاجز المخاطي <bdi dir="ltr" class="paren-unit">(<span class="en-term">COX-1</span>)</bdi>، وعلامات الخطر للمنظار العاجل <bdi dir="ltr" class="paren-unit">(<span class="en-term">Alarm Features</span>)</bdi></span>
             </div>
             <span class="acc-chevron">▼</span>
           </div>
           <div class="accordion-body">
             <div class="grid-2" style="margin-bottom:0.85rem;">
               <div class="calc-card" style="border-top:4px solid var(--primary);">
-                <div class="calc-title">🧬 1. ميكانيكية ارتجاع المريء (<span class="en-term">GERD Pathophysiology</span>)</div>
+                <div class="calc-title">🧬 1. ميكانيكية ارتجاع المريء <bdi dir="ltr" class="paren-unit">(<span class="en-term">GERD Pathophysiology</span>)</bdi></div>
                 <p style="font-size:0.85rem;">
-                  • فسيولوجياً، لا يعود السبب الأساسي للارتجاع المريئي (<span class="en-term">Gastroesophageal Reflux Disease - GERD</span>) إلى فرط إفراز حمض الهيدروكلوريك (<span class="en-term">HCl Hypersecretion</span>)، بل إلى خلل حركي وميكانيكي في الصمام السفلي للمريء (<span class="en-term">Lower Esophageal Sphincter - LES</span>).<br>
-                  • <strong>الآلية الحاكمة (<span class="en-term">Transient LES Relaxations - TLESRs</span>):</strong> ارتخاء عابر ومفاجئ للصمام السفلي يحدث بشكل مستقل عن عملية البلع (<span class="en-term">Swallow-independent relaxation</span>) ويُحفز ميكانيكياً بتمدد قاع المعدة بالطعام أو الغازات (<span class="en-term">Gastric Fundal Distension via Vagal Reflex</span>). يضاف إليه أحياناً نقص الضغط المزمن للصمام (<span class="en-term">Hypotensive LES</span>) أو الفتق الحجابي المنزلِق (<span class="en-term">Sliding Hiatal Hernia</span>).<br>
-                  • عند هبوط ضغط الـ <span class="en-term">LES</span> دون ضغط المعدة. يرتد <span class="en-term">HCl, Pepsin &amp; Bile Acids</span> نحو المريء المغطى بظهارة حرشفية طبقية غير متقرنة (<span class="en-term">Non-keratinized Stratified Squamous Epithelium</span>) تفتقر للدرع المخاطي، فيفجر التهاباً كيميائياً وتآكلات مخاطية (<span class="en-term">Erosive Esophagitis</span>). </p>
+                  • فسيولوجياً، لا يعود السبب الأساسي للارتجاع المريئي <bdi dir="ltr">(&#8288;<span class="en-term">Gastroesophageal Reflux Disease - GERD</span>&#8288;)</bdi> إلى فرط إفراز حمض الهيدروكلوريك <bdi dir="ltr" class="paren-unit">(<span class="en-term">HCl Hypersecretion</span>)</bdi>، بل إلى خلل حركي وميكانيكي في الصمام السفلي للمريء <bdi dir="ltr">(&#8288;<span class="en-term">Lower Esophageal Sphincter - LES</span>&#8288;)</bdi>.<br>
+                  • <strong>الآلية الحاكمة <bdi dir="ltr">(&#8288;<span class="en-term">Transient LES Relaxations - TLESRs</span>&#8288;)</bdi>:</strong> ارتخاء عابر ومفاجئ للصمام السفلي يحدث بشكل مستقل عن عملية البلع <bdi dir="ltr">(&#8288;<span class="en-term">Swallow-independent relaxation</span>&#8288;)</bdi> ويُحفز ميكانيكياً بتمدد قاع المعدة بالطعام أو الغازات <bdi dir="ltr">(&#8288;<span class="en-term">Gastric Fundal Distension via Vagal Reflex</span>&#8288;)</bdi>. يضاف إليه أحياناً نقص الضغط المزمن للصمام <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hypotensive LES</span>)</bdi> أو الفتق الحجابي المنزلِق <bdi dir="ltr" class="paren-unit">(<span class="en-term">Sliding Hiatal Hernia</span>)</bdi>.<br>
+                  • عند هبوط ضغط الـ <span class="en-term">LES</span> دون ضغط المعدة. يرتد <span class="en-term">HCl, Pepsin &amp; Bile Acids</span> نحو المريء المغطى بظهارة حرشفية طبقية غير متقرنة <bdi dir="ltr">(&#8288;<span class="en-term">Non-keratinized Stratified Squamous Epithelium</span>&#8288;)</bdi> تفتقر للدرع المخاطي، فيفجر التهاباً كيميائياً وتآكلات مخاطية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Erosive Esophagitis</span>)</bdi>. </p>
               </div>
               <div class="calc-card" style="border-top:4px solid var(--danger);">
-                <div class="calc-title" style="color:var(--danger);">🛡️ 2. انهيار الحاجز المخاطي للمعدة (<span class="en-term">Gastric Mucosal Barrier Breakdown</span>)</div>
+                <div class="calc-title" style="color:var(--danger);">🛡️ 2. انهيار الحاجز المخاطي للمعدة <bdi dir="ltr">(&#8288;<span class="en-term">Gastric Mucosal Barrier Breakdown</span>&#8288;)</bdi></div>
                 <p style="font-size:0.85rem;">
-                  • يعتمد جدار المعدة على الإنزيم البنيوي <span class="en-term">Constitutive Cyclooxygenase-1 (COX-1)</span> لإنتاج البروستاجلاندينات الحامية (<span class="en-term">Prostaglandins PGE2 &amp; PGI2</span>) التي تؤدي 3 وظائف حيوية:<br>
-                  &nbsp;&nbsp;1) تحفيز إفراز طبقة المخاط والبيكربونات القلوية (<span class="en-term">Mucus-Bicarbonate Gel Layer</span>) لمعادلة الـ <span class="en-term">HCl</span>.<br>
-                  &nbsp;&nbsp;2) الحفاظ على التدفق الدموي الغزير للغشاء المخاطي (<span class="en-term">Mucosal Microcirculatory Blood Flow</span>) لإمداد الأكسجين وكسح أيونات <span class="en-term">H+</span> المتسربة (<span class="en-term">Back-diffusion clearance</span>).<br>
-                  &nbsp;&nbsp;3) تسريع التجدد الخلوي للطلائية (<span class="en-term">Epithelial Restitution &amp; Proliferation</span>).<br>
-                  • عند الإفراط في مسكنات العظام (<span class="en-term">NSAIDs Overuse</span>) أو عدوى <span class="en-term">H. pylori</span>، يتوقف تصنيع البروستاجلاندين وينهار الدرع المخاطي، فيقوم الحمض والبيبسين بعملية <strong>الهضم الذاتي النسيجي (<span class="en-term">Mucosal Auto-Digestion</span>)</strong> مؤدياً لالتهاب المعدة الحاد والقرح الهضمية النازفة (<span class="en-term">Peptic Ulcer Disease - PUD</span>). </p>
+                  • يعتمد جدار المعدة على الإنزيم البنيوي <span class="en-term">Constitutive Cyclooxygenase-1 (COX-1)</span> لإنتاج البروستاجلاندينات الحامية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Prostaglandins PGE2 &amp; PGI2</span>)</bdi> التي تؤدي 3 وظائف حيوية:<br>
+                  &nbsp;&nbsp;1) تحفيز إفراز طبقة المخاط والبيكربونات القلوية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Mucus-Bicarbonate Gel Layer</span>)</bdi> لمعادلة الـ <span class="en-term">HCl</span>.<br>
+                  &nbsp;&nbsp;2) الحفاظ على التدفق الدموي الغزير للغشاء المخاطي <bdi dir="ltr">(&#8288;<span class="en-term">Mucosal Microcirculatory Blood Flow</span>&#8288;)</bdi> لإمداد الأكسجين وكسح أيونات <span class="en-term">H+</span> المتسربة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Back-diffusion clearance</span>)</bdi>.<br>
+                  &nbsp;&nbsp;3) تسريع التجدد الخلوي للطلائية <bdi dir="ltr">(&#8288;<span class="en-term">Epithelial Restitution &amp; Proliferation</span>&#8288;)</bdi>.<br>
+                  • عند الإفراط في مسكنات العظام <bdi dir="ltr" class="paren-unit">(<span class="en-term">NSAIDs Overuse</span>)</bdi> أو عدوى <span class="en-term">H. pylori</span>، يتوقف تصنيع البروستاجلاندين وينهار الدرع المخاطي، فيقوم الحمض والبيبسين بعملية <strong>الهضم الذاتي النسيجي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Mucosal Auto-Digestion</span>)</bdi></strong> مؤدياً لالتهاب المعدة الحاد والقرح الهضمية النازفة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Peptic Ulcer Disease - PUD</span>)</bdi>. </p>
               </div>
             </div>
 
             <div class="callout callout-danger">
-              <div class="callout-title">🚨 الخطوط الحمراء السبعة في الترياج التي توجب المنظار العلوي العاجل (<span class="en-term">Alarm Features Mandating Urgent EGD</span>)</div>
-              <p>يُحظر في طب الطوارئ والباطنة بدء علاج تجريبي (<span class="en-term">Empiric PPI Trial</span>) وصرف المريض للمنزل إذا وُجدت علامة واحدة من العلامات السبع التالية (استبعاداً لسرطان المريء والمعدة <span class="en-term">Esophagogastric Malignancy</span> والنزيف النشط):<br>
+              <div class="callout-title">🚨 الخطوط الحمراء السبعة في الترياج التي توجب المنظار العلوي العاجل <bdi dir="ltr">(&#8288;<span class="en-term">Alarm Features Mandating Urgent EGD</span>&#8288;)</bdi></div>
+              <p>يُحظر في طب الطوارئ والباطنة بدء علاج تجريبي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Empiric PPI Trial</span>)</bdi> وصرف المريض للمنزل إذا وُجدت علامة واحدة من العلامات السبع التالية (استبعاداً لسرطان المريء والمعدة <span class="en-term">Esophagogastric Malignancy</span> والنزيف النشط):<br>
               1) <strong>بداية عسر هضم حديثة فوق سن 55 عاماً (<span class="math-pill">New-Onset Dyspepsia in Age &gt; 55 Years</span>):</strong> علامة خطر مستقلة بذاتها حتى بدون أي أعراض أخرى!<br>
-              2) <strong>عسر البلع المتصاعد (<span class="en-term">Progressive Mechanical Dysphagia</span>):</strong> صعوبة بلع الأطعمة الصلبة ثم السوائل تدريجياً (<span class="en-term">Peptic Stricture or Esophageal Carcinoma</span>).<br>
-              3) <strong>البلع المؤلم (<span class="en-term">Odynophagia</span>):</strong> ألم طاعن خلف القص عند البلع (تقرح مريئي عميق، التهاب مريء دوائي <span class="en-term">Pill Esophagitis</span>. أو عدوى <span class="en-term">Candida / CMV / HSV</span>).<br>
-              4) <strong>فقدان الوزن غير المبرر أو الشبع المبكر (<span class="en-term">Unexplained Weight Loss &gt; 10% or Early Satiety</span>):</strong> مؤشر نشاط ورمي خبيث (<span class="en-term">Gastric Adenocarcinoma / Linitis Plastica</span>).<br>
-              5) <strong>أنيميا نقص الحديد غير المفسرة (<span class="en-term">Unexplained Iron Deficiency Anemia - Microcytic Hypochromic</span>):</strong> نزيف تقرحي أو ورمي خفي مستمر (<span class="en-term">Chronic Occult GI Blood Loss</span>).<br>
-              6) <strong>النزيف الهضمي العلوي الصريح (<span class="en-term">Hematemesis, Coffee-Ground Emesis, or Melena</span>):</strong> تحول الهيموجلوبين بفعل الـ <span class="en-term">HCl</span> وبكتيريا الأمعاء إلى مادة <strong><span class="en-term">Acid Hematin</span></strong> السوداء القطرانية ذات الرائحة النفاذة الكريهة.<br>
-              7) <strong>القيء المستمر المستعصي (<span class="en-term">Persistent Intractable Vomiting</span>):</strong> انسداد مخرج المعدة (<span class="en-term">Gastric Outlet Obstruction - GOO</span>) بسبب تليف قرحة البواب.</p>
+              2) <strong>عسر البلع المتصاعد <bdi dir="ltr">(&#8288;<span class="en-term">Progressive Mechanical Dysphagia</span>&#8288;)</bdi>:</strong> صعوبة بلع الأطعمة الصلبة ثم السوائل تدريجياً <bdi dir="ltr">(&#8288;<span class="en-term">Peptic Stricture or Esophageal Carcinoma</span>&#8288;)</bdi>.<br>
+              3) <strong>البلع المؤلم <bdi dir="ltr" class="paren-unit">(<span class="en-term">Odynophagia</span>)</bdi>:</strong> ألم طاعن خلف القص عند البلع (تقرح مريئي عميق، التهاب مريء دوائي <span class="en-term">Pill Esophagitis</span>. أو عدوى <span class="en-term">Candida / CMV / HSV</span>).<br>
+              4) <strong>فقدان الوزن غير المبرر أو الشبع المبكر <bdi dir="ltr">(&#8288;<span class="en-term">Unexplained Weight Loss &gt; 10% or Early Satiety</span>&#8288;)</bdi>:</strong> مؤشر نشاط ورمي خبيث <bdi dir="ltr">(&#8288;<span class="en-term">Gastric Adenocarcinoma / Linitis Plastica</span>&#8288;)</bdi>.<br>
+              5) <strong>أنيميا نقص الحديد غير المفسرة <bdi dir="ltr">(&#8288;<span class="en-term">Unexplained Iron Deficiency Anemia - Microcytic Hypochromic</span>&#8288;)</bdi>:</strong> نزيف تقرحي أو ورمي خفي مستمر <bdi dir="ltr" class="paren-unit">(<span class="en-term">Chronic Occult GI Blood Loss</span>)</bdi>.<br>
+              6) <strong>النزيف الهضمي العلوي الصريح <bdi dir="ltr">(&#8288;<span class="en-term">Hematemesis, Coffee-Ground Emesis, or Melena</span>&#8288;)</bdi>:</strong> تحول الهيموجلوبين بفعل الـ <span class="en-term">HCl</span> وبكتيريا الأمعاء إلى مادة <strong><span class="en-term">Acid Hematin</span></strong> السوداء القطرانية ذات الرائحة النفاذة الكريهة.<br>
+              7) <strong>القيء المستمر المستعصي <bdi dir="ltr">(&#8288;<span class="en-term">Persistent Intractable Vomiting</span>&#8288;)</bdi>:</strong> انسداد مخرج المعدة <bdi dir="ltr">(&#8288;<span class="en-term">Gastric Outlet Obstruction - GOO</span>&#8288;)</bdi> بسبب تليف قرحة البواب.</p>
             </div>
 
             <div class="table-responsive">
               <table class="clinical-table">
                 <thead>
                   <tr>
-                    <th>الحالة السريرية والفحص في الترياج (<span class="en-term">Triage Presentation</span>)</th>
-                    <th>وجود علامات الخطر الحمراء (<span class="en-term">Alarm Features</span>)</th>
-                    <th>مستوى الخطورة (<span class="en-term">Risk Tier</span>)</th>
-                    <th>القرار والتوجيه السريري الحاسم (<span class="en-term">Disposition &amp; Action</span>)</th>
+                    <th>الحالة السريرية والفحص في الترياج <bdi dir="ltr" class="paren-unit">(<span class="en-term">Triage Presentation</span>)</bdi></th>
+                    <th>وجود علامات الخطر الحمراء <bdi dir="ltr" class="paren-unit">(<span class="en-term">Alarm Features</span>)</bdi></th>
+                    <th>مستوى الخطورة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Risk Tier</span>)</bdi></th>
+                    <th>القرار والتوجيه السريري الحاسم <bdi dir="ltr" class="paren-unit">(<span class="en-term">Disposition &amp; Action</span>)</bdi></th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <td>حرقان عابر بفم المعدة (<span class="en-term">Heartburn</span>) في مريض &lt; 55 سنة، علامات حيوية مستقرة، هيموجلوبين طبيعي.</td>
-                    <td><strong>سلبية</strong> (<span class="en-term">No Dysphagia, No Weight Loss, No Bleeding</span>)</td>
-                    <td><strong>منخفض الخطورة</strong><br><span class="en-term">Low Risk</span></td>
-                    <td>علاج خارجي آمن (<span class="en-term">Outpatient Care</span>) عبر <span class="en-term">Empiric PPI Trial</span> لمدة 4–8 أسابيع (أو فحص الجرثومة <span class="en-term">Test-and-Treat</span>) مع تعديل نمط الحياة.</td>
+                    <td data-label="الحالة السريرية والفحص في الترياج ( Triage Presentation )">حرقان عابر بفم المعدة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Heartburn</span>)</bdi> في مريض &lt; 55 سنة، علامات حيوية مستقرة، هيموجلوبين طبيعي.</td>
+                    <td data-label="وجود علامات الخطر الحمراء ( Alarm Features )"><strong>سلبية</strong> <bdi dir="ltr">(&#8288;<span class="en-term">No Dysphagia, No Weight Loss, No Bleeding</span>&#8288;)</bdi></td>
+                    <td data-label="مستوى الخطورة ( Risk Tier )"><strong>منخفض الخطورة</strong><br><span class="en-term">Low Risk</span></td>
+                    <td data-label="القرار والتوجيه السريري الحاسم ( Disposition &amp; Action )">علاج خارجي آمن <bdi dir="ltr" class="paren-unit">(<span class="en-term">Outpatient Care</span>)</bdi> عبر <span class="en-term">Empiric PPI Trial</span> لمدة 4–8 أسابيع (أو فحص الجرثومة <span class="en-term">Test-and-Treat</span>) مع تعديل نمط الحياة.</td>
                   </tr>
                   <tr>
-                    <td>حموضة مزمنة مع صعوبة بلع متصاعدة، فقدان وزن ملحوظ، أنيميا نقص حديد، أو عسر هضم حديث في سن &gt; 55 عاماً.</td>
-                    <td><strong>إيجابية لعلامات الإنذار</strong><br><span class="en-term">+ Dysphagia / Wt Loss / Age &gt; 55</span></td>
-                    <td><strong>عالي الخطورة</strong><br><span class="en-term">High Malignancy Risk</span></td>
-                    <td><strong>حظر التغطية العشوائية بالـ <span class="en-term">PPI</span>!</strong> إحالة إلزامية عاجلة لمنظار علوي تشخيصي مع خزعات (<span class="en-term">Urgent Diagnostic EGD + Biopsies</span>).</td>
+                    <td data-label="الحالة السريرية والفحص في الترياج ( Triage Presentation )">حموضة مزمنة مع صعوبة بلع متصاعدة، فقدان وزن ملحوظ، أنيميا نقص حديد، أو عسر هضم حديث في سن &gt; 55 عاماً.</td>
+                    <td data-label="وجود علامات الخطر الحمراء ( Alarm Features )"><strong>إيجابية لعلامات الإنذار</strong><br><span class="en-term">+ Dysphagia / Wt Loss / Age &gt; 55</span></td>
+                    <td data-label="مستوى الخطورة ( Risk Tier )"><strong>عالي الخطورة</strong><br><span class="en-term">High Malignancy Risk</span></td>
+                    <td data-label="القرار والتوجيه السريري الحاسم ( Disposition &amp; Action )"><strong>حظر التغطية العشوائية بالـ <span class="en-term">PPI</span>!</strong> إحالة إلزامية عاجلة لمنظار علوي تشخيصي مع خزعات <bdi dir="ltr">(&#8288;<span class="en-term">Urgent Diagnostic EGD + Biopsies</span>&#8288;)</bdi>.</td>
                   </tr>
                   <tr>
-                    <td>مريض قرحة/مسكنات يحضر بهبوط ضغط، نبض متسارع (<span class="en-term">Shock Index &gt; 0.9</span>)، مع قيء دموي أو <span class="en-term">Melena</span>.</td>
-                    <td><strong>نزيف علوي نشط</strong><br><span class="en-term">+ Hematemesis / Melena</span></td>
-                    <td><strong>حرج / صدمة نزفية</strong><br><span class="en-term">Critical / Hemorrhagic Shock</span></td>
-                    <td>نقل فوري لغرفة الإنعاش (<span class="en-term">2 Large-Bore IV Cannulae + Crystalloids + Cross-match Blood + IV PPI Bolus 80mg then 8mg/h</span>) ومنظار طوارئ للكي/الربط.</td>
+                    <td data-label="الحالة السريرية والفحص في الترياج ( Triage Presentation )">مريض قرحة/مسكنات يحضر بهبوط ضغط، نبض متسارع <bdi dir="ltr" class="paren-unit">(<span class="en-term">Shock Index &gt; 0.9</span>)</bdi>، مع قيء دموي أو <span class="en-term">Melena</span>.</td>
+                    <td data-label="وجود علامات الخطر الحمراء ( Alarm Features )"><strong>نزيف علوي نشط</strong><br><span class="en-term">+ Hematemesis / Melena</span></td>
+                    <td data-label="مستوى الخطورة ( Risk Tier )"><strong>حرج / صدمة نزفية</strong><br><span class="en-term">Critical / Hemorrhagic Shock</span></td>
+                    <td data-label="القرار والتوجيه السريري الحاسم ( Disposition &amp; Action )">نقل فوري لغرفة الإنعاش <bdi dir="ltr">(&#8288;<span class="en-term">2 Large-Bore IV Cannulae + Crystalloids + Cross-match Blood + IV PPI Bolus 80mg then 8mg/h</span>&#8288;)</bdi> ومنظار طوارئ للكي/الربط.</td>
                   </tr>
                 </tbody>
               </table>
@@ -2432,7 +2452,7 @@
               </label>
               <span class="micro-badge">Micro-section 2</span>
               <span class="sub-badge">Subsection A: Presentations &amp; Dangerous Mimics</span>
-              <span class="acc-title">تفكيك الشكوى السريرية (<span class="en-term">GERD vs Gastric vs Duodenal Ulcer</span>) واصطياد الكوارث القلبية والجراحية المتنكرة (<span class="en-term">Inferior MI &amp; Perforated PUD</span>)</span>
+              <span class="acc-title">تفكيك الشكوى السريرية <bdi dir="ltr">(&#8288;<span class="en-term">GERD vs Gastric vs Duodenal Ulcer</span>&#8288;)</bdi> واصطياد الكوارث القلبية والجراحية المتنكرة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Inferior MI &amp; Perforated PUD</span>)</bdi></span>
             </div>
             <span class="acc-chevron">▼</span>
           </div>
@@ -2441,15 +2461,15 @@
               <div class="calc-card" style="border-top:4px solid var(--primary);">
                 <div class="calc-title">🩺 1. البصمة السريرية: الارتجاع مقابل قرحة المعدة والاثني عشر</div>
                 <p style="font-size:0.85rem;">
-                  • <strong>ارتجاع المريء الكلاسيكي وغير النموذجي (<span class="en-term">Typical &amp; Extra-Esophageal GERD</span>):</strong> حرقان خلف عظمة القص يصعد للحلق (<span class="en-term">Retrosternal Pyrosis / Heartburn</span>) مع ارتجاع سائل لاذع أو مر (<span class="en-term">Acid/Bile Regurgitation</span>) وفرط إفراز اللعاب المائي (<span class="en-term">Water Brash</span>). يزداد بالاستلقاء والانحناء وبعد الوجبات الدسمة. الأعراض خارج المريء تشمل: كحة ليلية مزمنة (<span class="en-term">Chronic Nocturnal Cough</span>)، بحة الصوت الصباحية (<span class="en-term">Reflux Laryngitis / Hoarseness</span>)، ربو غير مستجيب، وتآكل مينا الأسنان (<span class="en-term">Dental Erosions</span>).<br>
-                  • <strong>قرحة الاثني عشر (<span class="en-term">Duodenal Ulcer - DU</span>):</strong> ألم فم المعدة (<span class="en-term">Epigastric gnawing/hunger pain</span>) <strong>يتحسن بتناول الطعام</strong> (لأن البواب يغلق والغذاء يعادل الحمض مؤقتاً) ثم <strong>يعود بقوة بعد الأكل بـ 2–3 ساعات ويوقظ المريض من نومه فجراً (<span class="en-term">Nocturnal Awakening Pain</span>)</strong>. ويميل المريض لزيادة الوزن.<br>
-                  • <strong>قرحة المعدة (<span class="en-term">Gastric Ulcer - GU</span>):</strong> ألم <strong>يزداد فور تناول الطعام</strong> مع غثيان، فيخاف المريض من الأكل (<span class="en-term">Sitophobia</span>) ويفقد وزنه. </p>
+                  • <strong>ارتجاع المريء الكلاسيكي وغير النموذجي <bdi dir="ltr">(&#8288;<span class="en-term">Typical &amp; Extra-Esophageal GERD</span>&#8288;)</bdi>:</strong> حرقان خلف عظمة القص يصعد للحلق <bdi dir="ltr">(&#8288;<span class="en-term">Retrosternal Pyrosis / Heartburn</span>&#8288;)</bdi> مع ارتجاع سائل لاذع أو مر <bdi dir="ltr" class="paren-unit">(<span class="en-term">Acid/Bile Regurgitation</span>)</bdi> وفرط إفراز اللعاب المائي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Water Brash</span>)</bdi>. يزداد بالاستلقاء والانحناء وبعد الوجبات الدسمة. الأعراض خارج المريء تشمل: كحة ليلية مزمنة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Chronic Nocturnal Cough</span>)</bdi>، بحة الصوت الصباحية <bdi dir="ltr">(&#8288;<span class="en-term">Reflux Laryngitis / Hoarseness</span>&#8288;)</bdi>، ربو غير مستجيب، وتآكل مينا الأسنان <bdi dir="ltr" class="paren-unit">(<span class="en-term">Dental Erosions</span>)</bdi>.<br>
+                  • <strong>قرحة الاثني عشر <bdi dir="ltr" class="paren-unit">(<span class="en-term">Duodenal Ulcer - DU</span>)</bdi>:</strong> ألم فم المعدة <bdi dir="ltr">(&#8288;<span class="en-term">Epigastric gnawing/hunger pain</span>&#8288;)</bdi> <strong>يتحسن بتناول الطعام</strong> (لأن البواب يغلق والغذاء يعادل الحمض مؤقتاً) ثم <strong>يعود بقوة بعد الأكل بـ 2–3 ساعات ويوقظ المريض من نومه فجراً <bdi dir="ltr" class="paren-unit">(<span class="en-term">Nocturnal Awakening Pain</span>)</bdi></strong>. ويميل المريض لزيادة الوزن.<br>
+                  • <strong>قرحة المعدة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Gastric Ulcer - GU</span>)</bdi>:</strong> ألم <strong>يزداد فور تناول الطعام</strong> مع غثيان، فيخاف المريض من الأكل <bdi dir="ltr" class="paren-unit">(<span class="en-term">Sitophobia</span>)</bdi> ويفقد وزنه. </p>
               </div>
               <div class="calc-card" style="border-top:4px solid var(--danger);">
                 <div class="calc-title" style="color:var(--danger);">⚡ 2. القاعدة الحديدية لفرز ألم فم المعدة في الطوارئ</div>
                 <p style="font-size:0.85rem;">
-                  • تشترك المعدة والمريء والمرارة والبنكرياس والجدار السفلي للقلب في المسارات العصبية الحشوية (<span class="en-term">T5–T9 Sympathetic &amp; Vagus Nerve Convergence</span>).<br>
-                  • لذلك فإن تشخيص «التهاب معدة حاد أو حموضة» في الطوارئ هو <strong>تشخيص بالاستبعاد (<span class="en-term">Diagnosis of Exclusion</span>)</strong> بعد نفي الكوارث الخمس المهددة للحياة فوراً! </p>
+                  • تشترك المعدة والمريء والمرارة والبنكرياس والجدار السفلي للقلب في المسارات العصبية الحشوية <bdi dir="ltr">(&#8288;<span class="en-term">T5–T9 Sympathetic &amp; Vagus Nerve Convergence</span>&#8288;)</bdi>.<br>
+                  • لذلك فإن تشخيص «التهاب معدة حاد أو حموضة» في الطوارئ هو <strong>تشخيص بالاستبعاد <bdi dir="ltr" class="paren-unit">(<span class="en-term">Diagnosis of Exclusion</span>)</bdi></strong> بعد نفي الكوارث الخمس المهددة للحياة فوراً! </p>
               </div>
             </div>
 
@@ -2457,42 +2477,42 @@
               <table class="clinical-table">
                 <thead>
                   <tr>
-                    <th>الكارثة المتنكرة (<span class="en-term">Must-Not-Miss Mimic</span>)</th>
+                    <th>الكارثة المتنكرة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Must-Not-Miss Mimic</span>)</bdi></th>
                     <th>كيف تخدع الطبيب في الاستقبال؟</th>
-                    <th>البصمة الإكلينيكية الفارقة بجانب السرير (<span class="en-term">Red-Flag Clues</span>)</th>
-                    <th>الفحص الحاسم والإجراء الفوري (<span class="en-term">Action Plan</span>)</th>
+                    <th>البصمة الإكلينيكية الفارقة بجانب السرير <bdi dir="ltr" class="paren-unit">(<span class="en-term">Red-Flag Clues</span>)</bdi></th>
+                    <th>الفحص الحاسم والإجراء الفوري <bdi dir="ltr" class="paren-unit">(<span class="en-term">Action Plan</span>)</bdi></th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <td><strong>1. الجلطة القلبية السفلية الحادة</strong><br><span class="en-term">Acute Inferior STEMI / ACS</span></td>
-                    <td>احتشاء الجدار السفلي للقلب الملاصق للحجاب الحاجز يسبب ألم فم المعدة، تجشؤاً متكرراً (<span class="en-term">Belching</span>)، غثياناً، وقيئاً!</td>
-                    <td>مريض <strong>&gt; 40 سنة أو سكري/مدخن/ضغط</strong>، ألم ضاغط أو حارق غير مرتبط بوضعية الجسم، مصحوب بعرق بارد (<span class="en-term">Diaphoresis</span>)، نهجان، أو هبوط ضغط وبطء نبض (<span class="en-term">Sinus Bradycardia</span>).</td>
-                    <td><strong>إلزامي خلال 10 دقائق:</strong> <span class="en-term">12-Lead ECG (Check II, III, aVF + Right Leads V3R–V4R)</span> + <span class="en-term">Cardiac Troponin</span>.</td>
+                    <td data-label="الكارثة المتنكرة ( Must-Not-Miss Mimic )"><strong>1. الجلطة القلبية السفلية الحادة</strong><br><span class="en-term">Acute Inferior STEMI / ACS</span></td>
+                    <td data-label="كيف تخدع الطبيب في الاستقبال؟">احتشاء الجدار السفلي للقلب الملاصق للحجاب الحاجز يسبب ألم فم المعدة، تجشؤاً متكرراً <bdi dir="ltr" class="paren-unit">(<span class="en-term">Belching</span>)</bdi>، غثياناً، وقيئاً!</td>
+                    <td data-label="البصمة الإكلينيكية الفارقة بجانب السرير ( Red-Flag Clues )">مريض <strong>&gt; 40 سنة أو سكري/مدخن/ضغط</strong>، ألم ضاغط أو حارق غير مرتبط بوضعية الجسم، مصحوب بعرق بارد <bdi dir="ltr" class="paren-unit">(<span class="en-term">Diaphoresis</span>)</bdi>، نهجان، أو هبوط ضغط وبطء نبض <bdi dir="ltr" class="paren-unit">(<span class="en-term">Sinus Bradycardia</span>)</bdi>.</td>
+                    <td data-label="الفحص الحاسم والإجراء الفوري ( Action Plan )"><strong>إلزامي خلال 10 دقائق:</strong> <span class="en-term">12-Lead ECG (Check II, III, aVF + Right Leads V3R–V4R)</span> + <span class="en-term">Cardiac Troponin</span>.</td>
                   </tr>
                   <tr>
-                    <td><strong>2. انثقاب القرحة الهضمية</strong><br><span class="en-term">Perforated Peptic Ulcer</span></td>
-                    <td>مريض تاريخه حموضة أو مسكنات يأتيك بألم شديد في فم المعدة.</td>
-                    <td>بداية مفاجئة صاعقة كلطمة الخنجر (<span class="en-term">Sudden knife-like onset</span>)، المريض ساكن تماماً يخشى النفس، <strong>بطن متحجرة كاللوح الخشبي (<span class="en-term">Board-like Rigidity &amp; Guarding</span>)</strong>، واختفاء أصوات الأمعاء.</td>
-                    <td>حظر المسكنات، تعليق محاليل ومضاد حيوي وريدي، وعمل <strong>أشعة صدر واقف (<span class="en-term">Erect Chest X-Ray</span>) لرصد هلال الهواء الحر تحت الحجاب الحاجز (<span class="en-term">Air under diaphragm</span>)</strong> واستشارة جراحة عاجلة.</td>
+                    <td data-label="الكارثة المتنكرة ( Must-Not-Miss Mimic )"><strong>2. انثقاب القرحة الهضمية</strong><br><span class="en-term">Perforated Peptic Ulcer</span></td>
+                    <td data-label="كيف تخدع الطبيب في الاستقبال؟">مريض تاريخه حموضة أو مسكنات يأتيك بألم شديد في فم المعدة.</td>
+                    <td data-label="البصمة الإكلينيكية الفارقة بجانب السرير ( Red-Flag Clues )">بداية مفاجئة صاعقة كلطمة الخنجر <bdi dir="ltr" class="paren-unit">(<span class="en-term">Sudden knife-like onset</span>)</bdi>، المريض ساكن تماماً يخشى النفس، <strong>بطن متحجرة كاللوح الخشبي <bdi dir="ltr">(&#8288;<span class="en-term">Board-like Rigidity &amp; Guarding</span>&#8288;)</bdi></strong>، واختفاء أصوات الأمعاء.</td>
+                    <td data-label="الفحص الحاسم والإجراء الفوري ( Action Plan )">حظر المسكنات، تعليق محاليل ومضاد حيوي وريدي، وعمل <strong>أشعة صدر واقف <bdi dir="ltr" class="paren-unit">(<span class="en-term">Erect Chest X-Ray</span>)</bdi> لرصد هلال الهواء الحر تحت الحجاب الحاجز <bdi dir="ltr" class="paren-unit">(<span class="en-term">Air under diaphragm</span>)</bdi></strong> واستشارة جراحة عاجلة.</td>
                   </tr>
                   <tr>
-                    <td><strong>3. التهاب المرارة الحاد / المغص المراري</strong><br><span class="en-term">Acute Cholecystitis / Biliary Colic</span></td>
-                    <td>ألم يبدأ في فم المعدة (<span class="en-term">Epigastrium</span>) بعد وجبة دسمة مع قيء.</td>
-                    <td>الألم يتركز في الربع العلوي الأيمن (<span class="en-term">RUQ</span>) ويسمع في الكتف الأيمن ولوح الكتف (<span class="en-term">Boas' Sign</span>) مع توقف الشهيق عند ضغط المرارة (<strong><span class="en-term">Positive Murphy's Sign</span></strong>) وحرارة.</td>
-                    <td>سونار بطن عاجل (<span class="en-term">Abdominal Ultrasound</span>: حصوات، سماكة جدار المرارة &gt; 3 ملم، سائل حول المرارة) + <span class="en-term">CBC &amp; LFTs</span>.</td>
+                    <td data-label="الكارثة المتنكرة ( Must-Not-Miss Mimic )"><strong>3. التهاب المرارة الحاد / المغص المراري</strong><br><span class="en-term">Acute Cholecystitis / Biliary Colic</span></td>
+                    <td data-label="كيف تخدع الطبيب في الاستقبال؟">ألم يبدأ في فم المعدة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Epigastrium</span>)</bdi> بعد وجبة دسمة مع قيء.</td>
+                    <td data-label="البصمة الإكلينيكية الفارقة بجانب السرير ( Red-Flag Clues )">الألم يتركز في الربع العلوي الأيمن <bdi dir="ltr" class="paren-unit">(<span class="en-term">RUQ</span>)</bdi> ويسمع في الكتف الأيمن ولوح الكتف <bdi dir="ltr" class="paren-unit">(<span class="en-term">Boas' Sign</span>)</bdi> مع توقف الشهيق عند ضغط المرارة (<strong><span class="en-term">Positive Murphy's Sign</span></strong>) وحرارة.</td>
+                    <td data-label="الفحص الحاسم والإجراء الفوري ( Action Plan )">سونار بطن عاجل <bdi dir="ltr">(&#8288;<span class="en-term">Abdominal Ultrasound</span>: حصوات، سماكة جدار المرارة &gt; 3 ملم، سائل حول المرارة) + <span class="en-term">CBC &amp; LFTs</span>.</td>
                   </tr>
                   <tr>
-                    <td><strong>4. التهاب البنكرياس الحاد</strong><br><span class="en-term">Acute Pancreatitis</span></td>
-                    <td>ألم فم المعدة مع قيء مستمر عنيف لا يستجيب لمضادات الحموضة.</td>
-                    <td>ألم ناري مستمر طاعن يخرق للظهر (<span class="en-term">Constant boring pain radiating to the back</span>) <strong>ويخف بالجلوس والانحناء للأمام (<span class="en-term">Leaning forward</span>)</strong>.</td>
-                    <td>سحب <strong><span class="en-term">Serum Lipase (&gt; 3× ULN)</span></strong> فوراً + صيام تام (<span class="en-term">NPO</span>) وإرواء وريدي مكثف بـ <span class="generic-pill">Ringer's Lactate</span>.</td>
+                    <td data-label="الكارثة المتنكرة ( Must-Not-Miss Mimic )"><strong>4. التهاب البنكرياس الحاد</strong><br><span class="en-term">Acute Pancreatitis</span></td>
+                    <td data-label="كيف تخدع الطبيب في الاستقبال؟">ألم فم المعدة مع قيء مستمر عنيف لا يستجيب لمضادات الحموضة.</td>
+                    <td data-label="البصمة الإكلينيكية الفارقة بجانب السرير ( Red-Flag Clues )">ألم ناري مستمر طاعن يخرق للظهر (<span class="en-term">Constant boring pain radiating to the back</span>&#8288;)</bdi> <strong>ويخف بالجلوس والانحناء للأمام <bdi dir="ltr" class="paren-unit">(<span class="en-term">Leaning forward</span>)</bdi></strong>.</td>
+                    <td data-label="الفحص الحاسم والإجراء الفوري ( Action Plan )">سحب <strong><span class="en-term">Serum Lipase (&gt; 3× ULN)</span></strong> فوراً + صيام تام <bdi dir="ltr" class="paren-unit">(<span class="en-term">NPO</span>)</bdi> وإرواء وريدي مكثف بـ <span class="generic-pill">Ringer's Lactate</span>.</td>
                   </tr>
                   <tr>
-                    <td><strong>5. انسلاخ الأورطي وإقفار المساريقا</strong><br><span class="en-term">Aortic Dissection / Mesenteric Ischemia</span></td>
-                    <td>ألم علوي حاد مفاجئ في مريض ضغط أو رفرفة أذينية (<span class="en-term">AF</span>).</td>
-                    <td>ألم ممزق (<span class="en-term">Tearing pain</span>) للظهر مع فرق ضغط بين الذراعين (&gt;20 mmHg) | أو ألم بطني عنيف لا يتناسب مع الفحص اللين (<span class="en-term">Pain out of proportion to exam</span>).</td>
-                    <td>أشعة مقطعية بالصبغة للأورطي والأوعية (<span class="en-term">CT Angiography</span>) وتدخل وعائي طارئ.</td>
+                    <td data-label="الكارثة المتنكرة ( Must-Not-Miss Mimic )"><strong>5. انسلاخ الأورطي وإقفار المساريقا</strong><br><span class="en-term">Aortic Dissection / Mesenteric Ischemia</span></td>
+                    <td data-label="كيف تخدع الطبيب في الاستقبال؟">ألم علوي حاد مفاجئ في مريض ضغط أو رفرفة أذينية <bdi dir="ltr" class="paren-unit">(<span class="en-term">AF</span>)</bdi>.</td>
+                    <td data-label="البصمة الإكلينيكية الفارقة بجانب السرير ( Red-Flag Clues )">ألم ممزق <bdi dir="ltr" class="paren-unit">(<span class="en-term">Tearing pain</span>)</bdi> للظهر مع فرق ضغط بين الذراعين (&gt;20 mmHg) | أو ألم بطني عنيف لا يتناسب مع الفحص اللين <bdi dir="ltr">(&#8288;<span class="en-term">Pain out of proportion to exam</span>&#8288;)</bdi>.</td>
+                    <td data-label="الفحص الحاسم والإجراء الفوري ( Action Plan )">أشعة مقطعية بالصبغة للأورطي والأوعية <bdi dir="ltr" class="paren-unit">(<span class="en-term">CT Angiography</span>)</bdi> وتدخل وعائي طارئ.</td>
                   </tr>
                 </tbody>
               </table>
@@ -2519,31 +2539,31 @@
               <div class="calc-card" style="border-top:4px solid var(--primary);">
                 <div class="calc-title">✋ 1. الفحص السريري التنفيذي: مناورة <span class="en-term">Carnett's Sign</span></div>
                 <p style="font-size:0.85rem;">
-                  • <strong>خطوات المناورة:</strong> حدد بؤرة الألم الأشد في منطقة فم المعدة (<span class="en-term">Epigastric point of maximal tenderness</span>) والمريض مستلقٍ باسترخاء (<span class="en-term">Supine</span>). اطلب من المريض رفع رأسه وكتفيه عن السرير (أو رفع ساقيه مفرودتين) لشد عضلات جدار البطن (<span class="en-term">Rectus abdominis contraction</span>)، واضغط بنفس القوة:<br>
-                  • <strong>1. إيجابية المناورة (<span class="en-term">Positive Carnett's Sign</span> — الألم يزداد أو يثبت):</strong> المصدر سطحي في جدار البطن (<span class="en-term">Myofascial Abdominal Wall Pain / Rectus Sheath Hematoma / Hypokalemic Muscle Cramps</span>) لأن العضلات المنقبضة حمت الأحشاء الداخلية ومع ذلك زاد الألم!<br>
-                  • <strong>2. سلبية المناورة (<span class="en-term">Negative Carnett's Sign</span> — الألم يختفي أو يتراجع):</strong> المصدر حشوي عميق داخل المعدة أو الاثني عشر (<span class="en-term">Visceral Epigastric Tenderness: Gastritis / PUD</span>) لأن جدار العضلات المشدود منع أصابعك من الوصول للعضو الملتهب. </p>
+                  • <strong>خطوات المناورة:</strong> حدد بؤرة الألم الأشد في منطقة فم المعدة <bdi dir="ltr">(&#8288;<span class="en-term">Epigastric point of maximal tenderness</span>&#8288;)</bdi> والمريض مستلقٍ باسترخاء <bdi dir="ltr" class="paren-unit">(<span class="en-term">Supine</span>)</bdi>. اطلب من المريض رفع رأسه وكتفيه عن السرير (أو رفع ساقيه مفرودتين) لشد عضلات جدار البطن <bdi dir="ltr" class="paren-unit">(<span class="en-term">Rectus abdominis contraction</span>)</bdi>، واضغط بنفس القوة:<br>
+                  • <strong>1. إيجابية المناورة <bdi dir="ltr">(&#8288;<span class="en-term">Positive Carnett's Sign</span> — الألم يزداد أو يثبت):</strong> المصدر سطحي في جدار البطن (<span class="en-term">Myofascial Abdominal Wall Pain / Rectus Sheath Hematoma / Hypokalemic Muscle Cramps</span>&#8288;)</bdi> لأن العضلات المنقبضة حمت الأحشاء الداخلية ومع ذلك زاد الألم!<br>
+                  • <strong>2. سلبية المناورة <bdi dir="ltr">(&#8288;<span class="en-term">Negative Carnett's Sign</span> — الألم يختفي أو يتراجع):</strong> المصدر حشوي عميق داخل المعدة أو الاثني عشر (<span class="en-term">Visceral Epigastric Tenderness: Gastritis / PUD</span>&#8288;)</bdi> لأن جدار العضلات المشدود منع أصابعك من الوصول للعضو الملتهب. </p>
               </div>
               <div class="calc-card" style="border-top:4px solid var(--purple);">
                 <div class="calc-title" style="color:var(--purple);">🧪 2. ميكانيكا تحاليل جرثومة المعدة وشروط الـ <span class="en-term">Washout</span> الصارمة</div>
                 <p style="font-size:0.85rem;">
-                  • <strong>1. مستضد الجرثومة في البراز (<span class="en-term">Monoclonal H. pylori Stool Antigen Test</span>):</strong> يرصد بروتينات البكتيريا النشطة بحساسية ونوعية &gt;94%؛ مثالي للتشخيص الأولي ولتأكيد الشفاء (<span class="en-term">Test of Cure</span>).<br>
-                  • <strong>2. اختبار الزفير باليوريا (<span class="en-term">Urea Breath Test - UBT</span>):</strong> يبتلع المريض يوريا مرقومة بـ <span class="en-term">C-13 / C-14</span>. يقوم إنزيم الـ <span class="en-term">Urease</span> البكتيري بتكسيرها حسب المعادلة: <span class="math-pill">(NH2)2CO + H2O ⟷ 2NH3 + Labeled CO2</span> فيظهر غاز <span class="en-term">CO2</span> المرقوم في الزفير.<br>
-                  • <strong>حلقة التطهير الزمنية لمنع السلبية الكاذبة (<span class="en-term">Mandatory Washout Periods</span>):</strong><br>
-                  &nbsp;&nbsp;— إيقاف <strong>المضادات الحيوية والبزموت (<span class="en-term">Antibiotics &amp; Bismuth</span>):</strong> لمدة <span class="math-pill">4 أسابيع كاملة (28 يوماً)</span> قبل التحليل.<br>
-                  &nbsp;&nbsp;— إيقاف <strong>مثبطات المضخة (<span class="en-term">PPIs</span>):</strong> لمدة <span class="math-pill">أسبوعين كاملين (14 يوماً)</span> قبل التحليل.<br>
+                  • <strong>1. مستضد الجرثومة في البراز <bdi dir="ltr">(&#8288;<span class="en-term">Monoclonal H. pylori Stool Antigen Test</span>&#8288;)</bdi>:</strong> يرصد بروتينات البكتيريا النشطة بحساسية ونوعية &gt;94%؛ مثالي للتشخيص الأولي ولتأكيد الشفاء <bdi dir="ltr" class="paren-unit">(<span class="en-term">Test of Cure</span>)</bdi>.<br>
+                  • <strong>2. اختبار الزفير باليوريا <bdi dir="ltr" class="paren-unit">(<span class="en-term">Urea Breath Test - UBT</span>)</bdi>:</strong> يبتلع المريض يوريا مرقومة بـ <span class="en-term">C-13 / C-14</span>. يقوم إنزيم الـ <span class="en-term">Urease</span> البكتيري بتكسيرها حسب المعادلة: <span class="math-pill">(NH2)2CO + H2O ⟷ 2NH3 + Labeled CO2</span> فيظهر غاز <span class="en-term">CO2</span> المرقوم في الزفير.<br>
+                  • <strong>حلقة التطهير الزمنية لمنع السلبية الكاذبة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Mandatory Washout Periods</span>)</bdi>:</strong><br>
+                  &nbsp;&nbsp;— إيقاف <strong>المضادات الحيوية والبزموت <bdi dir="ltr" class="paren-unit">(<span class="en-term">Antibiotics &amp; Bismuth</span>)</bdi>:</strong> لمدة <span class="math-pill">4 أسابيع كاملة (28 يوماً)</span> قبل التحليل.<br>
+                  &nbsp;&nbsp;— إيقاف <strong>مثبطات المضخة <bdi dir="ltr" class="paren-unit">(<span class="en-term">PPIs</span>)</bdi>:</strong> لمدة <span class="math-pill">أسبوعين كاملين (14 يوماً)</span> قبل التحليل.<br>
                   &nbsp;&nbsp;— <em>بديل التغطية أثناء الانتظار:</em> يُسمح بـ <span class="generic-pill">Famotidine</span> (<span class="trade-pill">Antodine</span>) أو <span class="generic-pill">Antacids / Alginates</span> (<span class="trade-pill">Gaviscon / Mucogel</span>) حتى 24–48 ساعة قبل العينة. </p>
               </div>
             </div>
 
             <div class="callout callout-success">
               <div class="callout-title">🎯 3. منطق اختبار الـ <span class="en-term">Empiric PPI Trial</span> التشخيصي والعلاجي</div>
-              <p>في المرضى <strong>أقل من 55 عاماً</strong> الخالين تماماً من الـ <span class="en-term">Alarm Features</span> والذين يشتكون من أعراض ارتجاع كلاسيكية (<span class="en-term">Heartburn &amp; Regurgitation</span>)، يُعطى <span class="trade-pill">Nexium 40mg</span> أو <span class="trade-pill">Controloc 40mg</span> يومياً قبل الإفطار بـ 30–60 دقيقة لمدة <strong>2 إلى 4 أسابيع</strong>. اختفاء الأعراض يؤكد تشخيص <span class="en-term">Acid-related GERD</span> سريرياً ويُستكمل العلاج لمدة <strong>8 أسابيع</strong> دون الحاجة لمنظار.</p>
+              <p>في المرضى <strong>أقل من 55 عاماً</strong> الخالين تماماً من الـ <span class="en-term">Alarm Features</span> والذين يشتكون من أعراض ارتجاع كلاسيكية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Heartburn &amp; Regurgitation</span>)</bdi>، يُعطى <span class="trade-pill">Nexium 40mg</span> أو <span class="trade-pill">Controloc 40mg</span> يومياً قبل الإفطار بـ 30–60 دقيقة لمدة <strong>2 إلى 4 أسابيع</strong>. اختفاء الأعراض يؤكد تشخيص <span class="en-term">Acid-related GERD</span> سريرياً ويُستكمل العلاج لمدة <strong>8 أسابيع</strong> دون الحاجة لمنظار.</p>
             </div>
 
             <div class="callout callout-warning">
               <div class="callout-title">💡 Clinical Supervisor Pearls: فخ نقص البوتاسيوم وفخ الـ PPI False-Negative</div>
-              <p>• <strong>فخ تقلصات عضلات البطن بنقص البوتاسيوم (<span class="en-term">Hypokalemic Abdominal Wall Cramps</span>):</strong> لا تشخص كل ألم بطني مع نهجان على أنه التهاب معدة حاد. طبق <span class="en-term">Carnett's Test</span> وافحص الـ <span class="en-term">ECG &amp; Serum K+</span>.<br>
-              • <strong>فخ التحليل السلبي الخادع (<span class="en-term">PPI-Induced False Negative</span>):</strong> تناول حبة <span class="trade-pill">Controloc</span> أو <span class="trade-pill">Nexium</span> يرفع الـ <span class="en-term">pH</span> ويجبر بكتيريا <span class="en-term">H. pylori</span> على الخمول وإيقاف إفراز الـ <span class="en-term">Urease</span> والهجرة من الغار (<span class="en-term">Antrum</span>) إلى قاع المعدة (<span class="en-term">Corpus</span>)، فيخرج تحليل البراز أو النفس سلبياً كاذباً!</p>
+              <p>• <strong>فخ تقلصات عضلات البطن بنقص البوتاسيوم <bdi dir="ltr">(&#8288;<span class="en-term">Hypokalemic Abdominal Wall Cramps</span>&#8288;)</bdi>:</strong> لا تشخص كل ألم بطني مع نهجان على أنه التهاب معدة حاد. طبق <span class="en-term">Carnett's Test</span> وافحص الـ <span class="en-term">ECG &amp; Serum K+</span>.<br>
+              • <strong>فخ التحليل السلبي الخادع <bdi dir="ltr" class="paren-unit">(<span class="en-term">PPI-Induced False Negative</span>)</bdi>:</strong> تناول حبة <span class="trade-pill">Controloc</span> أو <span class="trade-pill">Nexium</span> يرفع الـ <span class="en-term">pH</span> ويجبر بكتيريا <span class="en-term">H. pylori</span> على الخمول وإيقاف إفراز الـ <span class="en-term">Urease</span> والهجرة من الغار <bdi dir="ltr" class="paren-unit">(<span class="en-term">Antrum</span>)</bdi> إلى قاع المعدة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Corpus</span>)</bdi>، فيخرج تحليل البراز أو النفس سلبياً كاذباً!</p>
             </div>
           </div>
         </article>
@@ -2558,27 +2578,27 @@
               </label>
               <span class="micro-badge">Micro-section 4</span>
               <span class="sub-badge">Subsection B: Endoscopy &amp; Histopathology</span>
-              <span class="acc-title">فك شفرات المنظار العلوي: تصنيف لوس أنجلوس (<span class="en-term">LA Grades A–D</span>)، مريء باريت (<span class="en-term">Barrett's &amp; Seattle Protocol</span>)، والضمور المعدي</span>
+              <span class="acc-title">فك شفرات المنظار العلوي: تصنيف لوس أنجلوس <bdi dir="ltr" class="paren-unit">(<span class="en-term">LA Grades A–D</span>)</bdi>، مريء باريت <bdi dir="ltr" class="paren-unit">(<span class="en-term">Barrett's &amp; Seattle Protocol</span>)</bdi>، والضمور المعدي</span>
             </div>
             <span class="acc-chevron">▼</span>
           </div>
           <div class="accordion-body">
             <div class="grid-2" style="margin-bottom:0.85rem;">
               <div class="calc-card" style="border-top:4px solid var(--primary);">
-                <div class="calc-title">🔭 1. تصنيف لوس أنجلوس لالتهاب المريء التآكلي (<span class="en-term">Los Angeles Classification</span>)</div>
+                <div class="calc-title">🔭 1. تصنيف لوس أنجلوس لالتهاب المريء التآكلي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Los Angeles Classification</span>)</bdi></div>
                 <p style="font-size:0.85rem;">
-                  يقيس استشاري المناظير مدى التآكل والتهتك المخاطي (<span class="en-term">Mucosal Breaks</span>) عند الوصلة المريئية المعدية (<span class="en-term">Gastroesophageal Junction - Z-line</span>):<br>
-                  • <strong><span class="en-term">LA Grade A</span>:</strong> تآكل مخاطي واحد أو أكثر بطول <span class="math-pill">≤ 5 mm</span> محصور فوق قمم الثنايا المخاطية (<span class="en-term">Mucosal folds</span>) دون اتصال.<br>
+                  يقيس استشاري المناظير مدى التآكل والتهتك المخاطي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Mucosal Breaks</span>)</bdi> عند الوصلة المريئية المعدية <bdi dir="ltr">(&#8288;<span class="en-term">Gastroesophageal Junction - Z-line</span>&#8288;)</bdi>:<br>
+                  • <strong><span class="en-term">LA Grade A</span>:</strong> تآكل مخاطي واحد أو أكثر بطول <span class="math-pill">≤ 5 mm</span> محصور فوق قمم الثنايا المخاطية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Mucosal folds</span>)</bdi> دون اتصال.<br>
                   • <strong><span class="en-term">LA Grade B</span>:</strong> تآكل واحد أو أكثر بطول <span class="math-pill">&gt; 5 mm</span> فوق قمم الثنايا المخاطية ولكن <strong>دون اندماج بين قمتين متجاورتين</strong>.<br>
-                  • <strong><span class="en-term">LA Grade C</span>:</strong> تآكلات مندمجة ومتصلة بين قمم ثنيتين أو أكثر (<span class="en-term">Continuous between tops of ≥2 mucosal folds</span>) ولكنها تشمل <span class="math-pill">&lt; 75% من محيط المريء الدائري</span>.<br>
+                  • <strong><span class="en-term">LA Grade C</span>:</strong> تآكلات مندمجة ومتصلة بين قمم ثنيتين أو أكثر <bdi dir="ltr">(&#8288;<span class="en-term">Continuous between tops of ≥2 mucosal folds</span>&#8288;)</bdi> ولكنها تشمل <span class="math-pill">&lt; 75% من محيط المريء الدائري</span>.<br>
                   • <strong><span class="en-term">LA Grade D</span>:</strong> تقرحات وتآكلات متلاحمة تطوق <span class="math-pill">≥ 75% من محيط جدار المريء الدائري</span> (خطر مرتفع جداً لـ <span class="en-term">Peptic Stricture, Deep Ulceration &amp; Masked Barrett's</span>). </p>
               </div>
               <div class="calc-card" style="border-top:4px solid var(--danger);">
-                <div class="calc-title" style="color:var(--danger);">🧬 2. مريء باريت (<span class="en-term">Barrett's Esophagus</span>) وبروتوكول سياتل للخزعات</div>
+                <div class="calc-title" style="color:var(--danger);">🧬 2. مريء باريت <bdi dir="ltr" class="paren-unit">(<span class="en-term">Barrett's Esophagus</span>)</bdi> وبروتوكول سياتل للخزعات</div>
                 <p style="font-size:0.85rem;">
-                  • <strong>التعريف الباثولوجي:</strong> تحول الظهارة الحرشفية الطبيعية للمريء (<span class="en-term">Squamous epithelium</span>) إلى ظهارة عمودية معوية متخصصة تحتوي على خلايا كأسية (<span class="en-term">Specialized Intestinal Metaplasia with Goblet Cells</span>) كاستجابة دفاعية للحمض المزمن، وهي الآفة الممهدة لـ <strong>سرطان المريء الغدي (<span class="en-term">Esophageal Adenocarcinoma</span>)</strong>.<br>
-                  • <strong>قاعدة خزعات سياتل الإلزامية (<span class="en-term">Seattle Biopsy Protocol</span>):</strong> لأن الخلل التنسجي (<span class="en-term">Dysplasia</span>) ينتشر في بؤر متفرقة (<span class="en-term">Patchy distribution</span>)، يُحظر أخذ خزعة عشوائية واحدة. بل يجب أخذ <span class="math-pill">4 خزعات دائرية (Four-Quadrant Biopsies) كل 1 إلى 2 سم</span> على طول جزء باريت!<br>
-                  • <strong>التهاب المعدة الضموري المزمن (<span class="en-term">Chronic Atrophic Gastritis</span>):</strong> تدمير الغدد المعدية وخلايا <span class="en-term">Parietal Cells</span> (نقص <span class="en-term">HCl</span> + نقص <span class="en-term">Intrinsic Factor ⟵ Pernicious Anemia &amp; Vit B12 Deficiency</span>) عبر تسلسل <span class="en-term">Correa's Cascade: Chronic Gastritis ➔ Atrophy ➔ Intestinal Metaplasia ➔ Dysplasia ➔ Gastric Adenocarcinoma</span>. </p>
+                  • <strong>التعريف الباثولوجي:</strong> تحول الظهارة الحرشفية الطبيعية للمريء <bdi dir="ltr" class="paren-unit">(<span class="en-term">Squamous epithelium</span>)</bdi> إلى ظهارة عمودية معوية متخصصة تحتوي على خلايا كأسية <bdi dir="ltr">(&#8288;<span class="en-term">Specialized Intestinal Metaplasia with Goblet Cells</span>&#8288;)</bdi> كاستجابة دفاعية للحمض المزمن، وهي الآفة الممهدة لـ <strong>سرطان المريء الغدي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Esophageal Adenocarcinoma</span>)</bdi></strong>.<br>
+                  • <strong>قاعدة خزعات سياتل الإلزامية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Seattle Biopsy Protocol</span>)</bdi>:</strong> لأن الخلل التنسجي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Dysplasia</span>)</bdi> ينتشر في بؤر متفرقة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Patchy distribution</span>)</bdi>، يُحظر أخذ خزعة عشوائية واحدة. بل يجب أخذ <span class="math-pill">4 خزعات دائرية (Four-Quadrant Biopsies) كل 1 إلى 2 سم</span> على طول جزء باريت!<br>
+                  • <strong>التهاب المعدة الضموري المزمن <bdi dir="ltr" class="paren-unit">(<span class="en-term">Chronic Atrophic Gastritis</span>)</bdi>:</strong> تدمير الغدد المعدية وخلايا <span class="en-term">Parietal Cells</span> (نقص <span class="en-term">HCl</span> + نقص <span class="en-term">Intrinsic Factor ⟵ Pernicious Anemia &amp; Vit B12 Deficiency</span>) عبر تسلسل <span class="en-term">Correa's Cascade: Chronic Gastritis ➔ Atrophy ➔ Intestinal Metaplasia ➔ Dysplasia ➔ Gastric Adenocarcinoma</span>. </p>
               </div>
             </div>
 
@@ -2589,45 +2609,45 @@
                     <th>التصنيف المنظاري / النسيجي المرصود</th>
                     <th>التوصيف التشريحي والباثولوجي الدقيق</th>
                     <th>الدلالة البيولوجية والمخاطرة</th>
-                    <th>بروتوكول العلاج والمتابعة القانونية الإلزامية (<span class="en-term">Surveillance &amp; Action</span>)</th>
+                    <th>بروتوكول العلاج والمتابعة القانونية الإلزامية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Surveillance &amp; Action</span>)</bdi></th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <td><strong>LA Grade A or B Esophagitis</strong></td>
-                    <td>تآكلات منفصلة فوق قمم الثنايا (≤5 ملم في A، و&gt;5 ملم في B) دون اتصال دائري.</td>
-                    <td>التهاب كيميائي خفيف إلى متوسط دون طمس معالم الغشاء المخاطي.</td>
-                    <td>كورس <span class="en-term">Standard-Dose PPI</span> لمدة 8 أسابيع، <strong>ولا داعي لإعادة المنظار روتينياً</strong> إذا اختفت الأعراض.</td>
+                    <td data-label="التصنيف المنظاري / النسيجي المرصود"><strong>LA Grade A or B Esophagitis</strong></td>
+                    <td data-label="التوصيف التشريحي والباثولوجي الدقيق">تآكلات منفصلة فوق قمم الثنايا (≤5 ملم في A، و&gt;5 ملم في B) دون اتصال دائري.</td>
+                    <td data-label="الدلالة البيولوجية والمخاطرة">التهاب كيميائي خفيف إلى متوسط دون طمس معالم الغشاء المخاطي.</td>
+                    <td data-label="بروتوكول العلاج والمتابعة القانونية الإلزامية ( Surveillance &amp; Action )">كورس <span class="en-term">Standard-Dose PPI</span> لمدة 8 أسابيع، <strong>ولا داعي لإعادة المنظار روتينياً</strong> إذا اختفت الأعراض.</td>
                   </tr>
                   <tr>
-                    <td><strong>LA Grade C or D Esophagitis</strong></td>
-                    <td>تآكلات متصلة بين الثنايا (&lt;75% في C، و≥75% من محيط المريء في D).</td>
-                    <td>تهتك شديد قد يخفي تحته <span class="en-term">Barrett's Esophagus</span> أو يتندب مسبباً <span class="en-term">Stricture</span>.</td>
-                    <td>جرعة <span class="en-term">Double-Dose PPI</span> (مرتين يومياً) لمدة 8 أسابيع + 🚨 <strong>إعادة المنظار العلوي إجبارياً بعد 8 أسابيع</strong> للتأكد من الالتئام وأخذ خزعات لاستبعاد باريت المستتر!</td>
+                    <td data-label="التصنيف المنظاري / النسيجي المرصود"><strong>LA Grade C or D Esophagitis</strong></td>
+                    <td data-label="التوصيف التشريحي والباثولوجي الدقيق">تآكلات متصلة بين الثنايا (&lt;75% في C، و≥75% من محيط المريء في D).</td>
+                    <td data-label="الدلالة البيولوجية والمخاطرة">تهتك شديد قد يخفي تحته <span class="en-term">Barrett's Esophagus</span> أو يتندب مسبباً <span class="en-term">Stricture</span>.</td>
+                    <td data-label="بروتوكول العلاج والمتابعة القانونية الإلزامية ( Surveillance &amp; Action )">جرعة <span class="en-term">Double-Dose PPI</span> (مرتين يومياً) لمدة 8 أسابيع + 🚨 <strong>إعادة المنظار العلوي إجبارياً بعد 8 أسابيع</strong> للتأكد من الالتئام وأخذ خزعات لاستبعاد باريت المستتر!</td>
                   </tr>
                   <tr>
-                    <td><strong>Barrett's (No Dysplasia)</strong></td>
-                    <td><span class="en-term">Intestinal Metaplasia with Goblet cells</span> مع أنوية منتظمة مستقرة.</td>
-                    <td>خطر تحول سنوي منخفض (~0.2–0.5%/سنة) ولكنه مستمر.</td>
-                    <td>الاستمرار على <span class="en-term">PPI</span> يومياً + <strong>منظار رقابي مع خزعات (<span class="en-term">Seattle Protocol</span>) كل 3 إلى 5 سنوات</strong>.</td>
+                    <td data-label="التصنيف المنظاري / النسيجي المرصود"><strong>Barrett's (No Dysplasia)</strong></td>
+                    <td data-label="التوصيف التشريحي والباثولوجي الدقيق"><span class="en-term">Intestinal Metaplasia with Goblet cells</span> مع أنوية منتظمة مستقرة.</td>
+                    <td data-label="الدلالة البيولوجية والمخاطرة">خطر تحول سنوي منخفض (~0.2–0.5%/سنة) ولكنه مستمر.</td>
+                    <td data-label="بروتوكول العلاج والمتابعة القانونية الإلزامية ( Surveillance &amp; Action )">الاستمرار على <span class="en-term">PPI</span> يومياً + <strong>منظار رقابي مع خزعات <bdi dir="ltr" class="paren-unit">(<span class="en-term">Seattle Protocol</span>)</bdi> كل 3 إلى 5 سنوات</strong>.</td>
                   </tr>
                   <tr>
-                    <td><strong>Barrett's with Low-Grade Dysplasia (LGD)</strong></td>
-                    <td>تغيرات خلوية ونووية طفيفة محصورة بالظهارة (تؤكد بواسطة استشاريي باثولوجيا).</td>
-                    <td>مرحلة انتقالية متصاعدة نحو التحول الخبيث.</td>
-                    <td>الكي المنظاري بالتردد الحراري (<span class="en-term">Endoscopic Radiofrequency Ablation - RFA</span>) أو منظار رقابي مكثف <strong>كل 6 إلى 12 شهراً</strong>.</td>
+                    <td data-label="التصنيف المنظاري / النسيجي المرصود"><strong>Barrett's with Low-Grade Dysplasia (LGD)</strong></td>
+                    <td data-label="التوصيف التشريحي والباثولوجي الدقيق">تغيرات خلوية ونووية طفيفة محصورة بالظهارة (تؤكد بواسطة استشاريي باثولوجيا).</td>
+                    <td data-label="الدلالة البيولوجية والمخاطرة">مرحلة انتقالية متصاعدة نحو التحول الخبيث.</td>
+                    <td data-label="بروتوكول العلاج والمتابعة القانونية الإلزامية ( Surveillance &amp; Action )">الكي المنظاري بالتردد الحراري <bdi dir="ltr">(&#8288;<span class="en-term">Endoscopic Radiofrequency Ablation - RFA</span>&#8288;)</bdi> أو منظار رقابي مكثف <strong>كل 6 إلى 12 شهراً</strong>.</td>
                   </tr>
                   <tr>
-                    <td><strong>Barrett's with High-Grade Dysplasia (HGD)</strong></td>
-                    <td>تشوهات خلوية ومعمارية ونووية عنيفة على حافة السرطان الغازي.</td>
-                    <td>خطر وشيك جداً للتحول إلى <span class="en-term">Invasive Adenocarcinoma</span> (&gt;6–10%/سنة).</td>
-                    <td>🚨 <strong>تدخل منظاري علاجي فوري:</strong> استئصال الغشاء المخاطي بالمنظار (<span class="en-term">Endoscopic Mucosal Resection - EMR</span>) متبوعاً بـ <span class="en-term">RFA</span> دون انتظار!</td>
+                    <td data-label="التصنيف المنظاري / النسيجي المرصود"><strong>Barrett's with High-Grade Dysplasia (HGD)</strong></td>
+                    <td data-label="التوصيف التشريحي والباثولوجي الدقيق">تشوهات خلوية ومعمارية ونووية عنيفة على حافة السرطان الغازي.</td>
+                    <td data-label="الدلالة البيولوجية والمخاطرة">خطر وشيك جداً للتحول إلى <span class="en-term">Invasive Adenocarcinoma</span> (&gt;6–10%/سنة).</td>
+                    <td data-label="بروتوكول العلاج والمتابعة القانونية الإلزامية ( Surveillance &amp; Action )">🚨 <strong>تدخل منظاري علاجي فوري:</strong> استئصال الغشاء المخاطي بالمنظار <bdi dir="ltr">(&#8288;<span class="en-term">Endoscopic Mucosal Resection - EMR</span>&#8288;)</bdi> متبوعاً بـ <span class="en-term">RFA</span> دون انتظار!</td>
                   </tr>
                   <tr>
-                    <td><strong>Severe Atrophic Gastritis / Gastric IM</strong></td>
-                    <td>ضمور الغدد المعدية وفقدان <span class="en-term">Parietal cells</span> مع تحول معوي.</td>
-                    <td>آفة ما قبل سرطانية للمعدة + نقص <span class="en-term">Vitamin B12 &amp; Iron</span>.</td>
-                    <td>استئصال <span class="en-term">H. pylori</span> حتمياً + تعويض <span class="en-term">B12</span> بالحقن + <strong>منظار رقابي مع خزعات (<span class="en-term">Sydney Protocol</span>) كل 3 سنوات</strong>.</td>
+                    <td data-label="التصنيف المنظاري / النسيجي المرصود"><strong>Severe Atrophic Gastritis / Gastric IM</strong></td>
+                    <td data-label="التوصيف التشريحي والباثولوجي الدقيق">ضمور الغدد المعدية وفقدان <span class="en-term">Parietal cells</span> مع تحول معوي.</td>
+                    <td data-label="الدلالة البيولوجية والمخاطرة">آفة ما قبل سرطانية للمعدة + نقص <span class="en-term">Vitamin B12 &amp; Iron</span>.</td>
+                    <td data-label="بروتوكول العلاج والمتابعة القانونية الإلزامية ( Surveillance &amp; Action )">استئصال <span class="en-term">H. pylori</span> حتمياً + تعويض <span class="en-term">B12</span> بالحقن + <strong>منظار رقابي مع خزعات <bdi dir="ltr" class="paren-unit">(<span class="en-term">Sydney Protocol</span>)</bdi> كل 3 سنوات</strong>.</td>
                   </tr>
                 </tbody>
               </table>
@@ -2645,7 +2665,7 @@
               </label>
               <span class="micro-badge">Micro-section 5</span>
               <span class="sub-badge">Subsection C: PPIs, H2-Blockers &amp; Stewardship</span>
-              <span class="acc-title">الفلسفة الصيدلانية (<span class="en-term">PPIs vs H2-Blockers</span>)، قاعدة الـ 30–60 دقيقة قبل الإفطار، ومخاطر الإدمان المزمن للـ <span class="en-term">PPIs</span></span>
+              <span class="acc-title">الفلسفة الصيدلانية <bdi dir="ltr" class="paren-unit">(<span class="en-term">PPIs vs H2-Blockers</span>)</bdi>، قاعدة الـ 30–60 دقيقة قبل الإفطار، ومخاطر الإدمان المزمن للـ <span class="en-term">PPIs</span></span>
             </div>
             <span class="acc-chevron">▼</span>
           </div>
@@ -2654,25 +2674,25 @@
               <div class="calc-card" style="border-top:4px solid var(--primary);">
                 <div class="calc-title">⚗️ 1. المقارنة الجزيئية: <span class="en-term">H2-Blockers</span> مقابل <span class="en-term">PPIs</span></div>
                 <p style="font-size:0.85rem;">
-                  • <strong>مضادات مستقبلات الهيستامين (<span class="en-term">H2-Receptor Antagonists</span> — مثل <span class="generic-pill">Famotidine</span> <span class="trade-pill">Antodine / Gastrodin</span>):</strong> تغلق تنافسياً مستقبلات <span class="en-term">H2</span> فقط على جدار الخلية الجدارية (<span class="en-term">Basolateral membrane of parietal cell</span>). بينما تظل مستقبلات <span class="en-term">Acetylcholine (M3)</span> و <span class="en-term">Gastrin (CCK2)</span> حرة! لذلك تحدث ظاهرة التحمل الدوائي السريع (<span class="en-term">Tachyphylaxis / Tolerance</span>) خلال أيام قليلة من الاستخدام المتواصل. تُستخدم كعلاج عند اللزوم أو قبل النوم لكسر الارتجاع الليلي (<span class="en-term">Nocturnal Acid Breakthrough</span>).<br>
-                  • <strong>مثبطات مضخة البروتون (<span class="en-term">Proton Pump Inhibitors - PPIs</span> — مثل <span class="trade-pill">Controloc / Nexium / Gastrostop / Pariet</span>):</strong> تغلق الخطوة النهائية المشتركة لإفراز الحمض (<span class="en-term">Final common pathway</span>) عبر ارتباط تساهمي غير قابل للانعكاس (<span class="en-term">Irreversible covalent disulfide bond</span>) بمضخة <span class="en-term">H+/K+ ATPase</span>. فلا تعود الخلية لإفراز الحمض إلا بعد تصنيع مضخات بروتينية جديدة (24–48 ساعة). </p>
+                  • <strong>مضادات مستقبلات الهيستامين <bdi dir="ltr">(&#8288;<span class="en-term">H2-Receptor Antagonists</span> — مثل <span class="generic-pill">Famotidine</span> <span class="trade-pill">Antodine / Gastrodin</span>&#8288;)</bdi>:</strong> تغلق تنافسياً مستقبلات <span class="en-term">H2</span> فقط على جدار الخلية الجدارية <bdi dir="ltr">(&#8288;<span class="en-term">Basolateral membrane of parietal cell</span>&#8288;)</bdi>. بينما تظل مستقبلات <span class="en-term">Acetylcholine (M3)</span> و <span class="en-term">Gastrin (CCK2)</span> حرة! لذلك تحدث ظاهرة التحمل الدوائي السريع <bdi dir="ltr" class="paren-unit">(<span class="en-term">Tachyphylaxis / Tolerance</span>)</bdi> خلال أيام قليلة من الاستخدام المتواصل. تُستخدم كعلاج عند اللزوم أو قبل النوم لكسر الارتجاع الليلي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Nocturnal Acid Breakthrough</span>)</bdi>.<br>
+                  • <strong>مثبطات مضخة البروتون <bdi dir="ltr">(&#8288;<span class="en-term">Proton Pump Inhibitors - PPIs</span> — مثل <span class="trade-pill">Controloc / Nexium / Gastrostop / Pariet</span>&#8288;)</bdi>:</strong> تغلق الخطوة النهائية المشتركة لإفراز الحمض <bdi dir="ltr" class="paren-unit">(<span class="en-term">Final common pathway</span>)</bdi> عبر ارتباط تساهمي غير قابل للانعكاس <bdi dir="ltr">(&#8288;<span class="en-term">Irreversible covalent disulfide bond</span>&#8288;)</bdi> بمضخة <span class="en-term">H+/K+ ATPase</span>. فلا تعود الخلية لإفراز الحمض إلا بعد تصنيع مضخات بروتينية جديدة (24–48 ساعة). </p>
               </div>
               <div class="calc-card" style="border-top:4px solid var(--success);">
-                <div class="calc-title" style="color:var(--success);">⏱️ 2. قاعدة الـ 30–60 دقيقة الصارمة (<span class="en-term">Pharmacokinetic Activation Rule</span>)</div>
+                <div class="calc-title" style="color:var(--success);">⏱️ 2. قاعدة الـ 30–60 دقيقة الصارمة <bdi dir="ltr">(&#8288;<span class="en-term">Pharmacokinetic Activation Rule</span>&#8288;)</bdi></div>
                 <p style="font-size:0.85rem;">
-                  • أقراص الـ <span class="en-term">PPIs</span> هي <strong>أدوية أولية خاملة كيميائياً (<span class="en-term">Enteric-coated Prodrugs</span>)</strong> تحميها كسوتها من حمض المعدة، فتمتص من الأمعاء الدقيقة للدم، ثم تفرز في القنيات الحمضية للخلية الجدارية (<span class="en-term">Secretory canaliculi</span>) حيث تتحول بالوسط الحمضي (<span class="en-term">Acid-catalyzed protonation</span>) إلى مركب <span class="en-term">Sulfenamide</span> النشط.<br>
+                  • أقراص الـ <span class="en-term">PPIs</span> هي <strong>أدوية أولية خاملة كيميائياً <bdi dir="ltr" class="paren-unit">(<span class="en-term">Enteric-coated Prodrugs</span>)</bdi></strong> تحميها كسوتها من حمض المعدة، فتمتص من الأمعاء الدقيقة للدم، ثم تفرز في القنيات الحمضية للخلية الجدارية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Secretory canaliculi</span>)</bdi> حيث تتحول بالوسط الحمضي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Acid-catalyzed protonation</span>)</bdi> إلى مركب <span class="en-term">Sulfenamide</span> النشط.<br>
                   • وبما أن نصف عمر الدواء في البلازما قصير جداً (1–1.5 ساعة). يجب أن يبلع المريض القرص <strong><span class="math-pill">قبل وجبة الإفطار بـ 30 إلى 60 دقيقة على معدة فارغة تماماً</span></strong>. حتى يصل الدواء لذروته في الدم في نفس اللحظة التي توقظ فيها الوجبة مضخات البروتين الخاملة!<br>
-                  • <em>استثناء وحيد في السوق المصري:</em> عقار <span class="trade-pill">Dexilant 30mg/60mg</span> (<span class="generic-pill">Dexlansoprazole</span>) ذو الإطلاق المزدوج (<span class="en-term">Dual Delayed-Release</span>) يمكن تناوله بغض النظر عن موعد الطعام. </p>
+                  • <em>استثناء وحيد في السوق المصري:</em> عقار <span class="trade-pill">Dexilant 30mg/60mg</span> (<span class="generic-pill">Dexlansoprazole</span>) ذو الإطلاق المزدوج <bdi dir="ltr" class="paren-unit">(<span class="en-term">Dual Delayed-Release</span>)</bdi> يمكن تناوله بغض النظر عن موعد الطعام. </p>
               </div>
             </div>
 
             <div class="callout callout-danger">
-              <div class="callout-title">⚠️ 3. ترشيد استهلاك الـ <span class="en-term">PPIs</span> ومخاطر الاستخدام المزمن + فخ الارتداد الحمضي (<span class="en-term">PPI Stewardship &amp; Rebound</span>)</div>
-              <p>الاستمرار العشوائي على الـ <span class="en-term">PPIs</span> لشهور وسنوات يسبب انعدام الحمض المزمن (<span class="en-term">Chronic Hypochlorhydria</span>) ويفجر 4 مضاعفات كبرى:<br>
-              1) <strong>إسهال المطثية العسيرة (<span class="en-term">Clostridioides difficile Infection - CDI</span>)</strong> والالتهاب الرئوي المكتسب لغياب الحاجز الحمضي المعقم.<br>
-              2) <strong>هشاشة العظام وكسور الفخذ والفقرات (<span class="en-term">Osteoporosis &amp; Hip/Vertebral Fractures</span>)</strong> لنقص امتصاص أملاح الكالسيوم غير الذائبة.<br>
-              3) <strong>هبوط المغنسيوم الحاد (<span class="en-term">Severe Hypomagnesemia &lt; 1.0 mg/dL</span>)</strong> الذي يسبب تشنجات عضلية (<span class="en-term">Tetany</span>) وإطالة <span class="en-term">QTc</span> واضطراب ضربات القلب، بالإضافة لنقص <span class="en-term">Vitamin B12 &amp; Iron</span>.<br>
-              4) <strong>فخ الارتداد الحمضي العنيف عند التوقف المفاجئ (<span class="en-term">Rebound Acid Hypersecretion</span>):</strong> كبح الحمض المزمن يرفع هرمون <span class="en-term">Gastrin</span> تعويضياً (<span class="en-term">Hypergastrinemia</span>) مما يسبب تضخم خلايا <span class="en-term">ECL-cells &amp; Parietal cell hyperplasia</span>. إذا أوقف المريض الدواء فجأة تندفع شلالات الحمض بقوة مضاعفة! <strong>الحل:</strong> سحب تدريجي (<span class="en-term">Step-down tapering</span>) على مدار 2–4 أسابيع مع تغطية بـ <span class="trade-pill">Antodine</span> أو <span class="trade-pill">Gaviscon</span>.</p>
+              <div class="callout-title">⚠️ 3. ترشيد استهلاك الـ <span class="en-term">PPIs</span> ومخاطر الاستخدام المزمن + فخ الارتداد الحمضي <bdi dir="ltr" class="paren-unit">(<span class="en-term">PPI Stewardship &amp; Rebound</span>)</bdi></div>
+              <p>الاستمرار العشوائي على الـ <span class="en-term">PPIs</span> لشهور وسنوات يسبب انعدام الحمض المزمن <bdi dir="ltr" class="paren-unit">(<span class="en-term">Chronic Hypochlorhydria</span>)</bdi> ويفجر 4 مضاعفات كبرى:<br>
+              1) <strong>إسهال المطثية العسيرة <bdi dir="ltr">(&#8288;<span class="en-term">Clostridioides difficile Infection - CDI</span>&#8288;)</bdi></strong> والالتهاب الرئوي المكتسب لغياب الحاجز الحمضي المعقم.<br>
+              2) <strong>هشاشة العظام وكسور الفخذ والفقرات <bdi dir="ltr">(&#8288;<span class="en-term">Osteoporosis &amp; Hip/Vertebral Fractures</span>&#8288;)</bdi></strong> لنقص امتصاص أملاح الكالسيوم غير الذائبة.<br>
+              3) <strong>هبوط المغنسيوم الحاد <bdi dir="ltr">(&#8288;<span class="en-term">Severe Hypomagnesemia &lt; 1.0 mg/dL</span>&#8288;)</bdi></strong> الذي يسبب تشنجات عضلية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Tetany</span>)</bdi> وإطالة <span class="en-term">QTc</span> واضطراب ضربات القلب، بالإضافة لنقص <span class="en-term">Vitamin B12 &amp; Iron</span>.<br>
+              4) <strong>فخ الارتداد الحمضي العنيف عند التوقف المفاجئ <bdi dir="ltr" class="paren-unit">(<span class="en-term">Rebound Acid Hypersecretion</span>)</bdi>:</strong> كبح الحمض المزمن يرفع هرمون <span class="en-term">Gastrin</span> تعويضياً <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hypergastrinemia</span>)</bdi> مما يسبب تضخم خلايا <span class="en-term">ECL-cells &amp; Parietal cell hyperplasia</span>. إذا أوقف المريض الدواء فجأة تندفع شلالات الحمض بقوة مضاعفة! <strong>الحل:</strong> سحب تدريجي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Step-down tapering</span>)</bdi> على مدار 2–4 أسابيع مع تغطية بـ <span class="trade-pill">Antodine</span> أو <span class="trade-pill">Gaviscon</span>.</p>
             </div>
           </div>
         </article>
@@ -2696,43 +2716,43 @@
               <div class="callout-title">🦠 لماذا يفشل علاج جرثومة المعدة في مصر؟ (قاعدة الـ 14 يوماً وكسر مقاومة الـ Clarithromycin)</div>
               <p>تتجاوز نسبة مقاومة بكتيريا <span class="en-term">H. pylori</span> لمضاد <span class="generic-pill">Clarithromycin</span> و <span class="generic-pill">Metronidazole</span> في مصر عتبة الـ <strong>15–20%</strong> بكثير نتيجة الاستهلاك العشوائي للمضادات الحيوية في نزلات البرد والإسهال. طبقاً لإجماع <span class="en-term">Maastricht VI / Florence &amp; ACG Guidelines</span>:<br>
               1) <strong>المدة الزمنية القطعية لأي بروتوكول هي <span class="math-pill">14 يوماً كاملة دون نقصان يوم واحد</span>!</strong> وصف علبة مجمعة لمدة 7 أيام لا يقتل البكتيريا بل يلقحها جينياً لتصبح مقاومة لكل المضادات.<br>
-              2) <strong>المعيار الذهبي الأول في مصر (<span class="en-term">1st-Line Empiric Choice</span>) هو البروتوكول الرباعي القائم على البزموت (<span class="en-term">Bismuth Quadruple Therapy</span>) أو الرباعي المتزامن (<span class="en-term">Concomitant Quadruple</span>).</strong></p>
+              2) <strong>المعيار الذهبي الأول في مصر <bdi dir="ltr" class="paren-unit">(<span class="en-term">1st-Line Empiric Choice</span>)</bdi> هو البروتوكول الرباعي القائم على البزموت <bdi dir="ltr" class="paren-unit">(<span class="en-term">Bismuth Quadruple Therapy</span>)</bdi> أو الرباعي المتزامن <bdi dir="ltr" class="paren-unit">(<span class="en-term">Concomitant Quadruple</span>)</bdi>.</strong></p>
             </div>
 
             <div class="table-responsive">
               <table class="clinical-table">
                 <thead>
                   <tr>
-                    <th>البروتوكول العلاجي (<span class="en-term">Regimen</span>)</th>
+                    <th>البروتوكول العلاجي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Regimen</span>)</bdi></th>
                     <th>الأسلحة الدوائية والجرعات التفصيلية في مصر</th>
                     <th>المدة الإلزامية</th>
-                    <th>دواعي الاختيار ولآلئ التوعية (<span class="en-term">Counseling &amp; Pearls</span>)</th>
+                    <th>دواعي الاختيار ولآلئ التوعية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Counseling &amp; Pearls</span>)</bdi></th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <td><strong>1. البروتوكول الرباعي بالبزموت</strong><br><span class="en-term">Bismuth Quadruple Therapy</span><br><em>(الخيار الأول المفضل في مصر)</em></td>
-                    <td>• <span class="trade-pill">Controloc 40mg / Nexium 40mg</span>: كل 12 ساعة قبل الأكل بـ 45 د.<br>• <span class="trade-pill">Pecto / Bismuth Subsalicylate 524mg</span>: 4 مرات يومياً.<br>• <span class="trade-pill">Flagyl / Amrizole 500mg</span>: قرص 3–4 مرات يومياً بعد الأكل.<br>• <span class="trade-pill">Tetracid 500mg</span> (<span class="generic-pill">Tetracycline</span>): كبسولة كل 6 ساعات بعد الأكل.</td>
-                    <td><span class="math-pill">14 يوماً كاملة</span></td>
-                    <td>• البزموت يكسر الـ <span class="en-term">Biofilm</span> ويقهر مقاومة الفلاجيل، والـ <span class="generic-pill">Tetracycline</span> مقاومته شبه صفرية.<br>• <strong>تنبيه البراز الأسود:</strong> حذر المريض أن البزموت يتفاعل مع <span class="en-term">H2S</span> مكوناً <span class="en-term">Bismuth Sulfide</span> الأسود فيصبغ اللسان والبراز بالأسود (ليس نزيفاً!).</td>
+                    <td data-label="البروتوكول العلاجي ( Regimen )"><strong>1. البروتوكول الرباعي بالبزموت</strong><br><span class="en-term">Bismuth Quadruple Therapy</span><br><em>(الخيار الأول المفضل في مصر)</em></td>
+                    <td data-label="الأسلحة الدوائية والجرعات التفصيلية في مصر">• <span class="trade-pill">Controloc 40mg / Nexium 40mg</span>: كل 12 ساعة قبل الأكل بـ 45 د.<br>• <span class="trade-pill">Pecto / Bismuth Subsalicylate 524mg</span>: 4 مرات يومياً.<br>• <span class="trade-pill">Flagyl / Amrizole 500mg</span>: قرص 3–4 مرات يومياً بعد الأكل.<br>• <span class="trade-pill">Tetracid 500mg</span> (<span class="generic-pill">Tetracycline</span>): كبسولة كل 6 ساعات بعد الأكل.</td>
+                    <td data-label="المدة الإلزامية"><span class="math-pill">14 يوماً كاملة</span></td>
+                    <td data-label="دواعي الاختيار ولآلئ التوعية ( Counseling &amp; Pearls )">• البزموت يكسر الـ <span class="en-term">Biofilm</span> ويقهر مقاومة الفلاجيل، والـ <span class="generic-pill">Tetracycline</span> مقاومته شبه صفرية.<br>• <strong>تنبيه البراز الأسود:</strong> حذر المريض أن البزموت يتفاعل مع <span class="en-term">H2S</span> مكوناً <span class="en-term">Bismuth Sulfide</span> الأسود فيصبغ اللسان والبراز بالأسود (ليس نزيفاً!).</td>
                   </tr>
                   <tr>
-                    <td><strong>2. البروتوكول الرباعي المتزامن</strong><br><span class="en-term">Non-Bismuth Concomitant Quadruple</span><br><em>(عند عدم توفر البزموت/التتراسيكلين)</em></td>
-                    <td>• <span class="trade-pill">Controloc 40mg / Nexium 40mg</span>: كل 12 ساعة قبل الأكل.<br>• <span class="trade-pill">E-Mox / Amoxil 1g</span> (<span class="generic-pill">Amoxicillin</span>): كل 12 ساعة بعد الأكل.<br>• <span class="trade-pill">Klacid / Klarimix 500mg</span> (<span class="generic-pill">Clarithromycin</span>): كل 12 ساعة.<br>• <span class="trade-pill">Flagyl / Amrizole 500mg</span> (<span class="generic-pill">Metronidazole</span>): كل 12 ساعة.</td>
-                    <td><span class="math-pill">14 يوماً كاملة</span></td>
-                    <td>البديل العملي الأقوى في السوق المصري عند نقص كبسولات <span class="trade-pill">Tetracid</span> أو <span class="trade-pill">Bismuth</span>؛ يتغلب على المقاومة الأحادية لكلا المضادين.</td>
+                    <td data-label="البروتوكول العلاجي ( Regimen )"><strong>2. البروتوكول الرباعي المتزامن</strong><br><span class="en-term">Non-Bismuth Concomitant Quadruple</span><br><em>(عند عدم توفر البزموت/التتراسيكلين)</em></td>
+                    <td data-label="الأسلحة الدوائية والجرعات التفصيلية في مصر">• <span class="trade-pill">Controloc 40mg / Nexium 40mg</span>: كل 12 ساعة قبل الأكل.<br>• <span class="trade-pill">E-Mox / Amoxil 1g</span> (<span class="generic-pill">Amoxicillin</span>): كل 12 ساعة بعد الأكل.<br>• <span class="trade-pill">Klacid / Klarimix 500mg</span> (<span class="generic-pill">Clarithromycin</span>): كل 12 ساعة.<br>• <span class="trade-pill">Flagyl / Amrizole 500mg</span> (<span class="generic-pill">Metronidazole</span>): كل 12 ساعة.</td>
+                    <td data-label="المدة الإلزامية"><span class="math-pill">14 يوماً كاملة</span></td>
+                    <td data-label="دواعي الاختيار ولآلئ التوعية ( Counseling &amp; Pearls )">البديل العملي الأقوى في السوق المصري عند نقص كبسولات <span class="trade-pill">Tetracid</span> أو <span class="trade-pill">Bismuth</span>؛ يتغلب على المقاومة الأحادية لكلا المضادين.</td>
                   </tr>
                   <tr>
-                    <td><strong>3. البروتوكول الثلاثي الكلاسيكي</strong><br><span class="en-term">Standard Clarithromycin Triple</span></td>
-                    <td>• <span class="trade-pill">Controloc 40mg / Nexium 40mg</span>: كل 12 ساعة قبل الأكل.<br>• <span class="trade-pill">E-Mox / Amoxil 1g</span>: كل 12 ساعة بعد الأكل.<br>• <span class="trade-pill">Klacid / Klarimix 500mg</span>: كل 12 ساعة بعد الأكل.</td>
-                    <td><span class="math-pill">14 يوماً كاملة</span></td>
-                    <td>يُستخدم <strong>فقط</strong> إذا ثبت عدم تعرض المريض سابقاً لأي ماكروليد (<span class="generic-pill">Azithromycin / Clarithromycin</span>). لو استخدمت علبة مجمعة (<span class="trade-pill">Heli-Cure / Trio-Clar</span>) اشترِ علبتين لإتمام 14 يوماً!</td>
+                    <td data-label="البروتوكول العلاجي ( Regimen )"><strong>3. البروتوكول الثلاثي الكلاسيكي</strong><br><span class="en-term">Standard Clarithromycin Triple</span></td>
+                    <td data-label="الأسلحة الدوائية والجرعات التفصيلية في مصر">• <span class="trade-pill">Controloc 40mg / Nexium 40mg</span>: كل 12 ساعة قبل الأكل.<br>• <span class="trade-pill">E-Mox / Amoxil 1g</span>: كل 12 ساعة بعد الأكل.<br>• <span class="trade-pill">Klacid / Klarimix 500mg</span>: كل 12 ساعة بعد الأكل.</td>
+                    <td data-label="المدة الإلزامية"><span class="math-pill">14 يوماً كاملة</span></td>
+                    <td data-label="دواعي الاختيار ولآلئ التوعية ( Counseling &amp; Pearls )">يُستخدم <strong>فقط</strong> إذا ثبت عدم تعرض المريض سابقاً لأي ماكروليد (<span class="generic-pill">Azithromycin / Clarithromycin</span>). لو استخدمت علبة مجمعة (<span class="trade-pill">Heli-Cure / Trio-Clar</span>) اشترِ علبتين لإتمام 14 يوماً!</td>
                   </tr>
                   <tr>
-                    <td><strong>4. بروتوكول الإنقاذ بالليفوفلوكساسين</strong><br><span class="en-term">Levofloxacin Salvage Triple</span><br><em>(الخط الثاني بعد فشل الأول)</em></td>
-                    <td>• <span class="trade-pill">Controloc 40mg / Nexium 40mg</span>: كل 12 ساعة قبل الأكل.<br>• <span class="trade-pill">E-Mox / Amoxil 1g</span>: كل 12 ساعة بعد الأكل.<br>• <span class="trade-pill">Tavanic / Levoxin 500mg</span> (<span class="generic-pill">Levofloxacin</span>): قرص واحد يومياً.</td>
-                    <td><span class="math-pill">14 يوماً كاملة</span></td>
-                    <td>يُستخدم كخط إنقاذ (<span class="en-term">2nd-Line Salvage</span>) بعد فشل البروتوكول الرباعي أو الثلاثي؛ لا تكرر الـ <span class="generic-pill">Clarithromycin</span> أبداً إذا فشل في المرة الأولى!</td>
+                    <td data-label="البروتوكول العلاجي ( Regimen )"><strong>4. بروتوكول الإنقاذ بالليفوفلوكساسين</strong><br><span class="en-term">Levofloxacin Salvage Triple</span><br><em>(الخط الثاني بعد فشل الأول)</em></td>
+                    <td data-label="الأسلحة الدوائية والجرعات التفصيلية في مصر">• <span class="trade-pill">Controloc 40mg / Nexium 40mg</span>: كل 12 ساعة قبل الأكل.<br>• <span class="trade-pill">E-Mox / Amoxil 1g</span>: كل 12 ساعة بعد الأكل.<br>• <span class="trade-pill">Tavanic / Levoxin 500mg</span> (<span class="generic-pill">Levofloxacin</span>): قرص واحد يومياً.</td>
+                    <td data-label="المدة الإلزامية"><span class="math-pill">14 يوماً كاملة</span></td>
+                    <td data-label="دواعي الاختيار ولآلئ التوعية ( Counseling &amp; Pearls )">يُستخدم كخط إنقاذ <bdi dir="ltr" class="paren-unit">(<span class="en-term">2nd-Line Salvage</span>)</bdi> بعد فشل البروتوكول الرباعي أو الثلاثي؛ لا تكرر الـ <span class="generic-pill">Clarithromycin</span> أبداً إذا فشل في المرة الأولى!</td>
                   </tr>
                 </tbody>
               </table>
@@ -2750,7 +2770,7 @@
               </label>
               <span class="micro-badge">Micro-section 7</span>
               <span class="sub-badge">Subsection C: NSAID Gastropathy &amp; Safety Loops</span>
-              <span class="acc-title">اعتلال المعدة بالمسكنات (<span class="en-term">NSAID Gastropathy</span>)، كذبة «حقنة العضل آمنة»، وحلقات الحماية (<span class="en-term">Celecoxib + PPI vs Misoprostol</span>)</span>
+              <span class="acc-title">اعتلال المعدة بالمسكنات <bdi dir="ltr" class="paren-unit">(<span class="en-term">NSAID Gastropathy</span>)</bdi>، كذبة «حقنة العضل آمنة»، وحلقات الحماية <bdi dir="ltr">(&#8288;<span class="en-term">Celecoxib + PPI vs Misoprostol</span>&#8288;)</bdi></span>
             </div>
             <span class="acc-chevron">▼</span>
           </div>
@@ -2759,18 +2779,18 @@
               <div class="calc-card" style="border-top:4px solid var(--danger);">
                 <div class="calc-title" style="color:var(--danger);">🔥 1. الآلية المزدوجة لتدمير المعدة بالمسكنات وكذبة حقنة العضل</div>
                 <p style="font-size:0.85rem;">
-                  • <strong>الضربة الأولى — السمية الموضعية (<span class="en-term">Direct Topical Ion-Trapping Injury</span>):</strong> المسكنات أحماض ضعيفة محبة للدهون (<span class="en-term">Lipophilic weak acids</span>) تخترق غشاء الخلية المعدية ثم تتأين داخل السيتوبلازم المتعادل (<span class="en-term">pH 7.4</span>) فتحبس بالداخل وتفجر الميتوكوندريا.<br>
-                  • <strong>الضربة الثانية (الأخطر) — التثبيط الجهازي عبر الدم (<span class="en-term">Systemic COX-1 Inhibition</span>):</strong> بعد امتصاص المسكن للدم، يغلق إنزيم <span class="en-term">COX-1</span> فيوقف تصنيع <span class="en-term">PGE2 &amp; PGI2</span> ويقطع الدم والمخاط والبيكربونات عن المعدة.<br>
+                  • <strong>الضربة الأولى — السمية الموضعية <bdi dir="ltr">(&#8288;<span class="en-term">Direct Topical Ion-Trapping Injury</span>&#8288;)</bdi>:</strong> المسكنات أحماض ضعيفة محبة للدهون <bdi dir="ltr" class="paren-unit">(<span class="en-term">Lipophilic weak acids</span>)</bdi> تخترق غشاء الخلية المعدية ثم تتأين داخل السيتوبلازم المتعادل <bdi dir="ltr" class="paren-unit">(<span class="en-term">pH 7.4</span>)</bdi> فتحبس بالداخل وتفجر الميتوكوندريا.<br>
+                  • <strong>الضربة الثانية (الأخطر) — التثبيط الجهازي عبر الدم <bdi dir="ltr" class="paren-unit">(<span class="en-term">Systemic COX-1 Inhibition</span>)</bdi>:</strong> بعد امتصاص المسكن للدم، يغلق إنزيم <span class="en-term">COX-1</span> فيوقف تصنيع <span class="en-term">PGE2 &amp; PGI2</span> ويقطع الدم والمخاط والبيكربونات عن المعدة.<br>
                   • ⛔ <strong>نسف الخرافة المصرية («خد حقنة فولتارين عضل أو لبوس عشان متتعبش معدتك»):</strong> الحقن العضلي أو الوريدي (<span class="trade-pill">Voltaren / Ketolac IM/IV</span>) واللبوس يصل للدم ويدمر المعدة عبر غلق <span class="en-term">COX-1</span> الجهازي بنفس شراسة الأقراص!<br>
-                  • 🚨 <strong>إنذار القرح الصامتة (<span class="en-term">Silent Asymptomatic Ulcer Bleeding</span>):</strong> لأن المسكن يغلق أيضاً <span class="en-term">COX-2</span> فإنه يخدر مسارات الألم الحشوي. فلا يشعر المريض المسن بأي وجع بينما القرحة تتآكل حتى ينفجر وعاء دموي ويحضر بـ <span class="en-term">Massive Hematemesis / Melena</span>! </p>
+                  • 🚨 <strong>إنذار القرح الصامتة <bdi dir="ltr">(&#8288;<span class="en-term">Silent Asymptomatic Ulcer Bleeding</span>&#8288;)</bdi>:</strong> لأن المسكن يغلق أيضاً <span class="en-term">COX-2</span> فإنه يخدر مسارات الألم الحشوي. فلا يشعر المريض المسن بأي وجع بينما القرحة تتآكل حتى ينفجر وعاء دموي ويحضر بـ <span class="en-term">Massive Hematemesis / Melena</span>! </p>
               </div>
               <div class="calc-card" style="border-top:4px solid var(--success);">
-                <div class="calc-title" style="color:var(--success);">🛡️ 2. حلقات الأمان الدوائية (<span class="en-term">Gastroprotection Loops</span>)</div>
+                <div class="calc-title" style="color:var(--success);">🛡️ 2. حلقات الأمان الدوائية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Gastroprotection Loops</span>)</bdi></div>
                 <p style="font-size:0.85rem;">
                   • <strong>1. استراتيجية الـ <span class="en-term">Prophylactic PPI</span> (الخيار الأول والأكثر التزاماً):</strong> دمج قرص <span class="trade-pill">Controloc 40mg</span> أو <span class="trade-pill">Nexium 20mg/40mg</span> صباحاً قبل الإفطار طوال فترة تناول المسكن.<br>
                   • <strong>2. استراتيجية التحول لـ <span class="en-term">Selective COX-2 Inhibitor + PPI</span>:</strong> في المرضى ذوي الخطورة العالية جداً (تاريخ قرحة نازفة سابقة)، يُمنع المسكن التقليدي تماماً ويُستبدل بـ <span class="generic-pill">Celecoxib</span> (<span class="trade-pill">Celebrex / Eurocox 200mg</span>) مضافاً إليه <span class="generic-pill">PPI</span> يومياً.<br>
                   • <strong>3. درع البروستاجلاندين الصناعي (<span class="generic-pill">Misoprostol</span> — <span class="trade-pill">Cytotec 200mcg</span>):</strong> نظير صناعي لـ <span class="en-term">PGE1</span> يرتبط بمستقبلات <span class="en-term">EP3</span> ليعيد ضخ المخاط والبيكربونات (200 ميكروجرام 3–4 مرات يومياً مع الأكل).<br>
-                  &nbsp;&nbsp;☠️ <strong>حظر قانوني وطبي مطلق:</strong> يُمنع <span class="trade-pill">Cytotec</span> منعاً باتاً في <strong>الحوامل وأي سيدة في سن الحمل والولادة (<span class="en-term">Category X — Absolute Uterine Contraction, Abortion &amp; Uterine Rupture Risk</span>)</strong>، كما يسبب مغصاً وإسهالاً مائياً شائعاً. </p>
+                  &nbsp;&nbsp;☠️ <strong>حظر قانوني وطبي مطلق:</strong> يُمنع <span class="trade-pill">Cytotec</span> منعاً باتاً في <strong>الحوامل وأي سيدة في سن الحمل والولادة <bdi dir="ltr">(&#8288;<span class="en-term">Category X — Absolute Uterine Contraction, Abortion &amp; Uterine Rupture Risk</span>&#8288;)</bdi></strong>، كما يسبب مغصاً وإسهالاً مائياً شائعاً. </p>
               </div>
             </div>
 
@@ -2778,30 +2798,30 @@
               <table class="clinical-table">
                 <thead>
                   <tr>
-                    <th>فئة خطورة المريض الهضمية (<span class="en-term">GI Risk Stratum</span>)</th>
-                    <th>عوامل الخطورة المصاحبة (<span class="en-term">Risk Factors</span>)</th>
-                    <th>حلقة الأمان الوقائية المعتمدة (<span class="en-term">Gastroprotection Action</span>)</th>
+                    <th>فئة خطورة المريض الهضمية <bdi dir="ltr" class="paren-unit">(<span class="en-term">GI Risk Stratum</span>)</bdi></th>
+                    <th>عوامل الخطورة المصاحبة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Risk Factors</span>)</bdi></th>
+                    <th>حلقة الأمان الوقائية المعتمدة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Gastroprotection Action</span>)</bdi></th>
                     <th>الهدف الفسيولوجي</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <td><strong>1. منخفض الخطورة</strong><br><span class="en-term">Low GI Risk</span></td>
-                    <td>شاب &lt; 65 سنة، بدون تاريخ قرح، لا يتناول أسبرين أو كورتيزون أو مضادات تخثر، ويحتاج مسكناً لأيام معدودة.</td>
-                    <td>مسكن تقليدي بأقل جرعة فعالة وأقصر مدة بعد الأكل دون إجبار على غطاء مزمن.</td>
-                    <td>تجنب الإفراط الدوائي غير المبرر (<span class="en-term">Avoid Polypharmacy</span>).</td>
+                    <td data-label="فئة خطورة المريض الهضمية ( GI Risk Stratum )"><strong>1. منخفض الخطورة</strong><br><span class="en-term">Low GI Risk</span></td>
+                    <td data-label="عوامل الخطورة المصاحبة ( Risk Factors )">شاب &lt; 65 سنة، بدون تاريخ قرح، لا يتناول أسبرين أو كورتيزون أو مضادات تخثر، ويحتاج مسكناً لأيام معدودة.</td>
+                    <td data-label="حلقة الأمان الوقائية المعتمدة ( Gastroprotection Action )">مسكن تقليدي بأقل جرعة فعالة وأقصر مدة بعد الأكل دون إجبار على غطاء مزمن.</td>
+                    <td data-label="الهدف الفسيولوجي">تجنب الإفراط الدوائي غير المبرر <bdi dir="ltr" class="paren-unit">(<span class="en-term">Avoid Polypharmacy</span>)</bdi>.</td>
                   </tr>
                   <tr>
-                    <td><strong>2. متوسط الخطورة</strong><br><span class="en-term">Moderate GI Risk (1–2 Factors)</span></td>
-                    <td>السن <strong>&gt; 65 عاماً</strong>، جرعة عالية أو مزمنة من المسكنات، تاريخ قرحة غير معقدة، أو تناول <span class="generic-pill">Aspirin</span>، <span class="generic-pill">Steroids</span>، أو <span class="generic-pill">SSRIs</span>.</td>
-                    <td>دمج المسكن مع <strong><span class="trade-pill">Controloc 40mg</span> (<span class="generic-pill">PPI</span>) يومياً قبل الإفطار</strong>، أو التحول لـ <span class="trade-pill">Celebrex 200mg</span>.</td>
-                    <td>كبح الـ <span class="en-term">HCl</span> بنسبة &gt;90% لحماية الغشاء المخاطي من التآكل الحمضي.</td>
+                    <td data-label="فئة خطورة المريض الهضمية ( GI Risk Stratum )"><strong>2. متوسط الخطورة</strong><br><span class="en-term">Moderate GI Risk (1–2 Factors)</span></td>
+                    <td data-label="عوامل الخطورة المصاحبة ( Risk Factors )">السن <strong>&gt; 65 عاماً</strong>، جرعة عالية أو مزمنة من المسكنات، تاريخ قرحة غير معقدة، أو تناول <span class="generic-pill">Aspirin</span>، <span class="generic-pill">Steroids</span>، أو <span class="generic-pill">SSRIs</span>.</td>
+                    <td data-label="حلقة الأمان الوقائية المعتمدة ( Gastroprotection Action )">دمج المسكن مع <strong><span class="trade-pill">Controloc 40mg</span> (<span class="generic-pill">PPI</span>) يومياً قبل الإفطار</strong>، أو التحول لـ <span class="trade-pill">Celebrex 200mg</span>.</td>
+                    <td data-label="الهدف الفسيولوجي">كبح الـ <span class="en-term">HCl</span> بنسبة &gt;90% لحماية الغشاء المخاطي من التآكل الحمضي.</td>
                   </tr>
                   <tr>
-                    <td><strong>3. عالي الخطورة جداً</strong><br><span class="en-term">Very High GI Risk</span></td>
-                    <td><strong>تاريخ سابق لقرحة نازفة أو مثقوبة</strong>، أو اجتماع &gt;2 عوامل خطورة (مسن يتناول مسكناً + كورتيزون + مضاد سيولة/بلافيكس).</td>
-                    <td>1) فحص واستئصال <span class="en-term">H. pylori</span>،<br>2) <strong>حظر المسكنات التقليدية تماماً</strong>،<br>3) الجمع بين <strong><span class="trade-pill">Celebrex 200mg</span> (<span class="generic-pill">COX-2 Inhibitor</span>) + <span class="trade-pill">Controloc 40mg</span> (<span class="generic-pill">PPI</span>)</strong> معاً!</td>
-                    <td>حماية مزدوجة: الحفاظ على <span class="en-term">COX-1</span> الطبيعي + كبح الحمض الكامل لمنع النزيف القاتل.</td>
+                    <td data-label="فئة خطورة المريض الهضمية ( GI Risk Stratum )"><strong>3. عالي الخطورة جداً</strong><br><span class="en-term">Very High GI Risk</span></td>
+                    <td data-label="عوامل الخطورة المصاحبة ( Risk Factors )"><strong>تاريخ سابق لقرحة نازفة أو مثقوبة</strong>، أو اجتماع &gt;2 عوامل خطورة (مسن يتناول مسكناً + كورتيزون + مضاد سيولة/بلافيكس).</td>
+                    <td data-label="حلقة الأمان الوقائية المعتمدة ( Gastroprotection Action )">1) فحص واستئصال <span class="en-term">H. pylori</span>،<br>2) <strong>حظر المسكنات التقليدية تماماً</strong>،<br>3) الجمع بين <strong><span class="trade-pill">Celebrex 200mg</span> (<span class="generic-pill">COX-2 Inhibitor</span>) + <span class="trade-pill">Controloc 40mg</span> (<span class="generic-pill">PPI</span>)</strong> معاً!</td>
+                    <td data-label="الهدف الفسيولوجي">حماية مزدوجة: الحفاظ على <span class="en-term">COX-1</span> الطبيعي + كبح الحمض الكامل لمنع النزيف القاتل.</td>
                   </tr>
                 </tbody>
               </table>
@@ -2819,7 +2839,7 @@
               </label>
               <span class="micro-badge">Micro-section 8</span>
               <span class="sub-badge">Subsection D: Medico-Legal &amp; Cardiac Traps</span>
-              <span class="acc-title">التوثيق الطبي القانوني لنفي الأزمة القلبية (<span class="en-term">Defensive Charting</span>) وفخاخ الـ <span class="en-term">Omeprazole-Plavix</span> وفوار الصوديوم</span>
+              <span class="acc-title">التوثيق الطبي القانوني لنفي الأزمة القلبية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Defensive Charting</span>)</bdi> وفخاخ الـ <span class="en-term">Omeprazole-Plavix</span> وفوار الصوديوم</span>
             </div>
             <span class="acc-chevron">▼</span>
           </div>
@@ -2828,27 +2848,27 @@
               <div class="calc-card" style="border-top:4px solid var(--danger);">
                 <div class="calc-title" style="color:var(--danger);">☠️ 1. فخ التفاعل القاتل: <span class="en-term">Omeprazole + Clopidogrel (Plavix)</span></div>
                 <p style="font-size:0.85rem;">
-                  • عقار <span class="trade-pill">Plavix / Clopex 75mg</span> (<span class="generic-pill">Clopidogrel</span>) الذي يتناوله مرضى الدعامات التاجية (<span class="en-term">Coronary Stents</span>) هو <strong>دواء أولي خامد (<span class="en-term">Inactive Prodrug</span>)</strong> يعتمد إجبارياً على إنزيم الكبد <strong><span class="math-pill">Cytochrome P450 2C19 (CYP2C19)</span></strong> ليتحول إلى صورته الفعالة المانعة لتجلط الصفائح.<br>
-                  • مادتا <strong><span class="generic-pill">Omeprazole</span> (<span class="trade-pill">Gastrostop / Downoprazole / Omez</span>)</strong> و <strong><span class="generic-pill">Esomeprazole</span> (<span class="trade-pill">Nexium / Ezogast</span>)</strong> هما مثبطان قويان لإنزيم <span class="en-term">CYP2C19</span>. كتابتهما لمريض يتناول بلافيكس يلغي مفعول السيولة ويفجر <strong>تجلطاً حاداً داخل دعامة القلب (<span class="en-term">Acute In-Stent Thrombosis &amp; Fatal MI</span>)!</strong><br>
+                  • عقار <span class="trade-pill">Plavix / Clopex 75mg</span> (<span class="generic-pill">Clopidogrel</span>) الذي يتناوله مرضى الدعامات التاجية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Coronary Stents</span>)</bdi> هو <strong>دواء أولي خامد <bdi dir="ltr" class="paren-unit">(<span class="en-term">Inactive Prodrug</span>)</bdi></strong> يعتمد إجبارياً على إنزيم الكبد <strong><span class="math-pill">Cytochrome P450 2C19 (CYP2C19)</span></strong> ليتحول إلى صورته الفعالة المانعة لتجلط الصفائح.<br>
+                  • مادتا <strong><span class="generic-pill">Omeprazole</span> (<span class="trade-pill">Gastrostop / Downoprazole / Omez</span>)</strong> و <strong><span class="generic-pill">Esomeprazole</span> (<span class="trade-pill">Nexium / Ezogast</span>)</strong> هما مثبطان قويان لإنزيم <span class="en-term">CYP2C19</span>. كتابتهما لمريض يتناول بلافيكس يلغي مفعول السيولة ويفجر <strong>تجلطاً حاداً داخل دعامة القلب <bdi dir="ltr">(&#8288;<span class="en-term">Acute In-Stent Thrombosis &amp; Fatal MI</span>&#8288;)</bdi>!</strong><br>
                   • ✅ <strong>البديل الآمن إجبارياً:</strong> استخدم دائماً <strong><span class="generic-pill">Pantoprazole</span> (<span class="trade-pill">Controloc / Concontrol / Pantoloc 40mg</span>)</strong> أو <strong><span class="generic-pill">Rabeprazole</span> (<span class="trade-pill">Pariet 20mg</span>)</strong> لعدم تداخلهما مع <span class="en-term">CYP2C19</span>. </p>
               </div>
               <div class="calc-card" style="border-top:4px solid var(--warning);">
-                <div class="calc-title" style="color:var(--warning);">🌊 2. فخ فوار الحموضة الكيميائي لمرضى الضغط والقلب (<span class="en-term">Antacid Sodium Trap</span>)</div>
+                <div class="calc-title" style="color:var(--warning);">🌊 2. فخ فوار الحموضة الكيميائي لمرضى الضغط والقلب <bdi dir="ltr" class="paren-unit">(<span class="en-term">Antacid Sodium Trap</span>)</bdi></div>
                 <p style="font-size:0.85rem;">
-                  • الفوارات الشعبية في مصر (<span class="trade-pill">Fawar Fruit / Sodium Bicarbonate Effervescent</span>) مشبعة بتركيزات هائلة من أيونات الصوديوم سريعة الامتصاص (<span class="en-term">Massive Systemic Sodium Load</span>).<br>
-                  • ابتلاع هذه الفوارات في مريض ضغط مرتفع، فشل عضلة القلب (<span class="en-term">Heart Failure</span>). أو تليف كبدي/قصور كلوي يسبب احتباساً مائياً وعائياً حاداً ويفجر <strong>أزمة ارتفاع ضغط خبيثة أو ارتشاحاً رئوياً مائياً حاداً (<span class="en-term">Flash Acute Pulmonary Edema</span>)!</strong><br>
+                  • الفوارات الشعبية في مصر (<span class="trade-pill">Fawar Fruit / Sodium Bicarbonate Effervescent</span>) مشبعة بتركيزات هائلة من أيونات الصوديوم سريعة الامتصاص <bdi dir="ltr" class="paren-unit">(<span class="en-term">Massive Systemic Sodium Load</span>)</bdi>.<br>
+                  • ابتلاع هذه الفوارات في مريض ضغط مرتفع، فشل عضلة القلب <bdi dir="ltr" class="paren-unit">(<span class="en-term">Heart Failure</span>)</bdi>. أو تليف كبدي/قصور كلوي يسبب احتباساً مائياً وعائياً حاداً ويفجر <strong>أزمة ارتفاع ضغط خبيثة أو ارتشاحاً رئوياً مائياً حاداً <bdi dir="ltr" class="paren-unit">(<span class="en-term">Flash Acute Pulmonary Edema</span>)</bdi>!</strong><br>
                   • ✅ <strong>البديل الموضعي الآمن:</strong> ألجينات الصوديوم/البوتاسيوم العازلة (<span class="trade-pill">Gaviscon Advance</span>) أو أقراص/معلق الهيدروكسيد الموضعي (<span class="trade-pill">Mucogel / Epicogel / Maalox</span>). </p>
               </div>
             </div>
 
             <div class="callout callout-purple">
-              <div class="callout-title">⚖️ 3. الأركان الستة للتوثيق الدفاعي الصارم قبل تخريج مريض ألم فم المعدة (<span class="en-term">Defensive ER Charting</span>)</div>
-              <p>إياك والانخداع بزوال ألم فم المعدة بعد حقنة <span class="trade-pill">Visceralgine / Controloc</span> في مريض مسن أو سكري دون عمل رسم قلب! قبل كتابة خروج لأي مريض ألم شرسوفي (<span class="en-term">Epigastric Pain</span>)، وثّق الأركان الستة في التذكرة وأغلقها بـ <strong><span class="en-term">Z-Line</span></strong>:<br>
-              1) <strong>نفي الأزمة القلبية (<span class="en-term">Ischemic Chest Pain Exclusion</span>):</strong> توثيق إجراء <span class="en-term">12-Lead ECG (No ST/T changes)</span> وسلبية <span class="en-term">Cardiac Troponin</span>.<br>
-              2) <strong>نفي البطن الجراحية الحادة (<span class="en-term">Surgical Abdomen Exclusion</span>):</strong> بطن لينة (<span class="en-term">Soft &amp; lax, No guarding, No board-like rigidity, No rebound tenderness, Negative Murphy's sign</span>).<br>
-              3) <strong>نفي علامات الإنذار والنزيف (<span class="en-term">Alarm Features Exclusion</span>):</strong> <span class="en-term">No dysphagia, No hematemesis, No melena, No unexplained weight loss</span>.<br>
-              4) <strong>الأرقام الفعلية للعلامات الحيوية عند المغادرة (<span class="en-term">Objective Vitals</span>):</strong> ضغط. نبض، حرارة، وتشبع أكسجين.<br>
-              5) <strong>مراجعة الأدوية وتجنب التفاعلات (<span class="en-term">Medication Reconciliation</span>):</strong> اختيار <span class="trade-pill">Controloc</span> إذا كان المريض على <span class="trade-pill">Plavix</span> وحظر الفوارات والمسكنات.<br>
+              <div class="callout-title">⚖️ 3. الأركان الستة للتوثيق الدفاعي الصارم قبل تخريج مريض ألم فم المعدة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Defensive ER Charting</span>)</bdi></div>
+              <p>إياك والانخداع بزوال ألم فم المعدة بعد حقنة <span class="trade-pill">Visceralgine / Controloc</span> في مريض مسن أو سكري دون عمل رسم قلب! قبل كتابة خروج لأي مريض ألم شرسوفي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Epigastric Pain</span>)</bdi>، وثّق الأركان الستة في التذكرة وأغلقها بـ <strong><span class="en-term">Z-Line</span></strong>:<br>
+              1) <strong>نفي الأزمة القلبية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Ischemic Chest Pain Exclusion</span>)</bdi>:</strong> توثيق إجراء <span class="en-term">12-Lead ECG (No ST/T changes)</span> وسلبية <span class="en-term">Cardiac Troponin</span>.<br>
+              2) <strong>نفي البطن الجراحية الحادة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Surgical Abdomen Exclusion</span>)</bdi>:</strong> بطن لينة <bdi dir="ltr">(&#8288;<span class="en-term">Soft &amp; lax, No guarding, No board-like rigidity, No rebound tenderness, Negative Murphy's sign</span>&#8288;)</bdi>.<br>
+              3) <strong>نفي علامات الإنذار والنزيف <bdi dir="ltr" class="paren-unit">(<span class="en-term">Alarm Features Exclusion</span>)</bdi>:</strong> <span class="en-term">No dysphagia, No hematemesis, No melena, No unexplained weight loss</span>.<br>
+              4) <strong>الأرقام الفعلية للعلامات الحيوية عند المغادرة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Objective Vitals</span>)</bdi>:</strong> ضغط. نبض، حرارة، وتشبع أكسجين.<br>
+              5) <strong>مراجعة الأدوية وتجنب التفاعلات <bdi dir="ltr" class="paren-unit">(<span class="en-term">Medication Reconciliation</span>)</bdi>:</strong> اختيار <span class="trade-pill">Controloc</span> إذا كان المريض على <span class="trade-pill">Plavix</span> وحظر الفوارات والمسكنات.<br>
               6) <strong>بند علامات الخطر المنزلي والـ <span class="en-term">Z-Line</span>:</strong> العودة الفورية عند حدوث ألم صدري ضاغط، عرق بارد. قيء دموي، أو براز أسود.</p>
             </div>
           </div>
@@ -2864,7 +2884,7 @@
       <div class="section-hero">
         <div>
           <h2>🧮 الحاسبات الإكلينيكية التفاعلية لارتجاع المريء وقرح المعدة وجرثومة المعدة (5 Decision Engines)</h2>
-          <p>5 أدوات تفاعلية تحسم لك: هل المريض يحتاج منظاراً عاجلاً أم <span class="en-term">PPI Trial</span>؟ هل الألم جلطة قلبية/انثقاب قرحة أم جداري (<span class="en-term">Carnett's</span>)؟ هل تحليل الجرثومة صالح أم <span class="en-term">False-Negative</span>؟ وكيف تفسر تقرير منظار <span class="en-term">LA / Barrett's</span> وتحمي مريض الـ <span class="en-term">Plavix &amp; NSAIDs</span>؟</p>
+          <p>5 أدوات تفاعلية تحسم لك: هل المريض يحتاج منظاراً عاجلاً أم <span class="en-term">PPI Trial</span>؟ هل الألم جلطة قلبية/انثقاب قرحة أم جداري <bdi dir="ltr" class="paren-unit">(<span class="en-term">Carnett's</span>)</bdi>؟ هل تحليل الجرثومة صالح أم <span class="en-term">False-Negative</span>؟ وكيف تفسر تقرير منظار <span class="en-term">LA / Barrett's</span> وتحمي مريض الـ <span class="en-term">Plavix &amp; NSAIDs</span>؟</p>
         </div>
       </div>
 
@@ -2873,7 +2893,7 @@
         <!-- Calculator 1: Alarm Features, Age >55 Cutoff & Endoscopy vs Empiric PPI Triage -->
         <div class="calc-card" style="border: 2px solid var(--primary);" id="calc-triage-card">
           <div class="calc-title">🔭 1. حاسبة فرز المنظار العلوي العاجل مقابل العلاج التجريبي (Alarm Features &amp; Age &gt;55 Triage)</div>
-          <p style="font-size:0.84rem; color:var(--text-secondary); margin-bottom:0.7rem;">أدخل عمر المريض وحدد أي علامة إنذار مرصودة لتحديد القرار الفوري (<span class="en-term">Urgent EGD vs Empiric PPI Trial</span>):</p>
+          <p style="font-size:0.84rem; color:var(--text-secondary); margin-bottom:0.7rem;">أدخل عمر المريض وحدد أي علامة إنذار مرصودة لتحديد القرار الفوري <bdi dir="ltr">(&#8288;<span class="en-term">Urgent EGD vs Empiric PPI Trial</span>&#8288;)</bdi>:</p>
           <div class="grid-2" style="gap:0.65rem;">
             <div class="form-group">
               <label class="form-label" for="tri-age">1. عمر المريض بالسنوات (الحد الفاصل 55 سنة):</label>
@@ -2895,11 +2915,11 @@
             </label>
             <label class="check-option">
               <input type="checkbox" class="tri-rf-check" value="bleeding_anemia" />
-              <div><strong>GI Bleeding or Iron Deficiency Anemia:</strong> قيء دموي (<span class="en-term">Hematemesis</span>)، براز أسود (<span class="en-term">Melena</span>)، أو أنيميا نقص حديد غير مفسرة</div>
+              <div><strong>GI Bleeding or Iron Deficiency Anemia:</strong> قيء دموي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hematemesis</span>)</bdi>، براز أسود <bdi dir="ltr" class="paren-unit">(<span class="en-term">Melena</span>)</bdi>، أو أنيميا نقص حديد غير مفسرة</div>
             </label>
             <label class="check-option">
               <input type="checkbox" class="tri-rf-check" value="wtloss_vomiting" />
-              <div><strong>Unexplained Weight Loss (&gt;10%), Early Satiety, or Persistent Vomiting:</strong> فقدان وزن، شبع مبكر، أو قيء مستعصٍ (<span class="en-term">GOO</span>)</div>
+              <div><strong>Unexplained Weight Loss (&gt;10%), Early Satiety, or Persistent Vomiting:</strong> فقدان وزن، شبع مبكر، أو قيء مستعصٍ <bdi dir="ltr" class="paren-unit">(<span class="en-term">GOO</span>)</bdi></div>
             </label>
             <label class="check-option">
               <input type="checkbox" class="tri-rf-check" value="family_cancer" />
@@ -2925,19 +2945,19 @@
           <div id="mim-checks-wrap">
             <label class="check-option">
               <input type="checkbox" class="mim-check" value="inferior_mi" />
-              <div><strong>Cardiac Profile (&gt;40 Yrs / DM / Smoker + Diaphoresis / Dyspnea / Belching):</strong> اشتباه جلطة قلبية سفلية (<span class="en-term">Inferior STEMI</span>)</div>
+              <div><strong>Cardiac Profile (&gt;40 Yrs / DM / Smoker + Diaphoresis / Dyspnea / Belching):</strong> اشتباه جلطة قلبية سفلية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Inferior STEMI</span>)</bdi></div>
             </label>
             <label class="check-option">
               <input type="checkbox" class="mim-check" value="perforated_pud" />
-              <div><strong>Sudden Knife-Like Pain + Board-Like Rigidity / Guarding:</strong> بطن خشبية متشنجة وألم مفاجئ عنيف (<span class="en-term">Perforated Ulcer</span>)</div>
+              <div><strong>Sudden Knife-Like Pain + Board-Like Rigidity / Guarding:</strong> بطن خشبية متشنجة وألم مفاجئ عنيف <bdi dir="ltr" class="paren-unit">(<span class="en-term">Perforated Ulcer</span>)</bdi></div>
             </label>
             <label class="check-option">
               <input type="checkbox" class="mim-check" value="pancreatitis" />
-              <div><strong>Constant Boring Epigastric-to-Back Pain (Relieved Leaning Forward):</strong> ألم يخترق للظهر مع قيء (<span class="en-term">Acute Pancreatitis</span>)</div>
+              <div><strong>Constant Boring Epigastric-to-Back Pain (Relieved Leaning Forward):</strong> ألم يخترق للظهر مع قيء <bdi dir="ltr" class="paren-unit">(<span class="en-term">Acute Pancreatitis</span>)</bdi></div>
             </label>
             <label class="check-option">
               <input type="checkbox" class="mim-check" value="cholecystitis" />
-              <div><strong>RUQ / Epigastric Pain to Right Shoulder + Positive Murphy's Sign:</strong> توقف الشهيق عند جس المرارة (<span class="en-term">Acute Cholecystitis</span>)</div>
+              <div><strong>RUQ / Epigastric Pain to Right Shoulder + Positive Murphy's Sign:</strong> توقف الشهيق عند جس المرارة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Acute Cholecystitis</span>)</bdi></div>
             </label>
             <label class="check-option">
               <input type="checkbox" class="mim-check" value="aortic_mesenteric" />
@@ -3074,7 +3094,7 @@
       <div class="section-hero">
         <div>
           <h2>📋 الروشتات المصرية الكاملة وبروتوكولات الـ H. pylori والطوارئ (10 Complete Protocols)</h2>
-          <p>10 بروتوكولات جاهزة للنسخ والطباعة تغطي: ارتجاع المريء (<span class="en-term">LA Grades A–D</span>)، البروتوكول الرباعي بالبزموت والرباعي المتزامن والثلاثي وإنقاذ الليفوفلوكساسين لجرثومة المعدة، وقاية المسكنات، مريض الـ <span class="en-term">Plavix</span>، ونزيف القرحة الحاد بالاستقبال.</p>
+          <p>10 بروتوكولات جاهزة للنسخ والطباعة تغطي: ارتجاع المريء <bdi dir="ltr" class="paren-unit">(<span class="en-term">LA Grades A–D</span>)</bdi>، البروتوكول الرباعي بالبزموت والرباعي المتزامن والثلاثي وإنقاذ الليفوفلوكساسين لجرثومة المعدة، وقاية المسكنات، مريض الـ <span class="en-term">Plavix</span>، ونزيف القرحة الحاد بالاستقبال.</p>
         </div>
       </div>
 
@@ -3097,7 +3117,7 @@
       <div class="section-hero">
         <div>
           <h2>✨ لآلئ المشرف الإكلينيكي ومولد التوثيق القانوني الدفاعي (Defensive Charting Studio &amp; Top 10 Traps)</h2>
-          <p>توثيق نفي الأزمة القلبية (<span class="en-term">12-Lead ECG &amp; Troponin</span>) والبطن الجراحية وعلامات الإنذار قبل صرف روشتة الحموضة مع إغلاق <span class="en-term">Z-Line</span>، بجانب الفخاخ العشرة القاتلة في مصر.</p>
+          <p>توثيق نفي الأزمة القلبية <bdi dir="ltr" class="paren-unit">(<span class="en-term">12-Lead ECG &amp; Troponin</span>)</bdi> والبطن الجراحية وعلامات الإنذار قبل صرف روشتة الحموضة مع إغلاق <span class="en-term">Z-Line</span>، بجانب الفخاخ العشرة القاتلة في مصر.</p>
         </div>
       </div>
 
@@ -3180,17 +3200,17 @@
       <div class="section-hero">
         <div>
           <h2>🧭 الخوارزميات العلاجية التدريجية، لوحات المقارنة الإكلينيكية، والأطلس التفاعلي (Algorithms, Comparisons &amp; SVG Atlas)</h2>
-          <p>مسارات اتخاذ القرار الإكلينيكي (<span class="en-term">ASSESS / INVESTIGATE / START / ADD-ON / SWITCH / STOP / AVOID / MONITOR / REFER</span>) + 3 لوحات مقارنة + 3 مخططات SVG عالية التباين قابلة للتكبير.</p>
+          <p>مسارات اتخاذ القرار الإكلينيكي <bdi dir="ltr">(&#8288;<span class="en-term">ASSESS / INVESTIGATE / START / ADD-ON / SWITCH / STOP / AVOID / MONITOR / REFER</span>&#8288;)</bdi> + 3 لوحات مقارنة + 3 مخططات SVG عالية التباين قابلة للتكبير.</p>
         </div>
       </div>
 
       <!-- STEPWISE ALGORITHMS -->
       <div class="grid-2">
         <div class="algo-card">
-          <h3 style="color:var(--primary); font-size:1.03rem;">1. خوارزمية فرز وعلاج ارتجاع المريء وعسر الهضم (<span class="en-term">GERD &amp; Uninvestigated Dyspepsia Pathway</span>)</h3>
+          <h3 style="color:var(--primary); font-size:1.03rem;">1. خوارزمية فرز وعلاج ارتجاع المريء وعسر الهضم <bdi dir="ltr">(&#8288;<span class="en-term">GERD &amp; Uninvestigated Dyspepsia Pathway</span>&#8288;)</bdi></h3>
           <div class="algo-step-row">
             <span class="act-badge act-assess">ASSESS</span>
-            افحص العمر (<span class="math-pill">&gt; 55 Years?</span>) والـ 7 علامات إنذار (<span class="en-term">Dysphagia, Odynophagia, Weight Loss, IDA, Hematemesis/Melena, Persistent Vomiting</span>) + استبعد <span class="en-term">Inferior STEMI (12-Lead ECG + Troponin)</span> و<span class="en-term">Perforated Ulcer</span>.
+            افحص العمر (<span class="math-pill">&gt; 55 Years?</span>) والـ 7 علامات إنذار <bdi dir="ltr">(&#8288;<span class="en-term">Dysphagia, Odynophagia, Weight Loss, IDA, Hematemesis/Melena, Persistent Vomiting</span>&#8288;)</bdi> + استبعد <span class="en-term">Inferior STEMI (12-Lead ECG + Troponin)</span> و<span class="en-term">Perforated Ulcer</span>.
           </div>
           <div class="algo-step-row">
             <span class="act-badge act-refer">REFER (URGENT EGD)</span>
@@ -3208,7 +3228,7 @@
         </div>
 
         <div class="algo-card" style="border-right-color:var(--purple);">
-          <h3 style="color:var(--purple); font-size:1.03rem;">2. خوارزمية تشخيص واستئصال جرثومة المعدة في مصر (<span class="en-term">H. pylori 14-Day Eradication Pathway</span>)</h3>
+          <h3 style="color:var(--purple); font-size:1.03rem;">2. خوارزمية تشخيص واستئصال جرثومة المعدة في مصر <bdi dir="ltr">(&#8288;<span class="en-term">H. pylori 14-Day Eradication Pathway</span>&#8288;)</bdi></h3>
           <div class="algo-step-row">
             <span class="act-badge act-stop">STOP WASHOUT</span>
             قبل <span class="en-term">Monoclonal Stool Antigen</span> أو <span class="en-term">UBT</span>: أوقف المضادات والبزموت <strong>4 أسابيع</strong> والـ <span class="en-term">PPI</span> <strong>أسبوعين</strong> (التغطية بـ <span class="trade-pill">Antodine / Gaviscon</span> حتى 48 ساعة قبل التحليل).
@@ -3229,7 +3249,7 @@
         </div>
 
         <div class="algo-card" style="border-right-color:var(--danger);">
-          <h3 style="color:var(--danger); font-size:1.03rem;">3. خوارزمية وقاية المسكنات وتفاعلات القلب والضغط (<span class="en-term">NSAID, Plavix &amp; Cardiac Safety Loop</span>)</h3>
+          <h3 style="color:var(--danger); font-size:1.03rem;">3. خوارزمية وقاية المسكنات وتفاعلات القلب والضغط <bdi dir="ltr">(&#8288;<span class="en-term">NSAID, Plavix &amp; Cardiac Safety Loop</span>&#8288;)</bdi></h3>
           <div class="algo-step-row">
             <span class="act-badge act-stop">AVOID / STOP</span>
             في مريض <span class="trade-pill">Plavix (Clopidogrel)</span>: احظر <span class="generic-pill">Omeprazole</span> (<span class="trade-pill">Gastrostop/Omez</span>) و<span class="generic-pill">Esomeprazole</span> (<span class="trade-pill">Nexium</span>) فوراً (تثبيط <span class="en-term">CYP2C19</span> يجلط الدعامة!).
@@ -3246,18 +3266,18 @@
         </div>
 
         <div class="algo-card" style="border-right-color:var(--warning);">
-          <h3 style="color:var(--warning); font-size:1.03rem;">4. خوارزمية طوارئ النزيف العلوي وانثقاب القرحة (<span class="en-term">Acute UGIB &amp; Perforated PUD ER Algorithm</span>)</h3>
+          <h3 style="color:var(--warning); font-size:1.03rem;">4. خوارزمية طوارئ النزيف العلوي وانثقاب القرحة <bdi dir="ltr">(&#8288;<span class="en-term">Acute UGIB &amp; Perforated PUD ER Algorithm</span>&#8288;)</bdi></h3>
           <div class="algo-step-row">
             <span class="act-badge act-assess">ASSESS SHOCK</span>
-            نزيف علوي (<span class="en-term">Hematemesis / Coffee-Ground / Melena</span>): كانيولتان واسعتان (<span class="en-term">16G–18G</span>) + محاليل + فصيلة وتوافق دم (<span class="en-term">Target Hb 7–8 g/dL</span>).
+            نزيف علوي <bdi dir="ltr">(&#8288;<span class="en-term">Hematemesis / Coffee-Ground / Melena</span>&#8288;)</bdi>: كانيولتان واسعتان <bdi dir="ltr" class="paren-unit">(<span class="en-term">16G–18G</span>)</bdi> + محاليل + فصيلة وتوافق دم <bdi dir="ltr" class="paren-unit">(<span class="en-term">Target Hb 7–8 g/dL</span>)</bdi>.
           </div>
           <div class="algo-step-row">
             <span class="act-badge act-start">START IV PPI</span>
-            <span class="trade-pill">Controloc IV</span>: جرعة <strong>80 مجم وريدي دفعة أولى</strong> ثم <strong>8 مجم/ساعة</strong> بالتنقيط المستمر 72 ساعة لتثبيت الجلطة (<span class="en-term">pH &gt; 6</span>) + <span class="act-badge act-refer">URGENT EGD &lt; 12–24h</span>.
+            <span class="trade-pill">Controloc IV</span>: جرعة <strong>80 مجم وريدي دفعة أولى</strong> ثم <strong>8 مجم/ساعة</strong> بالتنقيط المستمر 72 ساعة لتثبيت الجلطة <bdi dir="ltr" class="paren-unit">(<span class="en-term">pH &gt; 6</span>)</bdi> + <span class="act-badge act-refer">URGENT EGD &lt; 12–24h</span>.
           </div>
           <div class="algo-step-row">
             <span class="act-badge act-investigate">PERFORATION CHECK</span>
-            بطن خشبية (<span class="en-term">Board-like rigidity</span>) + ألم خنجري ⟵ <span class="act-badge act-stop">NPO &amp; NO ENDOSCOPY</span> + <strong><span class="en-term">Erect Chest X-Ray</span></strong> (<span class="en-term">Air under diaphragm</span>) + استدعاء الجراحة فوراً.
+            بطن خشبية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Board-like rigidity</span>)</bdi> + ألم خنجري ⟵ <span class="act-badge act-stop">NPO &amp; NO ENDOSCOPY</span> + <strong><span class="en-term">Erect Chest X-Ray</span></strong> <bdi dir="ltr" class="paren-unit">(<span class="en-term">Air under diaphragm</span>)</bdi> + استدعاء الجراحة فوراً.
           </div>
         </div>
       </div>
@@ -3269,26 +3289,26 @@
           <thead>
             <tr>
               <th>المعيار الإكلينيكي</th>
-              <th>قرحة الاثني عشر (<span class="en-term">Duodenal Ulcer - DU</span>)</th>
-              <th>قرحة المعدة (<span class="en-term">Gastric Ulcer - GU</span>)</th>
-              <th>ارتجاع المريء (<span class="en-term">GERD</span>)</th>
-              <th>الجلطة القلبية السفلية (<span class="en-term">Inferior STEMI</span>)</th>
+              <th>قرحة الاثني عشر <bdi dir="ltr" class="paren-unit">(<span class="en-term">Duodenal Ulcer - DU</span>)</bdi></th>
+              <th>قرحة المعدة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Gastric Ulcer - GU</span>)</bdi></th>
+              <th>ارتجاع المريء <bdi dir="ltr" class="paren-unit">(<span class="en-term">GERD</span>)</bdi></th>
+              <th>الجلطة القلبية السفلية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Inferior STEMI</span>)</bdi></th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>علاقة الألم بالأكل</strong></td>
-              <td><strong>يتحسن بالأكل</strong> ويعود بعد 2–3 ساعات ويوقظ المريض فجراً (<span class="en-term">Nocturnal pain</span>).</td>
-              <td><strong>يزداد فور تناول الطعام</strong> (يؤدي لـ <span class="en-term">Sitophobia</span> ونقص وزن).</td>
-              <td>حرقان خلف القص يزداد بالوجبات الدسمة والاستلقاء والانحناء للأمام.</td>
-              <td>ألم ضاغط/حارق غير مرتبط بالوضعية، قد يصاحبه تجشؤ وغثيان.</td>
+              <td data-label="المعيار الإكلينيكي"><strong>علاقة الألم بالأكل</strong></td>
+              <td data-label="قرحة الاثني عشر ( Duodenal Ulcer - DU )"><strong>يتحسن بالأكل</strong> ويعود بعد 2–3 ساعات ويوقظ المريض فجراً <bdi dir="ltr" class="paren-unit">(<span class="en-term">Nocturnal pain</span>)</bdi>.</td>
+              <td data-label="قرحة المعدة ( Gastric Ulcer - GU )"><strong>يزداد فور تناول الطعام</strong> (يؤدي لـ <span class="en-term">Sitophobia</span> ونقص وزن).</td>
+              <td data-label="ارتجاع المريء ( GERD )">حرقان خلف القص يزداد بالوجبات الدسمة والاستلقاء والانحناء للأمام.</td>
+              <td data-label="الجلطة القلبية السفلية ( Inferior STEMI )">ألم ضاغط/حارق غير مرتبط بالوضعية، قد يصاحبه تجشؤ وغثيان.</td>
             </tr>
             <tr>
-              <td><strong>العلامات الفارقة والخطر</strong></td>
-              <td>الوزن يزداد غالباً؛ مرتبطة بقوة بـ <span class="en-term">H. pylori</span> والـ <span class="en-term">NSAIDs</span>.</td>
-              <td>يجب أخذ خزعات من حواف القرحة لاستبعاد <span class="en-term">Gastric Adenocarcinoma</span>.</td>
-              <td><span class="en-term">Water brash</span>، كحة ليلية، بحة صوت، خطر <span class="en-term">Barrett's</span>.</td>
-              <td>عرق بارد (<span class="en-term">Diaphoresis</span>)، بطء نبض/هبوط ضغط، ارتفاع <span class="en-term">ST in II, III, aVF</span>.</td>
+              <td data-label="المعيار الإكلينيكي"><strong>العلامات الفارقة والخطر</strong></td>
+              <td data-label="قرحة الاثني عشر ( Duodenal Ulcer - DU )">الوزن يزداد غالباً؛ مرتبطة بقوة بـ <span class="en-term">H. pylori</span> والـ <span class="en-term">NSAIDs</span>.</td>
+              <td data-label="قرحة المعدة ( Gastric Ulcer - GU )">يجب أخذ خزعات من حواف القرحة لاستبعاد <span class="en-term">Gastric Adenocarcinoma</span>.</td>
+              <td data-label="ارتجاع المريء ( GERD )"><span class="en-term">Water brash</span>، كحة ليلية، بحة صوت، خطر <span class="en-term">Barrett's</span>.</td>
+              <td data-label="الجلطة القلبية السفلية ( Inferior STEMI )">عرق بارد <bdi dir="ltr" class="paren-unit">(<span class="en-term">Diaphoresis</span>)</bdi>، بطء نبض/هبوط ضغط، ارتفاع <span class="en-term">ST in II, III, aVF</span>.</td>
             </tr>
           </tbody>
         </table>
@@ -3298,7 +3318,7 @@
         <table class="clinical-table">
           <thead>
             <tr>
-              <th>العقار (<span class="en-term">Acid Suppressor</span>)</th>
+              <th>العقار <bdi dir="ltr" class="paren-unit">(<span class="en-term">Acid Suppressor</span>)</bdi></th>
               <th>التوقيت الحركي الإلزامي</th>
               <th>التداخل مع <span class="en-term">Clopidogrel (Plavix)</span> عبر <span class="en-term">CYP2C19</span></th>
               <th>الاستخدام الميداني الأمثل في مصر</th>
@@ -3306,34 +3326,34 @@
           </thead>
           <tbody>
             <tr>
-              <td><span class="trade-pill">Controloc / Pantoloc</span> (<span class="generic-pill">Pantoprazole</span>)</td>
-              <td>قبل الإفطار بـ 30–60 دقيقة.</td>
-              <td><strong style="color:var(--success);">✅ آمن تماماً (Minimal CYP2C19)</strong></td>
-              <td>الخيار الأول لمرضى القلب والدعامات + نزيف القرحة بالوريد (<span class="en-term">80mg + 8mg/h</span>).</td>
+              <td data-label="العقار ( Acid Suppressor )"><span class="trade-pill">Controloc / Pantoloc</span> (<span class="generic-pill">Pantoprazole</span>)</td>
+              <td data-label="التوقيت الحركي الإلزامي">قبل الإفطار بـ 30–60 دقيقة.</td>
+              <td data-label="التداخل مع Clopidogrel (Plavix) عبر CYP2C19"><strong style="color:var(--success);">✅ آمن تماماً (Minimal CYP2C19)</strong></td>
+              <td data-label="الاستخدام الميداني الأمثل في مصر">الخيار الأول لمرضى القلب والدعامات + نزيف القرحة بالوريد <bdi dir="ltr" class="paren-unit">(<span class="en-term">80mg + 8mg/h</span>)</bdi>.</td>
             </tr>
             <tr>
-              <td><span class="trade-pill">Pariet</span> (<span class="generic-pill">Rabeprazole</span>)</td>
-              <td>قبل الإفطار بـ 30 دقيقة.</td>
-              <td><strong style="color:var(--success);">✅ آمن (Non-enzymatic pathway)</strong></td>
-              <td>سريع المفعول وبديل ممتاز مع مرضى القلب.</td>
+              <td data-label="العقار ( Acid Suppressor )"><span class="trade-pill">Pariet</span> (<span class="generic-pill">Rabeprazole</span>)</td>
+              <td data-label="التوقيت الحركي الإلزامي">قبل الإفطار بـ 30 دقيقة.</td>
+              <td data-label="التداخل مع Clopidogrel (Plavix) عبر CYP2C19"><strong style="color:var(--success);">✅ آمن (Non-enzymatic pathway)</strong></td>
+              <td data-label="الاستخدام الميداني الأمثل في مصر">سريع المفعول وبديل ممتاز مع مرضى القلب.</td>
             </tr>
             <tr>
-              <td><span class="trade-pill">Nexium / Ezogast</span> (<span class="generic-pill">Esomeprazole</span>)</td>
-              <td>قبل الإفطار بـ 30–60 دقيقة.</td>
-              <td><strong style="color:var(--danger);">⛔ محظور (Potent CYP2C19 Inhibitor)</strong></td>
-              <td>قوي جداً في <span class="en-term">LA Grade C/D</span> و<span class="en-term">H. pylori</span> لغير مرضى البلافيكس.</td>
+              <td data-label="العقار ( Acid Suppressor )"><span class="trade-pill">Nexium / Ezogast</span> (<span class="generic-pill">Esomeprazole</span>)</td>
+              <td data-label="التوقيت الحركي الإلزامي">قبل الإفطار بـ 30–60 دقيقة.</td>
+              <td data-label="التداخل مع Clopidogrel (Plavix) عبر CYP2C19"><strong style="color:var(--danger);">⛔ محظور (Potent CYP2C19 Inhibitor)</strong></td>
+              <td data-label="الاستخدام الميداني الأمثل في مصر">قوي جداً في <span class="en-term">LA Grade C/D</span> و<span class="en-term">H. pylori</span> لغير مرضى البلافيكس.</td>
             </tr>
             <tr>
-              <td><span class="trade-pill">Gastrostop / Omez</span> (<span class="generic-pill">Omeprazole</span>)</td>
-              <td>قبل الإفطار بـ 30–60 دقيقة.</td>
-              <td><strong style="color:var(--danger);">⛔ محظور بشدة (Strongest CYP2C19)</strong></td>
-              <td>يُتجنب مع <span class="trade-pill">Plavix</span> وتُمنع أكياس <span class="en-term">NaHCO3</span> في الضغط والفشل القلبي.</td>
+              <td data-label="العقار ( Acid Suppressor )"><span class="trade-pill">Gastrostop / Omez</span> (<span class="generic-pill">Omeprazole</span>)</td>
+              <td data-label="التوقيت الحركي الإلزامي">قبل الإفطار بـ 30–60 دقيقة.</td>
+              <td data-label="التداخل مع Clopidogrel (Plavix) عبر CYP2C19"><strong style="color:var(--danger);">⛔ محظور بشدة (Strongest CYP2C19)</strong></td>
+              <td data-label="الاستخدام الميداني الأمثل في مصر">يُتجنب مع <span class="trade-pill">Plavix</span> وتُمنع أكياس <span class="en-term">NaHCO3</span> في الضغط والفشل القلبي.</td>
             </tr>
             <tr>
-              <td><span class="trade-pill">Antodine</span> (<span class="generic-pill">Famotidine</span>)</td>
-              <td>قبل النوم أو عند اللزوم.</td>
-              <td><strong style="color:var(--success);">✅ آمن</strong> (لكن يحدث له <span class="en-term">Tachyphylaxis</span>).</td>
-              <td>جسر علاجي أثناء فترة <span class="en-term">PPI Washout</span> قبل تحليل الجرثومة + عند سحب الـ <span class="en-term">PPI</span>.</td>
+              <td data-label="العقار ( Acid Suppressor )"><span class="trade-pill">Antodine</span> (<span class="generic-pill">Famotidine</span>)</td>
+              <td data-label="التوقيت الحركي الإلزامي">قبل النوم أو عند اللزوم.</td>
+              <td data-label="التداخل مع Clopidogrel (Plavix) عبر CYP2C19"><strong style="color:var(--success);">✅ آمن</strong> (لكن يحدث له <span class="en-term">Tachyphylaxis</span>).</td>
+              <td data-label="الاستخدام الميداني الأمثل في مصر">جسر علاجي أثناء فترة <span class="en-term">PPI Washout</span> قبل تحليل الجرثومة + عند سحب الـ <span class="en-term">PPI</span>.</td>
             </tr>
           </tbody>
         </table>
@@ -3432,7 +3452,7 @@
       <div class="section-hero">
         <div>
           <h2>🎯 بنك أسئلة الـ SBA والتقييم الإكلينيكي المتقدم (28 High-Yield English-Stem SBA Questions)</h2>
-          <p>أسئلة اختيار من متعدد بمستويات صعوبة ثلاثة (<span class="en-term">Level 1 Essential, Level 2 Clinical Application, Level 3 Advanced Reasoning</span>)، نمط التعلم الفوري (<span class="en-term">Learning Mode</span>) ضد نمط الامتحان (<span class="en-term">Exam Mode</span>)، مراجعة الأخطاء، وتحليلات الأداء.</p>
+          <p>أسئلة اختيار من متعدد بمستويات صعوبة ثلاثة <bdi dir="ltr">(&#8288;<span class="en-term">Level 1 Essential, Level 2 Clinical Application, Level 3 Advanced Reasoning</span>&#8288;)</bdi>، نمط التعلم الفوري <bdi dir="ltr" class="paren-unit">(<span class="en-term">Learning Mode</span>)</bdi> ضد نمط الامتحان <bdi dir="ltr" class="paren-unit">(<span class="en-term">Exam Mode</span>)</bdi>، مراجعة الأخطاء، وتحليلات الأداء.</p>
         </div>
       </div>
 
@@ -3565,7 +3585,7 @@
       <div class="section-hero">
         <div>
           <h2>🧠 COMPREHENSIVE GP FLASHCARDS — ACTIVE RECALL &amp; CLINICAL REVISION (50 Source-Bound Cards)</h2>
-          <p>بطاقات استرجاع نشط تغطي 100% من محتوى <span class="en-term">Section 13: GERD, Gastritis &amp; H. pylori</span> بدقة، مع نظام المراجعة المتباعدة (<span class="en-term">New / Known / Needs Review</span>) وحفظ التقدم محلياً.</p>
+          <p>بطاقات استرجاع نشط تغطي 100% من محتوى <span class="en-term">Section 13: GERD, Gastritis &amp; H. pylori</span> بدقة، مع نظام المراجعة المتباعدة <bdi dir="ltr" class="paren-unit">(<span class="en-term">New / Known / Needs Review</span>)</bdi> وحفظ التقدم محلياً.</p>
         </div>
       </div>
 
@@ -5090,19 +5110,19 @@
 
           <div class="med-axis-grid">
             <div class="med-axis-box">
-              <div class="med-axis-label">1. التصنيف الدوائي (<span class="en-term">Drug Class</span>)</div>
+              <div class="med-axis-label">1. التصنيف الدوائي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Drug Class</span>)</bdi></div>
               <div>${med.drugClass}</div>
             </div>
             <div class="med-axis-box axis-purple">
-              <div class="med-axis-label">2. آلية العمل (<span class="en-term">Mechanism of Action — MOA</span>)</div>
+              <div class="med-axis-label">2. آلية العمل <bdi dir="ltr" class="paren-unit">(<span class="en-term">Mechanism of Action — MOA</span>)</bdi></div>
               <div>${med.moa}</div>
             </div>
             <div class="med-axis-box axis-teal">
-              <div class="med-axis-label">3. دواعي الاستعمال السريرية (<span class="en-term">Clinical Indications</span>)</div>
+              <div class="med-axis-label">3. دواعي الاستعمال السريرية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Clinical Indications</span>)</bdi></div>
               <div>${med.indications}</div>
             </div>
             <div class="med-axis-box">
-              <div class="med-axis-label">4. الحركية الدوائية (<span class="en-term">Pharmacokinetics — PK</span>)</div>
+              <div class="med-axis-label">4. الحركية الدوائية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Pharmacokinetics — PK</span>)</bdi></div>
               <div>${med.pk}</div>
             </div>
           </div>
@@ -5117,25 +5137,25 @@
 
           <div class="med-axis-grid">
             <div class="med-axis-box axis-warn">
-              <div class="med-axis-label">6. الأعراض الجانبية (<span class="en-term">Adverse Effects</span>)</div>
+              <div class="med-axis-label">6. الأعراض الجانبية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Adverse Effects</span>)</bdi></div>
               <div>${med.adverseEffects}</div>
             </div>
             <div class="med-axis-box axis-danger">
-              <div class="med-axis-label">7. الموانع والاحتياطات (<span class="en-term">Contraindications &amp; Precautions</span>)</div>
+              <div class="med-axis-label">7. الموانع والاحتياطات <bdi dir="ltr">(&#8288;<span class="en-term">Contraindications &amp; Precautions</span>&#8288;)</bdi></div>
               <div>${med.contraindications}</div>
             </div>
             <div class="med-axis-box axis-warn">
-              <div class="med-axis-label">8. التداخلات الدوائية (<span class="en-term">Drug Interactions</span>)</div>
+              <div class="med-axis-label">8. التداخلات الدوائية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Drug Interactions</span>)</bdi></div>
               <div>${med.interactions}</div>
             </div>
             <div class="med-axis-box axis-success">
-              <div class="med-axis-label">9. المتابعة والمراقبة (<span class="en-term">Clinical Monitoring</span>)</div>
+              <div class="med-axis-label">9. المتابعة والمراقبة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Clinical Monitoring</span>)</bdi></div>
               <div>${med.monitoring}</div>
             </div>
           </div>
 
           <div class="med-pearl-banner">
-            <strong style="color:var(--purple);">💎 10. لؤلؤة الطبيب العام (<span class="en-term">GP Clinical Pearl</span>):</strong> ${med.gpPearl}
+            <strong style="color:var(--purple);">💎 10. لؤلؤة الطبيب العام <bdi dir="ltr" class="paren-unit">(<span class="en-term">GP Clinical Pearl</span>)</bdi>:</strong> ${med.gpPearl}
           </div>
 
           <div class="med-card-footer">
@@ -5271,10 +5291,10 @@
       if (hasBleeding) {
         out.style.borderColor = "var(--danger)";
         out.innerHTML = `
-          <div style="font-weight:800; font-size:1rem; color:var(--danger);">🚨 إنذار طوارئ قصوى: نزيف هضمي علوي أو أنيميا نقص حديد (<span class="en-term">Urgent Endoscopy &amp; Resuscitation</span>)</div>
+          <div style="font-weight:800; font-size:1rem; color:var(--danger);">🚨 إنذار طوارئ قصوى: نزيف هضمي علوي أو أنيميا نقص حديد <bdi dir="ltr">(&#8288;<span class="en-term">Urgent Endoscopy &amp; Resuscitation</span>&#8288;)</bdi></div>
           <p style="font-size:0.85rem; margin-top:0.25rem;">
             • <strong>في حال وجود <span class="en-term">Hematemesis / Melena</span>:</strong> انقل المريض فوراً لغرفة الإنعاش، ركب 2 كانيولا واسعة، اسحب فصيلة وتوافق. وابدأ <span class="trade-pill">Controloc IV</span> بجرعة <strong>80 مجم وريدي دفعة أولى ثم 8 مجم/ساعة</strong> مع منظار علوي طارئ للكي/الربط.<br>
-            • <strong>في حال أنيميا نقص الحديد غير المفسرة (<span class="en-term">IDA</span>):</strong> إحالة عاجلة لمنظار علوي وسفلي (<span class="en-term">Bidirectional Endoscopy</span>) لاستبعاد أورام وقرح المعدة والقولون! </p>
+            • <strong>في حال أنيميا نقص الحديد غير المفسرة <bdi dir="ltr" class="paren-unit">(<span class="en-term">IDA</span>)</bdi>:</strong> إحالة عاجلة لمنظار علوي وسفلي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Bidirectional Endoscopy</span>)</bdi> لاستبعاد أورام وقرح المعدة والقولون! </p>
         `;
         return;
       }
@@ -5283,13 +5303,13 @@
         out.style.borderColor = "var(--danger)";
         const reasons = [];
         if (isOver55) reasons.push(`السن تجاوز 55 عاماً (${age} سنة — خط أحمر مستقل لاحتمال <span class="en-term">Gastric Adenocarcinoma</span>)`);
-        if (checked.includes("dysphagia_odyno")) reasons.push('وجود عسر بلع متصاعد أو بلع مؤلم (<span class="en-term">Dysphagia / Odynophagia</span>)');
-        if (checked.includes("wtloss_vomiting")) reasons.push('فقدان وزن غير مبرر أو شبع مبكر أو قيء مستمر (<span class="en-term">GOO / Malignancy</span>)');
+        if (checked.includes("dysphagia_odyno")) reasons.push('وجود عسر بلع متصاعد أو بلع مؤلم <bdi dir="ltr" class="paren-unit">(<span class="en-term">Dysphagia / Odynophagia</span>)</bdi>');
+        if (checked.includes("wtloss_vomiting")) reasons.push('فقدان وزن غير مبرر أو شبع مبكر أو قيء مستمر <bdi dir="ltr" class="paren-unit">(<span class="en-term">GOO / Malignancy</span>)</bdi>');
         if (checked.includes("family_cancer")) reasons.push("تاريخ عائلي لسرطان الجهاز الهضمي العلوي أو كتلة محسوسة");
         if (onset === "refractory_ppi") reasons.push('فشل الاستجابة لكورس <span class="en-term">PPI</span> كامل لمدة 8 أسابيع');
 
         out.innerHTML = `
-          <div style="font-weight:800; font-size:0.99rem; color:var(--danger);">🔴 يُحظر العلاج التجريبي العشوائي! القرار الإلزامي: منظار جهاز هضمي علوي عاجل (<span class="en-term">Urgent Diagnostic EGD + Biopsies</span>)</div>
+          <div style="font-weight:800; font-size:0.99rem; color:var(--danger);">🔴 يُحظر العلاج التجريبي العشوائي! القرار الإلزامي: منظار جهاز هضمي علوي عاجل <bdi dir="ltr">(&#8288;<span class="en-term">Urgent Diagnostic EGD + Biopsies</span>&#8288;)</bdi></div>
           <p style="font-size:0.85rem; margin-top:0.25rem;">
             • <strong>الأسباب الحاكمة:</strong> ${reasons.join(" + ")}.<br>
             • <strong>تحذير المشرف:</strong> إعطاء <span class="trade-pill">Nexium / Controloc</span> تجريبياً هنا سيقوم بـ «تغطية وطمس أعراض الورم» ظاهرياً بينما ينتشر السرطان بصمت!
@@ -5300,8 +5320,8 @@
         out.innerHTML = `
           <div style="font-weight:800; font-size:0.98rem; color:var(--success);">🟢 منخفض الخطورة (العمر ${age} سنة ≤ 55، وصفر علامات إنذار) — مسموح بـ Empiric PPI Trial أو Test-and-Treat</div>
           <p style="font-size:0.85rem; margin-top:0.25rem;">
-            • <strong>في أعراض الارتجاع (<span class="en-term">Typical GERD</span>):</strong> ابدأ <span class="en-term">Empiric PPI Trial</span> بـ <span class="trade-pill">Controloc 40mg</span> أو <span class="trade-pill">Nexium 40mg</span> يومياً <strong>قبل الإفطار بـ 30–60 دقيقة على معدة فارغة</strong> لمدة 4–8 أسابيع + <span class="trade-pill">Gaviscon Advance</span> بعد الأكل.<br>
-            • <strong>في عسر الهضم غير المفسر (<span class="en-term">Uninvestigated Dyspepsia &lt;55 yrs</span>):</strong> اطلب فحص <span class="en-term">H. pylori Stool Antigen</span> (بشرط احترام فترة الـ <span class="en-term">Washout</span>) وطبق استراتيجية <span class="en-term">Test-and-Treat</span>. </p>
+            • <strong>في أعراض الارتجاع <bdi dir="ltr" class="paren-unit">(<span class="en-term">Typical GERD</span>)</bdi>:</strong> ابدأ <span class="en-term">Empiric PPI Trial</span> بـ <span class="trade-pill">Controloc 40mg</span> أو <span class="trade-pill">Nexium 40mg</span> يومياً <strong>قبل الإفطار بـ 30–60 دقيقة على معدة فارغة</strong> لمدة 4–8 أسابيع + <span class="trade-pill">Gaviscon Advance</span> بعد الأكل.<br>
+            • <strong>في عسر الهضم غير المفسر <bdi dir="ltr">(&#8288;<span class="en-term">Uninvestigated Dyspepsia &lt;55 yrs</span>&#8288;)</bdi>:</strong> اطلب فحص <span class="en-term">H. pylori Stool Antigen</span> (بشرط احترام فترة الـ <span class="en-term">Washout</span>) وطبق استراتيجية <span class="en-term">Test-and-Treat</span>. </p>
         `;
       }
     }
@@ -5315,19 +5335,19 @@
 
       const alerts = [];
       if (checked.includes("inferior_mi")) {
-        alerts.push('<li><strong>🫀 الجلطة القلبية السفلية الحادة (<span class="en-term">Acute Inferior STEMI / ACS</span>):</strong> نفّذ <strong><span class="en-term">12-Lead ECG (II, III, aVF + V3R/V4R)</span></strong> واسحب <strong><span class="en-term">Cardiac Troponin</span></strong> فوراً! إياك وتخريج المريض بحجة أنه ارتاح بعد حقنة التقلصات أو الحموضة.</li>');
+        alerts.push('<li><strong>🫀 الجلطة القلبية السفلية الحادة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Acute Inferior STEMI / ACS</span>)</bdi>:</strong> نفّذ <strong><span class="en-term">12-Lead ECG (II, III, aVF + V3R/V4R)</span></strong> واسحب <strong><span class="en-term">Cardiac Troponin</span></strong> فوراً! إياك وتخريج المريض بحجة أنه ارتاح بعد حقنة التقلصات أو الحموضة.</li>');
       }
       if (checked.includes("perforated_pud")) {
-        alerts.push('<li><strong>🔪 انثقاب القرحة الهضمية الجراحي (<span class="en-term">Perforated Peptic Ulcer</span>):</strong> البطن الخشبية المتحجرة (<span class="en-term">Board-like rigidity</span>) تعني التهاب بريتوني حاد! <strong>ممنوع المنظار وممنوع الفموي (<span class="en-term">NPO</span>)</strong>؛ اطلب فوراً <strong><span class="en-term">Erect Chest X-Ray</span></strong> لرصد الهواء الحر تحت الحجاب الحاجز (<span class="en-term">Pneumoperitoneum</span>) واستدعِ الجراحة.</li>');
+        alerts.push('<li><strong>🔪 انثقاب القرحة الهضمية الجراحي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Perforated Peptic Ulcer</span>)</bdi>:</strong> البطن الخشبية المتحجرة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Board-like rigidity</span>)</bdi> تعني التهاب بريتوني حاد! <strong>ممنوع المنظار وممنوع الفموي <bdi dir="ltr" class="paren-unit">(<span class="en-term">NPO</span>)</bdi></strong>؛ اطلب فوراً <strong><span class="en-term">Erect Chest X-Ray</span></strong> لرصد الهواء الحر تحت الحجاب الحاجز <bdi dir="ltr" class="paren-unit">(<span class="en-term">Pneumoperitoneum</span>)</bdi> واستدعِ الجراحة.</li>');
       }
       if (checked.includes("pancreatitis")) {
-        alerts.push('<li><strong>🔥 التهاب البنكرياس الحاد (<span class="en-term">Acute Pancreatitis</span>):</strong> الألم الناري المستمر المخترق للظهر يستوجب سحب <strong><span class="en-term">Serum Lipase (&gt;3× ULN)</span></strong> فوراً مع صيام تام وإرواء وريدي بـ <span class="generic-pill">Ringer\'s Lactate</span>.</li>');
+        alerts.push('<li><strong>🔥 التهاب البنكرياس الحاد <bdi dir="ltr" class="paren-unit">(<span class="en-term">Acute Pancreatitis</span>)</bdi>:</strong> الألم الناري المستمر المخترق للظهر يستوجب سحب <strong><span class="en-term">Serum Lipase (&gt;3× ULN)</span></strong> فوراً مع صيام تام وإرواء وريدي بـ <span class="generic-pill">Ringer\'s Lactate</span>.</li>');
       }
       if (checked.includes("cholecystitis")) {
-        alerts.push('<li><strong>🟢 التهاب المرارة الحاد (<span class="en-term">Acute Cholecystitis / Biliary Colic</span>):</strong> إيجابية <span class="en-term">Murphy\'s Sign</span> تستوجب سونار بطن عاجل (<span class="en-term">Abdominal Ultrasound</span>) وصورة دم وإنزيمات كبد.</li>');
+        alerts.push('<li><strong>🟢 التهاب المرارة الحاد <bdi dir="ltr">(&#8288;<span class="en-term">Acute Cholecystitis / Biliary Colic</span>&#8288;)</bdi>:</strong> إيجابية <span class="en-term">Murphy\'s Sign</span> تستوجب سونار بطن عاجل <bdi dir="ltr" class="paren-unit">(<span class="en-term">Abdominal Ultrasound</span>)</bdi> وصورة دم وإنزيمات كبد.</li>');
       }
       if (checked.includes("aortic_mesenteric")) {
-        alerts.push('<li><strong>🩸 انسلاخ الأورطي أو إقفار المساريقا (<span class="en-term">Aortic Dissection / Acute Mesenteric Ischemia</span>):</strong> قس الضغط في الذراعين واطلب <strong><span class="en-term">CT Angiography</span></strong> وغازات دم ولاكتات فوراً.</li>');
+        alerts.push('<li><strong>🩸 انسلاخ الأورطي أو إقفار المساريقا <bdi dir="ltr">(&#8288;<span class="en-term">Aortic Dissection / Acute Mesenteric Ischemia</span>&#8288;)</bdi>:</strong> قس الضغط في الذراعين واطلب <strong><span class="en-term">CT Angiography</span></strong> وغازات دم ولاكتات فوراً.</li>');
       }
 
       if (alerts.length > 0) {
@@ -5342,17 +5362,17 @@
       if (carnett === "pos_wall") {
         out.style.borderColor = "var(--warning)";
         out.innerHTML = `
-          <div style="font-weight:800; font-size:0.98rem; color:var(--warning);">✋ إيجابية مناورة كارنيت (<span class="en-term">Positive Carnett's Sign</span>) — الألم جداري عضلي سطحي وليس من المعدة!</div>
+          <div style="font-weight:800; font-size:0.98rem; color:var(--warning);">✋ إيجابية مناورة كارنيت <bdi dir="ltr" class="paren-unit">(<span class="en-term">Positive Carnett's Sign</span>)</bdi> — الألم جداري عضلي سطحي وليس من المعدة!</div>
           <p style="font-size:0.85rem; margin-top:0.25rem;">
-            • زيادة الألم أو ثباته عند انقباض عضلات البطن الأمامية يثبت أن المشكلة في جدار البطن (<span class="en-term">Myofascial Abdominal Wall Pain, Trigger Point, or Rectus Sheath Hematoma</span>).<br>
+            • زيادة الألم أو ثباته عند انقباض عضلات البطن الأمامية يثبت أن المشكلة في جدار البطن <bdi dir="ltr">(&#8288;<span class="en-term">Myofascial Abdominal Wall Pain, Trigger Point, or Rectus Sheath Hematoma</span>&#8288;)</bdi>.<br>
             • 💡 <strong>تذكير المشرف:</strong> إذا كان الألم مصحوباً بتقلصات عضلية عامة ونهجان. افحص <strong><span class="en-term">Serum Potassium (K+) &amp; ECG</span></strong> لاستبعاد <span class="en-term">Severe Hypokalemic Muscle Cramps</span>! </p>
         `;
       } else {
         out.style.borderColor = "var(--success)";
         out.innerHTML = `
-          <div style="font-weight:800; font-size:0.98rem; color:var(--success);">🟢 سلبية مناورة كارنيت (<span class="en-term">Negative Carnett's Sign</span>) مع غياب المحاكيات الحرجة — ألم حشوي معدي (<span class="en-term">Visceral Epigastric Pain</span>)</div>
+          <div style="font-weight:800; font-size:0.98rem; color:var(--success);">🟢 سلبية مناورة كارنيت <bdi dir="ltr" class="paren-unit">(<span class="en-term">Negative Carnett's Sign</span>)</bdi> مع غياب المحاكيات الحرجة — ألم حشوي معدي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Visceral Epigastric Pain</span>)</bdi></div>
           <p style="font-size:0.85rem; margin-top:0.25rem;">
-            • تراجع الألم عند شد عضلات البطن يؤكد أن المصدر حشوي عميق داخل المعدة أو الاثني عشر (<span class="en-term">Gastritis / Peptic Ulcer Disease</span>). استكمل التقييم بفحص علامات الإنذار وتحليل جرثومة المعدة.
+            • تراجع الألم عند شد عضلات البطن يؤكد أن المصدر حشوي عميق داخل المعدة أو الاثني عشر <bdi dir="ltr">(&#8288;<span class="en-term">Gastritis / Peptic Ulcer Disease</span>&#8288;)</bdi>. استكمل التقييم بفحص علامات الإنذار وتحليل جرثومة المعدة.
           </p>
         `;
       }
@@ -5389,7 +5409,7 @@
       const regimens = {
         egypt_first_bismuth: {
           title: "🦠 البروتوكول المختار: الرباعي القائم على البزموت لمدة 14 يوماً كاملة (1st-Line Bismuth Quadruple)",
-          body: '• <span class="trade-pill">Controloc 40mg / Nexium 40mg</span>: قرص كل 12 ساعة (قبل الإفطار والعشاء بـ 45 د).<br>• <span class="trade-pill">Pecto / Bismuth Subsalicylate 524mg</span>: 4 مرات يومياً (مع الأكل وقبل النوم).<br>• <span class="trade-pill">Flagyl / Amrizole 500mg</span>: قرص 3 إلى 4 مرات يومياً بعد الأكل.<br>• <span class="trade-pill">Tetracid 500mg</span>: كبسولة كل 6 ساعات بعد الأكل.<br>⚠️ <strong>تنبيه إلزامي للمريض:</strong> البزموت يحول لون البراز واللسان للأسود الكيميائي (<span class="en-term">Bismuth Sulfide</span>) وليس نزيفاً!'
+          body: '• <span class="trade-pill">Controloc 40mg / Nexium 40mg</span>: قرص كل 12 ساعة (قبل الإفطار والعشاء بـ 45 د).<br>• <span class="trade-pill">Pecto / Bismuth Subsalicylate 524mg</span>: 4 مرات يومياً (مع الأكل وقبل النوم).<br>• <span class="trade-pill">Flagyl / Amrizole 500mg</span>: قرص 3 إلى 4 مرات يومياً بعد الأكل.<br>• <span class="trade-pill">Tetracid 500mg</span>: كبسولة كل 6 ساعات بعد الأكل.<br>⚠️ <strong>تنبيه إلزامي للمريض:</strong> البزموت يحول لون البراز واللسان للأسود الكيميائي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Bismuth Sulfide</span>)</bdi> وليس نزيفاً!'
         },
         egypt_concomitant: {
           title: "💊 البروتوكول المختار: الرباعي المتزامن بدون بزموت لمدة 14 يوماً (Non-Bismuth Concomitant Quadruple)",
@@ -5433,7 +5453,7 @@
         la_c_d: {
           border: "var(--danger)",
           title: "🚨 التهاب مريء تقرحي شديد ومندمج (LA Grade C or D — Confluent Mucosal Breaks):",
-          body: '• <strong>العلاج المكثف:</strong> جرعة مضاعفة (<span class="en-term">Double-Dose PPI</span>: <span class="trade-pill">Nexium 40mg</span> أو <span class="trade-pill">Controloc 40mg</span> كل 12 ساعة قبل الإفطار والعشاء) لمدة <strong>8 أسابيع كاملة</strong>.<br>• <strong>الإجراء القانوني الإلزامي:</strong> 🚨 <strong>إعادة المنظار العلوي إجبارياً بعد 8 أسابيع (<span class="en-term">Mandatory Repeat EGD at Week 8</span>)</strong> للتأكد من التئام القرح واستبعاد وجود تضيق (<span class="en-term">Stricture</span>) أو <strong>مريء باريت (<span class="en-term">Barrett\'s Esophagus</span>)</strong> كان مخفياً تحت الالتهاب الشديد!'
+          body: '• <strong>العلاج المكثف:</strong> جرعة مضاعفة <bdi dir="ltr">(&#8288;<span class="en-term">Double-Dose PPI</span>: <span class="trade-pill">Nexium 40mg</span> أو <span class="trade-pill">Controloc 40mg</span> كل 12 ساعة قبل الإفطار والعشاء) لمدة <strong>8 أسابيع كاملة</strong>.<br>• <strong>الإجراء القانوني الإلزامي:</strong> 🚨 <strong>إعادة المنظار العلوي إجبارياً بعد 8 أسابيع (<span class="en-term">Mandatory Repeat EGD at Week 8</span>&#8288;)</bdi></strong> للتأكد من التئام القرح واستبعاد وجود تضيق <bdi dir="ltr" class="paren-unit">(<span class="en-term">Stricture</span>)</bdi> أو <strong>مريء باريت <bdi dir="ltr" class="paren-unit">(<span class="en-term">Barrett\'s Esophagus</span>)</bdi></strong> كان مخفياً تحت الالتهاب الشديد!'
         },
         barrett_no_dys: {
           border: "var(--primary)",
@@ -5443,12 +5463,12 @@
         barrett_lgd: {
           border: "var(--warning)",
           title: "⚠️ مريء باريت مع خلل تنسجي منخفض الدرجة (Barrett's Esophagus with Low-Grade Dysplasia - LGD):",
-          body: '• <strong>الإجراء:</strong> تأكيد القراءة بواسطة استشاري باثولوجيا هضمية خبير، مع تكثيف الـ <span class="en-term">PPI</span>.<br>• <strong>الخيار العلاجي/الرقابي:</strong> إما الكي المنظاري بالتردد الحراري (<span class="en-term">Endoscopic Radiofrequency Ablation - RFA</span>) لاستئصال النسيج المحول، أو منظار رقابي صارم <strong>كل 6 إلى 12 شهراً</strong> (<span class="en-term">4-quadrant biopsies every 1 cm</span>).'
+          body: '• <strong>الإجراء:</strong> تأكيد القراءة بواسطة استشاري باثولوجيا هضمية خبير، مع تكثيف الـ <span class="en-term">PPI</span>.<br>• <strong>الخيار العلاجي/الرقابي:</strong> إما الكي المنظاري بالتردد الحراري <bdi dir="ltr">(&#8288;<span class="en-term">Endoscopic Radiofrequency Ablation - RFA</span>&#8288;)</bdi> لاستئصال النسيج المحول، أو منظار رقابي صارم <strong>كل 6 إلى 12 شهراً</strong> <bdi dir="ltr">(&#8288;<span class="en-term">4-quadrant biopsies every 1 cm</span>&#8288;)</bdi>.'
         },
         barrett_hgd: {
           border: "var(--danger)",
           title: "🔴 خطر سرطان وشيك: مريء باريت مع خلل تنسجي عالي الدرجة (Barrett's with High-Grade Dysplasia - HGD):",
-          body: '• <strong>الإجراء الفوري:</strong> المريض يقف على بعد خطوة واحدة من <span class="en-term">Invasive Esophageal Adenocarcinoma</span>!<br>• <strong>التدخل الإلزامي العاجل:</strong> إحالة فورية لوحدة مناظير متقدمة لإجراء <strong>استئصال الغشاء المخاطي بالمنظار (<span class="en-term">Endoscopic Mucosal Resection - EMR</span>)</strong> لأي عقدة مرئية متبوعاً بالكي الحراري (<span class="en-term">RFA</span>) دون انتظار!'
+          body: '• <strong>الإجراء الفوري:</strong> المريض يقف على بعد خطوة واحدة من <span class="en-term">Invasive Esophageal Adenocarcinoma</span>!<br>• <strong>التدخل الإلزامي العاجل:</strong> إحالة فورية لوحدة مناظير متقدمة لإجراء <strong>استئصال الغشاء المخاطي بالمنظار <bdi dir="ltr">(&#8288;<span class="en-term">Endoscopic Mucosal Resection - EMR</span>&#8288;)</bdi></strong> لأي عقدة مرئية متبوعاً بالكي الحراري <bdi dir="ltr" class="paren-unit">(<span class="en-term">RFA</span>)</bdi> دون انتظار!'
         },
         atrophic_gastritis: {
           border: "var(--purple)",
@@ -5480,7 +5500,7 @@
         hf_htn_antacid: {
           border: "var(--danger)",
           title: "🌊 حماية مريض الضغط المرتفع وفشل عضلة القلب من فخ «فوار الحموضة»:",
-          body: '• <strong>المحظور القاتل:</strong> يُحظر تماماً تناول فوار الفواكه أو فوارات <span class="generic-pill">Sodium Bicarbonate</span> (أو أكياس <span class="trade-pill">Downoprazole</span> الفوارة) لأنها تضخ شحنة صوديوم هائلة لمجرى الدم وتفجر أزمة ارتفاع ضغط أو ارتشاحاً رئوياً حاداً (<span class="en-term">Acute Pulmonary Edema</span>)!<br>• <strong>البديل الموضعي الآمن:</strong> أقراص أو معلق <span class="trade-pill">Mucogel / Epicogel</span> أو <span class="trade-pill">Gaviscon Advance</span> بعد الأكل.'
+          body: '• <strong>المحظور القاتل:</strong> يُحظر تماماً تناول فوار الفواكه أو فوارات <span class="generic-pill">Sodium Bicarbonate</span> (أو أكياس <span class="trade-pill">Downoprazole</span> الفوارة) لأنها تضخ شحنة صوديوم هائلة لمجرى الدم وتفجر أزمة ارتفاع ضغط أو ارتشاحاً رئوياً حاداً <bdi dir="ltr" class="paren-unit">(<span class="en-term">Acute Pulmonary Edema</span>)</bdi>!<br>• <strong>البديل الموضعي الآمن:</strong> أقراص أو معلق <span class="trade-pill">Mucogel / Epicogel</span> أو <span class="trade-pill">Gaviscon Advance</span> بعد الأكل.'
         },
         nsaid_high_risk: {
           border: "var(--warning)",
@@ -5490,7 +5510,7 @@
         nsaid_parenteral_myth: {
           border: "var(--danger)",
           title: "💉 نسف الخرافة الشعبية: «حقنة الفولتارين العضلية أو اللبوس آمنة على المعدة»!",
-          body: '• <strong>الحقيقة الفسيولوجية:</strong> التدمير الأكبر للمعدة بالمسكنات يحدث عبر المسار الجهازي في الدم (<span class="en-term">Systemic COX-1 Inhibition via Bloodstream</span>) بعد امتصاص الدواء؛ لذا فإن حقن <span class="trade-pill">Voltaren / Ketolac IM/IV</span> واللبوس تقطع البروستاجلاندين والدم عن المعدة وتفجر <strong>قرحاً صامتة نازفة (<span class="en-term">Silent Ulcers</span>)</strong> بنفس شراسة الأقراص!'
+          body: '• <strong>الحقيقة الفسيولوجية:</strong> التدمير الأكبر للمعدة بالمسكنات يحدث عبر المسار الجهازي في الدم <bdi dir="ltr">(&#8288;<span class="en-term">Systemic COX-1 Inhibition via Bloodstream</span>&#8288;)</bdi> بعد امتصاص الدواء؛ لذا فإن حقن <span class="trade-pill">Voltaren / Ketolac IM/IV</span> واللبوس تقطع البروستاجلاندين والدم عن المعدة وتفجر <strong>قرحاً صامتة نازفة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Silent Ulcers</span>)</bdi></strong> بنفس شراسة الأقراص!'
         },
         pregnant_reproductive: {
           border: "var(--purple)",
@@ -5524,11 +5544,11 @@
             📄 1. وثيقة التخريج الدفاعي الآمن لمريض ألم فم المعدة والحموضة بعد نفي الأزمة القلبية والجراحية (Defensive Epigastric Pain Discharge Note)
           </div>
           <p><strong>التوقيت (${time}):</strong> تم فحص وتقييم المريض سريرياً وتبين وتوثيق الآتي بدقة حاسمة:</p>
-          <p style="margin-top:0.25rem;"><strong>1. فحص ونفي علامات الأزمات القلبية الحادة (<span class="en-term">Ischemic Chest Pain Exclusion</span>):</strong> تم نفي البصمة القلبية للألم. الشكوى هي حرقان موضعي بفم المعدة (<span class="en-term">Epigastric heartburn / dyspepsia</span>) مرتبط بتناول الطعام، والألم لا يسمع في الكتف الأيسر أو الفك السفلي، ولا يصاحبه عرق بارد غزير (<span class="en-term">No diaphoresis</span>) أو نهجان. الفحوصات القلبية: (${cardiacAbd}).</p>
-          <p style="margin-top:0.25rem;"><strong>2. استبعاد علامات البطن الجراحية الحادة (<span class="en-term">Surgical Abdomen Exclusion</span>):</strong> بفحص البطن السريري، البطن لينة (<span class="en-term">Soft and lax</span>) ولا توجد أي علامات تهيج بريتوني حادة، نفي كامل للتشنج العضلي الدفاعي (<span class="en-term">No abdominal guarding or board-like rigidity</span>). ولا يوجد ألم مرتد (<span class="en-term">No rebound tenderness</span>) وسلبية <span class="en-term">Murphy's sign</span>، مما ينفي انثقاب القرحة الجراحي (<span class="en-term">Perforated peptic ulcer</span>).</p>
-          <p style="margin-top:0.25rem;"><strong>3. نفي علامات الخطر للنزيف أو الأورام (<span class="en-term">Alarm Features Exclusion</span>):</strong> المريض لا يعاني من عسر بلع أو بلع مؤلم (<span class="en-term">No dysphagia / odynophagia</span>)، لا يوجد قيء دموي أو براز أسود (<span class="en-term">No hematemesis or melena</span>)، ولا يوجد تاريخ لفقدان وزن غير مبرر. العلامات الحيوية الفعلية عند المغادرة: (${vitals}).</p>
+          <p style="margin-top:0.25rem;"><strong>1. فحص ونفي علامات الأزمات القلبية الحادة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Ischemic Chest Pain Exclusion</span>)</bdi>:</strong> تم نفي البصمة القلبية للألم. الشكوى هي حرقان موضعي بفم المعدة <bdi dir="ltr">(&#8288;<span class="en-term">Epigastric heartburn / dyspepsia</span>&#8288;)</bdi> مرتبط بتناول الطعام، والألم لا يسمع في الكتف الأيسر أو الفك السفلي، ولا يصاحبه عرق بارد غزير <bdi dir="ltr" class="paren-unit">(<span class="en-term">No diaphoresis</span>)</bdi> أو نهجان. الفحوصات القلبية: (${cardiacAbd}).</p>
+          <p style="margin-top:0.25rem;"><strong>2. استبعاد علامات البطن الجراحية الحادة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Surgical Abdomen Exclusion</span>)</bdi>:</strong> بفحص البطن السريري، البطن لينة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Soft and lax</span>)</bdi> ولا توجد أي علامات تهيج بريتوني حادة، نفي كامل للتشنج العضلي الدفاعي <bdi dir="ltr">(&#8288;<span class="en-term">No abdominal guarding or board-like rigidity</span>&#8288;)</bdi>. ولا يوجد ألم مرتد <bdi dir="ltr" class="paren-unit">(<span class="en-term">No rebound tenderness</span>)</bdi> وسلبية <span class="en-term">Murphy's sign</span>، مما ينفي انثقاب القرحة الجراحي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Perforated peptic ulcer</span>)</bdi>.</p>
+          <p style="margin-top:0.25rem;"><strong>3. نفي علامات الخطر للنزيف أو الأورام <bdi dir="ltr" class="paren-unit">(<span class="en-term">Alarm Features Exclusion</span>)</bdi>:</strong> المريض لا يعاني من عسر بلع أو بلع مؤلم <bdi dir="ltr" class="paren-unit">(<span class="en-term">No dysphagia / odynophagia</span>)</bdi>، لا يوجد قيء دموي أو براز أسود <bdi dir="ltr" class="paren-unit">(<span class="en-term">No hematemesis or melena</span>)</bdi>، ولا يوجد تاريخ لفقدان وزن غير مبرر. العلامات الحيوية الفعلية عند المغادرة: (${vitals}).</p>
           <p style="margin-top:0.25rem; background:#e0f2fe; padding:0.55rem 0.75rem; border-radius:8px; border-right:4px solid #0284c7; font-weight:700;">
-            <strong>4. القرار العلاجي وبند التوعية وعلامات الخطر (<span class="en-term">Disposition &amp; Safety Netting</span>):</strong> «المريض مستقر قلبياً وجراحياً وهيموديناميكياً، وتم صرف روشتة علاجية آمنة وموزونة (مع مراعاة التوقيت الصارم للـ PPI قبل الإفطار بـ 45 دقيقة وتجنب التفاعلات الدوائية والمسكنات والفوارات)، وتلقين المريض شفهياً وكتابياً بضرورة العودة الفورية للطوارئ في حال ظهور أي من علامات الخطر: (${redflags}).»
+            <strong>4. القرار العلاجي وبند التوعية وعلامات الخطر <bdi dir="ltr" class="paren-unit">(<span class="en-term">Disposition &amp; Safety Netting</span>)</bdi>:</strong> «المريض مستقر قلبياً وجراحياً وهيموديناميكياً، وتم صرف روشتة علاجية آمنة وموزونة (مع مراعاة التوقيت الصارم للـ PPI قبل الإفطار بـ 45 دقيقة وتجنب التفاعلات الدوائية والمسكنات والفوارات)، وتلقين المريض شفهياً وكتابياً بضرورة العودة الفورية للطوارئ في حال ظهور أي من علامات الخطر: (${redflags}).»
           </p>
           <div style="margin-top:0.45rem; font-weight:800;">اسم وتوقيع الطبيب الثلاثي والدرجة الوظيفية: ${doc}</div>
           <div class="z-line-visual">Z ———————— تم إغلاق الأسطر البيضاء الفارغة بشرطة مائلة (Blank-Row Z-Line Closure) لمنع أي إضافة لاحقة ———————— Z</div>
@@ -5539,7 +5559,7 @@
             🔭 2. وثيقة إحالة إلزامية عاجلة لوحدة مناظير الجهاز الهضمي العلوي لوجود علامات إنذار (Urgent Upper GI Endoscopy Referral Note)
           </div>
           <p><strong>التوقيت:</strong> ${time} | <strong>العلامات الحيوية:</strong> (${vitals})</p>
-          <p style="margin-top:0.25rem;"><strong>داعي الإحالة المنظارية العاجلة (<span class="en-term">Alarm Features / New-Onset Dyspepsia &gt; 55 Yrs</span>):</strong> نظراً لوجود علامات إنذار حمراء (بداية عسر هضم حديثة فوق 55 عاماً / عسر بلع متصاعد / فقدان وزن غير مبرر / أنيميا نقص حديد). <strong>تم الامتناع عن التغطية العشوائية بمثبطات المضخة (<span class="en-term">Avoiding Empirical PPI Masking</span>)</strong>، وإحالة المريض بصفة عاجلة لوحدة المناظير لإجراء منظار علوي تشخيصي مع أخذ خزعات (<span class="en-term">Diagnostic EGD + Multiple Biopsies</span>) لاستبعاد الأورام والتقرحات العميقة.</p>
+          <p style="margin-top:0.25rem;"><strong>داعي الإحالة المنظارية العاجلة <bdi dir="ltr">(&#8288;<span class="en-term">Alarm Features / New-Onset Dyspepsia &gt; 55 Yrs</span>&#8288;)</bdi>:</strong> نظراً لوجود علامات إنذار حمراء (بداية عسر هضم حديثة فوق 55 عاماً / عسر بلع متصاعد / فقدان وزن غير مبرر / أنيميا نقص حديد). <strong>تم الامتناع عن التغطية العشوائية بمثبطات المضخة <bdi dir="ltr">(&#8288;<span class="en-term">Avoiding Empirical PPI Masking</span>&#8288;)</bdi></strong>، وإحالة المريض بصفة عاجلة لوحدة المناظير لإجراء منظار علوي تشخيصي مع أخذ خزعات <bdi dir="ltr">(&#8288;<span class="en-term">Diagnostic EGD + Multiple Biopsies</span>&#8288;)</bdi> لاستبعاد الأورام والتقرحات العميقة.</p>
           <div style="margin-top:0.45rem; font-weight:800;">اسم وتوقيع الطبيب الثلاثي: ${doc}</div>
           <div class="z-line-visual">Z ———————— تم إغلاق التذكرة بـ Z-Line ———————— Z</div>
         `;
@@ -5550,7 +5570,7 @@
           </div>
           <p><strong>التوقيت بالساعة والدقيقة:</strong> ${time} | <strong>العلامات الحيوية والفحص:</strong> (${vitals}) — (${cardiacAbd})</p>
           <p style="margin-top:0.35rem; background:#fee2e2; padding:0.65rem; border-radius:8px; border-right:4px solid #dc2626; font-weight:700;">
-            <strong>توثيق الأهلية الطبية والصيغة القانونية للإقرار:</strong> «تم التحقق السريري من أن المريض في كامل وعيه وإدراكه وأهليته القانونية والطبية لاتخاذ القرار (<span class="en-term">Full mental capacity, GCS 15/15, Oriented to time, place &amp; person</span>). وتم شرح خطورة حالته وعواقب رفض الحجز/المنظار الطارئ له ولعائلته بوضوح تام، والتي تشمل خطر (<strong>النزيف الهضمي الجارف، الصدمة النزفية، انثقاب القرحة والتهاب البريتون، الأزمات القلبية، والوفاة</strong>). ومع ذلك أصر المريض على الخروج ضد النصح الطبي الصريح وتحمل المسؤولية كاملة، مع تنبيهه بالعودة الفورية عند ظهور (${redflags}).»
+            <strong>توثيق الأهلية الطبية والصيغة القانونية للإقرار:</strong> «تم التحقق السريري من أن المريض في كامل وعيه وإدراكه وأهليته القانونية والطبية لاتخاذ القرار <bdi dir="ltr">(&#8288;<span class="en-term">Full mental capacity, GCS 15/15, Oriented to time, place &amp; person</span>&#8288;)</bdi>. وتم شرح خطورة حالته وعواقب رفض الحجز/المنظار الطارئ له ولعائلته بوضوح تام، والتي تشمل خطر (<strong>النزيف الهضمي الجارف، الصدمة النزفية، انثقاب القرحة والتهاب البريتون، الأزمات القلبية، والوفاة</strong>). ومع ذلك أصر المريض على الخروج ضد النصح الطبي الصريح وتحمل المسؤولية كاملة، مع تنبيهه بالعودة الفورية عند ظهور (${redflags}).»
           </p>
           <div style="margin-top:0.55rem; display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; font-weight:800;">
             <span>توقيع وبصمة المريض: ........................</span>

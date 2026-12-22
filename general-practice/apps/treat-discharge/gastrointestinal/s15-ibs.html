@@ -1933,7 +1933,32 @@
   
     /* fix: 8px page-level horizontal scroll on mobile (nothing visually overflows; clip only) */
     html, body { overflow-x: clip; max-width: 100%; }
-  </style>
+  
+    /* brackets stay glued to the Latin term; the term itself may still wrap if it is very long */
+    bdi[dir="ltr"]{unicode-bidi:isolate}
+
+    .paren-unit{display:inline-block;max-width:100%;unicode-bidi:isolate}
+
+    /* fix (measured 390): flex title rows inside the accordion could not shrink -> text clipped */
+    .calc-title,.callout-title{flex-wrap:wrap;min-width:0;max-width:100%}
+    .calc-title > *,.callout-title > *{min-width:0;max-width:100%}
+    .calc-card,.accordion-body,.callout{min-width:0;max-width:100%}
+
+    /* fix (measured <480): tables scrolled inside their card; stack each row with its column label instead */
+    @media (max-width: 480px) {
+      .table-responsive{overflow-x:visible}
+      table.clinical-table{display:block;width:100%}
+      table.clinical-table thead{display:none}
+      table.clinical-table tbody,table.clinical-table tr{display:block;width:100%}
+      table.clinical-table tr{border:1px solid var(--border);border-radius:10px;margin-bottom:0.6rem;padding:0.35rem 0.5rem;background:var(--bg-surface)}
+      table.clinical-table td{display:flex;flex-wrap:wrap;gap:0.35rem;border:0;border-bottom:1px dashed var(--border);padding:0.35rem 0;width:100%}
+      table.clinical-table td:last-child{border-bottom:0}
+      table.clinical-table td::before{content:attr(data-label);font-weight:800;color:var(--text-muted);flex:0 0 auto;max-width:100%}
+      table.clinical-table td:not([data-label])::before{content:none}
+    }
+
+    .paren-unit .en-term{padding-inline:0;padding-left:0;padding-right:0;margin:0}
+</style>
 </head>
 <body>
   <!-- Top Clinical Header -->
@@ -2083,7 +2108,7 @@
         📌 تأكيد تثبيت جميع التظليلات (Confirm Flatten All Highlights)
       </h3>
       <p style="font-size:0.88rem; color:var(--text-secondary); line-height:1.7; margin-bottom:1rem;">
-        هل أنت متأكد من رغبتك في تحويل جميع التظليلات الحالية إلى تنسيق مرئي ثابت ودائم (<span class="en-term">Permanent Static Visual Formatting</span>)؟
+        هل أنت متأكد من رغبتك في تحويل جميع التظليلات الحالية إلى تنسيق مرئي ثابت ودائم <bdi dir="ltr">(&#8288;<span class="en-term">Permanent Static Visual Formatting</span>&#8288;)</bdi>؟
         <br>• سيتم الحفاظ الكامل على ألوان ومظهر التظليلات والنصوص الأصلية.
         <br>• سيتم إزالة السلوك التفاعلي والقوائم المنبثقة عند النقر عليها نهائياً.
       </p>
@@ -2109,7 +2134,7 @@
               ⚡ المستوى الأول الموسع (Master One-Page Cheat Sheet): الورقة الشاملة للقولون العصبي، معايير روما 4، والمحاكيات العضوية
             </div>
             <p style="font-size:0.86rem; color:var(--text-secondary); margin-top:0.2rem;">
-              خلاصة جيب العيادة والاستقبال (<span class="en-term">IMG Bedside Master Sheet</span>): تضم معايير <span class="en-term">Rome IV (1-3-6 Rule)</span>، علامات الخطر الـ 6 النافية للوظيفية، المحاكيات الـ 5 القاتلة، رادارات <span class="en-term">Fecal Calprotectin &amp; Microscopic Colitis</span>. علاج فرط النمو البكتيري بالأمعاء الدقيقة (<span class="en-term">SIBO = small intestinal bacterial overgrowth</span>) بـ <span class="trade-pill">Xifaxan</span> (<span class="generic-pill">Rifaximin</span>)، وفخاخ <span class="trade-pill">Librax</span> (<span class="generic-pill">Clidinium + Chlordiazepoxide</span>) و<span class="trade-pill">Buscopan</span> (<span class="generic-pill">Hyoscine Butylbromide</span>).
+              خلاصة جيب العيادة والاستقبال <bdi dir="ltr" class="paren-unit">(<span class="en-term">IMG Bedside Master Sheet</span>)</bdi>: تضم معايير <span class="en-term">Rome IV (1-3-6 Rule)</span>، علامات الخطر الـ 6 النافية للوظيفية، المحاكيات الـ 5 القاتلة، رادارات <span class="en-term">Fecal Calprotectin &amp; Microscopic Colitis</span>. علاج فرط النمو البكتيري بالأمعاء الدقيقة <bdi dir="ltr">(&#8288;<span class="en-term">SIBO = small intestinal bacterial overgrowth</span>&#8288;)</bdi> بـ <span class="trade-pill">Xifaxan</span> (<span class="generic-pill">Rifaximin</span>)، وفخاخ <span class="trade-pill">Librax</span> (<span class="generic-pill">Clidinium + Chlordiazepoxide</span>) و<span class="trade-pill">Buscopan</span> (<span class="generic-pill">Hyoscine Butylbromide</span>).
             </p>
           </div>
           <div style="display:flex; gap:0.5rem; flex-wrap:wrap;" class="no-print">
@@ -2123,22 +2148,22 @@
 
           <!-- Card 1: Brain-Gut Axis, Rome IV (1-3-6 Rule) & Bristol Subtypes -->
           <div class="level1-card" style="border-top: 5px solid var(--primary);">
-            <h3 style="color:var(--primary);">🧠 1. Core Concepts &amp; Pathophysiology — فسيولوجيا المحور الدماغي المعوي (<span class="en-term">Brain-Gut Axis</span>)</h3>
+            <h3 style="color:var(--primary);">🧠 1. Core Concepts &amp; Pathophysiology — فسيولوجيا المحور الدماغي المعوي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Brain-Gut Axis</span>)</bdi></h3>
             <div class="formula-box" style="border-right-color:var(--primary);">
               <strong>الثالوث الباثوفسيولوجي للـ <span class="en-term">IBS</span>:</strong><br>
-              1) <strong><span class="en-term">Brain-Gut Axis Dysregulation</span>:</strong> اضطراب الإشارات ثنائية الاتجاه (<span class="en-term">CNS ⟷ ENS</span>) والناقل العصبي <strong><span class="en-term">Serotonin (5-HT)</span></strong>.<br>
-              2) <strong><span class="en-term">Visceral Hypersensitivity</span>:</strong> انخفاض عتبة ألم الأحشاء (<span class="en-term">Lowered visceral pain threshold</span>) لأقل تمدد غازي، مع <strong><span class="en-term">Abdomino-phrenic Dyssynergia</span></strong> (هبوط الحجاب الحاجز وارتخاء عضلات البطن مسبباً بروز البطن).<br>
-              3) <strong><span class="en-term">Altered Gut Motility</span>:</strong> تقلصات سريعة (<span class="en-term">IBS-D</span>) أو بطء عبور وفرط امتصاص الماء (<span class="en-term">IBS-C</span>).
+              1) <strong><span class="en-term">Brain-Gut Axis Dysregulation</span>:</strong> اضطراب الإشارات ثنائية الاتجاه <bdi dir="ltr" class="paren-unit">(<span class="en-term">CNS ⟷ ENS</span>)</bdi> والناقل العصبي <strong><span class="en-term">Serotonin (5-HT)</span></strong>.<br>
+              2) <strong><span class="en-term">Visceral Hypersensitivity</span>:</strong> انخفاض عتبة ألم الأحشاء <bdi dir="ltr">(&#8288;<span class="en-term">Lowered visceral pain threshold</span>&#8288;)</bdi> لأقل تمدد غازي، مع <strong><span class="en-term">Abdomino-phrenic Dyssynergia</span></strong> (هبوط الحجاب الحاجز وارتخاء عضلات البطن مسبباً بروز البطن).<br>
+              3) <strong><span class="en-term">Altered Gut Motility</span>:</strong> تقلصات سريعة <bdi dir="ltr" class="paren-unit">(<span class="en-term">IBS-D</span>)</bdi> أو بطء عبور وفرط امتصاص الماء <bdi dir="ltr" class="paren-unit">(<span class="en-term">IBS-C</span>)</bdi>.
             </div>
             <p>
               • <strong>معايير روما الرابعة التشخيصية (<span class="math-pill">Rome IV Rule: ≥1 Day/Week × 3 Months, Onset ≥6 Months</span>):</strong><br>
-              ألم بطني متكرر (<span class="en-term">Recurrent Abdominal Pain</span>) مصحوب بـ <strong>2 أو أكثر</strong> من:<br>
-              &nbsp;&nbsp;1) <strong>مرتبط بالتبرز (<span class="en-term">Related to Defecation</span>)</strong> (يتحسن أو يزداد مع الإخراج)،<br>
-              &nbsp;&nbsp;2) <strong>تغير في عدد مرات التبرز (<span class="en-term">Change in Stool Frequency</span>)</strong>،<br>
-              &nbsp;&nbsp;3) <strong>تغير في شكل وقوام البراز (<span class="en-term">Change in Stool Form — Bristol Scale</span>)</strong>.<br>
-              • <strong>فرز الأنماط (<span class="en-term">Bristol Stool Chart</span>):</strong><br>
-              &nbsp;&nbsp;— <strong><span class="en-term">IBS-C</span>:</strong> &gt;25% صلب متكتل (<span class="en-term">Type 1–2</span>) و&lt;25% سائل.<br>
-              &nbsp;&nbsp;— <strong><span class="en-term">IBS-D</span>:</strong> &gt;25% سائل مائي (<span class="en-term">Type 6–7</span>) و&lt;25% صلب.<br>
+              ألم بطني متكرر <bdi dir="ltr" class="paren-unit">(<span class="en-term">Recurrent Abdominal Pain</span>)</bdi> مصحوب بـ <strong>2 أو أكثر</strong> من:<br>
+              &nbsp;&nbsp;1) <strong>مرتبط بالتبرز <bdi dir="ltr" class="paren-unit">(<span class="en-term">Related to Defecation</span>)</bdi></strong> (يتحسن أو يزداد مع الإخراج)،<br>
+              &nbsp;&nbsp;2) <strong>تغير في عدد مرات التبرز <bdi dir="ltr" class="paren-unit">(<span class="en-term">Change in Stool Frequency</span>)</bdi></strong>،<br>
+              &nbsp;&nbsp;3) <strong>تغير في شكل وقوام البراز <bdi dir="ltr">(&#8288;<span class="en-term">Change in Stool Form — Bristol Scale</span>&#8288;)</bdi></strong>.<br>
+              • <strong>فرز الأنماط <bdi dir="ltr" class="paren-unit">(<span class="en-term">Bristol Stool Chart</span>)</bdi>:</strong><br>
+              &nbsp;&nbsp;— <strong><span class="en-term">IBS-C</span>:</strong> &gt;25% صلب متكتل <bdi dir="ltr" class="paren-unit">(<span class="en-term">Type 1–2</span>)</bdi> و&lt;25% سائل.<br>
+              &nbsp;&nbsp;— <strong><span class="en-term">IBS-D</span>:</strong> &gt;25% سائل مائي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Type 6–7</span>)</bdi> و&lt;25% صلب.<br>
               &nbsp;&nbsp;— <strong><span class="en-term">IBS-M (Mixed)</span>:</strong> &gt;25% صلب و&gt;25% سائل بالتناوب.
             </p>
           </div>
@@ -2147,18 +2172,18 @@
           <div class="level1-card" style="border-top: 5px solid var(--accent);">
             <h3 style="color:var(--accent);">📐 2. Essential Numbers &amp; Diagnostic Criteria — الأرقام الحاكمة، معايير روما 4، والكالبروتكتين</h3>
             <p>
-              • <strong>مناورة القرع والجس (<span class="en-term">Percussion &amp; Palpation</span>):</strong><br>
-              &nbsp;&nbsp;— <strong>انتفاخ وظيفي (<span class="en-term">Functional Bloating</span>):</strong> رنين طبلي عام (<span class="en-term">Generalized Tympany</span>) وقولون سيني محسوس كحبل طري (<span class="en-term">Palpable tender sigmoid cord</span>).<br>
-              &nbsp;&nbsp;— <strong>استسقاء أو أورام (<span class="en-term">Ascites / Organic Mass</span>):</strong> أصمية متنقلة (<span class="en-term">Shifting Dullness</span>) أو كتلة صلبة غير منتظمة (<span class="en-term">Hard nodular fixed mass</span>).
+              • <strong>مناورة القرع والجس <bdi dir="ltr" class="paren-unit">(<span class="en-term">Percussion &amp; Palpation</span>)</bdi>:</strong><br>
+              &nbsp;&nbsp;— <strong>انتفاخ وظيفي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Functional Bloating</span>)</bdi>:</strong> رنين طبلي عام <bdi dir="ltr" class="paren-unit">(<span class="en-term">Generalized Tympany</span>)</bdi> وقولون سيني محسوس كحبل طري <bdi dir="ltr" class="paren-unit">(<span class="en-term">Palpable tender sigmoid cord</span>)</bdi>.<br>
+              &nbsp;&nbsp;— <strong>استسقاء أو أورام <bdi dir="ltr" class="paren-unit">(<span class="en-term">Ascites / Organic Mass</span>)</bdi>:</strong> أصمية متنقلة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Shifting Dullness</span>)</bdi> أو كتلة صلبة غير منتظمة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hard nodular fixed mass</span>)</bdi>.
             </p>
             <div class="formula-box" style="border-right-color:var(--accent);">
-              <strong>رادارات المعمل الاستبعادية (<span class="en-term">Exclusionary Biomarkers</span>):</strong><br>
+              <strong>رادارات المعمل الاستبعادية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Exclusionary Biomarkers</span>)</bdi>:</strong><br>
               • <strong><span class="en-term">Fecal Calprotectin</span> (بروتين خلايا <span class="en-term">Neutrophils</span> بالبراز):</strong><br>
               &nbsp;&nbsp;— <span class="math-pill">&lt; 50 mcg/g</span> = ينفي الـ <span class="en-term">IBD</span> بنسبة &gt;98% ويثبت <span class="en-term">IBS</span> (⚠️ <em>احذر القراءة المنخفضة الكاذبة إذا كان المريض يتناول <span class="en-term">Systemic Steroids</span>!</em>).<br>
-              &nbsp;&nbsp;— <span class="math-pill">&gt; 150–200 mcg/g</span> = نشاط التهابي عضوي (<span class="en-term">IBD</span>) ⟵ منظار قولون إجباري!<br>
+              &nbsp;&nbsp;— <span class="math-pill">&gt; 150–200 mcg/g</span> = نشاط التهابي عضوي <bdi dir="ltr" class="paren-unit">(<span class="en-term">IBD</span>)</bdi> ⟵ منظار قولون إجباري!<br>
               • <strong>مسح السيلياك:</strong> <span class="math-pill">Anti-tTG IgA + Total Serum IgA</span> (والـمريض يأكل الجلوتين!).<br>
-              • <strong>فخ المنظار السليم ظاهرياً (<span class="en-term">Grossly Normal Mucosa ⟵ Microscopic Colitis</span>):</strong><br>
-              في الإسهال المائي المزمن (خاصة سيدات منتصف العمر أو مستخدمي <span class="generic-pill">Lansoprazole / NSAIDs / SSRIs</span>)، اطلب خطياً <strong>خزعات عشوائية متسلسلة (<span class="en-term">Random Serial Colonic Biopsies</span>)</strong> لكشف:<br>
+              • <strong>فخ المنظار السليم ظاهرياً <bdi dir="ltr">(&#8288;<span class="en-term">Grossly Normal Mucosa ⟵ Microscopic Colitis</span>&#8288;)</bdi>:</strong><br>
+              في الإسهال المائي المزمن (خاصة سيدات منتصف العمر أو مستخدمي <span class="generic-pill">Lansoprazole / NSAIDs / SSRIs</span>)، اطلب خطياً <strong>خزعات عشوائية متسلسلة <bdi dir="ltr">(&#8288;<span class="en-term">Random Serial Colonic Biopsies</span>&#8288;)</bdi></strong> لكشف:<br>
               &nbsp;&nbsp;1) <strong><span class="en-term">Lymphocytic Colitis</span>:</strong> <span class="math-pill">&gt; 20 Intraepithelial Lymphocytes / 100 cells</span>.<br>
               &nbsp;&nbsp;2) <strong><span class="en-term">Collagenous Colitis</span>:</strong> شريط كولاجين تحت طلائي سميك <span class="math-pill">&gt; 10 μm</span>.<br>
               &nbsp;&nbsp;— <em>العلاج:</em> إيقاف الدواء المسبب + الكورتيزون الموضعي <span class="trade-pill">Entocort / Budenofalk 9mg/d</span> (<span class="generic-pill">Budesonide</span>).
@@ -2169,21 +2194,21 @@
           <div class="level1-card" style="border-top: 5px solid var(--danger);">
             <h3 style="color:var(--danger);">🚨 3. Clinical Presentation &amp; Red Flags — علامات الإنذار الـ 6 والمحاكيات الـ 5 القاتلة</h3>
             <div class="formula-box" style="border-right-color:var(--danger);">
-              <strong>الخطوط الحمراء التي تسقط تشخيص القولون العصبي وتوجب منظار القولون (<span class="en-term">Alarm Features</span>):</strong><br>
+              <strong>الخطوط الحمراء التي تسقط تشخيص القولون العصبي وتوجب منظار القولون <bdi dir="ltr" class="paren-unit">(<span class="en-term">Alarm Features</span>)</bdi>:</strong><br>
               1) <strong><span class="en-term">Nocturnal Symptoms</span>:</strong> إسهال أو مغص <strong>يوقظ المريض من عز نومه ليلاً</strong> (القولون العصبي ينام مع المريض!).<br>
-              2) <strong><span class="math-pill">New-Onset Symptoms &gt; 45–50 Years</span>:</strong> سرطان قولون (<span class="en-term">Colorectal Carcinoma</span>) حتى يثبت العكس بالمنظار!<br>
-              3) <strong><span class="en-term">Rectal Bleeding / Hematochezia / Melena</span></strong> أو إيجابية اختبار الدم الخفي في البراز (<span class="en-term">FOBT = fecal occult blood test</span>).<br>
+              2) <strong><span class="math-pill">New-Onset Symptoms &gt; 45–50 Years</span>:</strong> سرطان قولون <bdi dir="ltr" class="paren-unit">(<span class="en-term">Colorectal Carcinoma</span>)</bdi> حتى يثبت العكس بالمنظار!<br>
+              3) <strong><span class="en-term">Rectal Bleeding / Hematochezia / Melena</span></strong> أو إيجابية اختبار الدم الخفي في البراز <bdi dir="ltr">(&#8288;<span class="en-term">FOBT = fecal occult blood test</span>&#8288;)</bdi>.<br>
               4) <strong><span class="en-term">Unexplained Weight Loss (&gt;10%)</span></strong> أو حرارة مستمرة.<br>
               5) <strong><span class="en-term">Iron Deficiency Anemia (Microcytic Low MCV)</span></strong> (البصمة الصامتة لـ <span class="en-term">Right-Sided Colon Cancer</span>!).<br>
               6) <strong><span class="en-term">Family History</span>:</strong> قريب درجة أولى مصاب بـ <span class="en-term">CRC, IBD, or Celiac Disease</span>.
             </div>
             <p>
-              • <strong>الكوارث الـ 5 المتنكرة في زي نوبة قولون عصبي (<span class="en-term">Dangerous Mimics</span>):</strong><br>
+              • <strong>الكوارث الـ 5 المتنكرة في زي نوبة قولون عصبي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Dangerous Mimics</span>)</bdi>:</strong><br>
               &nbsp;&nbsp;1) <strong><span class="en-term">IBD (Crohn's / Ulcerative Colitis)</span>:</strong> إسهال ليلي + مخاط مدمم + ارتفاع <span class="en-term">CRP/ESR &amp; Fecal Calprotectin</span>.<br>
               &nbsp;&nbsp;2) <strong><span class="en-term">Colorectal Carcinoma</span>:</strong> إمساك مستحدث &gt;50 سنة أو أنيميا نقص حديد صامتة.<br>
-              &nbsp;&nbsp;3) <strong><span class="en-term">Celiac Disease</span>:</strong> براز دهني طافٍ كريه الرائحة (<span class="en-term">Steatorrhea</span>) + أنيميا مستعصية على الحديد الفموي.<br>
-              &nbsp;&nbsp;4) <strong><span class="en-term">Subacute Intestinal Obstruction</span>:</strong> مغص موجي + قيء + انقطاع الغازات والبراز (<span class="en-term">Absolute Constipation</span>) + <strong>أصوات أمعاء معدنية رنانة (<span class="en-term">Metallic Bowel Sounds</span>)</strong> ⟵ ⛔ <strong>حظر مضادات التقلص!</strong><br>
-              &nbsp;&nbsp;5) <strong><span class="en-term">Early Acute Appendicitis</span>:</strong> ألم حول السرة يهاجر للـ <span class="en-term">RLQ</span> + <strong>فقدان شهية قطعي (<span class="en-term">Absolute Anorexia &gt;95%</span>)</strong>.
+              &nbsp;&nbsp;3) <strong><span class="en-term">Celiac Disease</span>:</strong> براز دهني طافٍ كريه الرائحة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Steatorrhea</span>)</bdi> + أنيميا مستعصية على الحديد الفموي.<br>
+              &nbsp;&nbsp;4) <strong><span class="en-term">Subacute Intestinal Obstruction</span>:</strong> مغص موجي + قيء + انقطاع الغازات والبراز <bdi dir="ltr" class="paren-unit">(<span class="en-term">Absolute Constipation</span>)</bdi> + <strong>أصوات أمعاء معدنية رنانة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Metallic Bowel Sounds</span>)</bdi></strong> ⟵ ⛔ <strong>حظر مضادات التقلص!</strong><br>
+              &nbsp;&nbsp;5) <strong><span class="en-term">Early Acute Appendicitis</span>:</strong> ألم حول السرة يهاجر للـ <span class="en-term">RLQ</span> + <strong>فقدان شهية قطعي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Absolute Anorexia &gt;95%</span>)</bdi></strong>.
             </p>
           </div>
 
@@ -2191,34 +2216,34 @@
           <div class="level1-card" style="border-top: 5px solid var(--success);">
             <h3 style="color:var(--success);">🔬 4. Investigations &amp; Diagnosis + First-Line Spasmolytics — الاستقصاءات، الخزعات العشوائية، وحوكمة مضادات التقلص</h3>
             <div class="formula-box" style="border-right-color:var(--success);">
-              <strong>1) مضادات التقلص (<span class="en-term">Antispasmodics</span> — قبل الأكل بـ 20 دقيقة):</strong><br>
-              • <strong>حواصر الكالسيوم الملساء الانتقائية (<span class="en-term">Direct L-Type CCBs</span> — الخيار الآمن #1):</strong> <span class="trade-pill">Duspatalin / Coloverin 135mg–200mg</span> (<span class="generic-pill">Mebeverine</span>) أو <span class="trade-pill">Spasmomen 40mg</span> (<span class="generic-pill">Otilonium</span>) ⟵ ترخي العضلات دون شل الحركة الدودية، و<strong>آمنة 100% في مرضى تضخم البروستاتا (<span class="en-term">BPH</span>) والمياه الزرقاء (<span class="en-term">Glaucoma</span>)</strong>!<br>
-              • <strong>مضادات الكولين (<span class="en-term">Anticholinergics M3 Blockers</span>):</strong> <span class="trade-pill">Buscopan / Visceralgine</span> ⟵ ☠️ <strong>محظورة وريدياً/عضلياً في المسنين الرجال لأنها تشل عضلة <span class="en-term">Detrusor</span> وتفجر احتباساً بولياً حاداً (<span class="en-term">Acute Urinary Retention</span>)!</strong>
+              <strong>1) مضادات التقلص <bdi dir="ltr">(&#8288;<span class="en-term">Antispasmodics</span> — قبل الأكل بـ 20 دقيقة):</strong><br>
+              • <strong>حواصر الكالسيوم الملساء الانتقائية (<span class="en-term">Direct L-Type CCBs</span> — الخيار الآمن #1):</strong> <span class="trade-pill">Duspatalin / Coloverin 135mg–200mg</span> (<span class="generic-pill">Mebeverine</span>&#8288;)</bdi> أو <span class="trade-pill">Spasmomen 40mg</span> (<span class="generic-pill">Otilonium</span>) ⟵ ترخي العضلات دون شل الحركة الدودية، و<strong>آمنة 100% في مرضى تضخم البروستاتا <bdi dir="ltr" class="paren-unit">(<span class="en-term">BPH</span>)</bdi> والمياه الزرقاء <bdi dir="ltr" class="paren-unit">(<span class="en-term">Glaucoma</span>)</bdi></strong>!<br>
+              • <strong>مضادات الكولين <bdi dir="ltr" class="paren-unit">(<span class="en-term">Anticholinergics M3 Blockers</span>)</bdi>:</strong> <span class="trade-pill">Buscopan / Visceralgine</span> ⟵ ☠️ <strong>محظورة وريدياً/عضلياً في المسنين الرجال لأنها تشل عضلة <span class="en-term">Detrusor</span> وتفجر احتباساً بولياً حاداً <bdi dir="ltr" class="paren-unit">(<span class="en-term">Acute Urinary Retention</span>)</bdi>!</strong>
             </div>
             <p>
-              • <strong>2) إدارة نمط الإمساك (<span class="en-term">IBS-C — Osmotic Laxatives Stewardship</span>):</strong><br>
+              • <strong>2) إدارة نمط الإمساك <bdi dir="ltr">(&#8288;<span class="en-term">IBS-C — Osmotic Laxatives Stewardship</span>&#8288;)</bdi>:</strong><br>
               &nbsp;&nbsp;— استخدم الملينات الأسموزية الآمنة: <span class="trade-pill">Movicol / Miralax Sachets</span> (<span class="generic-pill">Polyethylene Glycol / Macrogol</span> — لا يسبب غازات!) أو <span class="trade-pill">Duphalac / Sedalac Syp</span> (<span class="generic-pill">Lactulose</span>).<br>
-              &nbsp;&nbsp;— ⛔ <strong>حظر الملينات المحفزة المزمنة (<span class="trade-pill">Purgaton / Minalax / Sanalax (Senna / Bisacodyl)</span>):</strong> تدمر الضفيرة العصبية المعوية (<span class="en-term">Myenteric Plexus Neuropathy</span>) وتصيب المريض بـ <strong>القولون الكسول المستعصي (<span class="en-term">Cathartic Colon</span>)</strong>!<br>
-              • <strong>3) إدارة نمط الإسهال (<span class="en-term">IBS-D — Loperamide Stewardship</span>):</strong><br>
-              &nbsp;&nbsp;— <span class="trade-pill">Imodium / Motilong 2mg</span> (<span class="generic-pill">Loperamide — Mu-Opioid Agonist</span>): عند اللزوم فقط، و<strong>محظور قطعياً في الإسهال المعدي المدمم/الحموي (<span class="en-term">Invasive Diarrhea ⟵ Toxic Megacolon</span>)</strong>!
+              &nbsp;&nbsp;— ⛔ <strong>حظر الملينات المحفزة المزمنة (<span class="trade-pill">Purgaton / Minalax / Sanalax (Senna / Bisacodyl)</span>):</strong> تدمر الضفيرة العصبية المعوية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Myenteric Plexus Neuropathy</span>)</bdi> وتصيب المريض بـ <strong>القولون الكسول المستعصي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Cathartic Colon</span>)</bdi></strong>!<br>
+              • <strong>3) إدارة نمط الإسهال <bdi dir="ltr">(&#8288;<span class="en-term">IBS-D — Loperamide Stewardship</span>&#8288;)</bdi>:</strong><br>
+              &nbsp;&nbsp;— <span class="trade-pill">Imodium / Motilong 2mg</span> (<span class="generic-pill">Loperamide — Mu-Opioid Agonist</span>): عند اللزوم فقط، و<strong>محظور قطعياً في الإسهال المعدي المدمم/الحموي <bdi dir="ltr">(&#8288;<span class="en-term">Invasive Diarrhea ⟵ Toxic Megacolon</span>&#8288;)</bdi></strong>!
             </p>
           </div>
 
           <!-- Card 5: Neuromodulators, SIBO & Rifaximin (Xifaxan) Protocol -->
           <div class="level1-card" style="border-top: 5px solid var(--purple);">
-            <h3 style="color:var(--purple);">💊 5. Treatment &amp; Management — معدلات الأعصاب الحشوية (<span class="en-term">Neuromodulators</span>)، الملينات، وبروتوكول الـ <span class="en-term">SIBO</span></h3>
+            <h3 style="color:var(--purple);">💊 5. Treatment &amp; Management — معدلات الأعصاب الحشوية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Neuromodulators</span>)</bdi>، الملينات، وبروتوكول الـ <span class="en-term">SIBO</span></h3>
             <div class="formula-box" style="border-right-color:var(--purple);">
-              <strong>تعديل المحور الدماغي المعوي بجرعات حشوية منخفضة (<span class="en-term">Low-Dose Visceral Neuromodulators</span>):</strong><br>
-              • <strong>1) في نمط الإسهال والمغص المستعصي (<span class="en-term">Refractory IBS-D</span>):</strong><br>
+              <strong>تعديل المحور الدماغي المعوي بجرعات حشوية منخفضة <bdi dir="ltr">(&#8288;<span class="en-term">Low-Dose Visceral Neuromodulators</span>&#8288;)</bdi>:</strong><br>
+              • <strong>1) في نمط الإسهال والمغص المستعصي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Refractory IBS-D</span>)</bdi>:</strong><br>
               &nbsp;&nbsp;<span class="trade-pill">Tryptizol 10mg–25mg</span> (<span class="generic-pill">Low-Dose Amitriptyline — TCA</span>) <strong>قرص واحد ليلاً قبل النوم</strong> ⟵ يرفع عتبة ألم الأحشاء + تأثيره المضاد للكولين يبطئ الأمعاء ويوقف الإسهال!<br>
               &nbsp;&nbsp;💬 <strong>درع التوعية القانوني والنفسي:</strong> اشرح للمريض أنه «دواء بجرعة حشوية صغيرة (10 مجم) لتهدئة أسلاك كهرباء القولون وليس لعلاج الاكتئاب النفسي» حتى لا يقرأ النشرة ويهرب!<br>
-              • <strong>2) في نمط الإمساك المستعصي (<span class="en-term">Refractory IBS-C</span>):</strong><br>
-              &nbsp;&nbsp;<span class="trade-pill">Philozac 10–20mg / Cipram 10–20mg</span> (<span class="generic-pill">Fluoxetine / Citalopram — SSRI</span>) <strong>صباحاً</strong> ⟵ يحفز مستقبلات <span class="en-term">5-HT4</span> المعوية فينشط حركة القولون (<span class="en-term">Prokinetic effect</span>).
+              • <strong>2) في نمط الإمساك المستعصي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Refractory IBS-C</span>)</bdi>:</strong><br>
+              &nbsp;&nbsp;<span class="trade-pill">Philozac 10–20mg / Cipram 10–20mg</span> (<span class="generic-pill">Fluoxetine / Citalopram — SSRI</span>) <strong>صباحاً</strong> ⟵ يحفز مستقبلات <span class="en-term">5-HT4</span> المعوية فينشط حركة القولون <bdi dir="ltr" class="paren-unit">(<span class="en-term">Prokinetic effect</span>)</bdi>.
             </div>
             <p>
-              • <strong>فرط النمو البكتيري بالأمعاء الدقيقة (<span class="en-term">SIBO</span>) والانتفاخ الجارف بعد الأكل:</strong><br>
+              • <strong>فرط النمو البكتيري بالأمعاء الدقيقة <bdi dir="ltr" class="paren-unit">(<span class="en-term">SIBO</span>)</bdi> والانتفاخ الجارف بعد الأكل:</strong><br>
               &nbsp;&nbsp;— <strong>التشخيص المعياري:</strong> <span class="en-term">Lactulose Hydrogen Breath Test</span> (<span class="math-pill">Early H2 Peak &lt; 90 mins</span>).<br>
-              &nbsp;&nbsp;— <strong>السلاح الكاسح غير الممتص جهازيأً (&lt;0.4% امتصاص):</strong> <span class="trade-pill">Xifaxan / Rifaximin / Gastrobiotic 550mg</span> (<span class="generic-pill">Rifaximin</span>) بجرعة <span class="math-pill">550 مجم كل 8 أو 12 ساعة لمدة 14 يوماً كاملة</span>. يتبعه كورس <span class="generic-pill">Probiotics</span> (<span class="trade-pill">Lacteol Fort / Linex</span>) لمدة <strong>4 أسابيع</strong> لإعادة توطين الفلورا النافعة (<span class="en-term">Eubiosis</span>).
+              &nbsp;&nbsp;— <strong>السلاح الكاسح غير الممتص جهازيأً (&lt;0.4% امتصاص):</strong> <span class="trade-pill">Xifaxan / Rifaximin / Gastrobiotic 550mg</span> (<span class="generic-pill">Rifaximin</span>) بجرعة <span class="math-pill">550 مجم كل 8 أو 12 ساعة لمدة 14 يوماً كاملة</span>. يتبعه كورس <span class="generic-pill">Probiotics</span> (<span class="trade-pill">Lacteol Fort / Linex</span>) لمدة <strong>4 أسابيع</strong> لإعادة توطين الفلورا النافعة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Eubiosis</span>)</bdi>.
             </p>
           </div>
 
@@ -2227,12 +2252,12 @@
             <h3 style="color:var(--warning);">⚖️ 6. Clinical Pearls &amp; Examination Traps — فخاخ الليبراكس، الـ <span class="en-term">Polypharmacy</span>، وأنيميا القولون الأيمن</h3>
             <div class="formula-box" style="border-right-color:var(--danger);">
               <strong>☠️ الثلاثي الخطير في روشتات القولون المصرية:</strong><br>
-              1) <strong>فخ إدمان الليبراكس (<span class="en-term">The Librax / Clidax Benzodiazepine Trap</span>):</strong> يحتوي <span class="trade-pill">Librax</span> على <span class="generic-pill">Clidinium + Chlordiazepoxide 5mg (Benzodiazepine)</span>! صرفه لشهور يسبب اعتماداً وإدماناً جسدياً وعصبياً، وعند محاولة إيقافه يفجر <strong>أعراض انسحاب ومغص ارتدادي عنيف (<span class="en-term">Benzodiazepine Withdrawal Syndrome</span>)</strong>. (يُحظر كعلاج مزمن — الحد الأقصى 1–2 أسبوع في النوبة الحادة أو استبدله بـ <span class="trade-pill">Coloverin + Tryptizol 10mg</span>).<br>
-              2) <strong>فخ التعدد الدوائي المتناقض (<span class="en-term">Antispasmodic Polypharmacy Loop</span>):</strong> جمع <span class="trade-pill">Duspatalin + Spasmomen + Buscopan</span> في روشتة واحدة يسبب <span class="en-term">Pharmacological Redundancy</span> ويفجر شلل الأمعاء (<span class="en-term">Paralytic Ileus</span>)!<br>
-              3) <strong>فخ إغفال صورة الدم (<span class="en-term">Right-Sided Colon Cancer CBC Trap</span>):</strong> سرطان القولون الأيمن الصاعد (<span class="en-term">Cecum / Ascending Colon</span>) واسع التجويف فلا يسبب انسداداً مبكراً، بل ينزف ميكروسكوبياً بصمت ويظهر فقط كـ <strong><span class="en-term">Microcytic Hypochromic Anemia (Low Hb &amp; MCV)</span></strong> — لا تكتب تشخيص <span class="en-term">IBS</span> أبداً بدون توثيق <span class="en-term">Clean Normal CBC</span>!
+              1) <strong>فخ إدمان الليبراكس <bdi dir="ltr">(&#8288;<span class="en-term">The Librax / Clidax Benzodiazepine Trap</span>&#8288;)</bdi>:</strong> يحتوي <span class="trade-pill">Librax</span> على <span class="generic-pill">Clidinium + Chlordiazepoxide 5mg (Benzodiazepine)</span>! صرفه لشهور يسبب اعتماداً وإدماناً جسدياً وعصبياً، وعند محاولة إيقافه يفجر <strong>أعراض انسحاب ومغص ارتدادي عنيف <bdi dir="ltr">(&#8288;<span class="en-term">Benzodiazepine Withdrawal Syndrome</span>&#8288;)</bdi></strong>. (يُحظر كعلاج مزمن — الحد الأقصى 1–2 أسبوع في النوبة الحادة أو استبدله بـ <span class="trade-pill">Coloverin + Tryptizol 10mg</span>).<br>
+              2) <strong>فخ التعدد الدوائي المتناقض <bdi dir="ltr">(&#8288;<span class="en-term">Antispasmodic Polypharmacy Loop</span>&#8288;)</bdi>:</strong> جمع <span class="trade-pill">Duspatalin + Spasmomen + Buscopan</span> في روشتة واحدة يسبب <span class="en-term">Pharmacological Redundancy</span> ويفجر شلل الأمعاء <bdi dir="ltr" class="paren-unit">(<span class="en-term">Paralytic Ileus</span>)</bdi>!<br>
+              3) <strong>فخ إغفال صورة الدم <bdi dir="ltr">(&#8288;<span class="en-term">Right-Sided Colon Cancer CBC Trap</span>&#8288;)</bdi>:</strong> سرطان القولون الأيمن الصاعد <bdi dir="ltr" class="paren-unit">(<span class="en-term">Cecum / Ascending Colon</span>)</bdi> واسع التجويف فلا يسبب انسداداً مبكراً، بل ينزف ميكروسكوبياً بصمت ويظهر فقط كـ <strong><span class="en-term">Microcytic Hypochromic Anemia (Low Hb &amp; MCV)</span></strong> — لا تكتب تشخيص <span class="en-term">IBS</span> أبداً بدون توثيق <span class="en-term">Clean Normal CBC</span>!
             </div>
             <p>
-              • <strong>التوثيق القانوني بالتذكرة (<span class="en-term">Defensive Charting &amp; Z-Line</span>):</strong> وثّق استقرار العلامات الحيوية، نفي الـ 6 <span class="en-term">Red Flags</span> (لا أعراض ليلية، لا نزيف، لا نقص وزن، سن &lt;50، و <span class="en-term">Normal CBC</span>). بطن لينة خالية من الكتل، وتدوين جرعة <span class="trade-pill">Tryptizol 10mg</span> صراحة كجرعة حشوية، وأغلق التذكرة بـ <span class="en-term">Z-Line</span>!
+              • <strong>التوثيق القانوني بالتذكرة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Defensive Charting &amp; Z-Line</span>)</bdi>:</strong> وثّق استقرار العلامات الحيوية، نفي الـ 6 <span class="en-term">Red Flags</span> (لا أعراض ليلية، لا نزيف، لا نقص وزن، سن &lt;50، و <span class="en-term">Normal CBC</span>). بطن لينة خالية من الكتل، وتدوين جرعة <span class="trade-pill">Tryptizol 10mg</span> صراحة كجرعة حشوية، وأغلق التذكرة بـ <span class="en-term">Z-Line</span>!
             </p>
           </div>
         </div>
@@ -2243,41 +2268,41 @@
             <thead>
               <tr>
                 <th>المحور السريري أو المخبرية</th>
-                <th>المعيار الحاكم / الرقم الفاصل (<span class="en-term">Benchmark / Rule</span>)</th>
+                <th>المعيار الحاكم / الرقم الفاصل <bdi dir="ltr" class="paren-unit">(<span class="en-term">Benchmark / Rule</span>)</bdi></th>
                 <th>القرار الإكلينيكي والصيدلاني في مصر</th>
-                <th>الخطأ القاتل الذي يجب تجنبه (<span class="en-term">Fatal Trap</span>)</th>
+                <th>الخطأ القاتل الذي يجب تجنبه <bdi dir="ltr" class="paren-unit">(<span class="en-term">Fatal Trap</span>)</bdi></th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>معايير روما الرابعة (<span class="en-term">Rome IV</span>)</strong></td>
-                <td><span class="math-pill">Pain ≥1 d/wk × 3m (Onset ≥6m) + ≥2 Bowel Links</span></td>
-                <td>فرز النمط (<span class="en-term">IBS-C / IBS-D / IBS-M</span>) وتوجيه العلاج.</td>
-                <td>تشخيص <span class="en-term">IBS</span> في مريض يستيقظ من النوم بالإسهال (<span class="en-term">Nocturnal = Organic!</span>).</td>
+                <td data-label="المحور السريري أو المخبرية"><strong>معايير روما الرابعة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Rome IV</span>)</bdi></strong></td>
+                <td data-label="المعيار الحاكم / الرقم الفاصل ( Benchmark / Rule )"><span class="math-pill">Pain ≥1 d/wk × 3m (Onset ≥6m) + ≥2 Bowel Links</span></td>
+                <td data-label="القرار الإكلينيكي والصيدلاني في مصر">فرز النمط <bdi dir="ltr" class="paren-unit">(<span class="en-term">IBS-C / IBS-D / IBS-M</span>)</bdi> وتوجيه العلاج.</td>
+                <td data-label="الخطأ القاتل الذي يجب تجنبه ( Fatal Trap )">تشخيص <span class="en-term">IBS</span> في مريض يستيقظ من النوم بالإسهال <bdi dir="ltr" class="paren-unit">(<span class="en-term">Nocturnal = Organic!</span>)</bdi>.</td>
               </tr>
               <tr>
-                <td><strong>السن الفاصل ونقص الهيموجلوبين</strong></td>
-                <td><span class="math-pill">Age &gt; 45–50 Yrs OR Low Hb/MCV</span></td>
-                <td>إحالة إلزامية لمنظار قولون كامل (<span class="en-term">Full Colonoscopy</span>).</td>
-                <td>كتابة ملينات لمسن أو إغفال <span class="en-term">CBC</span> يطمس <span class="en-term">Right/Left Colorectal Cancer</span>!</td>
+                <td data-label="المحور السريري أو المخبرية"><strong>السن الفاصل ونقص الهيموجلوبين</strong></td>
+                <td data-label="المعيار الحاكم / الرقم الفاصل ( Benchmark / Rule )"><span class="math-pill">Age &gt; 45–50 Yrs OR Low Hb/MCV</span></td>
+                <td data-label="القرار الإكلينيكي والصيدلاني في مصر">إحالة إلزامية لمنظار قولون كامل <bdi dir="ltr" class="paren-unit">(<span class="en-term">Full Colonoscopy</span>)</bdi>.</td>
+                <td data-label="الخطأ القاتل الذي يجب تجنبه ( Fatal Trap )">كتابة ملينات لمسن أو إغفال <span class="en-term">CBC</span> يطمس <span class="en-term">Right/Left Colorectal Cancer</span>!</td>
               </tr>
               <tr>
-                <td><strong>تحليل <span class="en-term">Fecal Calprotectin</span></strong></td>
-                <td><span class="math-pill">&lt; 50 mcg/g (IBS) vs &gt; 150–200 (IBD)</span></td>
-                <td>أقل من 50 يثبت الوظيفية؛ فوق 150 يوجب المنظار للـ <span class="en-term">IBD</span>.</td>
-                <td>سحب التحليل والمريض على <span class="generic-pill">Systemic Steroids</span> يعطي <span class="en-term">False-Low</span>!</td>
+                <td data-label="المحور السريري أو المخبرية"><strong>تحليل <span class="en-term">Fecal Calprotectin</span></strong></td>
+                <td data-label="المعيار الحاكم / الرقم الفاصل ( Benchmark / Rule )"><span class="math-pill">&lt; 50 mcg/g (IBS) vs &gt; 150–200 (IBD)</span></td>
+                <td data-label="القرار الإكلينيكي والصيدلاني في مصر">أقل من 50 يثبت الوظيفية؛ فوق 150 يوجب المنظار للـ <span class="en-term">IBD</span>.</td>
+                <td data-label="الخطأ القاتل الذي يجب تجنبه ( Fatal Trap )">سحب التحليل والمريض على <span class="generic-pill">Systemic Steroids</span> يعطي <span class="en-term">False-Low</span>!</td>
               </tr>
               <tr>
-                <td><strong>منظار سليم ظاهرياً في إسهال مزمن</strong></td>
-                <td><span class="math-pill">&gt;20 IELs/100 (Lymphocytic) | &gt;10 μm (Collagenous)</span></td>
-                <td>أخذ <span class="en-term">Random Biopsies</span>، إيقاف <span class="generic-pill">Lansoprazole/NSAIDs</span>، وإعطاء <span class="trade-pill">Budenofalk 9mg</span>.</td>
-                <td>الاكتفاء بعبارة <span class="en-term">"Grossly Normal Mucosa"</span> دون سحب خزعات عشوائية!</td>
+                <td data-label="المحور السريري أو المخبرية"><strong>منظار سليم ظاهرياً في إسهال مزمن</strong></td>
+                <td data-label="المعيار الحاكم / الرقم الفاصل ( Benchmark / Rule )"><span class="math-pill">&gt;20 IELs/100 (Lymphocytic) | &gt;10 μm (Collagenous)</span></td>
+                <td data-label="القرار الإكلينيكي والصيدلاني في مصر">أخذ <span class="en-term">Random Biopsies</span>، إيقاف <span class="generic-pill">Lansoprazole/NSAIDs</span>، وإعطاء <span class="trade-pill">Budenofalk 9mg</span>.</td>
+                <td data-label="الخطأ القاتل الذي يجب تجنبه ( Fatal Trap )">الاكتفاء بعبارة <span class="en-term">"Grossly Normal Mucosa"</span> دون سحب خزعات عشوائية!</td>
               </tr>
               <tr>
-                <td><strong>مغص في مسن أو اشتباه انسداد</strong></td>
-                <td><span class="math-pill">Use L-Type CCB | Check Metallic Sounds</span></td>
-                <td>استخدم <span class="trade-pill">Duspatalin / Spasmomen</span> في المسن، وصوّم مريض الانسداد.</td>
-                <td>حقن <span class="trade-pill">Buscopan</span> يفجر <span class="en-term">Urinary Retention</span> في المسن و<span class="en-term">Paralytic Ileus</span> في الانسداد!</td>
+                <td data-label="المحور السريري أو المخبرية"><strong>مغص في مسن أو اشتباه انسداد</strong></td>
+                <td data-label="المعيار الحاكم / الرقم الفاصل ( Benchmark / Rule )"><span class="math-pill">Use L-Type CCB | Check Metallic Sounds</span></td>
+                <td data-label="القرار الإكلينيكي والصيدلاني في مصر">استخدم <span class="trade-pill">Duspatalin / Spasmomen</span> في المسن، وصوّم مريض الانسداد.</td>
+                <td data-label="الخطأ القاتل الذي يجب تجنبه ( Fatal Trap )">حقن <span class="trade-pill">Buscopan</span> يفجر <span class="en-term">Urinary Retention</span> في المسن و<span class="en-term">Paralytic Ileus</span> في الانسداد!</td>
               </tr>
             </tbody>
           </table>
@@ -2292,7 +2317,7 @@
               ✅ متتبع إنجاز المحطات الإكلينيكية (Micro-sections Study Progress Tracker)
             </div>
             <p style="font-size:0.83rem; color:var(--text-secondary); margin-top:0.15rem;">
-              ضع علامة صح (<span class="en-term">Checkbox</span>) أمام كل محطة تنتهي من مذاكرتها ومراجعتها لتعرف بدقة ما أنجزته وما تبقى لك (يُحفظ تلقائياً في متصفحك).
+              ضع علامة صح <bdi dir="ltr" class="paren-unit">(<span class="en-term">Checkbox</span>)</bdi> أمام كل محطة تنتهي من مذاكرتها ومراجعتها لتعرف بدقة ما أنجزته وما تبقى لك (يُحفظ تلقائياً في متصفحك).
             </p>
           </div>
           <div class="micro-progress-stats">
@@ -2344,45 +2369,45 @@
               </label>
               <span class="micro-badge">Micro-section 1</span>
               <span class="sub-badge">Subsection A: Brain-Gut Axis &amp; Rome IV</span>
-              <span class="acc-title">الفسيولوجيا المرضية للمحور الدماغي المعوي (<span class="en-term">Brain-Gut Axis</span>)، معايير روما الرابعة (<span class="en-term">Rome IV</span>)، وعلامات الخطر بالترياج</span>
+              <span class="acc-title">الفسيولوجيا المرضية للمحور الدماغي المعوي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Brain-Gut Axis</span>)</bdi>، معايير روما الرابعة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Rome IV</span>)</bdi>، وعلامات الخطر بالترياج</span>
             </div>
             <span class="acc-chevron">▼</span>
           </div>
           <div class="accordion-body">
             <div class="grid-2" style="margin-bottom:0.85rem;">
               <div class="calc-card" style="border-top:4px solid var(--primary);">
-                <div class="calc-title">🧠 1. التفكيك الفسيولوجي المرضي لمتلازمة القولون العصبي (<span class="en-term">IBS Pathophysiology</span>)</div>
+                <div class="calc-title">🧠 1. التفكيك الفسيولوجي المرضي لمتلازمة القولون العصبي <bdi dir="ltr" class="paren-unit">(<span class="en-term">IBS Pathophysiology</span>)</bdi></div>
                 <p style="font-size:0.85rem;">
-                  متلازمة القولون العصبي ليست توهماً نفسياً، بل اضطراب تفاعلي بين الدماغ والأمعاء (<span class="en-term">Disorder of Gut-Brain Interaction - DGBI</span>) يقوم على 3 ركائز:<br>
-                  • <strong>1. خلل المحور الدماغي المعوي (<span class="en-term">Bidirectional Brain-Gut Axis Dysregulation</span>):</strong> اضطراب التواصل بين الجهاز العصبي المركزي (<span class="en-term">CNS</span>) والجهاز العصبي المعوي الذاتي (<span class="en-term">Enteric Nervous System - ENS: Myenteric &amp; Submucosal Plexuses</span>). واختلال الناقل الكيميائي <strong>السيروتونين (<span class="en-term">5-Hydroxytryptamine / 5-HT</span>)</strong>.<br>
-                  • <strong>2. فرط الحساسية الحشوية (<span class="en-term">Visceral Hypersensitivity &amp; Allodynia</span>):</strong> انخفاض عتبة تحمل الألم الحشوي (<span class="en-term">Lowered visceral pain threshold</span>). حيث ترسل مستقبلات التمدد الميكانيكية (<span class="en-term">Mechanoreceptors</span>) سيالات ألم عنيفة للحبل الشوكي عند وجود كمية غازات طبيعية تماماً.<br>
-                  • <strong>3. اضطراب الحركية المعوية (<span class="en-term">Altered Gastrointestinal Motility</span>):</strong> تسارع الانقباضات الدودية يقلل امتصاص الماء فيفجر <span class="en-term">IBS-D</span>، بينما تباطؤ العبور يزيد سحب الماء فيفجر <span class="en-term">IBS-C</span>.
+                  متلازمة القولون العصبي ليست توهماً نفسياً، بل اضطراب تفاعلي بين الدماغ والأمعاء <bdi dir="ltr">(&#8288;<span class="en-term">Disorder of Gut-Brain Interaction - DGBI</span>&#8288;)</bdi> يقوم على 3 ركائز:<br>
+                  • <strong>1. خلل المحور الدماغي المعوي <bdi dir="ltr">(&#8288;<span class="en-term">Bidirectional Brain-Gut Axis Dysregulation</span>&#8288;)</bdi>:</strong> اضطراب التواصل بين الجهاز العصبي المركزي <bdi dir="ltr" class="paren-unit">(<span class="en-term">CNS</span>)</bdi> والجهاز العصبي المعوي الذاتي <bdi dir="ltr">(&#8288;<span class="en-term">Enteric Nervous System - ENS: Myenteric &amp; Submucosal Plexuses</span>&#8288;)</bdi>. واختلال الناقل الكيميائي <strong>السيروتونين <bdi dir="ltr" class="paren-unit">(<span class="en-term">5-Hydroxytryptamine / 5-HT</span>)</bdi></strong>.<br>
+                  • <strong>2. فرط الحساسية الحشوية <bdi dir="ltr">(&#8288;<span class="en-term">Visceral Hypersensitivity &amp; Allodynia</span>&#8288;)</bdi>:</strong> انخفاض عتبة تحمل الألم الحشوي <bdi dir="ltr">(&#8288;<span class="en-term">Lowered visceral pain threshold</span>&#8288;)</bdi>. حيث ترسل مستقبلات التمدد الميكانيكية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Mechanoreceptors</span>)</bdi> سيالات ألم عنيفة للحبل الشوكي عند وجود كمية غازات طبيعية تماماً.<br>
+                  • <strong>3. اضطراب الحركية المعوية <bdi dir="ltr">(&#8288;<span class="en-term">Altered Gastrointestinal Motility</span>&#8288;)</bdi>:</strong> تسارع الانقباضات الدودية يقلل امتصاص الماء فيفجر <span class="en-term">IBS-D</span>، بينما تباطؤ العبور يزيد سحب الماء فيفجر <span class="en-term">IBS-C</span>.
                 </p>
               </div>
               <div class="calc-card" style="border-top:4px solid var(--accent);">
-                <div class="calc-title" style="color:var(--accent);">📐 2. معايير روما الرابعة (<span class="en-term">Rome IV Diagnostic Criteria</span>) والأنماط الفرعية</div>
+                <div class="calc-title" style="color:var(--accent);">📐 2. معايير روما الرابعة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Rome IV Diagnostic Criteria</span>)</bdi> والأنماط الفرعية</div>
                 <p style="font-size:0.85rem;">
-                  • <strong>قاعدة <span class="math-pill">1 – 3 – 6</span> الزمنية:</strong> ألم بطني متكرر (<span class="en-term">Recurrent Abdominal Pain</span>) بمعدل <strong>يوم واحد على الأقل أسبوعياً خلال آخر 3 أشهر</strong>، مع بداية الأعراض منذ <strong>6 أشهر على الأقل</strong>، ويرتبط الألم بـ <strong>2 أو أكثر</strong> من:<br>
-                  &nbsp;&nbsp;1) <strong>الارتباط بالتبرز (<span class="en-term">Related to Defecation</span>)</strong> (يتحسن أو يزداد مع التبرز)،<br>
-                  &nbsp;&nbsp;2) <strong>تغير في تكرار التبرز (<span class="en-term">Change in Stool Frequency</span>)</strong>،<br>
-                  &nbsp;&nbsp;3) <strong>تغير في شكل وقوام البراز (<span class="en-term">Change in Stool Form/Appearance</span>)</strong>.<br>
-                  • <strong>تصنيف الأنماط حسب مقياس بريستول (<span class="en-term">Bristol Stool Form Scale</span>):</strong><br>
-                  &nbsp;&nbsp;— <strong><span class="en-term">IBS-C (Constipation-predominant)</span>:</strong> &gt;25% براز صلب متكتل (<span class="en-term">Bristol Type 1–2</span>) و&lt;25% سائل.<br>
-                  &nbsp;&nbsp;— <strong><span class="en-term">IBS-D (Diarrhea-predominant)</span>:</strong> &gt;25% براز سائل مائي (<span class="en-term">Bristol Type 6–7</span>) و&lt;25% صلب.<br>
-                  &nbsp;&nbsp;— <strong><span class="en-term">IBS-M (Mixed)</span>:</strong> &gt;25% صلب (<span class="en-term">Type 1–2</span>) و&gt;25% سائل (<span class="en-term">Type 6–7</span>).
+                  • <strong>قاعدة <span class="math-pill">1 – 3 – 6</span> الزمنية:</strong> ألم بطني متكرر <bdi dir="ltr" class="paren-unit">(<span class="en-term">Recurrent Abdominal Pain</span>)</bdi> بمعدل <strong>يوم واحد على الأقل أسبوعياً خلال آخر 3 أشهر</strong>، مع بداية الأعراض منذ <strong>6 أشهر على الأقل</strong>، ويرتبط الألم بـ <strong>2 أو أكثر</strong> من:<br>
+                  &nbsp;&nbsp;1) <strong>الارتباط بالتبرز <bdi dir="ltr" class="paren-unit">(<span class="en-term">Related to Defecation</span>)</bdi></strong> (يتحسن أو يزداد مع التبرز)،<br>
+                  &nbsp;&nbsp;2) <strong>تغير في تكرار التبرز <bdi dir="ltr" class="paren-unit">(<span class="en-term">Change in Stool Frequency</span>)</bdi></strong>،<br>
+                  &nbsp;&nbsp;3) <strong>تغير في شكل وقوام البراز <bdi dir="ltr">(&#8288;<span class="en-term">Change in Stool Form/Appearance</span>&#8288;)</bdi></strong>.<br>
+                  • <strong>تصنيف الأنماط حسب مقياس بريستول <bdi dir="ltr" class="paren-unit">(<span class="en-term">Bristol Stool Form Scale</span>)</bdi>:</strong><br>
+                  &nbsp;&nbsp;— <strong><span class="en-term">IBS-C (Constipation-predominant)</span>:</strong> &gt;25% براز صلب متكتل <bdi dir="ltr" class="paren-unit">(<span class="en-term">Bristol Type 1–2</span>)</bdi> و&lt;25% سائل.<br>
+                  &nbsp;&nbsp;— <strong><span class="en-term">IBS-D (Diarrhea-predominant)</span>:</strong> &gt;25% براز سائل مائي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Bristol Type 6–7</span>)</bdi> و&lt;25% صلب.<br>
+                  &nbsp;&nbsp;— <strong><span class="en-term">IBS-M (Mixed)</span>:</strong> &gt;25% صلب <bdi dir="ltr" class="paren-unit">(<span class="en-term">Type 1–2</span>)</bdi> و&gt;25% سائل <bdi dir="ltr" class="paren-unit">(<span class="en-term">Type 6–7</span>)</bdi>.
                 </p>
               </div>
             </div>
 
             <div class="callout callout-danger">
-              <div class="callout-title">🚨 العلامات الحمراء الست في الترياج التي تنفي القولون العصبي وتوجب منظار القولون (<span class="en-term">Alarm Features / Red Flags</span>)</div>
-              <p>وجود علامة واحدة فقط مما يلي ينسف تشخيص القولون الوظيفي ويفرض إحالة فورية لمنظار القولون الكامل (<span class="en-term">Full Colonoscopy</span>):<br>
-              1) <strong>الأعراض الليلية التي توقظ المريض من النوم (<span class="en-term">Nocturnal Pain or Nocturnal Diarrhea</span>):</strong> القولون العصبي ينام مع المريض؛ الاستيقاظ الليلي = مرض عضوي التهابي أو ورمي (<span class="en-term">IBD / Microscopic Colitis / Lymphoma</span>)!<br>
-              2) <strong>بداية الأعراض حديثاً بعد سن الخمسين (<span class="math-pill">New-Onset Symptoms in Age &gt; 45–50 Years</span>):</strong> يُعامل قانوناً وسريرياً كـ <strong>سرطان قولون ومستقيم (<span class="en-term">Colorectal Adenocarcinoma</span>)</strong> حتى يثبت العكس بالمنظار!<br>
-              3) <strong>النزيف الشرجي الصريح أو الخفي (<span class="en-term">Rectal Bleeding / Hematochezia / Melena / Positive FOBT</span>)</strong>.<br>
-              4) <strong>فقدان الوزن غير المبرر (<span class="en-term">Unexplained Weight Loss &gt; 10%</span>) أو الحمى المستمرة (<span class="en-term">Fever</span>)</strong>.<br>
-              5) <strong>أنيميا نقص الحديد غير المفسرة (<span class="en-term">Unexplained Iron Deficiency Anemia - Microcytic Hypochromic</span>)</strong>.<br>
-              6) <strong>تاريخ عائلي إيجابي في قريب درجة أولى (<span class="en-term">Family History of Colorectal Cancer, IBD, or Celiac Disease</span>)</strong>.</p>
+              <div class="callout-title">🚨 العلامات الحمراء الست في الترياج التي تنفي القولون العصبي وتوجب منظار القولون <bdi dir="ltr" class="paren-unit">(<span class="en-term">Alarm Features / Red Flags</span>)</bdi></div>
+              <p>وجود علامة واحدة فقط مما يلي ينسف تشخيص القولون الوظيفي ويفرض إحالة فورية لمنظار القولون الكامل <bdi dir="ltr" class="paren-unit">(<span class="en-term">Full Colonoscopy</span>)</bdi>:<br>
+              1) <strong>الأعراض الليلية التي توقظ المريض من النوم <bdi dir="ltr">(&#8288;<span class="en-term">Nocturnal Pain or Nocturnal Diarrhea</span>&#8288;)</bdi>:</strong> القولون العصبي ينام مع المريض؛ الاستيقاظ الليلي = مرض عضوي التهابي أو ورمي <bdi dir="ltr">(&#8288;<span class="en-term">IBD / Microscopic Colitis / Lymphoma</span>&#8288;)</bdi>!<br>
+              2) <strong>بداية الأعراض حديثاً بعد سن الخمسين (<span class="math-pill">New-Onset Symptoms in Age &gt; 45–50 Years</span>):</strong> يُعامل قانوناً وسريرياً كـ <strong>سرطان قولون ومستقيم <bdi dir="ltr" class="paren-unit">(<span class="en-term">Colorectal Adenocarcinoma</span>)</bdi></strong> حتى يثبت العكس بالمنظار!<br>
+              3) <strong>النزيف الشرجي الصريح أو الخفي <bdi dir="ltr">(&#8288;<span class="en-term">Rectal Bleeding / Hematochezia / Melena / Positive FOBT</span>&#8288;)</bdi></strong>.<br>
+              4) <strong>فقدان الوزن غير المبرر <bdi dir="ltr" class="paren-unit">(<span class="en-term">Unexplained Weight Loss &gt; 10%</span>)</bdi> أو الحمى المستمرة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Fever</span>)</bdi></strong>.<br>
+              5) <strong>أنيميا نقص الحديد غير المفسرة <bdi dir="ltr">(&#8288;<span class="en-term">Unexplained Iron Deficiency Anemia - Microcytic Hypochromic</span>&#8288;)</bdi></strong>.<br>
+              6) <strong>تاريخ عائلي إيجابي في قريب درجة أولى <bdi dir="ltr">(&#8288;<span class="en-term">Family History of Colorectal Cancer, IBD, or Celiac Disease</span>&#8288;)</bdi></strong>.</p>
             </div>
           </div>
         </article>
@@ -2397,57 +2422,57 @@
               </label>
               <span class="micro-badge">Micro-section 2</span>
               <span class="sub-badge">Subsection A: Presentations &amp; Dangerous Mimics</span>
-              <span class="acc-title">تفكيك الشكوى السريرية (<span class="en-term">Abdomino-Phrenic Dyssynergia</span>) واصطياد الكوارث الـ 5 المتنكرة (<span class="en-term">IBD, CRC, Celiac, Obstruction &amp; Appendicitis</span>)</span>
+              <span class="acc-title">تفكيك الشكوى السريرية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Abdomino-Phrenic Dyssynergia</span>)</bdi> واصطياد الكوارث الـ 5 المتنكرة <bdi dir="ltr">(&#8288;<span class="en-term">IBD, CRC, Celiac, Obstruction &amp; Appendicitis</span>&#8288;)</bdi></span>
             </div>
             <span class="acc-chevron">▼</span>
           </div>
           <div class="accordion-body">
             <div class="callout">
-              <div class="callout-title">🎈 الآلية الفسيولوجية لانتفاخ البطن الوظيفي (<span class="en-term">Abdomino-Phrenic Dyssynergia</span>) والارتياح بالتبرز</div>
-              <p>• <strong>لماذا تنتفخ بطن مريض الـ <span class="en-term">IBS</span> بشكل درامي بعد الأكل رغم أن حجم الغازات قد يكون طبيعياً؟</strong> بسبب منعكس عصبي عضلي متناقض يُسمى <strong><span class="en-term">Abdomino-Phrenic Dyssynergia</span></strong>: في الشخص الطبيعي عند وجود غازات يرتفع الحجاب الحاجز وتنقبض عضلات البطن الأمامية. أما في مريض الـ <span class="en-term">IBS</span> <strong>ينقبض الحجاب الحاجز لأسفل بينما ترتخي عضلات جدار البطن الأمامية (<span class="en-term">Rectus abdominis relaxation</span>)</strong> فتبرز البطن للأمام!<br>
-              • <strong>الارتياح بعد التبرز (<span class="en-term">Relief with Defecation</span>):</strong> تفريغ المستقيم والقولون السيني يخفض الضغط داخل اللمعة (<span class="en-term">Intraluminal pressure drop</span>) فيوقف تنبيه مستقبلات الشد الميكانيكية.</p>
+              <div class="callout-title">🎈 الآلية الفسيولوجية لانتفاخ البطن الوظيفي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Abdomino-Phrenic Dyssynergia</span>)</bdi> والارتياح بالتبرز</div>
+              <p>• <strong>لماذا تنتفخ بطن مريض الـ <span class="en-term">IBS</span> بشكل درامي بعد الأكل رغم أن حجم الغازات قد يكون طبيعياً؟</strong> بسبب منعكس عصبي عضلي متناقض يُسمى <strong><span class="en-term">Abdomino-Phrenic Dyssynergia</span></strong>: في الشخص الطبيعي عند وجود غازات يرتفع الحجاب الحاجز وتنقبض عضلات البطن الأمامية. أما في مريض الـ <span class="en-term">IBS</span> <strong>ينقبض الحجاب الحاجز لأسفل بينما ترتخي عضلات جدار البطن الأمامية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Rectus abdominis relaxation</span>)</bdi></strong> فتبرز البطن للأمام!<br>
+              • <strong>الارتياح بعد التبرز <bdi dir="ltr" class="paren-unit">(<span class="en-term">Relief with Defecation</span>)</bdi>:</strong> تفريغ المستقيم والقولون السيني يخفض الضغط داخل اللمعة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Intraluminal pressure drop</span>)</bdi> فيوقف تنبيه مستقبلات الشد الميكانيكية.</p>
             </div>
 
             <div class="table-responsive">
               <table class="clinical-table">
                 <thead>
                   <tr>
-                    <th>الكارثة المتنكرة (<span class="en-term">The Dangerous Mimic</span>)</th>
+                    <th>الكارثة المتنكرة <bdi dir="ltr" class="paren-unit">(<span class="en-term">The Dangerous Mimic</span>)</bdi></th>
                     <th>المظهر المخادع الشبيه بالـ IBS</th>
-                    <th>البصمة الإكلينيكية الكاشفة بجانب السرير (<span class="en-term">Unmasking Clues</span>)</th>
-                    <th>الإجراء السريري الفوري المنقذ للحياة (<span class="en-term">Action Plan</span>)</th>
+                    <th>البصمة الإكلينيكية الكاشفة بجانب السرير <bdi dir="ltr" class="paren-unit">(<span class="en-term">Unmasking Clues</span>)</bdi></th>
+                    <th>الإجراء السريري الفوري المنقذ للحياة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Action Plan</span>)</bdi></th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <td><strong>1. داء الأمعاء الالتهابي</strong><br><span class="en-term">Inflammatory Bowel Disease (Crohn's / UC)</span></td>
-                    <td>مغص مزمن ونوبات إسهال متكررة مع مخاط في شاب.</td>
-                    <td><strong>إسهال ليلي يوقظ المريض من النوم</strong>، دم/صديد بالبراز، حرارة، قرح فموية/مفصلية، وارتفاع <span class="en-term">CRP, ESR &amp; Fecal Calprotectin (&gt;150–200)</span>.</td>
-                    <td>طلب <span class="en-term">Fecal Calprotectin</span> فوراً وإحالة لمنظار قولون مع خزعات (<span class="en-term">Ileocolonoscopy + Biopsies</span>).</td>
+                    <td data-label="الكارثة المتنكرة ( The Dangerous Mimic )"><strong>1. داء الأمعاء الالتهابي</strong><br><span class="en-term">Inflammatory Bowel Disease (Crohn's / UC)</span></td>
+                    <td data-label="المظهر المخادع الشبيه بالـ IBS">مغص مزمن ونوبات إسهال متكررة مع مخاط في شاب.</td>
+                    <td data-label="البصمة الإكلينيكية الكاشفة بجانب السرير ( Unmasking Clues )"><strong>إسهال ليلي يوقظ المريض من النوم</strong>، دم/صديد بالبراز، حرارة، قرح فموية/مفصلية، وارتفاع <span class="en-term">CRP, ESR &amp; Fecal Calprotectin (&gt;150–200)</span>.</td>
+                    <td data-label="الإجراء السريري الفوري المنقذ للحياة ( Action Plan )">طلب <span class="en-term">Fecal Calprotectin</span> فوراً وإحالة لمنظار قولون مع خزعات <bdi dir="ltr" class="paren-unit">(<span class="en-term">Ileocolonoscopy + Biopsies</span>)</bdi>.</td>
                   </tr>
                   <tr>
-                    <td><strong>2. سرطان القولون والمستقيم</strong><br><span class="en-term">Colorectal Carcinoma (CRC)</span></td>
-                    <td>إمساك مستحدث أو تغير عادات التبرز مع انتفاخ ومغص.</td>
-                    <td>بداية بعد <strong>سن 45–50 عاماً</strong>، براز رفيع كالقلم الرصاص (<span class="en-term">Pencil-thin stool</span>)، فقدان وزن، أو <strong>أنيميا نقص حديد صامتة (<span class="en-term">Microcytic Anemia</span>)</strong>.</td>
-                    <td><strong>حظر الملينات العشوائية!</strong> إحالة فورية لمنظار قولون كامل وأشعة مقطعية.</td>
+                    <td data-label="الكارثة المتنكرة ( The Dangerous Mimic )"><strong>2. سرطان القولون والمستقيم</strong><br><span class="en-term">Colorectal Carcinoma (CRC)</span></td>
+                    <td data-label="المظهر المخادع الشبيه بالـ IBS">إمساك مستحدث أو تغير عادات التبرز مع انتفاخ ومغص.</td>
+                    <td data-label="البصمة الإكلينيكية الكاشفة بجانب السرير ( Unmasking Clues )">بداية بعد <strong>سن 45–50 عاماً</strong>، براز رفيع كالقلم الرصاص <bdi dir="ltr" class="paren-unit">(<span class="en-term">Pencil-thin stool</span>)</bdi>، فقدان وزن، أو <strong>أنيميا نقص حديد صامتة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Microcytic Anemia</span>)</bdi></strong>.</td>
+                    <td data-label="الإجراء السريري الفوري المنقذ للحياة ( Action Plan )"><strong>حظر الملينات العشوائية!</strong> إحالة فورية لمنظار قولون كامل وأشعة مقطعية.</td>
                   </tr>
                   <tr>
-                    <td><strong>3. داء السيلياك (حساسية القمح)</strong><br><span class="en-term">Celiac Disease (Gluten Enteropathy)</span></td>
-                    <td>انتفاخات وغازات وإسهال مزمن بعد الوجبات يشخص خطأً كـ <span class="en-term">IBS-D</span>.</td>
-                    <td><strong>براز دهني باهت يطفو فوق الماء (<span class="en-term">Steatorrhea</span>)</strong>، أنيميا نقص حديد <strong>لا تستجيب للحديد الفموي</strong>، ونقص <span class="en-term">Vit D, Calcium &amp; Folate</span>.</td>
-                    <td>سحب <strong><span class="en-term">Anti-tTG IgA + Total Serum IgA</span></strong> (والمريض لا يزال يتناول القمح!) يليه منظار علوي وخزعة اثني عشر (<span class="en-term">Villous Atrophy</span>).</td>
+                    <td data-label="الكارثة المتنكرة ( The Dangerous Mimic )"><strong>3. داء السيلياك (حساسية القمح)</strong><br><span class="en-term">Celiac Disease (Gluten Enteropathy)</span></td>
+                    <td data-label="المظهر المخادع الشبيه بالـ IBS">انتفاخات وغازات وإسهال مزمن بعد الوجبات يشخص خطأً كـ <span class="en-term">IBS-D</span>.</td>
+                    <td data-label="البصمة الإكلينيكية الكاشفة بجانب السرير ( Unmasking Clues )"><strong>براز دهني باهت يطفو فوق الماء <bdi dir="ltr" class="paren-unit">(<span class="en-term">Steatorrhea</span>)</bdi></strong>، أنيميا نقص حديد <strong>لا تستجيب للحديد الفموي</strong>، ونقص <span class="en-term">Vit D, Calcium &amp; Folate</span>.</td>
+                    <td data-label="الإجراء السريري الفوري المنقذ للحياة ( Action Plan )">سحب <strong><span class="en-term">Anti-tTG IgA + Total Serum IgA</span></strong> (والمريض لا يزال يتناول القمح!) يليه منظار علوي وخزعة اثني عشر <bdi dir="ltr" class="paren-unit">(<span class="en-term">Villous Atrophy</span>)</bdi>.</td>
                   </tr>
                   <tr>
-                    <td><strong>4. الانسداد المعوي الجزئي</strong><br><span class="en-term">Subacute Intestinal Obstruction</span></td>
-                    <td>مغص تقلصي عنيف على هيئة نوبات مع انتفاخ وإمساك.</td>
-                    <td>تاريخ عمليات بطن سابقة (<span class="en-term">Adhesions</span>) أو فتق، قيء متكرر، انقطاع الغازات والبراز (<span class="en-term">Absolute Constipation</span>)، و<strong>أصوات أمعاء معدنية رنانة عالية (<span class="en-term">Hyperactive Metallic Bowel Sounds</span>)</strong>.</td>
-                    <td>☠️ <strong>حظر حقن مضادات التقلص (<span class="trade-pill">Buscopan / Visceralgine</span>) لأنها تشل الأمعاء وتفجرها!</strong> صيام تام (<span class="en-term">NPO</span>) + رايل (<span class="en-term">NGT</span>) + <span class="en-term">Erect/Supine Abdominal X-Ray</span> واستشارة جراحة.</td>
+                    <td data-label="الكارثة المتنكرة ( The Dangerous Mimic )"><strong>4. الانسداد المعوي الجزئي</strong><br><span class="en-term">Subacute Intestinal Obstruction</span></td>
+                    <td data-label="المظهر المخادع الشبيه بالـ IBS">مغص تقلصي عنيف على هيئة نوبات مع انتفاخ وإمساك.</td>
+                    <td data-label="البصمة الإكلينيكية الكاشفة بجانب السرير ( Unmasking Clues )">تاريخ عمليات بطن سابقة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Adhesions</span>)</bdi> أو فتق، قيء متكرر، انقطاع الغازات والبراز <bdi dir="ltr" class="paren-unit">(<span class="en-term">Absolute Constipation</span>)</bdi>، و<strong>أصوات أمعاء معدنية رنانة عالية <bdi dir="ltr">(&#8288;<span class="en-term">Hyperactive Metallic Bowel Sounds</span>&#8288;)</bdi></strong>.</td>
+                    <td data-label="الإجراء السريري الفوري المنقذ للحياة ( Action Plan )">☠️ <strong>حظر حقن مضادات التقلص (<span class="trade-pill">Buscopan / Visceralgine</span>) لأنها تشل الأمعاء وتفجرها!</strong> صيام تام <bdi dir="ltr" class="paren-unit">(<span class="en-term">NPO</span>)</bdi> + رايل <bdi dir="ltr" class="paren-unit">(<span class="en-term">NGT</span>)</bdi> + <span class="en-term">Erect/Supine Abdominal X-Ray</span> واستشارة جراحة.</td>
                   </tr>
                   <tr>
-                    <td><strong>5. الزائدة الدودية المبكرة</strong><br><span class="en-term">Early Acute Appendicitis</span></td>
-                    <td>مغص مبهم حول السرة (<span class="en-term">T10 Visceral Pain</span>) مع غثيان.</td>
-                    <td><strong>فقدان شهية قطعي (<span class="en-term">Absolute Anorexia &gt;95%</span>)</strong>، ثم هجرة الألم خلال 4–6 ساعات ليستقر في الربع السفلي الأيمن (<span class="en-term">RLQ - McBurney's</span>) ويزداد بالحركة والكحة.</td>
-                    <td>منع المسكنات القوية قبل فحص الجراح + سونار بطن وحوض وصورة دم.</td>
+                    <td data-label="الكارثة المتنكرة ( The Dangerous Mimic )"><strong>5. الزائدة الدودية المبكرة</strong><br><span class="en-term">Early Acute Appendicitis</span></td>
+                    <td data-label="المظهر المخادع الشبيه بالـ IBS">مغص مبهم حول السرة <bdi dir="ltr" class="paren-unit">(<span class="en-term">T10 Visceral Pain</span>)</bdi> مع غثيان.</td>
+                    <td data-label="البصمة الإكلينيكية الكاشفة بجانب السرير ( Unmasking Clues )"><strong>فقدان شهية قطعي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Absolute Anorexia &gt;95%</span>)</bdi></strong>، ثم هجرة الألم خلال 4–6 ساعات ليستقر في الربع السفلي الأيمن <bdi dir="ltr" class="paren-unit">(<span class="en-term">RLQ - McBurney's</span>)</bdi> ويزداد بالحركة والكحة.</td>
+                    <td data-label="الإجراء السريري الفوري المنقذ للحياة ( Action Plan )">منع المسكنات القوية قبل فحص الجراح + سونار بطن وحوض وصورة دم.</td>
                   </tr>
                 </tbody>
               </table>
@@ -2465,7 +2490,7 @@
               </label>
               <span class="micro-badge">Micro-section 3</span>
               <span class="sub-badge">Subsection B: Bedside Maneuvers &amp; Biomarkers</span>
-              <span class="acc-title">مناورات القرع والجس (<span class="en-term">Tympany vs Shifting Dullness</span>) والرادارات المخبرية الاستبعادية (<span class="en-term">Fecal Calprotectin, Anti-tTG IgA &amp; CBC</span>)</span>
+              <span class="acc-title">مناورات القرع والجس <bdi dir="ltr" class="paren-unit">(<span class="en-term">Tympany vs Shifting Dullness</span>)</bdi> والرادارات المخبرية الاستبعادية <bdi dir="ltr">(&#8288;<span class="en-term">Fecal Calprotectin, Anti-tTG IgA &amp; CBC</span>&#8288;)</bdi></span>
             </div>
             <span class="acc-chevron">▼</span>
           </div>
@@ -2474,20 +2499,20 @@
               <div class="calc-card" style="border-top:4px solid var(--primary);">
                 <div class="calc-title">🥁 1. الفحص التنفيذي: تمييز الغازات الوظيفية عن الاستسقاء والكتل</div>
                 <p style="font-size:0.85rem;">
-                  • <strong>مناورة القرع السريري (<span class="en-term">Abdominal Percussion</span>):</strong><br>
-                  &nbsp;&nbsp;— <strong>الانتفاخ الغازي الوظيفي (<span class="en-term">Functional Flatus</span>):</strong> رنين طبلي منتشر ومتناسق فوق الأرباع الأربعة (<span class="en-term">Generalized Tympanitic Note</span>).<br>
-                  &nbsp;&nbsp;— <strong>الاستسقاء البريتوني (<span class="en-term">Ascites</span>):</strong> أصمية في الجانبين تتحرك عند تقليب المريض على جنبه (<strong><span class="en-term">Positive Shifting Dullness</span></strong>) — إياك ووصف فحم نشط لمريض بطنه ممتلئة بسائل تليف كبدي أو أورام بريتونية!<br>
-                  • <strong>الجس العميق (<span class="en-term">Deep Palpation</span>):</strong> في الـ <span class="en-term">IBS</span> قد تحس القولون السيني كحبل عضلي طري متقلص (<span class="en-term">Palpable tender sigmoid cord</span>)؛ أما الإحساس بكتلة صلبة عقيدية ثابتة (<span class="en-term">Hard, irregular, fixed mass</span>) فيقطع بوجود ورم عضوي.
+                  • <strong>مناورة القرع السريري <bdi dir="ltr" class="paren-unit">(<span class="en-term">Abdominal Percussion</span>)</bdi>:</strong><br>
+                  &nbsp;&nbsp;— <strong>الانتفاخ الغازي الوظيفي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Functional Flatus</span>)</bdi>:</strong> رنين طبلي منتشر ومتناسق فوق الأرباع الأربعة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Generalized Tympanitic Note</span>)</bdi>.<br>
+                  &nbsp;&nbsp;— <strong>الاستسقاء البريتوني <bdi dir="ltr" class="paren-unit">(<span class="en-term">Ascites</span>)</bdi>:</strong> أصمية في الجانبين تتحرك عند تقليب المريض على جنبه (<strong><span class="en-term">Positive Shifting Dullness</span></strong>) — إياك ووصف فحم نشط لمريض بطنه ممتلئة بسائل تليف كبدي أو أورام بريتونية!<br>
+                  • <strong>الجس العميق <bdi dir="ltr" class="paren-unit">(<span class="en-term">Deep Palpation</span>)</bdi>:</strong> في الـ <span class="en-term">IBS</span> قد تحس القولون السيني كحبل عضلي طري متقلص <bdi dir="ltr" class="paren-unit">(<span class="en-term">Palpable tender sigmoid cord</span>)</bdi>؛ أما الإحساس بكتلة صلبة عقيدية ثابتة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hard, irregular, fixed mass</span>)</bdi> فيقطع بوجود ورم عضوي.
                 </p>
               </div>
               <div class="calc-card" style="border-top:4px solid var(--accent);">
                 <div class="calc-title" style="color:var(--accent);">🧪 2. الحصن المخبري الفاصل: <span class="en-term">Fecal Calprotectin &amp; Anti-tTG IgA</span></div>
                 <p style="font-size:0.85rem;">
-                  • <strong>كالبروتكتين البراز (<span class="en-term">Fecal Calprotectin</span>):</strong> بروتين يفرز من سيتوبلازم خلايا <span class="en-term">Neutrophils</span> المهاجرة لجدار الأمعاء الملتهب:<br>
-                  &nbsp;&nbsp;— <span class="math-pill">&lt; 50 mcg/g</span>: ينفي التهاب الأمعاء العضوي (<span class="en-term">IBD</span>) بحساسية &gt;98% ويثبت <span class="en-term">IBS</span>.<br>
-                  &nbsp;&nbsp;— <span class="math-pill">&gt; 150–200 mcg/g</span>: يثبت وجود التهاب وتقرح خلوي نشط (<span class="en-term">IBD</span>) ويوجب منظار القولون.<br>
-                  &nbsp;&nbsp;— ⚠️ <strong>فخ السلبية الكاذبة (<span class="en-term">Steroid-Induced False Low</span>):</strong> تناول المريض لأقراص أو حقن الكورتيزون (<span class="en-term">Systemic Corticosteroids</span>) يثبط هجرة الـ <span class="en-term">Neutrophils</span> للأمعاء فيعطي رقم كالبروتكتين منخفضاً خادعاً!<br>
-                  • <strong>مسح السيلياك (<span class="en-term">Anti-tTG IgA + Total Serum IgA</span>):</strong> نقيس <span class="en-term">Total IgA</span> معه دائماً لأن 2–3% من مرضى السيلياك لديهم <span class="en-term">Selective IgA Deficiency</span> يعطي سلبية كاذبة لو لم نقس الـ <span class="en-term">IgA</span> الكلي!
+                  • <strong>كالبروتكتين البراز <bdi dir="ltr" class="paren-unit">(<span class="en-term">Fecal Calprotectin</span>)</bdi>:</strong> بروتين يفرز من سيتوبلازم خلايا <span class="en-term">Neutrophils</span> المهاجرة لجدار الأمعاء الملتهب:<br>
+                  &nbsp;&nbsp;— <span class="math-pill">&lt; 50 mcg/g</span>: ينفي التهاب الأمعاء العضوي <bdi dir="ltr" class="paren-unit">(<span class="en-term">IBD</span>)</bdi> بحساسية &gt;98% ويثبت <span class="en-term">IBS</span>.<br>
+                  &nbsp;&nbsp;— <span class="math-pill">&gt; 150–200 mcg/g</span>: يثبت وجود التهاب وتقرح خلوي نشط <bdi dir="ltr" class="paren-unit">(<span class="en-term">IBD</span>)</bdi> ويوجب منظار القولون.<br>
+                  &nbsp;&nbsp;— ⚠️ <strong>فخ السلبية الكاذبة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Steroid-Induced False Low</span>)</bdi>:</strong> تناول المريض لأقراص أو حقن الكورتيزون <bdi dir="ltr" class="paren-unit">(<span class="en-term">Systemic Corticosteroids</span>)</bdi> يثبط هجرة الـ <span class="en-term">Neutrophils</span> للأمعاء فيعطي رقم كالبروتكتين منخفضاً خادعاً!<br>
+                  • <strong>مسح السيلياك <bdi dir="ltr">(&#8288;<span class="en-term">Anti-tTG IgA + Total Serum IgA</span>&#8288;)</bdi>:</strong> نقيس <span class="en-term">Total IgA</span> معه دائماً لأن 2–3% من مرضى السيلياك لديهم <span class="en-term">Selective IgA Deficiency</span> يعطي سلبية كاذبة لو لم نقس الـ <span class="en-term">IgA</span> الكلي!
                 </p>
               </div>
             </div>
@@ -2499,39 +2524,39 @@
                     <th>الفحص السريري أو المخبري</th>
                     <th>النتيجة المرصودة</th>
                     <th>المدلول الفسيولوجي والخلوي</th>
-                    <th>القرار الطبي المباشر (<span class="en-term">Action</span>)</th>
+                    <th>القرار الطبي المباشر <bdi dir="ltr" class="paren-unit">(<span class="en-term">Action</span>)</bdi></th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <td><strong>Abdominal Percussion</strong></td>
-                    <td><span class="en-term">Generalized Tympany</span> (بدون <span class="en-term">Shifting Dullness</span>)</td>
-                    <td>تمدد غازي وظيفي متناسق داخل القولون.</td>
-                    <td>يتماشى مع <span class="en-term">IBS</span>؛ استمر في خطة العلاج الوظيفي.</td>
+                    <td data-label="الفحص السريري أو المخبري"><strong>Abdominal Percussion</strong></td>
+                    <td data-label="النتيجة المرصودة"><span class="en-term">Generalized Tympany</span> (بدون <span class="en-term">Shifting Dullness</span>)</td>
+                    <td data-label="المدلول الفسيولوجي والخلوي">تمدد غازي وظيفي متناسق داخل القولون.</td>
+                    <td data-label="القرار الطبي المباشر ( Action )">يتماشى مع <span class="en-term">IBS</span>؛ استمر في خطة العلاج الوظيفي.</td>
                   </tr>
                   <tr>
-                    <td><strong>Fecal Calprotectin</strong></td>
-                    <td><span class="math-pill">&lt; 50 mcg/g</span> (بشرط عدم تناول كورتيزون)</td>
-                    <td>غياب هجرة خلايا <span class="en-term">Neutrophils</span> وسلامة الغشاء المخاطي.</td>
-                    <td>تأكيد تشخيص <span class="en-term">IBS</span> وتجنب المناظير غير المبررة.</td>
+                    <td data-label="الفحص السريري أو المخبري"><strong>Fecal Calprotectin</strong></td>
+                    <td data-label="النتيجة المرصودة"><span class="math-pill">&lt; 50 mcg/g</span> (بشرط عدم تناول كورتيزون)</td>
+                    <td data-label="المدلول الفسيولوجي والخلوي">غياب هجرة خلايا <span class="en-term">Neutrophils</span> وسلامة الغشاء المخاطي.</td>
+                    <td data-label="القرار الطبي المباشر ( Action )">تأكيد تشخيص <span class="en-term">IBS</span> وتجنب المناظير غير المبررة.</td>
                   </tr>
                   <tr>
-                    <td><strong>Fecal Calprotectin</strong></td>
-                    <td><span class="math-pill">&gt; 150–200 mcg/g</span></td>
-                    <td>غزو التهابي وتدمير نسيجي مخاطي نشط (<span class="en-term">IBD</span>).</td>
-                    <td>إيقاف علاج الـ <span class="en-term">IBS</span> وإحالة فورية لـ <span class="en-term">Colonoscopy + Biopsies</span>.</td>
+                    <td data-label="الفحص السريري أو المخبري"><strong>Fecal Calprotectin</strong></td>
+                    <td data-label="النتيجة المرصودة"><span class="math-pill">&gt; 150–200 mcg/g</span></td>
+                    <td data-label="المدلول الفسيولوجي والخلوي">غزو التهابي وتدمير نسيجي مخاطي نشط <bdi dir="ltr" class="paren-unit">(<span class="en-term">IBD</span>)</bdi>.</td>
+                    <td data-label="القرار الطبي المباشر ( Action )">إيقاف علاج الـ <span class="en-term">IBS</span> وإحالة فورية لـ <span class="en-term">Colonoscopy + Biopsies</span>.</td>
                   </tr>
                   <tr>
-                    <td><strong>Anti-tTG IgA + Total IgA</strong></td>
-                    <td>إيجابي مرتفع</td>
-                    <td>مناعة ذاتية ضد الجلوتين وتدمير خملات الأمعاء (<span class="en-term">Villous atrophy</span>).</td>
-                    <td>تأكيد <span class="en-term">Celiac Disease</span> بالمنظار العلوي وبدء حمية خالية من الجلوتين مدى الحياة.</td>
+                    <td data-label="الفحص السريري أو المخبري"><strong>Anti-tTG IgA + Total IgA</strong></td>
+                    <td data-label="النتيجة المرصودة">إيجابي مرتفع</td>
+                    <td data-label="المدلول الفسيولوجي والخلوي">مناعة ذاتية ضد الجلوتين وتدمير خملات الأمعاء <bdi dir="ltr" class="paren-unit">(<span class="en-term">Villous atrophy</span>)</bdi>.</td>
+                    <td data-label="القرار الطبي المباشر ( Action )">تأكيد <span class="en-term">Celiac Disease</span> بالمنظار العلوي وبدء حمية خالية من الجلوتين مدى الحياة.</td>
                   </tr>
                   <tr>
-                    <td><strong>CBC (Hemoglobin &amp; MCV)</strong></td>
-                    <td><span class="en-term">Microcytic Hypochromic Anemia</span></td>
-                    <td>نزيف هضمي ميكروسكوبي مزمن (<span class="en-term">Right-sided Colon Cancer / IBD / Celiac</span>).</td>
-                    <td>إلغاء التشخيص الوظيفي وإحالة فورية للمناظير العلوية والسفلية.</td>
+                    <td data-label="الفحص السريري أو المخبري"><strong>CBC (Hemoglobin &amp; MCV)</strong></td>
+                    <td data-label="النتيجة المرصودة"><span class="en-term">Microcytic Hypochromic Anemia</span></td>
+                    <td data-label="المدلول الفسيولوجي والخلوي">نزيف هضمي ميكروسكوبي مزمن <bdi dir="ltr">(&#8288;<span class="en-term">Right-sided Colon Cancer / IBD / Celiac</span>&#8288;)</bdi>.</td>
+                    <td data-label="القرار الطبي المباشر ( Action )">إلغاء التشخيص الوظيفي وإحالة فورية للمناظير العلوية والسفلية.</td>
                   </tr>
                 </tbody>
               </table>
@@ -2549,19 +2574,19 @@
               </label>
               <span class="micro-badge">Micro-section 4</span>
               <span class="sub-badge">Subsection B: Colonoscopy &amp; Microscopic Colitis</span>
-              <span class="acc-title">الخطوط الحمراء لمنظار القولون (<span class="en-term">Colonoscopy</span>) وفك شفرة التهاب القولون المجهري (<span class="en-term">Lymphocytic vs Collagenous Colitis</span>)</span>
+              <span class="acc-title">الخطوط الحمراء لمنظار القولون <bdi dir="ltr" class="paren-unit">(<span class="en-term">Colonoscopy</span>)</bdi> وفك شفرة التهاب القولون المجهري <bdi dir="ltr">(&#8288;<span class="en-term">Lymphocytic vs Collagenous Colitis</span>&#8288;)</bdi></span>
             </div>
             <span class="acc-chevron">▼</span>
           </div>
           <div class="accordion-body">
             <div class="grid-2" style="margin-bottom:0.85rem;">
               <div class="calc-card" style="border-top:4px solid var(--danger);">
-                <div class="calc-title" style="color:var(--danger);">🔭 1. متى يصبح منظار القولون الشامل (<span class="en-term">Colonoscopy</span>) إجبارياً قانونياً؟</div>
+                <div class="calc-title" style="color:var(--danger);">🔭 1. متى يصبح منظار القولون الشامل <bdi dir="ltr" class="paren-unit">(<span class="en-term">Colonoscopy</span>)</bdi> إجبارياً قانونياً؟</div>
                 <p style="font-size:0.85rem;">
                   1) <strong>السن الحرج (<span class="math-pill">Age ≥ 45–50 Years</span>):</strong> أي أعراض مستحدثة لتغير طبيعة التبرز.<br>
-                  2) <strong>النزيف الظاهر أو الخفي (<span class="en-term">Hematochezia or Positive FOBT</span>)</strong>.<br>
-                  3) <strong>الأعراض البنيوية (<span class="en-term">Weight Loss &gt;10%, Fever, or Nocturnal Diarrhea</span>)</strong>.<br>
-                  4) <strong>الشذوذات المخبرية (<span class="en-term">Iron Deficiency Anemia, High CRP/ESR, or Calprotectin &gt;150</span>)</strong>.<br>
+                  2) <strong>النزيف الظاهر أو الخفي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hematochezia or Positive FOBT</span>)</bdi></strong>.<br>
+                  3) <strong>الأعراض البنيوية <bdi dir="ltr">(&#8288;<span class="en-term">Weight Loss &gt;10%, Fever, or Nocturnal Diarrhea</span>&#8288;)</bdi></strong>.<br>
+                  4) <strong>الشذوذات المخبرية <bdi dir="ltr">(&#8288;<span class="en-term">Iron Deficiency Anemia, High CRP/ESR, or Calprotectin &gt;150</span>&#8288;)</bdi></strong>.<br>
                   5) <strong>التاريخ العائلي لـ <span class="en-term">CRC or IBD</span></strong>، أو <strong>الإسهال المائي المزمن غير المستجيب</strong> (لأخذ خزعات عشوائية!).
                 </p>
               </div>
@@ -2569,17 +2594,17 @@
                 <div class="calc-title" style="color:var(--purple);">🔬 2. فخ المنظار السليم ظاهرياً: <span class="en-term">Microscopic Colitis</span></div>
                 <p style="font-size:0.85rem;">
                   • في مرضى الإسهال المائي المزمن غير المدمم (خاصة السيدات &gt;45 سنة أو من يتناولون <strong><span class="generic-pill">Lansoprazole / PPIs, NSAIDs, or SSRIs</span></strong>)، يبدو القولون بالعين المجردة في المنظار سليماً تماماً (<strong><span class="en-term">Grossly Normal Colonic Mucosa</span></strong>)!<br>
-                  • لا يُكتشف المرض إلا بأخذ <strong>خزعات عشوائية متسلسلة من القولون الأيمن والأيسر (<span class="en-term">Random Serial Colonic Biopsies</span>)</strong>:<br>
-                  &nbsp;&nbsp;— <strong>1) التهاب القولون الليمفاوي (<span class="en-term">Lymphocytic Colitis</span>):</strong> غزو خلايا ليمفاوية داخل الطلائية بمعدل <span class="math-pill">&gt; 20 Intraepithelial Lymphocytes (IELs) per 100 surface epithelial cells</span>.<br>
-                  &nbsp;&nbsp;— <strong>2) التهاب القولون الكولاجيني (<span class="en-term">Collagenous Colitis</span>):</strong> ترسب شريط كولاجيني سميك عازل تحت الطلائية بسمك <span class="math-pill">&gt; 10 μm (Subepithelial Collagen Band)</span> يمنع امتصاص الماء والأملاح.<br>
+                  • لا يُكتشف المرض إلا بأخذ <strong>خزعات عشوائية متسلسلة من القولون الأيمن والأيسر <bdi dir="ltr">(&#8288;<span class="en-term">Random Serial Colonic Biopsies</span>&#8288;)</bdi></strong>:<br>
+                  &nbsp;&nbsp;— <strong>1) التهاب القولون الليمفاوي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Lymphocytic Colitis</span>)</bdi>:</strong> غزو خلايا ليمفاوية داخل الطلائية بمعدل <span class="math-pill">&gt; 20 Intraepithelial Lymphocytes (IELs) per 100 surface epithelial cells</span>.<br>
+                  &nbsp;&nbsp;— <strong>2) التهاب القولون الكولاجيني <bdi dir="ltr" class="paren-unit">(<span class="en-term">Collagenous Colitis</span>)</bdi>:</strong> ترسب شريط كولاجيني سميك عازل تحت الطلائية بسمك <span class="math-pill">&gt; 10 μm (Subepithelial Collagen Band)</span> يمنع امتصاص الماء والأملاح.<br>
                   • <strong>العلاج الحاسم:</strong> إيقاف الدواء المسبب فوراً + الكورتيزون الموضعي ذو الأيض الكبدي الأول العالي <strong><span class="generic-pill">Budesonide</span> (<span class="trade-pill">Entocort / Budenofalk 9 mg/day PO for 6–8 weeks</span>)</strong>.
                 </p>
               </div>
             </div>
 
             <div class="callout callout-warning">
-              <div class="callout-title">⚖️ لؤلؤة الحماية القانونية في خطاب تحويل المنظار (<span class="en-term">The Random Biopsy Request Shield</span>)</div>
-              <p>عند تحويل أي مريض إسهال مائي مزمن لمنظار القولون، اكتب بخط يدك في ورقة التحويل. <strong>«برجاء أخذ خزعات عشوائية متسلسلة من القولون حتى لو كان الغشاء المخاطي سليماً ظاهرياً لاستبعاد التهاب القولون المجهري (<span class="en-term">Please take serial random colonic biopsies from normal-appearing mucosa to rule out Microscopic Colitis</span>)»</strong>.</p>
+              <div class="callout-title">⚖️ لؤلؤة الحماية القانونية في خطاب تحويل المنظار <bdi dir="ltr">(&#8288;<span class="en-term">The Random Biopsy Request Shield</span>&#8288;)</bdi></div>
+              <p>عند تحويل أي مريض إسهال مائي مزمن لمنظار القولون، اكتب بخط يدك في ورقة التحويل. <strong>«برجاء أخذ خزعات عشوائية متسلسلة من القولون حتى لو كان الغشاء المخاطي سليماً ظاهرياً لاستبعاد التهاب القولون المجهري <bdi dir="ltr">(&#8288;<span class="en-term">Please take serial random colonic biopsies from normal-appearing mucosa to rule out Microscopic Colitis</span>&#8288;)</bdi>»</strong>.</p>
             </div>
           </div>
         </article>
@@ -2601,24 +2626,24 @@
           <div class="accordion-body">
             <div class="grid-2" style="margin-bottom:0.85rem;">
               <div class="calc-card" style="border-top:4px solid var(--success);">
-                <div class="calc-title" style="color:var(--success);">💊 1. مدرستا مضادات التقلص في السوق المصري (<span class="en-term">Antispasmodics</span>)</div>
+                <div class="calc-title" style="color:var(--success);">💊 1. مدرستا مضادات التقلص في السوق المصري <bdi dir="ltr" class="paren-unit">(<span class="en-term">Antispasmodics</span>)</bdi></div>
                 <p style="font-size:0.85rem;">
-                  • <strong>المدرسة الأولى — حواصر قنوات الكالسيوم الملساء المباشرة (<span class="en-term">Direct Smooth-Muscle L-Type Calcium Channel Blockers</span>):</strong><br>
+                  • <strong>المدرسة الأولى — حواصر قنوات الكالسيوم الملساء المباشرة <bdi dir="ltr">(&#8288;<span class="en-term">Direct Smooth-Muscle L-Type Calcium Channel Blockers</span>&#8288;)</bdi>:</strong><br>
                   &nbsp;&nbsp;— الأدوية: <span class="generic-pill">Mebeverine</span> (<span class="trade-pill">Duspatalin 135/200mg / Coloverin</span>) و <span class="generic-pill">Otilonium Bromide</span> (<span class="trade-pill">Spasmomen 40mg</span>) و <span class="generic-pill">Pinaverium</span> (<span class="trade-pill">Eldicet 50mg</span>).<br>
-                  &nbsp;&nbsp;— <em>الميكانيكا والميزة:</em> تغلق قنوات <span class="en-term">L-type Ca2+</span> في عضلات القولون فتمنع انقباض الأكتين والميوسين <strong>دون أي تأثير مضاد للكولين (<span class="en-term">Zero Anticholinergic Side Effects</span>)</strong>. لذا فهي <strong>الخيار الآمن الوحيد في كبار السن ومرضى تضخم البروستاتا (<span class="en-term">BPH</span>) والمياه الزرقاء (<span class="en-term">Narrow-angle Glaucoma</span>)</strong>!<br>
-                  • <strong>المدرسة الثانية — مضادات المسكارين (<span class="en-term">Anticholinergic M3 Blockers</span>):</strong><br>
+                  &nbsp;&nbsp;— <em>الميكانيكا والميزة:</em> تغلق قنوات <span class="en-term">L-type Ca2+</span> في عضلات القولون فتمنع انقباض الأكتين والميوسين <strong>دون أي تأثير مضاد للكولين <bdi dir="ltr">(&#8288;<span class="en-term">Zero Anticholinergic Side Effects</span>&#8288;)</bdi></strong>. لذا فهي <strong>الخيار الآمن الوحيد في كبار السن ومرضى تضخم البروستاتا <bdi dir="ltr" class="paren-unit">(<span class="en-term">BPH</span>)</bdi> والمياه الزرقاء <bdi dir="ltr" class="paren-unit">(<span class="en-term">Narrow-angle Glaucoma</span>)</bdi></strong>!<br>
+                  • <strong>المدرسة الثانية — مضادات المسكارين <bdi dir="ltr" class="paren-unit">(<span class="en-term">Anticholinergic M3 Blockers</span>)</bdi>:</strong><br>
                   &nbsp;&nbsp;— الأدوية: <span class="generic-pill">Hyoscine Butylbromide</span> (<span class="trade-pill">Buscopan</span>) و <span class="generic-pill">Clidinium</span> (<span class="trade-pill">Librax</span>).<br>
-                  &nbsp;&nbsp;— ☠️ <em>فخ المسنين القاتل:</em> حقن <span class="trade-pill">Buscopan</span> في رجل مسن يغلق مستقبلات <span class="en-term">M3</span> فيشل عضلة المثانة (<span class="en-term">Detrusor relaxation</span>) ويقبض صمام الإحليل الداخلي فيفجر <strong>احتباساً بولياً حاداً (<span class="en-term">Acute Urinary Retention</span>)!</strong>
+                  &nbsp;&nbsp;— ☠️ <em>فخ المسنين القاتل:</em> حقن <span class="trade-pill">Buscopan</span> في رجل مسن يغلق مستقبلات <span class="en-term">M3</span> فيشل عضلة المثانة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Detrusor relaxation</span>)</bdi> ويقبض صمام الإحليل الداخلي فيفجر <strong>احتباساً بولياً حاداً <bdi dir="ltr" class="paren-unit">(<span class="en-term">Acute Urinary Retention</span>)</bdi>!</strong>
                 </p>
               </div>
               <div class="calc-card" style="border-top:4px solid var(--primary);">
                 <div class="calc-title">⚖️ 2. حوكمة الملينات في <span class="en-term">IBS-C</span> ومضادات الإسهال في <span class="en-term">IBS-D</span></div>
                 <p style="font-size:0.85rem;">
-                  • <strong>في نمط الإمساك (<span class="en-term">IBS-C — Osmotic Laxatives vs Stimulants</span>):</strong><br>
-                  &nbsp;&nbsp;— <strong>الاختيار الأول المعتمد (<span class="en-term">Polyethylene Glycol / Macrogol</span>):</strong> <span class="trade-pill">Movicol / Miralax Sachets</span> يحتفظ بالماء عبر روابط هيدروجينية دون تخمير بكتيري (<strong>أقل بكثير في الغازات والانتفاخ من اللاكتولوز!</strong>).<br>
-                  &nbsp;&nbsp;— <strong>البديل الثاني (<span class="en-term">Lactulose</span>):</strong> <span class="trade-pill">Duphalac / Sedalac Syp</span> (قد يزيد الغازات بالتخمير البكتيري).<br>
-                  &nbsp;&nbsp;— ⛔ <strong>حظر الملينات المحفزة المزمنة (<span class="generic-pill">Senna / Bisacodyl</span> — <span class="trade-pill">Sanalax / Laxamag / Picolax</span>):</strong> تسبب تلف الضفيرة العصبية (<span class="en-term">Myenteric Plexus Destruction</span>) وتفجر <strong>القولون الكسول المستعصي (<span class="en-term">Cathartic Colon</span>)</strong>!<br>
-                  • <strong>في نمط الإسهال (<span class="en-term">IBS-D — Loperamide Stewardship</span>):</strong><br>
+                  • <strong>في نمط الإمساك <bdi dir="ltr">(&#8288;<span class="en-term">IBS-C — Osmotic Laxatives vs Stimulants</span>&#8288;)</bdi>:</strong><br>
+                  &nbsp;&nbsp;— <strong>الاختيار الأول المعتمد <bdi dir="ltr">(&#8288;<span class="en-term">Polyethylene Glycol / Macrogol</span>&#8288;)</bdi>:</strong> <span class="trade-pill">Movicol / Miralax Sachets</span> يحتفظ بالماء عبر روابط هيدروجينية دون تخمير بكتيري (<strong>أقل بكثير في الغازات والانتفاخ من اللاكتولوز!</strong>).<br>
+                  &nbsp;&nbsp;— <strong>البديل الثاني <bdi dir="ltr" class="paren-unit">(<span class="en-term">Lactulose</span>)</bdi>:</strong> <span class="trade-pill">Duphalac / Sedalac Syp</span> (قد يزيد الغازات بالتخمير البكتيري).<br>
+                  &nbsp;&nbsp;— ⛔ <strong>حظر الملينات المحفزة المزمنة (<span class="generic-pill">Senna / Bisacodyl</span> — <span class="trade-pill">Sanalax / Laxamag / Picolax</span>):</strong> تسبب تلف الضفيرة العصبية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Myenteric Plexus Destruction</span>)</bdi> وتفجر <strong>القولون الكسول المستعصي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Cathartic Colon</span>)</bdi></strong>!<br>
+                  • <strong>في نمط الإسهال <bdi dir="ltr">(&#8288;<span class="en-term">IBS-D — Loperamide Stewardship</span>&#8288;)</bdi>:</strong><br>
                   &nbsp;&nbsp;— <span class="trade-pill">Imodium / Motilong 2mg</span> (<span class="generic-pill">Loperamide — Peripheral Mu-Opioid Agonist</span>): يبطئ الحركة الدودية ويزيد نغمة الصمام الشرجي. يُستخدم <strong>عند اللزوم فقط</strong>، ويُحظر في الإسهال البكتيري الحموي/المدمم أو الاستخدام المزمن المفرط لتجنب <span class="en-term">Paralytic Ileus &amp; Toxic Megacolon</span>.
                 </p>
               </div>
@@ -2636,37 +2661,37 @@
               </label>
               <span class="micro-badge">Micro-section 6</span>
               <span class="sub-badge">Subsection C: Neuromodulators &amp; SIBO/Xifaxan</span>
-              <span class="acc-title">معدلات الأعصاب بالجرعات الحشوية المنخفضة (<span class="en-term">Low-Dose TCAs vs SSRIs</span>) وعلاج متلازمة <span class="en-term">SIBO</span> بـ <span class="en-term">Rifaximin (Xifaxan)</span></span>
+              <span class="acc-title">معدلات الأعصاب بالجرعات الحشوية المنخفضة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Low-Dose TCAs vs SSRIs</span>)</bdi> وعلاج متلازمة <span class="en-term">SIBO</span> بـ <span class="en-term">Rifaximin (Xifaxan)</span></span>
             </div>
             <span class="acc-chevron">▼</span>
           </div>
           <div class="accordion-body">
             <div class="grid-2" style="margin-bottom:0.85rem;">
               <div class="calc-card" style="border-top:4px solid var(--purple);">
-                <div class="calc-title" style="color:var(--purple);">🧠 1. التوظيف الموجه لمعدلات الأعصاب الحشوية (<span class="en-term">Gut-Brain Neuromodulators</span>)</div>
+                <div class="calc-title" style="color:var(--purple);">🧠 1. التوظيف الموجه لمعدلات الأعصاب الحشوية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Gut-Brain Neuromodulators</span>)</bdi></div>
                 <p style="font-size:0.85rem;">
                   تُستخدم بجرعات حشوية صغيرة جداً (ربع إلى ثلث الجرعة النفسية) لإعادة ضبط مسارات الألم في الحبل الشوكي والـ <span class="en-term">ENS</span>:<br>
-                  • <strong>أولاً: ثلاثية الحلقات (<span class="en-term">Low-Dose TCAs</span>) ⟵ السلاح الذهبي لـ <span class="en-term">IBS-D</span>:</strong><br>
+                  • <strong>أولاً: ثلاثية الحلقات <bdi dir="ltr" class="paren-unit">(<span class="en-term">Low-Dose TCAs</span>)</bdi> ⟵ السلاح الذهبي لـ <span class="en-term">IBS-D</span>:</strong><br>
                   &nbsp;&nbsp;— الدواء والجرعة: <span class="generic-pill">Amitriptyline</span> (<span class="trade-pill">Tryptizol 10 mg to 25 mg</span>) <strong>قرص واحد ليلاً قبل النوم</strong>.<br>
-                  &nbsp;&nbsp;— <em>الآلية المزدوجة:</em> 1) يغلق قنوات الصوديوم ومستقبلات الألم المركزية فيرفع عتبة ألم الأحشاء (<span class="en-term">Visceral analgesia</span>)، 2) يمتلك تأثيراً مضاداً للكولين (<span class="en-term">Anticholinergic slowing of transit</span>) يبطئ الأمعاء السريعة ويوقف الإسهال!<br>
-                  • <strong>ثانياً: مثبطات استرداد السيروتونين (<span class="en-term">SSRIs</span>) ⟵ السلاح الموجه لـ <span class="en-term">IBS-C</span>:</strong><br>
+                  &nbsp;&nbsp;— <em>الآلية المزدوجة:</em> 1) يغلق قنوات الصوديوم ومستقبلات الألم المركزية فيرفع عتبة ألم الأحشاء <bdi dir="ltr" class="paren-unit">(<span class="en-term">Visceral analgesia</span>)</bdi>، 2) يمتلك تأثيراً مضاداً للكولين <bdi dir="ltr">(&#8288;<span class="en-term">Anticholinergic slowing of transit</span>&#8288;)</bdi> يبطئ الأمعاء السريعة ويوقف الإسهال!<br>
+                  • <strong>ثانياً: مثبطات استرداد السيروتونين <bdi dir="ltr" class="paren-unit">(<span class="en-term">SSRIs</span>)</bdi> ⟵ السلاح الموجه لـ <span class="en-term">IBS-C</span>:</strong><br>
                   &nbsp;&nbsp;— الدواء والجرعة: <span class="generic-pill">Fluoxetine</span> (<span class="trade-pill">Philozac 10–20 mg</span>) أو <span class="generic-pill">Citalopram</span> (<span class="trade-pill">Cipram 10–20 mg</span>) <strong>قرص واحد صباحاً</strong>.<br>
-                  &nbsp;&nbsp;— <em>الآلية المزدوجة:</em> يرفع السيروتونين المعوي فيحفز مستقبلات <span class="en-term">5-HT4</span> الدودية (<span class="en-term">Prokinetic effect</span>) فيعالج الإمساك والقلق الحشوي معاً!
+                  &nbsp;&nbsp;— <em>الآلية المزدوجة:</em> يرفع السيروتونين المعوي فيحفز مستقبلات <span class="en-term">5-HT4</span> الدودية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Prokinetic effect</span>)</bdi> فيعالج الإمساك والقلق الحشوي معاً!
                 </p>
               </div>
               <div class="calc-card" style="border-top:4px solid var(--accent);">
                 <div class="calc-title" style="color:var(--accent);">🦠 2. متلازمة <span class="en-term">SIBO</span> وبروتوكول <span class="en-term">Rifaximin (Xifaxan)</span></div>
                 <p style="font-size:0.85rem;">
-                  • <strong>الفسيولوجيا المرضية لـ <span class="en-term">Small Intestinal Bacterial Overgrowth (SIBO)</span>:</strong> هجرة بكتيريا القولون لتستوطن الأمعاء الدقيقة، فتقوم بتخمير الكربوهيدرات فور تناول الطعام (<span class="en-term">Premature bacterial fermentation</span>). منتجة كميات هائلة من غاز الهيدروجين (<span class="en-term">H2 — associated with IBS-D</span>) أو الميثان (<span class="en-term">CH4 — Methanobrevibacter smithii, slows transit causing IBS-C</span>).<br>
+                  • <strong>الفسيولوجيا المرضية لـ <span class="en-term">Small Intestinal Bacterial Overgrowth (SIBO)</span>:</strong> هجرة بكتيريا القولون لتستوطن الأمعاء الدقيقة، فتقوم بتخمير الكربوهيدرات فور تناول الطعام <bdi dir="ltr">(&#8288;<span class="en-term">Premature bacterial fermentation</span>&#8288;)</bdi>. منتجة كميات هائلة من غاز الهيدروجين <bdi dir="ltr" class="paren-unit">(<span class="en-term">H2 — associated with IBS-D</span>)</bdi> أو الميثان <bdi dir="ltr">(&#8288;<span class="en-term">CH4 — Methanobrevibacter smithii, slows transit causing IBS-C</span>&#8288;)</bdi>.<br>
                   • <strong>الفحص التشخيصي المعياري:</strong> <span class="en-term">Lactulose / Glucose Hydrogen Breath Test</span> (رصد قفزة هيدروجين مبكرة <span class="math-pill">Early H2 Peak &lt; 90 Minutes</span>).<br>
-                  • <strong>السلاح الموضعي الكاسح (<span class="generic-pill">Rifaximin</span> — <span class="trade-pill">Xifaxan / Rifaximin / Gastrobiotic 550mg</span>):</strong> مضاد حيوي معوي انتقائي لا يُمتص للدم (<span class="en-term">&lt;0.4% systemic absorption</span>) يذوب في العصارة المرارية ليطهر الأمعاء الدقيقة.<br>
+                  • <strong>السلاح الموضعي الكاسح (<span class="generic-pill">Rifaximin</span> — <span class="trade-pill">Xifaxan / Rifaximin / Gastrobiotic 550mg</span>):</strong> مضاد حيوي معوي انتقائي لا يُمتص للدم <bdi dir="ltr" class="paren-unit">(<span class="en-term">&lt;0.4% systemic absorption</span>)</bdi> يذوب في العصارة المرارية ليطهر الأمعاء الدقيقة.<br>
                   • <strong>الجرعة الإلزامية:</strong> <span class="math-pill">550 مجم كل 8 ساعات (TID) أو كل 12 ساعة (BID) لمدة 14 يوماً كاملة</span>، يتبعها كورس <span class="generic-pill">Probiotics</span> (<span class="trade-pill">Lacteol Fort / Linex</span>) لمدة <strong>4 أسابيع متواصلة</strong>.
                 </p>
               </div>
             </div>
 
             <div class="callout callout-purple">
-              <div class="callout-title">💬 لؤلؤة التواصل الإكلينيكي الإلزامية عند وصف Tryptizol 10mg (<span class="en-term">Preventing Patient Non-Adherence</span>)</div>
+              <div class="callout-title">💬 لؤلؤة التواصل الإكلينيكي الإلزامية عند وصف Tryptizol 10mg <bdi dir="ltr">(&#8288;<span class="en-term">Preventing Patient Non-Adherence</span>&#8288;)</bdi></div>
               <p>إذا وصفت <span class="trade-pill">Tryptizol 10mg</span> دون شرح، سيفتح المريض النشرة الداخلية فيقرأ «لعلاج الاكتئاب والأفكار الانتحارية» فيمزق الروشتة ويتهمك بأنك تعتبره مجنوناً! قل له حرفياً: <strong>«يا حاج أنا كاتبلك تريبتيزول بجرعة حشوية صغيرة جداً (10 مجم فقط، بينما جرعة الاكتئاب 100–150 مجم). وظيفة الجرعة الصغيرة دي في طب الجهاز الهضمي إنها تهدي أسلاك الكهرباء الحساسة في جدار القولون وتبطئ حركة الأمعاء السريعة عشان المغص والإسهال يقفوا تماماً»</strong>.</p>
             </div>
           </div>
@@ -2682,24 +2707,24 @@
               </label>
               <span class="micro-badge">Micro-section 7</span>
               <span class="sub-badge">Subsection D: Medico-Legal &amp; Addiction Traps</span>
-              <span class="acc-title">التوثيق الطبي القانوني لنفي المؤشرات العضوية (<span class="en-term">Defensive Charting</span>) وفخاخ إدمان الـ <span class="en-term">Librax</span> وسرطان القولون الأيمن الصامت</span>
+              <span class="acc-title">التوثيق الطبي القانوني لنفي المؤشرات العضوية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Defensive Charting</span>)</bdi> وفخاخ إدمان الـ <span class="en-term">Librax</span> وسرطان القولون الأيمن الصامت</span>
             </div>
             <span class="acc-chevron">▼</span>
           </div>
           <div class="accordion-body">
             <div class="grid-2" style="margin-bottom:0.85rem;">
               <div class="calc-card" style="border-top:4px solid var(--danger);">
-                <div class="calc-title" style="color:var(--danger);">☠️ 1. فخ إدمان الليبراكس (<span class="en-term">Librax Benzodiazepine Trap</span>) وفخ الـ <span class="en-term">Polypharmacy</span></div>
+                <div class="calc-title" style="color:var(--danger);">☠️ 1. فخ إدمان الليبراكس <bdi dir="ltr" class="paren-unit">(<span class="en-term">Librax Benzodiazepine Trap</span>)</bdi> وفخ الـ <span class="en-term">Polypharmacy</span></div>
                 <p style="font-size:0.85rem;">
                   • <strong>كبسولات <span class="trade-pill">Librax / Clidax</span>:</strong> تحتوي على <span class="generic-pill">Clidinium Bromide 2.5mg</span> + <strong><span class="generic-pill">Chlordiazepoxide 5mg (Benzodiazepine)</span></strong>!<br>
-                  • الاستخدام المزمن لأكثر من 2–4 أسابيع يسبب اعتماداً جسدياً ونفسياً (<span class="en-term">GABA-A receptor downregulation &amp; addiction</span>). وبمجرد محاولة إيقافه يفجر <strong>متلازمة انسحاب البنزوديازيبين (<span class="en-term">Rebound Anxiety, Insomnia &amp; Severe Visceral Cramping</span>)</strong> فيظن المريض أن القولون انتكس ويعود لبلعه مدى الحياة! (استبدله بـ <span class="trade-pill">Coloverin A / Duspatalin</span> + <span class="trade-pill">Tryptizol 10mg</span>).<br>
-                  • <strong>فخ التكرار الدوائي (<span class="en-term">Antispasmodic Polypharmacy</span>):</strong> كتابة نوعين أو ثلاثة من مضادات التقلص معاً (<span class="trade-pill">Duspatalin + Spasmomen + Buscopan</span>) يضاعف خطر شلل الأمعاء (<span class="en-term">Paralytic Ileus</span>) دون أي فائدة إضافية.
+                  • الاستخدام المزمن لأكثر من 2–4 أسابيع يسبب اعتماداً جسدياً ونفسياً <bdi dir="ltr">(&#8288;<span class="en-term">GABA-A receptor downregulation &amp; addiction</span>&#8288;)</bdi>. وبمجرد محاولة إيقافه يفجر <strong>متلازمة انسحاب البنزوديازيبين <bdi dir="ltr">(&#8288;<span class="en-term">Rebound Anxiety, Insomnia &amp; Severe Visceral Cramping</span>&#8288;)</bdi></strong> فيظن المريض أن القولون انتكس ويعود لبلعه مدى الحياة! (استبدله بـ <span class="trade-pill">Coloverin A / Duspatalin</span> + <span class="trade-pill">Tryptizol 10mg</span>).<br>
+                  • <strong>فخ التكرار الدوائي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Antispasmodic Polypharmacy</span>)</bdi>:</strong> كتابة نوعين أو ثلاثة من مضادات التقلص معاً (<span class="trade-pill">Duspatalin + Spasmomen + Buscopan</span>) يضاعف خطر شلل الأمعاء <bdi dir="ltr" class="paren-unit">(<span class="en-term">Paralytic Ileus</span>)</bdi> دون أي فائدة إضافية.
                 </p>
               </div>
               <div class="calc-card" style="border-top:4px solid var(--warning);">
                 <div class="calc-title" style="color:var(--warning);">⚖️ 2. درع المحكمة: فخ إغفال الـ <span class="en-term">CBC</span> في سرطان القولون الأيمن وتوثيق جرعة <span class="en-term">10mg</span></div>
                 <p style="font-size:0.85rem;">
-                  • <strong>فخ سرطان القولون الأيمن الصاعد (<span class="en-term">Right-Sided Cecal/Ascending Colon Cancer</span>):</strong> لأن القولون الأيمن واسع القطر ومحتواه سائل، فإن الأورام فيه لا تسبب انسداداً مبكراً. بل تنزف ميكروسكوبياً بصمت وتكون علامتها الوحيدة هي <strong>أنيميا نقص الحديد (<span class="en-term">Low Hb &amp; Low MCV on CBC</span>)</strong>! تشخيص مريض بأنه <span class="en-term">IBS</span> دون توثيق <span class="en-term">Normal CBC</span> يضع الطبيب تحت طائلة الإهمال الطبي الجسيم.<br>
+                  • <strong>فخ سرطان القولون الأيمن الصاعد <bdi dir="ltr">(&#8288;<span class="en-term">Right-Sided Cecal/Ascending Colon Cancer</span>&#8288;)</bdi>:</strong> لأن القولون الأيمن واسع القطر ومحتواه سائل، فإن الأورام فيه لا تسبب انسداداً مبكراً. بل تنزف ميكروسكوبياً بصمت وتكون علامتها الوحيدة هي <strong>أنيميا نقص الحديد <bdi dir="ltr" class="paren-unit">(<span class="en-term">Low Hb &amp; Low MCV on CBC</span>)</bdi></strong>! تشخيص مريض بأنه <span class="en-term">IBS</span> دون توثيق <span class="en-term">Normal CBC</span> يضع الطبيب تحت طائلة الإهمال الطبي الجسيم.<br>
                   • <strong>الحماية القانونية لجرعة <span class="trade-pill">Tryptizol</span>:</strong> دوّن دائماً في الروشتة والتذكرة <strong><span class="math-pill">Tryptizol 10 mg — قرص واحد ليلاً كجرعة حشوية للقولون (Visceral Neuromodulator Dose)</span></strong> لإثبات أنك تستخدمه بجرعة الباطنة وليس بجرعة الطب النفسي (100–150 مجم).
                 </p>
               </div>
@@ -2711,28 +2736,28 @@
                   <tr>
                     <th>الصنف الدوائي الشائع بمصر</th>
                     <th>المكون أو التفاعل الفسيولوجي الحرج</th>
-                    <th>المخاطر والخطوط الحمراء (<span class="en-term">The Trap</span>)</th>
-                    <th>البديل الآمن فسيولوجياً وقانونياً (<span class="en-term">Action</span>)</th>
+                    <th>المخاطر والخطوط الحمراء <bdi dir="ltr" class="paren-unit">(<span class="en-term">The Trap</span>)</bdi></th>
+                    <th>البديل الآمن فسيولوجياً وقانونياً <bdi dir="ltr" class="paren-unit">(<span class="en-term">Action</span>)</bdi></th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <td><strong>Librax / Clidax</strong></td>
-                    <td><span class="generic-pill">Chlordiazepoxide 5mg (Benzodiazepine)</span> + <span class="generic-pill">Clidinium</span></td>
-                    <td>إدمان وتعود عصبي، وأعراض انسحاب ومغص ارتدادي عنيف عند التوقف + احتباس بولي في المسنين.</td>
-                    <td>حظر الصرف المستمر؛ استبدله بـ <span class="trade-pill">Duspatalin / Spasmomen</span> أو <span class="trade-pill">Tryptizol 10mg</span>.</td>
+                    <td data-label="الصنف الدوائي الشائع بمصر"><strong>Librax / Clidax</strong></td>
+                    <td data-label="المكون أو التفاعل الفسيولوجي الحرج"><span class="generic-pill">Chlordiazepoxide 5mg (Benzodiazepine)</span> + <span class="generic-pill">Clidinium</span></td>
+                    <td data-label="المخاطر والخطوط الحمراء ( The Trap )">إدمان وتعود عصبي، وأعراض انسحاب ومغص ارتدادي عنيف عند التوقف + احتباس بولي في المسنين.</td>
+                    <td data-label="البديل الآمن فسيولوجياً وقانونياً ( Action )">حظر الصرف المستمر؛ استبدله بـ <span class="trade-pill">Duspatalin / Spasmomen</span> أو <span class="trade-pill">Tryptizol 10mg</span>.</td>
                   </tr>
                   <tr>
-                    <td><strong>Buscopan / Visceralgine IV/IM</strong></td>
-                    <td>غلق غير انتقائي لمستقبلات <span class="en-term">Muscarinic M3</span>.</td>
-                    <td>احتباس بولي حاد (<span class="en-term">Acute Urinary Retention</span>) في مرضى <span class="en-term">BPH</span>، ارتفاع ضغط العين، وشلل الأمعاء في الانسداد.</td>
-                    <td>الاعتماد على حواصر الكالسيوم الملساء الانتقائية (<span class="generic-pill">Mebeverine / Otilonium</span>).</td>
+                    <td data-label="الصنف الدوائي الشائع بمصر"><strong>Buscopan / Visceralgine IV/IM</strong></td>
+                    <td data-label="المكون أو التفاعل الفسيولوجي الحرج">غلق غير انتقائي لمستقبلات <span class="en-term">Muscarinic M3</span>.</td>
+                    <td data-label="المخاطر والخطوط الحمراء ( The Trap )">احتباس بولي حاد <bdi dir="ltr" class="paren-unit">(<span class="en-term">Acute Urinary Retention</span>)</bdi> في مرضى <span class="en-term">BPH</span>، ارتفاع ضغط العين، وشلل الأمعاء في الانسداد.</td>
+                    <td data-label="البديل الآمن فسيولوجياً وقانونياً ( Action )">الاعتماد على حواصر الكالسيوم الملساء الانتقائية (<span class="generic-pill">Mebeverine / Otilonium</span>).</td>
                   </tr>
                   <tr>
-                    <td><strong>Senna / Sanalax / Laxamag</strong></td>
-                    <td>تحفيز وتدمير كيميائي لضفيرة <span class="en-term">Myenteric Plexus</span>.</td>
-                    <td>القولون الكسول المستعصي (<span class="en-term">Cathartic Colon &amp; Melanosis Coli</span>) والتعود التام.</td>
-                    <td>استبدالها بالملينات الأسموزية الآمنة (<span class="trade-pill">Movicol / Duphalac</span>) والألياف الذائبة.</td>
+                    <td data-label="الصنف الدوائي الشائع بمصر"><strong>Senna / Sanalax / Laxamag</strong></td>
+                    <td data-label="المكون أو التفاعل الفسيولوجي الحرج">تحفيز وتدمير كيميائي لضفيرة <span class="en-term">Myenteric Plexus</span>.</td>
+                    <td data-label="المخاطر والخطوط الحمراء ( The Trap )">القولون الكسول المستعصي <bdi dir="ltr">(&#8288;<span class="en-term">Cathartic Colon &amp; Melanosis Coli</span>&#8288;)</bdi> والتعود التام.</td>
+                    <td data-label="البديل الآمن فسيولوجياً وقانونياً ( Action )">استبدالها بالملينات الأسموزية الآمنة (<span class="trade-pill">Movicol / Duphalac</span>) والألياف الذائبة.</td>
                   </tr>
                 </tbody>
               </table>
@@ -2828,19 +2853,19 @@
           <div id="ibs-mimic-checks">
             <label class="check-option">
               <input type="checkbox" class="ibs-mim-cb" value="obstruction" />
-              <div><strong>Colicky Wave Pain + Vomiting + Absolute Constipation (No Flatus/Stool):</strong> اشتباه انسداد معوي جزئي/كامل (<span class="en-term">Bowel Obstruction</span>)</div>
+              <div><strong>Colicky Wave Pain + Vomiting + Absolute Constipation (No Flatus/Stool):</strong> اشتباه انسداد معوي جزئي/كامل <bdi dir="ltr" class="paren-unit">(<span class="en-term">Bowel Obstruction</span>)</bdi></div>
             </label>
             <label class="check-option">
               <input type="checkbox" class="ibs-mim-cb" value="appendicitis" />
-              <div><strong>Periumbilical Pain Migrating to RLQ + Absolute Anorexia (&gt;95%):</strong> اشتباه التهاب زائدة دودية حاد مبكر (<span class="en-term">Early Appendicitis</span>)</div>
+              <div><strong>Periumbilical Pain Migrating to RLQ + Absolute Anorexia (&gt;95%):</strong> اشتباه التهاب زائدة دودية حاد مبكر <bdi dir="ltr" class="paren-unit">(<span class="en-term">Early Appendicitis</span>)</bdi></div>
             </label>
             <label class="check-option">
               <input type="checkbox" class="ibs-mim-cb" value="ibd" />
-              <div><strong>Nocturnal Bloody/Mucoid Diarrhea + Fever / Oral Ulcers / High CRP:</strong> اشتباه داء الأمعاء الالتهابي (<span class="en-term">IBD: Crohn's / UC</span>)</div>
+              <div><strong>Nocturnal Bloody/Mucoid Diarrhea + Fever / Oral Ulcers / High CRP:</strong> اشتباه داء الأمعاء الالتهابي <bdi dir="ltr" class="paren-unit">(<span class="en-term">IBD: Crohn's / UC</span>)</bdi></div>
             </label>
             <label class="check-option">
               <input type="checkbox" class="ibs-mim-cb" value="celiac" />
-              <div><strong>Pale Bulky Floating Foul-Smelling Stool (Steatorrhea) + Refractory Iron Anemia:</strong> اشتباه داء السيلياك (<span class="en-term">Celiac Disease</span>)</div>
+              <div><strong>Pale Bulky Floating Foul-Smelling Stool (Steatorrhea) + Refractory Iron Anemia:</strong> اشتباه داء السيلياك <bdi dir="ltr" class="paren-unit">(<span class="en-term">Celiac Disease</span>)</bdi></div>
             </label>
             <label class="check-option">
               <input type="checkbox" class="ibs-mim-cb" value="crc" />
@@ -2894,7 +2919,7 @@
         <!-- Calculator 4: Colonoscopy & Microscopic Colitis Histopathology Interpreter -->
         <div class="calc-card">
           <div class="calc-title">🔭 4. مفسر منظار القولون والالتهاب المجهري (Microscopic Colitis &amp; Random Biopsy Decoder)</div>
-          <p style="font-size:0.84rem; color:var(--text-secondary); margin-bottom:0.7rem;">فسّر نتيجة منظار القولون والخزعات العشوائية (<span class="en-term">Lymphocytic vs Collagenous Colitis</span>) والأدوية المسببة:</p>
+          <p style="font-size:0.84rem; color:var(--text-secondary); margin-bottom:0.7rem;">فسّر نتيجة منظار القولون والخزعات العشوائية <bdi dir="ltr">(&#8288;<span class="en-term">Lymphocytic vs Collagenous Colitis</span>&#8288;)</bdi> والأدوية المسببة:</p>
           <div class="form-group">
             <label class="form-label" for="mc-scope-biopsy">المظهر العياني بالمنظار ونتيجة الخزعات الميكروسكوبية:</label>
             <select id="mc-scope-biopsy" class="form-control">
@@ -2948,7 +2973,7 @@
     <section id="panel-pharma" class="tab-panel" role="tabpanel">
       <div class="section-hero">
         <div>
-          <h2>💊 صيدلية السوق المصري للقولون العصبي، الـ <span class="en-term">SIBO</span>، والالتهاب المجهري (<span class="en-term">Verified Egyptian Market Formulary</span>)</h2>
+          <h2>💊 صيدلية السوق المصري للقولون العصبي، الـ <span class="en-term">SIBO</span>، والالتهاب المجهري <bdi dir="ltr">(&#8288;<span class="en-term">Verified Egyptian Market Formulary</span>&#8288;)</bdi></h2>
           <p>24 بطاقة دوائية سريرية متعمقة وموثقة من السوق المصري (<span class="generic-pill">Generic Name بالبنفسجي</span> + <span class="trade-pill">Verified Egyptian Trade Names بالأخضر</span>)، مقسمة في مجموعات علاجية واضحة مع <span class="en-term">Mechanism of Action, Clinical Indications, Dosing, Contraindications, &amp; GP Pearls</span>.</p>
         </div>
         <div class="search-input-wrap">
@@ -2999,7 +3024,7 @@
       <div class="section-hero">
         <div>
           <h2>✨ لآلئ المشرف الإكلينيكي ومولد التوثيق القانوني الدفاعي (Defensive Charting Studio &amp; Top 10 Traps)</h2>
-          <p>توثيق مطابقة <span class="en-term">Rome IV</span>، نفي المؤشرات العضوية الـ 6، سلامة الـ <span class="en-term">CBC</span>، وتدوين الجرعة الحشوية (<span class="en-term">10 mg</span>) مع إغلاق <span class="en-term">Z-Line</span>، بجانب الفخاخ العشرة القاتلة في مصر.</p>
+          <p>توثيق مطابقة <span class="en-term">Rome IV</span>، نفي المؤشرات العضوية الـ 6، سلامة الـ <span class="en-term">CBC</span>، وتدوين الجرعة الحشوية <bdi dir="ltr" class="paren-unit">(<span class="en-term">10 mg</span>)</bdi> مع إغلاق <span class="en-term">Z-Line</span>، بجانب الفخاخ العشرة القاتلة في مصر.</p>
         </div>
       </div>
 
@@ -3082,7 +3107,7 @@
       <div class="section-hero">
         <div>
           <h2>🎯 بنك الأسئلة الإكلينيكية المتقدم — Single Best Answer (SBA) &amp; MCQ Examination Platform</h2>
-          <p>28 سؤالاً إكلينيكياً باللغة الإنجليزية الطبية القياسية (<span class="en-term">Professional Medical English SBA Vignettes</span>) موزعة على 3 مستويات صعوبة (<span class="en-term">Level 1 Essential GP, Level 2 Clinical Application, Level 3 Advanced Clinical Reasoning</span>). مع وضع التعلم الفوري (<span class="en-term">Learning Mode</span>) ووضع الامتحان (<span class="en-term">Exam Mode</span>)، ومراجعة الأخطاء وتحليلات الأداء.</p>
+          <p>28 سؤالاً إكلينيكياً باللغة الإنجليزية الطبية القياسية <bdi dir="ltr">(&#8288;<span class="en-term">Professional Medical English SBA Vignettes</span>&#8288;)</bdi> موزعة على 3 مستويات صعوبة <bdi dir="ltr">(&#8288;<span class="en-term">Level 1 Essential GP, Level 2 Clinical Application, Level 3 Advanced Clinical Reasoning</span>&#8288;)</bdi>. مع وضع التعلم الفوري <bdi dir="ltr" class="paren-unit">(<span class="en-term">Learning Mode</span>)</bdi> ووضع الامتحان <bdi dir="ltr" class="paren-unit">(<span class="en-term">Exam Mode</span>)</bdi>، ومراجعة الأخطاء وتحليلات الأداء.</p>
         </div>
       </div>
 
@@ -3248,13 +3273,13 @@
       <div class="section-hero">
         <div>
           <h2>🧭 الخوارزميات الإكلينيكية المتدرجة والأطلس التفاعلي (Stepwise Clinical Treatment Algorithms &amp; Interactive Medical Atlas)</h2>
-          <p>خوارزميات اتخاذ القرار خطوة بخطوة (<span class="en-term">KEEP / ADD-ON / SWITCH / STOP / AVOID / MONITOR</span>) باللغة الإنجليزية الطبية الدقيقة مع الشرح العربي وتوجيه المريض، متبوعة بأطلس الـ <span class="en-term">SVG</span> التفاعلي.</p>
+          <p>خوارزميات اتخاذ القرار خطوة بخطوة <bdi dir="ltr">(&#8288;<span class="en-term">KEEP / ADD-ON / SWITCH / STOP / AVOID / MONITOR</span>&#8288;)</bdi> باللغة الإنجليزية الطبية الدقيقة مع الشرح العربي وتوجيه المريض، متبوعة بأطلس الـ <span class="en-term">SVG</span> التفاعلي.</p>
         </div>
       </div>
 
       <!-- STEPWISE ALGORITHMS -->
       <div class="calc-card" style="margin-bottom:1.3rem;">
-        <div class="calc-title">🧭 1. Stepwise Management Algorithm for Constipation-Predominant IBS (<span class="en-term">IBS-C: Bristol Types 1–2 &gt; 25%</span>)</div>
+        <div class="calc-title">🧭 1. Stepwise Management Algorithm for Constipation-Predominant IBS <bdi dir="ltr">(&#8288;<span class="en-term">IBS-C: Bristol Types 1–2 &gt; 25%</span>&#8288;)</bdi></div>
         <div class="en-pane">
           <div class="step-line-card">
             <h4>LINE 1 — Foundational Lifestyle, Soluble Fiber &amp; First-Line Non-Fermentable Osmotic + Direct Smooth-Muscle Spasmolysis</h4>
@@ -3280,14 +3305,14 @@
               • <span class="act-avoid">AVOID</span> <span class="en-term">Tricyclic Antidepressants (TCAs)</span> in <span class="en-term">IBS-C</span> due to their anticholinergic constipation-worsening effect.
             </div>
             <div class="ar-counsel-strip">
-              <strong>🗣️ التوجيه السريري وتعليمات المريض:</strong> نحتفظ بالملين الأسموزي ومضاد التقلص، ونضيف منظم الحركة مع جرعة صباحية صغيرة من <span class="en-term">SSRI</span> لتنشيط مستقبلات السيروتونين المعوية (<span class="en-term">5-HT4</span>) وتحريك القولون الكسول.
+              <strong>🗣️ التوجيه السريري وتعليمات المريض:</strong> نحتفظ بالملين الأسموزي ومضاد التقلص، ونضيف منظم الحركة مع جرعة صباحية صغيرة من <span class="en-term">SSRI</span> لتنشيط مستقبلات السيروتونين المعوية <bdi dir="ltr" class="paren-unit">(<span class="en-term">5-HT4</span>)</bdi> وتحريك القولون الكسول.
             </div>
           </div>
         </div>
       </div>
 
       <div class="calc-card" style="margin-bottom:1.3rem;">
-        <div class="calc-title">🧭 2. Stepwise Management Algorithm for Diarrhea-Predominant IBS (<span class="en-term">IBS-D: Bristol Types 6–7 &gt; 25%</span>) &amp; SIBO Eradication</div>
+        <div class="calc-title">🧭 2. Stepwise Management Algorithm for Diarrhea-Predominant IBS <bdi dir="ltr">(&#8288;<span class="en-term">IBS-D: Bristol Types 6–7 &gt; 25%</span>&#8288;)</bdi> &amp; SIBO Eradication</div>
         <div class="en-pane">
           <div class="step-line-card">
             <h4>LINE 1 — Exclusionary Biomarker Gatekeeper + Colonic-Selective Ca2+ Blockade &amp; PRN Mu-Opioid Stewardship</h4>
@@ -3295,7 +3320,7 @@
               <strong>🧭 Status of Previous Regimen &amp; Action Plan:</strong><br>
               • <span class="act-monitor">MONITOR / VERIFY</span> Confirm <span class="en-term">Clean Normal CBC (Hb &amp; MCV)</span>, <span class="en-term">Fecal Calprotectin &lt; 50 mcg/g</span> (off systemic steroids), negative <span class="en-term">Anti-tTG IgA + Total Serum IgA</span>, and absence of <span class="en-term">Nocturnal Diarrhea</span>.<br>
               • <span class="act-keep">START / KEEP</span> Colonic-selective <span class="en-term">L-Type Ca2+ &amp; Tachykinin NK2 Antagonist</span> <span class="generic-pill">Otilonium Bromide</span> (<span class="trade-pill">Spasmomen 40 mg</span>) <strong>1 tablet PO TID 20 min before meals</strong> + <span class="generic-pill">Simethicone</span> (<span class="trade-pill">Disflatyl</span>) <strong>2 chewable tablets after meals</strong>.<br>
-              • <span class="act-addon">ADD-ON (PRN ONLY)</span> Peripheral <span class="en-term">Mu-Opioid Receptor Agonist</span> <span class="generic-pill">Loperamide HCl</span> (<span class="trade-pill">Imodium / Motilong 2 mg</span>) <strong>PRN before travel/social events (Max 4–8 mg/day)</strong> — <span class="act-avoid">STRICTLY AVOID</span> in febrile/bloody invasive diarrhea (<span class="en-term">Toxic Megacolon risk</span>) or continuous high-dose daily use (<span class="en-term">Paralytic Ileus risk</span>).
+              • <span class="act-addon">ADD-ON (PRN ONLY)</span> Peripheral <span class="en-term">Mu-Opioid Receptor Agonist</span> <span class="generic-pill">Loperamide HCl</span> (<span class="trade-pill">Imodium / Motilong 2 mg</span>) <strong>PRN before travel/social events (Max 4–8 mg/day)</strong> — <span class="act-avoid">STRICTLY AVOID</span> in febrile/bloody invasive diarrhea <bdi dir="ltr" class="paren-unit">(<span class="en-term">Toxic Megacolon risk</span>)</bdi> or continuous high-dose daily use <bdi dir="ltr" class="paren-unit">(<span class="en-term">Paralytic Ileus risk</span>)</bdi>.
             </div>
             <div class="ar-counsel-strip">
               <strong>🗣️ التوجيه السريري وتعليمات المريض:</strong> بعد التأكد من سلبية الكالبروتكتين والسيلياك وصورة الدم، نبدأ بالسبازمومين قبل الأكل مع استخدام الإيموديوم عند اللزوم فقط قبل الخروج أو السفر.
@@ -3321,7 +3346,7 @@
               <strong>🧭 Status of Previous Regimen &amp; Action Plan:</strong><br>
               • <span class="act-keep">KEEP</span> <span class="generic-pill">Otilonium Bromide</span> (<span class="trade-pill">Spasmomen 40 mg</span>).<br>
               • <span class="act-addon">ADD-ON</span> Low-dose visceral <span class="en-term">Tricyclic Antidepressant (TCA)</span> <span class="generic-pill">Amitriptyline HCl</span> (<span class="trade-pill">Tryptizol 10 mg – 25 mg</span>) <strong>1 tablet (10 mg) PO at bedtime</strong> (elevates spinal/central visceral pain threshold and slows rapid intestinal transit via mild anticholinergic action; document <em>"10 mg Visceral Dose"</em> explicitly).<br>
-              • <span class="act-switch">IF RANDOM BIOPSIES REVEAL MICROSCOPIC COLITIS (&gt;20 IELs/100 or &gt;10 μm Collagen Band)</span> <span class="act-stop">STOP</span> culprit drugs (<span class="en-term">Lansoprazole/PPIs, NSAIDs, SSRIs</span>) and <span class="act-switch">SWITCH TO</span> oral enteric <span class="generic-pill">Budesonide</span> (<span class="trade-pill">Budenofalk / Entocort 3 mg</span>) <strong>9 mg PO once daily in the morning (3 capsules) for 6–8 weeks</strong>.
+              • <span class="act-switch">IF RANDOM BIOPSIES REVEAL MICROSCOPIC COLITIS (&gt;20 IELs/100 or &gt;10 μm Collagen Band)</span> <span class="act-stop">STOP</span> culprit drugs <bdi dir="ltr">(&#8288;<span class="en-term">Lansoprazole/PPIs, NSAIDs, SSRIs</span>&#8288;)</bdi> and <span class="act-switch">SWITCH TO</span> oral enteric <span class="generic-pill">Budesonide</span> (<span class="trade-pill">Budenofalk / Entocort 3 mg</span>) <strong>9 mg PO once daily in the morning (3 capsules) for 6–8 weeks</strong>.
             </div>
             <div class="ar-counsel-strip">
               <strong>🗣️ التوجيه السريري وتعليمات المريض:</strong> في المغص والإسهال المستعصي نضيف قرص تريبتيزول 10 مجم ليلاً مع شرح أنه جرعة حشوية لتهدئة عصب القولون؛ أما لو أظهرت الخزعات العشوائية التهاب قولون مجهري فنوقف المسبب ونحول إلى بودينوفالك 9 مجم صباحاً.
@@ -3335,7 +3360,7 @@
       <div class="calc-card" style="margin-bottom:1.3rem; border-top:4px solid var(--accent);">
         <div class="calc-title" style="color:var(--accent);">📊 2B. لوحات المقارنة الإكلينيكية الفاصلة ومعايير الإحالة (Clinical Comparison Boards &amp; Referral Matrix)</div>
         <p style="font-size:0.85rem; color:var(--text-secondary); margin-bottom:0.75rem;">
-          مقارنة سريرية ومخبرية وعلاجية مباشرة بين التشخيصات التفريقية المتشابهة، عائلات الأدوية، ومستويات الفرز والإحالة (<span class="en-term">Primary Care vs Urgent Referral vs Emergency Transfer</span>):
+          مقارنة سريرية ومخبرية وعلاجية مباشرة بين التشخيصات التفريقية المتشابهة، عائلات الأدوية، ومستويات الفرز والإحالة <bdi dir="ltr">(&#8288;<span class="en-term">Primary Care vs Urgent Referral vs Emergency Transfer</span>&#8288;)</bdi>:
         </p>
 
         <h4 style="font-size:0.93rem; font-weight:800; color:var(--primary); margin:0.6rem 0 0.4rem;">أولاً: لوحة التفريق بين الإسهال الوظيفي (IBS-D) والمحاكيات العضوية الأربعة الكبرى</h4>
@@ -3353,44 +3378,44 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>الإسهال الليلي (<span class="en-term">Nocturnal</span>)</strong></td>
-                <td><span class="act-keep">غائب تماماً (ينام مع المريض)</span></td>
-                <td><span class="act-stop">موجود ويوقظ المريض ليلاً</span></td>
-                <td><span class="act-stop">شائع جداً (إسهال مائي ليلي)</span></td>
-                <td>متغير + انتفاخ بعد القمح</td>
-                <td>ألم أو انسداد تدريجي</td>
+                <td data-label="وجه المقارنة"><strong>الإسهال الليلي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Nocturnal</span>)</bdi></strong></td>
+                <td data-label="Functional IBS-D"><span class="act-keep">غائب تماماً (ينام مع المريض)</span></td>
+                <td data-label="IBD (Crohn&#x27;s / UC)"><span class="act-stop">موجود ويوقظ المريض ليلاً</span></td>
+                <td data-label="Microscopic Colitis"><span class="act-stop">شائع جداً (إسهال مائي ليلي)</span></td>
+                <td data-label="Celiac Disease">متغير + انتفاخ بعد القمح</td>
+                <td data-label="Colorectal Cancer (CRC)">ألم أو انسداد تدريجي</td>
               </tr>
               <tr>
-                <td><strong>الفئة العمرية والأدوية</strong></td>
-                <td>شباب (&lt;45 سنة) مرتبط بالتوتر</td>
-                <td>ذروة بالشباب (15–35 سنة)</td>
-                <td>سيدات &gt;45 سنة + <span class="generic-pill">PPIs / NSAIDs / SSRIs</span></td>
-                <td>أي عمر + أنيميا مقاومة للحديد الفموي</td>
-                <td><span class="act-stop">بداية مستحدثة &gt;45–50 سنة</span></td>
+                <td data-label="وجه المقارنة"><strong>الفئة العمرية والأدوية</strong></td>
+                <td data-label="Functional IBS-D">شباب (&lt;45 سنة) مرتبط بالتوتر</td>
+                <td data-label="IBD (Crohn&#x27;s / UC)">ذروة بالشباب (15–35 سنة)</td>
+                <td data-label="Microscopic Colitis">سيدات &gt;45 سنة + <span class="generic-pill">PPIs / NSAIDs / SSRIs</span></td>
+                <td data-label="Celiac Disease">أي عمر + أنيميا مقاومة للحديد الفموي</td>
+                <td data-label="Colorectal Cancer (CRC)"><span class="act-stop">بداية مستحدثة &gt;45–50 سنة</span></td>
               </tr>
               <tr>
-                <td><strong>Fecal Calprotectin &amp; CBC</strong></td>
-                <td><span class="math-pill">&lt; 50 mcg/g</span> + <span class="en-term">Normal CBC</span></td>
-                <td><span class="math-pill">&gt; 150–200 mcg/g</span> + أنيميا وارتفاع CRP</td>
-                <td>طبيعي أو مرتفع طفيفاً + <span class="en-term">Electrolyte loss</span></td>
-                <td>إيجابية <span class="math-pill">Anti-tTG IgA + Total IgA</span></td>
-                <td><span class="act-stop">Microcytic Anemia (Right CRC)</span></td>
+                <td data-label="وجه المقارنة"><strong>Fecal Calprotectin &amp; CBC</strong></td>
+                <td data-label="Functional IBS-D"><span class="math-pill">&lt; 50 mcg/g</span> + <span class="en-term">Normal CBC</span></td>
+                <td data-label="IBD (Crohn&#x27;s / UC)"><span class="math-pill">&gt; 150–200 mcg/g</span> + أنيميا وارتفاع CRP</td>
+                <td data-label="Microscopic Colitis">طبيعي أو مرتفع طفيفاً + <span class="en-term">Electrolyte loss</span></td>
+                <td data-label="Celiac Disease">إيجابية <span class="math-pill">Anti-tTG IgA + Total IgA</span></td>
+                <td data-label="Colorectal Cancer (CRC)"><span class="act-stop">Microcytic Anemia (Right CRC)</span></td>
               </tr>
               <tr>
-                <td><strong>منظار القولون والباثولوجيا</strong></td>
-                <td>سليم عيانياً وميكروسكوبياً</td>
-                <td>تقرحات مخاطية ونزيف وخراجات خبايا</td>
-                <td><strong>سليم عيانياً 100%!</strong> الخزعة: <span class="math-pill">&gt;20 IELs</span> أو <span class="math-pill">&gt;10 μm Collagen</span></td>
-                <td>ضمور خملات الاثني عشر (<span class="en-term">Villous Atrophy</span>)</td>
-                <td>كتلة ورمية أو تضيق حلقي (<span class="en-term">Napkin-ring</span>)</td>
+                <td data-label="وجه المقارنة"><strong>منظار القولون والباثولوجيا</strong></td>
+                <td data-label="Functional IBS-D">سليم عيانياً وميكروسكوبياً</td>
+                <td data-label="IBD (Crohn&#x27;s / UC)">تقرحات مخاطية ونزيف وخراجات خبايا</td>
+                <td data-label="Microscopic Colitis"><strong>سليم عيانياً 100%!</strong> الخزعة: <span class="math-pill">&gt;20 IELs</span> أو <span class="math-pill">&gt;10 μm Collagen</span></td>
+                <td data-label="Celiac Disease">ضمور خملات الاثني عشر <bdi dir="ltr" class="paren-unit">(<span class="en-term">Villous Atrophy</span>)</bdi></td>
+                <td data-label="Colorectal Cancer (CRC)">كتلة ورمية أو تضيق حلقي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Napkin-ring</span>)</bdi></td>
               </tr>
               <tr>
-                <td><strong>العلاج الموجه الأول</strong></td>
-                <td><span class="trade-pill">Spasmomen</span> + <span class="trade-pill">Tryptizol 10mg</span> / <span class="trade-pill">Xifaxan</span></td>
-                <td><span class="trade-pill">Pentasa (5-ASA)</span> + كورتيزون / بيولوجي</td>
-                <td>إيقاف المسبب + <span class="trade-pill">Budenofalk 9mg/d</span></td>
-                <td>حمية خالية من الجلوتين مدى الحياة</td>
-                <td>جراحة الأورام والأشعة المقطعية</td>
+                <td data-label="وجه المقارنة"><strong>العلاج الموجه الأول</strong></td>
+                <td data-label="Functional IBS-D"><span class="trade-pill">Spasmomen</span> + <span class="trade-pill">Tryptizol 10mg</span> / <span class="trade-pill">Xifaxan</span></td>
+                <td data-label="IBD (Crohn&#x27;s / UC)"><span class="trade-pill">Pentasa (5-ASA)</span> + كورتيزون / بيولوجي</td>
+                <td data-label="Microscopic Colitis">إيقاف المسبب + <span class="trade-pill">Budenofalk 9mg/d</span></td>
+                <td data-label="Celiac Disease">حمية خالية من الجلوتين مدى الحياة</td>
+                <td data-label="Colorectal Cancer (CRC)">جراحة الأورام والأشعة المقطعية</td>
               </tr>
             </tbody>
           </table>
@@ -3403,24 +3428,24 @@
               <tr>
                 <th>مستوى القرار الإكلينيكي</th>
                 <th>المعايير السريرية والمخبرية الحاكمة</th>
-                <th>الإجراء الطبي الفوري (<span class="en-term">Action Pathway</span>)</th>
+                <th>الإجراء الطبي الفوري <bdi dir="ltr" class="paren-unit">(<span class="en-term">Action Pathway</span>)</bdi></th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><span class="act-start">1. Primary Care Management</span><br><strong>إدارة في عيادة الممارس العام</strong></td>
-                <td>مطابقة معايير <span class="en-term">Rome IV (1-3-6 Rule)</span>، العمر &lt;45 سنة، غياب العلامات الحمراء الـ 6، <span class="en-term">Clean Normal CBC</span>، و <span class="en-term">Fecal Calprotectin &lt; 50 mcg/g</span>.</td>
-                <td>طمأنة المريض، تحديد النمط (<span class="en-term">IBS-C / D / M</span>)، وصف مضاد تقلص انتقائي (<span class="trade-pill">Duspatalin / Spasmomen</span>)، ملين أسموزي (<span class="trade-pill">Movicol</span>) أو كورس <span class="trade-pill">Xifaxan 550mg</span>، ومتابعة بعد 4 أسابيع.</td>
+                <td data-label="مستوى القرار الإكلينيكي"><span class="act-start">1. Primary Care Management</span><br><strong>إدارة في عيادة الممارس العام</strong></td>
+                <td data-label="المعايير السريرية والمخبرية الحاكمة">مطابقة معايير <span class="en-term">Rome IV (1-3-6 Rule)</span>، العمر &lt;45 سنة، غياب العلامات الحمراء الـ 6، <span class="en-term">Clean Normal CBC</span>، و <span class="en-term">Fecal Calprotectin &lt; 50 mcg/g</span>.</td>
+                <td data-label="الإجراء الطبي الفوري ( Action Pathway )">طمأنة المريض، تحديد النمط <bdi dir="ltr" class="paren-unit">(<span class="en-term">IBS-C / D / M</span>)</bdi>، وصف مضاد تقلص انتقائي (<span class="trade-pill">Duspatalin / Spasmomen</span>)، ملين أسموزي (<span class="trade-pill">Movicol</span>) أو كورس <span class="trade-pill">Xifaxan 550mg</span>، ومتابعة بعد 4 أسابيع.</td>
               </tr>
               <tr>
-                <td><span class="act-investigate">2. Urgent Specialist &amp; Endoscopy Referral</span><br><strong>إحالة عاجلة لوحدة المناظير والجهاز الهضمي</strong></td>
-                <td>بداية الأعراض &ge; 45–50 سنة، إسهال/مغص ليلي يوقظ من النوم، نزيف شرجي، نقص وزن &gt;10%، <span class="en-term">Microcytic Anemia (Low Hb/MCV)</span>، <span class="en-term">Calprotectin &gt; 150 mcg/g</span>، أو إسهال مائي مزمن لأخذ خزعات عشوائية.</td>
-                <td><span class="act-refer">REFER FOR COLONOSCOPY</span> الامتناع عن كتابة ملينات أو مهدئات تطمس الأعراض، وتحويل خطي لمنظار القولون الكامل مع طلب <span class="en-term">Serial Random Biopsies</span>.</td>
+                <td data-label="مستوى القرار الإكلينيكي"><span class="act-investigate">2. Urgent Specialist &amp; Endoscopy Referral</span><br><strong>إحالة عاجلة لوحدة المناظير والجهاز الهضمي</strong></td>
+                <td data-label="المعايير السريرية والمخبرية الحاكمة">بداية الأعراض &ge; 45–50 سنة، إسهال/مغص ليلي يوقظ من النوم، نزيف شرجي، نقص وزن &gt;10%، <span class="en-term">Microcytic Anemia (Low Hb/MCV)</span>، <span class="en-term">Calprotectin &gt; 150 mcg/g</span>، أو إسهال مائي مزمن لأخذ خزعات عشوائية.</td>
+                <td data-label="الإجراء الطبي الفوري ( Action Pathway )"><span class="act-refer">REFER FOR COLONOSCOPY</span> الامتناع عن كتابة ملينات أو مهدئات تطمس الأعراض، وتحويل خطي لمنظار القولون الكامل مع طلب <span class="en-term">Serial Random Biopsies</span>.</td>
               </tr>
               <tr>
-                <td><span class="act-refer">3. Immediate Emergency Transfer</span><br><strong>تحويل طوارئ فوري وإنعاش جراحي</strong></td>
-                <td>مغص موجي عنيف + قيء متكرر + انقطاع الغازات والبراز + <strong>أصوات أمعاء معدنية رنانة (<span class="en-term">Metallic Bowel Sounds</span>)</strong>، أو ألم حول السرة يهاجر للـ <span class="en-term">RLQ</span> مع <span class="en-term">Absolute Anorexia</span>، أو احتباس بولي حاد بعد حقنة مضاد كولين.</td>
-                <td><span class="act-stop">STOP ALL ANTISPASMODICS</span> صيام تام (<span class="en-term">NPO</span>)، تركيب أنبوبة معدة (<span class="en-term">NGT</span>)، محاليل وريدية، أشعة بطن واقف، وتحويل فوري لطوارئ الجراحة العامة.</td>
+                <td data-label="مستوى القرار الإكلينيكي"><span class="act-refer">3. Immediate Emergency Transfer</span><br><strong>تحويل طوارئ فوري وإنعاش جراحي</strong></td>
+                <td data-label="المعايير السريرية والمخبرية الحاكمة">مغص موجي عنيف + قيء متكرر + انقطاع الغازات والبراز + <strong>أصوات أمعاء معدنية رنانة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Metallic Bowel Sounds</span>)</bdi></strong>، أو ألم حول السرة يهاجر للـ <span class="en-term">RLQ</span> مع <span class="en-term">Absolute Anorexia</span>، أو احتباس بولي حاد بعد حقنة مضاد كولين.</td>
+                <td data-label="الإجراء الطبي الفوري ( Action Pathway )"><span class="act-stop">STOP ALL ANTISPASMODICS</span> صيام تام <bdi dir="ltr" class="paren-unit">(<span class="en-term">NPO</span>)</bdi>، تركيب أنبوبة معدة <bdi dir="ltr" class="paren-unit">(<span class="en-term">NGT</span>)</bdi>، محاليل وريدية، أشعة بطن واقف، وتحويل فوري لطوارئ الجراحة العامة.</td>
               </tr>
             </tbody>
           </table>
@@ -3562,7 +3587,7 @@
       <div class="section-hero">
         <div>
           <h2>🧠 COMPREHENSIVE GP FLASHCARDS — ACTIVE RECALL &amp; CLINICAL REVISION</h2>
-          <p>منظومة البطاقات التفاعلية للاستدعاء النشط (<span class="en-term">Active Recall</span>) تغطي كافة تفاصيل المنهج: معايير <span class="en-term">Rome IV</span>، الفسيولوجيا المرضية، الـ 6 علامات الحمراء، الـ 5 محاكيات القاتلة. الكالبروتكتين، التهاب القولون المجهري، الـ <span class="en-term">SIBO</span>، الأدوية والجرعات الحشوية، وفخاخ الطوارئ والقانون.</p>
+          <p>منظومة البطاقات التفاعلية للاستدعاء النشط <bdi dir="ltr" class="paren-unit">(<span class="en-term">Active Recall</span>)</bdi> تغطي كافة تفاصيل المنهج: معايير <span class="en-term">Rome IV</span>، الفسيولوجيا المرضية، الـ 6 علامات الحمراء، الـ 5 محاكيات القاتلة. الكالبروتكتين، التهاب القولون المجهري، الـ <span class="en-term">SIBO</span>، الأدوية والجرعات الحشوية، وفخاخ الطوارئ والقانون.</p>
         </div>
       </div>
 
@@ -5049,31 +5074,31 @@
           </div>
 
           <div class="med-moa-ind-box">
-            <strong>⚙️ الآلية الدوائية (<span class="en-term">Mechanism of Action — MOA</span>):</strong> ${med.moa}
+            <strong>⚙️ الآلية الدوائية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Mechanism of Action — MOA</span>)</bdi>:</strong> ${med.moa}
           </div>
 
           <div class="med-ind-box">
-            <strong>🎯 الدواعي والاستطبابات السريرية (<span class="en-term">Clinical Indications</span>):</strong><br>${med.indication}
+            <strong>🎯 الدواعي والاستطبابات السريرية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Clinical Indications</span>)</bdi>:</strong><br>${med.indication}
           </div>
 
           <div class="med-dose-box">
             <div style="white-space:pre-line;"><strong>📏 Adult Dosage:</strong> ${med.adultDose}</div>
             <div style="margin-top:5px;"><strong>👶 Pediatric / Special Populations:</strong> ${med.pedDose}</div>
             <div style="margin-top:5px; padding-top:5px; border-top:1px dashed rgba(3,105,161,0.3); direction:rtl; text-align:right; font-family:'Cairo',sans-serif;">
-              <strong>⏱️ تعليمات الإعطاء والتوقيت (<span class="en-term">Administration</span>):</strong> ${med.adminInstructions}
+              <strong>⏱️ تعليمات الإعطاء والتوقيت <bdi dir="ltr" class="paren-unit">(<span class="en-term">Administration</span>)</bdi>:</strong> ${med.adminInstructions}
             </div>
           </div>
 
           <div class="med-warn-box">
-            <strong>⚠️ الموانع والتداخلات والمحاذير (<span class="en-term">Contraindications, Adverse Effects &amp; Interactions</span>):</strong> ${med.contraindications}
+            <strong>⚠️ الموانع والتداخلات والمحاذير <bdi dir="ltr">(&#8288;<span class="en-term">Contraindications, Adverse Effects &amp; Interactions</span>&#8288;)</bdi>:</strong> ${med.contraindications}
           </div>
 
           <div class="med-monitor-box">
-            <strong>🔬 المتابعة السريرية (<span class="en-term">Monitoring Parameters</span>):</strong> ${med.monitoring}
+            <strong>🔬 المتابعة السريرية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Monitoring Parameters</span>)</bdi>:</strong> ${med.monitoring}
           </div>
 
           <div class="med-pearl-box">
-            💎 <strong>لؤلؤة الممارس العام (<span class="en-term">GP Prescribing Pearl</span>):</strong> ${med.pearl}
+            💎 <strong>لؤلؤة الممارس العام <bdi dir="ltr" class="paren-unit">(<span class="en-term">GP Prescribing Pearl</span>)</bdi>:</strong> ${med.pearl}
           </div>
 
           <div class="med-card-actions">
@@ -5194,15 +5219,15 @@
       if (rfChecked.length > 0) {
         out.style.borderColor = "var(--danger)";
         const rfList = [];
-        if (rfChecked.includes("nocturnal")) rfList.push('أعراض ليلية توقظ المريض من النوم (<span class="en-term">Nocturnal symptoms = Organic IBD/Microscopic Colitis</span>)');
-        if (rfChecked.includes("age_over50")) rfList.push('بداية الأعراض بعد سن 45–50 عاماً (<span class="en-term">Rule out Colorectal Carcinoma</span>)');
-        if (rfChecked.includes("bleed_anemia_wt")) rfList.push('نزيف شرجي أو أنيميا نقص حديد (<span class="en-term">Right-sided CRC / IBD / Celiac</span>) أو نقص وزن/تاريخ عائلي');
+        if (rfChecked.includes("nocturnal")) rfList.push('أعراض ليلية توقظ المريض من النوم <bdi dir="ltr">(&#8288;<span class="en-term">Nocturnal symptoms = Organic IBD/Microscopic Colitis</span>&#8288;)</bdi>');
+        if (rfChecked.includes("age_over50")) rfList.push('بداية الأعراض بعد سن 45–50 عاماً <bdi dir="ltr" class="paren-unit">(<span class="en-term">Rule out Colorectal Carcinoma</span>)</bdi>');
+        if (rfChecked.includes("bleed_anemia_wt")) rfList.push('نزيف شرجي أو أنيميا نقص حديد <bdi dir="ltr">(&#8288;<span class="en-term">Right-sided CRC / IBD / Celiac</span>&#8288;)</bdi> أو نقص وزن/تاريخ عائلي');
 
         out.innerHTML = `
-          <div style="font-weight:800; font-size:0.99rem; color:var(--danger);">🚨 يُحظر تشخيص القولون العصبي الوظيفي! رُصدت علامات إنذار عضوية (<span class="en-term">Organic Red Flags</span>):</div>
+          <div style="font-weight:800; font-size:0.99rem; color:var(--danger);">🚨 يُحظر تشخيص القولون العصبي الوظيفي! رُصدت علامات إنذار عضوية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Organic Red Flags</span>)</bdi>:</div>
           <p style="font-size:0.85rem; margin-top:0.25rem;">
             • <strong>العلامات المرصودة:</strong> ${rfList.join(" + ")}.<br>
-            • <strong>الإجراء الطبي والقانوني الإلزامي:</strong> سحب <span class="en-term">CBC, CRP/ESR, Fecal Calprotectin</span> وإحالة فورية لإجراء <strong>منظار قولون شامل مع خزعات (<span class="en-term">Full Colonoscopy + Biopsies</span>)</strong> قبل كتابة أي ملين أو مضاد إسهال يطمس الورم!
+            • <strong>الإجراء الطبي والقانوني الإلزامي:</strong> سحب <span class="en-term">CBC, CRP/ESR, Fecal Calprotectin</span> وإحالة فورية لإجراء <strong>منظار قولون شامل مع خزعات <bdi dir="ltr" class="paren-unit">(<span class="en-term">Full Colonoscopy + Biopsies</span>)</bdi></strong> قبل كتابة أي ملين أو مضاد إسهال يطمس الورم!
           </p>
         `;
         return;
@@ -5211,7 +5236,7 @@
       if (dur !== "met_136" || critChecked.length < 2) {
         out.style.borderColor = "var(--warning)";
         out.innerHTML = `
-          <div style="font-weight:800; font-size:0.98rem; color:var(--warning);">⚠️ الشروط غير مكتملة لمعايير روما الرابعة (<span class="en-term">Rome IV Criteria Not Met</span> — محقق ${critChecked.length} من 3 معايير)</div>
+          <div style="font-weight:800; font-size:0.98rem; color:var(--warning);">⚠️ الشروط غير مكتملة لمعايير روما الرابعة <bdi dir="ltr">(&#8288;<span class="en-term">Rome IV Criteria Not Met</span> — محقق ${critChecked.length} من 3 معايير)</div>
           <p style="font-size:0.85rem; margin-top:0.25rem;">
             • يشترط <span class="en-term">Rome IV</span> استمرار الألم ليوم/أسبوع خلال آخر 3 أشهر (مع بداية ≥ 6 أشهر) وارتباطه بـ <strong>2 أو أكثر</strong> من (التبرز، تغير التكرار، تغير القوام). إذا كانت الشكوى حادة حديثة، استبعد النزلة المعوية أو الزائدة الدودية أو الانسداد الجزئي.
           </p>
@@ -5230,7 +5255,7 @@
         },
         ibs_m: {
           name: "IBS-M (النمط المختلط المتقلب — Mixed Pattern)",
-          plan: 'ابدأ بالمنظم الحركي ثنائي المفعول <span class="trade-pill">Gast-Reg 200mg</span> + <span class="trade-pill">Spasmomen 40mg</span> + ألياف السيليوم الذائبة (وفي الانتفاخ الشديد عالج الـ <span class="en-term">SIBO</span> بـ <span class="trade-pill">Xifaxan 550mg</span>).'
+          plan: 'ابدأ بالمنظم الحركي ثنائي المفعول <span class="trade-pill">Gast-Reg 200mg</span> + <span class="trade-pill">Spasmomen 40mg</span> + ألياف السيليوم الذائبة (وفي الانتفاخ الشديد عالج الـ <span class="en-term">SIBO</span> بـ <span class="trade-pill">Xifaxan 550mg</span>&#8288;)</bdi>.'
         }
       };
 
@@ -5253,25 +5278,25 @@
 
       const items = [];
       if (exam === "shifting_dullness") {
-        items.push('<li><strong>🌊 استسقاء بريتوني حاد (<span class="en-term">Positive Shifting Dullness = Ascites!</span>):</strong> هذا البروز ليس غازات قولون! وجود أصمية متنقلة يعني تجمّع سائل حر بالبريتون (تليف كبدي، جلطة وريد بابي، أو أورام بريتونية). <strong>احظر الفحم والملينات</strong> واطلب سونار بطن وبزل تشخيصي (<span class="en-term">Diagnostic Paracentesis &amp; SAAG</span>).</li>');
+        items.push('<li><strong>🌊 استسقاء بريتوني حاد <bdi dir="ltr">(&#8288;<span class="en-term">Positive Shifting Dullness = Ascites!</span>&#8288;)</bdi>:</strong> هذا البروز ليس غازات قولون! وجود أصمية متنقلة يعني تجمّع سائل حر بالبريتون (تليف كبدي، جلطة وريد بابي، أو أورام بريتونية). <strong>احظر الفحم والملينات</strong> واطلب سونار بطن وبزل تشخيصي <bdi dir="ltr">(&#8288;<span class="en-term">Diagnostic Paracentesis &amp; SAAG</span>&#8288;)</bdi>.</li>');
       }
       if (exam === "hard_mass") {
-        items.push('<li><strong>🔴 كتلة بطنية صلبة (<span class="en-term">Palpable Hard Fixed Mass</span>):</strong> تنفي القولون الوظيفي تماماً؛ اطلب أشعة مقطعية بالصبغة (<span class="en-term">CT Abdomen/Pelvis</span>) ومنظار قولون عاجل.</li>');
+        items.push('<li><strong>🔴 كتلة بطنية صلبة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Palpable Hard Fixed Mass</span>)</bdi>:</strong> تنفي القولون الوظيفي تماماً؛ اطلب أشعة مقطعية بالصبغة <bdi dir="ltr" class="paren-unit">(<span class="en-term">CT Abdomen/Pelvis</span>)</bdi> ومنظار قولون عاجل.</li>');
       }
       if (exam === "metallic_sounds" || checked.includes("obstruction")) {
-        items.push('<li><strong>🚫 انسداد معوي ميكانيكي (<span class="en-term">Intestinal Obstruction + Metallic Bowel Sounds</span>):</strong> <strong>يُحظر قطعياً حقن <span class="trade-pill">Buscopan / Visceralgine</span></strong> لأن شل الأمعاء يحبس الغازات خلف الانسداد ويفجر القولون! صوّم المريض (<span class="en-term">NPO</span>)، ركب رايل (<span class="en-term">NGT</span>)، واطلب <span class="en-term">Erect Abdominal X-Ray</span> واستشارة جراحة.</li>');
+        items.push('<li><strong>🚫 انسداد معوي ميكانيكي <bdi dir="ltr">(&#8288;<span class="en-term">Intestinal Obstruction + Metallic Bowel Sounds</span>&#8288;)</bdi>:</strong> <strong>يُحظر قطعياً حقن <span class="trade-pill">Buscopan / Visceralgine</span></strong> لأن شل الأمعاء يحبس الغازات خلف الانسداد ويفجر القولون! صوّم المريض <bdi dir="ltr" class="paren-unit">(<span class="en-term">NPO</span>)</bdi>، ركب رايل <bdi dir="ltr" class="paren-unit">(<span class="en-term">NGT</span>)</bdi>، واطلب <span class="en-term">Erect Abdominal X-Ray</span> واستشارة جراحة.</li>');
       }
       if (checked.includes("appendicitis")) {
-        items.push('<li><strong>🔪 التهاب الزائدة الدودية المبكر (<span class="en-term">Early Acute Appendicitis</span>):</strong> مغص حول السرة مع <strong>فقدان شهية قطعي (<span class="en-term">Absolute Anorexia &gt;95%</span>)</strong> وهجرة للـ <span class="en-term">RLQ</span>؛ امنع المسكنات القوية واطلب سونار وفحص جراحة.</li>');
+        items.push('<li><strong>🔪 التهاب الزائدة الدودية المبكر <bdi dir="ltr" class="paren-unit">(<span class="en-term">Early Acute Appendicitis</span>)</bdi>:</strong> مغص حول السرة مع <strong>فقدان شهية قطعي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Absolute Anorexia &gt;95%</span>)</bdi></strong> وهجرة للـ <span class="en-term">RLQ</span>؛ امنع المسكنات القوية واطلب سونار وفحص جراحة.</li>');
       }
       if (checked.includes("ibd")) {
-        items.push('<li><strong>🔥 داء الأمعاء الالتهابي (<span class="en-term">IBD: Crohn\'s / Ulcerative Colitis</span>):</strong> الإسهال الليلي والدم وارتفاع <span class="en-term">CRP</span> يستوجب سحب <span class="en-term">Fecal Calprotectin</span> ومنظار قولون مع خزعات.</li>');
+        items.push('<li><strong>🔥 داء الأمعاء الالتهابي <bdi dir="ltr">(&#8288;<span class="en-term">IBD: Crohn\'s / Ulcerative Colitis</span>&#8288;)</bdi>:</strong> الإسهال الليلي والدم وارتفاع <span class="en-term">CRP</span> يستوجب سحب <span class="en-term">Fecal Calprotectin</span> ومنظار قولون مع خزعات.</li>');
       }
       if (checked.includes("celiac")) {
-        items.push('<li><strong>🌾 داء السيلياك (<span class="en-term">Celiac Disease</span>):</strong> البراز الدهني الطافي (<span class="en-term">Steatorrhea</span>) وأنيميا الحديد المستعصية يستوجبان سحب <span class="en-term">Anti-tTG IgA + Total Serum IgA</span> قبل منع القمح.</li>');
+        items.push('<li><strong>🌾 داء السيلياك <bdi dir="ltr" class="paren-unit">(<span class="en-term">Celiac Disease</span>)</bdi>:</strong> البراز الدهني الطافي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Steatorrhea</span>)</bdi> وأنيميا الحديد المستعصية يستوجبان سحب <span class="en-term">Anti-tTG IgA + Total Serum IgA</span> قبل منع القمح.</li>');
       }
       if (checked.includes("crc")) {
-        items.push('<li><strong>🎗️ سرطان القولون والمستقيم (<span class="en-term">Colorectal Carcinoma</span>):</strong> أنيميا نقص الحديد الصامتة (القولون الأيمن) أو الإمساك المستحدث &gt;50 سنة (القولون الأيسر) يوجب منظار قولون شامل فوراً.</li>');
+        items.push('<li><strong>🎗️ سرطان القولون والمستقيم <bdi dir="ltr" class="paren-unit">(<span class="en-term">Colorectal Carcinoma</span>)</bdi>:</strong> أنيميا نقص الحديد الصامتة (القولون الأيمن) أو الإمساك المستحدث &gt;50 سنة (القولون الأيسر) يوجب منظار قولون شامل فوراً.</li>');
       }
 
       if (items.length > 0) {
@@ -5283,7 +5308,7 @@
       } else {
         out.style.borderColor = "var(--success)";
         out.innerHTML = `
-          <div style="font-weight:800; font-size:0.98rem; color:var(--success);">🟢 فحص سريري مطمئن (<span class="en-term">Generalized Tympany, Soft Lax Abdomen, Zero Organic Clues</span>)</div>
+          <div style="font-weight:800; font-size:0.98rem; color:var(--success);">🟢 فحص سريري مطمئن <bdi dir="ltr">(&#8288;<span class="en-term">Generalized Tympany, Soft Lax Abdomen, Zero Organic Clues</span>&#8288;)</bdi></div>
           <p style="font-size:0.85rem; margin-top:0.25rem;">الرنين الطبلي المتناسق وغياب الكتل والأصمية المتنقلة والأصوات المعدنية يتماشى مع الانتفاخ الغازي الوظيفي للـ <span class="en-term">IBS</span>.</p>
         `;
       }
@@ -5309,29 +5334,29 @@
 
       let calproHtml = "";
       if (calpro >= 150) {
-        calproHtml = `🔴 <strong>كالبروتكتين البراز مرتفع (<span class="math-pill">${calpro} mcg/g &gt; 150</span>):</strong> يثبت وجود هجرة كثيفة لخلايا <span class="en-term">Neutrophils</span> وتقرح التهابي عضوي نشط (<span class="en-term">IBD</span>)! <strong>يُحظر تشخيص IBS</strong> ويُحول فوراً لمنظار القولون.`;
+        calproHtml = `🔴 <strong>كالبروتكتين البراز مرتفع (<span class="math-pill">${calpro} mcg/g &gt; 150</span>):</strong> يثبت وجود هجرة كثيفة لخلايا <span class="en-term">Neutrophils</span> وتقرح التهابي عضوي نشط <bdi dir="ltr" class="paren-unit">(<span class="en-term">IBD</span>)</bdi>! <strong>يُحظر تشخيص IBS</strong> ويُحول فوراً لمنظار القولون.`;
       } else if (calpro >= 50) {
         calproHtml = `🟡 <strong>كالبروتكتين البراز في المنطقة الرمادية الحدية (<span class="math-pill">${calpro} mcg/g [50–150]</span>):</strong> أعد التحليل بعد 4 أسابيع (مع إيقاف أي <span class="en-term">NSAIDs</span>) أو حول للمنظار إذا استمرت الأعراض.`;
       } else if (steroid === "on_steroid") {
-        calproHtml = `⚠️ <strong>تحذير القراءة المنخفضة الكاذبة (<span class="en-term">Steroid-Induced False-Low Calprotectin = ${calpro} mcg/g</span>):</strong> تناول المريض للكورتيزون الجهازي يشل هجرة خلايا <span class="en-term">Neutrophils</span> للأمعاء فيعطي رقم كالبروتكتين منخفضاً خادعاً رغم وجود قرح! لا تعتمد على هذه النتيجة لنفي الـ <span class="en-term">IBD</span>.`;
+        calproHtml = `⚠️ <strong>تحذير القراءة المنخفضة الكاذبة <bdi dir="ltr">(&#8288;<span class="en-term">Steroid-Induced False-Low Calprotectin = ${calpro} mcg/g</span>&#8288;)</bdi>:</strong> تناول المريض للكورتيزون الجهازي يشل هجرة خلايا <span class="en-term">Neutrophils</span> للأمعاء فيعطي رقم كالبروتكتين منخفضاً خادعاً رغم وجود قرح! لا تعتمد على هذه النتيجة لنفي الـ <span class="en-term">IBD</span>.`;
       } else {
-        calproHtml = `🟢 <strong>كالبروتكتين البراز سلبي ونظيف (<span class="math-pill">${calpro} mcg/g &lt; 50</span>):</strong> ينفي داء الأمعاء الالتهابي (<span class="en-term">IBD</span>) بحساسية &gt;98% ويدعم تشخيص الـ <span class="en-term">IBS</span>.`;
+        calproHtml = `🟢 <strong>كالبروتكتين البراز سلبي ونظيف (<span class="math-pill">${calpro} mcg/g &lt; 50</span>):</strong> ينفي داء الأمعاء الالتهابي <bdi dir="ltr" class="paren-unit">(<span class="en-term">IBD</span>)</bdi> بحساسية &gt;98% ويدعم تشخيص الـ <span class="en-term">IBS</span>.`;
       }
 
       let celiacHtml = "";
       if (celiac === "pos_ttg") {
-        celiacHtml = `🔴 <strong>إيجابية مصل السيلياك (<span class="en-term">Positive Anti-tTG IgA</span>):</strong> المريض يعاني من <span class="en-term">Celiac Disease</span> وليس قولوناً عصبياً! حوله لمنظار علوي وأخذ خزعات اثني عشر ثم حمية خالية من الجلوتين.`;
+        celiacHtml = `🔴 <strong>إيجابية مصل السيلياك <bdi dir="ltr" class="paren-unit">(<span class="en-term">Positive Anti-tTG IgA</span>)</bdi>:</strong> المريض يعاني من <span class="en-term">Celiac Disease</span> وليس قولوناً عصبياً! حوله لمنظار علوي وأخذ خزعات اثني عشر ثم حمية خالية من الجلوتين.`;
       } else if (celiac === "low_total_iga") {
-        celiacHtml = `⚠️ <strong>نقص المناعة الانتقائي (<span class="en-term">Selective IgA Deficiency</span>):</strong> سلبية <span class="en-term">Anti-tTG IgA</span> هنا غير موثوقة! اطلب <strong><span class="en-term">Anti-tTG IgG &amp; Deamidated Gliadin Peptide (DGP) IgG</span></strong>.`;
+        celiacHtml = `⚠️ <strong>نقص المناعة الانتقائي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Selective IgA Deficiency</span>)</bdi>:</strong> سلبية <span class="en-term">Anti-tTG IgA</span> هنا غير موثوقة! اطلب <strong><span class="en-term">Anti-tTG IgG &amp; Deamidated Gliadin Peptide (DGP) IgG</span></strong>.`;
       } else {
-        celiacHtml = `🟢 <strong>مسح السيلياك سلبي وموثوق (<span class="en-term">Negative Anti-tTG IgA with Normal Total IgA</span>).</strong>`;
+        celiacHtml = `🟢 <strong>مسح السيلياك سلبي وموثوق <bdi dir="ltr">(&#8288;<span class="en-term">Negative Anti-tTG IgA with Normal Total IgA</span>&#8288;)</bdi>.</strong>`;
       }
 
       let cbcHtml = "";
       if (cbc === "microcytic_anemia") {
-        cbcHtml = `🚨 <strong>إنذار جنائي وطبي (<span class="en-term">Microcytic Hypochromic Anemia on CBC</span>):</strong> القولون العصبي لا يسبب أنيميا أبداً! هذه البصمة الصامتة لـ <strong>سرطان القولون الأيمن الصاعد (<span class="en-term">Right-Sided Colon Cancer</span>)</strong> أو نزيف تقرحي خفي — منظار قولون ومعدة إلزامي فوراً!`;
+        cbcHtml = `🚨 <strong>إنذار جنائي وطبي <bdi dir="ltr">(&#8288;<span class="en-term">Microcytic Hypochromic Anemia on CBC</span>&#8288;)</bdi>:</strong> القولون العصبي لا يسبب أنيميا أبداً! هذه البصمة الصامتة لـ <strong>سرطان القولون الأيمن الصاعد <bdi dir="ltr" class="paren-unit">(<span class="en-term">Right-Sided Colon Cancer</span>)</bdi></strong> أو نزيف تقرحي خفي — منظار قولون ومعدة إلزامي فوراً!`;
       } else {
-        cbcHtml = `🟢 <strong>صورة الدم نظيفة (<span class="en-term">Clean Normal CBC: Normal Hb &amp; MCV</span>):</strong> درعك القانوني الأول لتأكيد غياب النزيف الخفي.`;
+        cbcHtml = `🟢 <strong>صورة الدم نظيفة <bdi dir="ltr">(&#8288;<span class="en-term">Clean Normal CBC: Normal Hb &amp; MCV</span>&#8288;)</bdi>:</strong> درعك القانوني الأول لتأكيد غياب النزيف الخفي.`;
       }
 
       const isDanger = calpro >= 50 || steroid === "on_steroid" || celiac !== "neg_normal_iga" || cbc === "microcytic_anemia";
@@ -5358,7 +5383,7 @@
         gross_normal_no_bx: {
           border: "var(--warning)",
           title: "⚠️ فخ المنظار غير المكتمل (Grossly Normal Mucosa WITHOUT Random Biopsies):",
-          body: `إن مظهر القولون الطبيعي بالعين المجردة <strong>لا ينفي التهاب القولون المجهري (<span class="en-term">Microscopic Colitis</span>)</strong> في مريض الإسهال المائي المزمن! كان يجب أخذ خزعات عشوائية متسلسلة من القولون الأيمن والأيسر.${drugWarning}`
+          body: `إن مظهر القولون الطبيعي بالعين المجردة <strong>لا ينفي التهاب القولون المجهري <bdi dir="ltr" class="paren-unit">(<span class="en-term">Microscopic Colitis</span>)</bdi></strong> في مريض الإسهال المائي المزمن! كان يجب أخذ خزعات عشوائية متسلسلة من القولون الأيمن والأيسر.${drugWarning}`
         },
         lymphocytic_colitis: {
           border: "var(--danger)",
@@ -5415,7 +5440,7 @@
         elderly_bph_colic: {
           border: "var(--danger)",
           title: "👴 حماية الرجل المسن (BPH / Glaucoma) من فخ الاحتباس البولي الحاد بـ Buscopan:",
-          body: '• <strong>المحظور القاتل:</strong> يُمنع حقن أو بلع <span class="trade-pill">Buscopan / Visceralgine / Librax</span> في المسن لأن غلق مستقبلات <span class="en-term">M3</span> يشل عضلة المثانة (<span class="en-term">Detrusor</span>) ويفجر احتباساً بولياً حاداً (<span class="en-term">Acute Urinary Retention</span>)!<br>• <strong>البديل الآمن 100%:</strong> حواصر الكالسيوم الملساء الانتقائية <span class="trade-pill">Duspatalin 135/200mg</span> أو <span class="trade-pill">Spasmomen 40mg</span> (مع عمل منظار قولون لو كان الإمساك مستحدثاً بعد سن 50!).'
+          body: '• <strong>المحظور القاتل:</strong> يُمنع حقن أو بلع <span class="trade-pill">Buscopan / Visceralgine / Librax</span> في المسن لأن غلق مستقبلات <span class="en-term">M3</span> يشل عضلة المثانة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Detrusor</span>)</bdi> ويفجر احتباساً بولياً حاداً <bdi dir="ltr" class="paren-unit">(<span class="en-term">Acute Urinary Retention</span>)</bdi>!<br>• <strong>البديل الآمن 100%:</strong> حواصر الكالسيوم الملساء الانتقائية <span class="trade-pill">Duspatalin 135/200mg</span> أو <span class="trade-pill">Spasmomen 40mg</span> (مع عمل منظار قولون لو كان الإمساك مستحدثاً بعد سن 50!).'
         },
         librax_chronic_user: {
           border: "var(--danger)",
@@ -5449,11 +5474,11 @@
             📄 1. وثيقة التشخيص الدفاعي الآمن لمتلازمة القولون العصبي بعد نفي المؤشرات العضوية والـ CBC (Defensive IBS Charting Note)
           </div>
           <p><strong>التوقيت والبيانات (${time}):</strong> تم فحص وتقييم المريض سريرياً ومخبرياً وتوثيق الدفوع الطبية القانونية التالية:</p>
-          <p style="margin-top:0.25rem;"><strong>1. استقرار العلامات الحيوية (<span class="en-term">Hemodynamic Stability</span>):</strong> (${vitals}) — نفي كامل للحمى أو العلامات التسممية الجهازية.</p>
-          <p style="margin-top:0.25rem;"><strong>2. نفي المؤشرات العضوية وعلامات الإنذار الست (<span class="en-term">Organic Alarm Features Exclusion</span>):</strong> بالمساءلة الصارمة، تم نفي وجود أي إسهال أو مغص ليلي يوقظ المريض من النوم (<span class="en-term">No nocturnal symptoms</span>)، نفي صريح لأي نزيف شرجي أو براز مدمم (<span class="en-term">No rectal bleeding / melena</span>)، الوزن مستقر تماماً دون فقدان غير مبرر (<span class="en-term">No weight loss</span>)، السن أقل من الفئة الحرجة (&lt;45–50 عاماً)، ولا يوجد تاريخ عائلي لأورام القولون أو داء الأمعاء الالتهابي (<span class="en-term">Negative family history of CRC/IBD</span>).</p>
-          <p style="margin-top:0.25rem;"><strong>3. الفحص الفيزيائي للبطن والمعامل الاستبعادية (<span class="en-term">Abdominal Exam &amp; Exclusionary Labs</span>):</strong> (${labsExam}) — نفي كامل لعلامات التهيج البريتوني أو الكتل أو الاستسقاء، وتوثيق سلامة صورة الدم الكاملة (<span class="en-term">Clean Normal CBC excluding occult right-sided colon bleeding</span>).</p>
+          <p style="margin-top:0.25rem;"><strong>1. استقرار العلامات الحيوية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hemodynamic Stability</span>)</bdi>:</strong> (${vitals}) — نفي كامل للحمى أو العلامات التسممية الجهازية.</p>
+          <p style="margin-top:0.25rem;"><strong>2. نفي المؤشرات العضوية وعلامات الإنذار الست <bdi dir="ltr">(&#8288;<span class="en-term">Organic Alarm Features Exclusion</span>&#8288;)</bdi>:</strong> بالمساءلة الصارمة، تم نفي وجود أي إسهال أو مغص ليلي يوقظ المريض من النوم <bdi dir="ltr" class="paren-unit">(<span class="en-term">No nocturnal symptoms</span>)</bdi>، نفي صريح لأي نزيف شرجي أو براز مدمم <bdi dir="ltr" class="paren-unit">(<span class="en-term">No rectal bleeding / melena</span>)</bdi>، الوزن مستقر تماماً دون فقدان غير مبرر <bdi dir="ltr" class="paren-unit">(<span class="en-term">No weight loss</span>)</bdi>، السن أقل من الفئة الحرجة (&lt;45–50 عاماً)، ولا يوجد تاريخ عائلي لأورام القولون أو داء الأمعاء الالتهابي <bdi dir="ltr">(&#8288;<span class="en-term">Negative family history of CRC/IBD</span>&#8288;)</bdi>.</p>
+          <p style="margin-top:0.25rem;"><strong>3. الفحص الفيزيائي للبطن والمعامل الاستبعادية <bdi dir="ltr">(&#8288;<span class="en-term">Abdominal Exam &amp; Exclusionary Labs</span>&#8288;)</bdi>:</strong> (${labsExam}) — نفي كامل لعلامات التهيج البريتوني أو الكتل أو الاستسقاء، وتوثيق سلامة صورة الدم الكاملة <bdi dir="ltr">(&#8288;<span class="en-term">Clean Normal CBC excluding occult right-sided colon bleeding</span>&#8288;)</bdi>.</p>
           <p style="margin-top:0.25rem; background:#e0f2fe; padding:0.55rem 0.75rem; border-radius:8px; border-right:4px solid #0284c7; font-weight:700;">
-            <strong>4. القرار العلاجي، توثيق الجرعة الحشوية، وبند علامات الخطر (<span class="en-term">Rome IV Fulfillment &amp; Safety Netting</span>):</strong> «بناءً على مطابقة الحالة لمعايير روما الرابعة (<span class="en-term">Rome IV Criteria</span>) وغياب كافة المؤشرات العضوية، تم تشخيص الحالة كمتلازمة قولون عصبي وظيفي (<span class="en-term">Functional IBS</span>)، وصرف علاج موجه للنمط السائد شاملاً (مضاد تقلص انتقائي + معدل عصب حشوي بجرعة <strong>10 مجم فقط ليلاً Visceral Neuromodulator Dose</strong> بعد شرح طبيعته الفسيولوجية للمريض)، مع التنبيه الخطي والشفهي بالمراجعة الفورية عند ظهور أي من علامات الإنذار: (${redflags}).»
+            <strong>4. القرار العلاجي، توثيق الجرعة الحشوية، وبند علامات الخطر <bdi dir="ltr">(&#8288;<span class="en-term">Rome IV Fulfillment &amp; Safety Netting</span>&#8288;)</bdi>:</strong> «بناءً على مطابقة الحالة لمعايير روما الرابعة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Rome IV Criteria</span>)</bdi> وغياب كافة المؤشرات العضوية، تم تشخيص الحالة كمتلازمة قولون عصبي وظيفي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Functional IBS</span>)</bdi>، وصرف علاج موجه للنمط السائد شاملاً (مضاد تقلص انتقائي + معدل عصب حشوي بجرعة <strong>10 مجم فقط ليلاً Visceral Neuromodulator Dose</strong> بعد شرح طبيعته الفسيولوجية للمريض)، مع التنبيه الخطي والشفهي بالمراجعة الفورية عند ظهور أي من علامات الإنذار: (${redflags}).»
           </p>
           <div style="margin-top:0.45rem; font-weight:800;">اسم وتوقيع الطبيب الثلاثي والدرجة الوظيفية: ${doc}</div>
           <div class="z-line-visual">Z ———————— تم إغلاق الأسطر البيضاء الفارغة بشرطة مائلة (Blank-Row Z-Line Closure) لمنع أي إضافة لاحقة ———————— Z</div>
@@ -5464,9 +5489,9 @@
             🔭 2. وثيقة إحالة إلزامية لمنظار القولون الشامل مع طلب خزعات عشوائية متسلسلة (Mandatory Colonoscopy &amp; Random Biopsies Referral)
           </div>
           <p><strong>التوقيت والبيانات:</strong> ${time} | <strong>العلامات الحيوية:</strong> (${vitals})</p>
-          <p style="margin-top:0.25rem;"><strong>داعي الإحالة المنظارية الإلزامية (<span class="en-term">Red Flag / Chronic Watery Diarrhea Workup</span>):</strong> نظراً لرصد علامات إنذار عضوية (بداية أعراض بعد سن 50 عاماً / أعراض ليلية / أنيميا نقص حديد / ارتفاع <span class="en-term">Fecal Calprotectin</span> / إسهال مائي مزمن)، <strong>تم رفض تشخيص القولون العصبي الوظيفي والامتناع عن صرف ملينات أو مهدئات تطمس الأعراض</strong>، وإحالة المريض بصفة عاجلة لإجراء منظار قولون شامل (<span class="en-term">Full Ileocolonoscopy</span>).</p>
+          <p style="margin-top:0.25rem;"><strong>داعي الإحالة المنظارية الإلزامية <bdi dir="ltr">(&#8288;<span class="en-term">Red Flag / Chronic Watery Diarrhea Workup</span>&#8288;)</bdi>:</strong> نظراً لرصد علامات إنذار عضوية (بداية أعراض بعد سن 50 عاماً / أعراض ليلية / أنيميا نقص حديد / ارتفاع <span class="en-term">Fecal Calprotectin</span> / إسهال مائي مزمن)، <strong>تم رفض تشخيص القولون العصبي الوظيفي والامتناع عن صرف ملينات أو مهدئات تطمس الأعراض</strong>، وإحالة المريض بصفة عاجلة لإجراء منظار قولون شامل <bdi dir="ltr" class="paren-unit">(<span class="en-term">Full Ileocolonoscopy</span>)</bdi>.</p>
           <p style="margin-top:0.25rem; background:#ede9fe; padding:0.55rem 0.75rem; border-radius:8px; border-right:4px solid #7c3aed; font-weight:700;">
-            <strong>توجيه باثولوجي خاص لاستشاري المناظير:</strong> «برجاء التكرم بأخذ خزعات عشوائية متسلسلة من القولون الأيمن والأيسر حتى لو كان الغشاء المخاطي سليماً تماماً بالعين المجردة (<span class="en-term">Please take serial random biopsies from grossly normal mucosa to rule out Lymphocytic &amp; Collagenous Microscopic Colitis</span>).»
+            <strong>توجيه باثولوجي خاص لاستشاري المناظير:</strong> «برجاء التكرم بأخذ خزعات عشوائية متسلسلة من القولون الأيمن والأيسر حتى لو كان الغشاء المخاطي سليماً تماماً بالعين المجردة <bdi dir="ltr">(&#8288;<span class="en-term">Please take serial random biopsies from grossly normal mucosa to rule out Lymphocytic &amp; Collagenous Microscopic Colitis</span>&#8288;)</bdi>.»
           </p>
           <div style="margin-top:0.45rem; font-weight:800;">اسم وتوقيع الطبيب الثلاثي: ${doc}</div>
           <div class="z-line-visual">Z ———————— تم إغلاق التذكرة بـ Z-Line ———————— Z</div>
@@ -5477,7 +5502,7 @@
             🔪 3. توثيق طوارئ اشتباه انسداد معوي جزئي وحظر مضادات التقلص واستشارة الجراحة (Subacute Bowel Obstruction Surgical Note)
           </div>
           <p><strong>التوقيت:</strong> ${time} | <strong>العلامات الحيوية:</strong> (${vitals})</p>
-          <p style="margin-top:0.25rem;"><strong>الفحص السريري والإجراء الإسعافي:</strong> حضر المريض بمغص بطني موجي متصاعد مع انتفاخ وقيء وانقطاع إخراج الغازات والبراز، وبالسماعة رُصدت أصوات أمعاء معدنية عالية النبرة (<span class="en-term">Hyperactive metallic bowel sounds</span>). <strong>تم الحظر التام لإعطاء أي مضادات تقلص أو مسكنات كولينية (<span class="en-term">Strict ban on Buscopan/Antispasmodics to prevent paralytic ileus &amp; perforation</span>)</strong>، وتم تصويم المريض (<span class="en-term">NPO</span>)، تركيب أنبوبة معدة (<span class="en-term">NGT decompression</span>)، تعليق محاليل وريدية، طلب أشعة بطن واقف ونائم (<span class="en-term">Erect/Supine Abdominal X-Ray</span>)، واستدعاء طوارئ الجراحة العامة فوراً.</p>
+          <p style="margin-top:0.25rem;"><strong>الفحص السريري والإجراء الإسعافي:</strong> حضر المريض بمغص بطني موجي متصاعد مع انتفاخ وقيء وانقطاع إخراج الغازات والبراز، وبالسماعة رُصدت أصوات أمعاء معدنية عالية النبرة <bdi dir="ltr">(&#8288;<span class="en-term">Hyperactive metallic bowel sounds</span>&#8288;)</bdi>. <strong>تم الحظر التام لإعطاء أي مضادات تقلص أو مسكنات كولينية <bdi dir="ltr">(&#8288;<span class="en-term">Strict ban on Buscopan/Antispasmodics to prevent paralytic ileus &amp; perforation</span>&#8288;)</bdi></strong>، وتم تصويم المريض <bdi dir="ltr" class="paren-unit">(<span class="en-term">NPO</span>)</bdi>، تركيب أنبوبة معدة <bdi dir="ltr" class="paren-unit">(<span class="en-term">NGT decompression</span>)</bdi>، تعليق محاليل وريدية، طلب أشعة بطن واقف ونائم <bdi dir="ltr" class="paren-unit">(<span class="en-term">Erect/Supine Abdominal X-Ray</span>)</bdi>، واستدعاء طوارئ الجراحة العامة فوراً.</p>
           <div style="margin-top:0.45rem; font-weight:800;">اسم وتوقيع طبيب الطوارئ: ${doc}</div>
           <div class="z-line-visual">Z ———————— تم إغلاق التذكرة بـ Z-Line ———————— Z</div>
         `;

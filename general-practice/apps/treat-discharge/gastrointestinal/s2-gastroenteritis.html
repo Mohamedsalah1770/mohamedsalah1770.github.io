@@ -1756,7 +1756,27 @@
   
     /* fix: search box flex child overflow on 320px (measured 3-4px) */
     .search-input-wrap { min-width: 0; max-width: 100%; }
-  </style>
+  
+    /* brackets stay glued to the Latin term; the term itself may still wrap if it is very long */
+    bdi[dir="ltr"]{unicode-bidi:isolate}
+
+    .paren-unit{display:inline-block;max-width:100%;unicode-bidi:isolate}
+
+    .paren-unit .en-term{padding-inline:0;padding-left:0;padding-right:0;margin:0}
+
+    /* fix (measured <480): tables scrolled inside their card; stack each row with its column label instead */
+    @media (max-width: 480px) {
+      .table-responsive{overflow-x:visible}
+      table.clinical-table{display:block;width:100%}
+      table.clinical-table thead{display:none}
+      table.clinical-table tbody,table.clinical-table tr{display:block;width:100%}
+      table.clinical-table tr{border:1px solid var(--border);border-radius:10px;margin-bottom:0.6rem;padding:0.35rem 0.5rem;background:var(--bg-surface)}
+      table.clinical-table td{display:flex;flex-wrap:wrap;gap:0.35rem;border:0;border-bottom:1px dashed var(--border);padding:0.35rem 0;width:100%}
+      table.clinical-table td:last-child{border-bottom:0}
+      table.clinical-table td::before{content:attr(data-label);font-weight:800;color:var(--text-muted);flex:0 0 auto;max-width:100%}
+      table.clinical-table td:not([data-label])::before{content:none}
+    }
+</style>
 </head>
 <body>
   <!-- Top Clinical Header -->
@@ -1892,7 +1912,7 @@
         📌 تأكيد تثبيت جميع التظليلات (Confirm Flatten All Highlights)
       </h3>
       <p style="font-size:0.88rem; color:var(--text-secondary); line-height:1.7; margin-bottom:1rem;">
-        هل أنت متأكد من رغبتك في تحويل جميع التظليلات الحالية إلى تنسيق مرئي ثابت ودائم (<span class="en-term">Permanent Static Visual Formatting</span>)؟ <br>• سيتم الحفاظ الكامل على ألوان ومظهر التظليلات والنصوص الأصلية. <br>• سيتم إزالة السلوك التفاعلي والقوائم المنبثقة عند النقر عليها نهائياً. </p>
+        هل أنت متأكد من رغبتك في تحويل جميع التظليلات الحالية إلى تنسيق مرئي ثابت ودائم <bdi dir="ltr">(&#8288;<span class="en-term">Permanent Static Visual Formatting</span>&#8288;)</bdi>؟ <br>• سيتم الحفاظ الكامل على ألوان ومظهر التظليلات والنصوص الأصلية. <br>• سيتم إزالة السلوك التفاعلي والقوائم المنبثقة عند النقر عليها نهائياً. </p>
       <div style="display:flex; justify-content:flex-end; gap:0.6rem; flex-wrap:wrap;">
         <button type="button" class="btn" id="btn-cancel-flatten">إلغاء (Cancel)</button>
         <button type="button" class="btn btn-primary" id="btn-confirm-flatten">✓ نعم، تثبيت التظليلات نهائياً (Flatten Now)</button>
@@ -1936,26 +1956,26 @@
               • 👦 <strong>من 5 إلى 14 سنة (بالسنين):</strong> <span class="math-pill">الوزن = العمر بالسنين × 4</span> <em>(مثال: 8 سنين = 32 كجم)</em>.
             </div>
             <p>
-              • <strong>فرز البالغين بمؤشر الصدمة (<span class="en-term">Shock Index = HR ÷ SBP</span> — للبالغين فقط، ومش بيتطبق على الأطفال لأن لهم جداول ضغط ومعدلات نبض بالعمر):</strong> الطبيعي <span class="en-term">0.5–0.7</span> | 🚨 <strong>أعلى من <span class="en-term">0.9</span> = صدمة نقص حجم (<span class="en-term">Hypovolemic Shock</span>)</strong>! وهبوط الضغط عند الوقوف <span class="en-term">&gt;20 mmHg</span> أو زيادة النبض <span class="en-term">&gt;20 bpm</span> يعني فقدان <strong>15–20% من البلازما</strong>.<br>
-              • <strong>فرز الأطفال بمقياس الجفاف الإكلينيكي (<span class="en-term">CDS = clinical dehydration scale</span>) ونسبة فقدان الوزن:</strong><br>
-              &nbsp;&nbsp;🟢 <strong>بسيط (<span class="en-term">Mild 3–5%</span>):</strong> صاحي، عطشان، عيون طبيعية. محلول فموي.<br>
-              &nbsp;&nbsp;🟡 <strong>متوسط (<span class="en-term">Moderate 6–9%</span>):</strong> متهيج/خامل، عيون غائرة (<span class="en-term">Sunken eyes</span>)، إبط ناشف (<span class="en-term">Dry axilla</span>). وزمن امتلاء الشعيرات أكثر من ثانيتين (<span class="en-term">CRT = capillary refill time &gt; 2s</span>).<br>
-              &nbsp;&nbsp;🔴 <strong>شديد/صدمة (<span class="en-term">Severe ≥ 10%</span>):</strong> غياب وعي، أطراف باردة، <span class="en-term">CRT &gt; 3s</span>، تنفس سريع حمضي. </p>
+              • <strong>فرز البالغين بمؤشر الصدمة <bdi dir="ltr">(&#8288;<span class="en-term">Shock Index = HR ÷ SBP</span> — للبالغين فقط، ومش بيتطبق على الأطفال لأن لهم جداول ضغط ومعدلات نبض بالعمر):</strong> الطبيعي <span class="en-term">0.5–0.7</span> | 🚨 <strong>أعلى من <span class="en-term">0.9</span> = صدمة نقص حجم (<span class="en-term">Hypovolemic Shock</span>&#8288;)</bdi></strong>! وهبوط الضغط عند الوقوف <span class="en-term">&gt;20 mmHg</span> أو زيادة النبض <span class="en-term">&gt;20 bpm</span> يعني فقدان <strong>15–20% من البلازما</strong>.<br>
+              • <strong>فرز الأطفال بمقياس الجفاف الإكلينيكي <bdi dir="ltr">(&#8288;<span class="en-term">CDS = clinical dehydration scale</span>&#8288;)</bdi> ونسبة فقدان الوزن:</strong><br>
+              &nbsp;&nbsp;🟢 <strong>بسيط <bdi dir="ltr" class="paren-unit">(<span class="en-term">Mild 3–5%</span>)</bdi>:</strong> صاحي، عطشان، عيون طبيعية. محلول فموي.<br>
+              &nbsp;&nbsp;🟡 <strong>متوسط <bdi dir="ltr" class="paren-unit">(<span class="en-term">Moderate 6–9%</span>)</bdi>:</strong> متهيج/خامل، عيون غائرة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Sunken eyes</span>)</bdi>، إبط ناشف <bdi dir="ltr" class="paren-unit">(<span class="en-term">Dry axilla</span>)</bdi>. وزمن امتلاء الشعيرات أكثر من ثانيتين <bdi dir="ltr">(&#8288;<span class="en-term">CRT = capillary refill time &gt; 2s</span>&#8288;)</bdi>.<br>
+              &nbsp;&nbsp;🔴 <strong>شديد/صدمة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Severe ≥ 10%</span>)</bdi>:</strong> غياب وعي، أطراف باردة، <span class="en-term">CRT &gt; 3s</span>، تنفس سريع حمضي. </p>
           </div>
 
           <!-- Card 2: Fluid Resuscitation & ORT Step-by-Step Math -->
           <div class="level1-card" style="border-top: 5px solid var(--accent);">
             <h3 style="color:var(--accent);">💧 2. حسبة المحاليل والإرواء الفموي خطوة بخطوة (Fluid &amp; ORT Math)</h3>
             <div class="formula-box" style="border-right-color:var(--danger);">
-              <strong>أ. إنقاذ الصدمة (<span class="en-term">Shock Bolus</span> — للطفل والبالغ):</strong><br>
+              <strong>أ. إنقاذ الصدمة <bdi dir="ltr">(&#8288;<span class="en-term">Shock Bolus</span> — للطفل والبالغ):</strong><br>
               • <strong>الطفل:</strong> ركّب 2 كانيولا وأعطِ <span class="math-pill">20 مل/كجم رينجر لاكتات</span> خلال 10–20 دقيقة <em>(طفل 10 كجم = 200 مل رينجر سريع)</em>، وتُكرر حتى <span class="en-term">60 mL/kg</span>.<br>
-              • <strong>البالغ:</strong> بولس <span class="math-pill">500 إلى 1000 مل رينجر لاكتات</span> خلال 30 دقيقة (يفضل الرينجر لأن &gt;2–3 لتر محلول ملح يسبب <span class="en-term">Hyperchloremic Acidosis</span>)، وأعد فحص الرئة (<span class="en-term">Crepitations</span>) وضغط الوريد الوداجي (<span class="en-term">JVP = jugular venous pressure</span>) والبول قبل التكرار.
+              • <strong>البالغ:</strong> بولس <span class="math-pill">500 إلى 1000 مل رينجر لاكتات</span> خلال 30 دقيقة (يفضل الرينجر لأن &gt;2–3 لتر محلول ملح يسبب <span class="en-term">Hyperchloremic Acidosis</span>&#8288;)</bdi>، وأعد فحص الرئة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Crepitations</span>)</bdi> وضغط الوريد الوداجي <bdi dir="ltr" class="paren-unit">(<span class="en-term">JVP = jugular venous pressure</span>)</bdi> والبول قبل التكرار.
             </div>
             <div class="formula-box" style="border-right-color:var(--accent);">
               <strong>ب. الجفاف البسيط والمتوسط في الأطفال (تفرقة حاسمة بين جرعتين!):</strong><br>
-              • <strong>تحضير الكيس (<span class="trade-pill">Hydrosafe</span> = <span class="generic-pill">NaCl 0.52 g + KCl 0.30 g + Sodium Citrate 0.58 g + Glucose 2.70 g</span> لكل كيس 4.2 جم · و<span class="trade-pill">Rehydran</span> = <span class="generic-pill">Glucose + NaCl + KCl + Sodium Citrate</span>):</strong> كيس واحد يُحل في <strong>200 مل بالظبط</strong> ماء سبق غليه وتبريده (كوباية شاي زجاجية مليانة).<br>ممنوع أقل من ٢٠٠ مل: خطر فرط صوديوم وتشنجات (<span class="en-term">Hypernatremic Seizures</span>). وممنوع أكثر: خطر وذمة دماغية (<span class="en-term">Cerebral Edema</span>). ولو حجم الماء المطبوع على الكيس مختلف، اتبع المطبوع.<br>
-              • <strong>1) جرعة تصحيح العجز في أول 4 ساعات (<span class="en-term">Deficit Correction</span>):</strong> <span class="math-pill">50 إلى 100 مل/كجم على مدار 4 ساعات</span> <em>(طفل 10 كجم = 500 إلى 1000 مل = 2.5 إلى 5 كوبايات)</em>. تُعطى <strong>بسرنجة 10 أو 20 سم بدون سن من جنب الفم ببطء (5 مل كل 1–2 دقيقة)</strong> لمنع تمدد المعدة والقيء! لو تقيأ انتظر 10 دقائق وأكمل أبطأ.<br>
-              • <strong>2) جرعة تعويض الفقد المستمر (<span class="en-term">Ongoing Losses</span>):</strong> <span class="math-pill">10 مل/كجم بعد كل نوبة إسهال أو قيء</span> <em>(طفل 10 كجم = 100 مل = نصف كوباية = 5 سرنجات 20 سم على مدار نصف ساعة بعد كل مرة!)</em>.<br>
+              • <strong>تحضير الكيس (<span class="trade-pill">Hydrosafe</span> = <span class="generic-pill">NaCl 0.52 g + KCl 0.30 g + Sodium Citrate 0.58 g + Glucose 2.70 g</span> لكل كيس 4.2 جم · و<span class="trade-pill">Rehydran</span> = <span class="generic-pill">Glucose + NaCl + KCl + Sodium Citrate</span>):</strong> كيس واحد يُحل في <strong>200 مل بالظبط</strong> ماء سبق غليه وتبريده (كوباية شاي زجاجية مليانة).<br>ممنوع أقل من ٢٠٠ مل: خطر فرط صوديوم وتشنجات <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hypernatremic Seizures</span>)</bdi>. وممنوع أكثر: خطر وذمة دماغية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Cerebral Edema</span>)</bdi>. ولو حجم الماء المطبوع على الكيس مختلف، اتبع المطبوع.<br>
+              • <strong>1) جرعة تصحيح العجز في أول 4 ساعات <bdi dir="ltr" class="paren-unit">(<span class="en-term">Deficit Correction</span>)</bdi>:</strong> <span class="math-pill">50 إلى 100 مل/كجم على مدار 4 ساعات</span> <em>(طفل 10 كجم = 500 إلى 1000 مل = 2.5 إلى 5 كوبايات)</em>. تُعطى <strong>بسرنجة 10 أو 20 سم بدون سن من جنب الفم ببطء (5 مل كل 1–2 دقيقة)</strong> لمنع تمدد المعدة والقيء! لو تقيأ انتظر 10 دقائق وأكمل أبطأ.<br>
+              • <strong>2) جرعة تعويض الفقد المستمر <bdi dir="ltr" class="paren-unit">(<span class="en-term">Ongoing Losses</span>)</bdi>:</strong> <span class="math-pill">10 مل/كجم بعد كل نوبة إسهال أو قيء</span> <em>(طفل 10 كجم = 100 مل = نصف كوباية = 5 سرنجات 20 سم على مدار نصف ساعة بعد كل مرة!)</em>.<br>
               • <strong>3) لو فشل الفموي والقيء مستمر:</strong> محلول وريدي بطيء: <span class="trade-pill">Pansol</span> (<span class="generic-pill">Dextrose + NaCl + KCl + Sodium Lactate</span>) أو <span class="trade-pill">Pediament</span> (<span class="generic-pill">Dextrose + NaCl + KCl + Calcium Gluconate</span> — محلول صيانة أطفال) بجرعة <span class="math-pill">50 إلى 70 مل/كجم على مدار 4–6 ساعات</span>.
             </div>
           </div>
@@ -1973,20 +1993,20 @@
             </div>
             <p style="color:var(--danger); font-weight:700;">
               ☠️ <strong>الثلاثي القاتل المحظور في الأطفال:</strong><br>
-              1) <strong>ممنوع خلط <span class="generic-pill">Ceftriaxone</span> مع محلول <span class="generic-pill">Ringer's Lactate</span>:</strong> كالسيوم الرينجر يترسب مع السيفترياكسون كبلورات قاتلة في رئة وكلية الطفل (<span class="en-term">Calcium-Ceftriaxone Precipitation</span>) — يُحل في <span class="en-term">Normal Saline 0.9%</span> فقط!<br>
-              2) <strong>ممنوع حقن <span class="trade-pill">Primperan</span> للأطفال:</strong> يفجر تشنج رقبة وتدوير العينين (<span class="en-term">Oculogyric Crisis / Dystonia</span>).<br>
-              3) <strong>ممنوع <span class="trade-pill">Imodium</span> (<span class="generic-pill">Loperamide</span>) قطعياً:</strong> يسبب شلل أمعاء وتضخم قولون سمي (<span class="en-term">Toxic Megacolon</span>) ووفاة! </p>
+              1) <strong>ممنوع خلط <span class="generic-pill">Ceftriaxone</span> مع محلول <span class="generic-pill">Ringer's Lactate</span>:</strong> كالسيوم الرينجر يترسب مع السيفترياكسون كبلورات قاتلة في رئة وكلية الطفل <bdi dir="ltr">(&#8288;<span class="en-term">Calcium-Ceftriaxone Precipitation</span>&#8288;)</bdi> — يُحل في <span class="en-term">Normal Saline 0.9%</span> فقط!<br>
+              2) <strong>ممنوع حقن <span class="trade-pill">Primperan</span> للأطفال:</strong> يفجر تشنج رقبة وتدوير العينين <bdi dir="ltr" class="paren-unit">(<span class="en-term">Oculogyric Crisis / Dystonia</span>)</bdi>.<br>
+              3) <strong>ممنوع <span class="trade-pill">Imodium</span> (<span class="generic-pill">Loperamide</span>) قطعياً:</strong> يسبب شلل أمعاء وتضخم قولون سمي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Toxic Megacolon</span>)</bdi> ووفاة! </p>
           </div>
 
           <!-- Card 4: The 5 Dangerous Mimics & Catastrophic Complications -->
           <div class="level1-card" style="border-top: 5px solid var(--danger);">
             <h3 style="color:var(--danger);">🚨 4. الكوارث الخمس المتنكرة في زي نزلة معوية (Dangerous Mimics)</h3>
             <p>
-              • <strong>1. الزائدة الدودية الحادة (<span class="en-term">Acute Appendicitis</span>):</strong> ألم يبدأ <strong>حول السرة (<span class="en-term">Periumbilical</span>) ثم يستقر في الربع السفلي الأيمن (<span class="en-term">RLQ</span>)</strong> حتى لو معه إسهال تهييجي! ⛔ <strong>فخ الامتياز:</strong> إياك وإعطاء حقنة مسكن قوي (<span class="trade-pill">Voltaren / Declophen</span>) قبل فحص الجراحة لأنها تطمس <span class="en-term">Rebound Tenderness</span> وتنفجر الزائدة بصمت!<br>
-              • <strong>2. الحماض الكيتوني السكري (<span class="en-term">DKA</span>):</strong> قيء + ألم بطن + <strong>رائحة أسيتون وتنفس عميق سريع (<span class="en-term">Kussmaul breathing</span>)</strong> في مريض سكر ⟵ قس السكر والغازات فوراً!<br>
-              • <strong>3. الجلطة القلبية السفلية (<span class="en-term">Inferior MI</span>):</strong> ألم فم المعدة (<span class="en-term">Epigastric</span>) مع غثيان وقيء في أي مريض <strong>فوق 40 سنة أو لديه ضغط/سكر/تدخين</strong> ⟵ اعمل <strong><span class="en-term">12-Lead ECG</span></strong> فوراً!<br>
-              • <strong>4. التهاب البنكرياس والمرارة (<span class="en-term">Pancreatitis &amp; Cholecystitis</span>):</strong> ألم ناري مستمر في فم المعدة يسمع في الظهر ⟵ اطلب <span class="en-term">Serum Lipase</span>؛ أو ألم <span class="en-term">RUQ + Positive Murphy's Sign</span>.<br>
-              • <strong>5. الانسداد المعوي (<span class="en-term">Bowel Obstruction</span>):</strong> <strong>القيء الأخضر المراري (<span class="en-term">Bilious Vomiting</span>)</strong> أو المقذوف (<span class="en-term">Projectile</span>) جراحة حتى يثبت العكس!<br>
+              • <strong>1. الزائدة الدودية الحادة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Acute Appendicitis</span>)</bdi>:</strong> ألم يبدأ <strong>حول السرة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Periumbilical</span>)</bdi> ثم يستقر في الربع السفلي الأيمن <bdi dir="ltr" class="paren-unit">(<span class="en-term">RLQ</span>)</bdi></strong> حتى لو معه إسهال تهييجي! ⛔ <strong>فخ الامتياز:</strong> إياك وإعطاء حقنة مسكن قوي (<span class="trade-pill">Voltaren / Declophen</span>) قبل فحص الجراحة لأنها تطمس <span class="en-term">Rebound Tenderness</span> وتنفجر الزائدة بصمت!<br>
+              • <strong>2. الحماض الكيتوني السكري <bdi dir="ltr" class="paren-unit">(<span class="en-term">DKA</span>)</bdi>:</strong> قيء + ألم بطن + <strong>رائحة أسيتون وتنفس عميق سريع <bdi dir="ltr" class="paren-unit">(<span class="en-term">Kussmaul breathing</span>)</bdi></strong> في مريض سكر ⟵ قس السكر والغازات فوراً!<br>
+              • <strong>3. الجلطة القلبية السفلية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Inferior MI</span>)</bdi>:</strong> ألم فم المعدة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Epigastric</span>)</bdi> مع غثيان وقيء في أي مريض <strong>فوق 40 سنة أو لديه ضغط/سكر/تدخين</strong> ⟵ اعمل <strong><span class="en-term">12-Lead ECG</span></strong> فوراً!<br>
+              • <strong>4. التهاب البنكرياس والمرارة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Pancreatitis &amp; Cholecystitis</span>)</bdi>:</strong> ألم ناري مستمر في فم المعدة يسمع في الظهر ⟵ اطلب <span class="en-term">Serum Lipase</span>؛ أو ألم <span class="en-term">RUQ + Positive Murphy's Sign</span>.<br>
+              • <strong>5. الانسداد المعوي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Bowel Obstruction</span>)</bdi>:</strong> <strong>القيء الأخضر المراري <bdi dir="ltr" class="paren-unit">(<span class="en-term">Bilious Vomiting</span>)</bdi></strong> أو المقذوف <bdi dir="ltr" class="paren-unit">(<span class="en-term">Projectile</span>)</bdi> جراحة حتى يثبت العكس!<br>
               • <strong>اختلاطا الدوسنتاريا القاتلان:</strong> توقف الإسهال المدمم فجأة مع انتفاخ البطن وتسمم المريض = <strong><span class="en-term">Toxic Megacolon</span></strong> | شحوب + نقص بول + كدمات بعد إسهال مدمم = <strong><span class="en-term">HUS (E. coli O157:H7)</span></strong> (تجنب المضادات العشوائية لأنها تحرر <span class="en-term">Shiga-toxin</span>!). </p>
           </div>
 
@@ -1994,16 +2014,16 @@
           <div class="level1-card" style="border-top: 5px solid var(--purple);">
             <h3 style="color:var(--purple);">🔬 5. قراءة المعامل، روشتة البالغين، وبروتوكول الحوامل الصارم</h3>
             <p>
-              • <strong>قراءة تحليل البراز (<span class="en-term">Stool Microscopy</span>):</strong><br>
+              • <strong>قراءة تحليل البراز <bdi dir="ltr" class="paren-unit">(<span class="en-term">Stool Microscopy</span>)</bdi>:</strong><br>
               &nbsp;&nbsp;— <strong>إسهال مائي بسيط بدون دم أو حرارة (&gt;80% فيروسي):</strong> لا تطلب تحاليل، واعتمد على <span class="trade-pill">ORS + Antinal 200mg q8h</span> (مطهر موضعي لا يُمتص ولا يدمر الفلورا) + <span class="trade-pill">Visceralgine / Buscopan</span> + <span class="trade-pill">Motilium</span>. ⛔ <strong>لا تكتب <span class="trade-pill">Flagyl</span> عشوائياً!</strong><br>
-              &nbsp;&nbsp;— <strong>دوسنتاريا بكتيرية (<span class="en-term">High Pus/WBCs + RBCs + Fever/Toxic look</span>):</strong> <span class="trade-pill">Ciprofloxacin 500mg BID × 5d</span> (أو <span class="trade-pill">Ceftriaxone 1g IV</span>).<br>
-              &nbsp;&nbsp;— <strong>دوسنتاريا أميبية (<span class="en-term">Entamoeba histolytica Trophozoites</span>):</strong> <span class="trade-pill">Flagyl / Amrizole 500mg TID × 7–10d</span>.<br>
-              • <strong>المعامل الدموية:</strong> <span class="math-pill">BUN/Creatinine &gt; 20:1</span> = جفاف وقصور كلوي قبل-كلوي (<span class="en-term">Prerenal Azotemia</span>) | ⛔ <strong>ممنوع تعويض البوتاسيوم (<span class="en-term">KCl</span>) بالوريد قبل التأكد من إدرار البول!</strong>
+              &nbsp;&nbsp;— <strong>دوسنتاريا بكتيرية <bdi dir="ltr">(&#8288;<span class="en-term">High Pus/WBCs + RBCs + Fever/Toxic look</span>&#8288;)</bdi>:</strong> <span class="trade-pill">Ciprofloxacin 500mg BID × 5d</span> (أو <span class="trade-pill">Ceftriaxone 1g IV</span>).<br>
+              &nbsp;&nbsp;— <strong>دوسنتاريا أميبية <bdi dir="ltr">(&#8288;<span class="en-term">Entamoeba histolytica Trophozoites</span>&#8288;)</bdi>:</strong> <span class="trade-pill">Flagyl / Amrizole 500mg TID × 7–10d</span>.<br>
+              • <strong>المعامل الدموية:</strong> <span class="math-pill">BUN/Creatinine &gt; 20:1</span> = جفاف وقصور كلوي قبل-كلوي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Prerenal Azotemia</span>)</bdi> | ⛔ <strong>ممنوع تعويض البوتاسيوم <bdi dir="ltr" class="paren-unit">(<span class="en-term">KCl</span>)</bdi> بالوريد قبل التأكد من إدرار البول!</strong>
             </p>
             <div class="formula-box" style="border-right-color:var(--purple);">
               <strong>🤰 حماية الحامل والمرضع (Two Patients Rule):</strong><br>
               • استبعد <strong><span class="en-term">Preeclampsia / HELLP</span></strong> في الثلث الأخير (ضغط + زلال بول + صفائح وإنزيمات كبد).<br>
-              • <strong>قاعدة فيرنيكي الذهبية:</strong> في القيء المستعصي (<span class="en-term">Hyperemesis</span>)، أعطِ <strong><span class="generic-pill">Thiamine (Vitamin B1) IV</span> قبل أي محلول جلوكوز</strong> لمنع تدمير المخ (<span class="en-term">Wernicke's Encephalopathy</span>)!<br>
+              • <strong>قاعدة فيرنيكي الذهبية:</strong> في القيء المستعصي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hyperemesis</span>)</bdi>، أعطِ <strong><span class="generic-pill">Thiamine (Vitamin B1) IV</span> قبل أي محلول جلوكوز</strong> لمنع تدمير المخ <bdi dir="ltr" class="paren-unit">(<span class="en-term">Wernicke's Encephalopathy</span>)</bdi>!<br>
               • <strong>جدول <span class="trade-pill">Vomibreak / Doxytroler</span> (على معدة فارغة):</strong> يوم 1 و2: <strong>قرصان قبل النوم</strong> ⟵ يوم 3: <strong>قرص صباحاً + قرصان قبل النوم</strong> ⟵ يوم 4: <strong>1 صباحاً + 1 منتصف اليوم + 2 قبل النوم</strong> (وفي الطوارئ: <span class="trade-pill">Danset 4mg IV</span>).<br>
               • ⛔ <strong>محظور في الحمل:</strong> <span class="generic-pill">Ciprofloxacin</span> (يدمر غضاريف الجنين) و <span class="generic-pill">NSAIDs / Voltaren</span>. وفي الرضاعة: الدواء يؤخذ <strong>فوراً بعد الرضعة مباشرة</strong>.
             </div>
@@ -2015,15 +2035,15 @@
             <p>
               • <strong>الشروط الـ 5 الإلزامية لتخريج المريض للمنزل (لا خروج بدونها مجتمعة!):</strong><br>
               &nbsp;&nbsp;1) ثبات الضغط والنبض دون <span class="en-term">Orthostatic Hypotension</span>،<br>
-              &nbsp;&nbsp;2) <strong>نجاح اختبار الشرب الفموي (<span class="en-term">2-Hour Oral Challenge</span>) في الاستقبال دون قيء</strong>،<br>
-              &nbsp;&nbsp;3) اختفاء علامات الجفاف (<span class="en-term">Moist mucosa, Normal turgor, CRT &lt; 2s</span>)،<br>
-              &nbsp;&nbsp;4) 🚨 <strong>توثيق تبول المريض فعلياً في الاستقبال (<span class="en-term">Documented Urine Output</span> — إياك وتخريج مريض <span class="en-term">Oliguria</span>!)</strong>،<br>
+              &nbsp;&nbsp;2) <strong>نجاح اختبار الشرب الفموي <bdi dir="ltr" class="paren-unit">(<span class="en-term">2-Hour Oral Challenge</span>)</bdi> في الاستقبال دون قيء</strong>،<br>
+              &nbsp;&nbsp;3) اختفاء علامات الجفاف <bdi dir="ltr">(&#8288;<span class="en-term">Moist mucosa, Normal turgor, CRT &lt; 2s</span>&#8288;)</bdi>،<br>
+              &nbsp;&nbsp;4) 🚨 <strong>توثيق تبول المريض فعلياً في الاستقبال <bdi dir="ltr">(&#8288;<span class="en-term">Documented Urine Output</span> — إياك وتخريج مريض <span class="en-term">Oliguria</span>!)</strong>،<br>
               &nbsp;&nbsp;5) أمان اجتماعي ووعي الأهل بعلامات الخطر الـ 5 والمتابعة خلال 24–48 ساعة.<br>
-              • <strong>حجز القسم الداخلي (<span class="en-term">Ward</span>):</strong> فشل الـ ORT رغم <span class="trade-pill">Danset</span>، جفاف متوسط/شديد، بداية <span class="en-term">Prerenal AKI / Electrolyte disturbance</span>، رضيع &lt;3–6 شهور أو مسن واهن، أو إهمال اجتماعي.<br>
-              • <strong>نقل فوري للرعاية المركزة (<span class="en-term">ICU Escalation</span>):</strong><br>
-              &nbsp;&nbsp;🔴 صدمة مقاومة للمحاليل (<span class="en-term">SBP &lt; 90 despite 20–30 mL/kg. Norepinephrine</span>)،<br>
+              • <strong>حجز القسم الداخلي (<span class="en-term">Ward</span>&#8288;)</bdi>:</strong> فشل الـ ORT رغم <span class="trade-pill">Danset</span>، جفاف متوسط/شديد، بداية <span class="en-term">Prerenal AKI / Electrolyte disturbance</span>، رضيع &lt;3–6 شهور أو مسن واهن، أو إهمال اجتماعي.<br>
+              • <strong>نقل فوري للرعاية المركزة <bdi dir="ltr" class="paren-unit">(<span class="en-term">ICU Escalation</span>)</bdi>:</strong><br>
+              &nbsp;&nbsp;🔴 صدمة مقاومة للمحاليل <bdi dir="ltr">(&#8288;<span class="en-term">SBP &lt; 90 despite 20–30 mL/kg. Norepinephrine</span>&#8288;)</bdi>،<br>
               &nbsp;&nbsp;🔴 حموضة دم شديدة (<span class="math-pill">pH &lt; 7.1–7.2, HCO3 &lt; 10, Lactate &gt; 4 mmol/L</span>)،<br>
-              &nbsp;&nbsp;🔴 غيبوبة وتدهور وعي يهدد مجرى الهواء (<span class="en-term">Grade 3–4 Encephalopathy ⟵ RSI</span>)، أو <span class="en-term">ARDS (SpO2 &lt; 90%)</span>. </p>
+              &nbsp;&nbsp;🔴 غيبوبة وتدهور وعي يهدد مجرى الهواء <bdi dir="ltr">(&#8288;<span class="en-term">Grade 3–4 Encephalopathy ⟵ RSI</span>&#8288;)</bdi>، أو <span class="en-term">ARDS (SpO2 &lt; 90%)</span>. </p>
           </div>
         </div>
 
@@ -2040,34 +2060,34 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>Shock Index (للبالغين)</strong></td>
-                <td><span class="math-pill">HR ÷ Systolic BP</span> (الطبيعي 0.5–0.7)</td>
-                <td>نبض 115 ÷ ضغط 95 = <strong>1.21 (&gt; 0.9 = صدمة!)</strong></td>
-                <td>انتظار هبوط الضغط لتشخيص الصدمة (التسرع القلبي يسبق الهبوط!).</td>
+                <td data-label="المعادلة أو البروتوكول السريع"><strong>Shock Index (للبالغين)</strong></td>
+                <td data-label="القاعدة الرياضية / الرقم الحاكم"><span class="math-pill">HR ÷ Systolic BP</span> (الطبيعي 0.5–0.7)</td>
+                <td data-label="مثال تطبيقي جاهز (طفل 10 كجم / بالغ)">نبض 115 ÷ ضغط 95 = <strong>1.21 (&gt; 0.9 = صدمة!)</strong></td>
+                <td data-label="الخطأ القاتل الذي يجب تجنبه (Fatal Trap)">انتظار هبوط الضغط لتشخيص الصدمة (التسرع القلبي يسبق الهبوط!).</td>
               </tr>
               <tr>
-                <td><strong>بولس الصدمة للأطفال (Shock Bolus)</strong></td>
-                <td><span class="math-pill">20 mL/kg Ringer's Lactate</span> خلال 10–20 د</td>
-                <td>طفل 10 كجم = <strong>200 مل رينجر وريدي سريع</strong></td>
-                <td>خلط <span class="generic-pill">Ceftriaxone</span> في الرينجر (ترسب كالسيوم قاتل!).</td>
+                <td data-label="المعادلة أو البروتوكول السريع"><strong>بولس الصدمة للأطفال (Shock Bolus)</strong></td>
+                <td data-label="القاعدة الرياضية / الرقم الحاكم"><span class="math-pill">20 mL/kg Ringer's Lactate</span> خلال 10–20 د</td>
+                <td data-label="مثال تطبيقي جاهز (طفل 10 كجم / بالغ)">طفل 10 كجم = <strong>200 مل رينجر وريدي سريع</strong></td>
+                <td data-label="الخطأ القاتل الذي يجب تجنبه (Fatal Trap)">خلط <span class="generic-pill">Ceftriaxone</span> في الرينجر (ترسب كالسيوم قاتل!).</td>
               </tr>
               <tr>
-                <td><strong>تعويض عجز الجفاف الفموي (4h ORT Deficit)</strong></td>
-                <td><span class="math-pill">50–100 mL/kg</span> على مدار 4 ساعات</td>
-                <td>طفل 10 كجم = <strong>500 إلى 1000 مل</strong> (2.5–5 أكواب)</td>
-                <td>إعطاء الكوب دفعة واحدة (يسبب تمدد معدة وقيء فوري — أعطِ بالسرنجة!).</td>
+                <td data-label="المعادلة أو البروتوكول السريع"><strong>تعويض عجز الجفاف الفموي (4h ORT Deficit)</strong></td>
+                <td data-label="القاعدة الرياضية / الرقم الحاكم"><span class="math-pill">50–100 mL/kg</span> على مدار 4 ساعات</td>
+                <td data-label="مثال تطبيقي جاهز (طفل 10 كجم / بالغ)">طفل 10 كجم = <strong>500 إلى 1000 مل</strong> (2.5–5 أكواب)</td>
+                <td data-label="الخطأ القاتل الذي يجب تجنبه (Fatal Trap)">إعطاء الكوب دفعة واحدة (يسبب تمدد معدة وقيء فوري — أعطِ بالسرنجة!).</td>
               </tr>
               <tr>
-                <td><strong>تعويض الفقد المستمر (Ongoing Losses)</strong></td>
-                <td><span class="math-pill">10 mL/kg</span> بعد <strong>كل</strong> نوبة إسهال/قيء</td>
-                <td>طفل 10 كجم = <strong>100 مل (نصف كوب = 5 سرنجات 20 سم)</strong></td>
-                <td>مقولة «ملعقة لكل 3 مرات إسهال» (15 مل فقط تدخل الطفل في صدمة!).</td>
+                <td data-label="المعادلة أو البروتوكول السريع"><strong>تعويض الفقد المستمر (Ongoing Losses)</strong></td>
+                <td data-label="القاعدة الرياضية / الرقم الحاكم"><span class="math-pill">10 mL/kg</span> بعد <strong>كل</strong> نوبة إسهال/قيء</td>
+                <td data-label="مثال تطبيقي جاهز (طفل 10 كجم / بالغ)">طفل 10 كجم = <strong>100 مل (نصف كوب = 5 سرنجات 20 سم)</strong></td>
+                <td data-label="الخطأ القاتل الذي يجب تجنبه (Fatal Trap)">مقولة «ملعقة لكل 3 مرات إسهال» (15 مل فقط تدخل الطفل في صدمة!).</td>
               </tr>
               <tr>
-                <td><strong>جرعة Danset للأطفال (وريدي vs شراب)</strong></td>
-                <td>وريدي: <span class="math-pill">الوزن ÷ 10 سم</span> | شراب: <span class="math-pill">الوزن ÷ 3 مل</span></td>
-                <td>طفل 10 كجم = <strong>1 سم أمبول وريدي</strong> أو <strong>3.3 مل شراب</strong></td>
-                <td>إعطاء حقنة <span class="trade-pill">Primperan</span> لطفل (تسبب <span class="en-term">Oculogyric crisis</span>!).</td>
+                <td data-label="المعادلة أو البروتوكول السريع"><strong>جرعة Danset للأطفال (وريدي vs شراب)</strong></td>
+                <td data-label="القاعدة الرياضية / الرقم الحاكم">وريدي: <span class="math-pill">الوزن ÷ 10 سم</span> | شراب: <span class="math-pill">الوزن ÷ 3 مل</span></td>
+                <td data-label="مثال تطبيقي جاهز (طفل 10 كجم / بالغ)">طفل 10 كجم = <strong>1 سم أمبول وريدي</strong> أو <strong>3.3 مل شراب</strong></td>
+                <td data-label="الخطأ القاتل الذي يجب تجنبه (Fatal Trap)">إعطاء حقنة <span class="trade-pill">Primperan</span> لطفل (تسبب <span class="en-term">Oculogyric crisis</span>!).</td>
               </tr>
             </tbody>
           </table>
@@ -2083,7 +2103,7 @@
               ✅ متتبع إنجاز المحطات الإكلينيكية (Micro-sections Study Progress Tracker — 12 Sections)
             </div>
             <p style="font-size:0.83rem; color:var(--text-secondary); margin-top:0.15rem;">
-              ضع علامة صح (<span class="en-term">Checkbox</span>) أمام كل محطة تنتهي من مذاكرتها ومراجعتها لتعرف بدقة ما أنجزته وما تبقى لك (يُحفظ تلقائياً في متصفحك).
+              ضع علامة صح <bdi dir="ltr" class="paren-unit">(<span class="en-term">Checkbox</span>)</bdi> أمام كل محطة تنتهي من مذاكرتها ومراجعتها لتعرف بدقة ما أنجزته وما تبقى لك (يُحفظ تلقائياً في متصفحك).
             </p>
           </div>
           <div class="micro-progress-stats">
@@ -2140,15 +2160,15 @@
             <div class="grid-2" style="margin-bottom:0.85rem;">
               <div class="calc-card" style="border-top:4px solid var(--primary);">
                 <div class="calc-title">🧬 1. التمييز السببي الأول: إسهال مائي مقابل إسهال غازي</div>
-                <p style="font-size:0.85rem;">• <strong>1. <span class="en-term">Non-inflammatory (Watery) Diarrhea</span>:</strong> ناتج عن فيروسات (<span class="en-term">Rotavirus, Norovirus</span>) أو سموم بكتيرية/أسموزية (<span class="en-term">Enterotoxigenic pathogens</span>) في الأمعاء الدقيقة. الأعراض: إسهال مائي غزير (<span class="en-term">Voluminous</span>)، مغص خفيف، حرارة طفيفة، ولا يوجد دم أو صديد. <strong>العدو الأول هنا هو الجفاف الحاد (<span class="en-term">Dehydration</span>)!</strong><br>
-                • <strong>2. <span class="en-term">Inflammatory (Invasive) Diarrhea / Dysentery</span>:</strong> ناتج عن غزو وتدمير بطانة القولون (<span class="en-term">Shigella, Salmonella, Campylobacter, E. histolytica</span>). الأعراض: براز مدمم بمخاط وصديد، مغص شديد وتعنية (<span class="en-term">Tenesmus</span>)، حرارة عالية (<span class="en-term">&gt;38.5°C</span>)، ومظهر تسممي (<span class="en-term">Toxic appearance</span>). <strong>الخطورة: <span class="en-term">Sepsis, Bacteremia, Toxic Megacolon &amp; HUS</span> بجانب الجفاف!</strong></p>
+                <p style="font-size:0.85rem;">• <strong>1. <span class="en-term">Non-inflammatory (Watery) Diarrhea</span>:</strong> ناتج عن فيروسات <bdi dir="ltr" class="paren-unit">(<span class="en-term">Rotavirus, Norovirus</span>)</bdi> أو سموم بكتيرية/أسموزية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Enterotoxigenic pathogens</span>)</bdi> في الأمعاء الدقيقة. الأعراض: إسهال مائي غزير <bdi dir="ltr" class="paren-unit">(<span class="en-term">Voluminous</span>)</bdi>، مغص خفيف، حرارة طفيفة، ولا يوجد دم أو صديد. <strong>العدو الأول هنا هو الجفاف الحاد <bdi dir="ltr" class="paren-unit">(<span class="en-term">Dehydration</span>)</bdi>!</strong><br>
+                • <strong>2. <span class="en-term">Inflammatory (Invasive) Diarrhea / Dysentery</span>:</strong> ناتج عن غزو وتدمير بطانة القولون <bdi dir="ltr">(&#8288;<span class="en-term">Shigella, Salmonella, Campylobacter, E. histolytica</span>&#8288;)</bdi>. الأعراض: براز مدمم بمخاط وصديد، مغص شديد وتعنية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Tenesmus</span>)</bdi>، حرارة عالية <bdi dir="ltr" class="paren-unit">(<span class="en-term">&gt;38.5°C</span>)</bdi>، ومظهر تسممي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Toxic appearance</span>)</bdi>. <strong>الخطورة: <span class="en-term">Sepsis, Bacteremia, Toxic Megacolon &amp; HUS</span> بجانب الجفاف!</strong></p>
               </div>
               <div class="calc-card" style="border-top:4px solid var(--danger);">
                 <div class="calc-title" style="color:var(--danger);">⚡ 2. تقييم الجفاف في البالغين: معادلة الـ Shock Index</div>
                 <p style="font-size:0.85rem;">• <strong>المعادلة السريعة:</strong> <span class="math-pill">Shock Index (SI) = Heart Rate (HR) ÷ Systolic BP (SBP)</span>.<br>
                 • <strong>الطبيعي:</strong> <span class="en-term">0.5 to 0.7</span>.<br>
-                • <strong>الخط الأحمر (<span class="en-term">SI &gt; 0.9</span>):</strong> مؤشر خطر حتمي لـ <span class="en-term">Hypovolemic Shock</span> يستوجب تعويضاً وريدياً فورياً!<br>
-                • <strong>لؤلؤة سريرية:</strong> تسارع النبض (<span class="en-term">Tachycardia</span>) يسبق هبوط الضغط بمراحل. ووجود هبوط ضغط قيامي (<span class="en-term">Orthostatic Hypotension: SBP drop &gt; 20 mmHg or HR rise &gt; 20 bpm</span>) يعني أن المريض فقد بالفعل <strong>15–20% من حجم البلازما</strong>.</p>
+                • <strong>الخط الأحمر <bdi dir="ltr" class="paren-unit">(<span class="en-term">SI &gt; 0.9</span>)</bdi>:</strong> مؤشر خطر حتمي لـ <span class="en-term">Hypovolemic Shock</span> يستوجب تعويضاً وريدياً فورياً!<br>
+                • <strong>لؤلؤة سريرية:</strong> تسارع النبض <bdi dir="ltr" class="paren-unit">(<span class="en-term">Tachycardia</span>)</bdi> يسبق هبوط الضغط بمراحل. ووجود هبوط ضغط قيامي <bdi dir="ltr">(&#8288;<span class="en-term">Orthostatic Hypotension: SBP drop &gt; 20 mmHg or HR rise &gt; 20 bpm</span>&#8288;)</bdi> يعني أن المريض فقد بالفعل <strong>15–20% من حجم البلازما</strong>.</p>
               </div>
             </div>
 
@@ -2164,22 +2184,22 @@
                 </thead>
                 <tbody>
                   <tr>
-                    <td><strong>1. جفاف بسيط</strong><br><span class="en-term">Mild Dehydration</span></td>
-                    <td><strong>3% إلى 5%</strong><br>(أقل من 5%)</td>
-                    <td>طفل واعي ومنتبه، لهفة طبيعية للشرب، عيون طبيعية، أغشية مخاطية جافة قليلاً، و <span class="en-term">CRT &lt; 2 sec</span>.</td>
-                    <td>المعالجة الفموية (<span class="en-term">ORT 50 mL/kg</span> خلال 4 ساعات) + تعويض الفقد المستمر (<span class="en-term">10 mL/kg</span> لكل نوبة).</td>
+                    <td data-label="درجة جفاف الأطفال (Pediatric CDS)"><strong>1. جفاف بسيط</strong><br><span class="en-term">Mild Dehydration</span></td>
+                    <td data-label="نسبة فقدان الوزن (Weight Loss %)"><strong>3% إلى 5%</strong><br>(أقل من 5%)</td>
+                    <td data-label="العلامات السريرية الحاسمة بجانب السرير">طفل واعي ومنتبه، لهفة طبيعية للشرب، عيون طبيعية، أغشية مخاطية جافة قليلاً، و <span class="en-term">CRT &lt; 2 sec</span>.</td>
+                    <td data-label="مسار الإنقاذ الفوري (Action Plan)">المعالجة الفموية <bdi dir="ltr">(&#8288;<span class="en-term">ORT 50 mL/kg</span> خلال 4 ساعات) + تعويض الفقد المستمر (<span class="en-term">10 mL/kg</span> لكل نوبة).</td>
                   </tr>
                   <tr>
-                    <td><strong>2. جفاف متوسط</strong><br><span class="en-term">Moderate Dehydration</span></td>
-                    <td><strong>6% إلى 9%</strong><br>(5% إلى 10%)</td>
-                    <td>طفل متهيج (<span class="en-term">Irritable</span>) أو خامل، <strong>عيون غائرة (<span class="en-term">Sunken eyes</span>)</strong>، <strong>إبط جاف (<span class="en-term">Dry axilla</span>)</strong>، قلة بول، نبض سريع، بطء عودة الجلد، و <span class="en-term">CRT &gt; 2 sec</span>.</td>
-                    <td>معالجة فموية بالسرنجة (<span class="en-term">50–100 mL/kg</span> خلال 4 ساعات) بعد إعطاء <span class="trade-pill">Danset</span>؛ أو تعويض وريدي بطيء بـ <span class="trade-pill">Pansol</span> (<span class="en-term">50–70 mL/kg</span> خلال 4–6 ساعات) لو فشل الفموي.</td>
+                    <td data-label="درجة جفاف الأطفال (Pediatric CDS)"><strong>2. جفاف متوسط</strong><br><span class="en-term">Moderate Dehydration</span></td>
+                    <td data-label="نسبة فقدان الوزن (Weight Loss %)"><strong>6% إلى 9%</strong><br>(5% إلى 10%)</td>
+                    <td data-label="العلامات السريرية الحاسمة بجانب السرير">طفل متهيج (<span class="en-term">Irritable</span>&#8288;)</bdi> أو خامل، <strong>عيون غائرة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Sunken eyes</span>)</bdi></strong>، <strong>إبط جاف <bdi dir="ltr" class="paren-unit">(<span class="en-term">Dry axilla</span>)</bdi></strong>، قلة بول، نبض سريع، بطء عودة الجلد، و <span class="en-term">CRT &gt; 2 sec</span>.</td>
+                    <td data-label="مسار الإنقاذ الفوري (Action Plan)">معالجة فموية بالسرنجة <bdi dir="ltr">(&#8288;<span class="en-term">50–100 mL/kg</span> خلال 4 ساعات) بعد إعطاء <span class="trade-pill">Danset</span>؛ أو تعويض وريدي بطيء بـ <span class="trade-pill">Pansol</span> (<span class="en-term">50–70 mL/kg</span> خلال 4–6 ساعات) لو فشل الفموي.</td>
                   </tr>
                   <tr>
-                    <td><strong>3. جفاف شديد / صدمة</strong><br><span class="en-term">Severe Dehydration / Shock</span></td>
-                    <td><strong>&ge; 10%</strong><br>(أكثر من 10%)</td>
-                    <td>شبه غيبوبة (<span class="en-term">Lethargy/Coma</span>)، نبض سريع خيطي ضعيف، أطراف باردة مرقشة، <strong><span class="en-term">CRT &gt; 3 sec</span></strong>، وتنفس سريع عميق (<span class="en-term">Acidotic breathing</span>).</td>
-                    <td>طوارئ قصوى: تركيب 2 كانيولا وبولس فوري <span class="math-pill">20 mL/kg Ringer's Lactate</span> خلال 10–20 دقيقة (يكرر حتى <span class="en-term">60 mL/kg</span>).</td>
+                    <td data-label="درجة جفاف الأطفال (Pediatric CDS)"><strong>3. جفاف شديد / صدمة</strong><br><span class="en-term">Severe Dehydration / Shock</span></td>
+                    <td data-label="نسبة فقدان الوزن (Weight Loss %)"><strong>&ge; 10%</strong><br>(أكثر من 10%)</td>
+                    <td data-label="العلامات السريرية الحاسمة بجانب السرير">شبه غيبوبة (<span class="en-term">Lethargy/Coma</span>&#8288;)</bdi>، نبض سريع خيطي ضعيف، أطراف باردة مرقشة، <strong><span class="en-term">CRT &gt; 3 sec</span></strong>، وتنفس سريع عميق <bdi dir="ltr" class="paren-unit">(<span class="en-term">Acidotic breathing</span>)</bdi>.</td>
+                    <td data-label="مسار الإنقاذ الفوري (Action Plan)">طوارئ قصوى: تركيب 2 كانيولا وبولس فوري <span class="math-pill">20 mL/kg Ringer's Lactate</span> خلال 10–20 دقيقة (يكرر حتى <span class="en-term">60 mL/kg</span>).</td>
                   </tr>
                 </tbody>
               </table>
@@ -2187,8 +2207,8 @@
 
             <div class="callout callout-warning">
               <div class="callout-title">💡 Intern's Bedside Pearl &amp; Medico-Legal Shield: فخ اللسان الرطب وفحص الإبط</div>
-              <p>• <strong>فخ اللسان:</strong> لا تخدعك رطوبة لسان المريض أو الطفل. افحص دائماً <strong>الإبط (<span class="en-term">Axilla</span>)</strong> — إذا كان جافاً (<span class="en-term">Dry axilla</span>) فهي علامة مؤكدة للجفاف في الأطفال والمسنين.<br>
-              • <strong>الحماية القانونية:</strong> وثّق دائماً في التذكرة ثلاثية <strong><span class="en-term">"M.U.C" (Mucous membranes, Skin turgor, &amp; Capillary refill time)</span></strong> كخط دفاعك الأول إذا تطورت الحالة إلى قصور كلوي حاد (<span class="en-term">AKI</span>).</p>
+              <p>• <strong>فخ اللسان:</strong> لا تخدعك رطوبة لسان المريض أو الطفل. افحص دائماً <strong>الإبط <bdi dir="ltr" class="paren-unit">(<span class="en-term">Axilla</span>)</bdi></strong> — إذا كان جافاً <bdi dir="ltr" class="paren-unit">(<span class="en-term">Dry axilla</span>)</bdi> فهي علامة مؤكدة للجفاف في الأطفال والمسنين.<br>
+              • <strong>الحماية القانونية:</strong> وثّق دائماً في التذكرة ثلاثية <strong><span class="en-term">"M.U.C" (Mucous membranes, Skin turgor, &amp; Capillary refill time)</span></strong> كخط دفاعك الأول إذا تطورت الحالة إلى قصور كلوي حاد <bdi dir="ltr" class="paren-unit">(<span class="en-term">AKI</span>)</bdi>.</p>
             </div>
           </div>
         </article>
@@ -2210,7 +2230,7 @@
           <div class="accordion-body">
             <div class="callout callout-danger">
               <div class="callout-title">🚫 قاعدتان ذهبيتان في الاستقبال لمنع الكوارث الجراحية والطبية</div>
-              <p>1) <strong>القيء الأخضر المراري (<span class="en-term">Bilious Vomiting</span>) أو المقذوف (<span class="en-term">Projectile</span>):</strong> هو انسداد معوي جراحي (<span class="en-term">Proximal Small Bowel Obstruction</span>) حتى يثبت العكس!<br>
+              <p>1) <strong>القيء الأخضر المراري <bdi dir="ltr" class="paren-unit">(<span class="en-term">Bilious Vomiting</span>)</bdi> أو المقذوف <bdi dir="ltr" class="paren-unit">(<span class="en-term">Projectile</span>)</bdi>:</strong> هو انسداد معوي جراحي <bdi dir="ltr">(&#8288;<span class="en-term">Proximal Small Bowel Obstruction</span>&#8288;)</bdi> حتى يثبت العكس!<br>
               2) <strong>حظر المسكنات القوية قبل الجراحة:</strong> إياك وإعطاء حقنة مسكن قوي (<span class="trade-pill">Voltaren / Declophen / Ketolac</span>) لمريض ألم بطن حاد قبل فحص البطن واستبعاد الزائدة الدودية. المسكن يطمس علامة الـ <span class="en-term">Rebound Tenderness</span> فتنفجر الزائدة بصمت!</p>
             </div>
 
@@ -2226,34 +2246,34 @@
                 </thead>
                 <tbody>
                   <tr>
-                    <td><strong>1. التهاب الزائدة الدودية الحاد</strong><br><span class="en-term">Acute Appendicitis</span></td>
-                    <td>قد يصاحبه قيء وإسهال بسيط (نتيجة تهيج الحوض <span class="en-term">Pelvic appendix</span>) فيشخص خطأً كنزلة معوية!</td>
-                    <td>الألم يبدأ <strong>حول السرة (<span class="en-term">Periumbilical</span>) ثم يهاجر ويستقر في الربع السفلي الأيمن (<span class="en-term">RLQ - McBurney's point</span>)</strong> وهو ألم مستمر يزداد بالحركة والكحة.</td>
-                    <td>حظر المسكنات، فحص جراحي فوري (<span class="en-term">Rebound tenderness, Rovsing sign</span>)، سونار بطن وحوض، وصورة دم.</td>
+                    <td data-label="الكارثة المتنكرة (Must-Not-Miss Mimic)"><strong>1. التهاب الزائدة الدودية الحاد</strong><br><span class="en-term">Acute Appendicitis</span></td>
+                    <td data-label="الفخ الذي يخدع طبيب الطوارئ">قد يصاحبه قيء وإسهال بسيط (نتيجة تهيج الحوض <span class="en-term">Pelvic appendix</span>) فيشخص خطأً كنزلة معوية!</td>
+                    <td data-label="البصمة الإكلينيكية الفارقة بجانب السرير">الألم يبدأ <strong>حول السرة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Periumbilical</span>)</bdi> ثم يهاجر ويستقر في الربع السفلي الأيمن <bdi dir="ltr" class="paren-unit">(<span class="en-term">RLQ - McBurney's point</span>)</bdi></strong> وهو ألم مستمر يزداد بالحركة والكحة.</td>
+                    <td data-label="الفحص الحاسم والإجراء الفوري">حظر المسكنات، فحص جراحي فوري <bdi dir="ltr">(&#8288;<span class="en-term">Rebound tenderness, Rovsing sign</span>&#8288;)</bdi>، سونار بطن وحوض، وصورة دم.</td>
                   </tr>
                   <tr>
-                    <td><strong>2. التهاب المرارة الحاد</strong><br><span class="en-term">Acute Cholecystitis</span></td>
-                    <td>ألم بعد الأكل مع قيء يشتبه مع تقلصات القولون والمعدة.</td>
-                    <td>ألم في الربع العلوي الأيمن (<span class="en-term">RUQ</span>) يمتد للكتف الأيمن مع إيجابية <strong><span class="en-term">Murphy's Sign</span></strong> (توقف الشهيق عند ضغط المرارة).</td>
-                    <td>سونار بطن عاجل (<span class="en-term">Abdominal Ultrasound</span>) وصورة دم وإنزيمات كبد.</td>
+                    <td data-label="الكارثة المتنكرة (Must-Not-Miss Mimic)"><strong>2. التهاب المرارة الحاد</strong><br><span class="en-term">Acute Cholecystitis</span></td>
+                    <td data-label="الفخ الذي يخدع طبيب الطوارئ">ألم بعد الأكل مع قيء يشتبه مع تقلصات القولون والمعدة.</td>
+                    <td data-label="البصمة الإكلينيكية الفارقة بجانب السرير">ألم في الربع العلوي الأيمن <bdi dir="ltr" class="paren-unit">(<span class="en-term">RUQ</span>)</bdi> يمتد للكتف الأيمن مع إيجابية <strong><span class="en-term">Murphy's Sign</span></strong> (توقف الشهيق عند ضغط المرارة).</td>
+                    <td data-label="الفحص الحاسم والإجراء الفوري">سونار بطن عاجل <bdi dir="ltr" class="paren-unit">(<span class="en-term">Abdominal Ultrasound</span>)</bdi> وصورة دم وإنزيمات كبد.</td>
                   </tr>
                   <tr>
-                    <td><strong>3. التهاب البنكرياس الحاد</strong><br><span class="en-term">Acute Pancreatitis</span></td>
-                    <td>ألم بمنتصف البطن مع قيء مستمر عنيف.</td>
-                    <td>ألم فم المعدة (<span class="en-term">Epigastric</span>) <strong>ناري ومستمر (<span class="en-term">Constant boring pain</span>) يخترق للظهر</strong> ويخف بالانحناء للأمام.</td>
-                    <td>اطلب فوراً <strong><span class="en-term">Serum Lipase (&amp; Amylase)</span></strong> مع محاليل وريدية مكثفة وصيام تام (<span class="en-term">NPO</span>).</td>
+                    <td data-label="الكارثة المتنكرة (Must-Not-Miss Mimic)"><strong>3. التهاب البنكرياس الحاد</strong><br><span class="en-term">Acute Pancreatitis</span></td>
+                    <td data-label="الفخ الذي يخدع طبيب الطوارئ">ألم بمنتصف البطن مع قيء مستمر عنيف.</td>
+                    <td data-label="البصمة الإكلينيكية الفارقة بجانب السرير">ألم فم المعدة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Epigastric</span>)</bdi> <strong>ناري ومستمر <bdi dir="ltr" class="paren-unit">(<span class="en-term">Constant boring pain</span>)</bdi> يخترق للظهر</strong> ويخف بالانحناء للأمام.</td>
+                    <td data-label="الفحص الحاسم والإجراء الفوري">اطلب فوراً <strong><span class="en-term">Serum Lipase (&amp; Amylase)</span></strong> مع محاليل وريدية مكثفة وصيام تام <bdi dir="ltr" class="paren-unit">(<span class="en-term">NPO</span>)</bdi>.</td>
                   </tr>
                   <tr>
-                    <td><strong>4. الحماض الكيتوني السكري</strong><br><span class="en-term">Diabetic Ketoacidosis (DKA)</span></td>
-                    <td>يأتي المريض (خاصة الأطفال والشباب <span class="en-term">Type 1 DM</span>) بقيء وألم بطن حاد وجفاف شديد.</td>
-                    <td><strong>رائحة أسيتون (تفاح فاسد) في النفس + تنفس عميق وسريع (<span class="en-term">Kussmaul breathing</span>)</strong> + عطش وتبول سابق.</td>
-                    <td>قياس سكر الدم العشوائي وأجسام الكيتون والـ <span class="en-term">VBG</span> فوراً لكل مريض ألم بطن وترجيع!</td>
+                    <td data-label="الكارثة المتنكرة (Must-Not-Miss Mimic)"><strong>4. الحماض الكيتوني السكري</strong><br><span class="en-term">Diabetic Ketoacidosis (DKA)</span></td>
+                    <td data-label="الفخ الذي يخدع طبيب الطوارئ">يأتي المريض (خاصة الأطفال والشباب <span class="en-term">Type 1 DM</span>) بقيء وألم بطن حاد وجفاف شديد.</td>
+                    <td data-label="البصمة الإكلينيكية الفارقة بجانب السرير"><strong>رائحة أسيتون (تفاح فاسد) في النفس + تنفس عميق وسريع <bdi dir="ltr" class="paren-unit">(<span class="en-term">Kussmaul breathing</span>)</bdi></strong> + عطش وتبول سابق.</td>
+                    <td data-label="الفحص الحاسم والإجراء الفوري">قياس سكر الدم العشوائي وأجسام الكيتون والـ <span class="en-term">VBG</span> فوراً لكل مريض ألم بطن وترجيع!</td>
                   </tr>
                   <tr>
-                    <td><strong>5. الجلطة القلبية السفلية</strong><br><span class="en-term">Inferior Myocardial Infarction (IMI)</span></td>
-                    <td>احتشاء الجدار السفلي للقلب يهيج الحجاب الحاجز فيشعر المريض بألم في فم المعدة (<span class="en-term">Epigastric</span>) وغثيان وقيء وعرق بارد.</td>
-                    <td>مريض <strong>فوق 40 سنة (أو مريض ضغط/سكر/مدخن)</strong> يشكو من «تلبك معوي وحرقان وترجيع» مع عرق بارد أو هبوط ضغط.</td>
-                    <td>إجراء <strong>رسم قلب (<span class="en-term">12-Lead ECG</span>)</strong> وإنزيم <span class="en-term">Troponin</span> فوراً لاستبعاد <span class="en-term">ST-Elevation in II, III, aVF</span>!</td>
+                    <td data-label="الكارثة المتنكرة (Must-Not-Miss Mimic)"><strong>5. الجلطة القلبية السفلية</strong><br><span class="en-term">Inferior Myocardial Infarction (IMI)</span></td>
+                    <td data-label="الفخ الذي يخدع طبيب الطوارئ">احتشاء الجدار السفلي للقلب يهيج الحجاب الحاجز فيشعر المريض بألم في فم المعدة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Epigastric</span>)</bdi> وغثيان وقيء وعرق بارد.</td>
+                    <td data-label="البصمة الإكلينيكية الفارقة بجانب السرير">مريض <strong>فوق 40 سنة (أو مريض ضغط/سكر/مدخن)</strong> يشكو من «تلبك معوي وحرقان وترجيع» مع عرق بارد أو هبوط ضغط.</td>
+                    <td data-label="الفحص الحاسم والإجراء الفوري">إجراء <strong>رسم قلب <bdi dir="ltr" class="paren-unit">(<span class="en-term">12-Lead ECG</span>)</bdi></strong> وإنزيم <span class="en-term">Troponin</span> فوراً لاستبعاد <span class="en-term">ST-Elevation in II, III, aVF</span>!</td>
                   </tr>
                 </tbody>
               </table>
@@ -2281,19 +2301,19 @@
                 <div class="calc-title" style="color:var(--danger);">🚨 1. ثلاثية نقص التروية قبل سقوط الضغط (Hypoperfusion Triad)</div>
                 <p style="font-size:0.85rem;">لا تنتظر هبوط ضغط الدم لتشخيص الصدمة؛ الضغط هو آخر ما يسقط! ابحث عن:<br>
                 1) <strong><span class="en-term">Delayed Capillary Refill Time (&gt; 3 sec)</span>:</strong> الجسم يضحي بتروية الأطراف لإنقاذ المخ والقلب.<br>
-                2) <strong><span class="en-term">Oliguria</span>:</strong> انقطاع البول لأكثر من <strong>6–8 ساعات في الكبار والأطفال</strong> (أو جفاف الحفاضة &gt; 4–6 ساعات في الرضع) هو أدق مؤشر لنقص تروية الكلى (<span class="en-term">Renal hypoperfusion</span>).<br>
+                2) <strong><span class="en-term">Oliguria</span>:</strong> انقطاع البول لأكثر من <strong>6–8 ساعات في الكبار والأطفال</strong> (أو جفاف الحفاضة &gt; 4–6 ساعات في الرضع) هو أدق مؤشر لنقص تروية الكلى <bdi dir="ltr" class="paren-unit">(<span class="en-term">Renal hypoperfusion</span>)</bdi>.<br>
                 3) <strong><span class="en-term">Mental Status Change (Confusion / Lethargy)</span>:</strong> اطلب فوراً <span class="en-term">Random Blood Glucose</span> (لاستبعاد نقص السكر القاتل) و <span class="en-term">VBG/ABG</span> لتقييم الحموضة الأيضية.</p>
               </div>
               <div class="calc-card" style="border-top:4px solid var(--purple);">
                 <div class="calc-title" style="color:var(--purple);">☠️ 2. الكارثتان القاتلتان في الإسهال المدمم (Toxic Megacolon &amp; HUS)</div>
-                <p style="font-size:0.85rem;">• <strong>تضخم القولون السمي (<span class="en-term">Toxic Megacolon</span>):</strong> مريض إسهال مدمم (<span class="en-term">Dysentery</span>) <strong>يتوقف الإسهال لديه فجأة بينما تنتفخ بطنه بشكل مخيف (<span class="en-term">Distension</span>) ويسوء وعيه وحيوياته!</strong> السبب غالباً إعطاء <span class="trade-pill">Imodium</span> الذي شل القولون وحبس السموم مهدداً بانفجار القولون (<span class="en-term">Perforation</span>). (ممنوع عمل منظار قولوني أو إعطاء <span class="generic-pill">Loperamide</span>!).<br>
-                • <strong>متلازمة انحلال الدم اليوريمية (<span class="en-term">Hemolytic Uremic Syndrome - HUS</span>):</strong> طفل بعد إسهال مدمم ببكتيريا <span class="en-term">E. coli O157:H7</span> يظهر عليه <strong>ثلاثي: شحوب حاد (<span class="en-term">Hemolytic Anemia</span>) + قلة بول (<span class="en-term">AKI</span>) + نقص صفائح (<span class="en-term">Thrombocytopenia</span>)</strong>. ⚠️ <strong>تحذير:</strong> إعطاء مضاد حيوي في عدوى <span class="en-term">E. coli O157:H7</span> يفجر البكتيريا ويحرر سموم <span class="en-term">Shiga-toxin</span> فيسرع حدوث الـ <span class="en-term">HUS</span>!</p>
+                <p style="font-size:0.85rem;">• <strong>تضخم القولون السمي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Toxic Megacolon</span>)</bdi>:</strong> مريض إسهال مدمم <bdi dir="ltr" class="paren-unit">(<span class="en-term">Dysentery</span>)</bdi> <strong>يتوقف الإسهال لديه فجأة بينما تنتفخ بطنه بشكل مخيف <bdi dir="ltr" class="paren-unit">(<span class="en-term">Distension</span>)</bdi> ويسوء وعيه وحيوياته!</strong> السبب غالباً إعطاء <span class="trade-pill">Imodium</span> الذي شل القولون وحبس السموم مهدداً بانفجار القولون <bdi dir="ltr" class="paren-unit">(<span class="en-term">Perforation</span>)</bdi>. (ممنوع عمل منظار قولوني أو إعطاء <span class="generic-pill">Loperamide</span>!).<br>
+                • <strong>متلازمة انحلال الدم اليوريمية <bdi dir="ltr">(&#8288;<span class="en-term">Hemolytic Uremic Syndrome - HUS</span>&#8288;)</bdi>:</strong> طفل بعد إسهال مدمم ببكتيريا <span class="en-term">E. coli O157:H7</span> يظهر عليه <strong>ثلاثي: شحوب حاد <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hemolytic Anemia</span>)</bdi> + قلة بول <bdi dir="ltr" class="paren-unit">(<span class="en-term">AKI</span>)</bdi> + نقص صفائح <bdi dir="ltr" class="paren-unit">(<span class="en-term">Thrombocytopenia</span>)</bdi></strong>. ⚠️ <strong>تحذير:</strong> إعطاء مضاد حيوي في عدوى <span class="en-term">E. coli O157:H7</span> يفجر البكتيريا ويحرر سموم <span class="en-term">Shiga-toxin</span> فيسرع حدوث الـ <span class="en-term">HUS</span>!</p>
               </div>
             </div>
 
             <div class="callout callout-danger">
               <div class="callout-title">🚫 تحذير كلوي صارم: حظر المسكنات غير الستيرويدية (NSAIDs) في أي مريض جفاف!</div>
-              <p>إعطاء حقنة <span class="trade-pill">Voltaren / Declophen / Cataflam</span> لمريض نزلة معوية مصاب بالجفاف يغلق الشريان الوارد للكبيبات الكلوية (<span class="en-term">Afferent Arteriolar Vasoconstriction</span>) ويدخل المريض مباشرة في فشل كلوي حاد (<span class="en-term">Acute Kidney Injury - AKI</span>). استخدم <span class="trade-pill">Paracetamol / Perfalgan</span> أو مضادات التقلصات فقط.</p>
+              <p>إعطاء حقنة <span class="trade-pill">Voltaren / Declophen / Cataflam</span> لمريض نزلة معوية مصاب بالجفاف يغلق الشريان الوارد للكبيبات الكلوية <bdi dir="ltr">(&#8288;<span class="en-term">Afferent Arteriolar Vasoconstriction</span>&#8288;)</bdi> ويدخل المريض مباشرة في فشل كلوي حاد <bdi dir="ltr" class="paren-unit">(<span class="en-term">Acute Kidney Injury - AKI</span>)</bdi>. استخدم <span class="trade-pill">Paracetamol / Perfalgan</span> أو مضادات التقلصات فقط.</p>
             </div>
           </div>
         </article>
@@ -2330,34 +2350,34 @@
                 </thead>
                 <tbody>
                   <tr>
-                    <td><strong>Stool Microscopy (WBCs &amp; RBCs)</strong></td>
-                    <td><strong><span class="en-term">High Pus Cells (&gt;10–25/HPF) + RBCs + Neutrophils</span></strong></td>
-                    <td>عدوى بكتيرية غازية للقولون (<span class="en-term">Shigella, Salmonella, Campylobacter</span>).</td>
-                    <td>البدء بمضاد حيوي موجه: للبالغين <span class="trade-pill">Ciprofloxacin 500mg BID × 5d</span> (أو <span class="trade-pill">Ceftriaxone IV</span> في الحالات الشديدة/الأطفال).</td>
+                    <td data-label="الفحص المخبري (Laboratory Test)"><strong>Stool Microscopy (WBCs &amp; RBCs)</strong></td>
+                    <td data-label="النتيجة الميكروسكوبية أو الكيميائية"><strong><span class="en-term">High Pus Cells (&gt;10–25/HPF) + RBCs + Neutrophils</span></strong></td>
+                    <td data-label="المدلول الباثوفسيولوجي الدقيق">عدوى بكتيرية غازية للقولون <bdi dir="ltr">(&#8288;<span class="en-term">Shigella, Salmonella, Campylobacter</span>&#8288;)</bdi>.</td>
+                    <td data-label="القرار العلاجي المبني على الدليل (Action)">البدء بمضاد حيوي موجه: للبالغين <span class="trade-pill">Ciprofloxacin 500mg BID × 5d</span> (أو <span class="trade-pill">Ceftriaxone IV</span> في الحالات الشديدة/الأطفال).</td>
                   </tr>
                   <tr>
-                    <td><strong>Stool Microscopy (Protozoa)</strong></td>
-                    <td><strong><span class="en-term">Entamoeba histolytica Trophozoites (with ingested RBCs) or Giardia</span></strong></td>
-                    <td>دوسنتاريا أميبية نشطة (<span class="en-term">Amoebiasis</span>) أو جيارديا.</td>
-                    <td>المعيار الذهبي هنا فقط هو <span class="trade-pill">Flagyl / Amrizole 500mg TID</span> لمدة 7–10 أيام.</td>
+                    <td data-label="الفحص المخبري (Laboratory Test)"><strong>Stool Microscopy (Protozoa)</strong></td>
+                    <td data-label="النتيجة الميكروسكوبية أو الكيميائية"><strong><span class="en-term">Entamoeba histolytica Trophozoites (with ingested RBCs) or Giardia</span></strong></td>
+                    <td data-label="المدلول الباثوفسيولوجي الدقيق">دوسنتاريا أميبية نشطة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Amoebiasis</span>)</bdi> أو جيارديا.</td>
+                    <td data-label="القرار العلاجي المبني على الدليل (Action)">المعيار الذهبي هنا فقط هو <span class="trade-pill">Flagyl / Amrizole 500mg TID</span> لمدة 7–10 أيام.</td>
                   </tr>
                   <tr>
-                    <td><strong>Stool Microscopy (Watery)</strong></td>
-                    <td><strong><span class="en-term">Few or No WBCs (&lt;5/HPF), No RBCs</span></strong></td>
-                    <td>عدوى فيروسية (&gt;80%)، سموم بكتيرية، أو كوليرا.</td>
-                    <td>محلول معالجة الجفاف <span class="trade-pill">ORS</span> + مطهر معوي موضعي <span class="trade-pill">Antinal</span> (صفر مضاد حيوي جهازي!).</td>
+                    <td data-label="الفحص المخبري (Laboratory Test)"><strong>Stool Microscopy (Watery)</strong></td>
+                    <td data-label="النتيجة الميكروسكوبية أو الكيميائية"><strong><span class="en-term">Few or No WBCs (&lt;5/HPF), No RBCs</span></strong></td>
+                    <td data-label="المدلول الباثوفسيولوجي الدقيق">عدوى فيروسية (&gt;80%)، سموم بكتيرية، أو كوليرا.</td>
+                    <td data-label="القرار العلاجي المبني على الدليل (Action)">محلول معالجة الجفاف <span class="trade-pill">ORS</span> + مطهر معوي موضعي <span class="trade-pill">Antinal</span> (صفر مضاد حيوي جهازي!).</td>
                   </tr>
                   <tr>
-                    <td><strong>Renal Profile (BUN : Creatinine)</strong></td>
-                    <td><strong><span class="math-pill">BUN / Creatinine Ratio &gt; 20 : 1</span></strong></td>
-                    <td>قصور كلوي جاف قبل-كلوي (<span class="en-term">Prerenal Azotemia</span>) بسبب نقص التروية.</td>
-                    <td>إنعاش وريدي مكثف بـ <span class="generic-pill">Ringer's Lactate / Normal Saline</span> ومراقبة عودة البول.</td>
+                    <td data-label="الفحص المخبري (Laboratory Test)"><strong>Renal Profile (BUN : Creatinine)</strong></td>
+                    <td data-label="النتيجة الميكروسكوبية أو الكيميائية"><strong><span class="math-pill">BUN / Creatinine Ratio &gt; 20 : 1</span></strong></td>
+                    <td data-label="المدلول الباثوفسيولوجي الدقيق">قصور كلوي جاف قبل-كلوي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Prerenal Azotemia</span>)</bdi> بسبب نقص التروية.</td>
+                    <td data-label="القرار العلاجي المبني على الدليل (Action)">إنعاش وريدي مكثف بـ <span class="generic-pill">Ringer's Lactate / Normal Saline</span> ومراقبة عودة البول.</td>
                   </tr>
                   <tr>
-                    <td><strong>Venous Blood Gas (VBG) &amp; K+</strong></td>
-                    <td><strong><span class="en-term">Metabolic Acidosis + Hypokalemia (K+ &lt; 3.5)</span></strong></td>
-                    <td>فقدان البيكربونات والبوتاسيوم في البراز (<span class="en-term">Normal AG</span>) أو حمض اللاكتيك من الصدمة (<span class="en-term">High AG</span>).</td>
-                    <td>تعويض السوائل، وتعويض البوتاسيوم بحذر <strong>فقط بعد التأكد من إدرار البول (<span class="en-term">Documented Urine Output</span>)</strong> لمنع توقف القلب!</td>
+                    <td data-label="الفحص المخبري (Laboratory Test)"><strong>Venous Blood Gas (VBG) &amp; K+</strong></td>
+                    <td data-label="النتيجة الميكروسكوبية أو الكيميائية"><strong><span class="en-term">Metabolic Acidosis + Hypokalemia (K+ &lt; 3.5)</span></strong></td>
+                    <td data-label="المدلول الباثوفسيولوجي الدقيق">فقدان البيكربونات والبوتاسيوم في البراز <bdi dir="ltr" class="paren-unit">(<span class="en-term">Normal AG</span>)</bdi> أو حمض اللاكتيك من الصدمة <bdi dir="ltr" class="paren-unit">(<span class="en-term">High AG</span>)</bdi>.</td>
+                    <td data-label="القرار العلاجي المبني على الدليل (Action)">تعويض السوائل، وتعويض البوتاسيوم بحذر <strong>فقط بعد التأكد من إدرار البول <bdi dir="ltr" class="paren-unit">(<span class="en-term">Documented Urine Output</span>)</bdi></strong> لمنع توقف القلب!</td>
                   </tr>
                 </tbody>
               </table>
@@ -2383,16 +2403,16 @@
             <div class="grid-2" style="margin-bottom:0.85rem;">
               <div class="calc-card" style="border-top:4px solid var(--primary);">
                 <div class="calc-title">💧 1. خريطة المحاليل الوريدية للبالغين (Fluid Resuscitation Protocol)</div>
-                <p style="font-size:0.85rem;">• <strong>المحلول المفضل (<span class="generic-pill">Lactated Ringer's / Hartmann's</span>):</strong> محلول متوازن (<span class="en-term">Balanced Crystalloid</span>) هو الأقرب للبلازما ويحمي المريض من الحموضة.<br>
+                <p style="font-size:0.85rem;">• <strong>المحلول المفضل (<span class="generic-pill">Lactated Ringer's / Hartmann's</span>):</strong> محلول متوازن <bdi dir="ltr" class="paren-unit">(<span class="en-term">Balanced Crystalloid</span>)</bdi> هو الأقرب للبلازما ويحمي المريض من الحموضة.<br>
                 • <strong>محلول الملح (<span class="generic-pill">Normal Saline 0.9%</span>):</strong> ممتاز في الطوارئ الأولية وفي القيء المستمر (لتعويض الكلوريد)، لكن <strong>احذر من إعطاء كميات ضخمة (&gt; 2–3 لتر) لأنها تسبب <span class="en-term">Hyperchloremic Metabolic Acidosis</span>!</strong><br>
-                • <strong>بروتوكول البولس وقاعدة إعادة التقييم (<span class="en-term">Bolus &amp; Reassessment Rule</span>):</strong> ابدأ بـ <span class="math-pill">500 إلى 1000 مل</span> على مدار 30 دقيقة. <strong>ولا تكرر البولس أبداً دون سماع قاعدة الرئتين (<span class="en-term">Chest Auscultation for Crepitations</span>) وفحص أوردة الرقبة (<span class="en-term">JVP</span>) ومراقبة البول</strong> لمنع الـ <span class="en-term">Pulmonary Edema</span>!</p>
+                • <strong>بروتوكول البولس وقاعدة إعادة التقييم <bdi dir="ltr" class="paren-unit">(<span class="en-term">Bolus &amp; Reassessment Rule</span>)</bdi>:</strong> ابدأ بـ <span class="math-pill">500 إلى 1000 مل</span> على مدار 30 دقيقة. <strong>ولا تكرر البولس أبداً دون سماع قاعدة الرئتين <bdi dir="ltr">(&#8288;<span class="en-term">Chest Auscultation for Crepitations</span>&#8288;)</bdi> وفحص أوردة الرقبة <bdi dir="ltr" class="paren-unit">(<span class="en-term">JVP</span>)</bdi> ومراقبة البول</strong> لمنع الـ <span class="en-term">Pulmonary Edema</span>!</p>
               </div>
               <div class="calc-card" style="border-top:4px solid var(--success);">
                 <div class="calc-title" style="color:var(--success);">💊 2. أركان الروشتة المصرية للبالغين (Focused Egyptian Prescription)</div>
                 <p style="font-size:0.85rem;">• <strong>1. تعويض الجفاف الفموي (الأساس):</strong> أكياس <span class="trade-pill">Rehydran / Hydrosafe</span> كيس على كوب ماء مغلي ومبرد بعد كل نوبة إسهال.<br>
-                • <strong>2. مضاد للتقلصات (<span class="en-term">Antispasmodics</span>):</strong> <span class="trade-pill">Visceralgine Tab</span> أو <span class="trade-pill">Buscopan 10mg Tab</span> قرص 3 مرات يومياً عند اللزوم.<br>
-                • <strong>3. مضاد للقيء (<span class="en-term">Antiemetics</span>):</strong> <span class="trade-pill">Motilium 10mg Tab</span> قبل الأكل بـ 20 دقيقة، أو حقن <span class="trade-pill">Danset 4mg/8mg Amp</span> (أو <span class="trade-pill">Primperan Amp</span> في البالغين بشرط استبعاد الانسداد المعوي!).<br>
-                • <strong>4. مطهر معوي موضعي (<span class="en-term">Intestinal Antiseptic</span>):</strong> <span class="trade-pill">Antinal 200mg Caps</span> كبسولة كل 6–8 ساعات (أو <span class="trade-pill">Nanazoxid 500mg</span> كل 12 ساعة).<br>
+                • <strong>2. مضاد للتقلصات <bdi dir="ltr" class="paren-unit">(<span class="en-term">Antispasmodics</span>)</bdi>:</strong> <span class="trade-pill">Visceralgine Tab</span> أو <span class="trade-pill">Buscopan 10mg Tab</span> قرص 3 مرات يومياً عند اللزوم.<br>
+                • <strong>3. مضاد للقيء <bdi dir="ltr" class="paren-unit">(<span class="en-term">Antiemetics</span>)</bdi>:</strong> <span class="trade-pill">Motilium 10mg Tab</span> قبل الأكل بـ 20 دقيقة، أو حقن <span class="trade-pill">Danset 4mg/8mg Amp</span> (أو <span class="trade-pill">Primperan Amp</span> في البالغين بشرط استبعاد الانسداد المعوي!).<br>
+                • <strong>4. مطهر معوي موضعي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Intestinal Antiseptic</span>)</bdi>:</strong> <span class="trade-pill">Antinal 200mg Caps</span> كبسولة كل 6–8 ساعات (أو <span class="trade-pill">Nanazoxid 500mg</span> كل 12 ساعة).<br>
                 • <strong>5. المضاد الحيوي (فقط في <span class="en-term">Invasive / Toxic Bacterial GE</span>):</strong> <span class="trade-pill">Ciprofloxacin 500mg Tab</span> كل 12 ساعة لمدة 5 أيام (أو <span class="trade-pill">Ceftriaxone 1g IV</span> بالاستقبال).</p>
               </div>
             </div>
@@ -2417,8 +2437,8 @@
             <div class="callout callout-warning">
               <div class="callout-title">🍼 التفكيك العملي لبروتوكول الإرواء الفموي (ORT) كما تشرحه للأم في الاستقبال (مثال طفل 10 كجم)</div>
               <p>هناك خلط شائع يقع فيه الأطباء بين جرعتين مختلفتين تماماً في توقيتهما وهدفهما:<br>
-              1) <strong>أولاً: جرعة تصحيح الجفاف الأساسي في أول 4 ساعات (<span class="en-term">Deficit Correction = 50–100 mL/kg over 4h</span>):</strong> طفل وزنه 10 كجم يحتاج <strong>500 إلى 1000 مل</strong> (حوالي 2.5 إلى 5 أكواب من محلول <span class="trade-pill">Hydrosafe / Rehydran</span> المذاب كل كيس في 200 مل ماء سبق غليه وتبريده) يشربها على مدار 4 ساعات. <strong>طريقة الإعطاء لمنع القيء:</strong> لو شرب نصف الكوب مرة واحدة ستتمدد معدته الملتهبة (<span class="en-term">Gastric distension</span>) ويتقيأ فوراً! تُسحب الكمية بـ <strong>سرنجة 10 أو 20 سم (بدون سن حديد) وتُعطى في جنب الفم ببطء شديد: 5 مل كل دقيقة أو دقيقتين</strong>. لو تقيأ الطفل، تنتظر الأم 10 دقائق ثم تعود للإعطاء ببطء أشد.<br>
-              2) <strong>ثانياً: جرعة تعويض الفقد المستمر بعد الـ 4 ساعات (<span class="en-term">Ongoing Losses = 10 mL/kg per stool/vomit</span>):</strong> لتعويض كل نوبة إسهال أو قيء جديدة تحدث في البيت. يحتاج الطفل (10 كجم) إلى <strong>100 مل (نصف كوباية = 5 سرنجات سعة 20 سم)</strong> يشربها بالراحة على مدار نصف ساعة عقب كل مرة يسهل أو يرجع فيها! (إياك ومقولة «ملعقة كبيرة لكل 3 مرات إسهال» لأن الملعقة 15 مل فقط وتدخل الطفل في صدمة جفاف!).</p>
+              1) <strong>أولاً: جرعة تصحيح الجفاف الأساسي في أول 4 ساعات <bdi dir="ltr">(&#8288;<span class="en-term">Deficit Correction = 50–100 mL/kg over 4h</span>&#8288;)</bdi>:</strong> طفل وزنه 10 كجم يحتاج <strong>500 إلى 1000 مل</strong> (حوالي 2.5 إلى 5 أكواب من محلول <span class="trade-pill">Hydrosafe / Rehydran</span> المذاب كل كيس في 200 مل ماء سبق غليه وتبريده) يشربها على مدار 4 ساعات. <strong>طريقة الإعطاء لمنع القيء:</strong> لو شرب نصف الكوب مرة واحدة ستتمدد معدته الملتهبة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Gastric distension</span>)</bdi> ويتقيأ فوراً! تُسحب الكمية بـ <strong>سرنجة 10 أو 20 سم (بدون سن حديد) وتُعطى في جنب الفم ببطء شديد: 5 مل كل دقيقة أو دقيقتين</strong>. لو تقيأ الطفل، تنتظر الأم 10 دقائق ثم تعود للإعطاء ببطء أشد.<br>
+              2) <strong>ثانياً: جرعة تعويض الفقد المستمر بعد الـ 4 ساعات <bdi dir="ltr">(&#8288;<span class="en-term">Ongoing Losses = 10 mL/kg per stool/vomit</span>&#8288;)</bdi>:</strong> لتعويض كل نوبة إسهال أو قيء جديدة تحدث في البيت. يحتاج الطفل (10 كجم) إلى <strong>100 مل (نصف كوباية = 5 سرنجات سعة 20 سم)</strong> يشربها بالراحة على مدار نصف ساعة عقب كل مرة يسهل أو يرجع فيها! (إياك ومقولة «ملعقة كبيرة لكل 3 مرات إسهال» لأن الملعقة 15 مل فقط وتدخل الطفل في صدمة جفاف!).</p>
             </div>
 
             <div class="table-responsive">
@@ -2433,34 +2453,34 @@
                 </thead>
                 <tbody>
                   <tr>
-                    <td><strong>1. بولس الصدمة الوريدي</strong><br><span class="en-term">Shock Bolus (Severe ≥10%)</span></td>
-                    <td><span class="trade-pill">Ringer's Lactate IV</span></td>
-                    <td><span class="math-pill">20 مل × الوزن (كجم)</span> وريدي سريع خلال 10–20 دقيقة.</td>
-                    <td><strong>200 مل رينجر سريع</strong> (يكرر حتى 60 مل/كجم). ⛔ <strong>ممنوع خلط السيفترياكسون مع الرينجر!</strong></td>
+                    <td data-label="البند العلاجي في الأطفال"><strong>1. بولس الصدمة الوريدي</strong><br><span class="en-term">Shock Bolus (Severe ≥10%)</span></td>
+                    <td data-label="الاسم التجاري المصري والتركيز"><span class="trade-pill">Ringer's Lactate IV</span></td>
+                    <td data-label="المعادلة السريرية السريعة بالوزن"><span class="math-pill">20 مل × الوزن (كجم)</span> وريدي سريع خلال 10–20 دقيقة.</td>
+                    <td data-label="مثال لطفل 10 كجم والمحاذير القاتلة"><strong>200 مل رينجر سريع</strong> (يكرر حتى 60 مل/كجم). ⛔ <strong>ممنوع خلط السيفترياكسون مع الرينجر!</strong></td>
                   </tr>
                   <tr>
-                    <td><strong>2. التعويض الوريدي البطيء</strong><br><span class="en-term">If Persistent Vomiting / Failed ORT</span></td>
-                    <td><span class="trade-pill">Pansol® / Pediament® IV</span></td>
-                    <td><span class="math-pill">50 إلى 70 مل × الوزن (كجم)</span> على مدار 4 إلى 6 ساعات.</td>
-                    <td><strong>500 إلى 700 مل</strong> محلول أطفال وريدي على مدار 4–6 ساعات.</td>
+                    <td data-label="البند العلاجي في الأطفال"><strong>2. التعويض الوريدي البطيء</strong><br><span class="en-term">If Persistent Vomiting / Failed ORT</span></td>
+                    <td data-label="الاسم التجاري المصري والتركيز"><span class="trade-pill">Pansol® / Pediament® IV</span></td>
+                    <td data-label="المعادلة السريرية السريعة بالوزن"><span class="math-pill">50 إلى 70 مل × الوزن (كجم)</span> على مدار 4 إلى 6 ساعات.</td>
+                    <td data-label="مثال لطفل 10 كجم والمحاذير القاتلة"><strong>500 إلى 700 مل</strong> محلول أطفال وريدي على مدار 4–6 ساعات.</td>
                   </tr>
                   <tr>
-                    <td><strong>3. مضاد القيء بالاستقبال (حقن)</strong><br><span class="en-term">IV Ondansetron</span></td>
-                    <td><span class="trade-pill">Danset® / Zofran® Amp (4mg/2mL)</span></td>
-                    <td>الجرعة <span class="en-term">0.15 mg/kg</span> ⟵ <span class="math-pill">(الوزن ÷ 10) سم وريدي ببطء</span>.</td>
-                    <td><strong>1 سم من الأمبول وريدياً ببطء شديد</strong>. ⛔ <strong>ممنوع حقن <span class="trade-pill">Primperan</span> للأطفال!</strong></td>
+                    <td data-label="البند العلاجي في الأطفال"><strong>3. مضاد القيء بالاستقبال (حقن)</strong><br><span class="en-term">IV Ondansetron</span></td>
+                    <td data-label="الاسم التجاري المصري والتركيز"><span class="trade-pill">Danset® / Zofran® Amp (4mg/2mL)</span></td>
+                    <td data-label="المعادلة السريرية السريعة بالوزن">الجرعة <span class="en-term">0.15 mg/kg</span> ⟵ <span class="math-pill">(الوزن ÷ 10) سم وريدي ببطء</span>.</td>
+                    <td data-label="مثال لطفل 10 كجم والمحاذير القاتلة"><strong>1 سم من الأمبول وريدياً ببطء شديد</strong>. ⛔ <strong>ممنوع حقن <span class="trade-pill">Primperan</span> للأطفال!</strong></td>
                   </tr>
                   <tr>
-                    <td><strong>4. مضاد القيء للمنزل (شراب)</strong><br><span class="en-term">Oral Antiemetic Syrup</span></td>
-                    <td><span class="trade-pill">Danset® Syp (4mg/5mL)</span> أو <span class="trade-pill">Motilium® Syp</span></td>
-                    <td><span class="math-pill">(الوزن ÷ 3) مل بالفم كل 8 ساعات</span> قبل الأكل بـ 20 د.</td>
-                    <td><strong>3.3 مل بالسرنجة كل 8 ساعات</strong>.</td>
+                    <td data-label="البند العلاجي في الأطفال"><strong>4. مضاد القيء للمنزل (شراب)</strong><br><span class="en-term">Oral Antiemetic Syrup</span></td>
+                    <td data-label="الاسم التجاري المصري والتركيز"><span class="trade-pill">Danset® Syp (4mg/5mL)</span> أو <span class="trade-pill">Motilium® Syp</span></td>
+                    <td data-label="المعادلة السريرية السريعة بالوزن"><span class="math-pill">(الوزن ÷ 3) مل بالفم كل 8 ساعات</span> قبل الأكل بـ 20 د.</td>
+                    <td data-label="مثال لطفل 10 كجم والمحاذير القاتلة"><strong>3.3 مل بالسرنجة كل 8 ساعات</strong>.</td>
                   </tr>
                   <tr>
-                    <td><strong>5. مكمل الزنك الإلزامي</strong><br><span class="en-term">Mucosal Healing (10–14 Days)</span></td>
-                    <td><span class="trade-pill">Zinc Origin® / Zincat® Syp</span></td>
-                    <td><strong>&lt; 6 شهور:</strong> <span class="math-pill">10 مجم (2.5 مل/يوم)</span><br><strong>&gt; 6 شهور:</strong> <span class="math-pill">20 مجم (5 مل/يوم)</span></td>
-                    <td><strong>5 مل مرة واحدة يومياً لمدة 10–14 يوماً كاملة</strong> (يقلل مدة الإسهال ويمنع الانتكاس).</td>
+                    <td data-label="البند العلاجي في الأطفال"><strong>5. مكمل الزنك الإلزامي</strong><br><span class="en-term">Mucosal Healing (10–14 Days)</span></td>
+                    <td data-label="الاسم التجاري المصري والتركيز"><span class="trade-pill">Zinc Origin® / Zincat® Syp</span></td>
+                    <td data-label="المعادلة السريرية السريعة بالوزن"><strong>&lt; 6 شهور:</strong> <span class="math-pill">10 مجم (2.5 مل/يوم)</span><br><strong>&gt; 6 شهور:</strong> <span class="math-pill">20 مجم (5 مل/يوم)</span></td>
+                    <td data-label="مثال لطفل 10 كجم والمحاذير القاتلة"><strong>5 مل مرة واحدة يومياً لمدة 10–14 يوماً كاملة</strong> (يقلل مدة الإسهال ويمنع الانتكاس).</td>
                   </tr>
                 </tbody>
               </table>
@@ -2485,26 +2505,26 @@
             <div class="grid-2" style="margin-bottom:0.85rem;">
               <div class="calc-card" style="border-top:4px solid var(--danger);">
                 <div class="calc-title" style="color:var(--danger);">🤰 1. الفرز الحرج في الحامل ودرع فيرنيكي (Two Patients Rule)</div>
-                <p style="font-size:0.85rem;">• <strong>خطر الجفاف على الجنين:</strong> الهبوط القيامي (<span class="en-term">Orthostatic Hypotension</span>) يقلل تدفق الدم للرحم والمشيمة (<span class="en-term">Uteroplacental insufficiency</span>) مما يهدد بالإجهاض أو وفاة الجنين. <strong>يُحظر طرد الحامل من طوارئ الباطنة لكشك النساء قبل تثبيتها مائياً (<span class="en-term">Stabilization First</span>)!</strong><br>
-                • <strong>استبعاد تسمم الحمل (<span class="en-term">Preeclampsia / HELLP</span>):</strong> أي حامل في الثلث الأخير تشتكي من ترجيع وألم فم المعدة (<span class="en-term">Epigastric pain</span>) مع ارتفاع الضغط. اطلب فوراً تحليل بول للزلال (<span class="en-term">Proteinuria</span>) وصورة دم وإنزيمات كبد.<br>
-                • <strong>قاعدة الثيامين الذهبية (<span class="en-term">Wernicke's Encephalopathy Shield</span>):</strong> في حالات القيء المستعصي (<span class="en-term">Hyperemesis Gravidarum</span>) أو الكيتونية. يُحظر إعطاء محلول جلوكوز 5% منفرداً (يسبب <span class="en-term">Hyponatremia</span>)، و<strong>يجب إعطاء حقنة <span class="generic-pill">Thiamine (Vitamin B1) IV</span> قبل أي نقطة جلوكوز</strong> لمنع اعتلال الدماغ العصبي القاتل (<span class="en-term">Wernicke's encephalopathy</span>)!</p>
+                <p style="font-size:0.85rem;">• <strong>خطر الجفاف على الجنين:</strong> الهبوط القيامي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Orthostatic Hypotension</span>)</bdi> يقلل تدفق الدم للرحم والمشيمة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Uteroplacental insufficiency</span>)</bdi> مما يهدد بالإجهاض أو وفاة الجنين. <strong>يُحظر طرد الحامل من طوارئ الباطنة لكشك النساء قبل تثبيتها مائياً <bdi dir="ltr" class="paren-unit">(<span class="en-term">Stabilization First</span>)</bdi>!</strong><br>
+                • <strong>استبعاد تسمم الحمل <bdi dir="ltr" class="paren-unit">(<span class="en-term">Preeclampsia / HELLP</span>)</bdi>:</strong> أي حامل في الثلث الأخير تشتكي من ترجيع وألم فم المعدة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Epigastric pain</span>)</bdi> مع ارتفاع الضغط. اطلب فوراً تحليل بول للزلال <bdi dir="ltr" class="paren-unit">(<span class="en-term">Proteinuria</span>)</bdi> وصورة دم وإنزيمات كبد.<br>
+                • <strong>قاعدة الثيامين الذهبية <bdi dir="ltr">(&#8288;<span class="en-term">Wernicke's Encephalopathy Shield</span>&#8288;)</bdi>:</strong> في حالات القيء المستعصي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hyperemesis Gravidarum</span>)</bdi> أو الكيتونية. يُحظر إعطاء محلول جلوكوز 5% منفرداً (يسبب <span class="en-term">Hyponatremia</span>)، و<strong>يجب إعطاء حقنة <span class="generic-pill">Thiamine (Vitamin B1) IV</span> قبل أي نقطة جلوكوز</strong> لمنع اعتلال الدماغ العصبي القاتل <bdi dir="ltr" class="paren-unit">(<span class="en-term">Wernicke's encephalopathy</span>)</bdi>!</p>
               </div>
               <div class="calc-card" style="border-top:4px solid var(--purple);">
                 <div class="calc-title" style="color:var(--purple);">💊 2. جدول الفوميبريك التدريجي والأدوية الآمنة والمحظورة</div>
-                <p style="font-size:0.85rem;">• <strong>مضاد القيء الوريدي بالطوارئ:</strong> <span class="trade-pill">Danset® / Zofran® 4mg Amp</span> بالتنقيط الوريدي البطيء في محلول ملح (<span class="en-term">Category B</span>).<br>
+                <p style="font-size:0.85rem;">• <strong>مضاد القيء الوريدي بالطوارئ:</strong> <span class="trade-pill">Danset® / Zofran® 4mg Amp</span> بالتنقيط الوريدي البطيء في محلول ملح <bdi dir="ltr" class="paren-unit">(<span class="en-term">Category B</span>)</bdi>.<br>
                 • <strong>بروتوكول <span class="trade-pill">Vomibreak® / Doxytroler® Tab</span> (<span class="generic-pill">Doxylamine + Pyridoxine B6</span> — يؤخذ على معدة فارغة):</strong><br>
                 &nbsp;&nbsp;— <strong>اليوم 1 و 2:</strong> <strong>قرصان قبل النوم</strong>.<br>
                 &nbsp;&nbsp;— <strong>اليوم 3 (لو استمرت الأعراض):</strong> <strong>قرص صباحاً + قرصان قبل النوم</strong> (3 أقراص/يوم).<br>
                 &nbsp;&nbsp;— <strong>اليوم 4 فصاعداً (لو استمرت الأعراض):</strong> <strong>قرص صباحاً + قرص منتصف اليوم + قرصان قبل النوم</strong> (4 أقراص/يوم).<br>
                 • <strong>مضاد التقلصات والمسكن والمضاد الحيوي الآمن:</strong> <span class="trade-pill">Buscopan</span> + <span class="trade-pill">Doliprane 1g / Perfalgan IV</span> + <span class="trade-pill">Augmentin 1g / Ceftriaxone 1g IV</span>.<br>
-                • <strong>قاعدة الرضاعة الطبيعية:</strong> تأخذ الأم الدواء <strong>فوراً بعد انتهاء الرضعة مباشرة (<span class="en-term">Immediately after breastfeeding</span>)</strong> ليكون تركيزه في اللبن بأدنى مستوى عند الرضعة التالية.</p>
+                • <strong>قاعدة الرضاعة الطبيعية:</strong> تأخذ الأم الدواء <strong>فوراً بعد انتهاء الرضعة مباشرة <bdi dir="ltr">(&#8288;<span class="en-term">Immediately after breastfeeding</span>&#8288;)</bdi></strong> ليكون تركيزه في اللبن بأدنى مستوى عند الرضعة التالية.</p>
               </div>
             </div>
 
             <div class="callout callout-danger">
               <div class="callout-title">☠️ محظورات قطعية في الحمل: Ciprofloxacin &amp; NSAIDs &amp; Loperamide</div>
-              <p>1) <strong><span class="generic-pill">Fluoroquinolones (Ciprofloxacin / Ciprofar)</span>:</strong> تدمر غضاريف الجنين النامي (<span class="en-term">Fetal cartilage damage &amp; arthropathy</span>).<br>
-              2) <strong><span class="generic-pill">NSAIDs (Voltaren / Declophen / Brufen)</span>:</strong> تسبب إجهاضاً في الشهور الأولى. وإغلاقاً مبكراً للقناة الشريانية للجنين (<span class="en-term">Premature closure of ductus arteriosus</span>) وفشلاً كلوياً جنينياً في الشهور الأخيرة.<br>
+              <p>1) <strong><span class="generic-pill">Fluoroquinolones (Ciprofloxacin / Ciprofar)</span>:</strong> تدمر غضاريف الجنين النامي <bdi dir="ltr">(&#8288;<span class="en-term">Fetal cartilage damage &amp; arthropathy</span>&#8288;)</bdi>.<br>
+              2) <strong><span class="generic-pill">NSAIDs (Voltaren / Declophen / Brufen)</span>:</strong> تسبب إجهاضاً في الشهور الأولى. وإغلاقاً مبكراً للقناة الشريانية للجنين <bdi dir="ltr">(&#8288;<span class="en-term">Premature closure of ductus arteriosus</span>&#8288;)</bdi> وفشلاً كلوياً جنينياً في الشهور الأخيرة.<br>
               3) <strong><span class="generic-pill">Loperamide (Imodium)</span>:</strong> محظور لوقف الإسهال.</p>
             </div>
           </div>
@@ -2528,17 +2548,17 @@
             <div class="grid-2" style="margin-bottom:0.85rem;">
               <div class="calc-card" style="border-top:4px solid var(--success);">
                 <div class="calc-title" style="color:var(--success);">🍎 1. تحديث حمية الـ BRAT Diet وقائمة الممنوعات الغذائية</div>
-                <p style="font-size:0.85rem;">• <strong>الحكم الإكلينيكي الحديث على <span class="en-term">BRAT Diet</span> (موز، أرز، تفاح، توست/شاي):</strong> لم يعد يُنصح بتقييد المريض أو الطفل بها لفترة طويلة لأنها فقيرة في البروتين والطاقة وتؤخر التئام الأمعاء. يُنصح بـ <strong>العودة المبكرة للتغذية الطبيعية المناسبة للعمر (<span class="en-term">Early age-appropriate refeeding</span>)</strong> بمجرد هدوء القيء. مع <strong>استمرار الرضاعة الطبيعية دون انقطاع على الإطلاق!</strong><br>
+                <p style="font-size:0.85rem;">• <strong>الحكم الإكلينيكي الحديث على <span class="en-term">BRAT Diet</span> (موز، أرز، تفاح، توست/شاي):</strong> لم يعد يُنصح بتقييد المريض أو الطفل بها لفترة طويلة لأنها فقيرة في البروتين والطاقة وتؤخر التئام الأمعاء. يُنصح بـ <strong>العودة المبكرة للتغذية الطبيعية المناسبة للعمر <bdi dir="ltr">(&#8288;<span class="en-term">Early age-appropriate refeeding</span>&#8288;)</bdi></strong> بمجرد هدوء القيء. مع <strong>استمرار الرضاعة الطبيعية دون انقطاع على الإطلاق!</strong><br>
                 • <strong>الثلاثي الغذائي الممنوع أثناء النوبة الحادة:</strong><br>
-                &nbsp;&nbsp;1) <strong>منتجات الألبان خارج الرضاعة (<span class="en-term">Dairy foods</span>):</strong> لنقص إنزيم اللاكتيز المؤقت (<span class="en-term">Transient lactase deficiency</span>) الذي يسبب إسهالاً أسموزياً وانتفاخاً.<br>
+                &nbsp;&nbsp;1) <strong>منتجات الألبان خارج الرضاعة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Dairy foods</span>)</bdi>:</strong> لنقص إنزيم اللاكتيز المؤقت <bdi dir="ltr" class="paren-unit">(<span class="en-term">Transient lactase deficiency</span>)</bdi> الذي يسبب إسهالاً أسموزياً وانتفاخاً.<br>
                 &nbsp;&nbsp;2) <strong>الأطعمة الدهنية والمسبكة والمقليات:</strong> تبطئ تفريغ المعدة وتزيد القيء.<br>
-                &nbsp;&nbsp;3) <strong>العصائر المعلبة والمشروبات الغازية (<span class="en-term">High-osmolality simple sugars</span>):</strong> تسحب الماء لداخل الأمعاء بالخاصية الأسموزية فتحول الإسهال البسيط إلى إسهال مائي غزير!</p>
+                &nbsp;&nbsp;3) <strong>العصائر المعلبة والمشروبات الغازية <bdi dir="ltr" class="paren-unit">(<span class="en-term">High-osmolality simple sugars</span>)</bdi>:</strong> تسحب الماء لداخل الأمعاء بالخاصية الأسموزية فتحول الإسهال البسيط إلى إسهال مائي غزير!</p>
               </div>
               <div class="calc-card" style="border-top:4px solid var(--danger);">
                 <div class="calc-title" style="color:var(--danger);">⚖️ 2. الكوارث العصبية لأخطاء حل كيس الجفاف (Iatrogenic Sodium Disasters)</div>
                 <p style="font-size:0.85rem;">صُمم كيس الـ <span class="en-term">Low-Osmolality ORS</span> (<span class="trade-pill">Hydrosafe / Rehydran</span>) ليُحل بدقة في <strong>200 مل ماء سبق غليه وتبريده</strong> لتشغيل مضخة <span class="en-term">Sodium-Glucose Cotransporter (SGLT-1)</span>:<br>
-                • <strong>الكارثة الأولى — الحل في ماء أقل من 200 مل (<span class="en-term">Concentrated / Hypertonic ORS</span>):</strong> يؤدي إلى ارتفاع صوديوم الدم الحاد (<strong><span class="en-term">Iatrogenic Hypernatremia</span></strong>) وانكماش خلايا المخ مما يفجر <strong>تشنجات عصبية حادة وغيبوبة (<span class="en-term">Hypernatremic Seizures &amp; Coma</span>)</strong>!<br>
-                • <strong>الكارثة الثانية — الحل في ماء أكثر بكثير من 200 مل (<span class="en-term">Over-diluted / Hypotonic ORS</span>):</strong> يؤدي إلى تسمم مائي وهبوط الصوديوم (<strong><span class="en-term">Hyponatremia</span></strong>) وتورم خلايا المخ (<strong><span class="en-term">Cerebral Edema</span></strong>)!<br>
+                • <strong>الكارثة الأولى — الحل في ماء أقل من 200 مل <bdi dir="ltr" class="paren-unit">(<span class="en-term">Concentrated / Hypertonic ORS</span>)</bdi>:</strong> يؤدي إلى ارتفاع صوديوم الدم الحاد (<strong><span class="en-term">Iatrogenic Hypernatremia</span></strong>) وانكماش خلايا المخ مما يفجر <strong>تشنجات عصبية حادة وغيبوبة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hypernatremic Seizures &amp; Coma</span>)</bdi></strong>!<br>
+                • <strong>الكارثة الثانية — الحل في ماء أكثر بكثير من 200 مل <bdi dir="ltr" class="paren-unit">(<span class="en-term">Over-diluted / Hypotonic ORS</span>)</bdi>:</strong> يؤدي إلى تسمم مائي وهبوط الصوديوم (<strong><span class="en-term">Hyponatremia</span></strong>) وتورم خلايا المخ (<strong><span class="en-term">Cerebral Edema</span></strong>)!<br>
                 • ⛔ يُحظر حل الكيس في لبن أو عصير أو إضافة سكر إليه.</p>
               </div>
             </div>
@@ -2562,7 +2582,7 @@
           <div class="accordion-body">
             <div class="callout callout-danger">
               <div class="callout-title">🏃 القاعدة الذهبية للطوارئ: «المريض الذي يغادر الاستقبال يجب أن يعرف بدقة متى يعود إليه راكضاً!»</div>
-              <p>إياك وفخ «الأمان الكاذب» (<span class="en-term">False Reassurance</span>) بأن تقول للأم: «الطفل أخذ المحلول وبقى زي الفل خلاص». النزلة المعوية عملية ديناميكية (<span class="en-term">Dynamic process</span>) ويجب تدريب الأهل على العلامات الخمس التي توجب العودة الفورية للطوارئ دون انتظار موعد المتابعة (المحدد خلال 24–48 ساعة):</p>
+              <p>إياك وفخ «الأمان الكاذب» <bdi dir="ltr" class="paren-unit">(<span class="en-term">False Reassurance</span>)</bdi> بأن تقول للأم: «الطفل أخذ المحلول وبقى زي الفل خلاص». النزلة المعوية عملية ديناميكية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Dynamic process</span>)</bdi> ويجب تدريب الأهل على العلامات الخمس التي توجب العودة الفورية للطوارئ دون انتظار موعد المتابعة (المحدد خلال 24–48 ساعة):</p>
             </div>
 
             <div class="table-responsive">
@@ -2577,34 +2597,34 @@
                 </thead>
                 <tbody>
                   <tr>
-                    <td><strong>1. تدهور الوعي والخمول</strong><br><span class="en-term">Lethargy / Altered Mental Status</span></td>
-                    <td>«الطفل بقى مهمد ومش قادر يفتح عينه أو صعب تصحيه أو بيتشنج أو تايه».</td>
-                    <td>نقص تروية المخ (<span class="en-term">Cerebral hypoperfusion</span>)، نقص سكر الدم، أو اضطراب الصوديوم.</td>
-                    <td>إنعاش وريدي فوري، قياس السكر والغازات والصوديوم، وحجز بالمستشفى.</td>
+                    <td data-label="علامة الخطر المنزلية (Home Danger Sign)"><strong>1. تدهور الوعي والخمول</strong><br><span class="en-term">Lethargy / Altered Mental Status</span></td>
+                    <td data-label="كيف تصفها للأم أو المريض بلغة واضحة؟">«الطفل بقى مهمد ومش قادر يفتح عينه أو صعب تصحيه أو بيتشنج أو تايه».</td>
+                    <td data-label="المدلول الفسيولوجي الكامن">نقص تروية المخ <bdi dir="ltr" class="paren-unit">(<span class="en-term">Cerebral hypoperfusion</span>)</bdi>، نقص سكر الدم، أو اضطراب الصوديوم.</td>
+                    <td data-label="الإجراء الطبي عند العودة">إنعاش وريدي فوري، قياس السكر والغازات والصوديوم، وحجز بالمستشفى.</td>
                   </tr>
                   <tr>
-                    <td><strong>2. انقطاع أو قلة البول</strong><br><span class="en-term">Oliguria / Anuria</span></td>
-                    <td>«الحفاضة ناشفة لأكثر من 4–6 ساعات في الرضيع، أو مدخلش الحمام لأكثر من 6–8 ساعات في الكبير».</td>
-                    <td>دخول الكلى في قصور كلوي حاد جاف (<span class="en-term">Prerenal Azotemia / AKI</span>).</td>
-                    <td>تعويض وريدي وسحب وظائف كلى (<span class="en-term">BUN, Creatinine, Electrolytes</span>).</td>
+                    <td data-label="علامة الخطر المنزلية (Home Danger Sign)"><strong>2. انقطاع أو قلة البول</strong><br><span class="en-term">Oliguria / Anuria</span></td>
+                    <td data-label="كيف تصفها للأم أو المريض بلغة واضحة؟">«الحفاضة ناشفة لأكثر من 4–6 ساعات في الرضيع، أو مدخلش الحمام لأكثر من 6–8 ساعات في الكبير».</td>
+                    <td data-label="المدلول الفسيولوجي الكامن">دخول الكلى في قصور كلوي حاد جاف <bdi dir="ltr" class="paren-unit">(<span class="en-term">Prerenal Azotemia / AKI</span>)</bdi>.</td>
+                    <td data-label="الإجراء الطبي عند العودة">تعويض وريدي وسحب وظائف كلى <bdi dir="ltr" class="paren-unit">(<span class="en-term">BUN, Creatinine, Electrolytes</span>)</bdi>.</td>
                   </tr>
                   <tr>
-                    <td><strong>3. علامات التجفاف المتقدم</strong><br><span class="en-term">Sunken Eyes &amp; Dry Mucosa</span></td>
-                    <td>«عينيه دخلت لجوه خالص، بيعيط من غير دموع، ولسانه وإبطه ناشفين كالحطب».</td>
-                    <td>فقدان سوائل يتجاوز 6–10% من وزن الجسم.</td>
-                    <td>تعويض وريدي/فموي مكثف تحت الملاحظة.</td>
+                    <td data-label="علامة الخطر المنزلية (Home Danger Sign)"><strong>3. علامات التجفاف المتقدم</strong><br><span class="en-term">Sunken Eyes &amp; Dry Mucosa</span></td>
+                    <td data-label="كيف تصفها للأم أو المريض بلغة واضحة؟">«عينيه دخلت لجوه خالص، بيعيط من غير دموع، ولسانه وإبطه ناشفين كالحطب».</td>
+                    <td data-label="المدلول الفسيولوجي الكامن">فقدان سوائل يتجاوز 6–10% من وزن الجسم.</td>
+                    <td data-label="الإجراء الطبي عند العودة">تعويض وريدي/فموي مكثف تحت الملاحظة.</td>
                   </tr>
                   <tr>
-                    <td><strong>4. فشل الاحتفاظ بالسوائل</strong><br><span class="en-term">Intractable / Projectile Vomiting</span></td>
-                    <td>«كل ما يشرب نقطة محلول يرجعها نافورة ومش مستحمل أي حاجة في معدته».</td>
-                    <td>فشل المعالجة الفموية (<span class="en-term">Failed ORT</span>) أو اشتباه انسداد معوي.</td>
-                    <td>حجز بالقسم الداخلي للمحاليل الوريدية ومضادات القيء الوريدية والفحص الجراحي.</td>
+                    <td data-label="علامة الخطر المنزلية (Home Danger Sign)"><strong>4. فشل الاحتفاظ بالسوائل</strong><br><span class="en-term">Intractable / Projectile Vomiting</span></td>
+                    <td data-label="كيف تصفها للأم أو المريض بلغة واضحة؟">«كل ما يشرب نقطة محلول يرجعها نافورة ومش مستحمل أي حاجة في معدته».</td>
+                    <td data-label="المدلول الفسيولوجي الكامن">فشل المعالجة الفموية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Failed ORT</span>)</bdi> أو اشتباه انسداد معوي.</td>
+                    <td data-label="الإجراء الطبي عند العودة">حجز بالقسم الداخلي للمحاليل الوريدية ومضادات القيء الوريدية والفحص الجراحي.</td>
                   </tr>
                   <tr>
-                    <td><strong>5. المؤشرات التسممية والدم</strong><br><span class="en-term">High Fever &gt;39°C or Bloody Stool</span></td>
-                    <td>«سخونية عالية مش بتنزل أو البراز بقى فيه دم صريح أو مخاط مدمم».</td>
-                    <td>تحول الحالة إلى عدوى بكتيرية غازية (<span class="en-term">Invasive Dysentery / Sepsis</span>).</td>
-                    <td>تحليل ومزرعة براز، صورة دم، وبدء مضاد حيوي موجه.</td>
+                    <td data-label="علامة الخطر المنزلية (Home Danger Sign)"><strong>5. المؤشرات التسممية والدم</strong><br><span class="en-term">High Fever &gt;39°C or Bloody Stool</span></td>
+                    <td data-label="كيف تصفها للأم أو المريض بلغة واضحة؟">«سخونية عالية مش بتنزل أو البراز بقى فيه دم صريح أو مخاط مدمم».</td>
+                    <td data-label="المدلول الفسيولوجي الكامن">تحول الحالة إلى عدوى بكتيرية غازية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Invasive Dysentery / Sepsis</span>)</bdi>.</td>
+                    <td data-label="الإجراء الطبي عند العودة">تحليل ومزرعة براز، صورة دم، وبدء مضاد حيوي موجه.</td>
                   </tr>
                 </tbody>
               </table>
@@ -2639,28 +2659,28 @@
                 </thead>
                 <tbody>
                   <tr>
-                    <td><strong>1. إسهال مدمم مع حرارة عالية (Dysentery)</strong></td>
-                    <td>إعطاء كبسولات <span class="trade-pill">Imodium / Motilong</span> لوقف الإسهال سريعاً مع مسكن قوي.</td>
-                    <td><strong>حظر <span class="generic-pill">Loperamide</span> قطعياً!</strong> البدء فوراً بالمحاليل، طلب <span class="en-term">Stool Analysis</span>، وبدء <span class="trade-pill">Ciprofloxacin 500mg BID</span> (في البالغين).</td>
-                    <td>شلل الأمعاء يحبس البكتيريا والسموم (<span class="en-term">Endotoxins</span>) ويفجر <span class="en-term">Toxic Megacolon &amp; Septic Shock</span>.</td>
+                    <td data-label="الموقف السريري بالاستقبال"><strong>1. إسهال مدمم مع حرارة عالية (Dysentery)</strong></td>
+                    <td data-label="التصرف الشائع الخاطئ (Intern Mistake)">إعطاء كبسولات <span class="trade-pill">Imodium / Motilong</span> لوقف الإسهال سريعاً مع مسكن قوي.</td>
+                    <td data-label="التصرف السريري الصحيح (Supervisor&#x27;s Action)"><strong>حظر <span class="generic-pill">Loperamide</span> قطعياً!</strong> البدء فوراً بالمحاليل، طلب <span class="en-term">Stool Analysis</span>، وبدء <span class="trade-pill">Ciprofloxacin 500mg BID</span> (في البالغين).</td>
+                    <td data-label="المنطق الفسيولوجي والدليل (Clinical Rationale)">شلل الأمعاء يحبس البكتيريا والسموم <bdi dir="ltr" class="paren-unit">(<span class="en-term">Endotoxins</span>)</bdi> ويفجر <span class="en-term">Toxic Megacolon &amp; Septic Shock</span>.</td>
                   </tr>
                   <tr>
-                    <td><strong>2. مغص مع إسهال مائي بسيط بدون حرارة</strong></td>
-                    <td>كتابة <span class="trade-pill">Flagyl 500mg TID</span> عشوائياً كروتين لكل حالة إسهال!</td>
-                    <td>إعطاء <span class="trade-pill">ORS</span> + مطهر موضعي <span class="trade-pill">Antinal 200mg</span> + <span class="trade-pill">Visceralgine</span> عند اللزوم بدون فلاجيل.</td>
-                    <td>أكثر من 80% من النزلات فيروسية؛ الـ <span class="generic-pill">Metronidazole</span> يدمر الفلورا النافعة ويطيل الإسهال ويسبب غثياناً وطعماً معدنياً.</td>
+                    <td data-label="الموقف السريري بالاستقبال"><strong>2. مغص مع إسهال مائي بسيط بدون حرارة</strong></td>
+                    <td data-label="التصرف الشائع الخاطئ (Intern Mistake)">كتابة <span class="trade-pill">Flagyl 500mg TID</span> عشوائياً كروتين لكل حالة إسهال!</td>
+                    <td data-label="التصرف السريري الصحيح (Supervisor&#x27;s Action)">إعطاء <span class="trade-pill">ORS</span> + مطهر موضعي <span class="trade-pill">Antinal 200mg</span> + <span class="trade-pill">Visceralgine</span> عند اللزوم بدون فلاجيل.</td>
+                    <td data-label="المنطق الفسيولوجي والدليل (Clinical Rationale)">أكثر من 80% من النزلات فيروسية؛ الـ <span class="generic-pill">Metronidazole</span> يدمر الفلورا النافعة ويطيل الإسهال ويسبب غثياناً وطعماً معدنياً.</td>
                   </tr>
                   <tr>
-                    <td><strong>3. طفل يعاني من قيء وإسهال حاد</strong></td>
-                    <td>حقن الطفل بأمبول <span class="trade-pill">Primperan</span> عضل أو خلط <span class="trade-pill">Ceftriaxone</span> في رينجر.</td>
-                    <td>إعطاء <span class="trade-pill">Danset Amp</span> بجرعة <span class="math-pill">(الوزن ÷ 10) سم</span> وريدي، وحل السيفترياكسون في محلول ملح فقط.</td>
-                    <td>البرامبران يسبب <span class="en-term">Extrapyramidal Dystonia</span> مرعبة، والرينجر يرسب السيفترياكسون في الرئة والكلية.</td>
+                    <td data-label="الموقف السريري بالاستقبال"><strong>3. طفل يعاني من قيء وإسهال حاد</strong></td>
+                    <td data-label="التصرف الشائع الخاطئ (Intern Mistake)">حقن الطفل بأمبول <span class="trade-pill">Primperan</span> عضل أو خلط <span class="trade-pill">Ceftriaxone</span> في رينجر.</td>
+                    <td data-label="التصرف السريري الصحيح (Supervisor&#x27;s Action)">إعطاء <span class="trade-pill">Danset Amp</span> بجرعة <span class="math-pill">(الوزن ÷ 10) سم</span> وريدي، وحل السيفترياكسون في محلول ملح فقط.</td>
+                    <td data-label="المنطق الفسيولوجي والدليل (Clinical Rationale)">البرامبران يسبب <span class="en-term">Extrapyramidal Dystonia</span> مرعبة، والرينجر يرسب السيفترياكسون في الرئة والكلية.</td>
                   </tr>
                   <tr>
-                    <td><strong>4. ألم بطن حاد في اليمين مع قيء</strong></td>
-                    <td>حقن أمبول <span class="trade-pill">Voltaren / Declophen</span> عضل وتمشية المريض.</td>
-                    <td>منع المسكنات القوية وفحص البطن جراحياً وعمل سونار لاستبعاد <span class="en-term">Acute Appendicitis</span>.</td>
-                    <td>المسكنات تخفي الـ <span class="en-term">Peritoneal signs</span> وتؤدي لانفجار الزائدة الدودية وتسمم البريتون.</td>
+                    <td data-label="الموقف السريري بالاستقبال"><strong>4. ألم بطن حاد في اليمين مع قيء</strong></td>
+                    <td data-label="التصرف الشائع الخاطئ (Intern Mistake)">حقن أمبول <span class="trade-pill">Voltaren / Declophen</span> عضل وتمشية المريض.</td>
+                    <td data-label="التصرف السريري الصحيح (Supervisor&#x27;s Action)">منع المسكنات القوية وفحص البطن جراحياً وعمل سونار لاستبعاد <span class="en-term">Acute Appendicitis</span>.</td>
+                    <td data-label="المنطق الفسيولوجي والدليل (Clinical Rationale)">المسكنات تخفي الـ <span class="en-term">Peritoneal signs</span> وتؤدي لانفجار الزائدة الدودية وتسمم البريتون.</td>
                   </tr>
                 </tbody>
               </table>
@@ -2685,7 +2705,7 @@
           <div class="accordion-body">
             <div class="callout callout-warning">
               <div class="callout-title">💧 القاعدة الذهبية للمشرف: «لا خروج لمريض نزلة معوية حادة دون إثبات حدوث تبول طبيعي بالاستقبال!»</div>
-              <p>تخريج طفل أو مسن لمجرد أن القيء توقف بعد المحلول دون التأكد من أنه <strong>تبول فعلياً في الاستقبال (<span class="en-term">Documented Urine Output</span>)</strong> يعني أنك تخرج مريضاً يعاني من <span class="en-term">Oliguric AKI</span> سيعود خلال 24 ساعة بفشل كلوي كامل وتشنجات!</p>
+              <p>تخريج طفل أو مسن لمجرد أن القيء توقف بعد المحلول دون التأكد من أنه <strong>تبول فعلياً في الاستقبال <bdi dir="ltr" class="paren-unit">(<span class="en-term">Documented Urine Output</span>)</bdi></strong> يعني أنك تخرج مريضاً يعاني من <span class="en-term">Oliguric AKI</span> سيعود خلال 24 ساعة بفشل كلوي كامل وتشنجات!</p>
             </div>
 
             <div class="table-responsive">
@@ -2699,19 +2719,19 @@
                 </thead>
                 <tbody>
                   <tr>
-                    <td><strong>🟢 1. تخريج آمن للمنزل</strong><br><span class="en-term">Safe Home Discharge</span><br><em>(يجب توفر الشروط الـ 5 مجتمعة)</em></td>
-                    <td>1) ثبات الضغط والنبض دون <span class="en-term">Orthostatic drop</span>،<br>2) <strong>نجاح اختبار الشرب الفموي (<span class="en-term">Successful 1–2h Oral Challenge</span>) بالاستقبال دون قيء</strong>،<br>3) حالة تروية كاملة (<span class="en-term">Euvolemic, CRT &lt; 2s, Moist mucosa</span>)،<br>4) <strong>تبول موثق بالاستقبال (<span class="en-term">Documented Urine Output</span>)</strong> و <span class="en-term">Lactate &lt; 2 mmol/L</span>،<br>5) وعي الأهل وتوفر وسيلة مواصلات قريبة.</td>
-                    <td>كتابة روشتة المنزل الموزونة، شرح تحضير الـ <span class="trade-pill">ORS</span> بالسرنجة، وتدوين علامات الخطر الـ 5 والمتابعة خلال 24–48 ساعة.</td>
+                    <td data-label="مسار القرار السريري (Disposition)"><strong>🟢 1. تخريج آمن للمنزل</strong><br><span class="en-term">Safe Home Discharge</span><br><em>(يجب توفر الشروط الـ 5 مجتمعة)</em></td>
+                    <td data-label="المعايير الإكلينيكية والمخبرية الحاكمة (Cut-off Criteria)">1) ثبات الضغط والنبض دون <span class="en-term">Orthostatic drop</span>،<br>2) <strong>نجاح اختبار الشرب الفموي <bdi dir="ltr">(&#8288;<span class="en-term">Successful 1–2h Oral Challenge</span>&#8288;)</bdi> بالاستقبال دون قيء</strong>،<br>3) حالة تروية كاملة <bdi dir="ltr">(&#8288;<span class="en-term">Euvolemic, CRT &lt; 2s, Moist mucosa</span>&#8288;)</bdi>،<br>4) <strong>تبول موثق بالاستقبال <bdi dir="ltr" class="paren-unit">(<span class="en-term">Documented Urine Output</span>)</bdi></strong> و <span class="en-term">Lactate &lt; 2 mmol/L</span>،<br>5) وعي الأهل وتوفر وسيلة مواصلات قريبة.</td>
+                    <td data-label="الإجراء الطبي الإلزامي">كتابة روشتة المنزل الموزونة، شرح تحضير الـ <span class="trade-pill">ORS</span> بالسرنجة، وتدوين علامات الخطر الـ 5 والمتابعة خلال 24–48 ساعة.</td>
                   </tr>
                   <tr>
-                    <td><strong>🟡 2. حجز إلزامي بالقسم الداخلي</strong><br><span class="en-term">Mandatory Ward Admission</span><br><em>(عامل واحد يكفي للحجز)</em></td>
-                    <td>• فشل المعالجة الفموية واستمرار القيء رغم حقن <span class="trade-pill">Danset</span>.<br>• جفاف متوسط إلى شديد مستمر بسبب الفقد العنيف.<br>• بداية قصور كلوي قبل-كلوي (<span class="en-term">Prerenal AKI / Oliguria</span>) أو اضطراب صوديوم/بوتاسيوم.<br>• اشتباه بطن جراحية (<span class="en-term">Appendicitis / Obstruction</span>).<br>• فئات عالية الخطورة: الرضع <strong>&lt; 3–6 شهور</strong>، المسنون الواهنون. أو الإهمال الاجتماعي.</td>
-                    <td>حجز بالقسم الداخلي، تعويض وريدي محسوب مع مراقبة خريطة السوائل (<span class="en-term">Fluid Balance Chart</span>)، وضبط الجرعات حسب الـ <span class="en-term">GFR</span>.</td>
+                    <td data-label="مسار القرار السريري (Disposition)"><strong>🟡 2. حجز إلزامي بالقسم الداخلي</strong><br><span class="en-term">Mandatory Ward Admission</span><br><em>(عامل واحد يكفي للحجز)</em></td>
+                    <td data-label="المعايير الإكلينيكية والمخبرية الحاكمة (Cut-off Criteria)">• فشل المعالجة الفموية واستمرار القيء رغم حقن <span class="trade-pill">Danset</span>.<br>• جفاف متوسط إلى شديد مستمر بسبب الفقد العنيف.<br>• بداية قصور كلوي قبل-كلوي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Prerenal AKI / Oliguria</span>)</bdi> أو اضطراب صوديوم/بوتاسيوم.<br>• اشتباه بطن جراحية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Appendicitis / Obstruction</span>)</bdi>.<br>• فئات عالية الخطورة: الرضع <strong>&lt; 3–6 شهور</strong>، المسنون الواهنون. أو الإهمال الاجتماعي.</td>
+                    <td data-label="الإجراء الطبي الإلزامي">حجز بالقسم الداخلي، تعويض وريدي محسوب مع مراقبة خريطة السوائل <bdi dir="ltr" class="paren-unit">(<span class="en-term">Fluid Balance Chart</span>)</bdi>، وضبط الجرعات حسب الـ <span class="en-term">GFR</span>.</td>
                   </tr>
                   <tr>
-                    <td><strong>🔴 3. تصعيد فوري للرعاية المركزة</strong><br><span class="en-term">Immediate ICU Escalation</span></td>
-                    <td>1) <strong><span class="en-term">Refractory Shock</span>:</strong> ضغط <span class="en-term">SBP &lt; 90 mmHg</span> مستمر رغم إعطاء بولس المحاليل (<span class="en-term">20–30 mL/kg</span>).<br>2) <strong><span class="en-term">Profound Metabolic Acidosis</span>:</strong> <span class="math-pill">pH &lt; 7.1–7.2</span>، <span class="math-pill">HCO3 &lt; 10 mEq/L</span>. و <span class="math-pill">Lactate &gt; 4 mmol/L</span>.<br>3) <strong><span class="en-term">Grade 3–4 Encephalopathy / Coma</span>:</strong> غياب الوعي وفقدان منعكسات حماية مجرى الهواء.<br>4) <strong><span class="en-term">Sepsis-induced ARDS</span>:</strong> هبوط <span class="en-term">SpO2 &lt; 90%</span> رغم الأكسجين.</td>
-                    <td>نقل فوري للـ <span class="en-term">ICU</span>، تركيب خط مركزي وبدء <span class="generic-pill">Norepinephrine infusion</span>، تأمين مجرى الهواء بـ <span class="en-term">RSI</span> عند الغيبوبة، وتغطية مضادات وريدية واسعة.</td>
+                    <td data-label="مسار القرار السريري (Disposition)"><strong>🔴 3. تصعيد فوري للرعاية المركزة</strong><br><span class="en-term">Immediate ICU Escalation</span></td>
+                    <td data-label="المعايير الإكلينيكية والمخبرية الحاكمة (Cut-off Criteria)">1) <strong><span class="en-term">Refractory Shock</span>:</strong> ضغط <span class="en-term">SBP &lt; 90 mmHg</span> مستمر رغم إعطاء بولس المحاليل <bdi dir="ltr" class="paren-unit">(<span class="en-term">20–30 mL/kg</span>)</bdi>.<br>2) <strong><span class="en-term">Profound Metabolic Acidosis</span>:</strong> <span class="math-pill">pH &lt; 7.1–7.2</span>، <span class="math-pill">HCO3 &lt; 10 mEq/L</span>. و <span class="math-pill">Lactate &gt; 4 mmol/L</span>.<br>3) <strong><span class="en-term">Grade 3–4 Encephalopathy / Coma</span>:</strong> غياب الوعي وفقدان منعكسات حماية مجرى الهواء.<br>4) <strong><span class="en-term">Sepsis-induced ARDS</span>:</strong> هبوط <span class="en-term">SpO2 &lt; 90%</span> رغم الأكسجين.</td>
+                    <td data-label="الإجراء الطبي الإلزامي">نقل فوري للـ <span class="en-term">ICU</span>، تركيب خط مركزي وبدء <span class="generic-pill">Norepinephrine infusion</span>، تأمين مجرى الهواء بـ <span class="en-term">RSI</span> عند الغيبوبة، وتغطية مضادات وريدية واسعة.</td>
                   </tr>
                 </tbody>
               </table>
@@ -2737,11 +2757,11 @@
             <div class="callout">
               <div class="callout-title">⚖️ الأركان الخمسة الإلزامية في تذكرة الطوارئ قبل توقيع خروج مريض النزلة المعوية</div>
               <p>تذكر القاعدة القانونية: <strong>«ما لم يُدون في التذكرة، لم يُفعل!»</strong> كتابة عبارة «العلامات الحيوية مستقرة» دون أرقام خطأ قانوني جسيم:<br>
-              1) <strong>الأرقام الفعلية للعلامات الحيوية لحظة المغادرة (<span class="en-term">Vitals upon Discharge</span>):</strong> الضغط، النبض، الحرارة، التنفس، والأكسجين.<br>
-              2) <strong>الحالة المائية السريرية الموضوعية (<span class="en-term">Objective Euvolemic State</span>):</strong> لسان وإبط وأغشية مخاطية رطبة، مرونة جلد طبيعية. و <span class="en-term">CRT &lt; 2 sec</span>.<br>
-              3) <strong>توثيق نجاح اختبار التحدي الفموي (<span class="en-term">Documented 2-Hour Oral Challenge</span>):</strong> شرب المحلول والاحتفاظ به لمدة ساعتين دون قيء.<br>
-              4) <strong>توثيق حدوث التبول الفعلي بالاستقبال (<span class="en-term">Documented Adequate Urine Output</span>):</strong> درعك القانوني الأول ضد دعاوى الـ <span class="en-term">Prerenal AKI</span>.<br>
-              5) <strong>بند علامات الخطر. الاسم الثلاثي والدرجة الوظيفية، وإغلاق الـ <span class="en-term">Z-Line</span>:</strong> مع توثيق <strong>الأهلية العقلية الكاملة (<span class="en-term">Full Mental Capacity</span>)</strong> إذا أصر المريض على الخروج ضد النصح الطبي (<span class="en-term">DAMA</span>).</p>
+              1) <strong>الأرقام الفعلية للعلامات الحيوية لحظة المغادرة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Vitals upon Discharge</span>)</bdi>:</strong> الضغط، النبض، الحرارة، التنفس، والأكسجين.<br>
+              2) <strong>الحالة المائية السريرية الموضوعية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Objective Euvolemic State</span>)</bdi>:</strong> لسان وإبط وأغشية مخاطية رطبة، مرونة جلد طبيعية. و <span class="en-term">CRT &lt; 2 sec</span>.<br>
+              3) <strong>توثيق نجاح اختبار التحدي الفموي <bdi dir="ltr">(&#8288;<span class="en-term">Documented 2-Hour Oral Challenge</span>&#8288;)</bdi>:</strong> شرب المحلول والاحتفاظ به لمدة ساعتين دون قيء.<br>
+              4) <strong>توثيق حدوث التبول الفعلي بالاستقبال <bdi dir="ltr">(&#8288;<span class="en-term">Documented Adequate Urine Output</span>&#8288;)</bdi>:</strong> درعك القانوني الأول ضد دعاوى الـ <span class="en-term">Prerenal AKI</span>.<br>
+              5) <strong>بند علامات الخطر. الاسم الثلاثي والدرجة الوظيفية، وإغلاق الـ <span class="en-term">Z-Line</span>:</strong> مع توثيق <strong>الأهلية العقلية الكاملة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Full Mental Capacity</span>)</bdi></strong> إذا أصر المريض على الخروج ضد النصح الطبي <bdi dir="ltr" class="paren-unit">(<span class="en-term">DAMA</span>)</bdi>.</p>
             </div>
           </div>
         </article>
@@ -3083,13 +3103,13 @@
       <div class="section-hero">
         <div>
           <h2>🧭 الخوارزميات الإكلينيكية المتدرجة، لوحات المقارنة، والأطلس البصري (Stepwise Algorithms, Comparisons &amp; SVG Atlas)</h2>
-          <p>خوارزميات اتخاذ القرار خطوة بخطوة (<span class="en-term">ASSESS / INVESTIGATE / START / KEEP / ADD-ON / SWITCH / STOP / AVOID / MONITOR / REFER</span>) باللغة الإنجليزية الطبية الدقيقة مع الشرح العربي، متبوعة بلوحات المقارنة وأطلس الـ <span class="en-term">SVG</span> التفاعلي.</p>
+          <p>خوارزميات اتخاذ القرار خطوة بخطوة <bdi dir="ltr">(&#8288;<span class="en-term">ASSESS / INVESTIGATE / START / KEEP / ADD-ON / SWITCH / STOP / AVOID / MONITOR / REFER</span>&#8288;)</bdi> باللغة الإنجليزية الطبية الدقيقة مع الشرح العربي، متبوعة بلوحات المقارنة وأطلس الـ <span class="en-term">SVG</span> التفاعلي.</p>
         </div>
       </div>
 
       <!-- ALGORITHM 1: PEDIATRIC DEHYDRATION & ORT/IV ESCALATION -->
       <div class="calc-card" style="margin-bottom:1.3rem;">
-        <div class="calc-title">🧭 1. Stepwise Management Algorithm for Pediatric Acute Gastroenteritis &amp; Dehydration (<span class="en-term">Nelson &amp; WHO Protocol</span>)</div>
+        <div class="calc-title">🧭 1. Stepwise Management Algorithm for Pediatric Acute Gastroenteritis &amp; Dehydration <bdi dir="ltr" class="paren-unit">(<span class="en-term">Nelson &amp; WHO Protocol</span>)</bdi></div>
         <div class="en-pane">
           <div class="step-line-card">
             <h4>STEP 1 — Mild-to-Moderate Dehydration (3–9% Wt Loss, Alert/Irritable, Able to Drink)</h4>
@@ -3130,7 +3150,7 @@
               <strong>🧭 Status of Regimen &amp; Action Plan:</strong><br>
               • <span class="act-start">EMERGENCY RESUSCITATION</span> Secure <strong>2 IV cannulae</strong> immediately; infuse <span class="generic-pill">Ringer's Lactate</span> fast bolus <strong>20 mL/kg over 10–20 minutes</strong> (repeat up to max <strong>60 mL/kg</strong> with reassessment of HR, CRT, mental status, and lung bases).<br>
               • <span class="act-investigate">INVESTIGATE</span> Immediate bedside glucose, <span class="en-term">VBG, Na+, K+, BUN/Creatinine, &amp; CBC</span> (screen for <span class="en-term">HUS Triad</span> if post-bloody diarrhea).<br>
-              • <span class="act-refer">REFER / ADMIT PICU</span> Admit immediately; escalate to PICU if refractory shock or profound acidosis (<span class="en-term">pH &lt; 7.1–7.2</span>).
+              • <span class="act-refer">REFER / ADMIT PICU</span> Admit immediately; escalate to PICU if refractory shock or profound acidosis <bdi dir="ltr" class="paren-unit">(<span class="en-term">pH &lt; 7.1–7.2</span>)</bdi>.
             </div>
             <div class="ar-counsel-strip">
               <strong>🗣️ التوجيه السريري:</strong> في الصدمة الجفافية للأطفال لا ننتظر الفموي ولا نبدأ بالبانسول؛ نبدأ فوراً ببولس رينجر سريع (20 مل/كجم خلال 10–20 دقيقة) ونقيّم الوعي والنبض والبول.
@@ -3152,7 +3172,7 @@
             </div>
             <div class="step-status-banner">
               <strong>🧭 Status of Regimen &amp; Action Plan:</strong><br>
-              • <span class="act-assess">ASSESS</span> Calculate <strong>Shock Index = HR ÷ SBP</strong> (&gt;0.9 = Shock) and <span class="en-term">Orthostatic BP</span> (drop &gt;20 mmHg = 15–20% plasma loss). Perform <strong>12-Lead ECG</strong> if age &gt;40 or epigastric pain (<span class="en-term">Inferior MI</span>); check <strong>RBS/Ketones</strong> (<span class="en-term">DKA</span>); check <strong>RLQ</strong> (<span class="en-term">Appendicitis</span>) and <strong>Bilious Vomiting</strong> (<span class="en-term">Obstruction</span>).<br>
+              • <span class="act-assess">ASSESS</span> Calculate <strong>Shock Index = HR ÷ SBP</strong> (&gt;0.9 = Shock) and <span class="en-term">Orthostatic BP</span> (drop &gt;20 mmHg = 15–20% plasma loss). Perform <strong>12-Lead ECG</strong> if age &gt;40 or epigastric pain <bdi dir="ltr" class="paren-unit">(<span class="en-term">Inferior MI</span>)</bdi>; check <strong>RBS/Ketones</strong> <bdi dir="ltr" class="paren-unit">(<span class="en-term">DKA</span>)</bdi>; check <strong>RLQ</strong> <bdi dir="ltr" class="paren-unit">(<span class="en-term">Appendicitis</span>)</bdi> and <strong>Bilious Vomiting</strong> <bdi dir="ltr" class="paren-unit">(<span class="en-term">Obstruction</span>)</bdi>.<br>
               • <span class="act-start">START (Uncomplicated Watery GE)</span> <span class="trade-pill">Hydrosafe / Rehydran ORS</span> + topical luminal antiseptic <span class="generic-pill">Nifuroxazide</span> (<span class="trade-pill">Antinal 200 mg q8h × 5d</span>) + PRN <span class="trade-pill">Motilium 10 mg</span> + <span class="trade-pill">Visceralgine / Buscopan</span> + <span class="trade-pill">Doliprane 1g</span>.<br>
               • <span class="act-avoid">AVOID</span> Empirical <span class="trade-pill">Flagyl</span> (destroys normal flora in &gt;80% viral GE) and <span class="trade-pill">Voltaren / NSAIDs</span> (triggers <span class="en-term">AKI</span> and masks surgical abdomen).
             </div>
@@ -3165,7 +3185,7 @@
             <h4>STEP 2 — Invasive Dysentery (High Stool WBCs/Blood/Fever) vs Confirmed Amoebiasis vs Pregnancy Protocol</h4>
             <div class="step-status-banner">
               <strong>🧭 Status of Regimen &amp; Action Plan:</strong><br>
-              • <span class="act-switch">IF BACTERIAL DYSENTERY (High Fever &gt;38.5°C, Pus/RBCs)</span> Start <span class="generic-pill">Ciprofloxacin</span> (<span class="trade-pill">Ciprofar 500 mg PO BID × 5d</span>) OR <span class="generic-pill">Ceftriaxone</span> (<span class="trade-pill">Cefaxone 1g IV OD</span> in severe cases). <span class="act-stop">STRICT BAN</span> on <span class="trade-pill">Imodium</span> (<span class="en-term">Toxic Megacolon</span>) and antibiotics in afebrile bloody diarrhea (<span class="en-term">E. coli O157:H7 HUS risk</span>).<br>
+              • <span class="act-switch">IF BACTERIAL DYSENTERY (High Fever &gt;38.5°C, Pus/RBCs)</span> Start <span class="generic-pill">Ciprofloxacin</span> (<span class="trade-pill">Ciprofar 500 mg PO BID × 5d</span>) OR <span class="generic-pill">Ceftriaxone</span> (<span class="trade-pill">Cefaxone 1g IV OD</span> in severe cases). <span class="act-stop">STRICT BAN</span> on <span class="trade-pill">Imodium</span> <bdi dir="ltr" class="paren-unit">(<span class="en-term">Toxic Megacolon</span>)</bdi> and antibiotics in afebrile bloody diarrhea <bdi dir="ltr" class="paren-unit">(<span class="en-term">E. coli O157:H7 HUS risk</span>)</bdi>.<br>
               • <span class="act-switch">IF PROVEN AMOEBIASIS (Trophozoites on Stool Microscopy)</span> Start <span class="generic-pill">Metronidazole</span> (<span class="trade-pill">Flagyl 500 mg PO TID × 7–10 days</span>).<br>
               • <span class="act-switch">IF PREGNANT / HYPEREMESIS GRAVIDARUM</span> Stabilize first in ER with <span class="generic-pill">Normal Saline / Ringer's</span> + <strong><span class="generic-pill">Thiamine (Vit B1) 100 mg IV</span> BEFORE any Dextrose</strong> + <span class="trade-pill">Danset 4 mg IV</span> + stepwise <span class="trade-pill">Vomibreak</span> on empty stomach (2 ➔ 3 ➔ 4 tabs/day); use <span class="trade-pill">Augmentin / Ceftriaxone</span> if bacterial (<span class="act-avoid">BAN Ciprofloxacin &amp; NSAIDs</span>); rule out <span class="en-term">Pre-eclampsia / HELLP</span> in 3rd trimester.
             </div>
@@ -3179,7 +3199,7 @@
             <div class="step-status-banner">
               <strong>🧭 Status of Regimen &amp; Action Plan:</strong><br>
               • <span class="act-refer">IMMEDIATE ICU TRANSFER</span> Refractory shock (<strong>SBP &lt; 90 despite 20–30 mL/kg</strong> ➔ <span class="trade-pill">Levophed / Norepinephrine</span>), profound acidosis (<strong>pH &lt; 7.1–7.2, HCO3 &lt; 10, Lactate &gt; 4 mmol/L</strong>), Grade 3–4 encephalopathy/coma (➔ <span class="en-term">RSI Airway</span>), or ARDS (<strong>SpO2 &lt; 90%</strong>).<br>
-              • <span class="act-monitor">SAFE DISCHARGE GATEKEEPER (ALL 5 MANDATORY)</span> (1) Stable vitals without orthostatic drop, (2) Successful <strong>2-hour oral fluid challenge</strong>, (3) Euvolemic <span class="en-term">M.U.C</span> (<span class="en-term">CRT &lt; 2s</span>), (4) <strong>Documented Urine Output in ER</strong>, and (5) Written 5 Home Danger Signs + 24–48h follow-up + <span class="en-term">Z-Line</span> closure.
+              • <span class="act-monitor">SAFE DISCHARGE GATEKEEPER (ALL 5 MANDATORY)</span> (1) Stable vitals without orthostatic drop, (2) Successful <strong>2-hour oral fluid challenge</strong>, (3) Euvolemic <span class="en-term">M.U.C</span> <bdi dir="ltr" class="paren-unit">(<span class="en-term">CRT &lt; 2s</span>)</bdi>, (4) <strong>Documented Urine Output in ER</strong>, and (5) Written 5 Home Danger Signs + 24–48h follow-up + <span class="en-term">Z-Line</span> closure.
             </div>
             <div class="ar-counsel-strip">
               <strong>🗣️ التوجيه السريري:</strong> لا خروج من الاستقبال دون توثيق التبول الفعلي ونجاح شرب المحلول لساعتين دون قيء؛ وإذا فشل الإنعاش المائي فالمسار هو الرعاية المركزة فوراً.
@@ -3207,36 +3227,36 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>المظهر السريري والحرارة</strong></td>
-                <td>إسهال مائي غزير، حرارة طفيفة، بدون دم</td>
-                <td>براز مدمم/مخاط، تعنيت، حرارة &gt;38.5°C و Toxic look</td>
-                <td>تعنيت وبراز مخاطي مدمم متكرر</td>
-                <td>إسهال مدمم غزير <strong>بدون حرارة عالية!</strong></td>
-                <td>ألم RLQ (زائدة)، قيء أخضر (انسداد)، Kussmaul (DKA)، ألم شرسوفي &gt;40س (MI)</td>
+                <td data-label="وجه المقارنة"><strong>المظهر السريري والحرارة</strong></td>
+                <td data-label="Watery Viral / Toxin GE">إسهال مائي غزير، حرارة طفيفة، بدون دم</td>
+                <td data-label="Invasive Bacterial Dysentery">براز مدمم/مخاط، تعنيت، حرارة &gt;38.5°C و Toxic look</td>
+                <td data-label="Amoebic Dysentery">تعنيت وبراز مخاطي مدمم متكرر</td>
+                <td data-label="E. coli O157:H7 (EHEC)">إسهال مدمم غزير <strong>بدون حرارة عالية!</strong></td>
+                <td data-label="Surgical / Medical Mimics">ألم RLQ (زائدة)، قيء أخضر (انسداد)، Kussmaul (DKA)، ألم شرسوفي &gt;40س (MI)</td>
               </tr>
               <tr>
-                <td><strong>تحليل البراز والمختبر</strong></td>
-                <td><span class="math-pill">&lt;5 WBCs/HPF</span>، صفر RBCs</td>
-                <td><span class="math-pill">High Pus/WBCs + RBCs</span></td>
-                <td><span class="en-term">E. histolytica Trophozoites</span></td>
-                <td>مراقبة <span class="en-term">CBC (Anemia + Low Plt) &amp; Cr</span></td>
-                <td><span class="en-term">12-Lead ECG, RBS/VBG, S. Lipase, US</span></td>
+                <td data-label="وجه المقارنة"><strong>تحليل البراز والمختبر</strong></td>
+                <td data-label="Watery Viral / Toxin GE"><span class="math-pill">&lt;5 WBCs/HPF</span>، صفر RBCs</td>
+                <td data-label="Invasive Bacterial Dysentery"><span class="math-pill">High Pus/WBCs + RBCs</span></td>
+                <td data-label="Amoebic Dysentery"><span class="en-term">E. histolytica Trophozoites</span></td>
+                <td data-label="E. coli O157:H7 (EHEC)">مراقبة <span class="en-term">CBC (Anemia + Low Plt) &amp; Cr</span></td>
+                <td data-label="Surgical / Medical Mimics"><span class="en-term">12-Lead ECG, RBS/VBG, S. Lipase, US</span></td>
               </tr>
               <tr>
-                <td><strong>العلاج الموجه الأول</strong></td>
-                <td><span class="trade-pill">ORS</span> + <span class="trade-pill">Antinal</span> + <span class="trade-pill">Zinc</span> (للأطفال)</td>
-                <td><span class="trade-pill">Ciprofloxacin 500 BID</span> أو <span class="trade-pill">Ceftriaxone IV</span></td>
-                <td><span class="trade-pill">Flagyl 500 TID × 7–10d</span></td>
-                <td><strong>إرواء وريدي داعم فقط!</strong></td>
-                <td>علاج جراحي / بروتوكول DKA / بروتوكول STEMI</td>
+                <td data-label="وجه المقارنة"><strong>العلاج الموجه الأول</strong></td>
+                <td data-label="Watery Viral / Toxin GE"><span class="trade-pill">ORS</span> + <span class="trade-pill">Antinal</span> + <span class="trade-pill">Zinc</span> (للأطفال)</td>
+                <td data-label="Invasive Bacterial Dysentery"><span class="trade-pill">Ciprofloxacin 500 BID</span> أو <span class="trade-pill">Ceftriaxone IV</span></td>
+                <td data-label="Amoebic Dysentery"><span class="trade-pill">Flagyl 500 TID × 7–10d</span></td>
+                <td data-label="E. coli O157:H7 (EHEC)"><strong>إرواء وريدي داعم فقط!</strong></td>
+                <td data-label="Surgical / Medical Mimics">علاج جراحي / بروتوكول DKA / بروتوكول STEMI</td>
               </tr>
               <tr>
-                <td><strong>المحظور القاتل (<span class="en-term">Fatal Trap</span>)</strong></td>
-                <td><span class="act-avoid">صرف Flagyl عشوائي</span></td>
-                <td><span class="act-stop">Imodium (Toxic Megacolon)</span></td>
-                <td>إيقاف الفلاجيل مبكراً (خراج كبدي)</td>
-                <td><span class="act-stop">المضادات الحيوية (تفجر HUS!)</span></td>
-                <td><span class="act-stop">Voltaren قبل الجراحة / Primperan بالانسداد</span></td>
+                <td data-label="وجه المقارنة"><strong>المحظور القاتل <bdi dir="ltr" class="paren-unit">(<span class="en-term">Fatal Trap</span>)</bdi></strong></td>
+                <td data-label="Watery Viral / Toxin GE"><span class="act-avoid">صرف Flagyl عشوائي</span></td>
+                <td data-label="Invasive Bacterial Dysentery"><span class="act-stop">Imodium (Toxic Megacolon)</span></td>
+                <td data-label="Amoebic Dysentery">إيقاف الفلاجيل مبكراً (خراج كبدي)</td>
+                <td data-label="E. coli O157:H7 (EHEC)"><span class="act-stop">المضادات الحيوية (تفجر HUS!)</span></td>
+                <td data-label="Surgical / Medical Mimics"><span class="act-stop">Voltaren قبل الجراحة / Primperan بالانسداد</span></td>
               </tr>
             </tbody>
           </table>
@@ -3249,24 +3269,24 @@
               <tr>
                 <th>مستوى القرار الإكلينيكي</th>
                 <th>المعايير السريرية والمخبرية الحاكمة</th>
-                <th>الإجراء الطبي الإلزامي (<span class="en-term">Action Pathway</span>)</th>
+                <th>الإجراء الطبي الإلزامي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Action Pathway</span>)</bdi></th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><span class="act-start">1. Safe Home Discharge</span><br><strong>تخريج آمن للمنزل</strong></td>
-                <td>توفر الشروط الـ 5 مجتمعة: ثبات الضغط وقوفاً، نجاح <strong>تحدي الشرب ساعتين</strong>، رطوبة <span class="en-term">M.U.C</span> و <span class="en-term">CRT &lt; 2s</span>، <strong>توثيق التبول بالاستقبال</strong>، ووعي الأهل.</td>
-                <td>روشتة المنزل الموزونة، شرح معيار 200 مل والسرنجة، تدوين علامات الخطر الـ 5، المتابعة خلال 24–48 ساعة، وإغلاق التذكرة بـ <span class="en-term">Z-Line</span>.</td>
+                <td data-label="مستوى القرار الإكلينيكي"><span class="act-start">1. Safe Home Discharge</span><br><strong>تخريج آمن للمنزل</strong></td>
+                <td data-label="المعايير السريرية والمخبرية الحاكمة">توفر الشروط الـ 5 مجتمعة: ثبات الضغط وقوفاً، نجاح <strong>تحدي الشرب ساعتين</strong>، رطوبة <span class="en-term">M.U.C</span> و <span class="en-term">CRT &lt; 2s</span>، <strong>توثيق التبول بالاستقبال</strong>، ووعي الأهل.</td>
+                <td data-label="الإجراء الطبي الإلزامي ( Action Pathway )">روشتة المنزل الموزونة، شرح معيار 200 مل والسرنجة، تدوين علامات الخطر الـ 5، المتابعة خلال 24–48 ساعة، وإغلاق التذكرة بـ <span class="en-term">Z-Line</span>.</td>
               </tr>
               <tr>
-                <td><span class="act-investigate">2. Mandatory Ward Admission</span><br><strong>حجز بالقسم الداخلي</strong></td>
-                <td>فشل الـ ORT رغم الدانسيت، جفاف متوسط/شديد، <span class="en-term">Prerenal AKI (BUN/Cr &gt; 20:1)</span> أو <span class="en-term">Oliguria</span>، اضطراب كهارل، رضيع &lt;3–6 شهور أو مسن واهن، أو اشتباه بطن جراحية.</td>
-                <td>تعويض وريدي محسوب (<span class="trade-pill">Ringer's / Pansol</span>)، خريطة سوائل وبول دقيقة، وتأجيل البوتاسيوم الوريدي حتى نزول البول.</td>
+                <td data-label="مستوى القرار الإكلينيكي"><span class="act-investigate">2. Mandatory Ward Admission</span><br><strong>حجز بالقسم الداخلي</strong></td>
+                <td data-label="المعايير السريرية والمخبرية الحاكمة">فشل الـ ORT رغم الدانسيت، جفاف متوسط/شديد، <span class="en-term">Prerenal AKI (BUN/Cr &gt; 20:1)</span> أو <span class="en-term">Oliguria</span>، اضطراب كهارل، رضيع &lt;3–6 شهور أو مسن واهن، أو اشتباه بطن جراحية.</td>
+                <td data-label="الإجراء الطبي الإلزامي ( Action Pathway )">تعويض وريدي محسوب (<span class="trade-pill">Ringer's / Pansol</span>)، خريطة سوائل وبول دقيقة، وتأجيل البوتاسيوم الوريدي حتى نزول البول.</td>
               </tr>
               <tr>
-                <td><span class="act-refer">3. Immediate ICU Escalation</span><br><strong>تصعيد فوري للرعاية المركزة</strong></td>
-                <td>صدمة مقاومة (<span class="en-term">SBP &lt; 90 despite 20–30 mL/kg</span>)، حماض عميق (<span class="en-term">pH &lt; 7.1–7.2, HCO3 &lt; 10, Lactate &gt; 4</span>)، غيبوبة (<span class="en-term">Grade 3–4</span>)، أو <span class="en-term">ARDS (SpO2 &lt; 90%)</span>.</td>
-                <td>نقل فوري للـ <span class="en-term">ICU</span>، خط مركزي + <span class="trade-pill">Levophed</span>، حماية مجرى الهواء (<span class="en-term">RSI</span>)، وقسطرة بولية.</td>
+                <td data-label="مستوى القرار الإكلينيكي"><span class="act-refer">3. Immediate ICU Escalation</span><br><strong>تصعيد فوري للرعاية المركزة</strong></td>
+                <td data-label="المعايير السريرية والمخبرية الحاكمة">صدمة مقاومة <bdi dir="ltr" class="paren-unit">(<span class="en-term">SBP &lt; 90 despite 20–30 mL/kg</span>)</bdi>، حماض عميق <bdi dir="ltr">(&#8288;<span class="en-term">pH &lt; 7.1–7.2, HCO3 &lt; 10, Lactate &gt; 4</span>&#8288;)</bdi>، غيبوبة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Grade 3–4</span>)</bdi>، أو <span class="en-term">ARDS (SpO2 &lt; 90%)</span>.</td>
+                <td data-label="الإجراء الطبي الإلزامي ( Action Pathway )">نقل فوري للـ <span class="en-term">ICU</span>، خط مركزي + <span class="trade-pill">Levophed</span>، حماية مجرى الهواء <bdi dir="ltr" class="paren-unit">(<span class="en-term">RSI</span>)</bdi>، وقسطرة بولية.</td>
               </tr>
             </tbody>
           </table>
@@ -3409,7 +3429,7 @@
       <div class="section-hero">
         <div>
           <h2>🎯 بنك الأسئلة الإكلينيكية المتقدم — Single Best Answer (SBA) &amp; MCQ Examination Platform</h2>
-          <p>28 سؤالاً إكلينيكياً باللغة الإنجليزية الطبية القياسية (<span class="en-term">Professional Medical English SBA Vignettes</span>) موزعة على 3 مستويات صعوبة (<span class="en-term">Level 1, Level 2, Level 3</span>) مع وضع التعلم الفوري (<span class="en-term">Learning Mode</span>) ووضع الامتحان (<span class="en-term">Exam Mode</span>)، ومراجعة الأخطاء وتحليلات الأداء.</p>
+          <p>28 سؤالاً إكلينيكياً باللغة الإنجليزية الطبية القياسية <bdi dir="ltr">(&#8288;<span class="en-term">Professional Medical English SBA Vignettes</span>&#8288;)</bdi> موزعة على 3 مستويات صعوبة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Level 1, Level 2, Level 3</span>)</bdi> مع وضع التعلم الفوري <bdi dir="ltr" class="paren-unit">(<span class="en-term">Learning Mode</span>)</bdi> ووضع الامتحان <bdi dir="ltr" class="paren-unit">(<span class="en-term">Exam Mode</span>)</bdi>، ومراجعة الأخطاء وتحليلات الأداء.</p>
         </div>
       </div>
 
@@ -3567,7 +3587,7 @@
       <div class="section-hero">
         <div>
           <h2>🧠 COMPREHENSIVE GP FLASHCARDS — ACTIVE RECALL &amp; CLINICAL REVISION</h2>
-          <p>48 بطاقة تفاعلية للاستدعاء النشط (<span class="en-term">Active Recall</span>) مبنية حصرياً من محتوى ملف النزلات المعوية والجفاف (<span class="en-term">Strictly Source-Bound</span>) مع نظام المراجعة المتباعدة (<span class="en-term">New / Known / Needs Review</span>).</p>
+          <p>48 بطاقة تفاعلية للاستدعاء النشط <bdi dir="ltr" class="paren-unit">(<span class="en-term">Active Recall</span>)</bdi> مبنية حصرياً من محتوى ملف النزلات المعوية والجفاف <bdi dir="ltr" class="paren-unit">(<span class="en-term">Strictly Source-Bound</span>)</bdi> مع نظام المراجعة المتباعدة <bdi dir="ltr" class="paren-unit">(<span class="en-term">New / Known / Needs Review</span>)</bdi>.</p>
         </div>
       </div>
 
@@ -5012,19 +5032,19 @@
 
           <div class="med-axis-grid">
             <div class="med-axis-box">
-              <div class="med-axis-label">1. التصنيف الدوائي (<span class="en-term">Drug Class</span>)</div>
+              <div class="med-axis-label">1. التصنيف الدوائي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Drug Class</span>)</bdi></div>
               <div>${med.drugClass}</div>
             </div>
             <div class="med-axis-box axis-purple">
-              <div class="med-axis-label">2. آلية العمل (<span class="en-term">Mechanism of Action — MOA</span>)</div>
+              <div class="med-axis-label">2. آلية العمل <bdi dir="ltr" class="paren-unit">(<span class="en-term">Mechanism of Action — MOA</span>)</bdi></div>
               <div>${med.moa}</div>
             </div>
             <div class="med-axis-box axis-teal">
-              <div class="med-axis-label">3. دواعي الاستعمال السريرية (<span class="en-term">Clinical Indications</span>)</div>
+              <div class="med-axis-label">3. دواعي الاستعمال السريرية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Clinical Indications</span>)</bdi></div>
               <div>${med.indications}</div>
             </div>
             <div class="med-axis-box">
-              <div class="med-axis-label">4. الحركية الدوائية (<span class="en-term">Pharmacokinetics — PK</span>)</div>
+              <div class="med-axis-label">4. الحركية الدوائية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Pharmacokinetics — PK</span>)</bdi></div>
               <div>${med.pk}</div>
             </div>
           </div>
@@ -5039,25 +5059,25 @@
 
           <div class="med-axis-grid">
             <div class="med-axis-box axis-warn">
-              <div class="med-axis-label">6. الأعراض الجانبية (<span class="en-term">Adverse Effects</span>)</div>
+              <div class="med-axis-label">6. الأعراض الجانبية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Adverse Effects</span>)</bdi></div>
               <div>${med.adverseEffects}</div>
             </div>
             <div class="med-axis-box axis-danger">
-              <div class="med-axis-label">7. الموانع والاحتياطات (<span class="en-term">Contraindications &amp; Precautions</span>)</div>
+              <div class="med-axis-label">7. الموانع والاحتياطات <bdi dir="ltr">(&#8288;<span class="en-term">Contraindications &amp; Precautions</span>&#8288;)</bdi></div>
               <div>${med.contraindications}</div>
             </div>
             <div class="med-axis-box axis-warn">
-              <div class="med-axis-label">8. التداخلات الدوائية (<span class="en-term">Drug Interactions</span>)</div>
+              <div class="med-axis-label">8. التداخلات الدوائية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Drug Interactions</span>)</bdi></div>
               <div>${med.interactions}</div>
             </div>
             <div class="med-axis-box axis-success">
-              <div class="med-axis-label">9. المتابعة والمراقبة (<span class="en-term">Clinical Monitoring</span>)</div>
+              <div class="med-axis-label">9. المتابعة والمراقبة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Clinical Monitoring</span>)</bdi></div>
               <div>${med.monitoring}</div>
             </div>
           </div>
 
           <div class="med-pearl-banner">
-            <strong style="color:var(--purple);">💎 10. لؤلؤة الطبيب العام (<span class="en-term">GP Clinical Pearl</span>):</strong> ${med.gpPearl}
+            <strong style="color:var(--purple);">💎 10. لؤلؤة الطبيب العام <bdi dir="ltr" class="paren-unit">(<span class="en-term">GP Clinical Pearl</span>)</bdi>:</strong> ${med.gpPearl}
           </div>
 
           <div class="med-card-footer">
@@ -5293,7 +5313,7 @@
         out.style.borderColor = "var(--danger)";
         out.innerHTML = `
           <div style="font-weight:800; font-size:1rem; color:var(--danger);">🔴 مؤشر الصدمة SI = ${si} — صدمة مقاومة للمحاليل تستوجب نقل فوري للـ ICU!</div>
-          <p style="font-size:0.85rem; margin-top:0.25rem;">استمرار هبوط الضغط (<span class="en-term">SBP &lt; 90</span>) أو الحماض العميق (<span class="en-term">pH &lt; 7.1–7.2 / Lactate &gt; 4</span>) بعد 20–30 مل/كجم محاليل يستوجب تركيب خط مركزي وبدء <span class="trade-pill">Levophed (Norepinephrine)</span> بالرعاية المركزة.<br>${rxLine}</p>
+          <p style="font-size:0.85rem; margin-top:0.25rem;">استمرار هبوط الضغط <bdi dir="ltr" class="paren-unit">(<span class="en-term">SBP &lt; 90</span>)</bdi> أو الحماض العميق <bdi dir="ltr" class="paren-unit">(<span class="en-term">pH &lt; 7.1–7.2 / Lactate &gt; 4</span>)</bdi> بعد 20–30 مل/كجم محاليل يستوجب تركيب خط مركزي وبدء <span class="trade-pill">Levophed (Norepinephrine)</span> بالرعاية المركزة.<br>${rxLine}</p>
         `;
         return;
       }
@@ -5338,10 +5358,10 @@
         items.push('<li><strong>🔪 التهاب الزائدة الدودية الحاد (Acute Appendicitis):</strong> انتقال الألم من حول السرة إلى الـ <span class="en-term">RLQ</span> هو زائدة دودية حتى يثبت العكس (حتى لو صاحبه إسهال)! <strong>يُحظر إعطاء الفولتارين أو المسكنات القوية</strong> قبل فحص الجراح حتى لا تطمس <span class="en-term">Rebound tenderness</span>.</li>');
       }
       if (checked.includes("bilious_obst")) {
-        items.push('<li><strong>🚫 انسداد الأمعاء الميكانيكي (Small Bowel Obstruction):</strong> القيء الأخضر المراري (<span class="en-term">Bilious</span>) أو المقذوف المستمر علامة حمراء لانسداد معوي! <strong>يُحظر إعطاء <span class="trade-pill">Primperan</span></strong>؛ صوّم المريض (<span class="en-term">NPO</span>)، ركب رايل (<span class="en-term">NGT</span>)، واطلب أشعة بطن واقف ونائم واستشارة جراحة.</li>');
+        items.push('<li><strong>🚫 انسداد الأمعاء الميكانيكي (Small Bowel Obstruction):</strong> القيء الأخضر المراري <bdi dir="ltr" class="paren-unit">(<span class="en-term">Bilious</span>)</bdi> أو المقذوف المستمر علامة حمراء لانسداد معوي! <strong>يُحظر إعطاء <span class="trade-pill">Primperan</span></strong>؛ صوّم المريض <bdi dir="ltr" class="paren-unit">(<span class="en-term">NPO</span>)</bdi>، ركب رايل <bdi dir="ltr" class="paren-unit">(<span class="en-term">NGT</span>)</bdi>، واطلب أشعة بطن واقف ونائم واستشارة جراحة.</li>');
       }
       if (checked.includes("dka")) {
-        items.push('<li><strong>🩸 الحماض الكيتوني السكري (Diabetic Ketoacidosis - DKA):</strong> أي مريض سكر يشكو من ألم بطن وترجيع هو <span class="en-term">DKA</span> حتى يثبت العكس! اسحب سكر عشوائي، أسيتون بالبول، وغازات دم (<span class="en-term">VBG</span>) فوراً وابدأ بروتوكول الـ DKA.</li>');
+        items.push('<li><strong>🩸 الحماض الكيتوني السكري (Diabetic Ketoacidosis - DKA):</strong> أي مريض سكر يشكو من ألم بطن وترجيع هو <span class="en-term">DKA</span> حتى يثبت العكس! اسحب سكر عشوائي، أسيتون بالبول، وغازات دم <bdi dir="ltr" class="paren-unit">(<span class="en-term">VBG</span>)</bdi> فوراً وابدأ بروتوكول الـ DKA.</li>');
       }
       if (checked.includes("inferior_mi")) {
         items.push('<li><strong>❤️ الجلطة السفلية للقلب (Inferior Myocardial Infarction - IMI):</strong> تهيج الحجاب الحاجز يسبب ألم فم المعدة وغثيان وقيء! نفّذ <strong><span class="en-term">12-Lead ECG + Troponin</span> فوراً</strong> لأي مريض &gt; 40 سنة أو لديه عوامل خطورة.</li>');
@@ -5374,9 +5394,9 @@
 
       let stoolAdvice = "";
       if (stool === "watery_clean") {
-        stoolAdvice = '🔬 <strong>تفسير تحليل البراز (Pus/WBCs منخفضة بدون دم):</strong> إسهال إفرازي غير غازي (<span class="en-term">Viral / Toxin-mediated</span>)؛ <strong>لا يحتاج لمضاد حيوي جهازي ولا يحتاج لفلاجيل!</strong> يكتفى بـ <span class="trade-pill">Hydrosafe ORS</span> + <span class="trade-pill">Antinal</span>.';
+        stoolAdvice = '🔬 <strong>تفسير تحليل البراز (Pus/WBCs منخفضة بدون دم):</strong> إسهال إفرازي غير غازي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Viral / Toxin-mediated</span>)</bdi>؛ <strong>لا يحتاج لمضاد حيوي جهازي ولا يحتاج لفلاجيل!</strong> يكتفى بـ <span class="trade-pill">Hydrosafe ORS</span> + <span class="trade-pill">Antinal</span>.';
       } else if (stool === "invasive_pus") {
-        stoolAdvice = '🔬 <strong>تفسير تحليل البراز (كثافة Pus Cells / WBCs + RBCs):</strong> عدوى بكتيرية غازية للقولون (<span class="en-term">Shigella, Salmonella, Campylobacter</span>)؛ ابدأ بـ <span class="trade-pill">Ciprofar / Ciprobay 500mg BID</span> لمدة 5 أيام (أو <span class="trade-pill">Ceftriaxone IV</span>) مع حظر <span class="trade-pill">Imodium</span>!';
+        stoolAdvice = '🔬 <strong>تفسير تحليل البراز (كثافة Pus Cells / WBCs + RBCs):</strong> عدوى بكتيرية غازية للقولون <bdi dir="ltr">(&#8288;<span class="en-term">Shigella, Salmonella, Campylobacter</span>&#8288;)</bdi>؛ ابدأ بـ <span class="trade-pill">Ciprofar / Ciprobay 500mg BID</span> لمدة 5 أيام (أو <span class="trade-pill">Ceftriaxone IV</span>) مع حظر <span class="trade-pill">Imodium</span>!';
       } else if (stool === "amoeba_troph") {
         stoolAdvice = '🔬 <strong>تفسير تحليل البراز (Entamoeba histolytica Trophozoites):</strong> دوسنتاريا أميبية نشطة؛ المعيار الذهبي هو <span class="trade-pill">Flagyl / Amrizole 500mg TID</span> لمدة 7 إلى 10 أيام.';
       } else {
@@ -5387,9 +5407,9 @@
       if (kUrine === "hypok_no_urine") {
         kAdvice = '☠️ <strong>حظر قاتل للبوتاسيوم الوريدي:</strong> رغم وجود <span class="en-term">Hypokalemia</span>، <strong>يُحظر وضع أي بوتاسيوم وريدي (KCl) الآن لأن المريض قاطع بول (Oliguria)!</strong> عوض السوائل بـ <span class="trade-pill">Ringer\'s / Saline</span> أولاً حتى يتبول المريض فعلياً، ثم عوض البوتاسيوم ببطء.';
       } else if (kUrine === "hypok_with_urine") {
-        kAdvice = '⚡ <strong>تعويض البوتاسيوم الآمن:</strong> بما أن المريض تبول فعلياً، يجب تعويض الـ <span class="en-term">Hypokalemia</span> بحذر وببطء لحماية المريض من شلل الأمعاء (<span class="en-term">Paralytic ileus</span>) واضطراب ضربات القلب (<span class="en-term">Arrhythmias</span>).';
+        kAdvice = '⚡ <strong>تعويض البوتاسيوم الآمن:</strong> بما أن المريض تبول فعلياً، يجب تعويض الـ <span class="en-term">Hypokalemia</span> بحذر وببطء لحماية المريض من شلل الأمعاء <bdi dir="ltr" class="paren-unit">(<span class="en-term">Paralytic ileus</span>)</bdi> واضطراب ضربات القلب <bdi dir="ltr" class="paren-unit">(<span class="en-term">Arrhythmias</span>)</bdi>.';
       } else if (kUrine === "severe_acidosis") {
-        kAdvice = '🔴 <strong>حماض أيضي عميق وفشل تروية (pH &lt; 7.1–7.2, HCO3 &lt; 10, Lactate &gt; 4):</strong> معيار حجز فوري بالرعاية المركزة (<span class="en-term">ICU Escalation</span>) لإنقاذ التروية النسيجية!';
+        kAdvice = '🔴 <strong>حماض أيضي عميق وفشل تروية (pH &lt; 7.1–7.2, HCO3 &lt; 10, Lactate &gt; 4):</strong> معيار حجز فوري بالرعاية المركزة <bdi dir="ltr" class="paren-unit">(<span class="en-term">ICU Escalation</span>)</bdi> لإنقاذ التروية النسيجية!';
       } else {
         kAdvice = '✅ <strong>الأملاح والبول:</strong> استمرار التبول الطبيعي مطمئن؛ حافظ على تعويض الفقد بمحلول الجفاف لمنع فقدان البوتاسيوم والبيكربونات.';
       }
@@ -5421,7 +5441,7 @@
         },
         preg_third_trimester_bp: {
           title: "🚨 إنذار الثلث الأخير من الحمل (3rd Trimester Epigastric Pain + Vomiting + High BP):",
-          body: 'إياك وتشخيصها كنزلة معوية بسيطة! هذا <strong><span class="en-term">Pre-eclampsia / HELLP Syndrome</span></strong> حتى يثبت العكس؛ اطلب فوراً: زلال بالبول (<span class="en-term">Urinalysis for Proteinuria</span>)، صورة دم كاملة للصفائح (<span class="en-term">CBC</span>)، وإنزيمات كبد (<span class="en-term">ALT/AST</span>) واستشارة نساء وتوليد طارئة.'
+          body: 'إياك وتشخيصها كنزلة معوية بسيطة! هذا <strong><span class="en-term">Pre-eclampsia / HELLP Syndrome</span></strong> حتى يثبت العكس؛ اطلب فوراً: زلال بالبول <bdi dir="ltr" class="paren-unit">(<span class="en-term">Urinalysis for Proteinuria</span>)</bdi>، صورة دم كاملة للصفائح <bdi dir="ltr" class="paren-unit">(<span class="en-term">CBC</span>)</bdi>، وإنزيمات كبد <bdi dir="ltr" class="paren-unit">(<span class="en-term">ALT/AST</span>)</bdi> واستشارة نساء وتوليد طارئة.'
         },
         preg_bacterial_dysentery: {
           title: "🦠 البديل الآمن للمضاد الحيوي والمسكن والمغص في الحامل المصابة بعدوى بكتيرية:",
@@ -5429,7 +5449,7 @@
         },
         lactation_timing: {
           title: "🍼 القاعدة الذهبية لتوقيت الدواء في الأم المرضع (Breastfeeding Timing Safeguard):",
-          body: 'انصح الأم دائماً بأن تتناول جرعة الدواء <strong>فوراً بعد انتهاء الرضعة مباشرة (<span class="en-term">Immediately after breastfeeding</span>)</strong>؛ وذلك لضمان مرور أطول فترة زمنية ممكنة قبل الرضعة القادمة، مما يقلل تركيز الدواء في دم الأم ولبن الرضاعة لأدنى حد.'
+          body: 'انصح الأم دائماً بأن تتناول جرعة الدواء <strong>فوراً بعد انتهاء الرضعة مباشرة <bdi dir="ltr">(&#8288;<span class="en-term">Immediately after breastfeeding</span>&#8288;)</bdi></strong>؛ وذلك لضمان مرور أطول فترة زمنية ممكنة قبل الرضعة القادمة، مما يقلل تركيز الدواء في دم الأم ولبن الرضاعة لأدنى حد.'
         }
       };
 
@@ -5457,12 +5477,12 @@
             📄 1. وثيقة التخريج الآمن لمريض النزلة المعوية بعد إتمام التحدي الفموي وتوثيق البول (Mandatory Safe GE Discharge Note)
           </div>
           <p><strong>التوقيت (${time}):</strong> تم إعادة فحص وتقييم مريض النزلة المعوية سريرياً قبل المغادرة وتوثيق الأركان الخمسة الإلزامية:</p>
-          <p style="margin-top:0.25rem;"><strong>1. العلامات الحيوية الفعلية عند لحظة الخروج (Vitals upon Discharge):</strong> تم قياس العلامات الحيوية قبل المغادرة مباشرة: (${vitals}) — دون وجود أي هبوط وقوفي في الضغط (<span class="en-term">No orthostatic hypotension</span>).</p>
-          <p style="margin-top:0.25rem;"><strong>2. الحالة المائية السريرية والفحص (Objective Hydration Status &amp; M.U.C):</strong> بالفحص السريري الحالي: (${muc}) — المريض في حالة تروية كاملة (<span class="en-term">Euvolemic state</span>)، لسان وأغشية مخاطية وإبط رطبة (<span class="en-term">Moist mucous membranes &amp; axilla</span>). مرونة الجلد طبيعية (<span class="en-term">Good skin turgor</span>)، وزمن امتلاء الشعيرات الدموية أقل من ثانيتين (<span class="en-term">CRT &lt; 2 seconds</span>).</p>
-          <p style="margin-top:0.25rem;"><strong>3. إثبات نجاح التحدي الفموي (Successful Oral Fluid Challenge):</strong> تم إعطاء المريض (<span class="en-term">Oral fluid challenge</span>) في الاستقبال عبارة عن محلول معالجة الجفاف (<span class="en-term">ORS</span>). وتلاحظ قدرة المريض الفسيولوجية على البلع والاحتفاظ بالسوائل دون حدوث قيء (<span class="en-term">No ongoing vomiting</span>) لمدة ساعتين تحت الملاحظة.</p>
-          <p style="margin-top:0.25rem;"><strong>4. توثيق التدفق الكلوي والـ Urine Output:</strong> تم التأكد الفعلي من حدوث تبول طبيعي ومرضٍ للمريض أثناء فترة الملاحظة بالاستقبال (<span class="en-term">Documented adequate urine output</span>)، ولا يوجد احتباس أو انقطاع في البول.</p>
+          <p style="margin-top:0.25rem;"><strong>1. العلامات الحيوية الفعلية عند لحظة الخروج (Vitals upon Discharge):</strong> تم قياس العلامات الحيوية قبل المغادرة مباشرة: (${vitals}) — دون وجود أي هبوط وقوفي في الضغط <bdi dir="ltr" class="paren-unit">(<span class="en-term">No orthostatic hypotension</span>)</bdi>.</p>
+          <p style="margin-top:0.25rem;"><strong>2. الحالة المائية السريرية والفحص (Objective Hydration Status &amp; M.U.C):</strong> بالفحص السريري الحالي: (${muc}) — المريض في حالة تروية كاملة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Euvolemic state</span>)</bdi>، لسان وأغشية مخاطية وإبط رطبة <bdi dir="ltr">(&#8288;<span class="en-term">Moist mucous membranes &amp; axilla</span>&#8288;)</bdi>. مرونة الجلد طبيعية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Good skin turgor</span>)</bdi>، وزمن امتلاء الشعيرات الدموية أقل من ثانيتين <bdi dir="ltr" class="paren-unit">(<span class="en-term">CRT &lt; 2 seconds</span>)</bdi>.</p>
+          <p style="margin-top:0.25rem;"><strong>3. إثبات نجاح التحدي الفموي (Successful Oral Fluid Challenge):</strong> تم إعطاء المريض <bdi dir="ltr" class="paren-unit">(<span class="en-term">Oral fluid challenge</span>)</bdi> في الاستقبال عبارة عن محلول معالجة الجفاف <bdi dir="ltr" class="paren-unit">(<span class="en-term">ORS</span>)</bdi>. وتلاحظ قدرة المريض الفسيولوجية على البلع والاحتفاظ بالسوائل دون حدوث قيء <bdi dir="ltr" class="paren-unit">(<span class="en-term">No ongoing vomiting</span>)</bdi> لمدة ساعتين تحت الملاحظة.</p>
+          <p style="margin-top:0.25rem;"><strong>4. توثيق التدفق الكلوي والـ Urine Output:</strong> تم التأكد الفعلي من حدوث تبول طبيعي ومرضٍ للمريض أثناء فترة الملاحظة بالاستقبال <bdi dir="ltr">(&#8288;<span class="en-term">Documented adequate urine output</span>&#8288;)</bdi>، ولا يوجد احتباس أو انقطاع في البول.</p>
           <p style="margin-top:0.25rem; background:#e0f2fe; padding:0.55rem 0.75rem; border-radius:8px; border-right:4px solid #0284c7; font-weight:700;">
-            <strong>5. بند التوعية الطبية وعلامات الخطر المنزلي (Discharge Advice &amp; Red Flags Clause):</strong> «تم تسليم المريض/أهل المريض تذكرة الخروج والروشتة العلاجية، وتم شرح طريقة تحضير محلول الجفاف (كيس في 200 مل ماء مغلي ومبرد ويعطى ببطء) وتناول الأدوية بالتفصيل. كما تم إفهامهم وتوعيتهم شفهياً وخطياً بعلامات الخطر المنزلي (<span class="en-term">Home-based Red Flags</span>) التي تستوجب العودة الفورية راكضاً إلى الطوارئ دون انتظار، وهي: (${risk}). وتم التنبيه بضرورة المتابعة في العيادة الخارجية خلال 24 إلى 48 ساعة.»
+            <strong>5. بند التوعية الطبية وعلامات الخطر المنزلي (Discharge Advice &amp; Red Flags Clause):</strong> «تم تسليم المريض/أهل المريض تذكرة الخروج والروشتة العلاجية، وتم شرح طريقة تحضير محلول الجفاف (كيس في 200 مل ماء مغلي ومبرد ويعطى ببطء) وتناول الأدوية بالتفصيل. كما تم إفهامهم وتوعيتهم شفهياً وخطياً بعلامات الخطر المنزلي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Home-based Red Flags</span>)</bdi> التي تستوجب العودة الفورية راكضاً إلى الطوارئ دون انتظار، وهي: (${risk}). وتم التنبيه بضرورة المتابعة في العيادة الخارجية خلال 24 إلى 48 ساعة.»
           </p>
           <div style="margin-top:0.45rem; font-weight:800;">اسم وتوقيع الطبيب الثلاثي والدرجة الوظيفية: ${doc}</div>
           <div class="z-line-visual">Z ———————— تم إغلاق الأسطر البيضاء الفارغة بشرطة مائلة (Blank-Row Z-Line Closure) لمنع أي إضافة لاحقة ———————— Z</div>
@@ -5474,7 +5494,7 @@
           </div>
           <p><strong>التوقيت بالساعة والدقيقة:</strong> ${time} | <strong>العلامات الحيوية والفحص:</strong> (${vitals}) — (${muc})</p>
           <p style="margin-top:0.35rem; background:#fee2e2; padding:0.65rem; border-radius:8px; border-right:4px solid #dc2626; font-weight:700;">
-            <strong>توثيق الأهلية الطبية والصيغة القانونية للإقرار:</strong> «تم التحقق السريري من أن المريض في كامل وعيه وإدراكه وأهليته القانونية والطبية لاتخاذ القرار (<span class="en-term">Full mental capacity, GCS 15/15, Oriented to time, place &amp; person</span> — تنبيه: إذا كان المريض مضطرب الوعي بسبب الجفاف فالإقرار باطل قانوناً!). وتم شرح عواقب الخروج الكارثية له ولعائلته بوضوح تام، والتي تشمل خطر (<strong>الصدمة الجفافية الحادة، الفشل الكلوي الحاد الصامت AKI، اضطراب أملاح الدم والتشنجات، وتوقف عضلة القلب والوفاة</strong>). ومع ذلك أصر المريض/الأهل على رفض الحجز والمغادرة ضد النصح الطبي الصريح وتحمل المسؤولية القانونية والطبية كاملة، مع تنبيههم بالعودة الفورية عند ظهور (${risk}).»
+            <strong>توثيق الأهلية الطبية والصيغة القانونية للإقرار:</strong> «تم التحقق السريري من أن المريض في كامل وعيه وإدراكه وأهليته القانونية والطبية لاتخاذ القرار <bdi dir="ltr">(&#8288;<span class="en-term">Full mental capacity, GCS 15/15, Oriented to time, place &amp; person</span> — تنبيه: إذا كان المريض مضطرب الوعي بسبب الجفاف فالإقرار باطل قانوناً!). وتم شرح عواقب الخروج الكارثية له ولعائلته بوضوح تام، والتي تشمل خطر (<strong>الصدمة الجفافية الحادة، الفشل الكلوي الحاد الصامت AKI، اضطراب أملاح الدم والتشنجات، وتوقف عضلة القلب والوفاة</strong>). ومع ذلك أصر المريض/الأهل على رفض الحجز والمغادرة ضد النصح الطبي الصريح وتحمل المسؤولية القانونية والطبية كاملة، مع تنبيههم بالعودة الفورية عند ظهور (${risk}).»
           </p>
           <div style="margin-top:0.55rem; display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; font-weight:800;">
             <span>توقيع وبصمة المريض/ولي الأمر: ........................</span>
@@ -5490,8 +5510,8 @@
             🔪 3. توثيق التثبيت المائي وطلب استشارة الجراحة / النساء والتوليد (Stabilization &amp; Consultation Note)
           </div>
           <p><strong>التوقيت:</strong> ${time} | <strong>العلامات الحيوية:</strong> (${vitals}) — (${muc})</p>
-          <p style="margin-top:0.25rem;"><strong>الإجراءات الإسعافية المتخذة بالطوارئ (ER Stabilization First):</strong> تم استقبال الحالة وتثبيتها مائياً بمحلول متساوي التوتر (<span class="en-term">Isotonic Crystalloid: Ringer's Lactate / Normal Saline</span>) وإعطاء مضاد قيء آمن (<span class="trade-pill">Danset IV</span>). مع <strong>الامتناع التام عن إعطاء مسكنات <span class="en-term">NSAIDs</span> أو <span class="trade-pill">Primperan</span></strong> حفاظاً على الكلى وعدم طمس علامات الفحص الجراحي للبطن.</p>
-          <p style="margin-top:0.25rem;"><strong>التوجيه والاستشارة:</strong> تم استدعاء نائب الجراحة العامة / النساء والتوليد لمناظرة الحالة واستبعاد الطوارئ الجراحية والنسائية ومتابعة نبض الجنين (<span class="en-term">FHR</span>).</p>
+          <p style="margin-top:0.25rem;"><strong>الإجراءات الإسعافية المتخذة بالطوارئ (ER Stabilization First):</strong> تم استقبال الحالة وتثبيتها مائياً بمحلول متساوي التوتر (<span class="en-term">Isotonic Crystalloid: Ringer's Lactate / Normal Saline</span>&#8288;)</bdi> وإعطاء مضاد قيء آمن (<span class="trade-pill">Danset IV</span>). مع <strong>الامتناع التام عن إعطاء مسكنات <span class="en-term">NSAIDs</span> أو <span class="trade-pill">Primperan</span></strong> حفاظاً على الكلى وعدم طمس علامات الفحص الجراحي للبطن.</p>
+          <p style="margin-top:0.25rem;"><strong>التوجيه والاستشارة:</strong> تم استدعاء نائب الجراحة العامة / النساء والتوليد لمناظرة الحالة واستبعاد الطوارئ الجراحية والنسائية ومتابعة نبض الجنين <bdi dir="ltr" class="paren-unit">(<span class="en-term">FHR</span>)</bdi>.</p>
           <div style="margin-top:0.45rem; font-weight:800;">الاسم الثلاثي وتوقيع طبيب الطوارئ: ${doc}</div>
           <div class="z-line-visual">Z ———————— تم إغلاق التذكرة بـ Z-Line ———————— Z</div>
         `;

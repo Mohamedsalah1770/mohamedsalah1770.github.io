@@ -1735,7 +1735,27 @@
   
     /* fix: search box flex child overflow on 320px */
     .search-input-wrap { min-width: 0; max-width: 100%; }
-  </style>
+  
+    /* brackets stay glued to the Latin term; the term itself may still wrap if it is very long */
+    bdi[dir="ltr"]{unicode-bidi:isolate}
+
+    .paren-unit{display:inline-block;max-width:100%;unicode-bidi:isolate}
+
+    .paren-unit .en-term{padding-inline:0;padding-left:0;padding-right:0;margin:0}
+
+    /* fix (measured <480): tables scrolled inside their card; stack each row with its column label instead */
+    @media (max-width: 480px) {
+      .table-responsive{overflow-x:visible}
+      table.clinical-table{display:block;width:100%}
+      table.clinical-table thead{display:none}
+      table.clinical-table tbody,table.clinical-table tr{display:block;width:100%}
+      table.clinical-table tr{border:1px solid var(--border);border-radius:10px;margin-bottom:0.6rem;padding:0.35rem 0.5rem;background:var(--bg-surface)}
+      table.clinical-table td{display:flex;flex-wrap:wrap;gap:0.35rem;border:0;border-bottom:1px dashed var(--border);padding:0.35rem 0;width:100%}
+      table.clinical-table td:last-child{border-bottom:0}
+      table.clinical-table td::before{content:attr(data-label);font-weight:800;color:var(--text-muted);flex:0 0 auto;max-width:100%}
+      table.clinical-table td:not([data-label])::before{content:none}
+    }
+</style>
 </head>
 <body>
   <!-- Top Clinical Header -->
@@ -1866,7 +1886,7 @@
               ⚡ المستوى الأول الموسع (Master One-Page Cheat Sheet): الورقة الشاملة لفك شفرات تحليل البراز، الأميبا، الجيارديا، والديدان
             </div>
             <p style="font-size:0.86rem; color:var(--text-secondary); margin-top:0.2rem;">
-              خلاصة جيب العيادة والاستقبال (<span class="en-term">IMG Bedside Master Sheet</span>): تضم تفرقة <span class="en-term">Entamoeba (Flask Ulcers) vs Giardia (Steatorrhea)</span>، فك شفرة <span class="en-term">Stool Analysis (Trophozoite vs Cyst, pH, Pus, FOBT vs FIT)</span>. خريطة الديدان الأربعة، ثنائية <span class="en-term">Tissue + Luminal Amebicides</span>، وفخاخ الـ <span class="en-term">Ameboma &amp; Disulfiram Reaction</span>. </p>
+              خلاصة جيب العيادة والاستقبال <bdi dir="ltr" class="paren-unit">(<span class="en-term">IMG Bedside Master Sheet</span>)</bdi>: تضم تفرقة <span class="en-term">Entamoeba (Flask Ulcers) vs Giardia (Steatorrhea)</span>، فك شفرة <span class="en-term">Stool Analysis (Trophozoite vs Cyst, pH, Pus, FOBT vs FIT)</span>. خريطة الديدان الأربعة، ثنائية <span class="en-term">Tissue + Luminal Amebicides</span>، وفخاخ الـ <span class="en-term">Ameboma &amp; Disulfiram Reaction</span>. </p>
           </div>
           <div style="display:flex; gap:0.5rem; flex-wrap:wrap;" class="no-print">
             <button type="button" class="btn btn-primary" id="btn-open-calc-top">🧮 افتح مفسر البراز التفاعلي</button>
@@ -1882,15 +1902,15 @@
             <h3 style="color:var(--danger);">🧬 1. ميكانيكا التدمير (Entamoeba vs Giardia) والـ 4 خطوط حمراء بالترياج</h3>
             <div class="formula-box" style="border-right-color:var(--danger);">
               <strong>القطبان الطفيليان الأكبران في مصر:</strong><br>
-              • <strong>1) الأميبا الحالة للنسج (<span class="en-term">Entamoeba histolytica</span>):</strong> طور الناشط (<span class="en-term">Trophozoite</span>) يفرز إنزيمات <span class="en-term">Histolysin &amp; Cysteine Proteinases</span> تذيب الخلايا وتخترق الـ <span class="en-term">Submucosa</span> صانعة <strong>قرحاً دورقية الشكل (<span class="en-term">Flask-shaped ulcers</span>)</strong> ⟵ زحار مدمم بمخاط وتعنية (<span class="en-term">Amebic Dysentery &amp; Tenesmus</span>).<br>
-              • <strong>2) الجيارديا (<span class="en-term">Giardia lamblia</span>):</strong> لا تخترق الأنسجة ولا تسبب دماً! تلتصق بقرصها الماص البطني (<span class="en-term">Ventral sucking disk</span>) بالحافة الفرشاتية للاثني عشر (<span class="en-term">Duodenal brush border</span>) كسجادة عازلة تمنع امتصاص الدهون ⟵ <strong>إسهال دهني باهت يطفو فوق ماء الحمام كريه الرائحة (<span class="en-term">Floating Greasy Foul-Smelling Steatorrhea</span>)</strong>.
+              • <strong>1) الأميبا الحالة للنسج <bdi dir="ltr" class="paren-unit">(<span class="en-term">Entamoeba histolytica</span>)</bdi>:</strong> طور الناشط <bdi dir="ltr" class="paren-unit">(<span class="en-term">Trophozoite</span>)</bdi> يفرز إنزيمات <span class="en-term">Histolysin &amp; Cysteine Proteinases</span> تذيب الخلايا وتخترق الـ <span class="en-term">Submucosa</span> صانعة <strong>قرحاً دورقية الشكل <bdi dir="ltr" class="paren-unit">(<span class="en-term">Flask-shaped ulcers</span>)</bdi></strong> ⟵ زحار مدمم بمخاط وتعنية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Amebic Dysentery &amp; Tenesmus</span>)</bdi>.<br>
+              • <strong>2) الجيارديا <bdi dir="ltr" class="paren-unit">(<span class="en-term">Giardia lamblia</span>)</bdi>:</strong> لا تخترق الأنسجة ولا تسبب دماً! تلتصق بقرصها الماص البطني <bdi dir="ltr" class="paren-unit">(<span class="en-term">Ventral sucking disk</span>)</bdi> بالحافة الفرشاتية للاثني عشر <bdi dir="ltr" class="paren-unit">(<span class="en-term">Duodenal brush border</span>)</bdi> كسجادة عازلة تمنع امتصاص الدهون ⟵ <strong>إسهال دهني باهت يطفو فوق ماء الحمام كريه الرائحة <bdi dir="ltr">(&#8288;<span class="en-term">Floating Greasy Foul-Smelling Steatorrhea</span>&#8288;)</bdi></strong>.
             </div>
             <p>
-              • <strong>الخطوط الحمراء الأربعة بالترياج (<span class="en-term">Triage Red Flags</span>):</strong><br>
-              &nbsp;&nbsp;1) <strong>تضخم القولون السمي (<span class="en-term">Toxic Megacolon &gt; 6 cm</span>):</strong> شلل <span class="en-term">Myenteric Plexus</span> + حمى &gt;39°C + نبض &gt;120 + هبوط ضغط (⛔ <strong>إياك وحقن <span class="trade-pill">Buscopan</span> في الزحار الحاد لأنها تفجره!</strong>).<br>
-              &nbsp;&nbsp;2) <strong>انثقاب القولون الأميبي (<span class="en-term">Perforated Peritonitis</span>):</strong> بطن خشبية (<span class="en-term">Board-like rigidity &amp; Rebound</span>).<br>
-              &nbsp;&nbsp;3) <strong>انسداد معوي ديناميكي (<span class="en-term">Ascaris Bolus Obstruction</span>):</strong> مغص موجي + قيء مراري + انقطاع غازات.<br>
-              &nbsp;&nbsp;4) <strong>فقدان وزن شديد غير مفسر (<span class="en-term">Severe Unexplained Weight Loss</span>).</strong>
+              • <strong>الخطوط الحمراء الأربعة بالترياج <bdi dir="ltr" class="paren-unit">(<span class="en-term">Triage Red Flags</span>)</bdi>:</strong><br>
+              &nbsp;&nbsp;1) <strong>تضخم القولون السمي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Toxic Megacolon &gt; 6 cm</span>)</bdi>:</strong> شلل <span class="en-term">Myenteric Plexus</span> + حمى &gt;39°C + نبض &gt;120 + هبوط ضغط (⛔ <strong>إياك وحقن <span class="trade-pill">Buscopan</span> في الزحار الحاد لأنها تفجره!</strong>).<br>
+              &nbsp;&nbsp;2) <strong>انثقاب القولون الأميبي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Perforated Peritonitis</span>)</bdi>:</strong> بطن خشبية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Board-like rigidity &amp; Rebound</span>)</bdi>.<br>
+              &nbsp;&nbsp;3) <strong>انسداد معوي ديناميكي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Ascaris Bolus Obstruction</span>)</bdi>:</strong> مغص موجي + قيء مراري + انقطاع غازات.<br>
+              &nbsp;&nbsp;4) <strong>فقدان وزن شديد غير مفسر <bdi dir="ltr">(&#8288;<span class="en-term">Severe Unexplained Weight Loss</span>&#8288;)</bdi>.</strong>
             </p>
           </div>
 
@@ -1898,11 +1918,11 @@
           <div class="level1-card" style="border-top: 5px solid var(--primary);">
             <h3 style="color:var(--primary);">🕵️ 2. الكوارث الـ 4 المتنكرة في زي «أميبا مزمنة» + قاعدة فحص الـ DRE</h3>
             <p>
-              • <strong>1. سرطان القولون والمستقيم (<span class="en-term">Colorectal Carcinoma</span>):</strong> يتنكر في مسن (&gt;50 سنة) كتعنية ومخاط مدمم متكرر يُعالج خطأً بالفلاجيل لشهور!<br>
-              &nbsp;&nbsp;🚨 <strong>لؤلؤة الاصطياد:</strong> وجود <strong>مخاط مدمم بدون صديد في تحليل البراز (<span class="math-pill">Pus Cells: 0–2 / HPF = high power field</span>) + أنيميا نقص حديد (<span class="en-term">Low MCV</span>)</strong> = سرطان قولون/مستقيم متقرح! افحص المستقيم بإصبعك فوراً (<span class="en-term">DRE = digital rectal examination</span> — فحص المستقيم بالإصبع، إلزامي) وحوّل لـ <span class="en-term">Colonoscopy</span>.<br>
-              • <strong>2. القولون التقرحي (<span class="en-term">Ulcerative Colitis - IBD</span>):</strong> إسهال مدمم <strong>يوقظ المريض من النوم ليلاً (<span class="en-term">Nocturnal Bloody Diarrhea</span>)</strong> + آلام مفاصل + <span class="math-pill">Fecal Calprotectin &gt; 500 mcg/g</span>.<br>
-              • <strong>3. الزائدة الدودية الحوضية (<span class="en-term">Pelvic Appendicitis</span>):</strong> الزائدة الملامسة للمستقيم تسبب تعنية وإسهالاً مخاطياً خادعاً! <strong>علامة الفصل:</strong> الطفيليات تحافظ على شهية المريض (<span class="en-term">Preserved appetite</span>)، بينما الزائدة تسبب <strong>فقدان شهية قطعي (<span class="en-term">Absolute Anorexia &gt;95%</span>)</strong> وهجرة ألم للـ <span class="en-term">RLQ</span>.<br>
-              • <strong>4. التهاب الرتوج الحاد (<span class="en-term">Acute Diverticulitis</span>):</strong> «زائدة الجانب الأيسر» (<span class="en-term">LLQ Pain + Fever + Leukocytosis</span>) في مسن ⟵ اطلب <span class="en-term">CT Abdomen/Pelvis</span>. </p>
+              • <strong>1. سرطان القولون والمستقيم <bdi dir="ltr" class="paren-unit">(<span class="en-term">Colorectal Carcinoma</span>)</bdi>:</strong> يتنكر في مسن (&gt;50 سنة) كتعنية ومخاط مدمم متكرر يُعالج خطأً بالفلاجيل لشهور!<br>
+              &nbsp;&nbsp;🚨 <strong>لؤلؤة الاصطياد:</strong> وجود <strong>مخاط مدمم بدون صديد في تحليل البراز (<span class="math-pill">Pus Cells: 0–2 / HPF = high power field</span>) + أنيميا نقص حديد <bdi dir="ltr" class="paren-unit">(<span class="en-term">Low MCV</span>)</bdi></strong> = سرطان قولون/مستقيم متقرح! افحص المستقيم بإصبعك فوراً <bdi dir="ltr">(&#8288;<span class="en-term">DRE = digital rectal examination</span> — فحص المستقيم بالإصبع، إلزامي) وحوّل لـ <span class="en-term">Colonoscopy</span>.<br>
+              • <strong>2. القولون التقرحي (<span class="en-term">Ulcerative Colitis - IBD</span>&#8288;)</bdi>:</strong> إسهال مدمم <strong>يوقظ المريض من النوم ليلاً <bdi dir="ltr" class="paren-unit">(<span class="en-term">Nocturnal Bloody Diarrhea</span>)</bdi></strong> + آلام مفاصل + <span class="math-pill">Fecal Calprotectin &gt; 500 mcg/g</span>.<br>
+              • <strong>3. الزائدة الدودية الحوضية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Pelvic Appendicitis</span>)</bdi>:</strong> الزائدة الملامسة للمستقيم تسبب تعنية وإسهالاً مخاطياً خادعاً! <strong>علامة الفصل:</strong> الطفيليات تحافظ على شهية المريض <bdi dir="ltr" class="paren-unit">(<span class="en-term">Preserved appetite</span>)</bdi>، بينما الزائدة تسبب <strong>فقدان شهية قطعي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Absolute Anorexia &gt;95%</span>)</bdi></strong> وهجرة ألم للـ <span class="en-term">RLQ</span>.<br>
+              • <strong>4. التهاب الرتوج الحاد <bdi dir="ltr" class="paren-unit">(<span class="en-term">Acute Diverticulitis</span>)</bdi>:</strong> «زائدة الجانب الأيسر» <bdi dir="ltr">(&#8288;<span class="en-term">LLQ Pain + Fever + Leukocytosis</span>&#8288;)</bdi> في مسن ⟵ اطلب <span class="en-term">CT Abdomen/Pelvis</span>. </p>
           </div>
 
           <!-- Card 3: Systematic Stool Analysis Decoding (Trophozoite vs Cyst & FOBT/FIT) -->
@@ -1910,27 +1930,27 @@
             <h3 style="color:var(--accent);">🔬 3. فك شفرة تحليل البراز بالمليمتر (Trophozoite vs Cyst &amp; Sampling)</h3>
             <div class="formula-box" style="border-right-color:var(--accent);">
               <strong>قراءة الخانات الكيميائية والميكروسكوبية:</strong><br>
-              • <strong><span class="math-pill">Stool pH &lt; 5.5 (Acidic) + Positive Reducing Substances</span>:</strong> سوء امتصاص الكربوهيدرات/اللاكتوز (<span class="en-term">Carbohydrate Malabsorption</span>) وتخمير بكتيري — امنع اللبن الحليب مؤقتاً!<br>
-              • <strong><span class="math-pill">Pus Cells (WBCs) &gt; 20–30 / HPF + RBCs</span>:</strong> نزلة بكتيرية غازية (<span class="en-term">Invasive Shigella/Salmonella/Campylobacter</span>) أو <span class="en-term">IBD</span> ⟵ أعطِ <span class="trade-pill">Ciprofloxacin 500mg BID</span> (⛔ <strong>الـ <span class="trade-pill">Antinal</span> أعمى تماماً هنا لأنه لا يُمتص!</strong>).
+              • <strong><span class="math-pill">Stool pH &lt; 5.5 (Acidic) + Positive Reducing Substances</span>:</strong> سوء امتصاص الكربوهيدرات/اللاكتوز <bdi dir="ltr" class="paren-unit">(<span class="en-term">Carbohydrate Malabsorption</span>)</bdi> وتخمير بكتيري — امنع اللبن الحليب مؤقتاً!<br>
+              • <strong><span class="math-pill">Pus Cells (WBCs) &gt; 20–30 / HPF + RBCs</span>:</strong> نزلة بكتيرية غازية <bdi dir="ltr">(&#8288;<span class="en-term">Invasive Shigella/Salmonella/Campylobacter</span>&#8288;)</bdi> أو <span class="en-term">IBD</span> ⟵ أعطِ <span class="trade-pill">Ciprofloxacin 500mg BID</span> (⛔ <strong>الـ <span class="trade-pill">Antinal</span> أعمى تماماً هنا لأنه لا يُمتص!</strong>).
             </div>
             <p>
               • <strong>المعركة الكبرى: <span class="en-term">Trophozoite</span> مقابل <span class="en-term">Cyst</span>:</strong><br>
-              &nbsp;&nbsp;— <strong>1) طور الناشط الحي (<span class="en-term">Motile Trophozoite with Ingested RBCs</span>):</strong> هو المهاجم النشط المسبب للزحار! (⚠️ <strong>شرط العينة الطازجة:</strong> يجب فحص البراز خلال <span class="math-pill">20–30 دقيقة</span> من خروجه لأن الـ <span class="en-term">Trophozoite</span> يتحلل ويموت في برودة الغرفة!). يُعالج بـ <span class="generic-pill">Tissue Amebicide</span> (<span class="trade-pill">Flagyl</span> = <span class="generic-pill">Metronidazole</span> / <span class="trade-pill">Protozole</span> = <span class="generic-pill">Tinidazole 500 mg</span>) متبوعاً بمبيد أكياس تجويفي (<span class="generic-pill">Luminal Amebicide</span>): <span class="trade-pill">Furamide</span> (<span class="generic-pill">Diloxanide Furoate</span>).<br>
-              &nbsp;&nbsp;— <strong>2) الطور الكيسي الرباعي (<span class="en-term">Quadrinucleate Cyst Phase</span>):</strong> خامل وساكن لا يسبب مغصاً ولا إسهالاً! ⛔ <strong>الفلاجيل (<span class="generic-pill">Metronidazole</span>) يمتص من الأمعاء العليا ولا يخترق جدار الكيس الكيتيني (صفر مفعول على الأكياس!)</strong>. الأكياس تُطهر بـ <span class="trade-pill">Furamide</span> (<span class="generic-pill">Diloxanide Furoate</span>) فقط، وابحث عن السبب الحقيقي لشكوى المريض (غالباً <span class="en-term">IBS</span>).<br>
-              • <strong>قاعدة الـ 3 عينات والدم الخفي:</strong> اطلب <span class="math-pill">3 عينات براز في 3 أيام متتالية</span> بسبب الـ <span class="en-term">Intermittent shedding</span>. وفي اختبار الدم الخفي التقليدي (<span class="en-term">Guaiac FOBT</span>) امنع اللحوم الحمراء والكبدة والحديد وفيتامين C لمدة <strong>72 ساعة</strong> لمنع <span class="en-term">False-Positive</span>، أو اطلب الاختبار المناعي الذكي <strong><span class="en-term">FIT (Fecal Immunochemical Test)</span></strong>. </p>
+              &nbsp;&nbsp;— <strong>1) طور الناشط الحي <bdi dir="ltr">(&#8288;<span class="en-term">Motile Trophozoite with Ingested RBCs</span>&#8288;)</bdi>:</strong> هو المهاجم النشط المسبب للزحار! (⚠️ <strong>شرط العينة الطازجة:</strong> يجب فحص البراز خلال <span class="math-pill">20–30 دقيقة</span> من خروجه لأن الـ <span class="en-term">Trophozoite</span> يتحلل ويموت في برودة الغرفة!). يُعالج بـ <span class="generic-pill">Tissue Amebicide</span> (<span class="trade-pill">Flagyl</span> = <span class="generic-pill">Metronidazole</span> / <span class="trade-pill">Protozole</span> = <span class="generic-pill">Tinidazole 500 mg</span>) متبوعاً بمبيد أكياس تجويفي (<span class="generic-pill">Luminal Amebicide</span>): <span class="trade-pill">Furamide</span> (<span class="generic-pill">Diloxanide Furoate</span>).<br>
+              &nbsp;&nbsp;— <strong>2) الطور الكيسي الرباعي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Quadrinucleate Cyst Phase</span>)</bdi>:</strong> خامل وساكن لا يسبب مغصاً ولا إسهالاً! ⛔ <strong>الفلاجيل (<span class="generic-pill">Metronidazole</span>) يمتص من الأمعاء العليا ولا يخترق جدار الكيس الكيتيني (صفر مفعول على الأكياس!)</strong>. الأكياس تُطهر بـ <span class="trade-pill">Furamide</span> (<span class="generic-pill">Diloxanide Furoate</span>) فقط، وابحث عن السبب الحقيقي لشكوى المريض (غالباً <span class="en-term">IBS</span>).<br>
+              • <strong>قاعدة الـ 3 عينات والدم الخفي:</strong> اطلب <span class="math-pill">3 عينات براز في 3 أيام متتالية</span> بسبب الـ <span class="en-term">Intermittent shedding</span>. وفي اختبار الدم الخفي التقليدي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Guaiac FOBT</span>)</bdi> امنع اللحوم الحمراء والكبدة والحديد وفيتامين C لمدة <strong>72 ساعة</strong> لمنع <span class="en-term">False-Positive</span>، أو اطلب الاختبار المناعي الذكي <strong><span class="en-term">FIT (Fecal Immunochemical Test)</span></strong>. </p>
           </div>
 
           <!-- Card 4: Egyptian Helminths Mapping & Eosinophilia / Löffler's Track -->
           <div class="level1-card" style="border-top: 5px solid var(--success);">
             <h3 style="color:var(--success);">🪱 4. خريطة الديدان الأربعة في مصر + مسار الإيزينوفيل ومتلازمة لوفلر</h3>
             <p>
-              • <strong>1. الإسكارس (<span class="en-term">Ascaris lumbricoides</span>):</strong> بيضة بنية ذهبية ذات قشرة سميكة متعرجة (<span class="en-term">Mammillated thick-shelled ova</span>) ⟵ ضفائر الديدان تسبب انسداداً معوياً ميكانيكياً أو صفراء انسدادية.<br>
-              • <strong>2. الأنكلستوما (<span class="en-term">Ancylostoma duodenale</span> — مصاصة الدماء):</strong> بيضة شفافة رقيقة الجدار بداخلها خلايا منقسمة (<span class="en-term">Segmented thin-shelled ova</span>) ⟵ تلتصق بأسنان كيتينية وتمتص <span class="math-pill">0.2 mL دم/يوم لكل دودة</span> مفرزة مضادات تجلط. <strong>أنيميا نقص حديد شرسة (<span class="en-term">Hb &lt; 6 g/dL</span>) + <span class="en-term">Hypoalbuminemia &amp; Edema</span> + <span class="en-term">Positive FOBT</span></strong>.<br>
-              • <strong>3. الديدان الدبوسية (<span class="en-term">Enterobius vermicularis</span>):</strong> بيضة مسطحة من جانب ومحدبة من الآخر كحرف <strong><span class="en-term">"D-Shaped Ova"</span></strong> ⟵ حكة شرجية ليلية عنيفة (<span class="en-term">Nocturnal perianal pruritus</span>). ⛔ <strong>تحليل البراز العادي سلبي في 90% من الحالات!</strong> الفحص الحاسم هو <strong>شريط السلوفان اللاصق صباحاً قبل الحمام (<span class="math-pill">Morning Scotch Tape Test</span>)</strong>.<br>
-              • <strong>4. بلهارسيا المستقيم (<span class="en-term">Schistosoma mansoni</span>):</strong> بيضة كبيرة ذات <strong>شوكة جانبية حادة (<span class="en-term">Prominent Lateral Spine</span>)</strong> ⟵ زحار مدمم وزوائد قولونية (<span class="en-term">Bilharzial Polyps</span>) وتليف بابي كبدي. </p>
+              • <strong>1. الإسكارس <bdi dir="ltr" class="paren-unit">(<span class="en-term">Ascaris lumbricoides</span>)</bdi>:</strong> بيضة بنية ذهبية ذات قشرة سميكة متعرجة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Mammillated thick-shelled ova</span>)</bdi> ⟵ ضفائر الديدان تسبب انسداداً معوياً ميكانيكياً أو صفراء انسدادية.<br>
+              • <strong>2. الأنكلستوما <bdi dir="ltr">(&#8288;<span class="en-term">Ancylostoma duodenale</span> — مصاصة الدماء):</strong> بيضة شفافة رقيقة الجدار بداخلها خلايا منقسمة (<span class="en-term">Segmented thin-shelled ova</span>&#8288;)</bdi> ⟵ تلتصق بأسنان كيتينية وتمتص <span class="math-pill">0.2 mL دم/يوم لكل دودة</span> مفرزة مضادات تجلط. <strong>أنيميا نقص حديد شرسة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hb &lt; 6 g/dL</span>)</bdi> + <span class="en-term">Hypoalbuminemia &amp; Edema</span> + <span class="en-term">Positive FOBT</span></strong>.<br>
+              • <strong>3. الديدان الدبوسية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Enterobius vermicularis</span>)</bdi>:</strong> بيضة مسطحة من جانب ومحدبة من الآخر كحرف <strong><span class="en-term">"D-Shaped Ova"</span></strong> ⟵ حكة شرجية ليلية عنيفة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Nocturnal perianal pruritus</span>)</bdi>. ⛔ <strong>تحليل البراز العادي سلبي في 90% من الحالات!</strong> الفحص الحاسم هو <strong>شريط السلوفان اللاصق صباحاً قبل الحمام (<span class="math-pill">Morning Scotch Tape Test</span>)</strong>.<br>
+              • <strong>4. بلهارسيا المستقيم <bdi dir="ltr" class="paren-unit">(<span class="en-term">Schistosoma mansoni</span>)</bdi>:</strong> بيضة كبيرة ذات <strong>شوكة جانبية حادة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Prominent Lateral Spine</span>)</bdi></strong> ⟵ زحار مدمم وزوائد قولونية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Bilharzial Polyps</span>)</bdi> وتليف بابي كبدي. </p>
             <div class="formula-box" style="border-right-color:var(--success);">
-              <strong>الممر الإيزينوفيلي ومتلازمة لوفلر (<span class="en-term">Eosinophilia &amp; Löffler's Syndrome</span>):</strong><br>
-              هجرة يرقات الديدان (<span class="en-term">Ascaris / Ancylostoma</span>) عبر الدم والرئة تحفز <span class="en-term">Th2 ➔ Interleukin-5 (IL-5)</span> فيرتفع <span class="math-pill">Absolute Eosinophils &gt; 500–1500/mcL (10–30%)</span> مع كحة ونهجان ورشاحات رئوية متنقلة (<span class="en-term">Migratory Pulmonary Infiltrates</span>).
+              <strong>الممر الإيزينوفيلي ومتلازمة لوفلر <bdi dir="ltr">(&#8288;<span class="en-term">Eosinophilia &amp; Löffler's Syndrome</span>&#8288;)</bdi>:</strong><br>
+              هجرة يرقات الديدان <bdi dir="ltr" class="paren-unit">(<span class="en-term">Ascaris / Ancylostoma</span>)</bdi> عبر الدم والرئة تحفز <span class="en-term">Th2 ➔ Interleukin-5 (IL-5)</span> فيرتفع <span class="math-pill">Absolute Eosinophils &gt; 500–1500/mcL (10–30%)</span> مع كحة ونهجان ورشاحات رئوية متنقلة <bdi dir="ltr">(&#8288;<span class="en-term">Migratory Pulmonary Infiltrates</span>&#8288;)</bdi>.
             </div>
           </div>
 
@@ -1938,20 +1958,20 @@
           <div class="level1-card" style="border-top: 5px solid var(--purple);">
             <h3 style="color:var(--purple);">💊 5. التسلسل الإلزامي لمضادات الأميبا وبروتوكولات إبادة الديدان</h3>
             <div class="formula-box" style="border-right-color:var(--purple);">
-              <strong>أ. القاعدة الذهبية لعلاج الأميبا النشطة (<span class="en-term">Mandatory Two-Step Sequence</span>):</strong><br>
-              1) <strong>أولاً — مضاد نسيجي (<span class="en-term">Tissue Amebicide</span> لقتل الـ <span class="en-term">Trophozoites</span>):</strong><br>
+              <strong>أ. القاعدة الذهبية لعلاج الأميبا النشطة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Mandatory Two-Step Sequence</span>)</bdi>:</strong><br>
+              1) <strong>أولاً — مضاد نسيجي <bdi dir="ltr">(&#8288;<span class="en-term">Tissue Amebicide</span> لقتل الـ <span class="en-term">Trophozoites</span>&#8288;)</bdi>:</strong><br>
               &nbsp;&nbsp;• <span class="trade-pill">Flagyl / Amrizole 500–750mg</span> (<span class="generic-pill">Metronidazole</span>) كل 8 ساعات لمدة <strong>7–10 أيام</strong>.<br>
               &nbsp;&nbsp;• <em>أو البديل السريع الأعلى التزاماً:</em> <span class="trade-pill">Protozole / Fasigyn 500mg</span> (<span class="generic-pill">Tinidazole</span>) <strong>2 جرام (4 أقراص معاً دفعة واحدة بعد العشاء) لمدة 3–5 أيام فقط!</strong><br>
-              2) <strong>ثانياً — مضاد تجويفي إلزامي (<span class="en-term">Luminal Amebicide</span> لنسف الـ <span class="en-term">Cysts</span> ومنع الانتكاس):</strong><br>
-              &nbsp;&nbsp;• <span class="trade-pill">Furamide 500mg</span> (<span class="generic-pill">Diloxanide Furoate</span> — أو المركب <span class="trade-pill">Furazol / Dimetrol</span>) قرص كل 8 ساعات بعد الأكل لمدة <strong>10 أيام كاملة</strong> (وفي الحوامل: <span class="generic-pill">Paromomycin</span>).<br>
-              • <strong>مضاد الطفيليات واسع المدى (<span class="en-term">Giardia &amp; Cryptosporidium</span>):</strong> <span class="trade-pill">Nanazoxid / Cryptonaz / Antizox 500mg</span> (<span class="generic-pill">Nitazoxanide</span> — يثبط إنزيم <span class="en-term">PFOR</span>) قرص كل 12 ساعة لمدة <strong>3 أيام</strong> (يلون البول باللون الأصفر الليموني الآمن).
+              2) <strong>ثانياً — مضاد تجويفي إلزامي <bdi dir="ltr">(&#8288;<span class="en-term">Luminal Amebicide</span> لنسف الـ <span class="en-term">Cysts</span> ومنع الانتكاس):</strong><br>
+              &nbsp;&nbsp;• <span class="trade-pill">Furamide 500mg</span> (<span class="generic-pill">Diloxanide Furoate</span> — أو المركب <span class="trade-pill">Furazol / Dimetrol</span>&#8288;)</bdi> قرص كل 8 ساعات بعد الأكل لمدة <strong>10 أيام كاملة</strong> (وفي الحوامل: <span class="generic-pill">Paromomycin</span>).<br>
+              • <strong>مضاد الطفيليات واسع المدى <bdi dir="ltr" class="paren-unit">(<span class="en-term">Giardia &amp; Cryptosporidium</span>)</bdi>:</strong> <span class="trade-pill">Nanazoxid / Cryptonaz / Antizox 500mg</span> (<span class="generic-pill">Nitazoxanide</span> — يثبط إنزيم <span class="en-term">PFOR</span>) قرص كل 12 ساعة لمدة <strong>3 أيام</strong> (يلون البول باللون الأصفر الليموني الآمن).
             </div>
             <p>
-              • <strong>ب. حوكمة طاردات الديدان (<span class="en-term">Benzimidazoles: Albendazole / Mebendazole</span> — تشل بلمرة <span class="en-term">Beta-tubulin</span> وتجوع الدودة):</strong><br>
+              • <strong>ب. حوكمة طاردات الديدان <bdi dir="ltr">(&#8288;<span class="en-term">Benzimidazoles: Albendazole / Mebendazole</span> — تشل بلمرة <span class="en-term">Beta-tubulin</span> وتجوع الدودة):</strong><br>
               &nbsp;&nbsp;— <strong>الإسكارس:</strong> <span class="trade-pill">Alzental / Bendax 400mg</span> جرعة واحدة (وتكرر بعد أسبوعين).<br>
               &nbsp;&nbsp;— <strong>الأنكلستوما:</strong> <span class="trade-pill">Alzental / Bendax 400mg</span> يومياً لمدة <strong>3 أيام متتالية</strong> + كورس حديد.<br>
-              &nbsp;&nbsp;— <strong>الدبوسية (<span class="en-term">Whole-Family 2-Dose Rule</span>):</strong> علاج <strong>جميع أفراد الأسرة في نفس اليوم</strong> بجرعة <span class="trade-pill">Alzental 400mg</span> أو <span class="trade-pill">Fluvermal / Vermizole</span>، وتُعاد الجرعة إجبارياً <strong>بعد 14 يوماً بالضبط</strong> + غلي الملايات وقص الأظافر!<br>
-              &nbsp;&nbsp;— 💡 <strong>قاعدة الامتصاص:</strong> للديدان داخل لمعة الأمعاء يُؤخذ على معدة فارغة. أما للديدان النسيجية (<span class="en-term">Hydatid Cyst</span>) فيؤخذ <strong>مع وجبة دسمة/لبن كامل الدسم ليرتفع امتصاصه 5 أضعاف!</strong>
+              &nbsp;&nbsp;— <strong>الدبوسية (<span class="en-term">Whole-Family 2-Dose Rule</span>&#8288;)</bdi>:</strong> علاج <strong>جميع أفراد الأسرة في نفس اليوم</strong> بجرعة <span class="trade-pill">Alzental 400mg</span> أو <span class="trade-pill">Fluvermal / Vermizole</span>، وتُعاد الجرعة إجبارياً <strong>بعد 14 يوماً بالضبط</strong> + غلي الملايات وقص الأظافر!<br>
+              &nbsp;&nbsp;— 💡 <strong>قاعدة الامتصاص:</strong> للديدان داخل لمعة الأمعاء يُؤخذ على معدة فارغة. أما للديدان النسيجية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hydatid Cyst</span>)</bdi> فيؤخذ <strong>مع وجبة دسمة/لبن كامل الدسم ليرتفع امتصاصه 5 أضعاف!</strong>
             </p>
           </div>
 
@@ -1960,11 +1980,11 @@
             <h3 style="color:var(--warning);">⚖️ 6. فخ الـ Ameboma، تفاعل الـ Disulfiram، والدرع القانوني بالتذكرة</h3>
             <div class="formula-box" style="border-right-color:var(--danger);">
               <strong>☠️ فخان قاتلان في الممارسة المصرية:</strong><br>
-              1) <strong>فخ الورم الأميبي الكاذب (<span class="en-term">The Cecal Ameboma Misdiagnosis Trap</span>):</strong> في الأميبا المزمنة يتكون نسيج حبيبي ليفي ضخم (<span class="en-term">Ameboma</span>) في الأعور أو القولون الصاعد يظهر بالسونار والأشعة المقطعية ككتلة صلبة تشبه سرطان القولون! لا تتسرع باستئصال القولون جراحياً قبل مراجعة تاريخ الزحار واختبارات الأميبا وإعطاء كورس <span class="generic-pill">Metronidazole</span> الذي يذيب الكتلة تماماً!<br>
-              2) <strong>تفاعل الديسولفيرام القاتل (<span class="en-term">Metronidazole Disulfiram-Like Reaction</span>):</strong> الفلاجيل والتينيدازول يثبطان إنزيم الكبد <span class="math-pill">Aldehyde Dehydrogenase</span>؛ إذا تناول المريض أي دواء شراب للكحة يحتوي على إيثانول/كحول أو غسول فم كحولي أو كحوليات أثناء الكورس وحتى <strong>72 ساعة بعد آخر قرص</strong>، تتراكم مادة <span class="en-term">Acetaldehyde</span> السامة فتفجر احمراراً صارخاً، قيئاً متفجراً، خفقاناً، وهبوطاً حاداً بالدورة الدموية!
+              1) <strong>فخ الورم الأميبي الكاذب <bdi dir="ltr">(&#8288;<span class="en-term">The Cecal Ameboma Misdiagnosis Trap</span>&#8288;)</bdi>:</strong> في الأميبا المزمنة يتكون نسيج حبيبي ليفي ضخم <bdi dir="ltr" class="paren-unit">(<span class="en-term">Ameboma</span>)</bdi> في الأعور أو القولون الصاعد يظهر بالسونار والأشعة المقطعية ككتلة صلبة تشبه سرطان القولون! لا تتسرع باستئصال القولون جراحياً قبل مراجعة تاريخ الزحار واختبارات الأميبا وإعطاء كورس <span class="generic-pill">Metronidazole</span> الذي يذيب الكتلة تماماً!<br>
+              2) <strong>تفاعل الديسولفيرام القاتل <bdi dir="ltr">(&#8288;<span class="en-term">Metronidazole Disulfiram-Like Reaction</span>&#8288;)</bdi>:</strong> الفلاجيل والتينيدازول يثبطان إنزيم الكبد <span class="math-pill">Aldehyde Dehydrogenase</span>؛ إذا تناول المريض أي دواء شراب للكحة يحتوي على إيثانول/كحول أو غسول فم كحولي أو كحوليات أثناء الكورس وحتى <strong>72 ساعة بعد آخر قرص</strong>، تتراكم مادة <span class="en-term">Acetaldehyde</span> السامة فتفجر احمراراً صارخاً، قيئاً متفجراً، خفقاناً، وهبوطاً حاداً بالدورة الدموية!
             </div>
             <p>
-              • <strong>التوثيق الدفاعي بالتذكرة (<span class="en-term">Defensive Charting &amp; Z-Line</span>):</strong> وثّق استقرار الحيويات، نفي الـ <span class="en-term">Nocturnal Symptoms &amp; Weight Loss</span>، فحص البطن والـ <span class="en-term">DRE</span>، سلامة الـ <span class="en-term">CBC (Normal Hb &amp; MCV)</span>، مطابقة طور الطفيل بالمعمل، وأغلق التذكرة بـ <span class="en-term">Z-Line</span>!
+              • <strong>التوثيق الدفاعي بالتذكرة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Defensive Charting &amp; Z-Line</span>)</bdi>:</strong> وثّق استقرار الحيويات، نفي الـ <span class="en-term">Nocturnal Symptoms &amp; Weight Loss</span>، فحص البطن والـ <span class="en-term">DRE</span>، سلامة الـ <span class="en-term">CBC (Normal Hb &amp; MCV)</span>، مطابقة طور الطفيل بالمعمل، وأغلق التذكرة بـ <span class="en-term">Z-Line</span>!
             </p>
           </div>
         </div>
@@ -1977,39 +1997,39 @@
                 <th>النتيجة في تحليل البراز أو الكلينيكال</th>
                 <th>المدلول الباثوفسيولوجي الدقيق</th>
                 <th>البروتوكول العلاجي المصري الموجه</th>
-                <th>الخطأ القاتل الذي يجب تجنبه (<span class="en-term">Fatal Trap</span>)</th>
+                <th>الخطأ القاتل الذي يجب تجنبه <bdi dir="ltr" class="paren-unit">(<span class="en-term">Fatal Trap</span>)</bdi></th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>E. histolytica Trophozoite (+ Ingested RBCs)</strong></td>
-                <td>غزو نسيجي نشط بإنزيم <span class="en-term">Histolysin</span> وقرح دورقية.</td>
-                <td><span class="trade-pill">Flagyl 500mg TID × 7–10d</span> (أو <span class="trade-pill">Protozole 2g × 3d</span>) <strong>متبوعاً إجبارياً بـ</strong> <span class="trade-pill">Furamide 500mg TID × 10d</span>.</td>
-                <td>الاكتفاء بالفلاجيل وحده يترك الأكياس (<span class="en-term">Cysts</span>) فتنتكس الحالة!</td>
+                <td data-label="النتيجة في تحليل البراز أو الكلينيكال"><strong>E. histolytica Trophozoite (+ Ingested RBCs)</strong></td>
+                <td data-label="المدلول الباثوفسيولوجي الدقيق">غزو نسيجي نشط بإنزيم <span class="en-term">Histolysin</span> وقرح دورقية.</td>
+                <td data-label="البروتوكول العلاجي المصري الموجه"><span class="trade-pill">Flagyl 500mg TID × 7–10d</span> (أو <span class="trade-pill">Protozole 2g × 3d</span>) <strong>متبوعاً إجبارياً بـ</strong> <span class="trade-pill">Furamide 500mg TID × 10d</span>.</td>
+                <td data-label="الخطأ القاتل الذي يجب تجنبه ( Fatal Trap )">الاكتفاء بالفلاجيل وحده يترك الأكياس <bdi dir="ltr" class="paren-unit">(<span class="en-term">Cysts</span>)</bdi> فتنتكس الحالة!</td>
               </tr>
               <tr>
-                <td><strong>E. histolytica Cysts Only (بدون زحار)</strong></td>
-                <td>طور كيسي خامل؛ الأعراض غالباً بسبب <span class="en-term">IBS</span>.</td>
-                <td>مطهر تجويفي فقط <span class="trade-pill">Furamide 500mg TID × 10d</span> + علاج الـ <span class="en-term">IBS</span>.</td>
-                <td>إعطاء الفلاجيل للأكياس (صفر مفعول على الـ <span class="en-term">Cysts</span> ويدمر الفلورا!).</td>
+                <td data-label="النتيجة في تحليل البراز أو الكلينيكال"><strong>E. histolytica Cysts Only (بدون زحار)</strong></td>
+                <td data-label="المدلول الباثوفسيولوجي الدقيق">طور كيسي خامل؛ الأعراض غالباً بسبب <span class="en-term">IBS</span>.</td>
+                <td data-label="البروتوكول العلاجي المصري الموجه">مطهر تجويفي فقط <span class="trade-pill">Furamide 500mg TID × 10d</span> + علاج الـ <span class="en-term">IBS</span>.</td>
+                <td data-label="الخطأ القاتل الذي يجب تجنبه ( Fatal Trap )">إعطاء الفلاجيل للأكياس (صفر مفعول على الـ <span class="en-term">Cysts</span> ويدمر الفلورا!).</td>
               </tr>
               <tr>
-                <td><strong>مخاط مدمم + Pus Cells 0–2 + Low MCV في مسن</strong></td>
-                <td>نزيف ورمي متقرح بدون استجابة التهابية صديدية.</td>
-                <td>فحص شرجي إصبعى (<span class="en-term">DRE</span>) + منظار قولون عاجل (<span class="en-term">Colonoscopy</span>).</td>
-                <td>تشخيصه كـ «أميبا مزمنة» وتفويت <span class="en-term">Ulcerated Colorectal Cancer</span>!</td>
+                <td data-label="النتيجة في تحليل البراز أو الكلينيكال"><strong>مخاط مدمم + Pus Cells 0–2 + Low MCV في مسن</strong></td>
+                <td data-label="المدلول الباثوفسيولوجي الدقيق">نزيف ورمي متقرح بدون استجابة التهابية صديدية.</td>
+                <td data-label="البروتوكول العلاجي المصري الموجه">فحص شرجي إصبعى <bdi dir="ltr" class="paren-unit">(<span class="en-term">DRE</span>)</bdi> + منظار قولون عاجل <bdi dir="ltr" class="paren-unit">(<span class="en-term">Colonoscopy</span>)</bdi>.</td>
+                <td data-label="الخطأ القاتل الذي يجب تجنبه ( Fatal Trap )">تشخيصه كـ «أميبا مزمنة» وتفويت <span class="en-term">Ulcerated Colorectal Cancer</span>!</td>
               </tr>
               <tr>
-                <td><strong>Pus Cells &gt; 30/HPF + RBCs + Fever</strong></td>
-                <td>عدوى بكتيرية غازية (<span class="en-term">Invasive Shigella/Salmonella</span>).</td>
-                <td><span class="trade-pill">Ciprofar / Ciprobay 500mg BID × 5d</span> + إرواء.</td>
-                <td>كتابة <span class="trade-pill">Antinal</span> (لا يُمتص للدم) أو حقن <span class="trade-pill">Buscopan</span> (<span class="en-term">Toxic Megacolon</span>)!</td>
+                <td data-label="النتيجة في تحليل البراز أو الكلينيكال"><strong>Pus Cells &gt; 30/HPF + RBCs + Fever</strong></td>
+                <td data-label="المدلول الباثوفسيولوجي الدقيق">عدوى بكتيرية غازية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Invasive Shigella/Salmonella</span>)</bdi>.</td>
+                <td data-label="البروتوكول العلاجي المصري الموجه"><span class="trade-pill">Ciprofar / Ciprobay 500mg BID × 5d</span> + إرواء.</td>
+                <td data-label="الخطأ القاتل الذي يجب تجنبه ( Fatal Trap )">كتابة <span class="trade-pill">Antinal</span> (لا يُمتص للدم) أو حقن <span class="trade-pill">Buscopan</span> <bdi dir="ltr" class="paren-unit">(<span class="en-term">Toxic Megacolon</span>)</bdi>!</td>
               </tr>
               <tr>
-                <td><strong>حكة شرجية ليلية في طفل (Enterobius)</strong></td>
-                <td>هجرة الإناث ليلاً لوضع بيض <span class="en-term">D-shaped</span> حول الشرج.</td>
-                <td>تشخيص بـ <span class="en-term">Scotch Tape</span> + علاج <strong>كل الأسرة</strong> بـ <span class="trade-pill">Alzental 400mg</span> يكرر <strong>بعد 14 يوماً</strong>.</td>
-                <td>الاعتماد على تحليل البراز العادي أو علاج الطفل بمفرده جرعة واحدة!</td>
+                <td data-label="النتيجة في تحليل البراز أو الكلينيكال"><strong>حكة شرجية ليلية في طفل (Enterobius)</strong></td>
+                <td data-label="المدلول الباثوفسيولوجي الدقيق">هجرة الإناث ليلاً لوضع بيض <span class="en-term">D-shaped</span> حول الشرج.</td>
+                <td data-label="البروتوكول العلاجي المصري الموجه">تشخيص بـ <span class="en-term">Scotch Tape</span> + علاج <strong>كل الأسرة</strong> بـ <span class="trade-pill">Alzental 400mg</span> يكرر <strong>بعد 14 يوماً</strong>.</td>
+                <td data-label="الخطأ القاتل الذي يجب تجنبه ( Fatal Trap )">الاعتماد على تحليل البراز العادي أو علاج الطفل بمفرده جرعة واحدة!</td>
               </tr>
             </tbody>
           </table>
@@ -2024,7 +2044,7 @@
               ✅ متتبع إنجاز المحطات الإكلينيكية (Micro-sections Study Progress Tracker)
             </div>
             <p style="font-size:0.83rem; color:var(--text-secondary); margin-top:0.15rem;">
-              ضع علامة صح (<span class="en-term">Checkbox</span>) أمام كل محطة تنتهي من مذاكرتها ومراجعتها لتعرف بدقة ما أنجزته وما تبقى لك (يُحفظ تلقائياً في متصفحك).
+              ضع علامة صح <bdi dir="ltr" class="paren-unit">(<span class="en-term">Checkbox</span>)</bdi> أمام كل محطة تنتهي من مذاكرتها ومراجعتها لتعرف بدقة ما أنجزته وما تبقى لك (يُحفظ تلقائياً في متصفحك).
             </p>
           </div>
           <div class="micro-progress-stats">
@@ -2076,24 +2096,24 @@
               </label>
               <span class="micro-badge">Micro-section 1</span>
               <span class="sub-badge">Subsection A: Cytolytic vs Brush-Border Mechanics</span>
-              <span class="acc-title">الهندسة الإمراضية: الاختراق النسيجي للأميبا (<span class="en-term">Flask-Shaped Ulcers</span>) مقابل الحصار السطحي للجيارديا (<span class="en-term">Steatorrhea</span>) والـ <span class="en-term">Red Flags</span></span>
+              <span class="acc-title">الهندسة الإمراضية: الاختراق النسيجي للأميبا <bdi dir="ltr" class="paren-unit">(<span class="en-term">Flask-Shaped Ulcers</span>)</bdi> مقابل الحصار السطحي للجيارديا <bdi dir="ltr" class="paren-unit">(<span class="en-term">Steatorrhea</span>)</bdi> والـ <span class="en-term">Red Flags</span></span>
             </div>
             <span class="acc-chevron">▼</span>
           </div>
           <div class="accordion-body">
             <div class="grid-2" style="margin-bottom:0.85rem;">
               <div class="calc-card" style="border-top:4px solid var(--danger);">
-                <div class="calc-title" style="color:var(--danger);">🩸 1. الاختراق النسيجي التآكلي للأميبا (<span class="en-term">Entamoeba histolytica Cytolysis</span>)</div>
+                <div class="calc-title" style="color:var(--danger);">🩸 1. الاختراق النسيجي التآكلي للأميبا <bdi dir="ltr">(&#8288;<span class="en-term">Entamoeba histolytica Cytolysis</span>&#8288;)</bdi></div>
                 <p style="font-size:0.85rem;">
-                  • بمجرد تحول الكيس (<span class="en-term">Cyst</span>) إلى طور الناشط الحركي (<span class="en-term">Trophozoite</span>) في القولون، يلتصق بالخلايا الطلائية عبر بروتين <span class="en-term">Gal/GalNAc Lectin</span> ويفرز ترسانة إنزيمات حالة للخلايا: <strong><span class="en-term">Histolysin, Amoebapores &amp; Cysteine Proteinases</span></strong>.<br>
-                  • <strong>القرح دورقية الشكل (<span class="en-term">Classic Flask-Shaped Ulcers</span>):</strong> تذيب النواشط الطبقة المخاطية (<span class="en-term">Mucosa</span>) بفتحة ضيقة. وعندما تصل للطبقة تحت المخاطية الرخوة (<span class="en-term">Submucosa</span>) وتصطدم بالطبقة العضلية (<span class="en-term">Muscularis propria</span>)، تتمدد أفقياً كقاع الدورق، مهتكة الشعيرات الدموية ومفجرة <strong>الزحار الأميبي المدمم والمخاطي والتعنية (<span class="en-term">Amebic Dysentery &amp; Tenesmus</span>)</strong>. وقد تعبر الوريد البابي لتصنع <strong>خراج الكبد الأميبي (<span class="en-term">Amebic Liver Abscess — Anchovy-paste pus</span>)</strong>. </p>
+                  • بمجرد تحول الكيس <bdi dir="ltr" class="paren-unit">(<span class="en-term">Cyst</span>)</bdi> إلى طور الناشط الحركي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Trophozoite</span>)</bdi> في القولون، يلتصق بالخلايا الطلائية عبر بروتين <span class="en-term">Gal/GalNAc Lectin</span> ويفرز ترسانة إنزيمات حالة للخلايا: <strong><span class="en-term">Histolysin, Amoebapores &amp; Cysteine Proteinases</span></strong>.<br>
+                  • <strong>القرح دورقية الشكل <bdi dir="ltr" class="paren-unit">(<span class="en-term">Classic Flask-Shaped Ulcers</span>)</bdi>:</strong> تذيب النواشط الطبقة المخاطية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Mucosa</span>)</bdi> بفتحة ضيقة. وعندما تصل للطبقة تحت المخاطية الرخوة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Submucosa</span>)</bdi> وتصطدم بالطبقة العضلية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Muscularis propria</span>)</bdi>، تتمدد أفقياً كقاع الدورق، مهتكة الشعيرات الدموية ومفجرة <strong>الزحار الأميبي المدمم والمخاطي والتعنية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Amebic Dysentery &amp; Tenesmus</span>)</bdi></strong>. وقد تعبر الوريد البابي لتصنع <strong>خراج الكبد الأميبي <bdi dir="ltr">(&#8288;<span class="en-term">Amebic Liver Abscess — Anchovy-paste pus</span>&#8288;)</bdi></strong>. </p>
               </div>
               <div class="calc-card" style="border-top:4px solid var(--primary);">
-                <div class="calc-title">🧈 2. الالتصاق الفيزيائي السطحي للجيارديا (<span class="en-term">Giardia lamblia Brush-Border Blanket</span>)</div>
+                <div class="calc-title">🧈 2. الالتصاق الفيزيائي السطحي للجيارديا <bdi dir="ltr">(&#8288;<span class="en-term">Giardia lamblia Brush-Border Blanket</span>&#8288;)</bdi></div>
                 <p style="font-size:0.85rem;">
-                  • على عكس الأميبا، تستوطن <span class="en-term">Giardia lamblia (duodenalis)</span> الأمعاء الدقيقة العلوية (<span class="en-term">Duodenum &amp; Proximal Jejunum</span>) <strong>ولا تخترق الأنسجة ولا تسبب نزيفاً أو صديداً!</strong><br>
-                  • يمتلك الـ <span class="en-term">Trophozoite</span> قرصاً ماصاً بطنياً (<span class="en-term">Ventral Adhesive Sucking Disk</span>) يلتصق بالحافة الفرشاتية للخلايا المعوية (<span class="en-term">Enterocyte Brush Border</span>). فيصنع سجادة عازلة وتسطحاً للخملات (<span class="en-term">Villous blunting &amp; Secondary Lactase Deficiency</span>).<br>
-                  • <strong>البصمة السريرية (اختبار طفو البراز في الماء):</strong> سوء امتصاص الدهون والفيتامينات الذائبة في الدهون (<span class="en-term">A, D, E, K</span>) يفجر <strong>إسهالاً دهنياً باهتاً. رغوياً، يطفو فوق ماء المرحاض كأنه بقع زيت، ذا رائحة كبريتية كريهة جداً (<span class="en-term">Pale, Greasy, Floating, Foul-Smelling Steatorrhea</span>)</strong> بدون نقطة دم واحدة! </p>
+                  • على عكس الأميبا، تستوطن <span class="en-term">Giardia lamblia (duodenalis)</span> الأمعاء الدقيقة العلوية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Duodenum &amp; Proximal Jejunum</span>)</bdi> <strong>ولا تخترق الأنسجة ولا تسبب نزيفاً أو صديداً!</strong><br>
+                  • يمتلك الـ <span class="en-term">Trophozoite</span> قرصاً ماصاً بطنياً <bdi dir="ltr" class="paren-unit">(<span class="en-term">Ventral Adhesive Sucking Disk</span>)</bdi> يلتصق بالحافة الفرشاتية للخلايا المعوية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Enterocyte Brush Border</span>)</bdi>. فيصنع سجادة عازلة وتسطحاً للخملات <bdi dir="ltr">(&#8288;<span class="en-term">Villous blunting &amp; Secondary Lactase Deficiency</span>&#8288;)</bdi>.<br>
+                  • <strong>البصمة السريرية (اختبار طفو البراز في الماء):</strong> سوء امتصاص الدهون والفيتامينات الذائبة في الدهون <bdi dir="ltr" class="paren-unit">(<span class="en-term">A, D, E, K</span>)</bdi> يفجر <strong>إسهالاً دهنياً باهتاً. رغوياً، يطفو فوق ماء المرحاض كأنه بقع زيت، ذا رائحة كبريتية كريهة جداً <bdi dir="ltr">(&#8288;<span class="en-term">Pale, Greasy, Floating, Foul-Smelling Steatorrhea</span>&#8288;)</bdi></strong> بدون نقطة دم واحدة! </p>
               </div>
             </div>
 
@@ -2103,35 +2123,35 @@
                   <tr>
                     <th>المؤشرات السريرية والفحص بالترياج</th>
                     <th>الآلية الفسيولوجية المرضية المستترة</th>
-                    <th>مستوى الخطورة (<span class="en-term">Risk Tier</span>)</th>
-                    <th>القرار والتوجيه السريري الحاسم (<span class="en-term">Disposition &amp; Action</span>)</th>
+                    <th>مستوى الخطورة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Risk Tier</span>)</bdi></th>
+                    <th>القرار والتوجيه السريري الحاسم <bdi dir="ltr" class="paren-unit">(<span class="en-term">Disposition &amp; Action</span>)</bdi></th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <td>مغص متكرر حول السرة مع إسهال دهني باهت يطفو في الحمام (<span class="en-term">Steatorrhea</span>)، بدون حرارة، وبطن لينة.</td>
-                    <td>حصار فيزيائي لخملات الاثني عشر بواسطة <span class="en-term">Giardia lamblia</span>.</td>
-                    <td><strong>منخفض الخطورة</strong><br><span class="en-term">Outpatient Malabsorptive</span></td>
-                    <td>علاج خارجي بالعيادة بكورس مضاد الجيارديا الفموي (<span class="trade-pill">Protozole 2g</span> أو <span class="trade-pill">Flagyl</span> أو <span class="trade-pill">Nanazoxid</span>).</td>
+                    <td data-label="المؤشرات السريرية والفحص بالترياج">مغص متكرر حول السرة مع إسهال دهني باهت يطفو في الحمام <bdi dir="ltr" class="paren-unit">(<span class="en-term">Steatorrhea</span>)</bdi>، بدون حرارة، وبطن لينة.</td>
+                    <td data-label="الآلية الفسيولوجية المرضية المستترة">حصار فيزيائي لخملات الاثني عشر بواسطة <span class="en-term">Giardia lamblia</span>.</td>
+                    <td data-label="مستوى الخطورة ( Risk Tier )"><strong>منخفض الخطورة</strong><br><span class="en-term">Outpatient Malabsorptive</span></td>
+                    <td data-label="القرار والتوجيه السريري الحاسم ( Disposition &amp; Action )">علاج خارجي بالعيادة بكورس مضاد الجيارديا الفموي (<span class="trade-pill">Protozole 2g</span> أو <span class="trade-pill">Flagyl</span> أو <span class="trade-pill">Nanazoxid</span>).</td>
                   </tr>
                   <tr>
-                    <td>مريض زحار أميبي يحضر بحمى &gt;39.5°C، نبض 130، هبوط ضغط، وبطن منتفخة كالبالون شديدة الألم مع خمول.</td>
-                    <td>تدمير ضفيرة <span class="en-term">Myenteric Plexus</span> وتمدد القولون المستعرض &gt;6 سم (<span class="en-term">Toxic Megacolon</span>).</td>
-                    <td><strong>حرج وقاتل</strong><br><span class="en-term">Fulminant Toxic Megacolon</span></td>
-                    <td>غرفة الإنعاش فوراً، صيام تام (<span class="en-term">NPO</span>)، رايل (<span class="en-term">NGT</span>)، محاليل ومضادات وريدية (<span class="generic-pill">IV Metronidazole + Ceftriaxone</span>)، واستشارة جراحة عاجلة.</td>
+                    <td data-label="المؤشرات السريرية والفحص بالترياج">مريض زحار أميبي يحضر بحمى &gt;39.5°C، نبض 130، هبوط ضغط، وبطن منتفخة كالبالون شديدة الألم مع خمول.</td>
+                    <td data-label="الآلية الفسيولوجية المرضية المستترة">تدمير ضفيرة <span class="en-term">Myenteric Plexus</span> وتمدد القولون المستعرض &gt;6 سم <bdi dir="ltr" class="paren-unit">(<span class="en-term">Toxic Megacolon</span>)</bdi>.</td>
+                    <td data-label="مستوى الخطورة ( Risk Tier )"><strong>حرج وقاتل</strong><br><span class="en-term">Fulminant Toxic Megacolon</span></td>
+                    <td data-label="القرار والتوجيه السريري الحاسم ( Disposition &amp; Action )">غرفة الإنعاش فوراً، صيام تام <bdi dir="ltr" class="paren-unit">(<span class="en-term">NPO</span>)</bdi>، رايل <bdi dir="ltr" class="paren-unit">(<span class="en-term">NGT</span>)</bdi>، محاليل ومضادات وريدية (<span class="generic-pill">IV Metronidazole + Ceftriaxone</span>)، واستشارة جراحة عاجلة.</td>
                   </tr>
                   <tr>
-                    <td>مريض زحار مدمم مع تحجر البطن كالخشب (<span class="en-term">Board-like rigidity</span>) وألم ارتدادي صارخ (<span class="en-term">Rebound tenderness</span>).</td>
-                    <td>انفجار قرحة أميبية دورقية عميقة وتسرب البراز للبريتون (<span class="en-term">Amebic Colonic Perforation</span>).</td>
-                    <td><strong>كارثة جراحية</strong><br><span class="en-term">Perforated Peritonitis</span></td>
-                    <td>إلغاء أدوية الباطنة ونقل فوري لغرفة العمليات الجراحية (<span class="en-term">Exploratory Laparotomy</span>).</td>
+                    <td data-label="المؤشرات السريرية والفحص بالترياج">مريض زحار مدمم مع تحجر البطن كالخشب <bdi dir="ltr" class="paren-unit">(<span class="en-term">Board-like rigidity</span>)</bdi> وألم ارتدادي صارخ <bdi dir="ltr" class="paren-unit">(<span class="en-term">Rebound tenderness</span>)</bdi>.</td>
+                    <td data-label="الآلية الفسيولوجية المرضية المستترة">انفجار قرحة أميبية دورقية عميقة وتسرب البراز للبريتون <bdi dir="ltr" class="paren-unit">(<span class="en-term">Amebic Colonic Perforation</span>)</bdi>.</td>
+                    <td data-label="مستوى الخطورة ( Risk Tier )"><strong>كارثة جراحية</strong><br><span class="en-term">Perforated Peritonitis</span></td>
+                    <td data-label="القرار والتوجيه السريري الحاسم ( Disposition &amp; Action )">إلغاء أدوية الباطنة ونقل فوري لغرفة العمليات الجراحية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Exploratory Laparotomy</span>)</bdi>.</td>
                   </tr>
                 </tbody>
               </table>
             </div>
 
             <div class="callout callout-danger">
-              <div class="callout-title">☠️ Intern Mistake: فخ حقن البوسكوبان في الزحار المدمم الحاد (<span class="en-term">Anticholinergic-Induced Toxic Megacolon</span>)</div>
+              <div class="callout-title">☠️ Intern Mistake: فخ حقن البوسكوبان في الزحار المدمم الحاد <bdi dir="ltr">(&#8288;<span class="en-term">Anticholinergic-Induced Toxic Megacolon</span>&#8288;)</bdi></div>
               <p>إياك وحقن مريض يعاني من إسهال زحاري مدمم وحرارة بأمبول <span class="trade-pill">Buscopan</span> أو إعطائه <span class="trade-pill">Imodium</span> لتسكين المغص! شل عضلات القولون الملتهبة والضعيفة يحبس الغازات والسموم داخل التجويف ويفجر حالة <strong><span class="en-term">Toxic Megacolon</span> وانثقاب القولون القاتل</strong> داخل الاستقبال!</p>
             </div>
           </div>
@@ -2147,7 +2167,7 @@
               </label>
               <span class="micro-badge">Micro-section 2</span>
               <span class="sub-badge">Subsection A: Presentations &amp; Dangerous Mimics</span>
-              <span class="acc-title">تفكيك المتلازمة الطفيلية (<span class="en-term">Tenesmus &amp; Meteorism</span>) واصطياد الكوارث الـ 4 المتنكرة (<span class="en-term">CRC, UC, Pelvic Appendicitis &amp; Diverticulitis</span>)</span>
+              <span class="acc-title">تفكيك المتلازمة الطفيلية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Tenesmus &amp; Meteorism</span>)</bdi> واصطياد الكوارث الـ 4 المتنكرة <bdi dir="ltr">(&#8288;<span class="en-term">CRC, UC, Pelvic Appendicitis &amp; Diverticulitis</span>&#8288;)</bdi></span>
             </div>
             <span class="acc-chevron">▼</span>
           </div>
@@ -2156,15 +2176,15 @@
               <div class="calc-card" style="border-top:4px solid var(--primary);">
                 <div class="calc-title">🔄 1. آليات الشكوى الرباعية لمرضى الطفيليات</div>
                 <p style="font-size:0.85rem;">
-                  • <strong>الإسهال المزمن المتقطع (<span class="en-term">Chronic Intermittent Diarrhea</span>):</strong> تأرجح الطفيل بين طور الهجوم النشط (<span class="en-term">Trophozoite</span>) وطور التكيس الكامن (<span class="en-term">Cyst phase</span>) تحت ضغط المناعة، مما يعطي خداعاً سريرياً بالشفاء المؤقت.<br>
-                  • <strong>التعنية الزحارية الحادة (<span class="en-term">Rectal Tenesmus</span>):</strong> التهاب مخاطية المستقيم ينبه مستقبلات الشد العصبية (<span class="en-term">Rectal stretch mechanoreceptors</span>) باستمرار فترسل للمخ إشارات كاذبة بامتلاء المستقيم. مما يسبب رغبة ملحة ومؤلمة في التبرز لا تخرج سوى قطرات مخاط ودم.<br>
-                  • <strong>الانتفاخ والغازات الكريهة (<span class="en-term">Meteorism &amp; Malodorous Stool</span>):</strong> تخمير الكربوهيدرات وتعفن الأحماض الدهنية والبروتينات غير الممتصة منتجاً غازات الكبريتيد والميثان. </p>
+                  • <strong>الإسهال المزمن المتقطع <bdi dir="ltr" class="paren-unit">(<span class="en-term">Chronic Intermittent Diarrhea</span>)</bdi>:</strong> تأرجح الطفيل بين طور الهجوم النشط <bdi dir="ltr" class="paren-unit">(<span class="en-term">Trophozoite</span>)</bdi> وطور التكيس الكامن <bdi dir="ltr" class="paren-unit">(<span class="en-term">Cyst phase</span>)</bdi> تحت ضغط المناعة، مما يعطي خداعاً سريرياً بالشفاء المؤقت.<br>
+                  • <strong>التعنية الزحارية الحادة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Rectal Tenesmus</span>)</bdi>:</strong> التهاب مخاطية المستقيم ينبه مستقبلات الشد العصبية <bdi dir="ltr">(&#8288;<span class="en-term">Rectal stretch mechanoreceptors</span>&#8288;)</bdi> باستمرار فترسل للمخ إشارات كاذبة بامتلاء المستقيم. مما يسبب رغبة ملحة ومؤلمة في التبرز لا تخرج سوى قطرات مخاط ودم.<br>
+                  • <strong>الانتفاخ والغازات الكريهة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Meteorism &amp; Malodorous Stool</span>)</bdi>:</strong> تخمير الكربوهيدرات وتعفن الأحماض الدهنية والبروتينات غير الممتصة منتجاً غازات الكبريتيد والميثان. </p>
               </div>
               <div class="calc-card" style="border-top:4px solid var(--danger);">
-                <div class="calc-title" style="color:var(--danger);">🧤 2. لؤلؤة الفحص الشرجي الإصبعي (<span class="en-term">Mandatory DRE</span>) وقاعدة الشهية</div>
+                <div class="calc-title" style="color:var(--danger);">🧤 2. لؤلؤة الفحص الشرجي الإصبعي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Mandatory DRE</span>)</bdi> وقاعدة الشهية</div>
                 <p style="font-size:0.85rem;">
-                  • <strong>قاعدة <span class="en-term">DRE</span> في التعنية المزمنة:</strong> أي مريض فوق 45–50 عاماً يشكو من تعنية ودم ومخاط بالبراز يُحظر علاجه كـ «أميبا مزمنة» قبل ارتداء القفاز وإجراء فحص شرجي إصبعي (<span class="en-term">Digital Rectal Examination - DRE</span>) لاستبعاد <strong>كتلة سرطان المستقيم السفلي (<span class="en-term">Low Rectal Carcinoma</span>)</strong> التي تطالها إصبع الفاحص!<br>
-                  • <strong>قاعدة الشهية (<span class="en-term">Appetite vs Anorexia Rule</span>):</strong> مريض الأميبا أو الجيارديا يحتفظ بشهيته للطعام (<span class="en-term">Preserved appetite</span>). أما المريض الذي يعاني من مغص وتعنية مع <strong>انعدام شهية قطعي (<span class="en-term">Absolute Anorexia</span>)</strong> فهو يعاني من التهاب زائدة دودية حوضية (<span class="en-term">Pelvic Appendicitis</span>) حتى يثبت العكس! </p>
+                  • <strong>قاعدة <span class="en-term">DRE</span> في التعنية المزمنة:</strong> أي مريض فوق 45–50 عاماً يشكو من تعنية ودم ومخاط بالبراز يُحظر علاجه كـ «أميبا مزمنة» قبل ارتداء القفاز وإجراء فحص شرجي إصبعي <bdi dir="ltr">(&#8288;<span class="en-term">Digital Rectal Examination - DRE</span>&#8288;)</bdi> لاستبعاد <strong>كتلة سرطان المستقيم السفلي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Low Rectal Carcinoma</span>)</bdi></strong> التي تطالها إصبع الفاحص!<br>
+                  • <strong>قاعدة الشهية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Appetite vs Anorexia Rule</span>)</bdi>:</strong> مريض الأميبا أو الجيارديا يحتفظ بشهيته للطعام <bdi dir="ltr" class="paren-unit">(<span class="en-term">Preserved appetite</span>)</bdi>. أما المريض الذي يعاني من مغص وتعنية مع <strong>انعدام شهية قطعي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Absolute Anorexia</span>)</bdi></strong> فهو يعاني من التهاب زائدة دودية حوضية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Pelvic Appendicitis</span>)</bdi> حتى يثبت العكس! </p>
               </div>
             </div>
 
@@ -2172,36 +2192,36 @@
               <table class="clinical-table">
                 <thead>
                   <tr>
-                    <th>الكارثة المتنكرة (<span class="en-term">The Mimic</span>)</th>
+                    <th>الكارثة المتنكرة <bdi dir="ltr" class="paren-unit">(<span class="en-term">The Mimic</span>)</bdi></th>
                     <th>العرض الظاهري المخادع</th>
                     <th>البصمة الحقيقية وعلامة الاصطياد بجانب السرير</th>
-                    <th>الإجراء السريري الفوري المنقذ للحياة (<span class="en-term">Action Plan</span>)</th>
+                    <th>الإجراء السريري الفوري المنقذ للحياة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Action Plan</span>)</bdi></th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <td><strong>1. سرطان القولون والمستقيم</strong><br><span class="en-term">Colorectal Carcinoma (CRC)</span></td>
-                    <td>تعنية مزمنة وبراز مدمم ومخاطي متكرر لشهور يُعالج بالفلاجيل.</td>
-                    <td>السن <strong>&gt; 50 عاماً</strong>، فقدان وزن، أنيميا نقص حديد (<span class="en-term">Low MCV</span>)، و<strong>مخاط مدمم مع غياب الصديد بالبراز (<span class="en-term">Pus cells 0–2/HPF</span>)</strong> أو كتلة محسوسة بالـ <span class="en-term">DRE</span>.</td>
-                    <td>حظر الفلاجيل العشوائي وإحالة فورية لإجراء <strong>منظار قولون شامل وخزعات (<span class="en-term">Full Colonoscopy</span>)</strong>.</td>
+                    <td data-label="الكارثة المتنكرة ( The Mimic )"><strong>1. سرطان القولون والمستقيم</strong><br><span class="en-term">Colorectal Carcinoma (CRC)</span></td>
+                    <td data-label="العرض الظاهري المخادع">تعنية مزمنة وبراز مدمم ومخاطي متكرر لشهور يُعالج بالفلاجيل.</td>
+                    <td data-label="البصمة الحقيقية وعلامة الاصطياد بجانب السرير">السن <strong>&gt; 50 عاماً</strong>، فقدان وزن، أنيميا نقص حديد <bdi dir="ltr" class="paren-unit">(<span class="en-term">Low MCV</span>)</bdi>، و<strong>مخاط مدمم مع غياب الصديد بالبراز <bdi dir="ltr" class="paren-unit">(<span class="en-term">Pus cells 0–2/HPF</span>)</bdi></strong> أو كتلة محسوسة بالـ <span class="en-term">DRE</span>.</td>
+                    <td data-label="الإجراء السريري الفوري المنقذ للحياة ( Action Plan )">حظر الفلاجيل العشوائي وإحالة فورية لإجراء <strong>منظار قولون شامل وخزعات <bdi dir="ltr" class="paren-unit">(<span class="en-term">Full Colonoscopy</span>)</bdi></strong>.</td>
                   </tr>
                   <tr>
-                    <td><strong>2. القولون التقرحي المناعي</strong><br><span class="en-term">Ulcerative Colitis (UC - IBD)</span></td>
-                    <td>مغص وتعنية وإسهال مدمم بصديد في شاب لا يستجيب لمضادات الأميبا.</td>
-                    <td><strong>إسهال ليلي يوقظ المريض من النوم</strong>، أعراض خارج معوية (التهاب مفاصل/قزحية/حمامى عقدة)، و<strong><span class="math-pill">Fecal Calprotectin &gt; 500 mcg/g</span></strong>.</td>
-                    <td>إيقاف الفلاجيل العشوائي وإحالة لمنظار قولون وسحب خزعات لبدء الـ <span class="generic-pill">5-ASA / Steroids / Biologics</span>.</td>
+                    <td data-label="الكارثة المتنكرة ( The Mimic )"><strong>2. القولون التقرحي المناعي</strong><br><span class="en-term">Ulcerative Colitis (UC - IBD)</span></td>
+                    <td data-label="العرض الظاهري المخادع">مغص وتعنية وإسهال مدمم بصديد في شاب لا يستجيب لمضادات الأميبا.</td>
+                    <td data-label="البصمة الحقيقية وعلامة الاصطياد بجانب السرير"><strong>إسهال ليلي يوقظ المريض من النوم</strong>، أعراض خارج معوية (التهاب مفاصل/قزحية/حمامى عقدة)، و<strong><span class="math-pill">Fecal Calprotectin &gt; 500 mcg/g</span></strong>.</td>
+                    <td data-label="الإجراء السريري الفوري المنقذ للحياة ( Action Plan )">إيقاف الفلاجيل العشوائي وإحالة لمنظار قولون وسحب خزعات لبدء الـ <span class="generic-pill">5-ASA / Steroids / Biologics</span>.</td>
                   </tr>
                   <tr>
-                    <td><strong>3. الزائدة الدودية الحوضية</strong><br><span class="en-term">Pelvic Appendicitis</span></td>
-                    <td>تعنية مفاجئة وإسهال مخاطي خفيف مع مغص وغثيان.</td>
-                    <td>الزائدة الحوضية الملتهبة تلامس جدار المستقيم فتهيجه؛ العلامة الكاشفة هي <strong>فقدان الشهية القطعي (<span class="en-term">Absolute Anorexia</span>)</strong> وتمركز الألم بالـ <span class="en-term">RLQ / Suprapubic</span> مع <span class="en-term">Leukocytosis</span>.</td>
-                    <td>منع مضادات التقلص والمسكنات، عمل سونار بطن وحوض (<span class="en-term">Abdominal/Pelvic US</span>)، واستدعاء الجراح فوراً.</td>
+                    <td data-label="الكارثة المتنكرة ( The Mimic )"><strong>3. الزائدة الدودية الحوضية</strong><br><span class="en-term">Pelvic Appendicitis</span></td>
+                    <td data-label="العرض الظاهري المخادع">تعنية مفاجئة وإسهال مخاطي خفيف مع مغص وغثيان.</td>
+                    <td data-label="البصمة الحقيقية وعلامة الاصطياد بجانب السرير">الزائدة الحوضية الملتهبة تلامس جدار المستقيم فتهيجه؛ العلامة الكاشفة هي <strong>فقدان الشهية القطعي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Absolute Anorexia</span>)</bdi></strong> وتمركز الألم بالـ <span class="en-term">RLQ / Suprapubic</span> مع <span class="en-term">Leukocytosis</span>.</td>
+                    <td data-label="الإجراء السريري الفوري المنقذ للحياة ( Action Plan )">منع مضادات التقلص والمسكنات، عمل سونار بطن وحوض <bdi dir="ltr" class="paren-unit">(<span class="en-term">Abdominal/Pelvic US</span>)</bdi>، واستدعاء الجراح فوراً.</td>
                   </tr>
                   <tr>
-                    <td><strong>4. التهاب الرتوج الحاد</strong><br><span class="en-term">Acute Diverticulitis</span></td>
-                    <td>مغص أسفل البطن مع دم عابر بالبراز وتغير تبرز في مسن.</td>
-                    <td>ألم وتشنج دفاعي متمركز بصرامة في <strong>الربع السفلي الأيسر (<span class="en-term">LLQ Pain — "Left-Sided Appendicitis"</span>)</strong> مع حمى ورعشة.</td>
-                    <td>صيام (<span class="en-term">NPO</span>)، محاليل ومضادات وريدية، وطلب <strong>أشعة مقطعية بالصبغة (<span class="en-term">CT Abdomen/Pelvis</span>)</strong> (يُمنع منظار القولون أثناء النوبة الحادة لخطر الانثقاب!).</td>
+                    <td data-label="الكارثة المتنكرة ( The Mimic )"><strong>4. التهاب الرتوج الحاد</strong><br><span class="en-term">Acute Diverticulitis</span></td>
+                    <td data-label="العرض الظاهري المخادع">مغص أسفل البطن مع دم عابر بالبراز وتغير تبرز في مسن.</td>
+                    <td data-label="البصمة الحقيقية وعلامة الاصطياد بجانب السرير">ألم وتشنج دفاعي متمركز بصرامة في <strong>الربع السفلي الأيسر <bdi dir="ltr">(&#8288;<span class="en-term">LLQ Pain — "Left-Sided Appendicitis"</span>&#8288;)</bdi></strong> مع حمى ورعشة.</td>
+                    <td data-label="الإجراء السريري الفوري المنقذ للحياة ( Action Plan )">صيام <bdi dir="ltr" class="paren-unit">(<span class="en-term">NPO</span>)</bdi>، محاليل ومضادات وريدية، وطلب <strong>أشعة مقطعية بالصبغة <bdi dir="ltr" class="paren-unit">(<span class="en-term">CT Abdomen/Pelvis</span>)</bdi></strong> (يُمنع منظار القولون أثناء النوبة الحادة لخطر الانثقاب!).</td>
                   </tr>
                 </tbody>
               </table>
@@ -2219,33 +2239,33 @@
               </label>
               <span class="micro-badge">Micro-section 3</span>
               <span class="sub-badge">Subsection B: Stool Analysis Decoding</span>
-              <span class="acc-title">التفكيك الممنهج لتقرير تحليل البراز (<span class="en-term">pH, Reducing Substances, Pus/RBCs</span>)، معركة <span class="en-term">Trophozoite vs Cyst</span>، وضوابط <span class="en-term">FOBT vs FIT</span></span>
+              <span class="acc-title">التفكيك الممنهج لتقرير تحليل البراز <bdi dir="ltr">(&#8288;<span class="en-term">pH, Reducing Substances, Pus/RBCs</span>&#8288;)</bdi>، معركة <span class="en-term">Trophozoite vs Cyst</span>، وضوابط <span class="en-term">FOBT vs FIT</span></span>
             </div>
             <span class="acc-chevron">▼</span>
           </div>
           <div class="accordion-body">
             <div class="grid-2" style="margin-bottom:0.85rem;">
               <div class="calc-card" style="border-top:4px solid var(--primary);">
-                <div class="calc-title">🧪 1. الفيزيائية والكيميائية والخلايا (<span class="en-term">Physical, Chemical &amp; Cellular Matrix</span>)</div>
+                <div class="calc-title">🧪 1. الفيزيائية والكيميائية والخلايا <bdi dir="ltr">(&#8288;<span class="en-term">Physical, Chemical &amp; Cellular Matrix</span>&#8288;)</bdi></div>
                 <p style="font-size:0.85rem;">
-                  • <strong>الأس الهيدروجيني والمواد المختزلة (<span class="en-term">Stool pH &amp; Reducing Substances</span>):</strong> الطبيعي <span class="en-term">pH 7.0–7.5</span>. هبوط <span class="math-pill">pH &lt; 5.5 (Acidic)</span> مع إيجابية <span class="en-term">Reducing Substances</span> يثبت <strong>سوء امتصاص الكربوهيدرات واللاكتوز (<span class="en-term">Lactose/Carbohydrate Malabsorption</span>)</strong> وتخمرها لأحماض دهنية قصيرة السلسلة تسلخ جلد الشرج.<br>
-                  • <strong>خلايا الصديد وكرات الدم الحمراء (<span class="en-term">Pus Cells / WBCs &amp; RBCs</span>):</strong><br>
-                  &nbsp;&nbsp;— قفزة الصديد <span class="math-pill">&gt; 20–30 / HPF</span> تعني غزواً بكتيرياً للغشاء المخاطي (<span class="en-term">Invasive Bacterial Enterocolitis: Shigella, Salmonella, Campylobacter</span>) أو نشاط <span class="en-term">IBD</span>. يتطلب مضاداً بكتيرياً جهازياً (<span class="trade-pill">Ciprofloxacin</span>).<br>
+                  • <strong>الأس الهيدروجيني والمواد المختزلة <bdi dir="ltr">(&#8288;<span class="en-term">Stool pH &amp; Reducing Substances</span>&#8288;)</bdi>:</strong> الطبيعي <span class="en-term">pH 7.0–7.5</span>. هبوط <span class="math-pill">pH &lt; 5.5 (Acidic)</span> مع إيجابية <span class="en-term">Reducing Substances</span> يثبت <strong>سوء امتصاص الكربوهيدرات واللاكتوز <bdi dir="ltr">(&#8288;<span class="en-term">Lactose/Carbohydrate Malabsorption</span>&#8288;)</bdi></strong> وتخمرها لأحماض دهنية قصيرة السلسلة تسلخ جلد الشرج.<br>
+                  • <strong>خلايا الصديد وكرات الدم الحمراء <bdi dir="ltr" class="paren-unit">(<span class="en-term">Pus Cells / WBCs &amp; RBCs</span>)</bdi>:</strong><br>
+                  &nbsp;&nbsp;— قفزة الصديد <span class="math-pill">&gt; 20–30 / HPF</span> تعني غزواً بكتيرياً للغشاء المخاطي <bdi dir="ltr">(&#8288;<span class="en-term">Invasive Bacterial Enterocolitis: Shigella, Salmonella, Campylobacter</span>&#8288;)</bdi> أو نشاط <span class="en-term">IBD</span>. يتطلب مضاداً بكتيرياً جهازياً (<span class="trade-pill">Ciprofloxacin</span>).<br>
                   &nbsp;&nbsp;— أما الجيارديا أو أكياس الأميبا الخامدة فلا تسبب صديداً في البراز! </p>
               </div>
               <div class="calc-card" style="border-top:4px solid var(--purple);">
                 <div class="calc-title" style="color:var(--purple);">🔬 2. التفرقة الحاسمة: <span class="en-term">Trophozoite Stage</span> مقابل <span class="en-term">Cyst Stage</span></div>
                 <p style="font-size:0.85rem;">
-                  • <strong>طور الناشط الحي (<span class="en-term">Trophozoite Stage</span>):</strong> يتحرك بالأقدام الكاذبة (<span class="en-term">Pseudopodia</span>) ويبتلع كرات الدم الحمراء (<strong><span class="en-term">Erythrophagocytosis / Ingested RBCs</span></strong> — العلامة الفارقة لـ <span class="en-term">E. histolytica</span> الممرضة عن <span class="en-term">E. dispar</span> غير الممرضة!). <strong>شرط العينة الطازجة:</strong> يجب فحص العينة خلال <span class="math-pill">20–30 دقيقة</span> من إخراجها لأن الـ <span class="en-term">Trophozoite</span> يموت ويتحلل في برودة الغرفة!<br>
-                  • <strong>الطور الكيسي الخامد (<span class="en-term">Quadrinucleate Cyst Stage</span>):</strong> طور ساكن محاط بجدار كيتيني سميك. <strong>لا يسبب مغصاً ولا إسهالاً</strong> وغالباً يوجد كحامل صامت في مريض يعاني أصلاً من قولون عصبي (<span class="en-term">IBS</span>)!<br>
-                  • ⛔ <strong>الحقيقة الصيدلانية:</strong> الفلاجيل (<span class="generic-pill">Metronidazole</span>) يمتص كاملاً من الأمعاء العليا <strong>وليس له أي تأثير على الأكياس (<span class="en-term">Zero efficacy against luminal cysts</span>)!</strong> الأكياس تُعالج بمطهر تجويفي غير ممتص (<span class="trade-pill">Furamide</span>). </p>
+                  • <strong>طور الناشط الحي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Trophozoite Stage</span>)</bdi>:</strong> يتحرك بالأقدام الكاذبة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Pseudopodia</span>)</bdi> ويبتلع كرات الدم الحمراء (<strong><span class="en-term">Erythrophagocytosis / Ingested RBCs</span></strong> — العلامة الفارقة لـ <span class="en-term">E. histolytica</span> الممرضة عن <span class="en-term">E. dispar</span> غير الممرضة!). <strong>شرط العينة الطازجة:</strong> يجب فحص العينة خلال <span class="math-pill">20–30 دقيقة</span> من إخراجها لأن الـ <span class="en-term">Trophozoite</span> يموت ويتحلل في برودة الغرفة!<br>
+                  • <strong>الطور الكيسي الخامد <bdi dir="ltr" class="paren-unit">(<span class="en-term">Quadrinucleate Cyst Stage</span>)</bdi>:</strong> طور ساكن محاط بجدار كيتيني سميك. <strong>لا يسبب مغصاً ولا إسهالاً</strong> وغالباً يوجد كحامل صامت في مريض يعاني أصلاً من قولون عصبي <bdi dir="ltr" class="paren-unit">(<span class="en-term">IBS</span>)</bdi>!<br>
+                  • ⛔ <strong>الحقيقة الصيدلانية:</strong> الفلاجيل (<span class="generic-pill">Metronidazole</span>) يمتص كاملاً من الأمعاء العليا <strong>وليس له أي تأثير على الأكياس <bdi dir="ltr">(&#8288;<span class="en-term">Zero efficacy against luminal cysts</span>&#8288;)</bdi>!</strong> الأكياس تُعالج بمطهر تجويفي غير ممتص (<span class="trade-pill">Furamide</span>). </p>
               </div>
             </div>
 
             <div class="callout callout-success">
-              <div class="callout-title">📋 3. قاعدة الـ 3 عينات المتسلسلة وضوابط الدم الخفي (<span class="en-term">3 Serial Samples &amp; Guaiac FOBT vs FIT</span>)</div>
-              <p>• <strong>قاعدة العينات الثلاث (<span class="en-term">Three Consecutive Stool Samples</span>):</strong> لأن الطفيليات تُطرح بشكل متقطع (<span class="en-term">Intermittent shedding</span>)، فإن عينة واحدة سلبية تعطي <span class="en-term">False-Negative</span> بنسبة 40–50%. لا تنفِ الإصابة إلا بعد سلبية 3 عينات في 3 أيام متتالية.<br>
-              • <strong>فحص الدم الخفي (<span class="en-term">Guaiac FOBT vs Immunochemical FIT</span>):</strong> فحص الـ <span class="en-term">Guaiac FOBT</span> التقليدي يتفاعل مع إنزيم <span class="en-term">Peroxidase</span> في اللحوم الحمراء والكبدة والحديد وفيتامين C فيعطي إيجابية كاذبة (<span class="en-term">False-Positive</span>) ما لم يمتنع المريض عنها لمدة <strong>72 ساعة</strong>. لذا اطلب دائماً الفحص المناعي الحديث <strong><span class="en-term">FIT (Fecal Immunochemical Test)</span></strong> المتخصص للهيموجلوبين البشري فقط دون حمية غذائية!</p>
+              <div class="callout-title">📋 3. قاعدة الـ 3 عينات المتسلسلة وضوابط الدم الخفي <bdi dir="ltr">(&#8288;<span class="en-term">3 Serial Samples &amp; Guaiac FOBT vs FIT</span>&#8288;)</bdi></div>
+              <p>• <strong>قاعدة العينات الثلاث <bdi dir="ltr">(&#8288;<span class="en-term">Three Consecutive Stool Samples</span>&#8288;)</bdi>:</strong> لأن الطفيليات تُطرح بشكل متقطع <bdi dir="ltr" class="paren-unit">(<span class="en-term">Intermittent shedding</span>)</bdi>، فإن عينة واحدة سلبية تعطي <span class="en-term">False-Negative</span> بنسبة 40–50%. لا تنفِ الإصابة إلا بعد سلبية 3 عينات في 3 أيام متتالية.<br>
+              • <strong>فحص الدم الخفي <bdi dir="ltr">(&#8288;<span class="en-term">Guaiac FOBT vs Immunochemical FIT</span>&#8288;)</bdi>:</strong> فحص الـ <span class="en-term">Guaiac FOBT</span> التقليدي يتفاعل مع إنزيم <span class="en-term">Peroxidase</span> في اللحوم الحمراء والكبدة والحديد وفيتامين C فيعطي إيجابية كاذبة <bdi dir="ltr" class="paren-unit">(<span class="en-term">False-Positive</span>)</bdi> ما لم يمتنع المريض عنها لمدة <strong>72 ساعة</strong>. لذا اطلب دائماً الفحص المناعي الحديث <strong><span class="en-term">FIT (Fecal Immunochemical Test)</span></strong> المتخصص للهيموجلوبين البشري فقط دون حمية غذائية!</p>
             </div>
 
             <div class="table-responsive">
@@ -2255,33 +2275,33 @@
                     <th>خانة تقرير تحليل البراز</th>
                     <th>النتيجة المرصودة</th>
                     <th>الدلالة الفسيولوجية والبيولوجية الحاكمة</th>
-                    <th>القرار العلاجي المباشر (<span class="en-term">Action</span>)</th>
+                    <th>القرار العلاجي المباشر <bdi dir="ltr" class="paren-unit">(<span class="en-term">Action</span>)</bdi></th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <td><strong>Pus Cells / WBCs</strong></td>
-                    <td><span class="math-pill">&gt; 20–30 / HPF</span> (+ RBCs)</td>
-                    <td>التهاب بكتيري غازٍ للقولون (<span class="en-term">Shigella / Salmonella</span>) أو <span class="en-term">IBD</span>.</td>
-                    <td>إيقاف الفلاجيل والأنتينال، وبدء <span class="trade-pill">Ciprofloxacin 500mg BID</span>.</td>
+                    <td data-label="خانة تقرير تحليل البراز"><strong>Pus Cells / WBCs</strong></td>
+                    <td data-label="النتيجة المرصودة"><span class="math-pill">&gt; 20–30 / HPF</span> (+ RBCs)</td>
+                    <td data-label="الدلالة الفسيولوجية والبيولوجية الحاكمة">التهاب بكتيري غازٍ للقولون <bdi dir="ltr" class="paren-unit">(<span class="en-term">Shigella / Salmonella</span>)</bdi> أو <span class="en-term">IBD</span>.</td>
+                    <td data-label="القرار العلاجي المباشر ( Action )">إيقاف الفلاجيل والأنتينال، وبدء <span class="trade-pill">Ciprofloxacin 500mg BID</span>.</td>
                   </tr>
                   <tr>
-                    <td><strong>Stool pH &amp; Reducing Sub.</strong></td>
-                    <td><span class="math-pill">pH &lt; 5.5</span> + <span class="en-term">Positive Reducing Sugars</span></td>
-                    <td>سوء امتصاص الكربوهيدرات/اللاكتوز وتخمير بكتيري حمضي.</td>
-                    <td>إيقاف الحليب مؤقتاً وإعطاء لبن خالي اللاكتوز وإنزيم اللاكتيز.</td>
+                    <td data-label="خانة تقرير تحليل البراز"><strong>Stool pH &amp; Reducing Sub.</strong></td>
+                    <td data-label="النتيجة المرصودة"><span class="math-pill">pH &lt; 5.5</span> + <span class="en-term">Positive Reducing Sugars</span></td>
+                    <td data-label="الدلالة الفسيولوجية والبيولوجية الحاكمة">سوء امتصاص الكربوهيدرات/اللاكتوز وتخمير بكتيري حمضي.</td>
+                    <td data-label="القرار العلاجي المباشر ( Action )">إيقاف الحليب مؤقتاً وإعطاء لبن خالي اللاكتوز وإنزيم اللاكتيز.</td>
                   </tr>
                   <tr>
-                    <td><strong>Microscopic Protozoa</strong></td>
-                    <td><span class="en-term">Motile Trophozoites (Ingested RBCs)</span></td>
-                    <td>غزو نسيجي نشط بـ <span class="en-term">E. histolytica</span> أو التصاق <span class="en-term">Giardia</span>.</td>
-                    <td>كورس <span class="trade-pill">Flagyl / Protozole</span> متبوعاً بـ <span class="trade-pill">Furamide 500mg × 10d</span>.</td>
+                    <td data-label="خانة تقرير تحليل البراز"><strong>Microscopic Protozoa</strong></td>
+                    <td data-label="النتيجة المرصودة"><span class="en-term">Motile Trophozoites (Ingested RBCs)</span></td>
+                    <td data-label="الدلالة الفسيولوجية والبيولوجية الحاكمة">غزو نسيجي نشط بـ <span class="en-term">E. histolytica</span> أو التصاق <span class="en-term">Giardia</span>.</td>
+                    <td data-label="القرار العلاجي المباشر ( Action )">كورس <span class="trade-pill">Flagyl / Protozole</span> متبوعاً بـ <span class="trade-pill">Furamide 500mg × 10d</span>.</td>
                   </tr>
                   <tr>
-                    <td><strong>Microscopic Protozoa</strong></td>
-                    <td><span class="en-term">Entamoeba Cysts Only (No RBCs/Pus)</span></td>
-                    <td>أكياس ساكنة داخل التجويف؛ الأعراض غالباً <span class="en-term">IBS</span> وظيفي.</td>
-                    <td>حظر الفلاجيل المتكرر؛ أعطِ <span class="trade-pill">Furamide</span> وعالج القولون العصبي.</td>
+                    <td data-label="خانة تقرير تحليل البراز"><strong>Microscopic Protozoa</strong></td>
+                    <td data-label="النتيجة المرصودة"><span class="en-term">Entamoeba Cysts Only (No RBCs/Pus)</span></td>
+                    <td data-label="الدلالة الفسيولوجية والبيولوجية الحاكمة">أكياس ساكنة داخل التجويف؛ الأعراض غالباً <span class="en-term">IBS</span> وظيفي.</td>
+                    <td data-label="القرار العلاجي المباشر ( Action )">حظر الفلاجيل المتكرر؛ أعطِ <span class="trade-pill">Furamide</span> وعالج القولون العصبي.</td>
                   </tr>
                 </tbody>
               </table>
@@ -2299,7 +2319,7 @@
               </label>
               <span class="micro-badge">Micro-section 4</span>
               <span class="sub-badge">Subsection B: Helminths &amp; Eosinophilia</span>
-              <span class="acc-title">الخريطة الميكروسكوبية لديدان مصر (<span class="en-term">Ascaris, Ancylostoma, Enterobius, Schistosoma</span>) ومسار الإيزينوفيل ومتلازمة لوفلر (<span class="en-term">Löffler's</span>)</span>
+              <span class="acc-title">الخريطة الميكروسكوبية لديدان مصر <bdi dir="ltr">(&#8288;<span class="en-term">Ascaris, Ancylostoma, Enterobius, Schistosoma</span>&#8288;)</bdi> ومسار الإيزينوفيل ومتلازمة لوفلر <bdi dir="ltr" class="paren-unit">(<span class="en-term">Löffler's</span>)</bdi></span>
             </div>
             <span class="acc-chevron">▼</span>
           </div>
@@ -2308,7 +2328,7 @@
               <table class="clinical-table">
                 <thead>
                   <tr>
-                    <th>الدودة الطفيلية (<span class="en-term">Helminth</span>)</th>
+                    <th>الدودة الطفيلية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Helminth</span>)</bdi></th>
                     <th>البصمة الميكروسكوبية للبيضة بالتقرير</th>
                     <th>الآلية الإمراضية والأثر الجهازي</th>
                     <th>البصمة السريرية والفحص الخاص</th>
@@ -2316,36 +2336,36 @@
                 </thead>
                 <tbody>
                   <tr>
-                    <td><strong>1. ديدان الإسكارس</strong><br><span class="en-term">Ascaris lumbricoides</span></td>
-                    <td>بيضة بيضاوية بنية ذهبية ذات قشرة سميكة متعرجة (<span class="en-term">Thick-shelled mammillated golden-brown ova</span>).</td>
-                    <td>تتشابك الديدان البالغة الطويلة كضفائر تسد الأمعاء الدقيقة أو تهاجر للقناة المرارية (<span class="en-term">Biliary ascariasis</span>).</td>
-                    <td>مغص موجي، قيء، انسداد معوي ميكانيكي في طفل ريفي، أو صفراء انسدادية والتهاب بنكرياس.</td>
+                    <td data-label="الدودة الطفيلية ( Helminth )"><strong>1. ديدان الإسكارس</strong><br><span class="en-term">Ascaris lumbricoides</span></td>
+                    <td data-label="البصمة الميكروسكوبية للبيضة بالتقرير">بيضة بيضاوية بنية ذهبية ذات قشرة سميكة متعرجة <bdi dir="ltr">(&#8288;<span class="en-term">Thick-shelled mammillated golden-brown ova</span>&#8288;)</bdi>.</td>
+                    <td data-label="الآلية الإمراضية والأثر الجهازي">تتشابك الديدان البالغة الطويلة كضفائر تسد الأمعاء الدقيقة أو تهاجر للقناة المرارية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Biliary ascariasis</span>)</bdi>.</td>
+                    <td data-label="البصمة السريرية والفحص الخاص">مغص موجي، قيء، انسداد معوي ميكانيكي في طفل ريفي، أو صفراء انسدادية والتهاب بنكرياس.</td>
                   </tr>
                   <tr>
-                    <td><strong>2. ديدان الأنكلستوما</strong><br><span class="en-term">Ancylostoma duodenale</span></td>
-                    <td>بيضة بيضاوية شفافة رقيقة القشرة بداخلها خلايا جنينية منقسمة (<span class="en-term">Thin-shelled transparent segmented ova</span>).</td>
-                    <td>تلتصق بأسنان كيتينية بالاثني عشر وتفرز مضادات تجلط؛ تمتص الدودة <span class="math-pill">0.2 mL دم/يوم</span> مع استمرار نزيف مكانها.</td>
-                    <td><strong>أنيميا نقص حديد شرسة (<span class="en-term">Hb &lt; 6 g/dL</span>) + تورم القدمين (<span class="en-term">Hypoalbuminemia</span>) + إيجابية <span class="en-term">FOBT</span></strong>.</td>
+                    <td data-label="الدودة الطفيلية ( Helminth )"><strong>2. ديدان الأنكلستوما</strong><br><span class="en-term">Ancylostoma duodenale</span></td>
+                    <td data-label="البصمة الميكروسكوبية للبيضة بالتقرير">بيضة بيضاوية شفافة رقيقة القشرة بداخلها خلايا جنينية منقسمة <bdi dir="ltr">(&#8288;<span class="en-term">Thin-shelled transparent segmented ova</span>&#8288;)</bdi>.</td>
+                    <td data-label="الآلية الإمراضية والأثر الجهازي">تلتصق بأسنان كيتينية بالاثني عشر وتفرز مضادات تجلط؛ تمتص الدودة <span class="math-pill">0.2 mL دم/يوم</span> مع استمرار نزيف مكانها.</td>
+                    <td data-label="البصمة السريرية والفحص الخاص"><strong>أنيميا نقص حديد شرسة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hb &lt; 6 g/dL</span>)</bdi> + تورم القدمين <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hypoalbuminemia</span>)</bdi> + إيجابية <span class="en-term">FOBT</span></strong>.</td>
                   </tr>
                   <tr>
-                    <td><strong>3. الديدان الدبوسية</strong><br><span class="en-term">Enterobius vermicularis</span></td>
-                    <td>بيضة شفافة غير متماثلة مسطحة من جانب ومحدبة من الآخر كحرف D (<span class="en-term">Asymmetrical D-shaped ova</span>).</td>
-                    <td>تهاجر الإناث ليلاً من الأعور لجلد الشرج لوضع البيض المفرز لمادة صمغية مهيجة.</td>
-                    <td><strong>حكة شرجية ليلية عنيفة (<span class="en-term">Nocturnal perianal pruritus</span>)</strong>. تُشخص بـ <strong><span class="math-pill">Morning Scotch Tape Test</span></strong> وليس بتحليل البراز العادي!</td>
+                    <td data-label="الدودة الطفيلية ( Helminth )"><strong>3. الديدان الدبوسية</strong><br><span class="en-term">Enterobius vermicularis</span></td>
+                    <td data-label="البصمة الميكروسكوبية للبيضة بالتقرير">بيضة شفافة غير متماثلة مسطحة من جانب ومحدبة من الآخر كحرف D <bdi dir="ltr" class="paren-unit">(<span class="en-term">Asymmetrical D-shaped ova</span>)</bdi>.</td>
+                    <td data-label="الآلية الإمراضية والأثر الجهازي">تهاجر الإناث ليلاً من الأعور لجلد الشرج لوضع البيض المفرز لمادة صمغية مهيجة.</td>
+                    <td data-label="البصمة السريرية والفحص الخاص"><strong>حكة شرجية ليلية عنيفة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Nocturnal perianal pruritus</span>)</bdi></strong>. تُشخص بـ <strong><span class="math-pill">Morning Scotch Tape Test</span></strong> وليس بتحليل البراز العادي!</td>
                   </tr>
                   <tr>
-                    <td><strong>4. بلهارسيا المستقيم</strong><br><span class="en-term">Schistosoma mansoni</span></td>
-                    <td>بيضة كبيرة مستطيلة ذات <strong>شوكة جانبية حادة (<span class="en-term">Large oval egg with prominent lateral spine</span>)</strong>.</td>
-                    <td>تسكن الأوردة المساريقية السفلية؛ يخترق البيض جدار المستقيم مسبباً تفاعلاً حبيبياً (<span class="en-term">Granulomas &amp; Bilharzial Polyps</span>) وتليفاً كبدياً بابياً.</td>
-                    <td>زحار مدمم مزمن وتعنية، زوائد قولونية نازفة، وتضخم الكبد والطحال (<span class="en-term">Symmers' pipe-stem fibrosis</span>).</td>
+                    <td data-label="الدودة الطفيلية ( Helminth )"><strong>4. بلهارسيا المستقيم</strong><br><span class="en-term">Schistosoma mansoni</span></td>
+                    <td data-label="البصمة الميكروسكوبية للبيضة بالتقرير">بيضة كبيرة مستطيلة ذات <strong>شوكة جانبية حادة <bdi dir="ltr">(&#8288;<span class="en-term">Large oval egg with prominent lateral spine</span>&#8288;)</bdi></strong>.</td>
+                    <td data-label="الآلية الإمراضية والأثر الجهازي">تسكن الأوردة المساريقية السفلية؛ يخترق البيض جدار المستقيم مسبباً تفاعلاً حبيبياً <bdi dir="ltr">(&#8288;<span class="en-term">Granulomas &amp; Bilharzial Polyps</span>&#8288;)</bdi> وتليفاً كبدياً بابياً.</td>
+                    <td data-label="البصمة السريرية والفحص الخاص">زحار مدمم مزمن وتعنية، زوائد قولونية نازفة، وتضخم الكبد والطحال <bdi dir="ltr" class="paren-unit">(<span class="en-term">Symmers' pipe-stem fibrosis</span>)</bdi>.</td>
                   </tr>
                 </tbody>
               </table>
             </div>
 
             <div class="callout callout-purple">
-              <div class="callout-title">🫁 الممر المناعي للإيزينوفيل ومتلازمة لوفلر الرئوية (<span class="en-term">IL-5 Eosinophilia &amp; Löffler's Syndrome</span>)</div>
-              <p>أثناء رحلة هجرة يرقات الديدان (<span class="en-term">Ascaris, Ancylostoma, Strongyloides</span>) عبر الدم والحويصلات الهوائية للرئة. تفرز خلايا <span class="en-term">Th2</span> سيتوكين <strong><span class="en-term">Interleukin-5 (IL-5)</span></strong> الذي يأمر نخاع العظام بضخ أعداد هائلة من <strong>الخلايا الحامضية (<span class="math-pill">Peripheral Eosinophilia &gt; 10–30% or &gt; 500–1500 cells/mcL</span>)</strong>. تفرز الإيزينوفيل بروتين <span class="en-term">Major Basic Protein</span> في الرئة مفجرة كحة جافة، نهجاناً، تزييقاً بالصدر يشبه الربو، ورشاحات رئوية قطنية متنقلة في أشعة الصدر تُعرف بـ <strong>متلازمة لوفلر (<span class="en-term">Löffler's Eosinophilic Pneumonitis</span>)</strong>!</p>
+              <div class="callout-title">🫁 الممر المناعي للإيزينوفيل ومتلازمة لوفلر الرئوية <bdi dir="ltr">(&#8288;<span class="en-term">IL-5 Eosinophilia &amp; Löffler's Syndrome</span>&#8288;)</bdi></div>
+              <p>أثناء رحلة هجرة يرقات الديدان <bdi dir="ltr">(&#8288;<span class="en-term">Ascaris, Ancylostoma, Strongyloides</span>&#8288;)</bdi> عبر الدم والحويصلات الهوائية للرئة. تفرز خلايا <span class="en-term">Th2</span> سيتوكين <strong><span class="en-term">Interleukin-5 (IL-5)</span></strong> الذي يأمر نخاع العظام بضخ أعداد هائلة من <strong>الخلايا الحامضية (<span class="math-pill">Peripheral Eosinophilia &gt; 10–30% or &gt; 500–1500 cells/mcL</span>)</strong>. تفرز الإيزينوفيل بروتين <span class="en-term">Major Basic Protein</span> في الرئة مفجرة كحة جافة، نهجاناً، تزييقاً بالصدر يشبه الربو، ورشاحات رئوية قطنية متنقلة في أشعة الصدر تُعرف بـ <strong>متلازمة لوفلر <bdi dir="ltr">(&#8288;<span class="en-term">Löffler's Eosinophilic Pneumonitis</span>&#8288;)</bdi></strong>!</p>
             </div>
           </div>
         </article>
@@ -2360,24 +2380,24 @@
               </label>
               <span class="micro-badge">Micro-section 5</span>
               <span class="sub-badge">Subsection C: Antiprotozoal Pharmacology</span>
-              <span class="acc-title">الفلسفة الصيدلانية لمضادات البروتوزوا: الثنائية الإلزامية (<span class="en-term">Tissue + Luminal Amebicides</span>) وحوكمة مطهرات المعدة</span>
+              <span class="acc-title">الفلسفة الصيدلانية لمضادات البروتوزوا: الثنائية الإلزامية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Tissue + Luminal Amebicides</span>)</bdi> وحوكمة مطهرات المعدة</span>
             </div>
             <span class="acc-chevron">▼</span>
           </div>
           <div class="accordion-body">
             <div class="grid-2" style="margin-bottom:0.85rem;">
               <div class="calc-card" style="border-top:4px solid var(--primary);">
-                <div class="calc-title">⚔️ 1. المضادات الأميبية النسيجية (<span class="en-term">Tissue Amebicides — Nitroimidazoles</span>)</div>
+                <div class="calc-title">⚔️ 1. المضادات الأميبية النسيجية <bdi dir="ltr">(&#8288;<span class="en-term">Tissue Amebicides — Nitroimidazoles</span>&#8288;)</bdi></div>
                 <p style="font-size:0.85rem;">
-                  • <strong>الميكانيكا الجزيئية:</strong> عقاقير أولية (<span class="en-term">Prodrugs</span>) تختزل داخل الطفيل اللاهوائي بواسطة إنزيم <span class="en-term">Pyruvate:ferredoxin oxidoreductase (PFOR)</span> منتجة جذوراً حرة سامة تحطم الـ <span class="en-term">Helical DNA</span> للطور النشط (<span class="en-term">Trophozoite</span>).<br>
+                  • <strong>الميكانيكا الجزيئية:</strong> عقاقير أولية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Prodrugs</span>)</bdi> تختزل داخل الطفيل اللاهوائي بواسطة إنزيم <span class="en-term">Pyruvate:ferredoxin oxidoreductase (PFOR)</span> منتجة جذوراً حرة سامة تحطم الـ <span class="en-term">Helical DNA</span> للطور النشط <bdi dir="ltr" class="paren-unit">(<span class="en-term">Trophozoite</span>)</bdi>.<br>
                   • <strong>1) <span class="generic-pill">Metronidazole</span> (<span class="trade-pill">Flagyl / Amrizole 500mg</span>):</strong> للزحار الأميبي الحاد <span class="math-pill">500–750 مجم كل 8 ساعات لمدة 7–10 أيام</span> (وللجيارديا: 250–500 مجم كل 8 ساعات لمدة 5–7 أيام).<br>
                   • <strong>2) <span class="generic-pill">Tinidazole</span> (<span class="trade-pill">Protozole / Fasigyn 500mg</span> — درع الالتزام الدوائي):</strong> نصف عمره طويل (12–14 ساعة). يُعطى بجرعة <span class="math-pill">2 جرام (4 أقراص معاً دفعة واحدة بعد العشاء) لمدة 3 أيام في الزحار الأميبي</span> (أو جرعة واحدة 2 جرام في الجيارديا!).<br>
-                  • ⚠️ <strong>القصور الفيزيائي:</strong> تمتص عائلة الـ <span class="en-term">Nitroimidazoles</span> بنسبة &gt;90% في الأمعاء الدقيقة العليا. فلا يصل منها تركيز كافٍ لتجويف القولون لقتل الأكياس (<span class="en-term">Cysts</span>)! </p>
+                  • ⚠️ <strong>القصور الفيزيائي:</strong> تمتص عائلة الـ <span class="en-term">Nitroimidazoles</span> بنسبة &gt;90% في الأمعاء الدقيقة العليا. فلا يصل منها تركيز كافٍ لتجويف القولون لقتل الأكياس <bdi dir="ltr" class="paren-unit">(<span class="en-term">Cysts</span>)</bdi>! </p>
               </div>
               <div class="calc-card" style="border-top:4px solid var(--success);">
-                <div class="calc-title" style="color:var(--success);">🛡️ 2. الحتمية البيولوجية للمضادات التجويفية (<span class="en-term">Luminal Amebicides</span>)</div>
+                <div class="calc-title" style="color:var(--success);">🛡️ 2. الحتمية البيولوجية للمضادات التجويفية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Luminal Amebicides</span>)</bdi></div>
                 <p style="font-size:0.85rem;">
-                  لمنع انتكاسة الأميبا أو بقاء المريض ناقلاً للعدوى (<span class="en-term">Asymptomatic Cyst Passer</span>). <strong>يجب إجبارياً إتباع الفلاجيل/البروتوزول بمضاد تجويفي غير ممتص</strong>:<br>
+                  لمنع انتكاسة الأميبا أو بقاء المريض ناقلاً للعدوى <bdi dir="ltr" class="paren-unit">(<span class="en-term">Asymptomatic Cyst Passer</span>)</bdi>. <strong>يجب إجبارياً إتباع الفلاجيل/البروتوزول بمضاد تجويفي غير ممتص</strong>:<br>
                   • <strong>1) <span class="generic-pill">Diloxanide Furoate</span> (<span class="trade-pill">Furamide 500mg</span> أو المركب <span class="trade-pill">Furazol / Dimetrol</span>):</strong> يبقى داخل تجويف القولون ليخترق الجدار الكيتيني للأكياس ويبيدها. الجرعة: <span class="math-pill">500 مجم كل 8 ساعات بعد الأكل لمدة 10 أيام كاملة</span>.<br>
                   • <strong>2) <span class="generic-pill">Paromomycin</span> (<span class="trade-pill">Gabbromycin</span>):</strong> أمينوجليكوزيد غير ممتص (صفر امتصاص للدم) يقتل النواشط والأكياس في التجويف. وهو <strong>الخيار الآمن الأول لعلاج الأميبا التجويفية والجيارديا في الحوامل!</strong><br>
                   • <strong>3) <span class="generic-pill">Nitazoxanide</span> (<span class="trade-pill">Nanazoxid / Cryptonaz / Antizox 500mg</span>):</strong> يثبط إنزيم <span class="en-term">PFOR</span> في <span class="en-term">Giardia, E. histolytica &amp; Cryptosporidium parvum</span>؛ يُعطى قرصاً كل 12 ساعة لمدة <strong>3 أيام</strong> (نبه المريض أنه يلون البول باللون الأصفر الليموني الفاقع دون قلق). </p>
@@ -2396,7 +2416,7 @@
               </label>
               <span class="micro-badge">Micro-section 6</span>
               <span class="sub-badge">Subsection C: Antihelminthic Stewardship</span>
-              <span class="acc-title">حوكمة استئصال الديدان: ميكانيكا شل التوبولين (<span class="en-term">Benzimidazoles</span>)، بروتوكول الأسرة للدبوسية (<span class="en-term">Day 0 &amp; Day 14</span>)، وقاعدة الوجبة الدسمة</span>
+              <span class="acc-title">حوكمة استئصال الديدان: ميكانيكا شل التوبولين <bdi dir="ltr" class="paren-unit">(<span class="en-term">Benzimidazoles</span>)</bdi>، بروتوكول الأسرة للدبوسية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Day 0 &amp; Day 14</span>)</bdi>، وقاعدة الوجبة الدسمة</span>
             </div>
             <span class="acc-chevron">▼</span>
           </div>
@@ -2405,21 +2425,21 @@
               <div class="calc-card" style="border-top:4px solid var(--purple);">
                 <div class="calc-title" style="color:var(--purple);">⚙️ 1. الميكانيكا الجزيئية لعائلة الـ <span class="en-term">Benzimidazoles</span> وقاعدة الامتصاص</div>
                 <p style="font-size:0.85rem;">
-                  • تضم <span class="generic-pill">Albendazole</span> (<span class="trade-pill">Alzental / Bendax / Vermizole</span>) و <span class="generic-pill">Mebendazole</span> (<span class="trade-pill">Antiver / Fluvermal</span>): ترتبط ببروتين <strong><span class="en-term">Colchicine-sensitive Beta-Tubulin</span></strong> داخل خلايا الدودة فتمنع بلمرة الأنابيب الدقيقة (<span class="en-term">Inhibits microtubule polymerization</span>). مما يوقف امتصاص الجلوكوز ويستنزف الجليكوجين والـ <span class="en-term">ATP</span> فتُشل الدودة وتُطرد حية أو ميتة مع البراز.<br>
-                  • 💡 <strong>قاعدة الحركية الدوائية الذهبية (<span class="en-term">Empty Stomach vs High-Fat Meal Rule</span>):</strong><br>
-                  &nbsp;&nbsp;— <strong>لديدان تجويف الأمعاء (<span class="en-term">Intraluminal worms: Ascaris, Ancylostoma, Enterobius</span>):</strong> يُؤخذ <span class="generic-pill">Albendazole</span> على <strong>معدة فارغة</strong> ليبقى محبوساً داخل التجويف المعوي.<br>
-                  &nbsp;&nbsp;— <strong>لليرقات والأكياس النسيجية الجهازية (<span class="en-term">Tissue parasites: Hydatid Cyst, Neurocysticercosis, Cutaneous Larva Migrans</span>):</strong> يُؤخذ إجبارياً <strong>مع وجبة غنية بالدهون أو كوب لبن كامل الدسم (<span class="en-term">High-fat meal increases systemic absorption 5-fold!</span>)</strong>. </p>
+                  • تضم <span class="generic-pill">Albendazole</span> (<span class="trade-pill">Alzental / Bendax / Vermizole</span>) و <span class="generic-pill">Mebendazole</span> (<span class="trade-pill">Antiver / Fluvermal</span>): ترتبط ببروتين <strong><span class="en-term">Colchicine-sensitive Beta-Tubulin</span></strong> داخل خلايا الدودة فتمنع بلمرة الأنابيب الدقيقة <bdi dir="ltr">(&#8288;<span class="en-term">Inhibits microtubule polymerization</span>&#8288;)</bdi>. مما يوقف امتصاص الجلوكوز ويستنزف الجليكوجين والـ <span class="en-term">ATP</span> فتُشل الدودة وتُطرد حية أو ميتة مع البراز.<br>
+                  • 💡 <strong>قاعدة الحركية الدوائية الذهبية <bdi dir="ltr">(&#8288;<span class="en-term">Empty Stomach vs High-Fat Meal Rule</span>&#8288;)</bdi>:</strong><br>
+                  &nbsp;&nbsp;— <strong>لديدان تجويف الأمعاء <bdi dir="ltr">(&#8288;<span class="en-term">Intraluminal worms: Ascaris, Ancylostoma, Enterobius</span>&#8288;)</bdi>:</strong> يُؤخذ <span class="generic-pill">Albendazole</span> على <strong>معدة فارغة</strong> ليبقى محبوساً داخل التجويف المعوي.<br>
+                  &nbsp;&nbsp;— <strong>لليرقات والأكياس النسيجية الجهازية <bdi dir="ltr">(&#8288;<span class="en-term">Tissue parasites: Hydatid Cyst, Neurocysticercosis, Cutaneous Larva Migrans</span>&#8288;)</bdi>:</strong> يُؤخذ إجبارياً <strong>مع وجبة غنية بالدهون أو كوب لبن كامل الدسم <bdi dir="ltr">(&#8288;<span class="en-term">High-fat meal increases systemic absorption 5-fold!</span>&#8288;)</bdi></strong>. </p>
               </div>
               <div class="calc-card" style="border-top:4px solid var(--accent);">
                 <div class="calc-title" style="color:var(--accent);">👨‍👩‍👧‍👦 2. بروتوكولات الإبادة الموجهة وعلاج الأسرة الكاملة في الدبوسية</div>
                 <p style="font-size:0.85rem;">
-                  • <strong>1) الإسكارس (<span class="en-term">Ascaris</span>):</strong> <span class="trade-pill">Alzental / Bendax 400mg</span> جرعة واحدة (أو <span class="generic-pill">Mebendazole 100mg BID × 3d</span>).<br>
-                  • <strong>2) الأنكلستوما (<span class="en-term">Ancylostoma</span>):</strong> <span class="trade-pill">Alzental / Bendax 400mg</span> مرة يومياً لمدة <strong>3 أيام متتالية</strong> (لفك الخطافات الكيتينية كاملة) + <strong>كورس حديد فموي لمدة 3 أشهر</strong>.<br>
-                  • <strong>3) الديدان الدبوسية (<span class="en-term">Enterobius — Whole-Household 2-Wave Protocol</span>):</strong><br>
+                  • <strong>1) الإسكارس <bdi dir="ltr" class="paren-unit">(<span class="en-term">Ascaris</span>)</bdi>:</strong> <span class="trade-pill">Alzental / Bendax 400mg</span> جرعة واحدة (أو <span class="generic-pill">Mebendazole 100mg BID × 3d</span>).<br>
+                  • <strong>2) الأنكلستوما <bdi dir="ltr" class="paren-unit">(<span class="en-term">Ancylostoma</span>)</bdi>:</strong> <span class="trade-pill">Alzental / Bendax 400mg</span> مرة يومياً لمدة <strong>3 أيام متتالية</strong> (لفك الخطافات الكيتينية كاملة) + <strong>كورس حديد فموي لمدة 3 أشهر</strong>.<br>
+                  • <strong>3) الديدان الدبوسية <bdi dir="ltr">(&#8288;<span class="en-term">Enterobius — Whole-Household 2-Wave Protocol</span>&#8288;)</bdi>:</strong><br>
                   &nbsp;&nbsp;— <strong>الموجة الأولى (اليوم 0):</strong> يبلع الطفل <strong>وجميع أفراد الأسرة المقيمين بالمنزل</strong> جرعة <span class="trade-pill">Alzental 400mg</span> (أو <span class="trade-pill">Fluvermal 100mg</span>) في نفس اليوم لقتل الديدان البالغة.<br>
                   &nbsp;&nbsp;— <strong>الموجة الثانية الإلزامية (<span class="math-pill">اليوم 14 — بعد أسبوعين بالضبط</span>):</strong> تُكرر الجرعة لجميع أفراد الأسرة لقتل الديدان التي فقست حديثاً من البيض قبل أن تبلغ وتضع بيضاً جديداً!<br>
                   &nbsp;&nbsp;— <strong>الدرع البيئي:</strong> غلي الملابس الداخلية وملايات السرير وكيها. تقليم الأظافر بالقصافة، ودهان مرهم راسب أبيض/فازلين حول الشرج ليلاً لمنع التصاق البيض.<br>
-                  • <strong>4) البلهارسيا (<span class="en-term">Schistosoma mansoni</span>):</strong> <span class="trade-pill">Biltricide / Distocide 600mg</span> (<span class="generic-pill">Praziquantel</span>) بجرعة <span class="math-pill">40 mg/kg</span> كجرعة واحدة أو مقسمة على جرعتين في نفس اليوم بعد الأكل (يزيد نفاذية الكالسيوم فيشل عضلات الدودة). </p>
+                  • <strong>4) البلهارسيا <bdi dir="ltr" class="paren-unit">(<span class="en-term">Schistosoma mansoni</span>)</bdi>:</strong> <span class="trade-pill">Biltricide / Distocide 600mg</span> (<span class="generic-pill">Praziquantel</span>) بجرعة <span class="math-pill">40 mg/kg</span> كجرعة واحدة أو مقسمة على جرعتين في نفس اليوم بعد الأكل (يزيد نفاذية الكالسيوم فيشل عضلات الدودة). </p>
               </div>
             </div>
           </div>
@@ -2435,7 +2455,7 @@
               </label>
               <span class="micro-badge">Micro-section 7</span>
               <span class="sub-badge">Subsection D: Medico-Legal &amp; Clinical Traps</span>
-              <span class="acc-title">التوثيق الطبي القانوني (<span class="en-term">Defensive Charting</span>)، فخ الـ <span class="en-term">Ameboma</span>، وتفاعل الـ <span class="en-term">Disulfiram</span> القاتل مع المترونيدازول</span>
+              <span class="acc-title">التوثيق الطبي القانوني <bdi dir="ltr" class="paren-unit">(<span class="en-term">Defensive Charting</span>)</bdi>، فخ الـ <span class="en-term">Ameboma</span>، وتفاعل الـ <span class="en-term">Disulfiram</span> القاتل مع المترونيدازول</span>
             </div>
             <span class="acc-chevron">▼</span>
           </div>
@@ -2446,28 +2466,28 @@
                   <tr>
                     <th>المشهد السريري بالممارسة المصرية</th>
                     <th>التفسير الباثوفسيولوجي الجزيئي</th>
-                    <th>الخط الأحمر والفخ المحيط بالقلم (<span class="en-term">The Trap</span>)</th>
-                    <th>المسار الطبي القانوني الحامي للترخيص (<span class="en-term">Action</span>)</th>
+                    <th>الخط الأحمر والفخ المحيط بالقلم <bdi dir="ltr" class="paren-unit">(<span class="en-term">The Trap</span>)</bdi></th>
+                    <th>المسار الطبي القانوني الحامي للترخيص <bdi dir="ltr" class="paren-unit">(<span class="en-term">Action</span>)</bdi></th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <td><strong>1. كتلة صلبة في الأعور بالسونار/الأشعة مع تاريخ زحار سابق</strong></td>
-                    <td>تفاعل مناعي حبيبي ليفي حول قرح الأميبا المزمنة يصنع كتلة الورم الأميبي (<span class="en-term">Cecal Ameboma</span>).</td>
-                    <td>فخ تشخيصها المتسرع كـ <span class="en-term">Cecal Adenocarcinoma</span> وإدخال المريض لاستئصال القولون جراحياً!</td>
-                    <td>أخذ خزعة بالمنظار وفحص مصل الأميبا وإعطاء كورس <span class="generic-pill">Metronidazole + Luminal agent</span>؛ تنكمش الـ <span class="en-term">Ameboma</span> تماماً بالعلاج الدوائي!</td>
+                    <td data-label="المشهد السريري بالممارسة المصرية"><strong>1. كتلة صلبة في الأعور بالسونار/الأشعة مع تاريخ زحار سابق</strong></td>
+                    <td data-label="التفسير الباثوفسيولوجي الجزيئي">تفاعل مناعي حبيبي ليفي حول قرح الأميبا المزمنة يصنع كتلة الورم الأميبي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Cecal Ameboma</span>)</bdi>.</td>
+                    <td data-label="الخط الأحمر والفخ المحيط بالقلم ( The Trap )">فخ تشخيصها المتسرع كـ <span class="en-term">Cecal Adenocarcinoma</span> وإدخال المريض لاستئصال القولون جراحياً!</td>
+                    <td data-label="المسار الطبي القانوني الحامي للترخيص ( Action )">أخذ خزعة بالمنظار وفحص مصل الأميبا وإعطاء كورس <span class="generic-pill">Metronidazole + Luminal agent</span>؛ تنكمش الـ <span class="en-term">Ameboma</span> تماماً بالعلاج الدوائي!</td>
                   </tr>
                   <tr>
-                    <td><strong>2. مريض على Flagyl يصاب بخفقان، احمرار وجه، صداع، وقيء عنيف</strong></td>
-                    <td>شل إنزيم <span class="en-term">Aldehyde Dehydrogenase</span> الكبدي وتراكم مادة <span class="en-term">Acetaldehyde</span> السامة بالدم.</td>
-                    <td><strong>تفاعل <span class="en-term">Disulfiram-Like Reaction</span></strong> بسبب تناول دواء كحة يحتوي على كحول/إيثانول أو غسول فم كحولي أو كحوليات!</td>
-                    <td>إيقاف الكحوليات والأشربة الكحولية طوال فترة تناول <span class="generic-pill">Metronidazole / Tinidazole</span> ولمدة <strong>72 ساعة كاملة بعد آخر جرعة</strong>!</td>
+                    <td data-label="المشهد السريري بالممارسة المصرية"><strong>2. مريض على Flagyl يصاب بخفقان، احمرار وجه، صداع، وقيء عنيف</strong></td>
+                    <td data-label="التفسير الباثوفسيولوجي الجزيئي">شل إنزيم <span class="en-term">Aldehyde Dehydrogenase</span> الكبدي وتراكم مادة <span class="en-term">Acetaldehyde</span> السامة بالدم.</td>
+                    <td data-label="الخط الأحمر والفخ المحيط بالقلم ( The Trap )"><strong>تفاعل <span class="en-term">Disulfiram-Like Reaction</span></strong> بسبب تناول دواء كحة يحتوي على كحول/إيثانول أو غسول فم كحولي أو كحوليات!</td>
+                    <td data-label="المسار الطبي القانوني الحامي للترخيص ( Action )">إيقاف الكحوليات والأشربة الكحولية طوال فترة تناول <span class="generic-pill">Metronidazole / Tinidazole</span> ولمدة <strong>72 ساعة كاملة بعد آخر جرعة</strong>!</td>
                   </tr>
                   <tr>
-                    <td><strong>3. مسن (&gt;55 سنة) يشكو من مخاط مدمم و Pus Cells: 0–2 + Low MCV</strong></td>
-                    <td>ورم متقرح بالقولون/المستقيم ينزف ويفرز مخاطاً دون استجابة التهابية صديدية.</td>
-                    <td>فخ كتابة كورسات فلاجيل متكررة تحت مسمى «أميبا عنيدة» وتفويت سرطان المستقيم!</td>
-                    <td>إجراء <span class="en-term">DRE</span> فوري + إحالة عاجلة لـ <span class="en-term">Full Colonoscopy</span> وتوثيق ذلك بالتذكرة.</td>
+                    <td data-label="المشهد السريري بالممارسة المصرية"><strong>3. مسن (&gt;55 سنة) يشكو من مخاط مدمم و Pus Cells: 0–2 + Low MCV</strong></td>
+                    <td data-label="التفسير الباثوفسيولوجي الجزيئي">ورم متقرح بالقولون/المستقيم ينزف ويفرز مخاطاً دون استجابة التهابية صديدية.</td>
+                    <td data-label="الخط الأحمر والفخ المحيط بالقلم ( The Trap )">فخ كتابة كورسات فلاجيل متكررة تحت مسمى «أميبا عنيدة» وتفويت سرطان المستقيم!</td>
+                    <td data-label="المسار الطبي القانوني الحامي للترخيص ( Action )">إجراء <span class="en-term">DRE</span> فوري + إحالة عاجلة لـ <span class="en-term">Full Colonoscopy</span> وتوثيق ذلك بالتذكرة.</td>
                   </tr>
                 </tbody>
               </table>
@@ -2570,19 +2590,19 @@
           <div id="para-mimics-checks">
             <label class="check-option">
               <input type="checkbox" class="para-mim-cb" value="toxic_megacolon" />
-              <div><strong>High Fever (&gt;39°C) + Tachycardia (&gt;120) + Severe Abdominal Distension:</strong> اشتباه تضخم القولون السمي (<span class="en-term">Toxic Megacolon</span>)</div>
+              <div><strong>High Fever (&gt;39°C) + Tachycardia (&gt;120) + Severe Abdominal Distension:</strong> اشتباه تضخم القولون السمي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Toxic Megacolon</span>)</bdi></div>
             </label>
             <label class="check-option">
               <input type="checkbox" class="para-mim-cb" value="perforation" />
-              <div><strong>Board-Like Abdominal Rigidity + Rebound Tenderness + Absent Bowel Sounds:</strong> انثقاب قرحة أميبية (<span class="en-term">Perforated Peritonitis</span>)</div>
+              <div><strong>Board-Like Abdominal Rigidity + Rebound Tenderness + Absent Bowel Sounds:</strong> انثقاب قرحة أميبية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Perforated Peritonitis</span>)</bdi></div>
             </label>
             <label class="check-option">
               <input type="checkbox" class="para-mim-cb" value="rectal_crc" />
-              <div><strong>Age &gt;50 + Bloody Mucus with Zero Pus Cells (0–2/HPF) + Low MCV:</strong> اشتباه سرطان المستقيم/القولون (<span class="en-term">Mandatory DRE &amp; Colonoscopy!</span>)</div>
+              <div><strong>Age &gt;50 + Bloody Mucus with Zero Pus Cells (0–2/HPF) + Low MCV:</strong> اشتباه سرطان المستقيم/القولون <bdi dir="ltr" class="paren-unit">(<span class="en-term">Mandatory DRE &amp; Colonoscopy!</span>)</bdi></div>
             </label>
             <label class="check-option">
               <input type="checkbox" class="para-mim-cb" value="pelvic_appy" />
-              <div><strong>Tenesmus &amp; Mucoid Stool WITH Absolute Anorexia + RLQ/Pelvic Tenderness:</strong> اشتباه زائدة دودية حوضية (<span class="en-term">Pelvic Appendicitis</span>)</div>
+              <div><strong>Tenesmus &amp; Mucoid Stool WITH Absolute Anorexia + RLQ/Pelvic Tenderness:</strong> اشتباه زائدة دودية حوضية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Pelvic Appendicitis</span>)</bdi></div>
             </label>
             <label class="check-option">
               <input type="checkbox" class="para-mim-cb" value="diverticulitis_uc" />
@@ -2590,7 +2610,7 @@
             </label>
             <label class="check-option">
               <input type="checkbox" class="para-mim-cb" value="cecal_ameboma" />
-              <div><strong>Palpable RLQ/Cecal Mass on US/CT in Patient with History of Amebic Dysentery:</strong> اشتباه الورم الأميبي (<span class="en-term">Cecal Ameboma vs Carcinoma</span>)</div>
+              <div><strong>Palpable RLQ/Cecal Mass on US/CT in Patient with History of Amebic Dysentery:</strong> اشتباه الورم الأميبي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Cecal Ameboma vs Carcinoma</span>)</bdi></div>
             </label>
           </div>
           <div id="para-mimics-result" class="score-result-box">
@@ -2660,13 +2680,13 @@
         <div class="table-responsive">
           <table class="clinical-table">
             <thead><tr><th>الاختصار</th><th>معناه</th><th>مثال على الروشتة</th></tr></thead>
-            <tbody><tr><td><strong>TID</strong></td><td>ثلاث مرات يومياً</td><td><span dir="ltr" style="unicode-bidi:isolate;display:inline-block;font-family:IBM Plex Mono,monospace;">500 mg TID</span></td></tr><tr><td><strong>BID</strong></td><td>مرتين يومياً</td><td><span dir="ltr" style="unicode-bidi:isolate;display:inline-block;font-family:IBM Plex Mono,monospace;">500 mg BID</span></td></tr><tr><td><strong>QID</strong></td><td>أربع مرات يومياً</td><td><span dir="ltr" style="unicode-bidi:isolate;display:inline-block;font-family:IBM Plex Mono,monospace;">500 mg QID</span></td></tr><tr><td><strong>PO</strong></td><td>بالفم</td><td><span dir="ltr" style="unicode-bidi:isolate;display:inline-block;font-family:IBM Plex Mono,monospace;">PO</span></td></tr><tr><td><strong>PRN</strong></td><td>عند اللزوم</td><td><span dir="ltr" style="unicode-bidi:isolate;display:inline-block;font-family:IBM Plex Mono,monospace;">PRN</span></td></tr></tbody>
+            <tbody><tr><td data-label="الاختصار"><strong>TID</strong></td><td data-label="معناه">ثلاث مرات يومياً</td><td data-label="مثال على الروشتة"><span dir="ltr" style="unicode-bidi:isolate;display:inline-block;font-family:IBM Plex Mono,monospace;">500 mg TID</span></td></tr><tr><td data-label="الاختصار"><strong>BID</strong></td><td data-label="معناه">مرتين يومياً</td><td data-label="مثال على الروشتة"><span dir="ltr" style="unicode-bidi:isolate;display:inline-block;font-family:IBM Plex Mono,monospace;">500 mg BID</span></td></tr><tr><td data-label="الاختصار"><strong>QID</strong></td><td data-label="معناه">أربع مرات يومياً</td><td data-label="مثال على الروشتة"><span dir="ltr" style="unicode-bidi:isolate;display:inline-block;font-family:IBM Plex Mono,monospace;">500 mg QID</span></td></tr><tr><td data-label="الاختصار"><strong>PO</strong></td><td data-label="معناه">بالفم</td><td data-label="مثال على الروشتة"><span dir="ltr" style="unicode-bidi:isolate;display:inline-block;font-family:IBM Plex Mono,monospace;">PO</span></td></tr><tr><td data-label="الاختصار"><strong>PRN</strong></td><td data-label="معناه">عند اللزوم</td><td data-label="مثال على الروشتة"><span dir="ltr" style="unicode-bidi:isolate;display:inline-block;font-family:IBM Plex Mono,monospace;">PRN</span></td></tr></tbody>
           </table>
         </div>
       </div>
       <div class="pharma-hero-banner">
         <div class="pharma-hero-text">
-          <h2>🇪🇬 صيدلية السوق المصري للطفيليات وتحليل البراز — البطاقات السريرية العميقة (<span class="en-term">18 Deep 10-Axis Clinical Drug Cards</span>)</h2>
+          <h2>🇪🇬 صيدلية السوق المصري للطفيليات وتحليل البراز — البطاقات السريرية العميقة <bdi dir="ltr">(&#8288;<span class="en-term">18 Deep 10-Axis Clinical Drug Cards</span>&#8288;)</bdi></h2>
           <p>كل دواء من الأدوية الـ 18 مبني بالكامل على <strong>10 محاور سريرية عميقة</strong> مطابقة لمعيار الـ <span class="en-term">Acute Bronchitis Benchmark</span> مع أسماء تجارية مصرية موثقة ومراجعة علمية دقيقة (التفريق بين <span class="en-term">Mebendazole</span> و<span class="en-term">Flubendazole</span>، وتصحيح <span class="en-term">Alzental</span>، وقاعدة الصيام مقابل الوجبة الدسمة).</p>
         </div>
         <div class="pharma-stat-pills">
@@ -2703,7 +2723,7 @@
       <div class="section-hero">
         <div>
           <h2>📋 الروشتات المصرية الكاملة وبروتوكولات الأميبا والجيارديا والديدان (10 Complete Protocols)</h2>
-          <p>10 بروتوكولات جاهزة للنسخ والطباعة تغطي: التسلسل الإجباري للزحار الأميبي (<span class="en-term">Flagyl/Protozole + Furamide</span>)، الأكياس الصامتة، الجيارديا، الدبوسية للأسرة كاملة (<span class="en-term">Day 0 &amp; Day 14</span>)، الأنكلستوما، الإسكارس، البلهارسيا، والدوسنتاريا البكتيرية.</p>
+          <p>10 بروتوكولات جاهزة للنسخ والطباعة تغطي: التسلسل الإجباري للزحار الأميبي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Flagyl/Protozole + Furamide</span>)</bdi>، الأكياس الصامتة، الجيارديا، الدبوسية للأسرة كاملة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Day 0 &amp; Day 14</span>)</bdi>، الأنكلستوما، الإسكارس، البلهارسيا، والدوسنتاريا البكتيرية.</p>
         </div>
       </div>
 
@@ -2712,33 +2732,33 @@
       <div class="calc-card" style="margin-bottom:1.3rem; border:2px solid var(--primary);">
         <div class="calc-title">🧭 الخوارزميات الإكلينيكية المتدرجة لاتخاذ القرار في الطفيليات وتحليل البراز (Stepwise Clinical Treatment Algorithms)</div>
         <p style="font-size:0.85rem; color:var(--text-secondary); margin-bottom:0.85rem;">
-          خوارزميات عملية منظمة بخطوات القرار السريري القياسية (<span class="en-term">ASSESS • INVESTIGATE • START • ADD-ON • SWITCH • STOP • AVOID • MONITOR • REFER</span>):
+          خوارزميات عملية منظمة بخطوات القرار السريري القياسية <bdi dir="ltr">(&#8288;<span class="en-term">ASSESS • INVESTIGATE • START • ADD-ON • SWITCH • STOP • AVOID • MONITOR • REFER</span>&#8288;)</bdi>:
         </p>
 
         <div class="algo-step-card">
           <h4 style="color:var(--primary); margin-bottom:0.45rem;">Algorithm A: Acute Bloody Mucoid Dysentery &amp; Invasive Intestinal Amebiasis</h4>
           <p style="font-size:0.86rem;">
-            1. <span class="algo-badge algo-assess">ASSESS</span> افحص العلامات الحيوية والبطن فوراً لنفي <span class="en-term">Toxic Megacolon (&gt;6 cm)</span> وانثقاب القولون (<span class="en-term">Board-like rigidity</span>)، وتأكد من حفظ الشهية لنفي <span class="en-term">Pelvic Appendicitis</span>، وأجرِ <span class="en-term">DRE</span> في المرضى &gt;50 سنة.<br>
-            2. <span class="algo-badge algo-investigate">INVESTIGATE</span> اطلب تحليل براز طازج يفحص خلال <span class="math-pill">20–30 دقيقة</span> لرصد <span class="en-term">Motile E. histolytica Trophozoites with Ingested RBCs</span> + صورة دم كاملة (<span class="en-term">CBC for Hb, MCV, WBCs</span>).<br>
-            3. <span class="algo-badge algo-avoid">AVOID / STOP</span> يُحظر تماماً إعطاء <span class="trade-pill">Buscopan</span> أو <span class="trade-pill">Imodium</span> (تفجر <span class="en-term">Toxic Megacolon</span>)، ويُمنع الاكتفاء بـ <span class="trade-pill">Antinal</span>، ويُحظر أي شراب كحولي مع النيتروإيميدازول حتى <strong>72 ساعة</strong> بعد الكورس (<span class="en-term">Disulfiram reaction</span>).<br>
+            1. <span class="algo-badge algo-assess">ASSESS</span> افحص العلامات الحيوية والبطن فوراً لنفي <span class="en-term">Toxic Megacolon (&gt;6 cm)</span> وانثقاب القولون <bdi dir="ltr" class="paren-unit">(<span class="en-term">Board-like rigidity</span>)</bdi>، وتأكد من حفظ الشهية لنفي <span class="en-term">Pelvic Appendicitis</span>، وأجرِ <span class="en-term">DRE</span> في المرضى &gt;50 سنة.<br>
+            2. <span class="algo-badge algo-investigate">INVESTIGATE</span> اطلب تحليل براز طازج يفحص خلال <span class="math-pill">20–30 دقيقة</span> لرصد <span class="en-term">Motile E. histolytica Trophozoites with Ingested RBCs</span> + صورة دم كاملة <bdi dir="ltr" class="paren-unit">(<span class="en-term">CBC for Hb, MCV, WBCs</span>)</bdi>.<br>
+            3. <span class="algo-badge algo-avoid">AVOID / STOP</span> يُحظر تماماً إعطاء <span class="trade-pill">Buscopan</span> أو <span class="trade-pill">Imodium</span> (تفجر <span class="en-term">Toxic Megacolon</span>)، ويُمنع الاكتفاء بـ <span class="trade-pill">Antinal</span>، ويُحظر أي شراب كحولي مع النيتروإيميدازول حتى <strong>72 ساعة</strong> بعد الكورس <bdi dir="ltr" class="paren-unit">(<span class="en-term">Disulfiram reaction</span>)</bdi>.<br>
             4. <span class="algo-badge algo-start">START (Step 1 — Tissue Amebicide)</span> ابدأ فوراً بـ <span class="trade-pill">Flagyl / Amrizole 500–750 mg</span> (<span class="generic-pill">Metronidazole</span>) كل 8 ساعات لمدة 7–10 أيام. أو <span class="algo-badge algo-switch">SWITCH TO</span> البديل السريع عالي الالتزام <span class="trade-pill">Protozole / Fasigyn 500 mg</span> (<span class="generic-pill">Tinidazole</span>) 2 جرام (4 أقراص معاً بعد العشاء) يومياً لمدة 3–5 أيام.<br>
-            5. <span class="algo-badge algo-addon">ADD-ON / FOLLOW WITH (Step 2 — Mandatory Luminal Amebicide)</span> أتبع الكورس إجبارياً بـ <span class="trade-pill">Furamide 500 mg</span> (<span class="generic-pill">Diloxanide Furoate</span>) قرص كل 8 ساعات بعد الأكل لمدة <strong>10 أيام كاملة</strong> لإبادة الأكياس (<span class="en-term">Cysts</span>) ومنع الانتكاسة.<br>
-            6. <span class="algo-badge algo-refer">REFER</span> أحل المريض فوراً للطوارئ/الجراحة عند ظهور بطن جراحية، أو لمنظار القولون (<span class="en-term">Colonoscopy</span>) في حال وجود مخاط مدمم مع <span class="en-term">Pus 0–2/HPF + Low MCV</span> في مسن. </p>
+            5. <span class="algo-badge algo-addon">ADD-ON / FOLLOW WITH (Step 2 — Mandatory Luminal Amebicide)</span> أتبع الكورس إجبارياً بـ <span class="trade-pill">Furamide 500 mg</span> (<span class="generic-pill">Diloxanide Furoate</span>) قرص كل 8 ساعات بعد الأكل لمدة <strong>10 أيام كاملة</strong> لإبادة الأكياس <bdi dir="ltr" class="paren-unit">(<span class="en-term">Cysts</span>)</bdi> ومنع الانتكاسة.<br>
+            6. <span class="algo-badge algo-refer">REFER</span> أحل المريض فوراً للطوارئ/الجراحة عند ظهور بطن جراحية، أو لمنظار القولون <bdi dir="ltr" class="paren-unit">(<span class="en-term">Colonoscopy</span>)</bdi> في حال وجود مخاط مدمم مع <span class="en-term">Pus 0–2/HPF + Low MCV</span> في مسن. </p>
         </div>
 
         <div class="algo-step-card" style="border-right-color:var(--accent);">
           <h4 style="color:var(--accent); margin-bottom:0.45rem;">Algorithm B: Giardia lamblia Malabsorption &amp; Chronic Floating Steatorrhea</h4>
           <p style="font-size:0.86rem;">
-            1. <span class="algo-badge algo-assess">ASSESS</span> ميّز الإسهال الدهني الباهت الطافي فوق الماء ذا الرائحة الكريهة (<span class="en-term">Greasy Floating Foul-Smelling Steatorrhea</span>) مع انتفاخ وغازات وغياب الدم والحمى.<br>
-            2. <span class="algo-badge algo-investigate">INVESTIGATE</span> اطلب <strong>3 عينات براز متتالية في 3 أيام</strong> (<span class="en-term">3 Serial Stool Samples</span>) أو <span class="en-term">Giardia Stool Antigen ELISA</span> للتغلب على الـ <span class="en-term">Intermittent shedding</span>.<br>
+            1. <span class="algo-badge algo-assess">ASSESS</span> ميّز الإسهال الدهني الباهت الطافي فوق الماء ذا الرائحة الكريهة <bdi dir="ltr">(&#8288;<span class="en-term">Greasy Floating Foul-Smelling Steatorrhea</span>&#8288;)</bdi> مع انتفاخ وغازات وغياب الدم والحمى.<br>
+            2. <span class="algo-badge algo-investigate">INVESTIGATE</span> اطلب <strong>3 عينات براز متتالية في 3 أيام</strong> <bdi dir="ltr" class="paren-unit">(<span class="en-term">3 Serial Stool Samples</span>)</bdi> أو <span class="en-term">Giardia Stool Antigen ELISA</span> للتغلب على الـ <span class="en-term">Intermittent shedding</span>.<br>
             3. <span class="algo-badge algo-start">START</span> الخيار الأسرع: <span class="trade-pill">Protozole 500 mg</span> (<span class="generic-pill">Tinidazole</span>) <strong>2 جرام (4 أقراص دفعة واحدة بعد العشاء ليوم واحد فقط!)</strong>، أو <span class="trade-pill">Nanazoxid 500 mg</span> (<span class="generic-pill">Nitazoxanide</span>) كل 12 ساعة لمدة 3 أيام. أو <span class="trade-pill">Flagyl 250–500 mg</span> كل 8 ساعات لمدة 5–7 أيام (وفي الحوامل بالثلث الأول: <span class="trade-pill">Gabbromycin 250 mg</span> / <span class="generic-pill">Paromomycin</span> TID × 7d).<br>
-            4. <span class="algo-badge algo-monitor">MONITOR</span> إيقاف اللبن الحليب مؤقتاً لمدة أسبوعين حتى تتعافى الحافة الفرشاتية (<span class="en-term">Secondary Lactase Deficiency Recovery</span>). </p>
+            4. <span class="algo-badge algo-monitor">MONITOR</span> إيقاف اللبن الحليب مؤقتاً لمدة أسبوعين حتى تتعافى الحافة الفرشاتية <bdi dir="ltr">(&#8288;<span class="en-term">Secondary Lactase Deficiency Recovery</span>&#8288;)</bdi>. </p>
         </div>
 
         <div class="algo-step-card" style="border-right-color:var(--success);">
           <h4 style="color:var(--success); margin-bottom:0.45rem;">Algorithm C: Helminthic Eradication &amp; Household Synchronization Pathway</h4>
           <p style="font-size:0.86rem;">
-            1. <span class="algo-badge algo-investigate">INVESTIGATE</span> حدد فصيلة البيضة (<span class="en-term">Ascaris mammillated ova, Ancylostoma segmented thin-shelled ova, Schistosoma lateral-spined ova</span>). وفي حكة الشرج الليلية اطلب <span class="math-pill">Morning Scotch Tape Test</span>، وراقب <span class="en-term">CBC for Microcytic Anemia &amp; Eosinophilia (Löffler's Syndrome)</span>.<br>
+            1. <span class="algo-badge algo-investigate">INVESTIGATE</span> حدد فصيلة البيضة <bdi dir="ltr">(&#8288;<span class="en-term">Ascaris mammillated ova, Ancylostoma segmented thin-shelled ova, Schistosoma lateral-spined ova</span>&#8288;)</bdi>. وفي حكة الشرج الليلية اطلب <span class="math-pill">Morning Scotch Tape Test</span>، وراقب <span class="en-term">CBC for Microcytic Anemia &amp; Eosinophilia (Löffler's Syndrome)</span>.<br>
             2. <span class="algo-badge algo-start">START</span><br>
             &nbsp;&nbsp;• <strong>Enterobius (Pinworm):</strong> <span class="trade-pill">Alzental 400 mg</span> أو <span class="trade-pill">Fluvermal 100 mg</span> لجميع أفراد الأسرة في <strong>اليوم 0</strong> + <span class="algo-badge algo-addon">ADD-ON</span> إعادة الجرعة إلزامياً في <strong>اليوم 14</strong> + غلي الملايات ومرهم عازل ليلاً.<br>
             &nbsp;&nbsp;• <strong>Ancylostoma (Hookworm):</strong> <span class="trade-pill">Bendax / Alzental 400 mg</span> يومياً لمدة <strong>3 أيام متتالية</strong> + <span class="algo-badge algo-addon">ADD-ON</span> كورس حديد فموي (<span class="trade-pill">Ferrotron / Feroglobin</span>) لمدة <strong>3 أشهر</strong>.<br>
@@ -2866,15 +2886,15 @@
         </p>
         <div id="final-exam-checklist-container" class="grid-2" style="gap:0.55rem;">
           <label class="check-option"><input type="checkbox" class="exam-chk-cb" data-chk-id="chk-1" /><span><strong>نافذة فحص البراز الطازج:</strong> يجب فحص العينة خلال <strong>20–30 دقيقة</strong> لرصد طور <span class="en-term">Motile Trophozoite with Ingested RBCs</span> قبل تحلله بالبرودة.</span></label>
-          <label class="check-option"><input type="checkbox" class="exam-chk-cb" data-chk-id="chk-2" /><span><strong>قاعدة الـ 3 عينات:</strong> نفي الطفيليات يتطلب <strong>3 عينات براز في 3 أيام متتالية</strong> بسبب الطرح المتقطع (<span class="en-term">Intermittent shedding</span>).</span></label>
+          <label class="check-option"><input type="checkbox" class="exam-chk-cb" data-chk-id="chk-2" /><span><strong>قاعدة الـ 3 عينات:</strong> نفي الطفيليات يتطلب <strong>3 عينات براز في 3 أيام متتالية</strong> بسبب الطرح المتقطع <bdi dir="ltr" class="paren-unit">(<span class="en-term">Intermittent shedding</span>)</bdi>.</span></label>
           <label class="check-option"><input type="checkbox" class="exam-chk-cb" data-chk-id="chk-3" /><span><strong>التسلسل الإلزامي للأميبا الغازية:</strong> <span class="trade-pill">Flagyl</span> (<span class="generic-pill">Metronidazole</span>) 500–750 مجم ٣ مرات يومياً × ٧–١٠ أيام، أو <span class="trade-pill">Protozole</span> (<span class="generic-pill">Tinidazole</span>) 2 جم × ٣ أيام، متبوع إجبارياً بـ <span class="trade-pill">Furamide</span> (<span class="generic-pill">Diloxanide Furoate</span>) 500 مجم ٣ مرات يومياً × ١٠ أيام.</span></label>
-          <label class="check-option"><input type="checkbox" class="exam-chk-cb" data-chk-id="chk-4" /><span><strong>قاعدة الأكياس الخامدة (<span class="en-term">Cysts Only</span>):</strong> الفلاجيل صفر مفعول على الأكياس! تُعالج بمبيد تجويفي فقط (<span class="trade-pill">Furamide</span> = <span class="generic-pill">Diloxanide Furoate</span>) مع علاج الـ <span class="en-term">IBS</span>.</span></label>
+          <label class="check-option"><input type="checkbox" class="exam-chk-cb" data-chk-id="chk-4" /><span><strong>قاعدة الأكياس الخامدة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Cysts Only</span>)</bdi>:</strong> الفلاجيل صفر مفعول على الأكياس! تُعالج بمبيد تجويفي فقط (<span class="trade-pill">Furamide</span> = <span class="generic-pill">Diloxanide Furoate</span>) مع علاج الـ <span class="en-term">IBS</span>.</span></label>
           <label class="check-option"><input type="checkbox" class="exam-chk-cb" data-chk-id="chk-5" /><span><strong>بصمة سرطان المستقيم والقولون في مسن:</strong> مخاط مدمم + <strong>Pus cells 0–2/HPF</strong> + أنيميا <span class="en-term">Low MCV</span> ➔ <span class="en-term">Mandatory DRE &amp; Colonoscopy</span>.</span></label>
           <label class="check-option"><input type="checkbox" class="exam-chk-cb" data-chk-id="chk-6" /><span><strong>بصمة الدوسنتاريا البكتيرية الغازية:</strong> حرارة + <strong>Pus cells &gt; 20–30/HPF</strong> ➔ <span class="trade-pill">Ciprofloxacin 500mg BID</span> (الأنتينال أعمى هنا!).</span></label>
           <label class="check-option"><input type="checkbox" class="exam-chk-cb" data-chk-id="chk-7" /><span><strong>حظر البوسكوبان والإيموديوم:</strong> ممنوعان قطعياً في الزحار المدمم الحاد لمنع <span class="en-term">Toxic Megacolon (&gt;6 cm) &amp; Perforation</span>.</span></label>
           <label class="check-option"><input type="checkbox" class="exam-chk-cb" data-chk-id="chk-8" /><span><strong>درع تفاعل الديسولفيرام:</strong> منع الكحوليات وأدوية الكحة الكحولية أثناء <span class="generic-pill">Metronidazole / Tinidazole</span> ولمدة <strong>72 ساعة</strong> بعد آخر قرص.</span></label>
-          <label class="check-option"><input type="checkbox" class="exam-chk-cb" data-chk-id="chk-9" /><span><strong>بروتوكول الدبوسية (<span class="en-term">Enterobius</span>):</strong> تشخيص بـ <span class="en-term">Morning Scotch Tape</span> + علاج كل الأسرة في <strong>اليوم 0 واليوم 14</strong>.</span></label>
-          <label class="check-option"><input type="checkbox" class="exam-chk-cb" data-chk-id="chk-10" /><span><strong>قاعدة امتصاص الألبيندازول:</strong> على معدة فارغة لديدان التجويف، ومع <strong>وجبة دسمة</strong> للأكياس النسيجية (<span class="en-term">Hydatid Cyst — 5x absorption</span>).</span></label>
+          <label class="check-option"><input type="checkbox" class="exam-chk-cb" data-chk-id="chk-9" /><span><strong>بروتوكول الدبوسية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Enterobius</span>)</bdi>:</strong> تشخيص بـ <span class="en-term">Morning Scotch Tape</span> + علاج كل الأسرة في <strong>اليوم 0 واليوم 14</strong>.</span></label>
+          <label class="check-option"><input type="checkbox" class="exam-chk-cb" data-chk-id="chk-10" /><span><strong>قاعدة امتصاص الألبيندازول:</strong> على معدة فارغة لديدان التجويف، ومع <strong>وجبة دسمة</strong> للأكياس النسيجية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hydatid Cyst — 5x absorption</span>)</bdi>.</span></label>
         </div>
       </div>
 
@@ -2926,7 +2946,7 @@
       <div class="section-hero">
         <div>
           <h2>🎯 Advanced Clinical Question Bank — SBA &amp; MCQ Assessment (24 Board-Style Clinical Vignettes)</h2>
-          <p>بنك أسئلة إكلينيكي متقدم مكتوب بالإنجليزية الطبية القياسية (<span class="en-term">Professional Medical English SBA</span>) مع اختيارات متساوية الطول والدقة، وتوزيع متوازن للإجابات (A, B, C, D). ومستويات صعوبة (Level 1, 2, 3)، ووضعين للامتحان (<span class="en-term">Learning Mode &amp; Exam Mode</span>)، ومراجعة خاصة للأخطاء وتحليلات الأداء.</p>
+          <p>بنك أسئلة إكلينيكي متقدم مكتوب بالإنجليزية الطبية القياسية <bdi dir="ltr">(&#8288;<span class="en-term">Professional Medical English SBA</span>&#8288;)</bdi> مع اختيارات متساوية الطول والدقة، وتوزيع متوازن للإجابات (A, B, C, D). ومستويات صعوبة (Level 1, 2, 3)، ووضعين للامتحان <bdi dir="ltr" class="paren-unit">(<span class="en-term">Learning Mode &amp; Exam Mode</span>)</bdi>، ومراجعة خاصة للأخطاء وتحليلات الأداء.</p>
         </div>
         <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
           <button type="button" class="btn btn-primary" id="btn-sba-mode-learning">📖 Learning Mode (فوري)</button>
@@ -2986,7 +3006,7 @@
     <section id="panel-flashcards" class="tab-panel" role="tabpanel">
       <div class="pharma-hero-banner">
         <div class="pharma-hero-text">
-          <h2>🧠 COMPREHENSIVE GP FLASHCARDS — ACTIVE RECALL &amp; CLINICAL REVISION (<span class="en-term">48 Source-Bound Active-Recall Cards</span>)</h2>
+          <h2>🧠 COMPREHENSIVE GP FLASHCARDS — ACTIVE RECALL &amp; CLINICAL REVISION <bdi dir="ltr">(&#8288;<span class="en-term">48 Source-Bound Active-Recall Cards</span>&#8288;)</bdi></h2>
           <p>منظومة الاستدعاء النشط والمراجعة المتباعدة الشاملة لتغطية كافة التعريفات، الميكانيكا الإمراضية، شفرات تحليل البراز، بيض الديدان، الأدوية المصرية الموثقة، الفخاخ الجراحية، ولآلئ المشرف.</p>
         </div>
         <div class="pharma-stat-pills">
@@ -4459,19 +4479,19 @@
 
             <div class="med-axis-grid">
               <div class="med-axis-box">
-                <div class="med-axis-label">1. التصنيف الدوائي (<span class="en-term">Drug Class</span>)</div>
+                <div class="med-axis-label">1. التصنيف الدوائي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Drug Class</span>)</bdi></div>
                 <div>${med.drugClass}</div>
               </div>
               <div class="med-axis-box axis-purple">
-                <div class="med-axis-label">2. آلية العمل (<span class="en-term">Mechanism of Action — MOA</span>)</div>
+                <div class="med-axis-label">2. آلية العمل <bdi dir="ltr" class="paren-unit">(<span class="en-term">Mechanism of Action — MOA</span>)</bdi></div>
                 <div>${med.moa}</div>
               </div>
               <div class="med-axis-box axis-teal">
-                <div class="med-axis-label">3. الطيف والهدف السريري (<span class="en-term">Spectrum / Target</span>)</div>
+                <div class="med-axis-label">3. الطيف والهدف السريري <bdi dir="ltr" class="paren-unit">(<span class="en-term">Spectrum / Target</span>)</bdi></div>
                 <div>${med.spectrum}</div>
               </div>
               <div class="med-axis-box">
-                <div class="med-axis-label">4. الحركية والامتصاص المعوي (<span class="en-term">PK &amp; Penetration</span>)</div>
+                <div class="med-axis-label">4. الحركية والامتصاص المعوي <bdi dir="ltr" class="paren-unit">(<span class="en-term">PK &amp; Penetration</span>)</bdi></div>
                 <div>${med.pk}</div>
               </div>
             </div>
@@ -4486,25 +4506,25 @@
 
             <div class="med-axis-grid">
               <div class="med-axis-box axis-warn">
-                <div class="med-axis-label">6. الأعراض الجانبية (<span class="en-term">Adverse Effects</span>)</div>
+                <div class="med-axis-label">6. الأعراض الجانبية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Adverse Effects</span>)</bdi></div>
                 <div>${med.adverseEffects}</div>
               </div>
               <div class="med-axis-box axis-danger">
-                <div class="med-axis-label">7. الموانع والاحتياطات (<span class="en-term">Contraindications</span>)</div>
+                <div class="med-axis-label">7. الموانع والاحتياطات <bdi dir="ltr" class="paren-unit">(<span class="en-term">Contraindications</span>)</bdi></div>
                 <div>${med.contraindications}</div>
               </div>
               <div class="med-axis-box axis-warn">
-                <div class="med-axis-label">8. التداخلات الدوائية (<span class="en-term">Drug Interactions</span>)</div>
+                <div class="med-axis-label">8. التداخلات الدوائية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Drug Interactions</span>)</bdi></div>
                 <div>${med.interactions}</div>
               </div>
               <div class="med-axis-box axis-success">
-                <div class="med-axis-label">9. المتابعة والمراقبة (<span class="en-term">Clinical Monitoring</span>)</div>
+                <div class="med-axis-label">9. المتابعة والمراقبة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Clinical Monitoring</span>)</bdi></div>
                 <div>${med.monitoring}</div>
               </div>
             </div>
 
             <div class="med-pearl-banner">
-              <strong style="color:var(--purple);">💎 10. لؤلؤة الطبيب العام (<span class="en-term">GP Clinical Pearl</span>):</strong> ${med.gpPearl}
+              <strong style="color:var(--purple);">💎 10. لؤلؤة الطبيب العام <bdi dir="ltr" class="paren-unit">(<span class="en-term">GP Clinical Pearl</span>)</bdi>:</strong> ${med.gpPearl}
             </div>
 
             <div class="med-card-footer">
@@ -4590,8 +4610,8 @@
         out.innerHTML = `
           <div style="font-weight:800; font-size:0.99rem; color:var(--danger);">🚨 إنذار أورام حرج: مخاط مدمم مع غياب الصديد (Pus 0–4) + أنيميا نقص حديد في مسن!</div>
           <p style="font-size:0.85rem; margin-top:0.25rem;">
-            • <strong>التفسير الباثولوجي:</strong> هذا ليس زحاراً أميبياً! غياب الخلايا الصديدية رغم وجود الدم والمخاط وأنيميا <span class="en-term">Low MCV</span> في مريض &gt;50 سنة هو البصمة الصامتة لـ <strong>سرطان القولون والمستقيم المتقرح (<span class="en-term">Ulcerated Colorectal Carcinoma</span>)</strong>.<br>
-            • <strong>الإجراء الإلزامي:</strong> افحص المستقيم بإصبعك فوراً (<span class="en-term">Mandatory DRE</span>) وحوّل المريض عاجلاً لـ <strong><span class="en-term">Full Colonoscopy + Biopsies</span></strong> دون تضييع الوقت في الفلاجيل! </p>
+            • <strong>التفسير الباثولوجي:</strong> هذا ليس زحاراً أميبياً! غياب الخلايا الصديدية رغم وجود الدم والمخاط وأنيميا <span class="en-term">Low MCV</span> في مريض &gt;50 سنة هو البصمة الصامتة لـ <strong>سرطان القولون والمستقيم المتقرح <bdi dir="ltr">(&#8288;<span class="en-term">Ulcerated Colorectal Carcinoma</span>&#8288;)</bdi></strong>.<br>
+            • <strong>الإجراء الإلزامي:</strong> افحص المستقيم بإصبعك فوراً <bdi dir="ltr" class="paren-unit">(<span class="en-term">Mandatory DRE</span>)</bdi> وحوّل المريض عاجلاً لـ <strong><span class="en-term">Full Colonoscopy + Biopsies</span></strong> دون تضييع الوقت في الفلاجيل! </p>
         `;
         return;
       }
@@ -4599,9 +4619,9 @@
       if (pus === "high_pus") {
         out.style.borderColor = "var(--danger)";
         out.innerHTML = `
-          <div style="font-weight:800; font-size:0.99rem; color:var(--danger);">🦠 قفزة صديدية حادة (Pus Cells &gt; 20–30/HPF) — نزلة بكتيرية غازية (<span class="en-term">Invasive Bacterial Enterocolitis</span>) أو <span class="en-term">IBD</span>!</div>
+          <div style="font-weight:800; font-size:0.99rem; color:var(--danger);">🦠 قفزة صديدية حادة (Pus Cells &gt; 20–30/HPF) — نزلة بكتيرية غازية <bdi dir="ltr">(&#8288;<span class="en-term">Invasive Bacterial Enterocolitis</span>&#8288;)</bdi> أو <span class="en-term">IBD</span>!</div>
           <p style="font-size:0.85rem; margin-top:0.25rem;">
-            • <strong>التفسير:</strong> الطفيليات العادية والجيارديا لا تفجر هذا الكم من الـ <span class="en-term">Neutrophils</span>. المسبب هنا بكتيريا غازية (<span class="en-term">Shigella, Salmonella, Campylobacter</span>) أو نشاط <span class="en-term">Ulcerative Colitis</span>.<br>
+            • <strong>التفسير:</strong> الطفيليات العادية والجيارديا لا تفجر هذا الكم من الـ <span class="en-term">Neutrophils</span>. المسبب هنا بكتيريا غازية <bdi dir="ltr">(&#8288;<span class="en-term">Shigella, Salmonella, Campylobacter</span>&#8288;)</bdi> أو نشاط <span class="en-term">Ulcerative Colitis</span>.<br>
             • <strong>العلاج:</strong> أوقف الفلاجيل والأنتينال (لأن الأنتينال لا يُمتص للدم!). وابدأ بـ <span class="trade-pill">Ciprofar / Ciprobay 500mg BID × 5d</span> مع محاليل الإرواء (وممنوع <span class="trade-pill">Buscopan / Imodium</span>!). </p>
         `;
         return;
@@ -4622,7 +4642,7 @@
       if (stage === "eh_troph") {
         out.style.borderColor = "var(--danger)";
         out.innerHTML = `
-          <div style="font-weight:800; font-size:0.98rem; color:var(--danger);">🩸 زحار أميبي نسيجي نشط (<span class="en-term">Active E. histolytica Trophozoite Invasion</span>):</div>
+          <div style="font-weight:800; font-size:0.98rem; color:var(--danger);">🩸 زحار أميبي نسيجي نشط <bdi dir="ltr">(&#8288;<span class="en-term">Active E. histolytica Trophozoite Invasion</span>&#8288;)</bdi>:</div>
           <p style="font-size:0.85rem; margin-top:0.25rem;">
             • <strong>البروتوكول الثنائي الإجباري:</strong><br>
             1) <strong>أولاً (Tissue Amebicide):</strong> <span class="trade-pill">Flagyl 500–750mg TID × 7–10d</span> (أو البديل السريع <span class="trade-pill">Protozole 2g OD × 3–5d</span>).<br>
@@ -4632,15 +4652,15 @@
       } else if (stage === "eh_cyst_only") {
         out.style.borderColor = "var(--primary)";
         out.innerHTML = `
-          <div style="font-weight:800; font-size:0.98rem; color:var(--primary);">🛡️ طور الأكياس الخامدة فقط (<span class="en-term">Luminal Entamoeba Cysts Only</span> — بدون غزو نسيجي):</div>
+          <div style="font-weight:800; font-size:0.98rem; color:var(--primary);">🛡️ طور الأكياس الخامدة فقط <bdi dir="ltr">(&#8288;<span class="en-term">Luminal Entamoeba Cysts Only</span> — بدون غزو نسيجي):</div>
           <p style="font-size:0.85rem; margin-top:0.25rem;">
             • <strong>انتبه لفخ العيادات المصرية:</strong> الأكياس ساكنة لا تسبب مغصاً ولا إسهالاً. و<strong>الفلاجيل ليس له أي مفعول على الأكياس!</strong><br>
-            • <strong>العلاج الصحيح:</strong> مطهر تجويفي فقط <span class="trade-pill">Furamide 500mg TID × 10d</span> + علاج السبب الوظيفي الحقيقي لشكوى المريض (غالباً <span class="en-term">IBS</span> بـ <span class="trade-pill">Duspatalin / Spasmomen</span>). </p>
+            • <strong>العلاج الصحيح:</strong> مطهر تجويفي فقط <span class="trade-pill">Furamide 500mg TID × 10d</span> + علاج السبب الوظيفي الحقيقي لشكوى المريض (غالباً <span class="en-term">IBS</span> بـ <span class="trade-pill">Duspatalin / Spasmomen</span>&#8288;)</bdi>. </p>
         `;
       } else if (stage === "giardia_stage" || rbc === "steatorrhea_fat") {
         out.style.borderColor = "var(--accent)";
         out.innerHTML = `
-          <div style="font-weight:800; font-size:0.98rem; color:var(--accent);">🧈 عدوى الجيارديا وسوء امتصاص الدهون (<span class="en-term">Giardia lamblia Steatorrhea</span>):</div>
+          <div style="font-weight:800; font-size:0.98rem; color:var(--accent);">🧈 عدوى الجيارديا وسوء امتصاص الدهون <bdi dir="ltr" class="paren-unit">(<span class="en-term">Giardia lamblia Steatorrhea</span>)</bdi>:</div>
           <p style="font-size:0.85rem; margin-top:0.25rem;">
             • تلتصق الجيارديا بقرصها الماص بخملات الاثني عشر فتمنع امتصاص الدهون.<br>
             • <strong>العلاج الحاسم:</strong> <span class="trade-pill">Protozole 500mg</span> (4 أقراص = 2 جرام دفعة واحدة بعد العشاء ليوم واحد فقط!) أو <span class="trade-pill">Nanazoxid 500mg BID × 3d</span> أو <span class="trade-pill">Flagyl 250–500mg TID × 5–7d</span> مع تجنب الألبان مؤقتاً.
@@ -4650,7 +4670,7 @@
         out.style.borderColor = "var(--success)";
         out.innerHTML = `
           <div style="font-weight:800; font-size:0.98rem; color:var(--success);">🟢 عينة براز خالية من الأطوار الطفيلية والصديد (تذكر قاعدة الـ 3 عينات الطازجة!)</div>
-          <p style="font-size:0.85rem; margin-top:0.25rem;">تذكر أن عينة واحدة سلبية لا تنفي الطفيليات بنسبة 100% بسبب الطرح المتقطع (<span class="en-term">Intermittent shedding</span>)؛ إذا استمر الشك اطلب 3 عينات متتالية تفحص خلال 30 دقيقة.</p>
+          <p style="font-size:0.85rem; margin-top:0.25rem;">تذكر أن عينة واحدة سلبية لا تنفي الطفيليات بنسبة 100% بسبب الطرح المتقطع <bdi dir="ltr" class="paren-unit">(<span class="en-term">Intermittent shedding</span>)</bdi>؛ إذا استمر الشك اطلب 3 عينات متتالية تفحص خلال 30 دقيقة.</p>
         `;
       }
     }
@@ -4664,7 +4684,7 @@
 
       const lofflerBanner = eos === "loffler_syndrome"
         ? `<div style="background:var(--purple-soft); border-right:4px solid var(--purple); padding:0.5rem 0.75rem; border-radius:8px; margin-bottom:0.5rem; font-size:0.84rem;">
-            🫁 <strong>متلازمة لوفلر الرئوية نشطة (<span class="en-term">Löffler's Eosinophilic Pneumonitis via IL-5</span>):</strong> هجرة اليرقات عبر الحويصلات الهوائية للرئة حفزت <span class="en-term">Th2 ➔ IL-5</span> فرفعت الإيزينوفيل (&gt;10–30%) وسببت الكحة والرشاحات المتنقلة!
+            🫁 <strong>متلازمة لوفلر الرئوية نشطة <bdi dir="ltr">(&#8288;<span class="en-term">Löffler's Eosinophilic Pneumonitis via IL-5</span>&#8288;)</bdi>:</strong> هجرة اليرقات عبر الحويصلات الهوائية للرئة حفزت <span class="en-term">Th2 ➔ IL-5</span> فرفعت الإيزينوفيل (&gt;10–30%) وسببت الكحة والرشاحات المتنقلة!
            </div>`
         : "";
 
@@ -4675,7 +4695,7 @@
         },
         ancylostoma: {
           title: "🩸 ديدان الأنكلستوما ماصة الدماء (Ancylostoma duodenale — Segmented Thin-Shelled Ova):",
-          body: '• <strong>الإمراضية:</strong> تلتصق بأسنان كيتينية بالاثني عشر وتمتص <span class="math-pill">0.2 mL دم/يوم/دودة</span> مسببة أنيميا نقص حديد شرسة (<span class="en-term">Hb &lt; 6</span>) ونقص ألبومين وإيجابية <span class="en-term">FOBT</span>.<br>• <strong>العلاج المزدوج الإلزامي:</strong> <span class="trade-pill">Bendax / Alzental 400mg</span> مرة يومياً لمدة <strong>3 أيام متتالية</strong> (لفك الخطافات) + <strong>كورس حديد فموي (<span class="trade-pill">Ferrotron / Feroglobin</span>) لمدة 3 أشهر</strong>.'
+          body: '• <strong>الإمراضية:</strong> تلتصق بأسنان كيتينية بالاثني عشر وتمتص <span class="math-pill">0.2 mL دم/يوم/دودة</span> مسببة أنيميا نقص حديد شرسة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hb &lt; 6</span>)</bdi> ونقص ألبومين وإيجابية <span class="en-term">FOBT</span>.<br>• <strong>العلاج المزدوج الإلزامي:</strong> <span class="trade-pill">Bendax / Alzental 400mg</span> مرة يومياً لمدة <strong>3 أيام متتالية</strong> (لفك الخطافات) + <strong>كورس حديد فموي (<span class="trade-pill">Ferrotron / Feroglobin</span>) لمدة 3 أشهر</strong>.'
         },
         enterobius: {
           title: "👨‍👩‍👧‍👦 الديدان الدبوسية (Enterobius vermicularis — Asymmetrical D-Shaped Ova):",
@@ -4683,7 +4703,7 @@
         },
         schistosoma: {
           title: "🌊 بلهارسيا المستقيم (Schistosoma mansoni — Large Ova with Prominent LATERAL Spine):",
-          body: '• <strong>الإمراضية:</strong> البيض ذو الشوكة الجانبية يخترق جدار المستقيم مسبباً تفاعلاً حبيبياً وزوائد نازفة (<span class="en-term">Bilharzial Polyps</span>) وتليفاً كبدياً بابياً.<br>• <strong>العلاج القياسي:</strong> <span class="trade-pill">Biltricide / Distocide 600mg</span> (<span class="generic-pill">Praziquantel</span>) بجرعة <span class="math-pill">40 mg/kg</span> في يوم واحد وسط الأكل.'
+          body: '• <strong>الإمراضية:</strong> البيض ذو الشوكة الجانبية يخترق جدار المستقيم مسبباً تفاعلاً حبيبياً وزوائد نازفة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Bilharzial Polyps</span>)</bdi> وتليفاً كبدياً بابياً.<br>• <strong>العلاج القياسي:</strong> <span class="trade-pill">Biltricide / Distocide 600mg</span> (<span class="generic-pill">Praziquantel</span>) بجرعة <span class="math-pill">40 mg/kg</span> في يوم واحد وسط الأكل.'
         },
         hydatid_tissue: {
           title: "🛡️ الأكياس المائية واليرقات النسيجية الجهازية (Hepatic Hydatid Cyst / Tissue Helminths):",
@@ -4710,29 +4730,29 @@
         out.style.borderColor = "var(--success)";
         out.innerHTML = `
           <div style="font-weight:800; font-size:0.98rem; color:var(--success);">🟢 لا توجد علامات لتضخم القولون السمي أو المحاكيات الجراحية/الورمية حالياً</div>
-          <p style="font-size:0.85rem; margin-top:0.25rem;">تذكر دائماً سؤال الشهية (<span class="en-term">Preserved Appetite in Parasites vs Absolute Anorexia in Appendicitis</span>) وفحص الـ <span class="en-term">DRE</span> في كبار السن.</p>
+          <p style="font-size:0.85rem; margin-top:0.25rem;">تذكر دائماً سؤال الشهية <bdi dir="ltr">(&#8288;<span class="en-term">Preserved Appetite in Parasites vs Absolute Anorexia in Appendicitis</span>&#8288;)</bdi> وفحص الـ <span class="en-term">DRE</span> في كبار السن.</p>
         `;
         return;
       }
 
       const items = [];
       if (checked.includes("toxic_megacolon")) {
-        items.push('<li><strong>☠️ تضخم القولون السمي (<span class="en-term">Fulminant Toxic Megacolon &gt; 6 cm</span>):</strong> طوارئ قصوى! <strong>احظر <span class="trade-pill">Buscopan / Imodium</span> ومنظار القولون!</strong> انقل المريض للإنعاش (<span class="en-term">NPO + NGT + IV Fluids + IV Metronidazole &amp; Ceftriaxone + Urgent Surgical Consult</span>).</li>');
+        items.push('<li><strong>☠️ تضخم القولون السمي <bdi dir="ltr">(&#8288;<span class="en-term">Fulminant Toxic Megacolon &gt; 6 cm</span>&#8288;)</bdi>:</strong> طوارئ قصوى! <strong>احظر <span class="trade-pill">Buscopan / Imodium</span> ومنظار القولون!</strong> انقل المريض للإنعاش <bdi dir="ltr">(&#8288;<span class="en-term">NPO + NGT + IV Fluids + IV Metronidazole &amp; Ceftriaxone + Urgent Surgical Consult</span>&#8288;)</bdi>.</li>');
       }
       if (checked.includes("perforation")) {
-        items.push('<li><strong>🔪 انثقاب القولون الأميبي والتهاب البريتون (<span class="en-term">Perforated Amebic Peritonitis</span>):</strong> البطن الخشبية (<span class="en-term">Board-like rigidity</span>) توجب النقل الفوري لغرفة العمليات الجراحية.</li>');
+        items.push('<li><strong>🔪 انثقاب القولون الأميبي والتهاب البريتون <bdi dir="ltr" class="paren-unit">(<span class="en-term">Perforated Amebic Peritonitis</span>)</bdi>:</strong> البطن الخشبية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Board-like rigidity</span>)</bdi> توجب النقل الفوري لغرفة العمليات الجراحية.</li>');
       }
       if (checked.includes("rectal_crc")) {
-        items.push('<li><strong>🎗️ سرطان القولون والمستقيم المتقرح (<span class="en-term">Ulcerated Colorectal Carcinoma</span>):</strong> مخاط مدمم مع <span class="en-term">Pus 0–2/HPF + Low MCV</span> في مسن ينفي الأميبا؛ نفّذ <strong><span class="en-term">Digital Rectal Exam (DRE)</span></strong> وحوّل فوراً لـ <span class="en-term">Full Colonoscopy</span>!</li>');
+        items.push('<li><strong>🎗️ سرطان القولون والمستقيم المتقرح <bdi dir="ltr">(&#8288;<span class="en-term">Ulcerated Colorectal Carcinoma</span>&#8288;)</bdi>:</strong> مخاط مدمم مع <span class="en-term">Pus 0–2/HPF + Low MCV</span> في مسن ينفي الأميبا؛ نفّذ <strong><span class="en-term">Digital Rectal Exam (DRE)</span></strong> وحوّل فوراً لـ <span class="en-term">Full Colonoscopy</span>!</li>');
       }
       if (checked.includes("pelvic_appy")) {
-        items.push('<li><strong>🚨 الزائدة الدودية الحوضية (<span class="en-term">Pelvic Appendicitis</span>):</strong> الزائدة الملامسة للمستقيم تسبب تعنية خادعة، ولكن <strong>فقدان الشهية القطعي (<span class="en-term">Absolute Anorexia</span>)</strong> يكشفها! امنع المسكنات ومضادات التقلص واطلب سونار وفحص جراحة.</li>');
+        items.push('<li><strong>🚨 الزائدة الدودية الحوضية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Pelvic Appendicitis</span>)</bdi>:</strong> الزائدة الملامسة للمستقيم تسبب تعنية خادعة، ولكن <strong>فقدان الشهية القطعي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Absolute Anorexia</span>)</bdi></strong> يكشفها! امنع المسكنات ومضادات التقلص واطلب سونار وفحص جراحة.</li>');
       }
       if (checked.includes("diverticulitis_uc")) {
-        items.push('<li><strong>🔥 التهاب الرتوج الحاد (<span class="en-term">LLQ Diverticulitis</span>) أو القولون التقرحي (<span class="en-term">Ulcerative Colitis</span>):</strong> ألم الـ <span class="en-term">LLQ</span> مع حرارة في مسن يتطلب <span class="en-term">CT Abdomen/Pelvis</span>؛ والإسهال المدمم الليلي يتطلب <span class="en-term">Fecal Calprotectin &amp; Ileocolonoscopy</span>.</li>');
+        items.push('<li><strong>🔥 التهاب الرتوج الحاد <bdi dir="ltr" class="paren-unit">(<span class="en-term">LLQ Diverticulitis</span>)</bdi> أو القولون التقرحي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Ulcerative Colitis</span>)</bdi>:</strong> ألم الـ <span class="en-term">LLQ</span> مع حرارة في مسن يتطلب <span class="en-term">CT Abdomen/Pelvis</span>؛ والإسهال المدمم الليلي يتطلب <span class="en-term">Fecal Calprotectin &amp; Ileocolonoscopy</span>.</li>');
       }
       if (checked.includes("cecal_ameboma")) {
-        items.push('<li><strong>🛡️ اشتباه الورم الأميبي (<span class="en-term">Cecal Ameboma vs Carcinoma</span>):</strong> لا تتسرع ببتر القولون جراحياً قبل أخذ خزعة بالمنظار وفحص مصل الأميبا؛ فالـ <span class="en-term">Ameboma</span> تذوب تماماً بكورس <span class="generic-pill">Metronidazole + Furamide</span>!</li>');
+        items.push('<li><strong>🛡️ اشتباه الورم الأميبي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Cecal Ameboma vs Carcinoma</span>)</bdi>:</strong> لا تتسرع ببتر القولون جراحياً قبل أخذ خزعة بالمنظار وفحص مصل الأميبا؛ فالـ <span class="en-term">Ameboma</span> تذوب تماماً بكورس <span class="generic-pill">Metronidazole + Furamide</span>!</li>');
       }
 
       out.style.borderColor = "var(--danger)";
@@ -4751,7 +4771,7 @@
 
       let sampleHtml = "";
       if (sampleTime === "delayed_single") {
-        sampleHtml = '⚠️ <strong>عينة غير صالحة لنفي الأميبا النشطة (<span class="en-term">False-Negative Risk &gt;50%</span>):</strong> بقاء العينة لأكثر من 30 دقيقة في جو الغرفة يقتل ويحلل طور الـ <span class="en-term">Trophozoite</span>، كما أن الطرح المتقطع يتطلب <strong>3 عينات متتالية في 3 أيام تفحص طازجة خلال 20–30 دقيقة</strong>!';
+        sampleHtml = '⚠️ <strong>عينة غير صالحة لنفي الأميبا النشطة <bdi dir="ltr" class="paren-unit">(<span class="en-term">False-Negative Risk &gt;50%</span>)</bdi>:</strong> بقاء العينة لأكثر من 30 دقيقة في جو الغرفة يقتل ويحلل طور الـ <span class="en-term">Trophozoite</span>، كما أن الطرح المتقطع يتطلب <strong>3 عينات متتالية في 3 أيام تفحص طازجة خلال 20–30 دقيقة</strong>!';
       } else if (sampleTime === "pinworm_stool") {
         sampleHtml = '⚠️ <strong>خطأ منهجي في تشخيص الدبوسية:</strong> تحليل البراز العادي سلبي في 90% من حالات <span class="en-term">Enterobius</span> لأن البيض يوضع خارج الشرج ليلاً! اطلب <strong><span class="math-pill">Morning Scotch Tape Test</span></strong> فور الاستيقاظ وقبل الحمام.';
       } else {
@@ -4760,11 +4780,11 @@
 
       let fobtHtml = "";
       if (fobtDiet === "guaiac_meat") {
-        fobtHtml = '🔴 <strong>إيجابية كاذبة لاختبار الدم الخفي (<span class="en-term">Dietary False-Positive Guaiac FOBT</span>):</strong> إنزيم <span class="en-term">Peroxidase</span> في اللحوم الحمراء والكبدة والحديد يتفاعل مع كاشف الـ <span class="en-term">Guaiac</span>! أوقف اللحوم والحديد لمدة <strong>72 ساعة</strong> وأعد الفحص، أو اطلب الفحص المناعي للبشر فقط <strong><span class="en-term">FIT (Fecal Immunochemical Test)</span></strong>.';
+        fobtHtml = '🔴 <strong>إيجابية كاذبة لاختبار الدم الخفي <bdi dir="ltr">(&#8288;<span class="en-term">Dietary False-Positive Guaiac FOBT</span>&#8288;)</bdi>:</strong> إنزيم <span class="en-term">Peroxidase</span> في اللحوم الحمراء والكبدة والحديد يتفاعل مع كاشف الـ <span class="en-term">Guaiac</span>! أوقف اللحوم والحديد لمدة <strong>72 ساعة</strong> وأعد الفحص، أو اطلب الفحص المناعي للبشر فقط <strong><span class="en-term">FIT (Fecal Immunochemical Test)</span></strong>.';
       } else if (fobtDiet === "fobt_ancylostoma") {
-        fobtHtml = '🪱 <strong>إيجابية الدم الخفي بسبب خطافات الأنكلستوما (<span class="en-term">Hookworm Occult Bleeding</span>):</strong> الديدان تفرز مضادات تجلط تجعل الجدار ينزف؛ عالج بـ <span class="trade-pill">Bendax / Alzental 400mg × 3d</span> + حديد ثم أعد الفحص.';
+        fobtHtml = '🪱 <strong>إيجابية الدم الخفي بسبب خطافات الأنكلستوما <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hookworm Occult Bleeding</span>)</bdi>:</strong> الديدان تفرز مضادات تجلط تجعل الجدار ينزف؛ عالج بـ <span class="trade-pill">Bendax / Alzental 400mg × 3d</span> + حديد ثم أعد الفحص.';
       } else {
-        fobtHtml = '🚨 <strong>إيجابية حقيقية للدم الخفي (<span class="en-term">True Positive FIT / Fasting FOBT</span>):</strong> نزيف هضمي ميكروسكوبي حقيقي يستوجب إجراء منظار قولون ومعدة لاستبعاد الأورام والقرح!';
+        fobtHtml = '🚨 <strong>إيجابية حقيقية للدم الخفي <bdi dir="ltr">(&#8288;<span class="en-term">True Positive FIT / Fasting FOBT</span>&#8288;)</bdi>:</strong> نزيف هضمي ميكروسكوبي حقيقي يستوجب إجراء منظار قولون ومعدة لاستبعاد الأورام والقرح!';
       }
 
       out.style.borderColor = (sampleTime !== "fresh_three" || fobtDiet !== "fit_positive") ? "var(--warning)" : "var(--danger)";
@@ -4789,7 +4809,7 @@
         tinidazole_fast_loop: {
           border: "var(--purple)",
           title: "⚡ درع الالتزام الدوائي السريع بـ Tinidazole (Protozole / Fasigyn 500mg):",
-          body: '• <strong>في الجيارديا (<span class="en-term">Giardiasis</span>):</strong> <strong>4 أقراص (2 جرام) دفعة واحدة بعد العشاء ليوم واحد فقط!</strong><br>• <strong>في الزحار الأميبي الحاد (<span class="en-term">Amebic Dysentery</span>):</strong> <strong>4 أقراص (2 جرام) دفعة واحدة بعد العشاء يومياً لمدة 3 أيام فقط</strong>، يتبعها <span class="trade-pill">Furamide 500mg TID</span> لمدة 10 أيام.'
+          body: '• <strong>في الجيارديا <bdi dir="ltr" class="paren-unit">(<span class="en-term">Giardiasis</span>)</bdi>:</strong> <strong>4 أقراص (2 جرام) دفعة واحدة بعد العشاء ليوم واحد فقط!</strong><br>• <strong>في الزحار الأميبي الحاد <bdi dir="ltr" class="paren-unit">(<span class="en-term">Amebic Dysentery</span>)</bdi>:</strong> <strong>4 أقراص (2 جرام) دفعة واحدة بعد العشاء يومياً لمدة 3 أيام فقط</strong>، يتبعها <span class="trade-pill">Furamide 500mg TID</span> لمدة 10 أيام.'
         },
         enterobius_family: {
           border: "var(--success)",
@@ -4833,11 +4853,11 @@
             📄 1. وثيقة التشخيص الدفاعي الآمن للعدوى الطفيلية بعد نفي المؤشرات الخبيثة وتوثيق التسلسل الدوائي (Defensive Parasitic Charting Note)
           </div>
           <p><strong>التوقيت والبيانات (${time}):</strong> تم فحص وتقييم المريض سريرياً ومخبرياً وتوثيق الدفوع الطبية القانونية التالية:</p>
-          <p style="margin-top:0.25rem;"><strong>1. استقرار العلامات الحيوية (<span class="en-term">Hemodynamic Stability</span>):</strong> (${vitals}) — نفي كامل للحمى التسممية أو صدمة نقص الحجم.</p>
-          <p style="margin-top:0.25rem;"><strong>2. نفي علامات الخطر والأورام والمحاكيات الجراحية (<span class="en-term">Exclusion of Organic &amp; Surgical Mimics</span>):</strong> تم نفي الإسهال الليلي الموقظ من النوم (<span class="en-term">No nocturnal diarrhea</span>). الشهية محفوظة (<span class="en-term">Preserved appetite excluding acute appendicitis</span>)، لا يوجد فقدان وزن غير مبرر، والسن أقل من الفئة الحرجة للأورام.</p>
-          <p style="margin-top:0.25rem;"><strong>3. الفحص السريري والمؤشرات المخبرية (<span class="en-term">Abdominal/DRE Exam &amp; Lab Verification</span>):</strong> (${stoolCbc}) — بطن لينة خالية من الكتل أو التهيج البريتوني أو التضخم السمي، وصورة دم كاملة سليمة تنفي الأنيميا الصامتة.</p>
+          <p style="margin-top:0.25rem;"><strong>1. استقرار العلامات الحيوية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hemodynamic Stability</span>)</bdi>:</strong> (${vitals}) — نفي كامل للحمى التسممية أو صدمة نقص الحجم.</p>
+          <p style="margin-top:0.25rem;"><strong>2. نفي علامات الخطر والأورام والمحاكيات الجراحية <bdi dir="ltr">(&#8288;<span class="en-term">Exclusion of Organic &amp; Surgical Mimics</span>&#8288;)</bdi>:</strong> تم نفي الإسهال الليلي الموقظ من النوم <bdi dir="ltr" class="paren-unit">(<span class="en-term">No nocturnal diarrhea</span>)</bdi>. الشهية محفوظة <bdi dir="ltr">(&#8288;<span class="en-term">Preserved appetite excluding acute appendicitis</span>&#8288;)</bdi>، لا يوجد فقدان وزن غير مبرر، والسن أقل من الفئة الحرجة للأورام.</p>
+          <p style="margin-top:0.25rem;"><strong>3. الفحص السريري والمؤشرات المخبرية <bdi dir="ltr">(&#8288;<span class="en-term">Abdominal/DRE Exam &amp; Lab Verification</span>&#8288;)</bdi>:</strong> (${stoolCbc}) — بطن لينة خالية من الكتل أو التهيج البريتوني أو التضخم السمي، وصورة دم كاملة سليمة تنفي الأنيميا الصامتة.</p>
           <p style="margin-top:0.25rem; background:#e0f2fe; padding:0.55rem 0.75rem; border-radius:8px; border-right:4px solid #0284c7; font-weight:700;">
-            <strong>4. الخطة العلاجية المتسلسلة وبند التحذيرات (<span class="en-term">Sequential Regimen &amp; Disulfiram Shield</span>):</strong> «تم وصف البروتوكول الثنائي المتسلسل (مضاد أميبي نسيجي متبوع إجبارياً بمضاد تجويفي <span class="en-term">Furamide</span> للقضاء على الأكياس ومنع الانتكاس)، مع الامتناع التام عن مضادات الكولين (<span class="en-term">Buscopan/Imodium</span>)، وتنبيه المريض شفهياً وكتابياً بالتحذيرات وعلامات الخطر: (${redflags}).»
+            <strong>4. الخطة العلاجية المتسلسلة وبند التحذيرات <bdi dir="ltr">(&#8288;<span class="en-term">Sequential Regimen &amp; Disulfiram Shield</span>&#8288;)</bdi>:</strong> «تم وصف البروتوكول الثنائي المتسلسل (مضاد أميبي نسيجي متبوع إجبارياً بمضاد تجويفي <span class="en-term">Furamide</span> للقضاء على الأكياس ومنع الانتكاس)، مع الامتناع التام عن مضادات الكولين <bdi dir="ltr" class="paren-unit">(<span class="en-term">Buscopan/Imodium</span>)</bdi>، وتنبيه المريض شفهياً وكتابياً بالتحذيرات وعلامات الخطر: (${redflags}).»
           </p>
           <div style="margin-top:0.45rem; font-weight:800;">اسم وتوقيع الطبيب الثلاثي والدرجة الوظيفية: ${doc}</div>
           <div class="z-line-visual">Z ———————— تم إغلاق الأسطر البيضاء الفارغة بشرطة مائلة (Blank-Row Z-Line Closure) لمنع أي إضافة لاحقة ———————— Z</div>
@@ -4848,7 +4868,7 @@
             🔭 2. وثيقة إحالة إلزامية عاجلة لمنظار القولون لمسن يشكو من مخاط مدمم بدون صديد + أنيميا (Suspected Colorectal Cancer Referral)
           </div>
           <p><strong>التوقيت والبيانات:</strong> ${time} | <strong>العلامات الحيوية:</strong> (${vitals})</p>
-          <p style="margin-top:0.25rem;"><strong>داعي الإحالة المنظارية العاجلة (<span class="en-term">Bloody Mucus Without Stool Leukocytosis + Microcytic Anemia</span>):</strong> نظراً لأن عمر المريض يتجاوز 50 عاماً ويشتكي من تعنية ومخاط مدمم متكرر مع غياب الخلايا الصديدية بتحليل البراز (<span class="en-term">Pus cells 0–2/HPF</span>) ووجود أنيميا نقص حديد (<span class="en-term">Low MCV</span>). تم إجراء فحص شرجي إصبعي (<span class="en-term">DRE</span>)، <strong>ورفض تشخيص الأميبا المزمنة أو صرف مطهرات تطمس الأعراض</strong>، وإحالة المريض بصفة عاجلة لإجراء منظار قولون شامل مع أخذ خزعات (<span class="en-term">Full Colonoscopy + Biopsies</span>) لاستبعاد أورام القولون والمستقيم.</p>
+          <p style="margin-top:0.25rem;"><strong>داعي الإحالة المنظارية العاجلة <bdi dir="ltr">(&#8288;<span class="en-term">Bloody Mucus Without Stool Leukocytosis + Microcytic Anemia</span>&#8288;)</bdi>:</strong> نظراً لأن عمر المريض يتجاوز 50 عاماً ويشتكي من تعنية ومخاط مدمم متكرر مع غياب الخلايا الصديدية بتحليل البراز <bdi dir="ltr" class="paren-unit">(<span class="en-term">Pus cells 0–2/HPF</span>)</bdi> ووجود أنيميا نقص حديد <bdi dir="ltr" class="paren-unit">(<span class="en-term">Low MCV</span>)</bdi>. تم إجراء فحص شرجي إصبعي <bdi dir="ltr" class="paren-unit">(<span class="en-term">DRE</span>)</bdi>، <strong>ورفض تشخيص الأميبا المزمنة أو صرف مطهرات تطمس الأعراض</strong>، وإحالة المريض بصفة عاجلة لإجراء منظار قولون شامل مع أخذ خزعات <bdi dir="ltr" class="paren-unit">(<span class="en-term">Full Colonoscopy + Biopsies</span>)</bdi> لاستبعاد أورام القولون والمستقيم.</p>
           <div style="margin-top:0.45rem; font-weight:800;">اسم وتوقيع الطبيب الثلاثي: ${doc}</div>
           <div class="z-line-visual">Z ———————— تم إغلاق التذكرة بـ Z-Line ———————— Z</div>
         `;
@@ -4858,7 +4878,7 @@
             🚨 3. توثيق طوارئ اشتباه تضخم القولون السمي / انثقاب القولون الأميبي وحظر مضادات التقلص (Fulminant Colitis / Toxic Megacolon Note)
           </div>
           <p><strong>التوقيت:</strong> ${time} | <strong>العلامات الحيوية:</strong> (${vitals})</p>
-          <p style="margin-top:0.25rem;"><strong>الإجراءات الإسعافية المتخذة بالطوارئ:</strong> حضر المريض بمظهر تسممي، انتفاخ بطني شديد وألم مع تاريخ زحار حاد. <strong>تم الحظر المطلق لإعطاء أي مضادات كولين أو مضادات حركة (<span class="en-term">Strict ban on Buscopan &amp; Loperamide</span>) وحظر المنظار القولوني</strong>، وتم نقل المريض لغرفة الإنعاش، تصويم تام (<span class="en-term">NPO</span>)، تركيب أنبوبة معدة (<span class="en-term">NGT</span>). تعويض السوائل والأملاح وريدياً، البدء بمضادات وريدية واسعة (<span class="en-term">IV Metronidazole + 3rd Gen Cephalosporin</span>)، طلب أشعة بطن وصدر واقف، واستدعاء نائب الجراحة العامة فوراً.</p>
+          <p style="margin-top:0.25rem;"><strong>الإجراءات الإسعافية المتخذة بالطوارئ:</strong> حضر المريض بمظهر تسممي، انتفاخ بطني شديد وألم مع تاريخ زحار حاد. <strong>تم الحظر المطلق لإعطاء أي مضادات كولين أو مضادات حركة <bdi dir="ltr">(&#8288;<span class="en-term">Strict ban on Buscopan &amp; Loperamide</span>&#8288;)</bdi> وحظر المنظار القولوني</strong>، وتم نقل المريض لغرفة الإنعاش، تصويم تام <bdi dir="ltr" class="paren-unit">(<span class="en-term">NPO</span>)</bdi>، تركيب أنبوبة معدة <bdi dir="ltr" class="paren-unit">(<span class="en-term">NGT</span>)</bdi>. تعويض السوائل والأملاح وريدياً، البدء بمضادات وريدية واسعة <bdi dir="ltr">(&#8288;<span class="en-term">IV Metronidazole + 3rd Gen Cephalosporin</span>&#8288;)</bdi>، طلب أشعة بطن وصدر واقف، واستدعاء نائب الجراحة العامة فوراً.</p>
           <div style="margin-top:0.45rem; font-weight:800;">اسم وتوقيع طبيب الطوارئ: ${doc}</div>
           <div class="z-line-visual">Z ———————— تم إغلاق التذكرة بـ Z-Line ———————— Z</div>
         `;
