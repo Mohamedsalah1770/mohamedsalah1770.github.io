@@ -515,7 +515,7 @@
 
     .level1-grid-6 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(350px, 100%), 1fr));
       gap: 1rem;
     }
 
@@ -771,13 +771,13 @@
     /* Grid Cards */
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
       gap: 1rem;
     }
 
     .grid-3 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
       gap: 1rem;
     }
 
@@ -1038,7 +1038,7 @@
        ========================================================================== */
     .rx-pad-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(440px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr));
       gap: 1.25rem;
       margin-bottom: 1.5rem;
     }
@@ -1402,7 +1402,14 @@
       font-weight: 700;
       font-size: 0.92rem;
     }
-  </style>
+  
+/* fix (measured 390): .micro-header-left could not shrink -> card header clipped inside .micro-card{overflow:hidden} */
+.micro-header{flex-wrap:wrap}
+.micro-header-left{min-width:0;flex-wrap:wrap;max-width:100%}
+.micro-header-left > *{min-width:0}
+.micro-num-badge{flex-shrink:1;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.micro-title{min-width:0;overflow-wrap:anywhere}
+</style>
 </head>
 <body>
 
@@ -2390,7 +2397,7 @@
 
           <div style="background:var(--bg-muted);padding:0.85rem;border-radius:10px;border:1px solid var(--border);margin-bottom:0.8rem;">
             <div style="font-weight:800;font-size:0.88rem;margin-bottom:0.5rem;color:var(--primary);">📐 أولاً: اختر مناطق انسلاخ البشرة أو الفقاعات (<span class="en-term">Adult Rule of Nines Zones</span>):</div>
-            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0.45rem;font-size:0.86rem;">
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px, 100%), 1fr));gap:0.45rem;font-size:0.86rem;">
               <label style="display:flex;align-items:center;gap:0.4rem;cursor:pointer;"><input type="checkbox" class="tbsa-zone-cb" value="9" onchange="calculateDermTriage()"> الرأس والعنق بالكامل (<span class="math-pill">9%</span>)</label>
               <label style="display:flex;align-items:center;gap:0.4rem;cursor:pointer;"><input type="checkbox" class="tbsa-zone-cb" value="18" checked onchange="calculateDermTriage()"> الجذع الأمامي: الصدر والبطن (<span class="math-pill">18%</span>)</label>
               <label style="display:flex;align-items:center;gap:0.4rem;cursor:pointer;"><input type="checkbox" class="tbsa-zone-cb" value="18" onchange="calculateDermTriage()"> الجذع الخلفي: الظهر بالكامل (<span class="math-pill">18%</span>)</label>
