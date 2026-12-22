@@ -329,7 +329,7 @@
 
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
       gap: 0.75rem;
     }
 
@@ -684,7 +684,7 @@
        ========================================================================== */
     .calc-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(410px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(410px, 100%), 1fr));
       gap: 1.2rem;
     }
 
@@ -718,7 +718,7 @@
 
     .form-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(155px, 100%), 1fr));
       gap: 0.6rem;
     }
 
@@ -874,7 +874,7 @@
        ========================================================================== */
     .atlas-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(480px, 100%), 1fr));
       gap: 1.25rem;
     }
 
@@ -975,7 +975,50 @@
     .btn-action:hover {
       background: var(--primary-hover);
     }
-  </style>
+  
+    /* fix (measured <480): tables scrolled inside their card; stack each row with its column label instead */
+    @media (max-width: 480px) {
+      .table-responsive{overflow-x:visible}
+      table.clinical-table{display:block;width:100%}
+      table.clinical-table thead{display:none}
+      table.clinical-table tbody,table.clinical-table tr{display:block;width:100%}
+      table.clinical-table tr{border:1px solid var(--border);border-radius:10px;margin-bottom:0.6rem;padding:0.35rem 0.5rem;background:var(--bg-surface)}
+      table.clinical-table td{display:flex;flex-wrap:wrap;gap:0.35rem;border:0;border-bottom:1px dashed var(--border);padding:0.35rem 0;width:100%}
+      table.clinical-table td:last-child{border-bottom:0}
+      table.clinical-table td::before{content:attr(data-label);font-weight:800;color:var(--text-muted);flex:0 0 auto;max-width:100%}
+      table.clinical-table td:not([data-label])::before{content:none}
+    }
+
+    /* fix (measured 320/390): brand badge could not shrink inside the utility bar -> page-wide horizontal scroll */
+    .brand-badge{white-space:normal;overflow-wrap:anywhere;max-width:100%}
+    .brand-cluster{flex-wrap:wrap;min-width:0;max-width:100%}
+    .utility-inner{min-width:0;max-width:100%}
+    .util-btn{max-width:100%;white-space:normal}
+    .originator-pill{white-space:normal;max-width:100%}
+
+    /* fix (measured 320/390): .sub-heading could not wrap -> clipped text and page-wide overflow */
+    .sub-heading{white-space:normal;overflow-wrap:anywhere;max-width:100%;min-width:0}
+    .micro-card{min-width:0}
+    .micro-body{min-width:0}
+
+    /* fix (measured 320): tracker/utility inner rows could not shrink */
+    .study-tracker-inner,.utility-inner,.domain-grid{min-width:0;max-width:100%}
+    .study-tracker-inner{flex-wrap:wrap}
+    .study-tracker-bar{min-width:0;max-width:100%}
+
+    /* fix (measured 320): grid/flex children kept their min-content width and pushed the page */
+    .domain-grid > *,.study-tracker-inner > *,.tracker-stats > *,.case-header > *{min-width:0;max-width:100%}
+    .domain-box,.tracker-stats,.case-card,.case-header,.examiner-script-box,.viva-box{min-width:0;max-width:100%;overflow-wrap:anywhere}
+    .tracker-stats{flex-wrap:wrap}
+
+    /* fix (measured 320): utility bar children kept min-content width */
+    .utility-inner{flex-wrap:wrap;min-width:0;max-width:100%}
+    .utility-inner > *{min-width:0;max-width:100%}
+    .brand-cluster{min-width:0;max-width:100%;flex-wrap:wrap}
+    .brand-title{min-width:0;max-width:100%;overflow-wrap:anywhere}
+    .util-label,.util-btn{max-width:100%;white-space:normal;min-width:0}
+    .top-utility-bar{min-width:0;max-width:100%}
+</style>
 </head>
 <body>
 
@@ -1178,40 +1221,40 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>كفاءة النفخ السريع (<span class="en-term">PEFR %</span>)</strong></td>
-                <td><span class="en-term">50% – 75%</span> من المتوقع أو أفضل قراءة شخصية.</td>
-                <td><span class="en-term">33% – 50%</span> من المتوقع أو الأفضل.</td>
-                <td><span class="en-term">&lt; 33%</span> من المتوقع (أو المريض مجهد جداً لا يستطيع النفخ).</td>
+                <td data-label="المعيار الإكلينيكي ( Parameter )"><strong>كفاءة النفخ السريع (<span class="en-term">PEFR %</span>)</strong></td>
+                <td data-label="1. النوبة المتوسطة ( Moderate Exacerbation )"><span class="en-term">50% – 75%</span> من المتوقع أو أفضل قراءة شخصية.</td>
+                <td data-label="2. النوبة الشديدة الحادة ( Acute Severe Asthma )"><span class="en-term">33% – 50%</span> من المتوقع أو الأفضل.</td>
+                <td data-label="3. النوبة المهددة للحياة ( Life-Threatening / Near-Fatal )"><span class="en-term">&lt; 33%</span> من المتوقع (أو المريض مجهد جداً لا يستطيع النفخ).</td>
               </tr>
               <tr>
-                <td><strong>تشبع الأكسجين (<span class="en-term">SpO2 on Room Air</span>)</strong></td>
-                <td><span class="en-term">&ge; 92%</span> على هواء الغرفة.</td>
-                <td><span class="en-term">&ge; 92%</span> (مع مجهود تنفسي عنيف).</td>
-                <td><span class="en-term">&lt; 92%</span> (<span class="en-term">Severe Hypoxaemia / Cyanosis</span>).</td>
+                <td data-label="المعيار الإكلينيكي ( Parameter )"><strong>تشبع الأكسجين (<span class="en-term">SpO2 on Room Air</span>)</strong></td>
+                <td data-label="1. النوبة المتوسطة ( Moderate Exacerbation )"><span class="en-term">&ge; 92%</span> على هواء الغرفة.</td>
+                <td data-label="2. النوبة الشديدة الحادة ( Acute Severe Asthma )"><span class="en-term">&ge; 92%</span> (مع مجهود تنفسي عنيف).</td>
+                <td data-label="3. النوبة المهددة للحياة ( Life-Threatening / Near-Fatal )"><span class="en-term">&lt; 92%</span> (<span class="en-term">Severe Hypoxaemia / Cyanosis</span>).</td>
               </tr>
               <tr>
-                <td><strong>القدرة على الكلام (<span class="en-term">Speech</span>)</strong></td>
-                <td>يتحدث في جمل كاملة في نفس واحد (<span class="en-term">Full Sentences</span>).</td>
-                <td>يعجز عن إكمال جملة في نفس واحد؛ يتحدث بكلمات أو عبارات متقطعة (<span class="en-term">Phrases / Words</span>).</td>
-                <td>يعجز عن الكلام بسبب الإنهاك أو اضطراب الوعي (<span class="en-term">Drowsy / Confused / Coma</span>).</td>
+                <td data-label="المعيار الإكلينيكي ( Parameter )"><strong>القدرة على الكلام (<span class="en-term">Speech</span>)</strong></td>
+                <td data-label="1. النوبة المتوسطة ( Moderate Exacerbation )">يتحدث في جمل كاملة في نفس واحد (<span class="en-term">Full Sentences</span>).</td>
+                <td data-label="2. النوبة الشديدة الحادة ( Acute Severe Asthma )">يعجز عن إكمال جملة في نفس واحد؛ يتحدث بكلمات أو عبارات متقطعة (<span class="en-term">Phrases / Words</span>).</td>
+                <td data-label="3. النوبة المهددة للحياة ( Life-Threatening / Near-Fatal )">يعجز عن الكلام بسبب الإنهاك أو اضطراب الوعي (<span class="en-term">Drowsy / Confused / Coma</span>).</td>
               </tr>
               <tr>
-                <td><strong>معدل التنفس للبالغين (<span class="en-term">RR</span>)</strong></td>
-                <td><span class="en-term">&lt; 25 breaths/min</span></td>
-                <td><span class="en-term">&ge; 25 breaths/min (Tachypnea)</span> + <span class="en-term">Accessory Muscle Use</span>.</td>
-                <td><span class="en-term">Poor Respiratory Effort</span> / <span class="en-term">Abdominal Paradox</span> / <span class="en-term">Bradypnea</span>.</td>
+                <td data-label="المعيار الإكلينيكي ( Parameter )"><strong>معدل التنفس للبالغين (<span class="en-term">RR</span>)</strong></td>
+                <td data-label="1. النوبة المتوسطة ( Moderate Exacerbation )"><span class="en-term">&lt; 25 breaths/min</span></td>
+                <td data-label="2. النوبة الشديدة الحادة ( Acute Severe Asthma )"><span class="en-term">&ge; 25 breaths/min (Tachypnea)</span> + <span class="en-term">Accessory Muscle Use</span>.</td>
+                <td data-label="3. النوبة المهددة للحياة ( Life-Threatening / Near-Fatal )"><span class="en-term">Poor Respiratory Effort</span> / <span class="en-term">Abdominal Paradox</span> / <span class="en-term">Bradypnea</span>.</td>
               </tr>
               <tr>
-                <td><strong>النبض والدورة الدموية (<span class="en-term">HR &amp; BP</span>)</strong></td>
-                <td><span class="en-term">HR &lt; 110 bpm</span></td>
-                <td><span class="en-term">HR &ge; 110 bpm (Sinus Tachycardia)</span></td>
-                <td><span class="en-term">Bradycardia, Arrhythmia, or Hypotension (SBP &lt; 90)</span>.</td>
+                <td data-label="المعيار الإكلينيكي ( Parameter )"><strong>النبض والدورة الدموية (<span class="en-term">HR &amp; BP</span>)</strong></td>
+                <td data-label="1. النوبة المتوسطة ( Moderate Exacerbation )"><span class="en-term">HR &lt; 110 bpm</span></td>
+                <td data-label="2. النوبة الشديدة الحادة ( Acute Severe Asthma )"><span class="en-term">HR &ge; 110 bpm (Sinus Tachycardia)</span></td>
+                <td data-label="3. النوبة المهددة للحياة ( Life-Threatening / Near-Fatal )"><span class="en-term">Bradycardia, Arrhythmia, or Hypotension (SBP &lt; 90)</span>.</td>
               </tr>
               <tr>
-                <td><strong>سماع الصدر وغازات الدم (<span class="en-term">Chest &amp; ABG</span>)</strong></td>
-                <td>تزييق مسموع (<span class="en-term">Expiratory Wheeze</span>).</td>
-                <td>تزييق منتشر عالي؛ <span class="en-term">PaCO2 &lt; 35 mmHg</span>.</td>
-                <td><strong>الصدر الصامت (<span class="en-term">Silent Chest</span>)</strong> + <span class="en-term">Normal (35–45) or Elevated PaCO2 &gt; 45 mmHg</span>.</td>
+                <td data-label="المعيار الإكلينيكي ( Parameter )"><strong>سماع الصدر وغازات الدم (<span class="en-term">Chest &amp; ABG</span>)</strong></td>
+                <td data-label="1. النوبة المتوسطة ( Moderate Exacerbation )">تزييق مسموع (<span class="en-term">Expiratory Wheeze</span>).</td>
+                <td data-label="2. النوبة الشديدة الحادة ( Acute Severe Asthma )">تزييق منتشر عالي؛ <span class="en-term">PaCO2 &lt; 35 mmHg</span>.</td>
+                <td data-label="3. النوبة المهددة للحياة ( Life-Threatening / Near-Fatal )"><strong>الصدر الصامت (<span class="en-term">Silent Chest</span>)</strong> + <span class="en-term">Normal (35–45) or Elevated PaCO2 &gt; 45 mmHg</span>.</td>
               </tr>
             </tbody>
           </table>
@@ -1298,25 +1341,25 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>المرحلة الأولى: فرط التهوية التعويضي</strong></td>
-                <td><span class="en-term">&lt; 35 mmHg (Hypocapnia)</span></td>
-                <td><span class="en-term">&gt; 7.45 (Resp. Alkalosis)</span></td>
-                <td>واعٍ، قلق، يلهث بقوة لطرد الكربون.</td>
-                <td>جلسات تآزرية متتالية + كورتيزون جهازي + مراقبة لصيقة.</td>
+                <td data-label="مرحلة غازات الدم في نوبة الربو"><strong>المرحلة الأولى: فرط التهوية التعويضي</strong></td>
+                <td data-label="قراءة الـ PaCO2"><span class="en-term">&lt; 35 mmHg (Hypocapnia)</span></td>
+                <td data-label="قراءة الـ pH"><span class="en-term">&gt; 7.45 (Resp. Alkalosis)</span></td>
+                <td data-label="حالة وعي المريض والدلالة الفسيولوجية">واعٍ، قلق، يلهث بقوة لطرد الكربون.</td>
+                <td data-label="القرار الإكلينيكي الفوري">جلسات تآزرية متتالية + كورتيزون جهازي + مراقبة لصيقة.</td>
               </tr>
               <tr>
-                <td><strong>المرحلة الثانية: فخ التطبيع الكاذب (<span class="en-term">Warning!</span>)</strong></td>
-                <td><span class="en-term">35 – 45 mmHg ("Pseudonormal")</span><br>(أو <span class="en-term">&ge; 40</span> في الحامل!)</td>
-                <td><span class="en-term">7.35 – 7.42</span></td>
-                <td>إعياء عضلات التنفس؛ الرئة بدأت تعجز عن طرد <span class="en-term">CO2</span>.</td>
-                <td><strong>استدعاء العناية المركزة والتخدير فوراً</strong> + مغنيسيوم وريدي + تحضير للتهوية.</td>
+                <td data-label="مرحلة غازات الدم في نوبة الربو"><strong>المرحلة الثانية: فخ التطبيع الكاذب (<span class="en-term">Warning!</span>)</strong></td>
+                <td data-label="قراءة الـ PaCO2"><span class="en-term">35 – 45 mmHg ("Pseudonormal")</span><br>(أو <span class="en-term">&ge; 40</span> في الحامل!)</td>
+                <td data-label="قراءة الـ pH"><span class="en-term">7.35 – 7.42</span></td>
+                <td data-label="حالة وعي المريض والدلالة الفسيولوجية">إعياء عضلات التنفس؛ الرئة بدأت تعجز عن طرد <span class="en-term">CO2</span>.</td>
+                <td data-label="القرار الإكلينيكي الفوري"><strong>استدعاء العناية المركزة والتخدير فوراً</strong> + مغنيسيوم وريدي + تحضير للتهوية.</td>
               </tr>
               <tr>
-                <td><strong>المرحلة الثالثة: الفشل التنفسي والغيبوبة الكربونية</strong></td>
-                <td><span class="en-term">&gt; 45–50 mmHg (Hypercapnia)</span></td>
-                <td><span class="en-term">&lt; 7.35 (Resp. Acidosis)</span></td>
-                <td>خمول، تشوش، غيبوبة كربونية (<span class="en-term">CO2 Narcosis</span>) + <span class="en-term">Silent Chest</span>.</td>
-                <td><strong>التنبيب السريع الفوري (<span class="en-term">RSI: Ketamine + Rocuronium</span>)</strong> وضبط <span class="en-term">Permissive Hypercapnia</span>.</td>
+                <td data-label="مرحلة غازات الدم في نوبة الربو"><strong>المرحلة الثالثة: الفشل التنفسي والغيبوبة الكربونية</strong></td>
+                <td data-label="قراءة الـ PaCO2"><span class="en-term">&gt; 45–50 mmHg (Hypercapnia)</span></td>
+                <td data-label="قراءة الـ pH"><span class="en-term">&lt; 7.35 (Resp. Acidosis)</span></td>
+                <td data-label="حالة وعي المريض والدلالة الفسيولوجية">خمول، تشوش، غيبوبة كربونية (<span class="en-term">CO2 Narcosis</span>) + <span class="en-term">Silent Chest</span>.</td>
+                <td data-label="القرار الإكلينيكي الفوري"><strong>التنبيب السريع الفوري (<span class="en-term">RSI: Ketamine + Rocuronium</span>)</strong> وضبط <span class="en-term">Permissive Hypercapnia</span>.</td>
               </tr>
             </tbody>
           </table>
@@ -1344,28 +1387,28 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>البداية والقصة المرضية</strong></td>
-                <td>خاطفة خلال دقائق من دواء/طعام/لدغة (<span class="en-term">IgE Mast Cell Degranulation</span>).</td>
-                <td>نوبة شرقان وكحة مفاجئة أثناء الأكل أو اللعب (<span class="en-term">Sudden Choking Syndrome</span>، شائع من 1–4 سنوات).</td>
-                <td>مريض مسن (&gt;50 سنة) بمخاطر قلبية/ضغط يشكو من تزييق لأول مرة مع <span class="en-term">Orthopnea / PND</span>.</td>
+                <td data-label="وجه المقارنة"><strong>البداية والقصة المرضية</strong></td>
+                <td data-label="1. صدمة الحساسية ( Anaphylaxis )">خاطفة خلال دقائق من دواء/طعام/لدغة (<span class="en-term">IgE Mast Cell Degranulation</span>).</td>
+                <td data-label="2. استنشاق جسم غريب ( Foreign Body Aspiration — FBA )">نوبة شرقان وكحة مفاجئة أثناء الأكل أو اللعب (<span class="en-term">Sudden Choking Syndrome</span>، شائع من 1–4 سنوات).</td>
+                <td data-label="3. الربو القلبي ( Cardiac Asthma / Acute LVF )">مريض مسن (&gt;50 سنة) بمخاطر قلبية/ضغط يشكو من تزييق لأول مرة مع <span class="en-term">Orthopnea / PND</span>.</td>
               </tr>
               <tr>
-                <td><strong>طبيعة التزييق والسماعة</strong></td>
-                <td>تزييق منتشر + قد يصاحبه <span class="en-term">Inspiratory Stridor</span> من وذمة الحنجرة.</td>
-                <td><strong>تزييق موضعي أحادي الجانب وأحادي النغمة (<span class="en-term">Localized Unilateral Monophonic Wheeze</span>)</strong>.</td>
-                <td>تزييق بسبب <span class="en-term">Peribronchial Cuffing</span> + <strong>خراخر مائية ناعمة بقاع الرئتين (<span class="en-term">Fine Basal Crackles</span>) + <span class="en-term">S3 Gallop</span></strong>.</td>
+                <td data-label="وجه المقارنة"><strong>طبيعة التزييق والسماعة</strong></td>
+                <td data-label="1. صدمة الحساسية ( Anaphylaxis )">تزييق منتشر + قد يصاحبه <span class="en-term">Inspiratory Stridor</span> من وذمة الحنجرة.</td>
+                <td data-label="2. استنشاق جسم غريب ( Foreign Body Aspiration — FBA )"><strong>تزييق موضعي أحادي الجانب وأحادي النغمة (<span class="en-term">Localized Unilateral Monophonic Wheeze</span>)</strong>.</td>
+                <td data-label="3. الربو القلبي ( Cardiac Asthma / Acute LVF )">تزييق بسبب <span class="en-term">Peribronchial Cuffing</span> + <strong>خراخر مائية ناعمة بقاع الرئتين (<span class="en-term">Fine Basal Crackles</span>) + <span class="en-term">S3 Gallop</span></strong>.</td>
               </tr>
               <tr>
-                <td><strong>العلامات الجهازية المميزة</strong></td>
-                <td>طفح جلدي وتورم الشفتين/اللسان (<span class="en-term">Urticaria &amp; Angioedema</span>) + <strong>هبوط ضغط صدمي (<span class="en-term">Hypotension</span>)</strong>.</td>
-                <td>80% من الأجسام الغريبة <strong>غير مرئية بالأشعة (<span class="en-term">Radiolucent</span>)</strong>؛ تظهر فقط <span class="en-term">Unilateral Hyperinflation / Atelectasis</span>.</td>
-                <td>جلد بارد متعرق (<span class="en-term">Cold Clammy Skin</span>)، ارتفاع <span class="en-term">JVP</span>، تورم القدمين، وبلغم رغوي وردي (<span class="en-term">Pink Frothy Sputum</span>).</td>
+                <td data-label="وجه المقارنة"><strong>العلامات الجهازية المميزة</strong></td>
+                <td data-label="1. صدمة الحساسية ( Anaphylaxis )">طفح جلدي وتورم الشفتين/اللسان (<span class="en-term">Urticaria &amp; Angioedema</span>) + <strong>هبوط ضغط صدمي (<span class="en-term">Hypotension</span>)</strong>.</td>
+                <td data-label="2. استنشاق جسم غريب ( Foreign Body Aspiration — FBA )">80% من الأجسام الغريبة <strong>غير مرئية بالأشعة (<span class="en-term">Radiolucent</span>)</strong>؛ تظهر فقط <span class="en-term">Unilateral Hyperinflation / Atelectasis</span>.</td>
+                <td data-label="3. الربو القلبي ( Cardiac Asthma / Acute LVF )">جلد بارد متعرق (<span class="en-term">Cold Clammy Skin</span>)، ارتفاع <span class="en-term">JVP</span>، تورم القدمين، وبلغم رغوي وردي (<span class="en-term">Pink Frothy Sputum</span>).</td>
               </tr>
               <tr>
-                <td><strong>العلاج المنقذ بالسوق المصري</strong></td>
-                <td><span class="brand-crown">👑 Adrenaline 1:1000 (1mg/1mL)</span> <strong>0.3–0.5 mL IM في عضلة الفخذ الأمامية الوحشية فوراً</strong> + <span class="trade-pill">Solu-Cortef 500mg IV</span> + <span class="trade-pill">Avil IV</span>.</td>
-                <td><strong>منظار شعب هوائية صلب عاجل (<span class="en-term">Urgent Rigid Bronchoscopy</span>)</strong>؛ لا تضيع الوقت في جلسات الفنتولين!</td>
-                <td><span class="brand-crown">👑 Lasix 20mg Amp</span> (2–4 أمبولات = 40–80mg IV) + <span class="trade-pill">Nitroderm TTS / Tridil IV</span> (إذا SBP &gt; 90)؛ <strong>تجنب الإفراط في الفاركولين لأنه يفاقم إقفار القلب!</strong></td>
+                <td data-label="وجه المقارنة"><strong>العلاج المنقذ بالسوق المصري</strong></td>
+                <td data-label="1. صدمة الحساسية ( Anaphylaxis )"><span class="brand-crown">👑 Adrenaline 1:1000 (1mg/1mL)</span> <strong>0.3–0.5 mL IM في عضلة الفخذ الأمامية الوحشية فوراً</strong> + <span class="trade-pill">Solu-Cortef 500mg IV</span> + <span class="trade-pill">Avil IV</span>.</td>
+                <td data-label="2. استنشاق جسم غريب ( Foreign Body Aspiration — FBA )"><strong>منظار شعب هوائية صلب عاجل (<span class="en-term">Urgent Rigid Bronchoscopy</span>)</strong>؛ لا تضيع الوقت في جلسات الفنتولين!</td>
+                <td data-label="3. الربو القلبي ( Cardiac Asthma / Acute LVF )"><span class="brand-crown">👑 Lasix 20mg Amp</span> (2–4 أمبولات = 40–80mg IV) + <span class="trade-pill">Nitroderm TTS / Tridil IV</span> (إذا SBP &gt; 90)؛ <strong>تجنب الإفراط في الفاركولين لأنه يفاقم إقفار القلب!</strong></td>
               </tr>
             </tbody>
           </table>
@@ -1401,28 +1444,28 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>نوبة الربو الحاد بالبالغين (<span class="en-term">Acute Asthma</span>)</strong></td>
-                <td><span class="en-term">94% – 98%</span><br>(أو <span class="en-term">90%–94%</span> في المرضى المستقرين عموماً)</td>
-                <td><span class="en-term">Nasal Cannula (1–6 L/min)</span> أو <span class="en-term">NRBM (10–15 L/min)</span> في النوبات الشديدة.</td>
-                <td>الجلسات في الربو النقي تُدار بالأكسجين (<span class="en-term">Oxygen-Driven Nebulizer 6–8 L/min</span>).</td>
+                <td data-label="الفئة الإكلينيكية للمريض"><strong>نوبة الربو الحاد بالبالغين (<span class="en-term">Acute Asthma</span>)</strong></td>
+                <td data-label="النطاق المستهدف ( Target SpO2 )"><span class="en-term">94% – 98%</span><br>(أو <span class="en-term">90%–94%</span> في المرضى المستقرين عموماً)</td>
+                <td data-label="جهاز الضخ المفضل وتدفق الغاز"><span class="en-term">Nasal Cannula (1–6 L/min)</span> أو <span class="en-term">NRBM (10–15 L/min)</span> في النوبات الشديدة.</td>
+                <td data-label="التفسير الفسيولوجي والتحذيرات">الجلسات في الربو النقي تُدار بالأكسجين (<span class="en-term">Oxygen-Driven Nebulizer 6–8 L/min</span>).</td>
               </tr>
               <tr>
-                <td><strong>الربو الحاد في الحامل (<span class="en-term">Obstetric Asthma</span>)</strong></td>
-                <td><span class="en-term">&ge; 95% (PaO2 &ge; 70 mmHg)</span></td>
-                <td><span class="en-term">High-Flow O2 via Non-Rebreather Mask (10–15 L/min)</span>.</td>
-                <td>لحماية الجنين من <span class="en-term">Fetal Hypoxia</span> وضمان فرق ضغط الأكسجين عبر المشيمة.</td>
+                <td data-label="الفئة الإكلينيكية للمريض"><strong>الربو الحاد في الحامل (<span class="en-term">Obstetric Asthma</span>)</strong></td>
+                <td data-label="النطاق المستهدف ( Target SpO2 )"><span class="en-term">&ge; 95% (PaO2 &ge; 70 mmHg)</span></td>
+                <td data-label="جهاز الضخ المفضل وتدفق الغاز"><span class="en-term">High-Flow O2 via Non-Rebreather Mask (10–15 L/min)</span>.</td>
+                <td data-label="التفسير الفسيولوجي والتحذيرات">لحماية الجنين من <span class="en-term">Fetal Hypoxia</span> وضمان فرق ضغط الأكسجين عبر المشيمة.</td>
               </tr>
               <tr>
-                <td><strong>مرضى السدة الرئوية والفشل من النوع الثاني (<span class="en-term">COPD / Type II Failure / OHS</span>)</strong></td>
-                <td><strong><span class="en-term">88% – 92%</span> بصرامة!</strong></td>
-                <td><strong>ماسك فنتوري المعاير (<span class="en-term">Venturi Mask 24% or 28% at 2–4 L/min</span>)</strong>.</td>
-                <td>رفع الأكسجين لـ 98–100% يلغي الـ <span class="en-term">Hypoxic Drive</span> ويزيد سوء <span class="en-term">V/Q Mismatch (Haldane Effect)</span> فيدخل المريض في <strong><span class="en-term">CO2 Narcosis &amp; Coma</span></strong>! تُشغل الجلسات بـ <span class="en-term">Compressed Air</span> وليس الأكسجين.</td>
+                <td data-label="الفئة الإكلينيكية للمريض"><strong>مرضى السدة الرئوية والفشل من النوع الثاني (<span class="en-term">COPD / Type II Failure / OHS</span>)</strong></td>
+                <td data-label="النطاق المستهدف ( Target SpO2 )"><strong><span class="en-term">88% – 92%</span> بصرامة!</strong></td>
+                <td data-label="جهاز الضخ المفضل وتدفق الغاز"><strong>ماسك فنتوري المعاير (<span class="en-term">Venturi Mask 24% or 28% at 2–4 L/min</span>)</strong>.</td>
+                <td data-label="التفسير الفسيولوجي والتحذيرات">رفع الأكسجين لـ 98–100% يلغي الـ <span class="en-term">Hypoxic Drive</span> ويزيد سوء <span class="en-term">V/Q Mismatch (Haldane Effect)</span> فيدخل المريض في <strong><span class="en-term">CO2 Narcosis &amp; Coma</span></strong>! تُشغل الجلسات بـ <span class="en-term">Compressed Air</span> وليس الأكسجين.</td>
               </tr>
               <tr>
-                <td><strong>استثناءات الأكسجين 100% (<span class="en-term">High-O2 Exceptions</span>)</strong></td>
-                <td><span class="en-term">~100%</span></td>
-                <td><span class="en-term">NRBM 15 L/min (FiO2 60–80%+)</span>.</td>
-                <td><span class="en-term">CO Poisoning</span> (يقلل عمر نصف <span class="en-term">COHb</span> من 5 ساعات لـ 80 دقيقة)، <span class="en-term">Cluster Headache</span>، <span class="en-term">Sickle Cell Crisis</span>، و<span class="en-term">Pneumothorax</span> (يسرع امتصاص الهواء 4 أضعاف).</td>
+                <td data-label="الفئة الإكلينيكية للمريض"><strong>استثناءات الأكسجين 100% (<span class="en-term">High-O2 Exceptions</span>)</strong></td>
+                <td data-label="النطاق المستهدف ( Target SpO2 )"><span class="en-term">~100%</span></td>
+                <td data-label="جهاز الضخ المفضل وتدفق الغاز"><span class="en-term">NRBM 15 L/min (FiO2 60–80%+)</span>.</td>
+                <td data-label="التفسير الفسيولوجي والتحذيرات"><span class="en-term">CO Poisoning</span> (يقلل عمر نصف <span class="en-term">COHb</span> من 5 ساعات لـ 80 دقيقة)، <span class="en-term">Cluster Headache</span>، <span class="en-term">Sickle Cell Crisis</span>، و<span class="en-term">Pneumothorax</span> (يسرع امتصاص الهواء 4 أضعاف).</td>
               </tr>
             </tbody>
           </table>
@@ -1652,19 +1695,19 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>1. حجز العناية المركزة (<span class="en-term">Immediate ICU / HDU Admission</span>)</strong></td>
-                <td><span class="en-term">PEFR &lt; 33%</span>، <span class="en-term">Silent Chest</span>، <span class="en-term">Abdominal Paradox / Exhaustion</span>، اضطراب الوعي، <span class="en-term">pH &lt; 7.30 or PaCO2 &ge; 45–50 mmHg</span> (أو <span class="en-term">&ge; 40</span> بالحمل)، أو <span class="en-term">Hypotension</span>.</td>
-                <td>نقل فوري لغرفة الإنعاش/الرعاية المركزة + تحضير <span class="en-term">BiPAP / RSI</span> + خط ثاني وريدي.</td>
+                <td data-label="وجهة القرار ( Disposition )"><strong>1. حجز العناية المركزة (<span class="en-term">Immediate ICU / HDU Admission</span>)</strong></td>
+                <td data-label="المعايير الإكلينيكية والأرقام الحاكمة"><span class="en-term">PEFR &lt; 33%</span>، <span class="en-term">Silent Chest</span>، <span class="en-term">Abdominal Paradox / Exhaustion</span>، اضطراب الوعي، <span class="en-term">pH &lt; 7.30 or PaCO2 &ge; 45–50 mmHg</span> (أو <span class="en-term">&ge; 40</span> بالحمل)، أو <span class="en-term">Hypotension</span>.</td>
+                <td data-label="الإجراء الطبي والتأمين الإكلينيكي">نقل فوري لغرفة الإنعاش/الرعاية المركزة + تحضير <span class="en-term">BiPAP / RSI</span> + خط ثاني وريدي.</td>
               </tr>
               <tr>
-                <td><strong>2. حجز القسم الداخلي (<span class="en-term">Medical Ward Admission</span>)</strong></td>
-                <td>ظل الـ <span class="en-term">PEFR &lt; 50%–75%</span> بعد 1–4 ساعات من العلاج المكثف، أو <span class="en-term">SpO2 &lt; 92%–94% on Room Air</span>، أو تاريخ سابق للتنبيب، أو غياب الأمان الاجتماعي بالمنزل.</td>
-                <td>حجز بالقسم الداخلي على أكسجين معاير + جلسات كل 4–6 ساعات + كورتيزون جهازي.</td>
+                <td data-label="وجهة القرار ( Disposition )"><strong>2. حجز القسم الداخلي (<span class="en-term">Medical Ward Admission</span>)</strong></td>
+                <td data-label="المعايير الإكلينيكية والأرقام الحاكمة">ظل الـ <span class="en-term">PEFR &lt; 50%–75%</span> بعد 1–4 ساعات من العلاج المكثف، أو <span class="en-term">SpO2 &lt; 92%–94% on Room Air</span>، أو تاريخ سابق للتنبيب، أو غياب الأمان الاجتماعي بالمنزل.</td>
+                <td data-label="الإجراء الطبي والتأمين الإكلينيكي">حجز بالقسم الداخلي على أكسجين معاير + جلسات كل 4–6 ساعات + كورتيزون جهازي.</td>
               </tr>
               <tr>
-                <td><strong>3. الخروج الآمن للمنزل (<span class="en-term">Safe Home Discharge</span>)</strong></td>
-                <td><span class="en-term">PEFR &gt; 75% of predicted/best</span>، <span class="en-term">SpO2 &gt; 92%–94% on Room Air</span>، يتحدث جملاً كاملة بدون عضلات مساعدة، وبيئة منزلية واعية وآمنة.</td>
-                <td>روشتة خروج شاملة (<span class="en-term">ICS/LABA Controller + SABA + Oral Steroid 5 days</span>) + متابعة خلال 48 ساعة.</td>
+                <td data-label="وجهة القرار ( Disposition )"><strong>3. الخروج الآمن للمنزل (<span class="en-term">Safe Home Discharge</span>)</strong></td>
+                <td data-label="المعايير الإكلينيكية والأرقام الحاكمة"><span class="en-term">PEFR &gt; 75% of predicted/best</span>، <span class="en-term">SpO2 &gt; 92%–94% on Room Air</span>، يتحدث جملاً كاملة بدون عضلات مساعدة، وبيئة منزلية واعية وآمنة.</td>
+                <td data-label="الإجراء الطبي والتأمين الإكلينيكي">روشتة خروج شاملة (<span class="en-term">ICS/LABA Controller + SABA + Oral Steroid 5 days</span>) + متابعة خلال 48 ساعة.</td>
               </tr>
             </tbody>
           </table>
@@ -2052,46 +2095,46 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>موسع شعب قصير المدى للجلسات والبخاخ (SABA)</strong></td>
-                <td><span class="generic-pill">Salbutamol</span></td>
-                <td><span class="brand-crown">👑 Farcolin Solution 0.5%</span> <span class="brand-crown">👑 Ventolin Evohaler</span></td>
-                <td>الكبار: 20 نقطة (1 سم = 5 مجم)؛ الأطفال &lt;5 سنوات: 10 نقط (0.5 سم = 2.5 مجم) على 2–3 سم ملح كل 20 دقيقة.</td>
+                <td data-label="المجموعة الدوائية"><strong>موسع شعب قصير المدى للجلسات والبخاخ (SABA)</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Salbutamol</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Farcolin Solution 0.5%</span> <span class="brand-crown">👑 Ventolin Evohaler</span></td>
+                <td data-label="التركيز وطريقة التحضير في الطوارئ / العيادة">الكبار: 20 نقطة (1 سم = 5 مجم)؛ الأطفال &lt;5 سنوات: 10 نقط (0.5 سم = 2.5 مجم) على 2–3 سم ملح كل 20 دقيقة.</td>
               </tr>
               <tr>
-                <td><strong>مضاد مسكارين للجلسات التآزرية (SAMA)</strong></td>
-                <td><span class="generic-pill">Ipratropium Bromide</span></td>
-                <td><span class="brand-crown">👑 Atrovent 500 mcg / 2mL</span> <span class="trade-pill">Atrovent Pediatric 250 mcg</span> <span class="trade-pill">Diavent Combo</span></td>
-                <td>الكبار: أمبول 500 mcg؛ الأطفال &lt;5–12 سنة: أمبول 250 mcg؛ يدمج مع الفاركولين في الساعة الأولى.</td>
+                <td data-label="المجموعة الدوائية"><strong>مضاد مسكارين للجلسات التآزرية (SAMA)</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Ipratropium Bromide</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Atrovent 500 mcg / 2mL</span> <span class="trade-pill">Atrovent Pediatric 250 mcg</span> <span class="trade-pill">Diavent Combo</span></td>
+                <td data-label="التركيز وطريقة التحضير في الطوارئ / العيادة">الكبار: أمبول 500 mcg؛ الأطفال &lt;5–12 سنة: أمبول 250 mcg؛ يدمج مع الفاركولين في الساعة الأولى.</td>
               </tr>
               <tr>
-                <td><strong>ستيرويد وريدي للطوارئ (IV Steroids)</strong></td>
-                <td><span class="generic-pill">Hydrocortisone Succinate</span> / <span class="generic-pill">Methylprednisolone</span></td>
-                <td><span class="brand-crown">👑 Solu-Cortef 100mg Vial</span> <span class="trade-pill">Solu-Medrol 40mg / 500mg</span></td>
-                <td>Solu-Cortef 100mg IV كل 6 ساعات للكبار (وللأطفال 4 mg/kg IV q6h)؛ يبدأ عمله الجيني خلال 4–6 ساعات.</td>
+                <td data-label="المجموعة الدوائية"><strong>ستيرويد وريدي للطوارئ (IV Steroids)</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Hydrocortisone Succinate</span> / <span class="generic-pill">Methylprednisolone</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Solu-Cortef 100mg Vial</span> <span class="trade-pill">Solu-Medrol 40mg / 500mg</span></td>
+                <td data-label="التركيز وطريقة التحضير في الطوارئ / العيادة">Solu-Cortef 100mg IV كل 6 ساعات للكبار (وللأطفال 4 mg/kg IV q6h)؛ يبدأ عمله الجيني خلال 4–6 ساعات.</td>
               </tr>
               <tr>
-                <td><strong>ستيرويد فموي للكبار والأطفال (Oral Steroids)</strong></td>
-                <td><span class="generic-pill">Prednisolone</span></td>
-                <td><span class="brand-crown">👑 Solupred 20mg / 5mg</span> <span class="trade-pill">Predsol Tabs/Syrup</span> <span class="brand-crown">👑 Xilone Syrup 15mg/5mL</span></td>
-                <td>الكبار: 40–50 مجم صباحاً لمدة 5 أيام (بدون سحب تدريجي)؛ الأطفال: 1–2 mg/kg/day لمدة 3–5 أيام.</td>
+                <td data-label="المجموعة الدوائية"><strong>ستيرويد فموي للكبار والأطفال (Oral Steroids)</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Prednisolone</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Solupred 20mg / 5mg</span> <span class="trade-pill">Predsol Tabs/Syrup</span> <span class="brand-crown">👑 Xilone Syrup 15mg/5mL</span></td>
+                <td data-label="التركيز وطريقة التحضير في الطوارئ / العيادة">الكبار: 40–50 مجم صباحاً لمدة 5 أيام (بدون سحب تدريجي)؛ الأطفال: 1–2 mg/kg/day لمدة 3–5 أيام.</td>
               </tr>
               <tr>
-                <td><strong>موسعات وريدية للحالات المعندة (2nd Line IV)</strong></td>
-                <td><span class="generic-pill">Magnesium Sulfate</span> / <span class="generic-pill">Aminophylline</span></td>
-                <td><span class="brand-crown">👑 Magnesium Sulfate 50% (1g/2mL)</span> <span class="trade-pill">Aminophylline 250mg/10mL</span></td>
-                <td>MgSO4: أمبولين (2g) على 100 سم ملح خلال 20 دقيقة (للأطفال 25–50 mg/kg)؛ Aminophylline: 5 mg/kg loading ثم 0.5–0.7 mg/kg/hr.</td>
+                <td data-label="المجموعة الدوائية"><strong>موسعات وريدية للحالات المعندة (2nd Line IV)</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Magnesium Sulfate</span> / <span class="generic-pill">Aminophylline</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Magnesium Sulfate 50% (1g/2mL)</span> <span class="trade-pill">Aminophylline 250mg/10mL</span></td>
+                <td data-label="التركيز وطريقة التحضير في الطوارئ / العيادة">MgSO4: أمبولين (2g) على 100 سم ملح خلال 20 دقيقة (للأطفال 25–50 mg/kg)؛ Aminophylline: 5 mg/kg loading ثم 0.5–0.7 mg/kg/hr.</td>
               </tr>
               <tr>
-                <td><strong>أدوية التنبيب السريع للربو (Asthma RSI)</strong></td>
-                <td><span class="generic-pill">Ketamine</span> + <span class="generic-pill">Rocuronium</span></td>
-                <td><span class="brand-crown">👑 Ketamine 50mg/mL</span> + <span class="brand-crown">👑 Esmeron 50mg/5mL</span></td>
-                <td>Ketamine 1–2 mg/kg IV (موسع شعب مباشر) + Esmeron 1.2 mg/kg IV.</td>
+                <td data-label="المجموعة الدوائية"><strong>أدوية التنبيب السريع للربو (Asthma RSI)</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Ketamine</span> + <span class="generic-pill">Rocuronium</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Ketamine 50mg/mL</span> + <span class="brand-crown">👑 Esmeron 50mg/5mL</span></td>
+                <td data-label="التركيز وطريقة التحضير في الطوارئ / العيادة">Ketamine 1–2 mg/kg IV (موسع شعب مباشر) + Esmeron 1.2 mg/kg IV.</td>
               </tr>
               <tr>
-                <td><strong>بخاخات التحكم المزمن (ICS + LABA / LAMA)</strong></td>
-                <td><span class="generic-pill">Fluticasone+Salmeterol</span> / <span class="generic-pill">Tiotropium</span></td>
-                <td><span class="brand-crown">👑 Seretide 250 Evohaler</span> <span class="trade-pill">Fluticol</span> <span class="brand-crown">👑 Spiriva / Respimix</span> <span class="brand-crown">👑 Aerospacer</span></td>
-                <td>Seretide/Fluticol بختين كل 12 ساعة مع المضمضة بعدها + Aerospacer لرفع كفاءة التوصيل 80%.</td>
+                <td data-label="المجموعة الدوائية"><strong>بخاخات التحكم المزمن (ICS + LABA / LAMA)</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Fluticasone+Salmeterol</span> / <span class="generic-pill">Tiotropium</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Seretide 250 Evohaler</span> <span class="trade-pill">Fluticol</span> <span class="brand-crown">👑 Spiriva / Respimix</span> <span class="brand-crown">👑 Aerospacer</span></td>
+                <td data-label="التركيز وطريقة التحضير في الطوارئ / العيادة">Seretide/Fluticol بختين كل 12 ساعة مع المضمضة بعدها + Aerospacer لرفع كفاءة التوصيل 80%.</td>
               </tr>
             </tbody>
           </table>

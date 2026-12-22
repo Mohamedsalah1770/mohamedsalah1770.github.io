@@ -325,7 +325,7 @@
 
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
       gap: 0.75rem;
     }
 
@@ -691,7 +691,7 @@
        ========================================================================== */
     .calc-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(410px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(410px, 100%), 1fr));
       gap: 1.25rem;
     }
 
@@ -725,7 +725,7 @@
 
     .form-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
       gap: 0.65rem;
     }
 
@@ -763,7 +763,7 @@
 
     .check-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
       gap: 0.45rem;
     }
 
@@ -876,7 +876,7 @@
        ========================================================================== */
     .atlas-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(480px, 100%), 1fr));
       gap: 1.25rem;
     }
 
@@ -977,8 +977,64 @@
     .btn-action:hover {
       background: var(--primary-hover);
     }
-  </style>
-</head>
+  
+    /* fix (measured <480): tables scrolled inside their card; stack each row with its column label instead */
+    @media (max-width: 480px) {
+      .table-responsive{overflow-x:visible}
+      table.clinical-table{display:block;width:100%}
+      table.clinical-table thead{display:none}
+      table.clinical-table tbody,table.clinical-table tr{display:block;width:100%}
+      table.clinical-table tr{border:1px solid var(--border);border-radius:10px;margin-bottom:0.6rem;padding:0.35rem 0.5rem;background:var(--bg-surface)}
+      table.clinical-table td{display:flex;flex-wrap:wrap;gap:0.35rem;border:0;border-bottom:1px dashed var(--border);padding:0.35rem 0;width:100%}
+      table.clinical-table td:last-child{border-bottom:0}
+      table.clinical-table td::before{content:attr(data-label);font-weight:800;color:var(--text-muted);flex:0 0 auto;max-width:100%}
+      table.clinical-table td:not([data-label])::before{content:none}
+    }
+
+    /* fix (measured 320/390): brand badge could not shrink inside the utility bar -> page-wide horizontal scroll */
+    .brand-badge{white-space:normal;overflow-wrap:anywhere;max-width:100%}
+    .brand-cluster{flex-wrap:wrap;min-width:0;max-width:100%}
+    .utility-inner{min-width:0;max-width:100%}
+    .util-btn{max-width:100%;white-space:normal}
+    .originator-pill{white-space:normal;max-width:100%}
+
+    /* fix (measured 320/390): .sub-heading could not wrap -> clipped text and page-wide overflow */
+    .sub-heading{white-space:normal;overflow-wrap:anywhere;max-width:100%;min-width:0}
+    .micro-card{min-width:0}
+    .micro-body{min-width:0}
+
+    /* fix (measured 320): tracker/utility inner rows could not shrink */
+    .study-tracker-inner,.utility-inner,.domain-grid{min-width:0;max-width:100%}
+    .study-tracker-inner{flex-wrap:wrap}
+    .study-tracker-bar{min-width:0;max-width:100%}
+
+    /* fix (measured 320): grid/flex children kept their min-content width and pushed the page */
+    .domain-grid > *,.study-tracker-inner > *,.tracker-stats > *,.case-header > *{min-width:0;max-width:100%}
+    .domain-box,.tracker-stats,.case-card,.case-header,.examiner-script-box,.viva-box{min-width:0;max-width:100%;overflow-wrap:anywhere}
+    .tracker-stats{flex-wrap:wrap}
+
+    /* fix (measured 320): utility bar children kept min-content width */
+    .utility-inner{flex-wrap:wrap;min-width:0;max-width:100%}
+    .utility-inner > *{min-width:0;max-width:100%}
+    .brand-cluster{min-width:0;max-width:100%;flex-wrap:wrap}
+    .brand-title{min-width:0;max-width:100%;overflow-wrap:anywhere}
+    .util-label,.util-btn{max-width:100%;white-space:normal;min-width:0}
+    .top-utility-bar{min-width:0;max-width:100%}
+</style>
+<style id="gp-mobile-fix">
+/* measured 320: utility bar children kept their min-content width and widened the page */
+.utility-inner{flex-wrap:wrap!important;min-width:0!important;max-width:100%!important}
+.utility-inner>*{min-width:0!important;max-width:100%!important}
+.brand-cluster{flex-wrap:wrap!important;min-width:0!important;max-width:100%!important}
+.brand-badge{white-space:normal!important;overflow-wrap:anywhere!important;max-width:100%!important}
+.brand-title{min-width:0!important;max-width:100%!important;overflow-wrap:anywhere!important}
+.util-label,.util-btn{max-width:100%!important;white-space:normal!important;min-width:0!important}
+</style>
+<style>.theme-pills{flex-wrap:wrap!important;min-width:0!important;max-width:100%!important}
+.theme-pills>*{min-width:0!important;max-width:100%!important}
+.controls-cluster{flex-wrap:wrap!important;min-width:0!important;max-width:100%!important}
+.search-box{min-width:0!important;max-width:100%!important}
+</style></head>
 <body>
 
   <!-- ==========================================================================
@@ -1174,22 +1230,22 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>0 أو 1 نقطة فقط</strong><br>(<span class="en-term">0 – 1 Point</span>)</td>
-                <td>طفل يكح، يتنفس بجهد طبيعي، يرضع ويلعب بانتظام، ولا توجد علامات سحب.</td>
-                <td>منخفضة الخطورة (<span class="en-term">Low Risk</span>)</td>
-                <td>علاج منزلي آمن (<span class="en-term">Home / Outpatient Care</span>) بمضادات حيوية فموية، مع شرح علامات الخطر للأهل.</td>
+                <td data-label="قيمة مقياس البالغين ( CURB-65 )"><strong>0 أو 1 نقطة فقط</strong><br>(<span class="en-term">0 – 1 Point</span>)</td>
+                <td data-label="حالة فحص الأطفال والرضع">طفل يكح، يتنفس بجهد طبيعي، يرضع ويلعب بانتظام، ولا توجد علامات سحب.</td>
+                <td data-label="مستوى الخطورة الفسيولوجية">منخفضة الخطورة (<span class="en-term">Low Risk</span>)</td>
+                <td data-label="القرار والتوجيه السريري الحاسم ( Disposition )">علاج منزلي آمن (<span class="en-term">Home / Outpatient Care</span>) بمضادات حيوية فموية، مع شرح علامات الخطر للأهل.</td>
               </tr>
               <tr>
-                <td><strong>2 نقطتان صريحتان</strong><br>(<span class="en-term">2 Points</span>)</td>
-                <td>طفل يعاني من تسارع تنفسي واضح مع سحب خفيف تحت الضلوع ورفض جزئي للطعام.</td>
-                <td>متوسطة الخطورة (<span class="en-term">Moderate Risk</span>)</td>
-                <td>إنهاء المسار المنزلي؛ حجز إلزامي بالقسم الداخلي للمستشفى (<span class="en-term">Inpatient Ward Admission</span>) للمضادات الوريدية.</td>
+                <td data-label="قيمة مقياس البالغين ( CURB-65 )"><strong>2 نقطتان صريحتان</strong><br>(<span class="en-term">2 Points</span>)</td>
+                <td data-label="حالة فحص الأطفال والرضع">طفل يعاني من تسارع تنفسي واضح مع سحب خفيف تحت الضلوع ورفض جزئي للطعام.</td>
+                <td data-label="مستوى الخطورة الفسيولوجية">متوسطة الخطورة (<span class="en-term">Moderate Risk</span>)</td>
+                <td data-label="القرار والتوجيه السريري الحاسم ( Disposition )">إنهاء المسار المنزلي؛ حجز إلزامي بالقسم الداخلي للمستشفى (<span class="en-term">Inpatient Ward Admission</span>) للمضادات الوريدية.</td>
               </tr>
               <tr>
-                <td><strong>3 نقاط أو أكثر</strong><br>(<span class="en-term">3 – 5 Points</span>)</td>
-                <td>طفل يمر بحالة انهيار تنفسي كامل، <span class="en-term">Grunting</span>، زرقان مركزي، أو غيبوبة وخمول.</td>
-                <td>شديدة الخطورة وحرجة (<span class="en-term">Severe / Critical Risk</span>)</td>
-                <td>نقل فوري فائق الاستعجال لغرفة العناية المركزة (<span class="en-term">ICU Admission</span>) لبدء دعم التنفس والداعمات الوعائية.</td>
+                <td data-label="قيمة مقياس البالغين ( CURB-65 )"><strong>3 نقاط أو أكثر</strong><br>(<span class="en-term">3 – 5 Points</span>)</td>
+                <td data-label="حالة فحص الأطفال والرضع">طفل يمر بحالة انهيار تنفسي كامل، <span class="en-term">Grunting</span>، زرقان مركزي، أو غيبوبة وخمول.</td>
+                <td data-label="مستوى الخطورة الفسيولوجية">شديدة الخطورة وحرجة (<span class="en-term">Severe / Critical Risk</span>)</td>
+                <td data-label="القرار والتوجيه السريري الحاسم ( Disposition )">نقل فوري فائق الاستعجال لغرفة العناية المركزة (<span class="en-term">ICU Admission</span>) لبدء دعم التنفس والداعمات الوعائية.</td>
               </tr>
             </tbody>
           </table>
@@ -1234,34 +1290,34 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>Pneumonia الكلاسيكية</strong></td>
-                <td>ألم بلوري حاد يزداد مع النفس. بلغم صديدي بني صدئي أو أصفر كثيف.</td>
-                <td>بداية حادة مع <span class="en-term">Shaking Chills</span>، وسماع تخرير فصي محدد (<span class="en-term">Localized Crackles &amp; Bronchial Breathing</span>).</td>
-                <td>عمل <span class="en-term">Chest X-ray (PA &amp; Lateral)</span> لرصد الـ <span class="en-term">Lobar Consolidation</span> الصريح.</td>
+                <td data-label="الباثولوجيا التشريحية"><strong>Pneumonia الكلاسيكية</strong></td>
+                <td data-label="طبيعة الألم الصدري والبلغم">ألم بلوري حاد يزداد مع النفس. بلغم صديدي بني صدئي أو أصفر كثيف.</td>
+                <td data-label="البصمة السريرية الحاسمة بجانب السرير ( Red Flag )">بداية حادة مع <span class="en-term">Shaking Chills</span>، وسماع تخرير فصي محدد (<span class="en-term">Localized Crackles &amp; Bronchial Breathing</span>).</td>
+                <td data-label="الفحص الاستقصائي الحاسم ( Action )">عمل <span class="en-term">Chest X-ray (PA &amp; Lateral)</span> لرصد الـ <span class="en-term">Lobar Consolidation</span> الصريح.</td>
               </tr>
               <tr>
-                <td><strong>Acute Inferior MI</strong></td>
-                <td>ألم عاصر ضاغط في منتصف الصدر والفك، لا يتأثر بالشهيق والزفير (<span class="en-term">Non-Pleuritic</span>).</td>
-                <td>تغيرات ديناميكية في رسم القلب في ليدات الجدار السفلي (<span class="en-term">Leads II, III, aVF ST-Elevation</span>).</td>
-                <td>عمل <span class="en-term">12-Lead ECG</span> وسحب <span class="en-term">Serial Cardiac Troponin</span> فوراً وتجهيز قسطرة القلب.</td>
+                <td data-label="الباثولوجيا التشريحية"><strong>Acute Inferior MI</strong></td>
+                <td data-label="طبيعة الألم الصدري والبلغم">ألم عاصر ضاغط في منتصف الصدر والفك، لا يتأثر بالشهيق والزفير (<span class="en-term">Non-Pleuritic</span>).</td>
+                <td data-label="البصمة السريرية الحاسمة بجانب السرير ( Red Flag )">تغيرات ديناميكية في رسم القلب في ليدات الجدار السفلي (<span class="en-term">Leads II, III, aVF ST-Elevation</span>).</td>
+                <td data-label="الفحص الاستقصائي الحاسم ( Action )">عمل <span class="en-term">12-Lead ECG</span> وسحب <span class="en-term">Serial Cardiac Troponin</span> فوراً وتجهيز قسطرة القلب.</td>
               </tr>
               <tr>
-                <td><strong>Acute Pulmonary Embolism (PE)</strong></td>
-                <td>ألم بلوري طاعن مفاجئ جداً، مع مسحات دم صريحة في البصاق (<span class="en-term">Hemoptysis</span>).</td>
-                <td><span class="en-term">Sudden Catastrophic Dyspnea + Persistent Tachycardia (&gt;100 bpm)</span> مع صدر نظيف تماماً بالسماعة.</td>
-                <td>حساب <span class="en-term">Wells' Score</span> وطلب <span class="en-term">CTPA</span> (أشعة مقطعية بالصبغة على الشريان الرئوي).</td>
+                <td data-label="الباثولوجيا التشريحية"><strong>Acute Pulmonary Embolism (PE)</strong></td>
+                <td data-label="طبيعة الألم الصدري والبلغم">ألم بلوري طاعن مفاجئ جداً، مع مسحات دم صريحة في البصاق (<span class="en-term">Hemoptysis</span>).</td>
+                <td data-label="البصمة السريرية الحاسمة بجانب السرير ( Red Flag )"><span class="en-term">Sudden Catastrophic Dyspnea + Persistent Tachycardia (&gt;100 bpm)</span> مع صدر نظيف تماماً بالسماعة.</td>
+                <td data-label="الفحص الاستقصائي الحاسم ( Action )">حساب <span class="en-term">Wells' Score</span> وطلب <span class="en-term">CTPA</span> (أشعة مقطعية بالصبغة على الشريان الرئوي).</td>
               </tr>
               <tr>
-                <td><strong>Subdiaphragmatic Abscess</strong></td>
-                <td>ألم أسفل الصدر مشع للكتف (<span class="en-term">Phrenic Nerve Referral</span>)، مع كحة انعكاسية وسخونة عالية.</td>
-                <td><span class="en-term">Abdominal Guarding, Rigidity &amp; Rebound Tenderness</span> عند فحص جدار البطن السريري.</td>
-                <td>عمل <span class="en-term">Erect Chest/Abdominal X-ray</span> لرصد الهواء الحر تحت الحجاب الحاجز أو سونار البطن.</td>
+                <td data-label="الباثولوجيا التشريحية"><strong>Subdiaphragmatic Abscess</strong></td>
+                <td data-label="طبيعة الألم الصدري والبلغم">ألم أسفل الصدر مشع للكتف (<span class="en-term">Phrenic Nerve Referral</span>)، مع كحة انعكاسية وسخونة عالية.</td>
+                <td data-label="البصمة السريرية الحاسمة بجانب السرير ( Red Flag )"><span class="en-term">Abdominal Guarding, Rigidity &amp; Rebound Tenderness</span> عند فحص جدار البطن السريري.</td>
+                <td data-label="الفحص الاستقصائي الحاسم ( Action )">عمل <span class="en-term">Erect Chest/Abdominal X-ray</span> لرصد الهواء الحر تحت الحجاب الحاجز أو سونار البطن.</td>
               </tr>
               <tr>
-                <td><strong>Acute LVF / Pulmonary Edema</strong></td>
-                <td>ضيق نفس خانق عند الاستلقاء (<span class="en-term">Severe Orthopnea</span>). بلغم رغوي وردي مميز (<span class="en-term">Frothy Pink Sputum</span>).</td>
-                <td><span class="en-term">Bilateral Diffuse Bubbling Crackles</span> من القاعدة للأعلى مع <span class="en-term">S3 Gallop &amp; Elevated JVP</span>.</td>
-                <td>عمل <span class="en-term">Echocardiography</span> عاجل لقياس الـ <span class="en-term">EF%</span> وإعطاء مدرات البول (<span class="trade-pill">Lasix</span>).</td>
+                <td data-label="الباثولوجيا التشريحية"><strong>Acute LVF / Pulmonary Edema</strong></td>
+                <td data-label="طبيعة الألم الصدري والبلغم">ضيق نفس خانق عند الاستلقاء (<span class="en-term">Severe Orthopnea</span>). بلغم رغوي وردي مميز (<span class="en-term">Frothy Pink Sputum</span>).</td>
+                <td data-label="البصمة السريرية الحاسمة بجانب السرير ( Red Flag )"><span class="en-term">Bilateral Diffuse Bubbling Crackles</span> من القاعدة للأعلى مع <span class="en-term">S3 Gallop &amp; Elevated JVP</span>.</td>
+                <td data-label="الفحص الاستقصائي الحاسم ( Action )">عمل <span class="en-term">Echocardiography</span> عاجل لقياس الـ <span class="en-term">EF%</span> وإعطاء مدرات البول (<span class="trade-pill">Lasix</span>).</td>
               </tr>
             </tbody>
           </table>
@@ -1304,28 +1360,28 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>سماع طبيعة صوت التنفس</strong></td>
-                <td><span class="en-term">Bronchial Breathing</span> (خشن، زفير طويل، فجوة صامتة).</td>
-                <td><span class="en-term">Absent or Diminished Breath Sounds</span> (خفوت كامل أو غياب الصوت).</td>
-                <td>النسيج الصلب ينقل صوت القصبة، بينما السائل البلوري يعزل ويحجب مرور أصوات الهواء تماماً.</td>
+                <td data-label="مناورة الفحص السريري"><strong>سماع طبيعة صوت التنفس</strong></td>
+                <td data-label="نمط الالتهاب الرئوي المندمج ( Alveolar Consolidation )"><span class="en-term">Bronchial Breathing</span> (خشن، زفير طويل، فجوة صامتة).</td>
+                <td data-label="نمط الارتشاح البلوري المتزامن ( Parapneumonic Effusion )"><span class="en-term">Absent or Diminished Breath Sounds</span> (خفوت كامل أو غياب الصوت).</td>
+                <td data-label="التفسير الفيزيائي والفسيولوجي المرضي">النسيج الصلب ينقل صوت القصبة، بينما السائل البلوري يعزل ويحجب مرور أصوات الهواء تماماً.</td>
               </tr>
               <tr>
-                <td><strong>الأصوات الإضافية العابرة</strong></td>
-                <td><span class="en-term">Coarse Crepitations</span> (تخرير خشن مائي متفجر في الشهيق).</td>
-                <td><span class="en-term">Absent Crackles</span> (غياب الأصوات الإضافية فوق منطقة السائل).</td>
-                <td>الهواء يعصف بالصديد داخل الشعب، بينما في السائل لا يوجد تيار هواء يمر أصلاً.</td>
+                <td data-label="مناورة الفحص السريري"><strong>الأصوات الإضافية العابرة</strong></td>
+                <td data-label="نمط الالتهاب الرئوي المندمج ( Alveolar Consolidation )"><span class="en-term">Coarse Crepitations</span> (تخرير خشن مائي متفجر في الشهيق).</td>
+                <td data-label="نمط الارتشاح البلوري المتزامن ( Parapneumonic Effusion )"><span class="en-term">Absent Crackles</span> (غياب الأصوات الإضافية فوق منطقة السائل).</td>
+                <td data-label="التفسير الفيزيائي والفسيولوجي المرضي">الهواء يعصف بالصديد داخل الشعب، بينما في السائل لا يوجد تيار هواء يمر أصلاً.</td>
               </tr>
               <tr>
-                <td><strong>القرع والنقر الميكانيكي (<span class="en-term">Percussion</span>)</strong></td>
-                <td><span class="en-term">Woody / Moderate Dullness</span> (أصمية معتدلة مكتومة).</td>
-                <td><span class="en-term">Stony Dullness</span> (أصمية حجرية صارخة كالنقر على الخرسانة).</td>
-                <td>كثافة السائل البلوري الحر وحجمه المعزول تعكس صمتاً فيزيائياً كاملاً للموجة الناقرة.</td>
+                <td data-label="مناورة الفحص السريري"><strong>القرع والنقر الميكانيكي (<span class="en-term">Percussion</span>)</strong></td>
+                <td data-label="نمط الالتهاب الرئوي المندمج ( Alveolar Consolidation )"><span class="en-term">Woody / Moderate Dullness</span> (أصمية معتدلة مكتومة).</td>
+                <td data-label="نمط الارتشاح البلوري المتزامن ( Parapneumonic Effusion )"><span class="en-term">Stony Dullness</span> (أصمية حجرية صارخة كالنقر على الخرسانة).</td>
+                <td data-label="التفسير الفيزيائي والفسيولوجي المرضي">كثافة السائل البلوري الحر وحجمه المعزول تعكس صمتاً فيزيائياً كاملاً للموجة الناقرة.</td>
               </tr>
               <tr>
-                <td><strong>الرنين اللمسي والصوتي (<span class="en-term">Fremitus &amp; Resonance</span>)</strong></td>
-                <td><span class="en-term">Markedly Increased</span> (ارتفاع الـ <span class="en-term">Tactile Fremitus &amp; Bronchophony</span>).</td>
-                <td><span class="en-term">Decreased or Absent</span> (مسح كامل للاهتزاز اللمسي والصوتي).</td>
-                <td>الكتلة المتصلبة موصل ممتاز للموجات، بينما السائل السائب يعمل كممتص صدمات هيدروليكي عازل.</td>
+                <td data-label="مناورة الفحص السريري"><strong>الرنين اللمسي والصوتي (<span class="en-term">Fremitus &amp; Resonance</span>)</strong></td>
+                <td data-label="نمط الالتهاب الرئوي المندمج ( Alveolar Consolidation )"><span class="en-term">Markedly Increased</span> (ارتفاع الـ <span class="en-term">Tactile Fremitus &amp; Bronchophony</span>).</td>
+                <td data-label="نمط الارتشاح البلوري المتزامن ( Parapneumonic Effusion )"><span class="en-term">Decreased or Absent</span> (مسح كامل للاهتزاز اللمسي والصوتي).</td>
+                <td data-label="التفسير الفيزيائي والفسيولوجي المرضي">الكتلة المتصلبة موصل ممتاز للموجات، بينما السائل السائب يعمل كممتص صدمات هيدروليكي عازل.</td>
               </tr>
             </tbody>
           </table>
@@ -1361,24 +1417,24 @@
             </thead>
             <tbody>
               <tr>
-                <td><span class="en-term">&lt; 0.1 mcg/L</span></td>
-                <td>غياب كامل لأي نشاط بكتيري؛ الالتهاب فيروسي بحت أو نزلة غير معدية.</td>
-                <td>يُحظر بدء مضاد حيوي؛ يتم الاعتماد على العلاج العرضي والترطيب (إلا في تدهور سريري فائق البكور يعاد بعد 6–24 ساعة).</td>
+                <td data-label="رقم التحليل المعملي ( PCT Level )"><span class="en-term">&lt; 0.1 mcg/L</span></td>
+                <td data-label="التفسير البيولوجي والفسيولوجي">غياب كامل لأي نشاط بكتيري؛ الالتهاب فيروسي بحت أو نزلة غير معدية.</td>
+                <td data-label="القرار الإكلينيكي الموجه وقانونية المضاد الحيوي">يُحظر بدء مضاد حيوي؛ يتم الاعتماد على العلاج العرضي والترطيب (إلا في تدهور سريري فائق البكور يعاد بعد 6–24 ساعة).</td>
               </tr>
               <tr>
-                <td><span class="en-term">0.1 to 0.25 mcg/L</span></td>
-                <td>احتمال ضعيف لوجود بكتيريا؛ قد يعكس بداية عدوى موضعية خفيفة.</td>
-                <td>يُفضل عدم استخدام المضاد الحيوي، مع إعادة الفحص والمراقبة اللصيقة خلال 24 ساعة.</td>
+                <td data-label="رقم التحليل المعملي ( PCT Level )"><span class="en-term">0.1 to 0.25 mcg/L</span></td>
+                <td data-label="التفسير البيولوجي والفسيولوجي">احتمال ضعيف لوجود بكتيريا؛ قد يعكس بداية عدوى موضعية خفيفة.</td>
+                <td data-label="القرار الإكلينيكي الموجه وقانونية المضاد الحيوي">يُفضل عدم استخدام المضاد الحيوي، مع إعادة الفحص والمراقبة اللصيقة خلال 24 ساعة.</td>
               </tr>
               <tr>
-                <td><span class="en-term">0.25 to 0.5 mcg/L</span></td>
-                <td>مؤشر إيجابي صريح على وجود عدوى بكتيرية نشطة تستدعي التدخل.</td>
-                <td><strong>ابدأ بروتوكول المضادات الحيوية التجريبية فوراً</strong> لحماية نسيج الحويصلات الرئوية.</td>
+                <td data-label="رقم التحليل المعملي ( PCT Level )"><span class="en-term">0.25 to 0.5 mcg/L</span></td>
+                <td data-label="التفسير البيولوجي والفسيولوجي">مؤشر إيجابي صريح على وجود عدوى بكتيرية نشطة تستدعي التدخل.</td>
+                <td data-label="القرار الإكلينيكي الموجه وقانونية المضاد الحيوي"><strong>ابدأ بروتوكول المضادات الحيوية التجريبية فوراً</strong> لحماية نسيج الحويصلات الرئوية.</td>
               </tr>
               <tr>
-                <td><span class="en-term">&gt; 0.5 mcg/L</span></td>
-                <td>عدوى بكتيرية شرسة، خطيرة، وواسعة النطاق مع احتمالية عالية لحدوث <span class="en-term">Sepsis / Septic Shock</span>.</td>
-                <td><strong>تدخل فوري بمضادات حيوية وريدية قوية وموسعة</strong>، مع حجز المريض وتقييم المؤشرات الحيوية.</td>
+                <td data-label="رقم التحليل المعملي ( PCT Level )"><span class="en-term">&gt; 0.5 mcg/L</span></td>
+                <td data-label="التفسير البيولوجي والفسيولوجي">عدوى بكتيرية شرسة، خطيرة، وواسعة النطاق مع احتمالية عالية لحدوث <span class="en-term">Sepsis / Septic Shock</span>.</td>
+                <td data-label="القرار الإكلينيكي الموجه وقانونية المضاد الحيوي"><strong>تدخل فوري بمضادات حيوية وريدية قوية وموسعة</strong>، مع حجز المريض وتقييم المؤشرات الحيوية.</td>
               </tr>
             </tbody>
           </table>
@@ -1404,28 +1460,28 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>Lobar Opacity with Fissure Limit</strong></td>
-                <td>عتامة بيضاء متجانسة تتوقف بدقة عند خط الشق التشريحي (<span class="en-term">Anatomical Fissure</span>).</td>
-                <td>امتلاء كامل للحويصلات بالصديد والفيبرين داخل فص رئوي محدد.</td>
-                <td>تشخيص <span class="en-term">Typical Lobar Pneumonia</span>؛ ابدأ بروتوكول المضادات الحيوية التجريبية فوراً.</td>
+                <td data-label="العلامة الإشعاعية المرصودة"><strong>Lobar Opacity with Fissure Limit</strong></td>
+                <td data-label="النمط التصويري والتشريحي">عتامة بيضاء متجانسة تتوقف بدقة عند خط الشق التشريحي (<span class="en-term">Anatomical Fissure</span>).</td>
+                <td data-label="الدلالة الفسيولوجية المرضية">امتلاء كامل للحويصلات بالصديد والفيبرين داخل فص رئوي محدد.</td>
+                <td data-label="القرار الإكلينيكي الموجه ( Action )">تشخيص <span class="en-term">Typical Lobar Pneumonia</span>؛ ابدأ بروتوكول المضادات الحيوية التجريبية فوراً.</td>
               </tr>
               <tr>
-                <td><strong>Air Bronchogram Sign</strong></td>
-                <td>أنابيب سوداء متفرعة ممتدة بوضوح داخل العتامة البيضاء الكثيفة.</td>
-                <td>الشعب الهوائية الموصلة مفتوحة وممتلئة بالهواء وسط حويصلات غارقة بالارتشاح.</td>
-                <td>إثبات قطعي أن الباثولوجيا حويصلية (<span class="en-term">Alveolar</span>) وليست ورماً يسد القصبة الهوائية من الداخل.</td>
+                <td data-label="العلامة الإشعاعية المرصودة"><strong>Air Bronchogram Sign</strong></td>
+                <td data-label="النمط التصويري والتشريحي">أنابيب سوداء متفرعة ممتدة بوضوح داخل العتامة البيضاء الكثيفة.</td>
+                <td data-label="الدلالة الفسيولوجية المرضية">الشعب الهوائية الموصلة مفتوحة وممتلئة بالهواء وسط حويصلات غارقة بالارتشاح.</td>
+                <td data-label="القرار الإكلينيكي الموجه ( Action )">إثبات قطعي أن الباثولوجيا حويصلية (<span class="en-term">Alveolar</span>) وليست ورماً يسد القصبة الهوائية من الداخل.</td>
               </tr>
               <tr>
-                <td><strong>Thick-Walled Cavity on HRCT</strong></td>
-                <td>فجوة مفرغة سوداء ذات جدار سميك غير منتظم داخل الـ <span class="en-term">Consolidation</span>.</td>
-                <td>تآكل وتموت نسيجي حاد بفعل بكتيريا مدمرة للنسيج (<span class="en-term">Necrotizing Pneumonia: Staph aureus / Klebsiella</span>).</td>
-                <td>تغطية بكتيريا الـ <span class="en-term">MRSA</span> والـ <span class="en-term">Gram-Negative</span> فوراً بأسلحة دوائية شرسة.</td>
+                <td data-label="العلامة الإشعاعية المرصودة"><strong>Thick-Walled Cavity on HRCT</strong></td>
+                <td data-label="النمط التصويري والتشريحي">فجوة مفرغة سوداء ذات جدار سميك غير منتظم داخل الـ <span class="en-term">Consolidation</span>.</td>
+                <td data-label="الدلالة الفسيولوجية المرضية">تآكل وتموت نسيجي حاد بفعل بكتيريا مدمرة للنسيج (<span class="en-term">Necrotizing Pneumonia: Staph aureus / Klebsiella</span>).</td>
+                <td data-label="القرار الإكلينيكي الموجه ( Action )">تغطية بكتيريا الـ <span class="en-term">MRSA</span> والـ <span class="en-term">Gram-Negative</span> فوراً بأسلحة دوائية شرسة.</td>
               </tr>
               <tr>
-                <td><strong>Air-Fluid Level on HRCT</strong></td>
-                <td>خط أفقي مستقيم يفصل بين السواد في الأعلى والبياض في الأسفل داخل فجوة.</td>
-                <td>خراج رئوي نشط (<span class="en-term">Acute Lung Abscess</span>) مع بلغم كريه الرائحة (<span class="en-term">Putrid Sputum</span>).</td>
-                <td>إضافة مضاد لاهوائي قوي (<span class="generic-pill">Clindamycin / Dalacin C</span> أو <span class="generic-pill">Metronidazole</span>) والمتابعة لمنع الانفجار البلوري.</td>
+                <td data-label="العلامة الإشعاعية المرصودة"><strong>Air-Fluid Level on HRCT</strong></td>
+                <td data-label="النمط التصويري والتشريحي">خط أفقي مستقيم يفصل بين السواد في الأعلى والبياض في الأسفل داخل فجوة.</td>
+                <td data-label="الدلالة الفسيولوجية المرضية">خراج رئوي نشط (<span class="en-term">Acute Lung Abscess</span>) مع بلغم كريه الرائحة (<span class="en-term">Putrid Sputum</span>).</td>
+                <td data-label="القرار الإكلينيكي الموجه ( Action )">إضافة مضاد لاهوائي قوي (<span class="generic-pill">Clindamycin / Dalacin C</span> أو <span class="generic-pill">Metronidazole</span>) والمتابعة لمنع الانفجار البلوري.</td>
               </tr>
             </tbody>
           </table>
@@ -1461,22 +1517,22 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>Outpatient Care</strong><br>(العلاج المنزلي المستقر)</td>
-                <td><span class="en-term">0 – 1 Point</span></td>
-                <td><span class="brand-crown">👑 Augmentin 1g Tab</span> (أو <span class="trade-pill">Hibiotic / Megamox 1g</span>) كل 12 ساعة بعد الأكل + <span class="brand-crown">👑 Zithromax 500mg Tab</span> (أو <span class="trade-pill">Xithrone / Azrolacin</span>) قرص يومياً لمدة 3–5 أيام.</td>
-                <td>تغطية ثنائية متكاملة تبيد الـ <span class="en-term">Pneumococcus</span> والـ <span class="en-term">Mycoplasma</span> في آن واحد.</td>
+                <td data-label="الفئة السريرية للمريض"><strong>Outpatient Care</strong><br>(العلاج المنزلي المستقر)</td>
+                <td data-label="قيمة الـ CURB-65"><span class="en-term">0 – 1 Point</span></td>
+                <td data-label="الخطة العلاجية الدوائية المقترحة بمصر"><span class="brand-crown">👑 Augmentin 1g Tab</span> (أو <span class="trade-pill">Hibiotic / Megamox 1g</span>) كل 12 ساعة بعد الأكل + <span class="brand-crown">👑 Zithromax 500mg Tab</span> (أو <span class="trade-pill">Xithrone / Azrolacin</span>) قرص يومياً لمدة 3–5 أيام.</td>
+                <td data-label="الهدف البيولوجي والميكروبي">تغطية ثنائية متكاملة تبيد الـ <span class="en-term">Pneumococcus</span> والـ <span class="en-term">Mycoplasma</span> في آن واحد.</td>
               </tr>
               <tr>
-                <td><strong>Inpatient Ward Care</strong><br>(الحجز الداخلي بالمستشفى)</td>
-                <td><span class="en-term">2 Points</span> (أو وجود <span class="en-term">Comorbidities</span>)</td>
-                <td><span class="brand-crown">👑 Ceftriaxone / Rocephin 1g IV</span> (أو <span class="trade-pill">Cefaxone / Xone</span>) كل 12 ساعة وريدياً (أو 2g مرة يومياً بعد اختبار الحساسية) + <span class="brand-crown">👑 Zithromax 500mg</span> فموياً/وريدياً يومياً.</td>
-                <td>تفعيل المسار الوريدي السريع لمحاصرة الالتهاب الفصي الممتد ومنع تغلغل العدوى.</td>
+                <td data-label="الفئة السريرية للمريض"><strong>Inpatient Ward Care</strong><br>(الحجز الداخلي بالمستشفى)</td>
+                <td data-label="قيمة الـ CURB-65"><span class="en-term">2 Points</span> (أو وجود <span class="en-term">Comorbidities</span>)</td>
+                <td data-label="الخطة العلاجية الدوائية المقترحة بمصر"><span class="brand-crown">👑 Ceftriaxone / Rocephin 1g IV</span> (أو <span class="trade-pill">Cefaxone / Xone</span>) كل 12 ساعة وريدياً (أو 2g مرة يومياً بعد اختبار الحساسية) + <span class="brand-crown">👑 Zithromax 500mg</span> فموياً/وريدياً يومياً.</td>
+                <td data-label="الهدف البيولوجي والميكروبي">تفعيل المسار الوريدي السريع لمحاصرة الالتهاب الفصي الممتد ومنع تغلغل العدوى.</td>
               </tr>
               <tr>
-                <td><strong>Beta-Lactam Allergy / Monotherapy Option</strong></td>
-                <td>أي فئة (طبقاً لدرجة الخطورة)</td>
-                <td><span class="brand-crown">👑 Tavanic 500mg or 750mg Tab / IV</span> (<span class="generic-pill">Levofloxacin</span>) أو <span class="brand-crown">👑 Avalox 400mg</span> (<span class="generic-pill">Moxifloxacin</span>) مرة واحدة يومياً.</td>
-                <td>علاج أحادي قوي (<span class="en-term">Respiratory Quinolone Monotherapy</span>) يثبط <span class="en-term">DNA Gyrase</span> ويغطي الـ <span class="en-term">Typical &amp; Atypical</span> معاً.</td>
+                <td data-label="الفئة السريرية للمريض"><strong>Beta-Lactam Allergy / Monotherapy Option</strong></td>
+                <td data-label="قيمة الـ CURB-65">أي فئة (طبقاً لدرجة الخطورة)</td>
+                <td data-label="الخطة العلاجية الدوائية المقترحة بمصر"><span class="brand-crown">👑 Tavanic 500mg or 750mg Tab / IV</span> (<span class="generic-pill">Levofloxacin</span>) أو <span class="brand-crown">👑 Avalox 400mg</span> (<span class="generic-pill">Moxifloxacin</span>) مرة واحدة يومياً.</td>
+                <td data-label="الهدف البيولوجي والميكروبي">علاج أحادي قوي (<span class="en-term">Respiratory Quinolone Monotherapy</span>) يثبط <span class="en-term">DNA Gyrase</span> ويغطي الـ <span class="en-term">Typical &amp; Atypical</span> معاً.</td>
               </tr>
             </tbody>
           </table>
@@ -1506,28 +1562,28 @@
             </thead>
             <tbody>
               <tr>
-                <td><span class="brand-crown">👑 Tazocin 4.5g IV</span><br>(<span class="generic-pill">Piperacillin / Tazobactam</span>)</td>
-                <td><strong>4.5 غرام وريدياً كل 6 ساعات</strong> عبر التسريب الممتد على مدار 3 إلى 4 ساعات (<span class="en-term">Extended Infusion</span>).</td>
-                <td>تخفض الجرعة عند هبوط <span class="en-term">CrCl &lt; 20 mL/min</span> لتصبح <strong>2.25 غرام كل 6 إلى 8 ساعات</strong>.</td>
-                <td>مضاد شرس للـ <span class="en-term">Pseudomonas</span> يعتمد على الوقت (<span class="en-term">Time-Dependent T &gt; MIC</span>).</td>
+                <td data-label="السلاح الدوائي بمصر"><span class="brand-crown">👑 Tazocin 4.5g IV</span><br>(<span class="generic-pill">Piperacillin / Tazobactam</span>)</td>
+                <td data-label="الجرعة القياسية في الرعاية المركزة"><strong>4.5 غرام وريدياً كل 6 ساعات</strong> عبر التسريب الممتد على مدار 3 إلى 4 ساعات (<span class="en-term">Extended Infusion</span>).</td>
+                <td data-label="التعديل الفسيولوجي في القصور الكلوي الشديد">تخفض الجرعة عند هبوط <span class="en-term">CrCl &lt; 20 mL/min</span> لتصبح <strong>2.25 غرام كل 6 إلى 8 ساعات</strong>.</td>
+                <td data-label="الأمان والسمية الخلوية المستهدفة">مضاد شرس للـ <span class="en-term">Pseudomonas</span> يعتمد على الوقت (<span class="en-term">Time-Dependent T &gt; MIC</span>).</td>
               </tr>
               <tr>
-                <td><span class="brand-crown">👑 Meronem 1g IV</span><br>(<span class="generic-pill">Meropenem</span>)</td>
-                <td><strong>1 غرام وريدياً كل 8 ساعات</strong> (تُرفع لـ 2 غرام كل 8 ساعات في العدوى الشرسة أو العصبية).</td>
-                <td>لو <span class="en-term">CrCl 10–25</span>: 500 مجم كل 12 ساعة؛ لو <span class="en-term">CrCl &lt; 10</span>: 500 مجم كل 24 ساعة.</td>
-                <td>مقاوم لأغلب إنزيمات الـ <span class="en-term">ESBL</span>؛ أمان كبدي وكلوي عالٍ مع تعديل الجرعة.</td>
+                <td data-label="السلاح الدوائي بمصر"><span class="brand-crown">👑 Meronem 1g IV</span><br>(<span class="generic-pill">Meropenem</span>)</td>
+                <td data-label="الجرعة القياسية في الرعاية المركزة"><strong>1 غرام وريدياً كل 8 ساعات</strong> (تُرفع لـ 2 غرام كل 8 ساعات في العدوى الشرسة أو العصبية).</td>
+                <td data-label="التعديل الفسيولوجي في القصور الكلوي الشديد">لو <span class="en-term">CrCl 10–25</span>: 500 مجم كل 12 ساعة؛ لو <span class="en-term">CrCl &lt; 10</span>: 500 مجم كل 24 ساعة.</td>
+                <td data-label="الأمان والسمية الخلوية المستهدفة">مقاوم لأغلب إنزيمات الـ <span class="en-term">ESBL</span>؛ أمان كبدي وكلوي عالٍ مع تعديل الجرعة.</td>
               </tr>
               <tr>
-                <td><span class="brand-crown">👑 Vancocin 500mg/1g IV</span><br>(<span class="generic-pill">Vancomycin</span>)</td>
-                <td>جرعة تحميل <span class="en-term">25–30 mg/kg</span>، ثم صيانة <span class="en-term">15–20 mg/kg Q8–12H</span> على مدار ساعتين (لمنع <span class="en-term">Red Man Syndrome</span>).</td>
-                <td>تعتمد كلياً على الـ <span class="en-term">CrCl &amp; Trough Levels</span>؛ قد تمتد لمرة كل 48–72 ساعة.</td>
-                <td>سمية كلوية حادة (<span class="en-term">High Nephrotoxicity</span>)؛ يُتجنب في مرضى الفشل الكلوي الحاد.</td>
+                <td data-label="السلاح الدوائي بمصر"><span class="brand-crown">👑 Vancocin 500mg/1g IV</span><br>(<span class="generic-pill">Vancomycin</span>)</td>
+                <td data-label="الجرعة القياسية في الرعاية المركزة">جرعة تحميل <span class="en-term">25–30 mg/kg</span>، ثم صيانة <span class="en-term">15–20 mg/kg Q8–12H</span> على مدار ساعتين (لمنع <span class="en-term">Red Man Syndrome</span>).</td>
+                <td data-label="التعديل الفسيولوجي في القصور الكلوي الشديد">تعتمد كلياً على الـ <span class="en-term">CrCl &amp; Trough Levels</span>؛ قد تمتد لمرة كل 48–72 ساعة.</td>
+                <td data-label="الأمان والسمية الخلوية المستهدفة">سمية كلوية حادة (<span class="en-term">High Nephrotoxicity</span>)؛ يُتجنب في مرضى الفشل الكلوي الحاد.</td>
               </tr>
               <tr>
-                <td><span class="brand-crown">👑 Averozolid 600mg IV/Tab</span><br>(<span class="generic-pill">Linezolid</span>)</td>
-                <td><strong>600 مجم وريدياً أو فموياً كل 12 ساعة</strong> بانتظام.</td>
-                <td><strong>لا يحتاج إلى أي تعديل في الجرعات (0% Renal Adjustment)</strong> حتى مع الفشل الكلوي أو الغسيل!</td>
-                <td>نفاذية خارقة للسائل المبطن للحويصلات (<span class="en-term">Superior ELF Penetration</span>) ضد <span class="en-term">MRSA</span>؛ راقب الصفائح لو تخطى 14 يوماً.</td>
+                <td data-label="السلاح الدوائي بمصر"><span class="brand-crown">👑 Averozolid 600mg IV/Tab</span><br>(<span class="generic-pill">Linezolid</span>)</td>
+                <td data-label="الجرعة القياسية في الرعاية المركزة"><strong>600 مجم وريدياً أو فموياً كل 12 ساعة</strong> بانتظام.</td>
+                <td data-label="التعديل الفسيولوجي في القصور الكلوي الشديد"><strong>لا يحتاج إلى أي تعديل في الجرعات (0% Renal Adjustment)</strong> حتى مع الفشل الكلوي أو الغسيل!</td>
+                <td data-label="الأمان والسمية الخلوية المستهدفة">نفاذية خارقة للسائل المبطن للحويصلات (<span class="en-term">Superior ELF Penetration</span>) ضد <span class="en-term">MRSA</span>؛ راقب الصفائح لو تخطى 14 يوماً.</td>
               </tr>
             </tbody>
           </table>
@@ -1567,22 +1623,22 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>Respiratory Quinolones</strong><br>(<span class="trade-pill">Tavanic / Avalox</span>)</td>
-                <td>تُطرد كلوياً (<span class="en-term">Levofloxacin</span>)، وتتراكم لو <span class="en-term">CrCl &lt; 50</span> مسببة تشنجات وهلوسة.</td>
-                <td>شديدة الخطورة: تغلق قنوات البوتاسيوم <span class="en-term">IKr</span> وتطيل مسافة الـ <span class="en-term">QTc</span> بعنف.</td>
-                <td>خفض الجرعة للنصف لو الكلى متضررة؛ طلب رسم قلب إجباري وتصحيح <span class="en-term">K+ &amp; Mg2+</span>.</td>
+                <td data-label="المجموعة الدوائية بمصر"><strong>Respiratory Quinolones</strong><br>(<span class="trade-pill">Tavanic / Avalox</span>)</td>
+                <td data-label="التأثير الفسيولوجي والكلوي">تُطرد كلوياً (<span class="en-term">Levofloxacin</span>)، وتتراكم لو <span class="en-term">CrCl &lt; 50</span> مسببة تشنجات وهلوسة.</td>
+                <td data-label="الخطر الكهربائي على القلب ( QTc / IKr Blockade )">شديدة الخطورة: تغلق قنوات البوتاسيوم <span class="en-term">IKr</span> وتطيل مسافة الـ <span class="en-term">QTc</span> بعنف.</td>
+                <td data-label="البديل الآمن والإجراء الإكلينيكي ( Action )">خفض الجرعة للنصف لو الكلى متضررة؛ طلب رسم قلب إجباري وتصحيح <span class="en-term">K+ &amp; Mg2+</span>.</td>
               </tr>
               <tr>
-                <td><strong>Macrolides</strong><br>(<span class="trade-pill">Zithromax / Azrolacin</span>)</td>
-                <td>تتحول حيوياً في الكبد، وتثبط تكسير الـ <span class="en-term">Statins</span>.</td>
-                <td>عالية الخطورة: تسبب إطالة الـ <span class="en-term">QTc</span> وتتفاعل قاتلياً مع أدوية القيء والقلب.</td>
-                <td>يُمنع دمجها مع <span class="trade-pill">Zofran / Cortigen</span> (<span class="generic-pill">Ondansetron</span>) أو <span class="trade-pill">Cordarone</span> (<span class="generic-pill">Amiodarone</span>)؛ إيقاف <span class="trade-pill">Lipitor / Ator</span> مؤقتاً 5 أيام لمنع <span class="en-term">Rhabdomyolysis</span>.</td>
+                <td data-label="المجموعة الدوائية بمصر"><strong>Macrolides</strong><br>(<span class="trade-pill">Zithromax / Azrolacin</span>)</td>
+                <td data-label="التأثير الفسيولوجي والكلوي">تتحول حيوياً في الكبد، وتثبط تكسير الـ <span class="en-term">Statins</span>.</td>
+                <td data-label="الخطر الكهربائي على القلب ( QTc / IKr Blockade )">عالية الخطورة: تسبب إطالة الـ <span class="en-term">QTc</span> وتتفاعل قاتلياً مع أدوية القيء والقلب.</td>
+                <td data-label="البديل الآمن والإجراء الإكلينيكي ( Action )">يُمنع دمجها مع <span class="trade-pill">Zofran / Cortigen</span> (<span class="generic-pill">Ondansetron</span>) أو <span class="trade-pill">Cordarone</span> (<span class="generic-pill">Amiodarone</span>)؛ إيقاف <span class="trade-pill">Lipitor / Ator</span> مؤقتاً 5 أيام لمنع <span class="en-term">Rhabdomyolysis</span>.</td>
               </tr>
               <tr>
-                <td><strong>Oxazolidinones</strong><br>(<span class="brand-crown">👑 Averozolid 600mg</span>)</td>
-                <td>يتطهر غير كلوي، وآمن تماماً بنسبة 100% في الفشل الكلوي.</td>
-                <td>آمن تماماً كهربائياً: لا يمس قنوات البوتاسيوم ولا يطيل الـ <span class="en-term">QT Interval</span>.</td>
-                <td>البديل الذهبي للمريض الذي يعاني من فشل كلوي وإطالة في الـ <span class="en-term">QTc</span> معاً.</td>
+                <td data-label="المجموعة الدوائية بمصر"><strong>Oxazolidinones</strong><br>(<span class="brand-crown">👑 Averozolid 600mg</span>)</td>
+                <td data-label="التأثير الفسيولوجي والكلوي">يتطهر غير كلوي، وآمن تماماً بنسبة 100% في الفشل الكلوي.</td>
+                <td data-label="الخطر الكهربائي على القلب ( QTc / IKr Blockade )">آمن تماماً كهربائياً: لا يمس قنوات البوتاسيوم ولا يطيل الـ <span class="en-term">QT Interval</span>.</td>
+                <td data-label="البديل الآمن والإجراء الإكلينيكي ( Action )">البديل الذهبي للمريض الذي يعاني من فشل كلوي وإطالة في الـ <span class="en-term">QTc</span> معاً.</td>
               </tr>
             </tbody>
           </table>
@@ -1615,22 +1671,22 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>Severe CAP</strong><br>(التهاب رئوي فصي حاد متصاعد)</td>
-                <td>تحقق 3 معايير صغرى (أو 1 كبرى) مع <span class="en-term">PaO2/FiO2 &le; 250 mmHg</span>.</td>
-                <td>نقل فوري للـ ICU، ضبط الأكسجين (<span class="en-term">SpO2 94–98%</span> لغير COPD، و<span class="en-term">88–92%</span> لمرضى COPD لمنع <span class="en-term">CO2 Narcosis</span>).</td>
-                <td>استباق الانهيار التنفسي ومنع دخول المريض في صدمة تسممية صامتة.</td>
+                <td data-label="الحالة السريرية والفسيولوجية"><strong>Severe CAP</strong><br>(التهاب رئوي فصي حاد متصاعد)</td>
+                <td data-label="المعيار الرقمي الحاكم بجانب السرير">تحقق 3 معايير صغرى (أو 1 كبرى) مع <span class="en-term">PaO2/FiO2 &le; 250 mmHg</span>.</td>
+                <td data-label="الإجراء الاستراتيجي الفوري في الـ ICU ( Action )">نقل فوري للـ ICU، ضبط الأكسجين (<span class="en-term">SpO2 94–98%</span> لغير COPD، و<span class="en-term">88–92%</span> لمرضى COPD لمنع <span class="en-term">CO2 Narcosis</span>).</td>
+                <td data-label="الهدف الفسيولوجي الحامي">استباق الانهيار التنفسي ومنع دخول المريض في صدمة تسممية صامتة.</td>
               </tr>
               <tr>
-                <td><strong>Septic Shock</strong><br>(الصدمة التسممية)</td>
-                <td>هبوط الضغط <span class="en-term">SBP &lt; 90 mmHg (MAP &lt; 65)</span> رغم إعطاء لتر محاليل فسيولوجية (<span class="en-term">30 mL/kg</span>).</td>
-                <td>بدء ضخ <span class="generic-pill">Norepinephrine Infusion</span> فوراً عبر <span class="en-term">Central Line</span>، وعدم إغراق الرئة بمحاليل زائدة!</td>
-                <td>الحفاظ على <span class="en-term">MAP &ge; 65 mmHg</span> ومنع حدوث <span class="en-term">Fluid-Overload Induced ARDS</span>.</td>
+                <td data-label="الحالة السريرية والفسيولوجية"><strong>Septic Shock</strong><br>(الصدمة التسممية)</td>
+                <td data-label="المعيار الرقمي الحاكم بجانب السرير">هبوط الضغط <span class="en-term">SBP &lt; 90 mmHg (MAP &lt; 65)</span> رغم إعطاء لتر محاليل فسيولوجية (<span class="en-term">30 mL/kg</span>).</td>
+                <td data-label="الإجراء الاستراتيجي الفوري في الـ ICU ( Action )">بدء ضخ <span class="generic-pill">Norepinephrine Infusion</span> فوراً عبر <span class="en-term">Central Line</span>، وعدم إغراق الرئة بمحاليل زائدة!</td>
+                <td data-label="الهدف الفسيولوجي الحامي">الحفاظ على <span class="en-term">MAP &ge; 65 mmHg</span> ومنع حدوث <span class="en-term">Fluid-Overload Induced ARDS</span>.</td>
               </tr>
               <tr>
-                <td><strong>Acute ARDS on Ventilator</strong></td>
-                <td>انهيار مؤشر الرئة الشرياني <span class="en-term">PaO2/FiO2 &lt; 150–200 mmHg</span>.</td>
-                <td>تطبيق <span class="en-term">Lung-Protective Strategy</span>: حجم نفس <span class="en-term">Tidal Volume = 6 mL/kg PBW</span>، وضغط <span class="en-term">Plateau Pressure &lt; 30 cmH2O</span>، مع <span class="en-term">PEEP 5–15 cmH2O</span>.</td>
-                <td>منع التمزق الفيزيائي للحويصلات (<span class="en-term">Volutrauma &amp; Barotrauma</span>) وإبقاء الحويصلات مفتوحة.</td>
+                <td data-label="الحالة السريرية والفسيولوجية"><strong>Acute ARDS on Ventilator</strong></td>
+                <td data-label="المعيار الرقمي الحاكم بجانب السرير">انهيار مؤشر الرئة الشرياني <span class="en-term">PaO2/FiO2 &lt; 150–200 mmHg</span>.</td>
+                <td data-label="الإجراء الاستراتيجي الفوري في الـ ICU ( Action )">تطبيق <span class="en-term">Lung-Protective Strategy</span>: حجم نفس <span class="en-term">Tidal Volume = 6 mL/kg PBW</span>، وضغط <span class="en-term">Plateau Pressure &lt; 30 cmH2O</span>، مع <span class="en-term">PEEP 5–15 cmH2O</span>.</td>
+                <td data-label="الهدف الفسيولوجي الحامي">منع التمزق الفيزيائي للحويصلات (<span class="en-term">Volutrauma &amp; Barotrauma</span>) وإبقاء الحويصلات مفتوحة.</td>
               </tr>
             </tbody>
           </table>
@@ -1992,60 +2048,60 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>بنسلين محمي (Outpatient CAP)</strong></td>
-                <td><span class="generic-pill">Amoxicillin / Clavulanate</span></td>
-                <td><span class="brand-crown">👑 Augmentin 1g</span> <span class="trade-pill">Hibiotic 1g</span> <span class="trade-pill">Megamox 1g</span></td>
-                <td>1 جرام فموياً كل 12 ساعة بعد الأكل لمدة 5–7 أيام.</td>
-                <td>لا يغطي الـ <span class="en-term">Atypical Mycoplasma</span> بمفرده؛ يُدمج مع الماكروليد.</td>
+                <td data-label="المجموعة الدوائية"><strong>بنسلين محمي (Outpatient CAP)</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Amoxicillin / Clavulanate</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Augmentin 1g</span> <span class="trade-pill">Hibiotic 1g</span> <span class="trade-pill">Megamox 1g</span></td>
+                <td data-label="الجرعة القياسية والتعديل الكلوي ( CrCl Loop )">1 جرام فموياً كل 12 ساعة بعد الأكل لمدة 5–7 أيام.</td>
+                <td data-label="المحاذير القلبية والتفاعلات ( Safety Loop )">لا يغطي الـ <span class="en-term">Atypical Mycoplasma</span> بمفرده؛ يُدمج مع الماكروليد.</td>
               </tr>
               <tr>
-                <td><strong>ماكروليد (Atypical Coverage)</strong></td>
-                <td><span class="generic-pill">Azithromycin</span></td>
-                <td><span class="brand-crown">👑 Zithromax 500mg</span> <span class="trade-pill">Xithrone 500mg</span> <span class="trade-pill">Azrolacin</span></td>
-                <td>500 مجم مرة يومياً قبل الأكل بساعة لمدة 3–5 أيام (لا يعدل كلوياً).</td>
-                <td>يطيل <span class="en-term">QTc</span> (ممنوع مع <span class="trade-pill">Zofran / Cordarone</span>)؛ أوقف <span class="trade-pill">Atorvastatin</span> مؤقتاً 5 أيام.</td>
+                <td data-label="المجموعة الدوائية"><strong>ماكروليد (Atypical Coverage)</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Azithromycin</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Zithromax 500mg</span> <span class="trade-pill">Xithrone 500mg</span> <span class="trade-pill">Azrolacin</span></td>
+                <td data-label="الجرعة القياسية والتعديل الكلوي ( CrCl Loop )">500 مجم مرة يومياً قبل الأكل بساعة لمدة 3–5 أيام (لا يعدل كلوياً).</td>
+                <td data-label="المحاذير القلبية والتفاعلات ( Safety Loop )">يطيل <span class="en-term">QTc</span> (ممنوع مع <span class="trade-pill">Zofran / Cordarone</span>)؛ أوقف <span class="trade-pill">Atorvastatin</span> مؤقتاً 5 أيام.</td>
               </tr>
               <tr>
-                <td><strong>سيفالوسبورين جيل ثالث (Ward CAP)</strong></td>
-                <td><span class="generic-pill">Ceftriaxone</span></td>
-                <td><span class="brand-crown">👑 Rocephin 1g IV</span> <span class="trade-pill">Cefaxone 1g</span> <span class="trade-pill">Xone 1g</span></td>
-                <td>1 جرام وريدياً كل 12 ساعة (أو 2 جرام مرة يومياً).</td>
-                <td><strong>إلزامي عمل اختبار حساسية</strong> قبل الحقن؛ يُدمج مع <span class="brand-crown">👑 Zithromax</span>.</td>
+                <td data-label="المجموعة الدوائية"><strong>سيفالوسبورين جيل ثالث (Ward CAP)</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Ceftriaxone</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Rocephin 1g IV</span> <span class="trade-pill">Cefaxone 1g</span> <span class="trade-pill">Xone 1g</span></td>
+                <td data-label="الجرعة القياسية والتعديل الكلوي ( CrCl Loop )">1 جرام وريدياً كل 12 ساعة (أو 2 جرام مرة يومياً).</td>
+                <td data-label="المحاذير القلبية والتفاعلات ( Safety Loop )"><strong>إلزامي عمل اختبار حساسية</strong> قبل الحقن؛ يُدمج مع <span class="brand-crown">👑 Zithromax</span>.</td>
               </tr>
               <tr>
-                <td><strong>كينولون تنفسي (Monotherapy)</strong></td>
-                <td><span class="generic-pill">Levofloxacin</span> / <span class="generic-pill">Moxifloxacin</span></td>
-                <td><span class="brand-crown">👑 Tavanic 500/750mg</span> <span class="trade-pill">Levoxin</span> <span class="brand-crown">👑 Avalox 400mg</span></td>
-                <td>Tavanic: لو <span class="en-term">CrCl &lt; 50</span> يُخفض للنصف (250mg) بعد جرعة التحميل.</td>
-                <td>خطر <span class="en-term">QTc Prolongation &amp; Torsades</span>؛ صحح <span class="en-term">K+ &gt; 4 &amp; Mg2+ &gt; 2</span> أولاً.</td>
+                <td data-label="المجموعة الدوائية"><strong>كينولون تنفسي (Monotherapy)</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Levofloxacin</span> / <span class="generic-pill">Moxifloxacin</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Tavanic 500/750mg</span> <span class="trade-pill">Levoxin</span> <span class="brand-crown">👑 Avalox 400mg</span></td>
+                <td data-label="الجرعة القياسية والتعديل الكلوي ( CrCl Loop )">Tavanic: لو <span class="en-term">CrCl &lt; 50</span> يُخفض للنصف (250mg) بعد جرعة التحميل.</td>
+                <td data-label="المحاذير القلبية والتفاعلات ( Safety Loop )">خطر <span class="en-term">QTc Prolongation &amp; Torsades</span>؛ صحح <span class="en-term">K+ &gt; 4 &amp; Mg2+ &gt; 2</span> أولاً.</td>
               </tr>
               <tr>
-                <td><strong>مضاد Pseudomonas (HAP/VAP)</strong></td>
-                <td><span class="generic-pill">Piperacillin / Tazobactam</span></td>
-                <td><span class="brand-crown">👑 Tazocin 4.5g IV</span> <span class="trade-pill">Piprazo 4.5g</span></td>
-                <td>4.5 جرام كل 6 ساعات تسريب ممتد 3 ساعات (لو <span class="en-term">CrCl &lt; 20</span>: 2.25g Q6–8H).</td>
-                <td>اختبار حساسية البنسلين؛ مراقبة الصوديوم والصفائح.</td>
+                <td data-label="المجموعة الدوائية"><strong>مضاد Pseudomonas (HAP/VAP)</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Piperacillin / Tazobactam</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Tazocin 4.5g IV</span> <span class="trade-pill">Piprazo 4.5g</span></td>
+                <td data-label="الجرعة القياسية والتعديل الكلوي ( CrCl Loop )">4.5 جرام كل 6 ساعات تسريب ممتد 3 ساعات (لو <span class="en-term">CrCl &lt; 20</span>: 2.25g Q6–8H).</td>
+                <td data-label="المحاذير القلبية والتفاعلات ( Safety Loop )">اختبار حساسية البنسلين؛ مراقبة الصوديوم والصفائح.</td>
               </tr>
               <tr>
-                <td><strong>كاربابينيم (MDR HAP/VAP)</strong></td>
-                <td><span class="generic-pill">Meropenem</span></td>
-                <td><span class="brand-crown">👑 Meronem 1g IV</span> <span class="trade-pill">Meponaz 1g</span></td>
-                <td>1 جرام كل 8 ساعات (لو <span class="en-term">CrCl 10–25</span>: 500mg Q12H؛ لو <span class="en-term">&lt;10</span>: 500mg Q24H).</td>
-                <td>حظر دمج الفالبروات أو الإيبوبروفين بجرعات عالية لتجنب التشنجات.</td>
+                <td data-label="المجموعة الدوائية"><strong>كاربابينيم (MDR HAP/VAP)</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Meropenem</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Meronem 1g IV</span> <span class="trade-pill">Meponaz 1g</span></td>
+                <td data-label="الجرعة القياسية والتعديل الكلوي ( CrCl Loop )">1 جرام كل 8 ساعات (لو <span class="en-term">CrCl 10–25</span>: 500mg Q12H؛ لو <span class="en-term">&lt;10</span>: 500mg Q24H).</td>
+                <td data-label="المحاذير القلبية والتفاعلات ( Safety Loop )">حظر دمج الفالبروات أو الإيبوبروفين بجرعات عالية لتجنب التشنجات.</td>
               </tr>
               <tr>
-                <td><strong>مضاد MRSA الآمن كلوياً</strong></td>
-                <td><span class="generic-pill">Linezolid</span></td>
-                <td><span class="brand-crown">👑 Averozolid 600mg IV/Tab</span> <span class="trade-pill">Resporid 600mg</span></td>
-                <td>600 مجم كل 12 ساعة (<strong>بدون أي تعديل كلوي 0% Adjustment</strong>).</td>
-                <td>أعلى نفاذية للـ <span class="en-term">ELF</span>؛ آمن على الـ <span class="en-term">QTc</span>؛ راقب الصفائح بعد 14 يوماً.</td>
+                <td data-label="المجموعة الدوائية"><strong>مضاد MRSA الآمن كلوياً</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Linezolid</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Averozolid 600mg IV/Tab</span> <span class="trade-pill">Resporid 600mg</span></td>
+                <td data-label="الجرعة القياسية والتعديل الكلوي ( CrCl Loop )">600 مجم كل 12 ساعة (<strong>بدون أي تعديل كلوي 0% Adjustment</strong>).</td>
+                <td data-label="المحاذير القلبية والتفاعلات ( Safety Loop )">أعلى نفاذية للـ <span class="en-term">ELF</span>؛ آمن على الـ <span class="en-term">QTc</span>؛ راقب الصفائح بعد 14 يوماً.</td>
               </tr>
               <tr>
-                <td><strong>مضاد اللاهوائيات (Lung Abscess)</strong></td>
-                <td><span class="generic-pill">Clindamycin</span></td>
-                <td><span class="brand-crown">👑 Dalacin C 300/600mg</span> <span class="trade-pill">Clinacin</span></td>
-                <td>600 مجم وريدياً أو فموياً كل 8 ساعات.</td>
-                <td>أساسي في <span class="en-term">Aspiration Pneumonia &amp; Putrid Lung Abscess</span>؛ راقب الإسهال.</td>
+                <td data-label="المجموعة الدوائية"><strong>مضاد اللاهوائيات (Lung Abscess)</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Clindamycin</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Dalacin C 300/600mg</span> <span class="trade-pill">Clinacin</span></td>
+                <td data-label="الجرعة القياسية والتعديل الكلوي ( CrCl Loop )">600 مجم وريدياً أو فموياً كل 8 ساعات.</td>
+                <td data-label="المحاذير القلبية والتفاعلات ( Safety Loop )">أساسي في <span class="en-term">Aspiration Pneumonia &amp; Putrid Lung Abscess</span>؛ راقب الإسهال.</td>
               </tr>
             </tbody>
           </table>

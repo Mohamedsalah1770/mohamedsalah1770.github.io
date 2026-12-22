@@ -325,7 +325,7 @@
 
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
       gap: 0.75rem;
     }
 
@@ -674,7 +674,7 @@
        ========================================================================== */
     .calc-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(410px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(410px, 100%), 1fr));
       gap: 1.25rem;
     }
 
@@ -708,7 +708,7 @@
 
     .form-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(155px, 100%), 1fr));
       gap: 0.65rem;
     }
 
@@ -865,7 +865,7 @@
        ========================================================================== */
     .atlas-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(480px, 100%), 1fr));
       gap: 1.25rem;
     }
 
@@ -963,7 +963,50 @@
     .btn-action:hover {
       background: var(--primary-hover);
     }
-  </style>
+  
+    /* fix (measured <480): tables scrolled inside their card; stack each row with its column label instead */
+    @media (max-width: 480px) {
+      .table-responsive{overflow-x:visible}
+      table.clinical-table{display:block;width:100%}
+      table.clinical-table thead{display:none}
+      table.clinical-table tbody,table.clinical-table tr{display:block;width:100%}
+      table.clinical-table tr{border:1px solid var(--border);border-radius:10px;margin-bottom:0.6rem;padding:0.35rem 0.5rem;background:var(--bg-surface)}
+      table.clinical-table td{display:flex;flex-wrap:wrap;gap:0.35rem;border:0;border-bottom:1px dashed var(--border);padding:0.35rem 0;width:100%}
+      table.clinical-table td:last-child{border-bottom:0}
+      table.clinical-table td::before{content:attr(data-label);font-weight:800;color:var(--text-muted);flex:0 0 auto;max-width:100%}
+      table.clinical-table td:not([data-label])::before{content:none}
+    }
+
+    /* fix (measured 320/390): brand badge could not shrink inside the utility bar -> page-wide horizontal scroll */
+    .brand-badge{white-space:normal;overflow-wrap:anywhere;max-width:100%}
+    .brand-cluster{flex-wrap:wrap;min-width:0;max-width:100%}
+    .utility-inner{min-width:0;max-width:100%}
+    .util-btn{max-width:100%;white-space:normal}
+    .originator-pill{white-space:normal;max-width:100%}
+
+    /* fix (measured 320/390): .sub-heading could not wrap -> clipped text and page-wide overflow */
+    .sub-heading{white-space:normal;overflow-wrap:anywhere;max-width:100%;min-width:0}
+    .micro-card{min-width:0}
+    .micro-body{min-width:0}
+
+    /* fix (measured 320): tracker/utility inner rows could not shrink */
+    .study-tracker-inner,.utility-inner,.domain-grid{min-width:0;max-width:100%}
+    .study-tracker-inner{flex-wrap:wrap}
+    .study-tracker-bar{min-width:0;max-width:100%}
+
+    /* fix (measured 320): grid/flex children kept their min-content width and pushed the page */
+    .domain-grid > *,.study-tracker-inner > *,.tracker-stats > *,.case-header > *{min-width:0;max-width:100%}
+    .domain-box,.tracker-stats,.case-card,.case-header,.examiner-script-box,.viva-box{min-width:0;max-width:100%;overflow-wrap:anywhere}
+    .tracker-stats{flex-wrap:wrap}
+
+    /* fix (measured 320): utility bar children kept min-content width */
+    .utility-inner{flex-wrap:wrap;min-width:0;max-width:100%}
+    .utility-inner > *{min-width:0;max-width:100%}
+    .brand-cluster{min-width:0;max-width:100%;flex-wrap:wrap}
+    .brand-title{min-width:0;max-width:100%;overflow-wrap:anywhere}
+    .util-label,.util-btn{max-width:100%;white-space:normal;min-width:0}
+    .top-utility-bar{min-width:0;max-width:100%}
+</style>
 </head>
 <body>
 
@@ -1157,40 +1200,40 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>True Anaphylaxis</strong></td>
-                <td><span class="en-term">Systemic Mast Cell / Basophil Degranulation (Histamine, Leukotrienes, PAF)</span></td>
-                <td>إصابة جهازين أو أكثر (<span class="en-term">&ge; 2 Systems</span>): <span class="en-term">Urticaria/Angioedema + Wheeze/Stridor + Hypotension + Tachycardia</span>.</td>
-                <td><span class="generic-pill">IM Epinephrine 1:1000 (0.5 mg)</span> في الفخذ فوراً + محاليل وأكسجين.</td>
+                <td data-label="التشخيص المقارن ( Condition )"><strong>True Anaphylaxis</strong></td>
+                <td data-label="الميكانيكية الباثوفسيولوجية ( Mechanism )"><span class="en-term">Systemic Mast Cell / Basophil Degranulation (Histamine, Leukotrienes, PAF)</span></td>
+                <td data-label="علامة الفصل الإكلينيكية الحاسمة ( Discriminating Bedside Feature )">إصابة جهازين أو أكثر (<span class="en-term">&ge; 2 Systems</span>): <span class="en-term">Urticaria/Angioedema + Wheeze/Stridor + Hypotension + Tachycardia</span>.</td>
+                <td data-label="القرار العلاجي الفوري ( Immediate Action )"><span class="generic-pill">IM Epinephrine 1:1000 (0.5 mg)</span> في الفخذ فوراً + محاليل وأكسجين.</td>
               </tr>
               <tr>
-                <td><strong>1. Severe Acute Asthma</strong></td>
-                <td><span class="en-term">Isolated Lower Airway Bronchoconstriction &amp; Mucus Plugging</span></td>
-                <td><span class="en-term">Severe Wheezing &amp; Dyspnea</span> <strong>بدون</strong> <span class="en-term">Urticaria</span> أو <span class="en-term">Angioedema</span> أو <span class="en-term">Hypotension</span> أولي.</td>
-                <td>جلسات <span class="generic-pill">Salbutamol + Ipratropium Nebulizers</span> + <span class="generic-pill">Systemic Steroids</span> + <span class="generic-pill">MgSO4 IV</span>.</td>
+                <td data-label="التشخيص المقارن ( Condition )"><strong>1. Severe Acute Asthma</strong></td>
+                <td data-label="الميكانيكية الباثوفسيولوجية ( Mechanism )"><span class="en-term">Isolated Lower Airway Bronchoconstriction &amp; Mucus Plugging</span></td>
+                <td data-label="علامة الفصل الإكلينيكية الحاسمة ( Discriminating Bedside Feature )"><span class="en-term">Severe Wheezing &amp; Dyspnea</span> <strong>بدون</strong> <span class="en-term">Urticaria</span> أو <span class="en-term">Angioedema</span> أو <span class="en-term">Hypotension</span> أولي.</td>
+                <td data-label="القرار العلاجي الفوري ( Immediate Action )">جلسات <span class="generic-pill">Salbutamol + Ipratropium Nebulizers</span> + <span class="generic-pill">Systemic Steroids</span> + <span class="generic-pill">MgSO4 IV</span>.</td>
               </tr>
               <tr>
-                <td><strong>2. ACEi-Induced Angioedema</strong></td>
-                <td><span class="en-term">Bradykinin Accumulation</span> (بسبب أدوية الضغط مثل <span class="trade-pill">Capoten / Ezapril</span>)</td>
-                <td>تورم معزول في الشفاه واللسان واللهاة (<span class="en-term">Isolated Lip/Tongue/Uvula Edema</span>) <strong>بدون</strong> <span class="en-term">Urticaria</span> أو حكة.</td>
-                <td>إيقاف الـ <span class="en-term">ACEi</span> مدى الحياة + تأمين مجرى الهواء مبكراً + <span class="generic-pill">Fresh Frozen Plasma (FFP) / Icatibant</span>.</td>
+                <td data-label="التشخيص المقارن ( Condition )"><strong>2. ACEi-Induced Angioedema</strong></td>
+                <td data-label="الميكانيكية الباثوفسيولوجية ( Mechanism )"><span class="en-term">Bradykinin Accumulation</span> (بسبب أدوية الضغط مثل <span class="trade-pill">Capoten / Ezapril</span>)</td>
+                <td data-label="علامة الفصل الإكلينيكية الحاسمة ( Discriminating Bedside Feature )">تورم معزول في الشفاه واللسان واللهاة (<span class="en-term">Isolated Lip/Tongue/Uvula Edema</span>) <strong>بدون</strong> <span class="en-term">Urticaria</span> أو حكة.</td>
+                <td data-label="القرار العلاجي الفوري ( Immediate Action )">إيقاف الـ <span class="en-term">ACEi</span> مدى الحياة + تأمين مجرى الهواء مبكراً + <span class="generic-pill">Fresh Frozen Plasma (FFP) / Icatibant</span>.</td>
               </tr>
               <tr>
-                <td><strong>3. Hereditary Angioedema (HAE)</strong></td>
-                <td><span class="en-term">C1-Esterase Inhibitor (C1-INH) Deficiency ➔ Excess Bradykinin</span></td>
-                <td>نوبات متكررة من <span class="en-term">Angioedema + Severe Abdominal Pain</span> (وذمة الأمعاء) <strong>بدون</strong> <span class="en-term">Urticaria</span>؛ لا تستجيب للأدرينالين.</td>
-                <td><span class="generic-pill">C1-INH Concentrate</span> أو <span class="generic-pill">Fresh Frozen Plasma (FFP)</span> وتأمين المجرى الهوائي.</td>
+                <td data-label="التشخيص المقارن ( Condition )"><strong>3. Hereditary Angioedema (HAE)</strong></td>
+                <td data-label="الميكانيكية الباثوفسيولوجية ( Mechanism )"><span class="en-term">C1-Esterase Inhibitor (C1-INH) Deficiency ➔ Excess Bradykinin</span></td>
+                <td data-label="علامة الفصل الإكلينيكية الحاسمة ( Discriminating Bedside Feature )">نوبات متكررة من <span class="en-term">Angioedema + Severe Abdominal Pain</span> (وذمة الأمعاء) <strong>بدون</strong> <span class="en-term">Urticaria</span>؛ لا تستجيب للأدرينالين.</td>
+                <td data-label="القرار العلاجي الفوري ( Immediate Action )"><span class="generic-pill">C1-INH Concentrate</span> أو <span class="generic-pill">Fresh Frozen Plasma (FFP)</span> وتأمين المجرى الهوائي.</td>
               </tr>
               <tr>
-                <td><strong>4. Vasovagal Syncope</strong></td>
-                <td><span class="en-term">Reflex Vagal Hyperactivity</span> (بعد ألم، سحب دم، أو بنج أسنان)</td>
-                <td><strong>بطء النبض (<span class="en-term">Carotid Bradycardia</span>)</strong> + شحوب وجلد بارد (<span class="en-term">Pallor &amp; Cool Skin</span>) <strong>بدون</strong> طفح أو تزييق!</td>
-                <td><strong>ممنوع الأدرينالين!</strong> ارفع الساقين (<span class="en-term">Passive Leg Raise</span>) وأطمن على مجرى الهواء.</td>
+                <td data-label="التشخيص المقارن ( Condition )"><strong>4. Vasovagal Syncope</strong></td>
+                <td data-label="الميكانيكية الباثوفسيولوجية ( Mechanism )"><span class="en-term">Reflex Vagal Hyperactivity</span> (بعد ألم، سحب دم، أو بنج أسنان)</td>
+                <td data-label="علامة الفصل الإكلينيكية الحاسمة ( Discriminating Bedside Feature )"><strong>بطء النبض (<span class="en-term">Carotid Bradycardia</span>)</strong> + شحوب وجلد بارد (<span class="en-term">Pallor &amp; Cool Skin</span>) <strong>بدون</strong> طفح أو تزييق!</td>
+                <td data-label="القرار العلاجي الفوري ( Immediate Action )"><strong>ممنوع الأدرينالين!</strong> ارفع الساقين (<span class="en-term">Passive Leg Raise</span>) وأطمن على مجرى الهواء.</td>
               </tr>
               <tr>
-                <td><strong>5. Septic Shock</strong></td>
-                <td><span class="en-term">Microbial Endotoxin / Cytokine Storm Vasodilation</span></td>
-                <td>تطور خلال ساعات/أيام + حمى أو انخفاض حرارة (<span class="en-term">Fever / Hypothermia</span>) + بؤرة عدوى واضحة.</td>
-                <td>حزمة الإنتان (<span class="en-term">Sepsis Hour-1 Bundle: Cultures, Broad IV Antibiotics, Fluids, Norepinephrine</span>).</td>
+                <td data-label="التشخيص المقارن ( Condition )"><strong>5. Septic Shock</strong></td>
+                <td data-label="الميكانيكية الباثوفسيولوجية ( Mechanism )"><span class="en-term">Microbial Endotoxin / Cytokine Storm Vasodilation</span></td>
+                <td data-label="علامة الفصل الإكلينيكية الحاسمة ( Discriminating Bedside Feature )">تطور خلال ساعات/أيام + حمى أو انخفاض حرارة (<span class="en-term">Fever / Hypothermia</span>) + بؤرة عدوى واضحة.</td>
+                <td data-label="القرار العلاجي الفوري ( Immediate Action )">حزمة الإنتان (<span class="en-term">Sepsis Hour-1 Bundle: Cultures, Broad IV Antibiotics, Fluids, Norepinephrine</span>).</td>
               </tr>
             </tbody>
           </table>
@@ -1370,34 +1413,34 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>البالغون الأصحاء (Adults)</strong></td>
-                <td><span class="en-term">0.5 mg IM (0.5 mL)</span> q5–15m</td>
-                <td>50 وحدة (أو نصف أمبول 1 مل)</td>
-                <td>1–2 لتر <span class="trade-pill">Ringer's Acetate / NS</span> + <span class="brand-crown">👑 Solu-Cortef 200mg IV</span> + <span class="trade-pill">Avil Slow IV</span>.</td>
+                <td data-label="الفئة الإكلينيكية ( Population )"><strong>البالغون الأصحاء (Adults)</strong></td>
+                <td data-label="جرعة الأدرينالين العضلي ( IM 1:1000 in Thigh )"><span class="en-term">0.5 mg IM (0.5 mL)</span> q5–15m</td>
+                <td data-label="المعادل بسرنجة الإنسولين ( 100-U Syringe )">50 وحدة (أو نصف أمبول 1 مل)</td>
+                <td data-label="تعديلات المحاليل والأدوية المساعدة الخاصة">1–2 لتر <span class="trade-pill">Ringer's Acetate / NS</span> + <span class="brand-crown">👑 Solu-Cortef 200mg IV</span> + <span class="trade-pill">Avil Slow IV</span>.</td>
               </tr>
               <tr>
-                <td><strong>الحوامل والمرضعات (Pregnancy/Lactation)</strong></td>
-                <td><span class="en-term">0.5 mg IM (0.5 mL)</span> فوراً دون تردد!</td>
-                <td>50 وحدة (نصف أمبول)</td>
-                <td>إمالة الحامل لليسار (<span class="en-term">Left Lateral Tilt</span>) + أكسجين 15 L/min + <span class="brand-crown">👑 Solu-Cortef 200mg IV</span>.</td>
+                <td data-label="الفئة الإكلينيكية ( Population )"><strong>الحوامل والمرضعات (Pregnancy/Lactation)</strong></td>
+                <td data-label="جرعة الأدرينالين العضلي ( IM 1:1000 in Thigh )"><span class="en-term">0.5 mg IM (0.5 mL)</span> فوراً دون تردد!</td>
+                <td data-label="المعادل بسرنجة الإنسولين ( 100-U Syringe )">50 وحدة (نصف أمبول)</td>
+                <td data-label="تعديلات المحاليل والأدوية المساعدة الخاصة">إمالة الحامل لليسار (<span class="en-term">Left Lateral Tilt</span>) + أكسجين 15 L/min + <span class="brand-crown">👑 Solu-Cortef 200mg IV</span>.</td>
               </tr>
               <tr>
-                <td><strong>الأطفال (Pediatrics by Weight)</strong></td>
-                <td><span class="en-term">0.01 mg/kg (0.01 mL/kg)</span> (أقصى جرعة 0.3 mg)</td>
-                <td><strong>1 وحدة لكل 1 كجم</strong> (بحد أقصى 30 وحدة)</td>
-                <td>بولس 20 mL/kg (أو 10 mL/kg في مرضى القلب/الكلى) + <span class="brand-crown">👑 Solu-Cortef 1–2 mg/kg IV</span>.</td>
+                <td data-label="الفئة الإكلينيكية ( Population )"><strong>الأطفال (Pediatrics by Weight)</strong></td>
+                <td data-label="جرعة الأدرينالين العضلي ( IM 1:1000 in Thigh )"><span class="en-term">0.01 mg/kg (0.01 mL/kg)</span> (أقصى جرعة 0.3 mg)</td>
+                <td data-label="المعادل بسرنجة الإنسولين ( 100-U Syringe )"><strong>1 وحدة لكل 1 كجم</strong> (بحد أقصى 30 وحدة)</td>
+                <td data-label="تعديلات المحاليل والأدوية المساعدة الخاصة">بولس 20 mL/kg (أو 10 mL/kg في مرضى القلب/الكلى) + <span class="brand-crown">👑 Solu-Cortef 1–2 mg/kg IV</span>.</td>
               </tr>
               <tr>
-                <td><strong>كبار السن (&gt;65y) ومرضى الشرايين التاجية (IHD)</strong></td>
-                <td><span class="en-term">0.3 mg IM (0.3 mL)</span> جرعة تحفظية</td>
-                <td>30 وحدة بسرنجة الإنسولين</td>
-                <td>مراقبة مونيتور ECG مستمرة + محاليل بحذر (250 سم مع سماع الرئة) + <span class="brand-crown">👑 Controloc 40mg IV</span>.</td>
+                <td data-label="الفئة الإكلينيكية ( Population )"><strong>كبار السن (&gt;65y) ومرضى الشرايين التاجية (IHD)</strong></td>
+                <td data-label="جرعة الأدرينالين العضلي ( IM 1:1000 in Thigh )"><span class="en-term">0.3 mg IM (0.3 mL)</span> جرعة تحفظية</td>
+                <td data-label="المعادل بسرنجة الإنسولين ( 100-U Syringe )">30 وحدة بسرنجة الإنسولين</td>
+                <td data-label="تعديلات المحاليل والأدوية المساعدة الخاصة">مراقبة مونيتور ECG مستمرة + محاليل بحذر (250 سم مع سماع الرئة) + <span class="brand-crown">👑 Controloc 40mg IV</span>.</td>
               </tr>
               <tr>
-                <td><strong>مرضى الـ Beta-Blockers غير المستجيبين</strong></td>
-                <td><span class="en-term">0.3–0.5 mg IM</span> ثم التحويل للإنقاذ</td>
-                <td>30–50 وحدة + إنقاذ الجلوكاجون</td>
-                <td><span class="brand-crown">👑 Glucagen HypoKit (Glucagon) 1–2 mg Slow IV/IM</span> كل 5 دقائق + <strong>Recovery Position</strong>.</td>
+                <td data-label="الفئة الإكلينيكية ( Population )"><strong>مرضى الـ Beta-Blockers غير المستجيبين</strong></td>
+                <td data-label="جرعة الأدرينالين العضلي ( IM 1:1000 in Thigh )"><span class="en-term">0.3–0.5 mg IM</span> ثم التحويل للإنقاذ</td>
+                <td data-label="المعادل بسرنجة الإنسولين ( 100-U Syringe )">30–50 وحدة + إنقاذ الجلوكاجون</td>
+                <td data-label="تعديلات المحاليل والأدوية المساعدة الخاصة"><span class="brand-crown">👑 Glucagen HypoKit (Glucagon) 1–2 mg Slow IV/IM</span> كل 5 دقائق + <strong>Recovery Position</strong>.</td>
               </tr>
             </tbody>
           </table>
@@ -1452,34 +1495,34 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>H1-Blocker (عمر &ge; سنتين)</strong></td>
-                <td><span class="brand-crown">👑 Zyrtec Syrup</span> أو <span class="trade-pill">Cetrak Syrup</span> (<span class="generic-pill">Cetirizine 5 mg / 5 mL</span>)</td>
-                <td><span class="en-term">0.25 mg/kg/day</span> مرة واحدة مساءً لمدة 7 أيام.</td>
-                <td><strong>(الوزن &divide; 4) سم</strong> بالفم مرة واحدة يومياً قبل النوم.</td>
+                <td data-label="الفئة الدوائية للأطفال"><strong>H1-Blocker (عمر &ge; سنتين)</strong></td>
+                <td data-label="الاسم التجاري والعلمي بالسوق المصري"><span class="brand-crown">👑 Zyrtec Syrup</span> أو <span class="trade-pill">Cetrak Syrup</span> (<span class="generic-pill">Cetirizine 5 mg / 5 mL</span>)</td>
+                <td data-label="معادلة الجرعة بالوزن ( mg/kg )"><span class="en-term">0.25 mg/kg/day</span> مرة واحدة مساءً لمدة 7 أيام.</td>
+                <td data-label="قاعدة الحساب السريع بالسنتيمتر / النقط"><strong>(الوزن &divide; 4) سم</strong> بالفم مرة واحدة يومياً قبل النوم.</td>
               </tr>
               <tr>
-                <td><strong>H1-Blocker (رضع 6 شهور – سنتين)</strong></td>
-                <td><span class="brand-crown">👑 Fenistil Oral Drops</span> (<span class="generic-pill">Dimetindene 1 mg/mL</span>)</td>
-                <td>نقطة إلى نقطتين لكل كجم مقسمة على 3 جرعات يومياً.</td>
-                <td>مثال رضيع 10 كجم: <strong>3 إلى 5 نقط بالفم كل 8 ساعات</strong> لمدة 5 أيام.</td>
+                <td data-label="الفئة الدوائية للأطفال"><strong>H1-Blocker (رضع 6 شهور – سنتين)</strong></td>
+                <td data-label="الاسم التجاري والعلمي بالسوق المصري"><span class="brand-crown">👑 Fenistil Oral Drops</span> (<span class="generic-pill">Dimetindene 1 mg/mL</span>)</td>
+                <td data-label="معادلة الجرعة بالوزن ( mg/kg )">نقطة إلى نقطتين لكل كجم مقسمة على 3 جرعات يومياً.</td>
+                <td data-label="قاعدة الحساب السريع بالسنتيمتر / النقط">مثال رضيع 10 كجم: <strong>3 إلى 5 نقط بالفم كل 8 ساعات</strong> لمدة 5 أيام.</td>
               </tr>
               <tr>
-                <td><strong>H2-Blocker (معلق أطفال)</strong></td>
-                <td><span class="brand-crown">👑 Antodine 40 mg / 5 mL Suspension</span> (<span class="generic-pill">Famotidine</span>)</td>
-                <td><span class="en-term">0.5–1 mg/kg/day</span> مقسمة كل 12 ساعة لمدة 5 أيام.</td>
-                <td>إجمالي اليوم <strong>(الوزن &divide; 4) سم مقسمة على مرتين</strong> (أي <span class="en-term">Weight &divide; 8 mL q12h</span>).</td>
+                <td data-label="الفئة الدوائية للأطفال"><strong>H2-Blocker (معلق أطفال)</strong></td>
+                <td data-label="الاسم التجاري والعلمي بالسوق المصري"><span class="brand-crown">👑 Antodine 40 mg / 5 mL Suspension</span> (<span class="generic-pill">Famotidine</span>)</td>
+                <td data-label="معادلة الجرعة بالوزن ( mg/kg )"><span class="en-term">0.5–1 mg/kg/day</span> مقسمة كل 12 ساعة لمدة 5 أيام.</td>
+                <td data-label="قاعدة الحساب السريع بالسنتيمتر / النقط">إجمالي اليوم <strong>(الوزن &divide; 4) سم مقسمة على مرتين</strong> (أي <span class="en-term">Weight &divide; 8 mL q12h</span>).</td>
               </tr>
               <tr>
-                <td><strong>Oral Corticosteroid (تركيز عادي)</strong></td>
-                <td><span class="brand-crown">👑 Predsol Syrup</span> أو <span class="trade-pill">Pedicort</span> (<span class="generic-pill">Prednisolone 5 mg / 5 mL</span>)</td>
-                <td><span class="en-term">1–2 mg/kg/day</span> جرعة واحدة صباحاً لمدة 3–5 أيام فقط.</td>
-                <td>لجرعة 1–1.25 مجم/كجم: <strong>(الوزن &divide; 4) سم</strong> إلى <strong>(الوزن &times; 1–2) سم</strong> صباحاً بعد الرضاعة/الإفطار.</td>
+                <td data-label="الفئة الدوائية للأطفال"><strong>Oral Corticosteroid (تركيز عادي)</strong></td>
+                <td data-label="الاسم التجاري والعلمي بالسوق المصري"><span class="brand-crown">👑 Predsol Syrup</span> أو <span class="trade-pill">Pedicort</span> (<span class="generic-pill">Prednisolone 5 mg / 5 mL</span>)</td>
+                <td data-label="معادلة الجرعة بالوزن ( mg/kg )"><span class="en-term">1–2 mg/kg/day</span> جرعة واحدة صباحاً لمدة 3–5 أيام فقط.</td>
+                <td data-label="قاعدة الحساب السريع بالسنتيمتر / النقط">لجرعة 1–1.25 مجم/كجم: <strong>(الوزن &divide; 4) سم</strong> إلى <strong>(الوزن &times; 1–2) سم</strong> صباحاً بعد الرضاعة/الإفطار.</td>
               </tr>
               <tr>
-                <td><strong>Oral Corticosteroid (تركيز عالي للأوزان الأكبر)</strong></td>
-                <td><span class="brand-crown">👑 Xilone Forte Syrup</span> (<span class="generic-pill">Prednisolone 15 mg / 5 mL</span>)</td>
-                <td><span class="en-term">1–2 mg/kg/day</span> جرعة واحدة صباحاً لمدة 3–5 أيام (بدون سحب تدريجي).</td>
-                <td><strong>(الوزن &divide; 12) سم</strong> (لجرعة 1.25 مجم/كجم) أو <strong>(الوزن &divide; 3) سم</strong> (لجرعة 1 مجم/كجم) صباحاً.</td>
+                <td data-label="الفئة الدوائية للأطفال"><strong>Oral Corticosteroid (تركيز عالي للأوزان الأكبر)</strong></td>
+                <td data-label="الاسم التجاري والعلمي بالسوق المصري"><span class="brand-crown">👑 Xilone Forte Syrup</span> (<span class="generic-pill">Prednisolone 15 mg / 5 mL</span>)</td>
+                <td data-label="معادلة الجرعة بالوزن ( mg/kg )"><span class="en-term">1–2 mg/kg/day</span> جرعة واحدة صباحاً لمدة 3–5 أيام (بدون سحب تدريجي).</td>
+                <td data-label="قاعدة الحساب السريع بالسنتيمتر / النقط"><strong>(الوزن &divide; 12) سم</strong> (لجرعة 1.25 مجم/كجم) أو <strong>(الوزن &divide; 3) سم</strong> (لجرعة 1 مجم/كجم) صباحاً.</td>
               </tr>
             </tbody>
           </table>
@@ -1903,67 +1946,67 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>المنقذ الأول والوحيد (Line 1)</strong></td>
-                <td><span class="generic-pill">Epinephrine (Adrenaline) 1:1000</span></td>
-                <td><span class="brand-crown">👑 Adrenaline 1 mg / 1 mL Amp</span> <span class="trade-pill">EpiPen 0.3mg / EpiPen Jr 0.15mg</span></td>
-                <td>بالغ/حامل: <strong>0.5 mL IM</strong> | مسن/IHD: <strong>0.3 mL IM</strong> | طفل: <strong>0.01 mL/kg (1 U/kg) IM</strong>.</td>
-                <td>يُحقن حصرياً في الفخذ الوحشي (<span class="en-term">Vastus Lateralis</span>)؛ ممنوع الوريد المباشر!</td>
+                <td data-label="الدور العلاجي"><strong>المنقذ الأول والوحيد (Line 1)</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Epinephrine (Adrenaline) 1:1000</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Adrenaline 1 mg / 1 mL Amp</span> <span class="trade-pill">EpiPen 0.3mg / EpiPen Jr 0.15mg</span></td>
+                <td data-label="التركيز والجرعة الإكلينيكية الدقيقة">بالغ/حامل: <strong>0.5 mL IM</strong> | مسن/IHD: <strong>0.3 mL IM</strong> | طفل: <strong>0.01 mL/kg (1 U/kg) IM</strong>.</td>
+                <td data-label="ملاحظات المشرف والمحاذير">يُحقن حصرياً في الفخذ الوحشي (<span class="en-term">Vastus Lateralis</span>)؛ ممنوع الوريد المباشر!</td>
               </tr>
               <tr>
-                <td><strong>إنقاذ مرضى الـ Beta-Blockers</strong></td>
-                <td><span class="generic-pill">Glucagon Hydrochloride</span></td>
-                <td><span class="brand-crown">👑 Glucagen HypoKit 1 mg Vial</span></td>
-                <td><strong>1–2 mg Slow IV or IM</strong> كل 5 دقائق ثم <span class="en-term">5–15 mcg/min Infusion</span>.</td>
-                <td>يرفع الـ <span class="en-term">cAMP</span> مباشرة؛ ضع المريض في <span class="en-term">Recovery Position</span> لمنع استنشاق القيء!</td>
+                <td data-label="الدور العلاجي"><strong>إنقاذ مرضى الـ Beta-Blockers</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Glucagon Hydrochloride</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Glucagen HypoKit 1 mg Vial</span></td>
+                <td data-label="التركيز والجرعة الإكلينيكية الدقيقة"><strong>1–2 mg Slow IV or IM</strong> كل 5 دقائق ثم <span class="en-term">5–15 mcg/min Infusion</span>.</td>
+                <td data-label="ملاحظات المشرف والمحاذير">يرفع الـ <span class="en-term">cAMP</span> مباشرة؛ ضع المريض في <span class="en-term">Recovery Position</span> لمنع استنشاق القيء!</td>
               </tr>
               <tr>
-                <td><strong>محاليل الصدمة الوعائية</strong></td>
-                <td><span class="generic-pill">Crystalloids (Ringer's Acetate / NS 0.9%)</span></td>
-                <td><span class="brand-crown">👑 Ringer's Acetate 500mL</span> <span class="brand-crown">👑 Normal Saline 0.9%</span></td>
-                <td>بالغ: <strong>1–2 لتر ضخ سريع</strong> | طفل: <strong>20 mL/kg</strong> (أو 10 mL/kg في مرضى القلب/الكلى).</td>
-                <td>عبر كانيولتين مقاس 14G–16G لتعويض هروب السوائل (<span class="en-term">Capillary Leak</span>).</td>
+                <td data-label="الدور العلاجي"><strong>محاليل الصدمة الوعائية</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Crystalloids (Ringer's Acetate / NS 0.9%)</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Ringer's Acetate 500mL</span> <span class="brand-crown">👑 Normal Saline 0.9%</span></td>
+                <td data-label="التركيز والجرعة الإكلينيكية الدقيقة">بالغ: <strong>1–2 لتر ضخ سريع</strong> | طفل: <strong>20 mL/kg</strong> (أو 10 mL/kg في مرضى القلب/الكلى).</td>
+                <td data-label="ملاحظات المشرف والمحاذير">عبر كانيولتين مقاس 14G–16G لتعويض هروب السوائل (<span class="en-term">Capillary Leak</span>).</td>
               </tr>
               <tr>
-                <td><strong>كورتيزون الطوارئ الوريدي</strong></td>
-                <td><span class="generic-pill">Hydrocortisone Sodium Succinate</span></td>
-                <td><span class="brand-crown">👑 Solu-Cortef 100 mg Vial</span></td>
-                <td>بالغ: <strong>200 mg IV (2 فيال)</strong> | طفل: <strong>1–2 mg/kg IV</strong> (يحل الفيال في 5 سم ماء).</td>
-                <td>يبدأ مفعوله بعد 4–6 ساعات لمنع الـ <span class="en-term">Biphasic Reaction</span>؛ لا يغني عن الأدرينالين!</td>
+                <td data-label="الدور العلاجي"><strong>كورتيزون الطوارئ الوريدي</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Hydrocortisone Sodium Succinate</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Solu-Cortef 100 mg Vial</span></td>
+                <td data-label="التركيز والجرعة الإكلينيكية الدقيقة">بالغ: <strong>200 mg IV (2 فيال)</strong> | طفل: <strong>1–2 mg/kg IV</strong> (يحل الفيال في 5 سم ماء).</td>
+                <td data-label="ملاحظات المشرف والمحاذير">يبدأ مفعوله بعد 4–6 ساعات لمنع الـ <span class="en-term">Biphasic Reaction</span>؛ لا يغني عن الأدرينالين!</td>
               </tr>
               <tr>
-                <td><strong>مضاد هيستامين الطوارئ المساعد</strong></td>
-                <td><span class="generic-pill">Pheniramine Maleate</span> / <span class="generic-pill">Dimetindene</span></td>
-                <td><span class="trade-pill">Avil 45.5mg/2mL Amp</span> <span class="brand-crown">👑 Fenistil Oral Drops</span></td>
-                <td>بالغ: أمبول <span class="trade-pill">Avil</span> وريد ببطء شديد | طفل: <span class="brand-crown">👑 Fenistil</span> نقطتين/كجم/يوم على 3 مرات.</td>
-                <td>خط ثانٍ مساعد لأعراض الجلد والحكة بعد استقرار المريض بالأدرينالين.</td>
+                <td data-label="الدور العلاجي"><strong>مضاد هيستامين الطوارئ المساعد</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Pheniramine Maleate</span> / <span class="generic-pill">Dimetindene</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="trade-pill">Avil 45.5mg/2mL Amp</span> <span class="brand-crown">👑 Fenistil Oral Drops</span></td>
+                <td data-label="التركيز والجرعة الإكلينيكية الدقيقة">بالغ: أمبول <span class="trade-pill">Avil</span> وريد ببطء شديد | طفل: <span class="brand-crown">👑 Fenistil</span> نقطتين/كجم/يوم على 3 مرات.</td>
+                <td data-label="ملاحظات المشرف والمحاذير">خط ثانٍ مساعد لأعراض الجلد والحكة بعد استقرار المريض بالأدرينالين.</td>
               </tr>
               <tr>
-                <td><strong>موسع الشعب بالنبولايزر</strong></td>
-                <td><span class="generic-pill">Salbutamol Sulfate</span></td>
-                <td><span class="brand-crown">👑 Farcolin Respirator Solution / Drops</span> <span class="trade-pill">Ventolin Nebules</span></td>
-                <td>بالغ: 2.5–5 مجم نبولايزر | طفل: <strong>نقطة واحدة لكل 2 كجم</strong> على 2 سم محلول ملح كل 20 د.</td>
-                <td>لعلاج الـ <span class="en-term">Refractory Bronchospasm / Wheezing</span> المصاحب للصدمة.</td>
+                <td data-label="الدور العلاجي"><strong>موسع الشعب بالنبولايزر</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Salbutamol Sulfate</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Farcolin Respirator Solution / Drops</span> <span class="trade-pill">Ventolin Nebules</span></td>
+                <td data-label="التركيز والجرعة الإكلينيكية الدقيقة">بالغ: 2.5–5 مجم نبولايزر | طفل: <strong>نقطة واحدة لكل 2 كجم</strong> على 2 سم محلول ملح كل 20 د.</td>
+                <td data-label="ملاحظات المشرف والمحاذير">لعلاج الـ <span class="en-term">Refractory Bronchospasm / Wheezing</span> المصاحب للصدمة.</td>
               </tr>
               <tr>
-                <td><strong>مضاد H1 للخروج (غير منوم)</strong></td>
-                <td><span class="generic-pill">Fexofenadine</span> / <span class="generic-pill">Cetirizine</span></td>
-                <td><span class="brand-crown">👑 Telfast 180mg</span> <span class="trade-pill">Fastel / Fexon 180mg</span> <span class="brand-crown">👑 Zyrtec / Cetrak Syrup</span></td>
-                <td>بالغ: قرص 180 مجم مساءً (7 أيام) | طفل &ge;2y: <strong>(الوزن &divide; 4) سم</strong> مساءً.</td>
-                <td>آمن للسائقين ولا يسبب خمولاً أو تثبيط تنفس للأطفال.</td>
+                <td data-label="الدور العلاجي"><strong>مضاد H1 للخروج (غير منوم)</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Fexofenadine</span> / <span class="generic-pill">Cetirizine</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Telfast 180mg</span> <span class="trade-pill">Fastel / Fexon 180mg</span> <span class="brand-crown">👑 Zyrtec / Cetrak Syrup</span></td>
+                <td data-label="التركيز والجرعة الإكلينيكية الدقيقة">بالغ: قرص 180 مجم مساءً (7 أيام) | طفل &ge;2y: <strong>(الوزن &divide; 4) سم</strong> مساءً.</td>
+                <td data-label="ملاحظات المشرف والمحاذير">آمن للسائقين ولا يسبب خمولاً أو تثبيط تنفس للأطفال.</td>
               </tr>
               <tr>
-                <td><strong>مضاد H2 للخروج (غلق مزدوج)</strong></td>
-                <td><span class="generic-pill">Famotidine</span></td>
-                <td><span class="brand-crown">👑 Antodine 40mg Tabs &amp; Susp</span> <span class="trade-pill">Famotin 40mg</span></td>
-                <td>بالغ: قرص 40 مجم مساءً | طفل: معلق <span class="brand-crown">👑 Antodine 40mg/5mL</span> <strong>(الوزن &divide; 4) سم/يوم على مرتين</strong>.</td>
-                <td>يغلق مستقبلات H2 الوعائية؛ وفي طوارئ المسنين/القلب يُفضل <span class="brand-crown">👑 Controloc 40mg IV</span>.</td>
+                <td data-label="الدور العلاجي"><strong>مضاد H2 للخروج (غلق مزدوج)</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Famotidine</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Antodine 40mg Tabs &amp; Susp</span> <span class="trade-pill">Famotin 40mg</span></td>
+                <td data-label="التركيز والجرعة الإكلينيكية الدقيقة">بالغ: قرص 40 مجم مساءً | طفل: معلق <span class="brand-crown">👑 Antodine 40mg/5mL</span> <strong>(الوزن &divide; 4) سم/يوم على مرتين</strong>.</td>
+                <td data-label="ملاحظات المشرف والمحاذير">يغلق مستقبلات H2 الوعائية؛ وفي طوارئ المسنين/القلب يُفضل <span class="brand-crown">👑 Controloc 40mg IV</span>.</td>
               </tr>
               <tr>
-                <td><strong>كورتيزون الخروج الفموي القصير</strong></td>
-                <td><span class="generic-pill">Prednisolone</span></td>
-                <td><span class="brand-crown">👑 Predsolan 5mg Tabs</span> <span class="brand-crown">👑 Xilone Forte 15mg/5mL</span> <span class="brand-crown">👑 Predsol 5mg/5mL</span></td>
-                <td>بالغ: 8–10 أقراص (40–50mg) أو <strong>15 سم Xilone Forte</strong> صباحاً لمدة 5 أيام | طفل: 1–2 mg/kg صباحاً لمدة 3–5 أيام.</td>
-                <td><strong>يُوقف فجأة بدون سحب تدريجي (<span class="en-term">NO Tapering</span>)!</strong> تجنب <span class="trade-pill">Phenadone / Apidone</span>!</td>
+                <td data-label="الدور العلاجي"><strong>كورتيزون الخروج الفموي القصير</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Prednisolone</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Predsolan 5mg Tabs</span> <span class="brand-crown">👑 Xilone Forte 15mg/5mL</span> <span class="brand-crown">👑 Predsol 5mg/5mL</span></td>
+                <td data-label="التركيز والجرعة الإكلينيكية الدقيقة">بالغ: 8–10 أقراص (40–50mg) أو <strong>15 سم Xilone Forte</strong> صباحاً لمدة 5 أيام | طفل: 1–2 mg/kg صباحاً لمدة 3–5 أيام.</td>
+                <td data-label="ملاحظات المشرف والمحاذير"><strong>يُوقف فجأة بدون سحب تدريجي (<span class="en-term">NO Tapering</span>)!</strong> تجنب <span class="trade-pill">Phenadone / Apidone</span>!</td>
               </tr>
             </tbody>
           </table>
