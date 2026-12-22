@@ -461,7 +461,7 @@
 
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(215px, 100%), 1fr));
       gap: 0.7rem;
     }
 
@@ -659,7 +659,7 @@
 
     .level1-grid-6 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(390px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(390px, 100%), 1fr));
       gap: 1rem;
     }
 
@@ -1002,7 +1002,7 @@
 
     .calc-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr));
       gap: 1.15rem;
     }
 
@@ -1036,7 +1036,7 @@
 
     .form-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
       gap: 0.6rem;
     }
 
@@ -1101,7 +1101,7 @@
        ========================================================================== */
     .med-cards-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
       gap: 1.15rem;
       margin-bottom: 1.8rem;
     }
@@ -1324,7 +1324,7 @@
        ========================================================================== */
     .pearls-grid-12 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr));
       gap: 1.1rem;
     }
 
@@ -1516,7 +1516,7 @@
 
     .fc-grid-container {
       display: none;
-      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
       gap: 1rem;
       margin-top: 1rem;
     }
@@ -1579,7 +1579,50 @@
     .btn-action:hover {
       background: var(--primary-hover);
     }
-  </style>
+  
+    /* fix (measured <480): tables scrolled inside their card; stack each row with its column label instead */
+    @media (max-width: 480px) {
+      .table-responsive{overflow-x:visible}
+      table.clinical-table{display:block;width:100%}
+      table.clinical-table thead{display:none}
+      table.clinical-table tbody,table.clinical-table tr{display:block;width:100%}
+      table.clinical-table tr{border:1px solid var(--border);border-radius:10px;margin-bottom:0.6rem;padding:0.35rem 0.5rem;background:var(--bg-surface)}
+      table.clinical-table td{display:flex;flex-wrap:wrap;gap:0.35rem;border:0;border-bottom:1px dashed var(--border);padding:0.35rem 0;width:100%}
+      table.clinical-table td:last-child{border-bottom:0}
+      table.clinical-table td::before{content:attr(data-label);font-weight:800;color:var(--text-muted);flex:0 0 auto;max-width:100%}
+      table.clinical-table td:not([data-label])::before{content:none}
+    }
+
+    /* fix (measured 320/390): brand badge could not shrink inside the utility bar -> page-wide horizontal scroll */
+    .brand-badge{white-space:normal;overflow-wrap:anywhere;max-width:100%}
+    .brand-cluster{flex-wrap:wrap;min-width:0;max-width:100%}
+    .utility-inner{min-width:0;max-width:100%}
+    .util-btn{max-width:100%;white-space:normal}
+    .originator-pill{white-space:normal;max-width:100%}
+
+    /* fix (measured 320/390): .sub-heading could not wrap -> clipped text and page-wide overflow */
+    .sub-heading{white-space:normal;overflow-wrap:anywhere;max-width:100%;min-width:0}
+    .micro-card{min-width:0}
+    .micro-body{min-width:0}
+
+    /* fix (measured 320): tracker/utility inner rows could not shrink */
+    .study-tracker-inner,.utility-inner,.domain-grid{min-width:0;max-width:100%}
+    .study-tracker-inner{flex-wrap:wrap}
+    .study-tracker-bar{min-width:0;max-width:100%}
+
+    /* fix (measured 320): grid/flex children kept their min-content width and pushed the page */
+    .domain-grid > *,.study-tracker-inner > *,.tracker-stats > *,.case-header > *{min-width:0;max-width:100%}
+    .domain-box,.tracker-stats,.case-card,.case-header,.examiner-script-box,.viva-box{min-width:0;max-width:100%;overflow-wrap:anywhere}
+    .tracker-stats{flex-wrap:wrap}
+
+    /* fix (measured 320): utility bar children kept min-content width */
+    .utility-inner{flex-wrap:wrap;min-width:0;max-width:100%}
+    .utility-inner > *{min-width:0;max-width:100%}
+    .brand-cluster{min-width:0;max-width:100%;flex-wrap:wrap}
+    .brand-title{min-width:0;max-width:100%;overflow-wrap:anywhere}
+    .util-label,.util-btn{max-width:100%;white-space:normal;min-width:0}
+    .top-utility-bar{min-width:0;max-width:100%}
+</style>
 </head>
 <body>
 
@@ -1866,34 +1909,34 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>1. الفحص المبدئي وتفعيل الـ (<span class="en-term">Code Stroke</span>) + شكّة السكر (<span class="en-term">RBS</span>)</strong></td>
-                  <td><strong>&le; 10 دقائق</strong> (<span class="en-term">Door-to-Physician &le; 10 min</span>)</td>
-                  <td>تأمين الـ <span class="en-term">ABC</span>، استبعاد نقص السكر الحاد، وتوثيق ساعة الـ <span class="en-term">Last Known Normal</span>.</td>
+                  <td data-label="المحطة الإكلينيكية داخل المستشفى ( Clinical Benchmark Station )"><strong>1. الفحص المبدئي وتفعيل الـ (<span class="en-term">Code Stroke</span>) + شكّة السكر (<span class="en-term">RBS</span>)</strong></td>
+                  <td data-label="الوقت المستهدف منذ دخول الباب ( AHA/ASA Target Door-to-Action Time )"><strong>&le; 10 دقائق</strong> (<span class="en-term">Door-to-Physician &le; 10 min</span>)</td>
+                  <td data-label="الهدف الفسيولوجي والإجرائي الحاسم">تأمين الـ <span class="en-term">ABC</span>، استبعاد نقص السكر الحاد، وتوثيق ساعة الـ <span class="en-term">Last Known Normal</span>.</td>
                 </tr>
                 <tr>
-                  <td><strong>2. الفحص العصبي الشامل وحساب مقياس (<span class="en-term">NIHSS Score</span>)</strong></td>
-                  <td><strong>&le; 15 دقيقة</strong> (<span class="en-term">Door-to-Stroke Team &le; 15 min</span>)</td>
-                  <td>تقييم شدة العجز العصبي بواسطة نائب المخ والأعصاب (<span class="en-term">NIHSS 0–42</span>).</td>
+                  <td data-label="المحطة الإكلينيكية داخل المستشفى ( Clinical Benchmark Station )"><strong>2. الفحص العصبي الشامل وحساب مقياس (<span class="en-term">NIHSS Score</span>)</strong></td>
+                  <td data-label="الوقت المستهدف منذ دخول الباب ( AHA/ASA Target Door-to-Action Time )"><strong>&le; 15 دقيقة</strong> (<span class="en-term">Door-to-Stroke Team &le; 15 min</span>)</td>
+                  <td data-label="الهدف الفسيولوجي والإجرائي الحاسم">تقييم شدة العجز العصبي بواسطة نائب المخ والأعصاب (<span class="en-term">NIHSS 0–42</span>).</td>
                 </tr>
                 <tr>
-                  <td><strong>3. دخول المريض وعمل الأشعة المقطعية (<span class="en-term">Door-to-CT Initiation</span>)</strong></td>
-                  <td><strong>&le; 20 إلى 25 دقيقة</strong></td>
-                  <td>إجراء <span class="en-term">Non-Contrast Brain CT (NCCT)</span> فوراً كأولوية مطلقة.</td>
+                  <td data-label="المحطة الإكلينيكية داخل المستشفى ( Clinical Benchmark Station )"><strong>3. دخول المريض وعمل الأشعة المقطعية (<span class="en-term">Door-to-CT Initiation</span>)</strong></td>
+                  <td data-label="الوقت المستهدف منذ دخول الباب ( AHA/ASA Target Door-to-Action Time )"><strong>&le; 20 إلى 25 دقيقة</strong></td>
+                  <td data-label="الهدف الفسيولوجي والإجرائي الحاسم">إجراء <span class="en-term">Non-Contrast Brain CT (NCCT)</span> فوراً كأولوية مطلقة.</td>
                 </tr>
                 <tr>
-                  <td><strong>4. قراءة المقطعية واستبعاد النزيف (<span class="en-term">Door-to-CT Interpretation</span>)</strong></td>
-                  <td><strong>&le; 45 دقيقة</strong></td>
-                  <td>نفي وجود نزيف حاد (<span class="en-term">Hyperdense Hemorrhage</span>) وفحص علامات الجلطة المبكرة (<span class="en-term">ASPECTS</span>).</td>
+                  <td data-label="المحطة الإكلينيكية داخل المستشفى ( Clinical Benchmark Station )"><strong>4. قراءة المقطعية واستبعاد النزيف (<span class="en-term">Door-to-CT Interpretation</span>)</strong></td>
+                  <td data-label="الوقت المستهدف منذ دخول الباب ( AHA/ASA Target Door-to-Action Time )"><strong>&le; 45 دقيقة</strong></td>
+                  <td data-label="الهدف الفسيولوجي والإجرائي الحاسم">نفي وجود نزيف حاد (<span class="en-term">Hyperdense Hemorrhage</span>) وفحص علامات الجلطة المبكرة (<span class="en-term">ASPECTS</span>).</td>
                 </tr>
                 <tr>
-                  <td><strong>5. بدء حقن المذيب وريدياً (<span class="en-term">Door-to-Needle Time</span>)</strong></td>
-                  <td><strong>&le; 60 دقيقة بصرامة</strong> (المستهدف المتقدم &le; 45 دقيقة)</td>
-                  <td>بدء <span class="generic-pill">Alteplase (Actilyse)</span> أو <span class="generic-pill">Tenecteplase (Metalyse)</span> في وحدة السكتة.</td>
+                  <td data-label="المحطة الإكلينيكية داخل المستشفى ( Clinical Benchmark Station )"><strong>5. بدء حقن المذيب وريدياً (<span class="en-term">Door-to-Needle Time</span>)</strong></td>
+                  <td data-label="الوقت المستهدف منذ دخول الباب ( AHA/ASA Target Door-to-Action Time )"><strong>&le; 60 دقيقة بصرامة</strong> (المستهدف المتقدم &le; 45 دقيقة)</td>
+                  <td data-label="الهدف الفسيولوجي والإجرائي الحاسم">بدء <span class="generic-pill">Alteplase (Actilyse)</span> أو <span class="generic-pill">Tenecteplase (Metalyse)</span> في وحدة السكتة.</td>
                 </tr>
                 <tr>
-                  <td><strong>6. دخول قسطرة المخ التداخلية (<span class="en-term">Door-to-Groin Puncture for LVO</span>)</strong></td>
-                  <td><strong>&le; 90 دقيقة</strong></td>
-                  <td>سحب الجلطة ميكانيكياً (<span class="en-term">Mechanical Thrombectomy</span>) في انسداد الشرايين الكبرى.</td>
+                  <td data-label="المحطة الإكلينيكية داخل المستشفى ( Clinical Benchmark Station )"><strong>6. دخول قسطرة المخ التداخلية (<span class="en-term">Door-to-Groin Puncture for LVO</span>)</strong></td>
+                  <td data-label="الوقت المستهدف منذ دخول الباب ( AHA/ASA Target Door-to-Action Time )"><strong>&le; 90 دقيقة</strong></td>
+                  <td data-label="الهدف الفسيولوجي والإجرائي الحاسم">سحب الجلطة ميكانيكياً (<span class="en-term">Mechanical Thrombectomy</span>) في انسداد الشرايين الكبرى.</td>
                 </tr>
               </tbody>
             </table>
@@ -1948,19 +1991,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>1. الهبوط الحاد في سكر الدم (<span class="en-term">Severe Hypoglycemia &lt; 50–60 mg/dL</span>) — "المحاكي الأكبر"</strong></td>
-                  <td>نقص الجلوكوز الحاد يوقف الطاقة الخلوية في المناطق القشرية الأكثر استهلاكاً مسبباً شللاً نصفياً وحبسة كلامية كاذبة (<span class="en-term">Neuroglycopenic Focal Deficit</span>).</td>
-                  <td><strong>الخطوة الصفرية الإلزامية:</strong> قياس السكر بالشكّة (<span class="en-term">Point-of-Care RBS</span>) في أول دقيقة؛ إعطاء <span class="generic-pill">Dextrose 25%–50% IV</span> ينهي الشلل تماماً خلال دقيقتين!</td>
+                  <td data-label="المحاكي الإكلينيكي الخادع ( Stroke Mimic )"><strong>1. الهبوط الحاد في سكر الدم (<span class="en-term">Severe Hypoglycemia &lt; 50–60 mg/dL</span>) — "المحاكي الأكبر"</strong></td>
+                  <td data-label="الآلية الفسيولوجية المرضية ( Pathophysiological Mechanism )">نقص الجلوكوز الحاد يوقف الطاقة الخلوية في المناطق القشرية الأكثر استهلاكاً مسبباً شللاً نصفياً وحبسة كلامية كاذبة (<span class="en-term">Neuroglycopenic Focal Deficit</span>).</td>
+                  <td data-label="المفتاح التشخيصي الفوري بجانب السرير ( Bedside Clue &amp; Action )"><strong>الخطوة الصفرية الإلزامية:</strong> قياس السكر بالشكّة (<span class="en-term">Point-of-Care RBS</span>) في أول دقيقة؛ إعطاء <span class="generic-pill">Dextrose 25%–50% IV</span> ينهي الشلل تماماً خلال دقيقتين!</td>
                 </tr>
                 <tr>
-                  <td><strong>2. شلل تود الارتدادي بعد الصرع (<span class="en-term">Todd's Post-Ictal Paralysis / Paresis</span>)</strong></td>
-                  <td>إجهاد واستنزاف أيضي وتثبيط مفرط الاستقطاب (<span class="en-term">Post-Ictal Neuronal Exhaustion &amp; Hyperpolarization</span>) في القشرة الحركية بعد نوبة تشنج صرعية، يستمر من دقائق حتى 48 ساعة.</td>
-                  <td>الاستجواب الدقيق للأهل عن تشنجات، عض اللسان (<span class="en-term">Lateral Tongue Biting</span>)، أو سلس بول قبل الشلل؛ يزول تلقائياً ولا يعالج بمذيب الجلطة.</td>
+                  <td data-label="المحاكي الإكلينيكي الخادع ( Stroke Mimic )"><strong>2. شلل تود الارتدادي بعد الصرع (<span class="en-term">Todd's Post-Ictal Paralysis / Paresis</span>)</strong></td>
+                  <td data-label="الآلية الفسيولوجية المرضية ( Pathophysiological Mechanism )">إجهاد واستنزاف أيضي وتثبيط مفرط الاستقطاب (<span class="en-term">Post-Ictal Neuronal Exhaustion &amp; Hyperpolarization</span>) في القشرة الحركية بعد نوبة تشنج صرعية، يستمر من دقائق حتى 48 ساعة.</td>
+                  <td data-label="المفتاح التشخيصي الفوري بجانب السرير ( Bedside Clue &amp; Action )">الاستجواب الدقيق للأهل عن تشنجات، عض اللسان (<span class="en-term">Lateral Tongue Biting</span>)، أو سلس بول قبل الشلل؛ يزول تلقائياً ولا يعالج بمذيب الجلطة.</td>
                 </tr>
                 <tr>
-                  <td><strong>3. الصداع النصفي الفالجي المعقد (<span class="en-term">Hemiplegic / Complex Migraine</span>)</strong></td>
-                  <td>موجة تثبيط قشري منتشرة (<span class="en-term">Cortical Spreading Depression</span>) يصاحبها ضعف حركي وتنميل وتلعثم كجزء من الهالة (<span class="en-term">Motor Aura</span>).</td>
-                  <td>مريضة شابة بدون عوامل خطورة وعائية، تاريخ نوبات صداع نصفي مسبوقة بـ <span class="en-term">Visual Aura</span> وصداع نابض تالٍ للعجز العصبي.</td>
+                  <td data-label="المحاكي الإكلينيكي الخادع ( Stroke Mimic )"><strong>3. الصداع النصفي الفالجي المعقد (<span class="en-term">Hemiplegic / Complex Migraine</span>)</strong></td>
+                  <td data-label="الآلية الفسيولوجية المرضية ( Pathophysiological Mechanism )">موجة تثبيط قشري منتشرة (<span class="en-term">Cortical Spreading Depression</span>) يصاحبها ضعف حركي وتنميل وتلعثم كجزء من الهالة (<span class="en-term">Motor Aura</span>).</td>
+                  <td data-label="المفتاح التشخيصي الفوري بجانب السرير ( Bedside Clue &amp; Action )">مريضة شابة بدون عوامل خطورة وعائية، تاريخ نوبات صداع نصفي مسبوقة بـ <span class="en-term">Visual Aura</span> وصداع نابض تالٍ للعجز العصبي.</td>
                 </tr>
               </tbody>
             </table>
@@ -2070,19 +2113,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>1. جلطة إقفارية مرشحة لحقنة الإذابة (<span class="en-term">Ischemic Stroke — Eligible for IV rtPA / TNK</span>)</strong></td>
-                  <td>• <strong>قبل بدء الحقن:</strong> يجب خفض الضغط ليكون <strong><span class="en-term">&lt; 185/110 mmHg</span></strong>.<br>• <strong>أثناء وأول 24 ساعة بعد الحقن:</strong> يُحفظ بصرامة <strong><span class="en-term">&le; 180/105 mmHg</span></strong>.</td>
-                  <td>منع انفجار الشرايين وحدوث تحول نزفي (<span class="en-term">Hemorrhagic Transformation</span>)؛ يستخدم <span class="generic-pill">Labetalol IV 10–20 mg</span> أو <span class="generic-pill">Nicardipine IV</span>.</td>
+                  <td data-label="الفئة الإكلينيكية لمريض السكتة ( Stroke Category )"><strong>1. جلطة إقفارية مرشحة لحقنة الإذابة (<span class="en-term">Ischemic Stroke — Eligible for IV rtPA / TNK</span>)</strong></td>
+                  <td data-label="عتبة التدخل والهدف الرقمي الصارم ( BP Threshold &amp; Target )">• <strong>قبل بدء الحقن:</strong> يجب خفض الضغط ليكون <strong><span class="en-term">&lt; 185/110 mmHg</span></strong>.<br>• <strong>أثناء وأول 24 ساعة بعد الحقن:</strong> يُحفظ بصرامة <strong><span class="en-term">&le; 180/105 mmHg</span></strong>.</td>
+                  <td data-label="الآلية الفسيولوجية والأدوية الوريدية المعتمدة">منع انفجار الشرايين وحدوث تحول نزفي (<span class="en-term">Hemorrhagic Transformation</span>)؛ يستخدم <span class="generic-pill">Labetalol IV 10–20 mg</span> أو <span class="generic-pill">Nicardipine IV</span>.</td>
                 </tr>
                 <tr>
-                  <td><strong>2. جلطة إقفارية غير مرشحة للحقنة (<span class="en-term">Ischemic Stroke — NOT for IV Thrombolysis</span>)</strong></td>
-                  <td><strong>قاعدة <span class="en-term">Permissive Hypertension</span>:</strong> لا تلمس الضغط نهائياً إلا إذا تخطى <strong><span class="en-term">&gt; 220/120 mmHg</span></strong>! وعندها يُخفض بنسبة <strong>15% فقط</strong> خلال أول 24 ساعة.</td>
-                  <td>الشرايين الجانبية المغذية لمنطقة الـ <span class="en-term">Penumbra</span> فاقدة للتنظيم الذاتي (<span class="en-term">Loss of Autoregulation</span>) وتعتمد كلياً على الضغط العالي؛ خفض الضغط يقتل الـ <span class="en-term">Penumbra</span>!</td>
+                  <td data-label="الفئة الإكلينيكية لمريض السكتة ( Stroke Category )"><strong>2. جلطة إقفارية غير مرشحة للحقنة (<span class="en-term">Ischemic Stroke — NOT for IV Thrombolysis</span>)</strong></td>
+                  <td data-label="عتبة التدخل والهدف الرقمي الصارم ( BP Threshold &amp; Target )"><strong>قاعدة <span class="en-term">Permissive Hypertension</span>:</strong> لا تلمس الضغط نهائياً إلا إذا تخطى <strong><span class="en-term">&gt; 220/120 mmHg</span></strong>! وعندها يُخفض بنسبة <strong>15% فقط</strong> خلال أول 24 ساعة.</td>
+                  <td data-label="الآلية الفسيولوجية والأدوية الوريدية المعتمدة">الشرايين الجانبية المغذية لمنطقة الـ <span class="en-term">Penumbra</span> فاقدة للتنظيم الذاتي (<span class="en-term">Loss of Autoregulation</span>) وتعتمد كلياً على الضغط العالي؛ خفض الضغط يقتل الـ <span class="en-term">Penumbra</span>!</td>
                 </tr>
                 <tr>
-                  <td><strong>3. السكتة الدماغية النزفية (<span class="en-term">Acute Spontaneous ICH — Hemorrhagic Stroke</span>)</strong></td>
-                  <td>خفض فوري ومحسوب للضغط الانقباضي ليكون الهدف <strong><span class="en-term">Target SBP 130–140 mmHg</span></strong> خلال ساعة (بشرط عدم الهبوط &lt; 130 mmHg).</td>
-                  <td>إيقاف النزيف النشط ومنع تمدد التجمع الدموي (<span class="en-term">Halting Hematoma Expansion — INTERACT-3 Bundle</span>) عبر تنقيط وريدي محكوم.</td>
+                  <td data-label="الفئة الإكلينيكية لمريض السكتة ( Stroke Category )"><strong>3. السكتة الدماغية النزفية (<span class="en-term">Acute Spontaneous ICH — Hemorrhagic Stroke</span>)</strong></td>
+                  <td data-label="عتبة التدخل والهدف الرقمي الصارم ( BP Threshold &amp; Target )">خفض فوري ومحسوب للضغط الانقباضي ليكون الهدف <strong><span class="en-term">Target SBP 130–140 mmHg</span></strong> خلال ساعة (بشرط عدم الهبوط &lt; 130 mmHg).</td>
+                  <td data-label="الآلية الفسيولوجية والأدوية الوريدية المعتمدة">إيقاف النزيف النشط ومنع تمدد التجمع الدموي (<span class="en-term">Halting Hematoma Expansion — INTERACT-3 Bundle</span>) عبر تنقيط وريدي محكوم.</td>
                 </tr>
               </tbody>
             </table>
@@ -2846,7 +2889,7 @@
           </div>
           <span class="micro-badge" id="checklistScoreBadge">0 / 10 مكتمل</span>
         </div>
-        <div id="bedsideChecklistContainer" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(360px,1fr)); gap:0.65rem;"></div>
+        <div id="bedsideChecklistContainer" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(360px, 100%), 1fr)); gap:0.65rem;"></div>
       </div>
 
       <!-- ALL CONSOLIDATED COMPARISON TABLES FOR RAPID REVIEW -->
@@ -3245,7 +3288,7 @@
           <span class="act-keep">1. 👑 Actilyse (Alteplase — rtPA 0.9 mg/kg, Max 90 mg):</span>
           ${isRtpaCapped ? '<span class="act-stop" style="margin-right:6px;">⚠️ تم تفعيل السقف الأقصى 90 مجم!</span>' : ''}
         </div>
-        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:0.5rem; margin-bottom:0.65rem;">
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(170px, 100%), 1fr)); gap:0.5rem; margin-bottom:0.65rem;">
           <div>• <strong>الجرعة الكلية:</strong> <span class="en-term">${cappedRtpa.toFixed(1)} mg (${cappedRtpa.toFixed(1)} mL)</span></div>
           <div>• <strong>10% IV Bolus (في دقيقة):</strong> <span class="en-term">${bolus10.toFixed(2)} mg (${bolus10.toFixed(2)} mL)</span></div>
           <div>• <strong>90% Infusion (على 60 دقيقة):</strong> <span class="en-term">${infusion90.toFixed(2)} mg (${infusion90.toFixed(2)} mL/hr)</span></div>
