@@ -1461,6 +1461,38 @@ details.pack-disc .pack-cap a{color:#1d4ed8;text-decoration:underline;text-under
     bdi[dir="ltr"]{unicode-bidi:isolate}
 
     .paren-unit{display:inline-block;max-width:100%;unicode-bidi:isolate}
+
+    .paren-unit .en-term{padding-inline:0;padding-left:0;padding-right:0;margin:0}
+
+    /* fix (measured <480): tables scrolled inside their card; stack each row with its column label instead */
+    @media (max-width: 480px) {
+      .table-responsive{overflow-x:visible}
+      table.clinical-table{display:block;width:100%}
+      table.clinical-table thead{display:none}
+      table.clinical-table tbody,table.clinical-table tr{display:block;width:100%}
+      table.clinical-table tr{border:1px solid var(--border);border-radius:10px;margin-bottom:0.6rem;padding:0.35rem 0.5rem;background:var(--bg-surface)}
+      table.clinical-table td{display:flex;flex-wrap:wrap;gap:0.35rem;border:0;border-bottom:1px dashed var(--border);padding:0.35rem 0;width:100%}
+      table.clinical-table td:last-child{border-bottom:0}
+      table.clinical-table td::before{content:attr(data-label);font-weight:800;color:var(--text-muted);flex:0 0 auto;max-width:100%}
+      table.clinical-table td:not([data-label])::before{content:none}
+    }
+</style>
+<style id="gp-term-pill">
+/* term pill: capsule shape on the English term inside Arabic prose (shape only, no DOM change) */
+.en-term{
+  display:inline;
+  background:var(--primary-soft);
+  color:var(--primary);
+  border:0;
+  border-radius:999px;
+  padding:0.1em 0.5em;
+  font-size:inherit;
+  font-weight:inherit;
+  white-space:normal;
+  -webkit-box-decoration-break:clone;
+  box-decoration-break:clone;
+}
+.paren-unit .en-term{padding:0.1em 0.5em}
 </style>
 </head>
 <body>
@@ -1750,22 +1782,22 @@ details.pack-disc .pack-cap a{color:#1d4ed8;text-decoration:underline;text-under
                 </thead>
                 <tbody>
                   <tr>
-                    <td>طفل 3 سنوات بعد دور برد، بدون حمى أو ألم حاد، يشكو من ثقل بالسمع.</td>
-                    <td>سائل وفقاعات هواء خلف غشاء رمادي باهت منكمش/مسطح <bdi dir="ltr" class="paren-unit">(<span class="en-term">No Bulging, Impaired Mobility</span>)</bdi>.</td>
-                    <td><strong>ارتشاح الأذن الوسطى المائي</strong><br><span class="en-term">Otitis Media with Effusion (OME)</span></td>
-                    <td><strong>حظر المضادات الحيوية قطعياً!</strong> اضطراب تهوية ميكانيكي يرتشف ذاتياً؛ متابعة لمدة 3 أشهر مع غسيل الأنف/منظم مخاط <span class="trade-pill">Mucosol</span>.</td>
+                    <td data-label="النمط السريري بالاستقبال (Clinical Pattern)">طفل 3 سنوات بعد دور برد، بدون حمى أو ألم حاد، يشكو من ثقل بالسمع.</td>
+                    <td data-label="منظار الأذن ومناورة Tragus">سائل وفقاعات هواء خلف غشاء رمادي باهت منكمش/مسطح <bdi dir="ltr" class="paren-unit">(<span class="en-term">No Bulging, Impaired Mobility</span>)</bdi>.</td>
+                    <td data-label="التشخيص البيولوجي الدقيق"><strong>ارتشاح الأذن الوسطى المائي</strong><br><span class="en-term">Otitis Media with Effusion (OME)</span></td>
+                    <td data-label="القرار الإكلينيكي المبني على الدليل (Action)"><strong>حظر المضادات الحيوية قطعياً!</strong> اضطراب تهوية ميكانيكي يرتشف ذاتياً؛ متابعة لمدة 3 أشهر مع غسيل الأنف/منظم مخاط <span class="trade-pill">Mucosol</span>.</td>
                   </tr>
                   <tr>
-                    <td>رضيع 11 شهراً يصرخ باستمرار، يرفض الرضاعة، وحرارته 39.2°C.</td>
-                    <td>غشاء طبلة أحمر فاقع ومتقبب للخارج كالبالون <bdi dir="ltr">(&#8288;<span class="en-term">Severe Bulging TM, Negative Tragus</span>&#8288;)</bdi>.</td>
-                    <td><strong>التهاب الأذن الوسطى الصديدي الحاد</strong><br><span class="en-term">Acute Otitis Media (AOM)</span></td>
-                    <td>بدء فوري إجباري بـ <span class="trade-pill">Amoxil / E-Mox</span> (<span class="generic-pill">Amoxicillin</span>) بجرعة عالية <bdi dir="ltr" class="paren-unit">(<span class="en-term">80–90 mg/kg/day</span>)</bdi> + مسكن جهازي فموي <span class="trade-pill">Brufen</span> (<span class="generic-pill">Ibuprofen</span>) ≥ ٦ شهور أو <span class="trade-pill">Cetal</span> (<span class="generic-pill">Paracetamol</span>).</td>
+                    <td data-label="النمط السريري بالاستقبال (Clinical Pattern)">رضيع 11 شهراً يصرخ باستمرار، يرفض الرضاعة، وحرارته 39.2°C.</td>
+                    <td data-label="منظار الأذن ومناورة Tragus">غشاء طبلة أحمر فاقع ومتقبب للخارج كالبالون <bdi dir="ltr">(&#8288;<span class="en-term">Severe Bulging TM, Negative Tragus</span>&#8288;)</bdi>.</td>
+                    <td data-label="التشخيص البيولوجي الدقيق"><strong>التهاب الأذن الوسطى الصديدي الحاد</strong><br><span class="en-term">Acute Otitis Media (AOM)</span></td>
+                    <td data-label="القرار الإكلينيكي المبني على الدليل (Action)">بدء فوري إجباري بـ <span class="trade-pill">Amoxil / E-Mox</span> (<span class="generic-pill">Amoxicillin</span>) بجرعة عالية <bdi dir="ltr" class="paren-unit">(<span class="en-term">80–90 mg/kg/day</span>)</bdi> + مسكن جهازي فموي <span class="trade-pill">Brufen</span> (<span class="generic-pill">Ibuprofen</span>) ≥ ٦ شهور أو <span class="trade-pill">Cetal</span> (<span class="generic-pill">Paracetamol</span>).</td>
                   </tr>
                   <tr>
-                    <td>مريض يشكو من ألم أذن جحيمي بعد السباحة أو استخدام أعواد القطن.</td>
-                    <td><strong><span class="en-term">Positive Tragus &amp; Pinna Traction Sign</span></strong> + تورم وإفرازات بجدار القناة الخارجية.</td>
-                    <td><strong>التهاب الأذن الخارجية الحاد</strong><br><span class="en-term">Acute Otitis Externa (AOE)</span></td>
-                    <td><strong>حظر المضاد الفموي!</strong> نقط موضعية فقط (<span class="trade-pill">Ciprocin / Viotic Drops</span>) + مسكن فموي + منع دخول الماء بقطنة فازلين.</td>
+                    <td data-label="النمط السريري بالاستقبال (Clinical Pattern)">مريض يشكو من ألم أذن جحيمي بعد السباحة أو استخدام أعواد القطن.</td>
+                    <td data-label="منظار الأذن ومناورة Tragus"><strong><span class="en-term">Positive Tragus &amp; Pinna Traction Sign</span></strong> + تورم وإفرازات بجدار القناة الخارجية.</td>
+                    <td data-label="التشخيص البيولوجي الدقيق"><strong>التهاب الأذن الخارجية الحاد</strong><br><span class="en-term">Acute Otitis Externa (AOE)</span></td>
+                    <td data-label="القرار الإكلينيكي المبني على الدليل (Action)"><strong>حظر المضاد الفموي!</strong> نقط موضعية فقط (<span class="trade-pill">Ciprocin / Viotic Drops</span>) + مسكن فموي + منع دخول الماء بقطنة فازلين.</td>
                   </tr>
                 </tbody>
               </table>
@@ -1811,28 +1843,28 @@ details.pack-disc .pack-cap a{color:#1d4ed8;text-decoration:underline;text-under
                 </thead>
                 <tbody>
                   <tr>
-                    <td><strong>1. التهاب الأذن الخارجية الخبيث الناخر</strong><br><span class="en-term">Malignant Otitis Externa (MOE)</span></td>
-                    <td>التهاب عظمي ناخر <bdi dir="ltr">(&#8288;<span class="en-term">Necrotizing Skull Base Osteomyelitis</span>&#8288;)</bdi> ببكتيريا <span class="en-term">Pseudomonas aeruginosa</span> في <strong>مرضى السكر وكبار السن</strong>.</td>
-                    <td>ألم ليلي عميق نابض لا يستجيب للمسكنات + <strong>نسيج حبيبي أحمر نازف بأرضية القناة <bdi dir="ltr">(&#8288;<span class="en-term">Granulation Tissue at Bone-Cartilage Junction</span>&#8288;)</bdi></strong> + <span class="en-term">ESR &gt; 100</span> ± شلل العصب السابع <bdi dir="ltr" class="paren-unit">(<span class="en-term">CN VII Palsy</span>)</bdi>.</td>
-                    <td><strong>حظر النقط الكورتيزونية العادية فوراً!</strong> حجز بالمستشفى، طلب <span class="en-term">HRCT Temporal Bone</span>، وبدء مضادات وريدية ضد البسيودوموناس (<span class="trade-pill">Fortum / Tazocin / Ciprocin IV</span>) مع متابعة الـ <span class="en-term">ESR</span> حتى يعود &lt;20.</td>
+                    <td data-label="الكارثة المتنكرة (Dangerous Mimic)"><strong>1. التهاب الأذن الخارجية الخبيث الناخر</strong><br><span class="en-term">Malignant Otitis Externa (MOE)</span></td>
+                    <td data-label="الآلية الباثوفسيولوجية">التهاب عظمي ناخر <bdi dir="ltr">(&#8288;<span class="en-term">Necrotizing Skull Base Osteomyelitis</span>&#8288;)</bdi> ببكتيريا <span class="en-term">Pseudomonas aeruginosa</span> في <strong>مرضى السكر وكبار السن</strong>.</td>
+                    <td data-label="البصمة الإكلينيكية الحاسمة بجانب السرير (Red Flag)">ألم ليلي عميق نابض لا يستجيب للمسكنات + <strong>نسيج حبيبي أحمر نازف بأرضية القناة <bdi dir="ltr">(&#8288;<span class="en-term">Granulation Tissue at Bone-Cartilage Junction</span>&#8288;)</bdi></strong> + <span class="en-term">ESR &gt; 100</span> ± شلل العصب السابع <bdi dir="ltr" class="paren-unit">(<span class="en-term">CN VII Palsy</span>)</bdi>.</td>
+                    <td data-label="الإجراء الفوري المنقذ للحياة"><strong>حظر النقط الكورتيزونية العادية فوراً!</strong> حجز بالمستشفى، طلب <span class="en-term">HRCT Temporal Bone</span>، وبدء مضادات وريدية ضد البسيودوموناس (<span class="trade-pill">Fortum / Tazocin / Ciprocin IV</span>) مع متابعة الـ <span class="en-term">ESR</span> حتى يعود &lt;20.</td>
                   </tr>
                   <tr>
-                    <td><strong>2. التهاب النتوء الحلمي الحاد</strong><br><span class="en-term">Acute Coalescent Mastoiditis</span></td>
-                    <td>اختراق صديد الأذن الوسطى وتدميره للحواجز العظمية لخلايا الماستويد <bdi dir="ltr" class="paren-unit">(<span class="en-term">Mastoid Air Cells</span>)</bdi>.</td>
-                    <td>تورم واحمرار وألم عظمي خلف الصيوان مباشرة <bdi dir="ltr">(&#8288;<span class="en-term">Post-auricular Erythema, Tenderness &amp; Fluctuation</span>&#8288;)</bdi> + <strong>بروز واندفاع صيوان الأذن للأمام والأسفل <bdi dir="ltr" class="paren-unit">(<span class="en-term">Pinna Displacement</span>)</bdi></strong>.</td>
-                    <td>حجز جراحي طارئ، طلب <span class="en-term">HRCT Temporal Bone</span>، مضادات وريدية (<span class="trade-pill">Cefaxone / Rocephin IV</span>)، واستدعاء جراح الـ ENT لعمل <span class="en-term">Myringotomy ± Mastoidectomy</span>.</td>
+                    <td data-label="الكارثة المتنكرة (Dangerous Mimic)"><strong>2. التهاب النتوء الحلمي الحاد</strong><br><span class="en-term">Acute Coalescent Mastoiditis</span></td>
+                    <td data-label="الآلية الباثوفسيولوجية">اختراق صديد الأذن الوسطى وتدميره للحواجز العظمية لخلايا الماستويد <bdi dir="ltr" class="paren-unit">(<span class="en-term">Mastoid Air Cells</span>)</bdi>.</td>
+                    <td data-label="البصمة الإكلينيكية الحاسمة بجانب السرير (Red Flag)">تورم واحمرار وألم عظمي خلف الصيوان مباشرة <bdi dir="ltr">(&#8288;<span class="en-term">Post-auricular Erythema, Tenderness &amp; Fluctuation</span>&#8288;)</bdi> + <strong>بروز واندفاع صيوان الأذن للأمام والأسفل <bdi dir="ltr" class="paren-unit">(<span class="en-term">Pinna Displacement</span>)</bdi></strong>.</td>
+                    <td data-label="الإجراء الفوري المنقذ للحياة">حجز جراحي طارئ، طلب <span class="en-term">HRCT Temporal Bone</span>، مضادات وريدية (<span class="trade-pill">Cefaxone / Rocephin IV</span>)، واستدعاء جراح الـ ENT لعمل <span class="en-term">Myringotomy ± Mastoidectomy</span>.</td>
                   </tr>
                   <tr>
-                    <td><strong>3. الامتداد داخل الجمجمة</strong><br><span class="en-term">Intracranial Abscess / Meningitis</span></td>
-                    <td>تآكل سقف الأذن الوسطى الرقيق <bdi dir="ltr" class="paren-unit">(<span class="en-term">Tegmen Tympani Erosion</span>)</bdi> أو الجيب السيني <bdi dir="ltr" class="paren-unit">(<span class="en-term">Sigmoid Sinus Thrombosis</span>)</bdi> وزحف الصديد للسحايا <bdi dir="ltr" class="paren-unit">(<span class="en-term">Otogenic Meningitis</span>)</bdi> أو خراج الفص الصدغي/المخيخ <bdi dir="ltr">(&#8288;<span class="en-term">Temporal Lobe / Cerebellar Abscess</span>&#8288;)</bdi>.</td>
-                    <td>مريض صديد أذن يظهر عليه صداع عنيف، قيء مقذوف <bdi dir="ltr" class="paren-unit">(<span class="en-term">Projectile Vomiting</span>)</bdi>، تصلب الرقبة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Nuchal Rigidity</span>)</bdi>، واضطراب الوعي.</td>
-                    <td>نقل للعناية المركزة، طلب <span class="en-term">CT / MRI Brain with Contrast</span>، وبدء مضادات وريدية تخترق الـ <span class="en-term">BBB</span> بجرعات السحايا (<span class="trade-pill">Rocephin 2g IV q12h + Vancomycin + Metronidazole</span>).</td>
+                    <td data-label="الكارثة المتنكرة (Dangerous Mimic)"><strong>3. الامتداد داخل الجمجمة</strong><br><span class="en-term">Intracranial Abscess / Meningitis</span></td>
+                    <td data-label="الآلية الباثوفسيولوجية">تآكل سقف الأذن الوسطى الرقيق <bdi dir="ltr" class="paren-unit">(<span class="en-term">Tegmen Tympani Erosion</span>)</bdi> أو الجيب السيني <bdi dir="ltr" class="paren-unit">(<span class="en-term">Sigmoid Sinus Thrombosis</span>)</bdi> وزحف الصديد للسحايا <bdi dir="ltr" class="paren-unit">(<span class="en-term">Otogenic Meningitis</span>)</bdi> أو خراج الفص الصدغي/المخيخ <bdi dir="ltr">(&#8288;<span class="en-term">Temporal Lobe / Cerebellar Abscess</span>&#8288;)</bdi>.</td>
+                    <td data-label="البصمة الإكلينيكية الحاسمة بجانب السرير (Red Flag)">مريض صديد أذن يظهر عليه صداع عنيف، قيء مقذوف <bdi dir="ltr" class="paren-unit">(<span class="en-term">Projectile Vomiting</span>)</bdi>، تصلب الرقبة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Nuchal Rigidity</span>)</bdi>، واضطراب الوعي.</td>
+                    <td data-label="الإجراء الفوري المنقذ للحياة">نقل للعناية المركزة، طلب <span class="en-term">CT / MRI Brain with Contrast</span>، وبدء مضادات وريدية تخترق الـ <span class="en-term">BBB</span> بجرعات السحايا (<span class="trade-pill">Rocephin 2g IV q12h + Vancomycin + Metronidazole</span>).</td>
                   </tr>
                   <tr>
-                    <td><strong>4. ألم الأذن الانعكاسي</strong><br><span class="en-term">Referred Otalgia (Malignancy Trap)</span></td>
-                    <td>ألم مهاجر عبر <span class="en-term">CN IX / CN X / CN V3</span> من ورم خبيث بالحنجرة/البلعوم السفلي <bdi dir="ltr">(&#8288;<span class="en-term">Supraglottic / Hypopharyngeal Carcinoma</span>&#8288;)</bdi>، أو اعتلال مفصل الفك <bdi dir="ltr" class="paren-unit">(<span class="en-term">TMJ Dysfunction</span>)</bdi>، أو <span class="en-term">Odontogenic / Tonsillar Pathology</span>.</td>
-                    <td><strong>منظار الأذن سليم تماماً 100% <bdi dir="ltr" class="paren-unit">(<span class="en-term">Normal Otoscopy</span>)</bdi></strong> رغم شدة الألم، مع <strong>بحة صوت <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hoarseness</span>)</bdi> أو عسر بلع ونقص وزن في مدخن &gt;50 عاماً</strong>.</td>
-                    <td>حظر كتابة نقط الأذن! تحويل فوري لاستشاري الأنف والأذن لعمل منظار حنجري مباشر <bdi dir="ltr" class="paren-unit">(<span class="en-term">Direct Laryngoscopy &amp; Biopsy</span>)</bdi> لاستبعاد <span class="en-term">Laryngeal Carcinoma</span>.</td>
+                    <td data-label="الكارثة المتنكرة (Dangerous Mimic)"><strong>4. ألم الأذن الانعكاسي</strong><br><span class="en-term">Referred Otalgia (Malignancy Trap)</span></td>
+                    <td data-label="الآلية الباثوفسيولوجية">ألم مهاجر عبر <span class="en-term">CN IX / CN X / CN V3</span> من ورم خبيث بالحنجرة/البلعوم السفلي <bdi dir="ltr">(&#8288;<span class="en-term">Supraglottic / Hypopharyngeal Carcinoma</span>&#8288;)</bdi>، أو اعتلال مفصل الفك <bdi dir="ltr" class="paren-unit">(<span class="en-term">TMJ Dysfunction</span>)</bdi>، أو <span class="en-term">Odontogenic / Tonsillar Pathology</span>.</td>
+                    <td data-label="البصمة الإكلينيكية الحاسمة بجانب السرير (Red Flag)"><strong>منظار الأذن سليم تماماً 100% <bdi dir="ltr" class="paren-unit">(<span class="en-term">Normal Otoscopy</span>)</bdi></strong> رغم شدة الألم، مع <strong>بحة صوت <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hoarseness</span>)</bdi> أو عسر بلع ونقص وزن في مدخن &gt;50 عاماً</strong>.</td>
+                    <td data-label="الإجراء الفوري المنقذ للحياة">حظر كتابة نقط الأذن! تحويل فوري لاستشاري الأنف والأذن لعمل منظار حنجري مباشر <bdi dir="ltr" class="paren-unit">(<span class="en-term">Direct Laryngoscopy &amp; Biopsy</span>)</bdi> لاستبعاد <span class="en-term">Laryngeal Carcinoma</span>.</td>
                   </tr>
                 </tbody>
               </table>
@@ -1891,28 +1923,28 @@ details.pack-disc .pack-cap a{color:#1d4ed8;text-decoration:underline;text-under
                 </thead>
                 <tbody>
                   <tr>
-                    <td><strong>1. غشاء محتقن عابراً</strong><br><span class="en-term">Hyperemic TM (Neutral Position &amp; Intact Light Reflex)</span></td>
-                    <td>طبيعية ومرنة 100%<br><bdi dir="ltr" class="paren-unit">(<span class="en-term">Normal Mobility</span>)</bdi></td>
-                    <td>احتقان وعائي سطحي عابر بسبب صراخ الطفل أو حمى البرد بدون صديد.</td>
-                    <td><strong>حظر المضاد الحيوي!</strong> طمأنة الأهل وخافض حرارة فقط.</td>
+                    <td data-label="اللوحة البصرية للغشاء (Otoscopic View)"><strong>1. غشاء محتقن عابراً</strong><br><span class="en-term">Hyperemic TM (Neutral Position &amp; Intact Light Reflex)</span></td>
+                    <td data-label="حركية المنظار الهوائي (Pneumatic Mobility)">طبيعية ومرنة 100%<br><bdi dir="ltr" class="paren-unit">(<span class="en-term">Normal Mobility</span>)</bdi></td>
+                    <td data-label="المدلول الباثوفسيولوجي خلف الطبلة">احتقان وعائي سطحي عابر بسبب صراخ الطفل أو حمى البرد بدون صديد.</td>
+                    <td data-label="القرار العلاجي الصارم (Action)"><strong>حظر المضاد الحيوي!</strong> طمأنة الأهل وخافض حرارة فقط.</td>
                   </tr>
                   <tr>
-                    <td><strong>2. غشاء مقبب صديدي شرس</strong><br><span class="en-term">Bulging Convex TM (Loss of Light Reflex &amp; Landmarks)</span></td>
-                    <td>بلادة وتصلب حركي تام<br><bdi dir="ltr" class="paren-unit">(<span class="en-term">Absolute Immobility</span>)</bdi></td>
-                    <td>تجمع صديدي بكتيري حاد تحت ضغط مرتفع <bdi dir="ltr" class="paren-unit">(<span class="en-term">Suppurative AOM</span>)</bdi>.</td>
-                    <td>مضاد حيوي فموي موجه (<span class="trade-pill">Amoxil 90 mg/kg</span> أو <span class="trade-pill">Augmentin ES-600</span>) + مسكن جهازي.</td>
+                    <td data-label="اللوحة البصرية للغشاء (Otoscopic View)"><strong>2. غشاء مقبب صديدي شرس</strong><br><span class="en-term">Bulging Convex TM (Loss of Light Reflex &amp; Landmarks)</span></td>
+                    <td data-label="حركية المنظار الهوائي (Pneumatic Mobility)">بلادة وتصلب حركي تام<br><bdi dir="ltr" class="paren-unit">(<span class="en-term">Absolute Immobility</span>)</bdi></td>
+                    <td data-label="المدلول الباثوفسيولوجي خلف الطبلة">تجمع صديدي بكتيري حاد تحت ضغط مرتفع <bdi dir="ltr" class="paren-unit">(<span class="en-term">Suppurative AOM</span>)</bdi>.</td>
+                    <td data-label="القرار العلاجي الصارم (Action)">مضاد حيوي فموي موجه (<span class="trade-pill">Amoxil 90 mg/kg</span> أو <span class="trade-pill">Augmentin ES-600</span>) + مسكن جهازي.</td>
                   </tr>
                   <tr>
-                    <td><strong>3. غشاء منكمش للداخل مع سائل/فقاعات</strong><br><span class="en-term">Retracted Amber/Gray TM with Air-Fluid Level</span></td>
-                    <td>ضعيفة أو منعدمة<br><bdi dir="ltr" class="paren-unit">(<span class="en-term">Hypomobility</span>)</bdi></td>
-                    <td>ارتشاح مائي/مخاطي غير بكتيري <bdi dir="ltr" class="paren-unit">(<span class="en-term">OME / Glue Ear</span>)</bdi> بسبب ضغط إستاكيوس السالب.</td>
-                    <td><strong>حظر المضادات الحيوية!</strong> متابعة 3 أشهر + علاج الاحتقان الأنفي ومنظم المخاط.</td>
+                    <td data-label="اللوحة البصرية للغشاء (Otoscopic View)"><strong>3. غشاء منكمش للداخل مع سائل/فقاعات</strong><br><span class="en-term">Retracted Amber/Gray TM with Air-Fluid Level</span></td>
+                    <td data-label="حركية المنظار الهوائي (Pneumatic Mobility)">ضعيفة أو منعدمة<br><bdi dir="ltr" class="paren-unit">(<span class="en-term">Hypomobility</span>)</bdi></td>
+                    <td data-label="المدلول الباثوفسيولوجي خلف الطبلة">ارتشاح مائي/مخاطي غير بكتيري <bdi dir="ltr" class="paren-unit">(<span class="en-term">OME / Glue Ear</span>)</bdi> بسبب ضغط إستاكيوس السالب.</td>
+                    <td data-label="القرار العلاجي الصارم (Action)"><strong>حظر المضادات الحيوية!</strong> متابعة 3 أشهر + علاج الاحتقان الأنفي ومنظم المخاط.</td>
                   </tr>
                   <tr>
-                    <td><strong>4. غشاء مثقوب مخرق مع صديد</strong><br><span class="en-term">Perforated TM in Pars Tensa with Purulent Otorrhea</span></td>
-                    <td>لا ينحبس الهواء لوجود الثقب</td>
-                    <td>انفجار تلقائي للغشاء وتفريغ صديد الأذن الوسطى <bdi dir="ltr" class="paren-unit">(<span class="en-term">Ruptured AOM or CSOM</span>)</bdi>.</td>
-                    <td><strong>حظر نقط الأمينوجليكوزيد السامة (<span class="trade-pill">Gentamicin</span>)!</strong> استخدم نقط <span class="trade-pill">Ciprocin / Oflox</span> الآمنة سمعياً فقط.</td>
+                    <td data-label="اللوحة البصرية للغشاء (Otoscopic View)"><strong>4. غشاء مثقوب مخرق مع صديد</strong><br><span class="en-term">Perforated TM in Pars Tensa with Purulent Otorrhea</span></td>
+                    <td data-label="حركية المنظار الهوائي (Pneumatic Mobility)">لا ينحبس الهواء لوجود الثقب</td>
+                    <td data-label="المدلول الباثوفسيولوجي خلف الطبلة">انفجار تلقائي للغشاء وتفريغ صديد الأذن الوسطى <bdi dir="ltr" class="paren-unit">(<span class="en-term">Ruptured AOM or CSOM</span>)</bdi>.</td>
+                    <td data-label="القرار العلاجي الصارم (Action)"><strong>حظر نقط الأمينوجليكوزيد السامة (<span class="trade-pill">Gentamicin</span>)!</strong> استخدم نقط <span class="trade-pill">Ciprocin / Oflox</span> الآمنة سمعياً فقط.</td>
                   </tr>
                 </tbody>
               </table>
@@ -1955,28 +1987,28 @@ details.pack-disc .pack-cap a{color:#1d4ed8;text-decoration:underline;text-under
                 </thead>
                 <tbody>
                   <tr>
-                    <td><strong>HRCT Temporal Bones</strong></td>
-                    <td><span class="en-term">Clouding + Loss of Bony Septa (Coalescent Mastoiditis)</span></td>
-                    <td>ذوبان الحواجز العظمية بين خلايا الماستويد وتحولها لكهف صديدي واحد.</td>
-                    <td>تدخل جراحي عاجل <bdi dir="ltr">(&#8288;<span class="en-term">Cortical Mastoidectomy + Myringotomy</span>&#8288;)</bdi> + مضادات وريدية.</td>
+                    <td data-label="الفحص التشخيصي (Investigation)"><strong>HRCT Temporal Bones</strong></td>
+                    <td data-label="العلامة المرصودة بالتقرير (Key Finding)"><span class="en-term">Clouding + Loss of Bony Septa (Coalescent Mastoiditis)</span></td>
+                    <td data-label="المدلول الباثولوجي الدقيق">ذوبان الحواجز العظمية بين خلايا الماستويد وتحولها لكهف صديدي واحد.</td>
+                    <td data-label="القرار الطبي والجراحي الحاسم">تدخل جراحي عاجل <bdi dir="ltr">(&#8288;<span class="en-term">Cortical Mastoidectomy + Myringotomy</span>&#8288;)</bdi> + مضادات وريدية.</td>
                   </tr>
                   <tr>
-                    <td><strong>HRCT Temporal Bones</strong></td>
-                    <td><span class="en-term">Erosion of Tegmen Tympani or Ossicular Chain</span></td>
-                    <td>تآكل سقف الأذن الوسطى الملاصق للأم الجافية <bdi dir="ltr">(&#8288;<span class="en-term">Middle Cranial Fossa Dura Mater</span>&#8288;)</bdi> أو تآكل العظيمات <bdi dir="ltr">(&#8288;<span class="en-term">Malleus, Incus, Stapes Erosion</span>&#8288;)</bdi> أو قناة العصب السابع <bdi dir="ltr" class="paren-unit">(<span class="en-term">Fallopian Canal Dehiscence</span>)</bdi>.</td>
-                    <td>طلب <span class="en-term">MRI Brain with Contrast</span> لاستبعاد الخراج الدماغي/السحايا واستدعاء جراحة الأعصاب والـ ENT.</td>
+                    <td data-label="الفحص التشخيصي (Investigation)"><strong>HRCT Temporal Bones</strong></td>
+                    <td data-label="العلامة المرصودة بالتقرير (Key Finding)"><span class="en-term">Erosion of Tegmen Tympani or Ossicular Chain</span></td>
+                    <td data-label="المدلول الباثولوجي الدقيق">تآكل سقف الأذن الوسطى الملاصق للأم الجافية <bdi dir="ltr">(&#8288;<span class="en-term">Middle Cranial Fossa Dura Mater</span>&#8288;)</bdi> أو تآكل العظيمات <bdi dir="ltr">(&#8288;<span class="en-term">Malleus, Incus, Stapes Erosion</span>&#8288;)</bdi> أو قناة العصب السابع <bdi dir="ltr" class="paren-unit">(<span class="en-term">Fallopian Canal Dehiscence</span>)</bdi>.</td>
+                    <td data-label="القرار الطبي والجراحي الحاسم">طلب <span class="en-term">MRI Brain with Contrast</span> لاستبعاد الخراج الدماغي/السحايا واستدعاء جراحة الأعصاب والـ ENT.</td>
                   </tr>
                   <tr>
-                    <td><strong>ESR &amp; CRP + CBC</strong></td>
-                    <td><span class="en-term">ESR &gt; 100 mm/hr + CRP &gt; 50–100 mg/L + Left-Shift Neutrophilia</span></td>
-                    <td>في مريض سكر مسن يثبت <span class="en-term">Skull Base Osteomyelitis (MOE)</span>.</td>
-                    <td><strong>قاعدة الـ ESR:</strong> لا توقف المضاد الوريدي لمجرد اختفاء الألم! يستمر العلاج 4–6 أسابيع حتى يهبط <span class="en-term">ESR &lt; 20 mm/hr</span>.</td>
+                    <td data-label="الفحص التشخيصي (Investigation)"><strong>ESR &amp; CRP + CBC</strong></td>
+                    <td data-label="العلامة المرصودة بالتقرير (Key Finding)"><span class="en-term">ESR &gt; 100 mm/hr + CRP &gt; 50–100 mg/L + Left-Shift Neutrophilia</span></td>
+                    <td data-label="المدلول الباثولوجي الدقيق">في مريض سكر مسن يثبت <span class="en-term">Skull Base Osteomyelitis (MOE)</span>.</td>
+                    <td data-label="القرار الطبي والجراحي الحاسم"><strong>قاعدة الـ ESR:</strong> لا توقف المضاد الوريدي لمجرد اختفاء الألم! يستمر العلاج 4–6 أسابيع حتى يهبط <span class="en-term">ESR &lt; 20 mm/hr</span>.</td>
                   </tr>
                   <tr>
-                    <td><strong>Ear Swab Culture</strong></td>
-                    <td>مسحة سطحية أظهرت <span class="en-term">Staph. epidermidis / Skin Flora</span> مقابل سحب عميق أظهر <span class="en-term">Pseudomonas / Proteus / Aspergillus</span></td>
-                    <td>المسحة السطحية من القناة الخارجية ملوثة ببكتيريا الجلد <bdi dir="ltr" class="paren-unit">(<span class="en-term">Contaminant</span>)</bdi> بينما الميكروب الحقيقي يكون <span class="en-term">Biofilms</span> بالداخل.</td>
-                    <td>نظف القناة الخارجية أولاً واسحب العينة عبر <span class="en-term">Sterile Speculum</span> من الأذن الوسطى؛ وفي <span class="en-term">CSOM</span> اعتمد على نقط <span class="trade-pill">Ciprocin</span>.</td>
+                    <td data-label="الفحص التشخيصي (Investigation)"><strong>Ear Swab Culture</strong></td>
+                    <td data-label="العلامة المرصودة بالتقرير (Key Finding)">مسحة سطحية أظهرت <span class="en-term">Staph. epidermidis / Skin Flora</span> مقابل سحب عميق أظهر <span class="en-term">Pseudomonas / Proteus / Aspergillus</span></td>
+                    <td data-label="المدلول الباثولوجي الدقيق">المسحة السطحية من القناة الخارجية ملوثة ببكتيريا الجلد <bdi dir="ltr" class="paren-unit">(<span class="en-term">Contaminant</span>)</bdi> بينما الميكروب الحقيقي يكون <span class="en-term">Biofilms</span> بالداخل.</td>
+                    <td data-label="القرار الطبي والجراحي الحاسم">نظف القناة الخارجية أولاً واسحب العينة عبر <span class="en-term">Sterile Speculum</span> من الأذن الوسطى؛ وفي <span class="en-term">CSOM</span> اعتمد على نقط <span class="trade-pill">Ciprocin</span>.</td>
                   </tr>
                 </tbody>
               </table>
@@ -2027,28 +2059,28 @@ details.pack-disc .pack-cap a{color:#1d4ed8;text-decoration:underline;text-under
                 </thead>
                 <tbody>
                   <tr>
-                    <td><strong>الخط الأول القياسي</strong><br><span class="trade-pill">Amoxil / E-Mox</span><br><span class="generic-pill">Pure Amoxicillin</span></td>
-                    <td><strong>80–90 mg/kg/day</strong> مقسمة كل 12 ساعة (البالغين: 1 جم كل 8 ساعات).</td>
-                    <td><span class="en-term">S. pneumoniae</span> ذات الـ <span class="en-term">Altered PBPs</span>.</td>
-                    <td>الخط الأول لأي <span class="en-term">AOM</span> لم يتناول مضاداً خلال 30 يوماً وبدون رمد صديدي. المدة: <strong>10 أيام (&lt; سنتين)</strong> أو <strong>5–7 أيام (&ge; 6 سنوات)</strong>.</td>
+                    <td data-label="الخط العلاجي في السوق المصري"><strong>الخط الأول القياسي</strong><br><span class="trade-pill">Amoxil / E-Mox</span><br><span class="generic-pill">Pure Amoxicillin</span></td>
+                    <td data-label="الجرعة الفسيولوجية الدقيقة"><strong>80–90 mg/kg/day</strong> مقسمة كل 12 ساعة (البالغين: 1 جم كل 8 ساعات).</td>
+                    <td data-label="الميكروب المستهدف"><span class="en-term">S. pneumoniae</span> ذات الـ <span class="en-term">Altered PBPs</span>.</td>
+                    <td data-label="دواعي الاختيار القاطعة والمدة">الخط الأول لأي <span class="en-term">AOM</span> لم يتناول مضاداً خلال 30 يوماً وبدون رمد صديدي. المدة: <strong>10 أيام (&lt; سنتين)</strong> أو <strong>5–7 أيام (&ge; 6 سنوات)</strong>.</td>
                   </tr>
                   <tr>
-                    <td><strong>الخط الثاني المحمي (14:1)</strong><br><span class="trade-pill">Augmentin ES-600 / Hibiotic / Megamox</span><br><span class="generic-pill">Amoxicillin-Clavulanate</span></td>
-                    <td><strong>90 mg/kg/day</strong> من شق الأموكسيسيلين (مقسمة كل 12 ساعة مع بداية الأكل).</td>
-                    <td><span class="en-term">Beta-lactamase producing H. influenzae &amp; M. catarrhalis</span>.</td>
-                    <td>نبدأ به فوراً في 3 حالات: 1) <strong><span class="en-term">Otitis-Conjunctivitis Syndrome</span></strong>، 2) تناول بنسلين خلال <strong>آخر 30 يوماً</strong>، 3) <strong>فشل الخط الأول بعد 48–72 ساعة</strong>.</td>
+                    <td data-label="الخط العلاجي في السوق المصري"><strong>الخط الثاني المحمي (14:1)</strong><br><span class="trade-pill">Augmentin ES-600 / Hibiotic / Megamox</span><br><span class="generic-pill">Amoxicillin-Clavulanate</span></td>
+                    <td data-label="الجرعة الفسيولوجية الدقيقة"><strong>90 mg/kg/day</strong> من شق الأموكسيسيلين (مقسمة كل 12 ساعة مع بداية الأكل).</td>
+                    <td data-label="الميكروب المستهدف"><span class="en-term">Beta-lactamase producing H. influenzae &amp; M. catarrhalis</span>.</td>
+                    <td data-label="دواعي الاختيار القاطعة والمدة">نبدأ به فوراً في 3 حالات: 1) <strong><span class="en-term">Otitis-Conjunctivitis Syndrome</span></strong>، 2) تناول بنسلين خلال <strong>آخر 30 يوماً</strong>، 3) <strong>فشل الخط الأول بعد 48–72 ساعة</strong>.</td>
                   </tr>
                   <tr>
-                    <td><strong>بديل حساسية البنسلين</strong><br><span class="trade-pill">Zinnat / Bacticlor / Zithromax</span><br><span class="generic-pill">Cefuroxime / Cefaclor / Azithromycin</span></td>
-                    <td><span class="trade-pill">Zinnat</span>: 30 mg/kg/day q12h بعد الأكل مباشرة (أو <span class="trade-pill">Zithromax</span> 10 mg/kg/day × 3d).</td>
-                    <td>تغطية بديلة عند وجود حساسية للبنسلين.</td>
-                    <td><span class="trade-pill">Zinnat / Bacticlor</span> في الحساسية غير الصدمية؛ <span class="trade-pill">Zithromax / Klacid</span> في الحساسية الصدمية <bdi dir="ltr" class="paren-unit">(<span class="en-term">IgE Anaphylaxis</span>)</bdi>.</td>
+                    <td data-label="الخط العلاجي في السوق المصري"><strong>بديل حساسية البنسلين</strong><br><span class="trade-pill">Zinnat / Bacticlor / Zithromax</span><br><span class="generic-pill">Cefuroxime / Cefaclor / Azithromycin</span></td>
+                    <td data-label="الجرعة الفسيولوجية الدقيقة"><span class="trade-pill">Zinnat</span>: 30 mg/kg/day q12h بعد الأكل مباشرة (أو <span class="trade-pill">Zithromax</span> 10 mg/kg/day × 3d).</td>
+                    <td data-label="الميكروب المستهدف">تغطية بديلة عند وجود حساسية للبنسلين.</td>
+                    <td data-label="دواعي الاختيار القاطعة والمدة"><span class="trade-pill">Zinnat / Bacticlor</span> في الحساسية غير الصدمية؛ <span class="trade-pill">Zithromax / Klacid</span> في الحساسية الصدمية <bdi dir="ltr" class="paren-unit">(<span class="en-term">IgE Anaphylaxis</span>)</bdi>.</td>
                   </tr>
                   <tr>
-                    <td><strong>خط الإنقاذ الوريدي/العضلي</strong><br><span class="trade-pill">Cefaxone / Rocephin / Forticef</span><br><span class="generic-pill">Ceftriaxone IV/IM</span></td>
-                    <td><strong>50 mg/kg/day</strong> حقنة يومياً لمدة <strong>3 أيام متتالية كاملة</strong> (البالغين 1–2 جم).</td>
-                    <td>السلالات الثلاثية فائقة المقاومة.</td>
-                    <td>1) <strong>القيء المستمر</strong> وعدم القدرة على البلع الفموي، أو 2) <strong>فشل <span class="trade-pill">Augmentin ES-600</span> بعد 72 ساعة</strong> (جرعة واحدة لا تكفي في الفشل!).</td>
+                    <td data-label="الخط العلاجي في السوق المصري"><strong>خط الإنقاذ الوريدي/العضلي</strong><br><span class="trade-pill">Cefaxone / Rocephin / Forticef</span><br><span class="generic-pill">Ceftriaxone IV/IM</span></td>
+                    <td data-label="الجرعة الفسيولوجية الدقيقة"><strong>50 mg/kg/day</strong> حقنة يومياً لمدة <strong>3 أيام متتالية كاملة</strong> (البالغين 1–2 جم).</td>
+                    <td data-label="الميكروب المستهدف">السلالات الثلاثية فائقة المقاومة.</td>
+                    <td data-label="دواعي الاختيار القاطعة والمدة">1) <strong>القيء المستمر</strong> وعدم القدرة على البلع الفموي، أو 2) <strong>فشل <span class="trade-pill">Augmentin ES-600</span> بعد 72 ساعة</strong> (جرعة واحدة لا تكفي في الفشل!).</td>
                   </tr>
                 </tbody>
               </table>
@@ -2091,28 +2123,28 @@ details.pack-disc .pack-cap a{color:#1d4ed8;text-decoration:underline;text-under
                 </thead>
                 <tbody>
                   <tr>
-                    <td><strong>1. طبلة مثقوبة أو إفرازات صديدية</strong><br><span class="en-term">Perforated TM / CSOM / Otorrhea</span></td>
-                    <td><strong>Fluoroquinolones ONLY:</strong><br><span class="trade-pill">Ciprocin Ear Drops</span> <span class="trade-pill">Ciprotic</span> <span class="trade-pill">Oflox Ear Drops</span></td>
-                    <td><span class="generic-pill">Ciprofloxacin 0.3% / Ofloxacin 0.3%</span> — تثبيط <span class="en-term">DNA Gyrase</span> بتركيز موضعي 1000× أعلى من الـ MIC مع <strong>Zero Ototoxicity</strong>.</td>
-                    <td>4 نقط كل 8–12 ساعة بعد الشفط الجاف، مع <strong>منع دخول الماء تماماً بقطنة مغموسة في فازلين طبي أثناء الاستحمام</strong>.</td>
+                    <td data-label="حالة غشاء الطبلة والتشخيص"><strong>1. طبلة مثقوبة أو إفرازات صديدية</strong><br><span class="en-term">Perforated TM / CSOM / Otorrhea</span></td>
+                    <td data-label="القطرات المسموحة والآمنة بمصر"><strong>Fluoroquinolones ONLY:</strong><br><span class="trade-pill">Ciprocin Ear Drops</span> <span class="trade-pill">Ciprotic</span> <span class="trade-pill">Oflox Ear Drops</span></td>
+                    <td data-label="المادة الفعالة والآلية الموضعية"><span class="generic-pill">Ciprofloxacin 0.3% / Ofloxacin 0.3%</span> — تثبيط <span class="en-term">DNA Gyrase</span> بتركيز موضعي 1000× أعلى من الـ MIC مع <strong>Zero Ototoxicity</strong>.</td>
+                    <td data-label="التعليمات الإلزامية والمحاذير">4 نقط كل 8–12 ساعة بعد الشفط الجاف، مع <strong>منع دخول الماء تماماً بقطنة مغموسة في فازلين طبي أثناء الاستحمام</strong>.</td>
                   </tr>
                   <tr>
-                    <td><strong>2. التهاب أذن خارجية مع طبلة سليمة 100%</strong><br><span class="en-term">Acute Otitis Externa (Intact TM Confirmed)</span></td>
-                    <td><span class="trade-pill">Ciprocin / Ciprotic Drops</span> أو <span class="trade-pill">Viotic Ear Drops</span></td>
-                    <td><span class="generic-pill">Ciprofloxacin + Hydrocortisone/Dexamethasone</span> أو <span class="generic-pill">Flumethasone + Clioquinol</span> لتخفيف تورم القناة وسحق <span class="en-term">Pseudomonas</span>.</td>
-                    <td>لا تُستخدم الكورتيزونات الموضعية أبداً إذا كان المريض مسناً مريض سكر يشتبه في إصابته بـ <span class="en-term">Malignant Otitis Externa</span>!</td>
+                    <td data-label="حالة غشاء الطبلة والتشخيص"><strong>2. التهاب أذن خارجية مع طبلة سليمة 100%</strong><br><span class="en-term">Acute Otitis Externa (Intact TM Confirmed)</span></td>
+                    <td data-label="القطرات المسموحة والآمنة بمصر"><span class="trade-pill">Ciprocin / Ciprotic Drops</span> أو <span class="trade-pill">Viotic Ear Drops</span></td>
+                    <td data-label="المادة الفعالة والآلية الموضعية"><span class="generic-pill">Ciprofloxacin + Hydrocortisone/Dexamethasone</span> أو <span class="generic-pill">Flumethasone + Clioquinol</span> لتخفيف تورم القناة وسحق <span class="en-term">Pseudomonas</span>.</td>
+                    <td data-label="التعليمات الإلزامية والمحاذير">لا تُستخدم الكورتيزونات الموضعية أبداً إذا كان المريض مسناً مريض سكر يشتبه في إصابته بـ <span class="en-term">Malignant Otitis Externa</span>!</td>
                   </tr>
                   <tr>
-                    <td><strong>3. فطريات الأذن الخارجية</strong><br><span class="en-term">Otomycosis (Aspergillus niger / Candida)</span></td>
-                    <td><span class="trade-pill">Candistan Ear Drops</span> <span class="trade-pill">Dermatin Solution</span> <span class="trade-pill">Viotic</span></td>
-                    <td><span class="generic-pill">Clotrimazole 1% Topical</span> — يثبط تصنيع <span class="en-term">Ergosterol</span> بجدار الفطر بعد رؤية قشور قطنية بيضاء أو نقط سوداء كالفحم <bdi dir="ltr" class="paren-unit">(<span class="en-term">Wet blotting-paper hyphae</span>)</bdi>.</td>
-                    <td><strong>التنظيف الميكانيكي الجاف <bdi dir="ltr" class="paren-unit">(<span class="en-term">Aural Toilet</span>)</bdi></strong> أولاً، ثم 3–4 نقط كل 8 ساعات لمدة <strong>14 يوماً كاملة</strong>، وحظر قطرات المضادات الحيوية لأنها تغذي الفطر!</td>
+                    <td data-label="حالة غشاء الطبلة والتشخيص"><strong>3. فطريات الأذن الخارجية</strong><br><span class="en-term">Otomycosis (Aspergillus niger / Candida)</span></td>
+                    <td data-label="القطرات المسموحة والآمنة بمصر"><span class="trade-pill">Candistan Ear Drops</span> <span class="trade-pill">Dermatin Solution</span> <span class="trade-pill">Viotic</span></td>
+                    <td data-label="المادة الفعالة والآلية الموضعية"><span class="generic-pill">Clotrimazole 1% Topical</span> — يثبط تصنيع <span class="en-term">Ergosterol</span> بجدار الفطر بعد رؤية قشور قطنية بيضاء أو نقط سوداء كالفحم <bdi dir="ltr" class="paren-unit">(<span class="en-term">Wet blotting-paper hyphae</span>)</bdi>.</td>
+                    <td data-label="التعليمات الإلزامية والمحاذير"><strong>التنظيف الميكانيكي الجاف <bdi dir="ltr" class="paren-unit">(<span class="en-term">Aural Toilet</span>)</bdi></strong> أولاً، ثم 3–4 نقط كل 8 ساعات لمدة <strong>14 يوماً كاملة</strong>، وحظر قطرات المضادات الحيوية لأنها تغذي الفطر!</td>
                   </tr>
                   <tr>
-                    <td><strong>4. شمع الأذن المتصلب</strong><br><span class="en-term">Impacted Cerumen</span></td>
-                    <td><span class="trade-pill">Remowax</span> <span class="trade-pill">Sodium Bicarbonate Drops</span> <span class="trade-pill">Dewax</span></td>
-                    <td><span class="generic-pill">Carbamide Peroxide / Sodium Bicarbonate / Docusate</span> — إذابة وتفتيت الشمع كيميائياً لمدة 5 أيام.</td>
-                    <td><strong>يُحظر غسيل الأذن بالسرنجة المائية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Blind Ear Syringing</span>)</bdi></strong> دون التأكد من عدم وجود ثقب قديم أو جراحة سابقة!</td>
+                    <td data-label="حالة غشاء الطبلة والتشخيص"><strong>4. شمع الأذن المتصلب</strong><br><span class="en-term">Impacted Cerumen</span></td>
+                    <td data-label="القطرات المسموحة والآمنة بمصر"><span class="trade-pill">Remowax</span> <span class="trade-pill">Sodium Bicarbonate Drops</span> <span class="trade-pill">Dewax</span></td>
+                    <td data-label="المادة الفعالة والآلية الموضعية"><span class="generic-pill">Carbamide Peroxide / Sodium Bicarbonate / Docusate</span> — إذابة وتفتيت الشمع كيميائياً لمدة 5 أيام.</td>
+                    <td data-label="التعليمات الإلزامية والمحاذير"><strong>يُحظر غسيل الأذن بالسرنجة المائية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Blind Ear Syringing</span>)</bdi></strong> دون التأكد من عدم وجود ثقب قديم أو جراحة سابقة!</td>
                   </tr>
                 </tbody>
               </table>

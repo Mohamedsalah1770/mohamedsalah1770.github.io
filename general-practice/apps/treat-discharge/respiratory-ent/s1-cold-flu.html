@@ -1544,6 +1544,23 @@
 .dose-val[dir="ltr"]{unicode-bidi:isolate;text-align:left;font-variant-numeric:tabular-nums}
 .dose-cite{margin-top:5px;font-size:.7rem;color:var(--text-muted);direction:ltr;text-align:left;unicode-bidi:isolate}
 </style>
+<style id="gp-term-pill">
+/* term pill: capsule shape on the English term inside Arabic prose (shape only, no DOM change) */
+.en-term{
+  display:inline;
+  background:var(--primary-soft);
+  color:var(--primary);
+  border:0;
+  border-radius:999px;
+  padding:0.1em 0.5em;
+  font-size:inherit;
+  font-weight:inherit;
+  white-space:normal;
+  -webkit-box-decoration-break:clone;
+  box-decoration-break:clone;
+}
+.paren-unit .en-term{padding:0.1em 0.5em}
+</style>
 </head>
 <body>
   <!-- ======================================================================
@@ -1807,19 +1824,19 @@
                 </thead>
                 <tbody>
                   <tr>
-                    <td><span class="en-term">Inspiratory Stridor</span></td>
-                    <td>انسداد حرج في مجرى الهواء العلوي <bdi dir="ltr">(&#8288;<span class="en-term">Upper Airway Obstruction: Epiglottitis / Croup / Foreign Body</span>&#8288;)</bdi> — ليست <span class="en-term">Common Cold</span>!</td>
-                    <td>تأمين مجرى الهواء فوراً، حظر فحص الحلق بـ <span class="en-term">Tongue Depressor</span>، واستدعاء <span class="en-term">ENT / Anesthesia</span>.</td>
+                    <td data-label="العلامة الحرجة (Critical Sign)"><span class="en-term">Inspiratory Stridor</span></td>
+                    <td data-label="المدلول الفسيولوجي والباثولوجي (Pathophysiological Meaning)">انسداد حرج في مجرى الهواء العلوي <bdi dir="ltr">(&#8288;<span class="en-term">Upper Airway Obstruction: Epiglottitis / Croup / Foreign Body</span>&#8288;)</bdi> — ليست <span class="en-term">Common Cold</span>!</td>
+                    <td data-label="القرار الإكلينيكي الفوري (Immediate Action)">تأمين مجرى الهواء فوراً، حظر فحص الحلق بـ <span class="en-term">Tongue Depressor</span>، واستدعاء <span class="en-term">ENT / Anesthesia</span>.</td>
                   </tr>
                   <tr>
-                    <td><span class="en-term">Tachypnea (RR &gt; 20/min) or Retractions</span></td>
-                    <td>إصابة شديدة في الجهاز التنفسي السفلي <bdi dir="ltr">(&#8288;<span class="en-term">Lower Respiratory Tract Involvement: Pneumonia / Acute Severe Asthma</span>&#8288;)</bdi>.</td>
-                    <td>قياس <span class="en-term">Pulse Oximetry</span>، جلسات <span class="en-term">Nebulized Bronchodilators</span> أو أكسجين، وطلب <span class="en-term">Chest X-ray</span>.</td>
+                    <td data-label="العلامة الحرجة (Critical Sign)"><span class="en-term">Tachypnea (RR &gt; 20/min) or Retractions</span></td>
+                    <td data-label="المدلول الفسيولوجي والباثولوجي (Pathophysiological Meaning)">إصابة شديدة في الجهاز التنفسي السفلي <bdi dir="ltr">(&#8288;<span class="en-term">Lower Respiratory Tract Involvement: Pneumonia / Acute Severe Asthma</span>&#8288;)</bdi>.</td>
+                    <td data-label="القرار الإكلينيكي الفوري (Immediate Action)">قياس <span class="en-term">Pulse Oximetry</span>، جلسات <span class="en-term">Nebulized Bronchodilators</span> أو أكسجين، وطلب <span class="en-term">Chest X-ray</span>.</td>
                   </tr>
                   <tr>
-                    <td><span class="en-term">Altered Mental Status / Lethargy</span></td>
-                    <td>نقص أكسجة دماغية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Severe Hypoxia</span>)</bdi>، احتباس ثاني أكسيد الكربون <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hypercapnia / CO2 Narcosis</span>)</bdi>، أو <span class="en-term">Septic Encephalopathy</span>.</td>
-                    <td>نقل لغرفة الإنعاش، سحب <span class="en-term">ABG / VBG + Lactate</span>، وتفعيل <span class="en-term">Sepsis Six</span>.</td>
+                    <td data-label="العلامة الحرجة (Critical Sign)"><span class="en-term">Altered Mental Status / Lethargy</span></td>
+                    <td data-label="المدلول الفسيولوجي والباثولوجي (Pathophysiological Meaning)">نقص أكسجة دماغية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Severe Hypoxia</span>)</bdi>، احتباس ثاني أكسيد الكربون <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hypercapnia / CO2 Narcosis</span>)</bdi>، أو <span class="en-term">Septic Encephalopathy</span>.</td>
+                    <td data-label="القرار الإكلينيكي الفوري (Immediate Action)">نقل لغرفة الإنعاش، سحب <span class="en-term">ABG / VBG + Lactate</span>، وتفعيل <span class="en-term">Sepsis Six</span>.</td>
                   </tr>
                 </tbody>
               </table>
@@ -1861,24 +1878,24 @@
                 </thead>
                 <tbody>
                   <tr>
-                    <td><strong>1. التهاب اللوزتين البكتيري</strong><br><span class="en-term">Streptococcal Pharyngitis (GABHS)</span></td>
-                    <td><span class="en-term">High fever &gt; 38°C</span>، <span class="en-term">Tonsillar exudates</span>، <span class="en-term">Tender anterior cervical lymphadenopathy</span>، <span class="en-term">Soft palate petechiae</span>، و<strong>غياب الكحة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Absence of cough</span>)</bdi></strong>.</td>
-                    <td>تطبيق <span class="en-term">Modified Centor / McIsaac Criteria</span> ⟵ طلب <span class="en-term">RADT</span> أو بدء <span class="en-term">Penicillin / Amoxicillin-Clavulanate</span>.</td>
+                    <td data-label="التشخيص التفريقي (Differential Diagnosis)"><strong>1. التهاب اللوزتين البكتيري</strong><br><span class="en-term">Streptococcal Pharyngitis (GABHS)</span></td>
+                    <td data-label="البصمة السريرية المميزة (Key Clinical Clues &amp; Signs)"><span class="en-term">High fever &gt; 38°C</span>، <span class="en-term">Tonsillar exudates</span>، <span class="en-term">Tender anterior cervical lymphadenopathy</span>، <span class="en-term">Soft palate petechiae</span>، و<strong>غياب الكحة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Absence of cough</span>)</bdi></strong>.</td>
+                    <td data-label="أداة الحسم والتصرف الإكلينيكي (Diagnostic Tool &amp; Action)">تطبيق <span class="en-term">Modified Centor / McIsaac Criteria</span> ⟵ طلب <span class="en-term">RADT</span> أو بدء <span class="en-term">Penicillin / Amoxicillin-Clavulanate</span>.</td>
                   </tr>
                   <tr>
-                    <td><strong>2. التهاب لسان المزمار الحاد</strong><br><span class="en-term">Acute Epiglottitis (Must Not Miss!)</span></td>
-                    <td><span class="en-term">Severe Odynophagia &amp; Dysphagia</span>، سيلان اللعاب <bdi dir="ltr" class="paren-unit">(<span class="en-term">Drooling</span>)</bdi>، صوت مكتوم <bdi dir="ltr" class="paren-unit">(<span class="en-term">Muffled "Hot Potato" Voice</span>)</bdi>، <span class="en-term">Stridor</span>، و <span class="en-term">Tripod Position</span>.</td>
-                    <td><strong>تحذير قاتل:</strong> يُحظر فحص الحلق بـ <span class="en-term">Tongue depressor</span> لأنه يفجر <span class="en-term">Complete Laryngospasm &amp; Death</span>! استدعِ <span class="en-term">ENT &amp; Anesthesia</span> فوراً.</td>
+                    <td data-label="التشخيص التفريقي (Differential Diagnosis)"><strong>2. التهاب لسان المزمار الحاد</strong><br><span class="en-term">Acute Epiglottitis (Must Not Miss!)</span></td>
+                    <td data-label="البصمة السريرية المميزة (Key Clinical Clues &amp; Signs)"><span class="en-term">Severe Odynophagia &amp; Dysphagia</span>، سيلان اللعاب <bdi dir="ltr" class="paren-unit">(<span class="en-term">Drooling</span>)</bdi>، صوت مكتوم <bdi dir="ltr" class="paren-unit">(<span class="en-term">Muffled "Hot Potato" Voice</span>)</bdi>، <span class="en-term">Stridor</span>، و <span class="en-term">Tripod Position</span>.</td>
+                    <td data-label="أداة الحسم والتصرف الإكلينيكي (Diagnostic Tool &amp; Action)"><strong>تحذير قاتل:</strong> يُحظر فحص الحلق بـ <span class="en-term">Tongue depressor</span> لأنه يفجر <span class="en-term">Complete Laryngospasm &amp; Death</span>! استدعِ <span class="en-term">ENT &amp; Anesthesia</span> فوراً.</td>
                   </tr>
                   <tr>
-                    <td><strong>3. الجلطة الرئوية الحادة</strong><br><span class="en-term">Acute Pulmonary Embolism (PE)</span></td>
-                    <td>نهجان غير مبرر <bdi dir="ltr" class="paren-unit">(<span class="en-term">Unexplained Dyspnea</span>)</bdi>، تسارع ضربات القلب <bdi dir="ltr" class="paren-unit">(<span class="en-term">Sinus Tachycardia HR &gt; 100</span>)</bdi>، و <span class="en-term">Pleuritic Chest Pain</span> مع <span class="en-term">Clear Chest Auscultation</span>.</td>
-                    <td>حساب <span class="en-term">Wells Score</span> ⟵ <span class="en-term">D-dimer / CT Pulmonary Angiography (CTPA)</span>.</td>
+                    <td data-label="التشخيص التفريقي (Differential Diagnosis)"><strong>3. الجلطة الرئوية الحادة</strong><br><span class="en-term">Acute Pulmonary Embolism (PE)</span></td>
+                    <td data-label="البصمة السريرية المميزة (Key Clinical Clues &amp; Signs)">نهجان غير مبرر <bdi dir="ltr" class="paren-unit">(<span class="en-term">Unexplained Dyspnea</span>)</bdi>، تسارع ضربات القلب <bdi dir="ltr" class="paren-unit">(<span class="en-term">Sinus Tachycardia HR &gt; 100</span>)</bdi>، و <span class="en-term">Pleuritic Chest Pain</span> مع <span class="en-term">Clear Chest Auscultation</span>.</td>
+                    <td data-label="أداة الحسم والتصرف الإكلينيكي (Diagnostic Tool &amp; Action)">حساب <span class="en-term">Wells Score</span> ⟵ <span class="en-term">D-dimer / CT Pulmonary Angiography (CTPA)</span>.</td>
                   </tr>
                   <tr>
-                    <td><strong>4. تفاقم الربو أو السدة الرئوية</strong><br><span class="en-term">Acute Asthma / COPD Exacerbation</span></td>
-                    <td>الفيروس يعمل كـ <span class="en-term">Trigger</span> لضيق الشعب؛ الفحص بالسماعة يكشف <span class="en-term">Expiratory Wheezes / Prolonged Expiration</span> أو <span class="en-term">Silent Chest</span> في الحالات الحرجة.</td>
-                    <td>قياس <span class="en-term">SpO2 &amp; PEFR</span>، والبدء في <span class="en-term">Inhaled SABA (Farcolin) ± Ipratropium (Atrovent) + Systemic Corticosteroids</span>.</td>
+                    <td data-label="التشخيص التفريقي (Differential Diagnosis)"><strong>4. تفاقم الربو أو السدة الرئوية</strong><br><span class="en-term">Acute Asthma / COPD Exacerbation</span></td>
+                    <td data-label="البصمة السريرية المميزة (Key Clinical Clues &amp; Signs)">الفيروس يعمل كـ <span class="en-term">Trigger</span> لضيق الشعب؛ الفحص بالسماعة يكشف <span class="en-term">Expiratory Wheezes / Prolonged Expiration</span> أو <span class="en-term">Silent Chest</span> في الحالات الحرجة.</td>
+                    <td data-label="أداة الحسم والتصرف الإكلينيكي (Diagnostic Tool &amp; Action)">قياس <span class="en-term">SpO2 &amp; PEFR</span>، والبدء في <span class="en-term">Inhaled SABA (Farcolin) ± Ipratropium (Atrovent) + Systemic Corticosteroids</span>.</td>
                   </tr>
                 </tbody>
               </table>
@@ -1932,34 +1949,34 @@
                 </thead>
                 <tbody>
                   <tr>
-                    <td><strong>1. إعطاء أكسجين عالي التدفق</strong><br><span class="en-term">High-Flow Oxygen Therapy</span></td>
-                    <td>الحفاظ على <span class="en-term">SpO2 94%–98%</span> (أو <span class="en-term">88%–92%</span> في مرضى <span class="en-term">Chronic Hypercapnic COPD</span>) لمنع تفاقم <span class="en-term">Lactic Acidosis</span>.</td>
-                    <td>تركيب <span class="en-term">Non-Rebreather Mask (10–15 L/min)</span>، وإذا كان <span class="en-term">GCS &lt; 8</span> أو فشل تنفسي وشيك يُجرى <span class="en-term">RSI Intubation</span>.</td>
+                    <td data-label="الخطوة في حزمة Sepsis Six"><strong>1. إعطاء أكسجين عالي التدفق</strong><br><span class="en-term">High-Flow Oxygen Therapy</span></td>
+                    <td data-label="الهدف الفسيولوجي والمعيار الرقمي (Target &amp; Benchmark)">الحفاظ على <span class="en-term">SpO2 94%–98%</span> (أو <span class="en-term">88%–92%</span> في مرضى <span class="en-term">Chronic Hypercapnic COPD</span>) لمنع تفاقم <span class="en-term">Lactic Acidosis</span>.</td>
+                    <td data-label="التطبيق العملي في الطوارئ المصرية (Egyptian ER Execution)">تركيب <span class="en-term">Non-Rebreather Mask (10–15 L/min)</span>، وإذا كان <span class="en-term">GCS &lt; 8</span> أو فشل تنفسي وشيك يُجرى <span class="en-term">RSI Intubation</span>.</td>
                   </tr>
                   <tr>
-                    <td><strong>2. سحب مزارع الدم</strong><br><span class="en-term">Blood Cultures &amp; Septic Screen</span></td>
-                    <td>تحديد الميكروب المسبب <bdi dir="ltr" class="paren-unit">(<span class="en-term">Pathogen Identification</span>)</bdi> قبل أول جرعة مضاد حيوي.</td>
-                    <td>سحب مزرعتي دم <bdi dir="ltr">(&#8288;<span class="en-term">2 Sets of Aerobic/Anaerobic Blood Cultures</span>&#8288;)</bdi> مع <span class="en-term">Aseptic Skin Preparation</span>، بشرط <strong>عدم تأخير المضاد الحيوي لأكثر من 45 دقيقة</strong>.</td>
+                    <td data-label="الخطوة في حزمة Sepsis Six"><strong>2. سحب مزارع الدم</strong><br><span class="en-term">Blood Cultures &amp; Septic Screen</span></td>
+                    <td data-label="الهدف الفسيولوجي والمعيار الرقمي (Target &amp; Benchmark)">تحديد الميكروب المسبب <bdi dir="ltr" class="paren-unit">(<span class="en-term">Pathogen Identification</span>)</bdi> قبل أول جرعة مضاد حيوي.</td>
+                    <td data-label="التطبيق العملي في الطوارئ المصرية (Egyptian ER Execution)">سحب مزرعتي دم <bdi dir="ltr">(&#8288;<span class="en-term">2 Sets of Aerobic/Anaerobic Blood Cultures</span>&#8288;)</bdi> مع <span class="en-term">Aseptic Skin Preparation</span>، بشرط <strong>عدم تأخير المضاد الحيوي لأكثر من 45 دقيقة</strong>.</td>
                   </tr>
                   <tr>
-                    <td><strong>3. مضاد حيوي وريدي واسع الطيف</strong><br><span class="en-term">Empiric Broad-Spectrum IV Antibiotics</span></td>
-                    <td>القضاء المبكر على الـ <span class="en-term">Bacteremia</span> خلال الساعة الأولى (تأخير كل ساعة يرفع الوفيات 7.6%).</td>
-                    <td>• <span class="en-term">Severe CAP:</span> <span class="trade-pill">Augmentin 1.2g IV</span> + <span class="trade-pill">Zithromax 500mg</span> (<span class="generic-pill">Amoxicillin-Clavulanate + Azithromycin</span>) (أو <span class="trade-pill">Ceftriaxone 2g IV</span> + <span class="trade-pill">Tavanic 500mg</span> (<span class="generic-pill">Ceftriaxone + Levofloxacin</span>)).<br>• <span class="en-term">Urosepsis:</span> <span class="trade-pill">Ceftriaxone / Rocephin 2g IV</span> (<span class="generic-pill">Ceftriaxone</span>).</td>
+                    <td data-label="الخطوة في حزمة Sepsis Six"><strong>3. مضاد حيوي وريدي واسع الطيف</strong><br><span class="en-term">Empiric Broad-Spectrum IV Antibiotics</span></td>
+                    <td data-label="الهدف الفسيولوجي والمعيار الرقمي (Target &amp; Benchmark)">القضاء المبكر على الـ <span class="en-term">Bacteremia</span> خلال الساعة الأولى (تأخير كل ساعة يرفع الوفيات 7.6%).</td>
+                    <td data-label="التطبيق العملي في الطوارئ المصرية (Egyptian ER Execution)">• <span class="en-term">Severe CAP:</span> <span class="trade-pill">Augmentin 1.2g IV</span> + <span class="trade-pill">Zithromax 500mg</span> (<span class="generic-pill">Amoxicillin-Clavulanate + Azithromycin</span>) (أو <span class="trade-pill">Ceftriaxone 2g IV</span> + <span class="trade-pill">Tavanic 500mg</span> (<span class="generic-pill">Ceftriaxone + Levofloxacin</span>)).<br>• <span class="en-term">Urosepsis:</span> <span class="trade-pill">Ceftriaxone / Rocephin 2g IV</span> (<span class="generic-pill">Ceftriaxone</span>).</td>
                   </tr>
                   <tr>
-                    <td><strong>4. الإنعاش الوريدي بالمحاليل</strong><br><span class="en-term">IV Crystalloid Fluid Resuscitation</span></td>
-                    <td>تعويض الـ <span class="en-term">Intravascular Depletion</span> الناتج عن <span class="en-term">Vasodilation &amp; Capillary Leak</span> عند وجود <span class="en-term">SBP &lt; 90</span> أو <span class="en-term">Lactate ≥ 4 mmol/L</span>.</td>
-                    <td>تركيب <span class="en-term">2 Large-Bore Cannulas (14G/16G)</span> وإعطاء <span class="en-term">30 mL/kg IV Crystalloids (Ringer's Lactate / 0.9% NS)</span> خلال أول 3 ساعات مع مراقبة <span class="en-term">JVP &amp; Basal Crepitations</span> في مرضى <span class="en-term">HF / CKD</span>.</td>
+                    <td data-label="الخطوة في حزمة Sepsis Six"><strong>4. الإنعاش الوريدي بالمحاليل</strong><br><span class="en-term">IV Crystalloid Fluid Resuscitation</span></td>
+                    <td data-label="الهدف الفسيولوجي والمعيار الرقمي (Target &amp; Benchmark)">تعويض الـ <span class="en-term">Intravascular Depletion</span> الناتج عن <span class="en-term">Vasodilation &amp; Capillary Leak</span> عند وجود <span class="en-term">SBP &lt; 90</span> أو <span class="en-term">Lactate ≥ 4 mmol/L</span>.</td>
+                    <td data-label="التطبيق العملي في الطوارئ المصرية (Egyptian ER Execution)">تركيب <span class="en-term">2 Large-Bore Cannulas (14G/16G)</span> وإعطاء <span class="en-term">30 mL/kg IV Crystalloids (Ringer's Lactate / 0.9% NS)</span> خلال أول 3 ساعات مع مراقبة <span class="en-term">JVP &amp; Basal Crepitations</span> في مرضى <span class="en-term">HF / CKD</span>.</td>
                   </tr>
                   <tr>
-                    <td><strong>5. قياس اللاكتات وغازات الدم</strong><br><span class="en-term">Serum Lactate &amp; VBG/ABG</span></td>
-                    <td>مؤشر حيوي لنقص التروية النسيجية <bdi dir="ltr">(&#8288;<span class="en-term">Tissue Hypoperfusion &amp; Anaerobic Metabolism</span>&#8288;)</bdi>.</td>
-                    <td><span class="en-term">Lactate &gt; 2 mmol/L</span> = بداية <span class="en-term">Sepsis</span> | <span class="en-term">Lactate ≥ 4 mmol/L</span> = <span class="en-term">Septic Shock</span> عالية الوفيات.</td>
+                    <td data-label="الخطوة في حزمة Sepsis Six"><strong>5. قياس اللاكتات وغازات الدم</strong><br><span class="en-term">Serum Lactate &amp; VBG/ABG</span></td>
+                    <td data-label="الهدف الفسيولوجي والمعيار الرقمي (Target &amp; Benchmark)">مؤشر حيوي لنقص التروية النسيجية <bdi dir="ltr">(&#8288;<span class="en-term">Tissue Hypoperfusion &amp; Anaerobic Metabolism</span>&#8288;)</bdi>.</td>
+                    <td data-label="التطبيق العملي في الطوارئ المصرية (Egyptian ER Execution)"><span class="en-term">Lactate &gt; 2 mmol/L</span> = بداية <span class="en-term">Sepsis</span> | <span class="en-term">Lactate ≥ 4 mmol/L</span> = <span class="en-term">Septic Shock</span> عالية الوفيات.</td>
                   </tr>
                   <tr>
-                    <td><strong>6. حساب الخرج البولي بدقة</strong><br><span class="en-term">Accurate Hourly Urine Output</span></td>
-                    <td>تقييم تروية الكلى <bdi dir="ltr" class="paren-unit">(<span class="en-term">Renal Perfusion</span>)</bdi> واستجابة الدورة الدموية للإنعاش.</td>
-                    <td>تركيب قسطرة بولية <bdi dir="ltr">(&#8288;<span class="en-term">Foley Catheterization for Strict Hourly I/O</span>&#8288;)</bdi>؛ الهدف <span class="en-term">UOP ≥ 0.5 mL/kg/hr</span>.</td>
+                    <td data-label="الخطوة في حزمة Sepsis Six"><strong>6. حساب الخرج البولي بدقة</strong><br><span class="en-term">Accurate Hourly Urine Output</span></td>
+                    <td data-label="الهدف الفسيولوجي والمعيار الرقمي (Target &amp; Benchmark)">تقييم تروية الكلى <bdi dir="ltr" class="paren-unit">(<span class="en-term">Renal Perfusion</span>)</bdi> واستجابة الدورة الدموية للإنعاش.</td>
+                    <td data-label="التطبيق العملي في الطوارئ المصرية (Egyptian ER Execution)">تركيب قسطرة بولية <bdi dir="ltr">(&#8288;<span class="en-term">Foley Catheterization for Strict Hourly I/O</span>&#8288;)</bdi>؛ الهدف <span class="en-term">UOP ≥ 0.5 mL/kg/hr</span>.</td>
                   </tr>
                 </tbody>
               </table>
@@ -2062,22 +2079,22 @@
                 </thead>
                 <tbody>
                   <tr>
-                    <td><strong>احتقان الأنف والرشح</strong><br><span class="en-term">Nasal Congestion &amp; Rhinorrhea</span></td>
-                    <td><strong><span class="en-term">Topical Alpha-Agonists:</span></strong><br><span class="trade-pill">Oxymetazoline / Afrin ND</span> (الأفضل) أو <span class="trade-pill">Otrivin 0.1% ND</span> (<span class="generic-pill">Xylometazoline</span>) — نقطتان × 3 مرات يومياً.</td>
-                    <td><strong><span class="en-term">2nd/3rd Gen H1-Antihistamines:</span></strong><br><span class="trade-pill">Zyrtec 10mg</span> (<span class="generic-pill">Cetirizine</span>) أو <span class="trade-pill">Telfast 180mg</span> (<span class="generic-pill">Fexofenadine</span>) مساءً (لا تعبر <span class="en-term">BBB</span> ولا تسبب نعاساً نهاراً).</td>
-                    <td>أقصى مدة لقطرات الاحتقان الموضعية <strong>3–5 أيام فقط</strong> لمنع الاحتقان الارتدادي التدميري <bdi dir="ltr">(&#8288;<span class="en-term">Rhinitis Medicamentosa / Rebound Congestion</span>&#8288;)</bdi>.</td>
+                    <td data-label="العَرَض السريري (Target Symptom)"><strong>احتقان الأنف والرشح</strong><br><span class="en-term">Nasal Congestion &amp; Rhinorrhea</span></td>
+                    <td data-label="الخط الموضعي (Local / Topical Line)"><strong><span class="en-term">Topical Alpha-Agonists:</span></strong><br><span class="trade-pill">Oxymetazoline / Afrin ND</span> (الأفضل) أو <span class="trade-pill">Otrivin 0.1% ND</span> (<span class="generic-pill">Xylometazoline</span>) — نقطتان × 3 مرات يومياً.</td>
+                    <td data-label="الخط الجهازي (Systemic Line)"><strong><span class="en-term">2nd/3rd Gen H1-Antihistamines:</span></strong><br><span class="trade-pill">Zyrtec 10mg</span> (<span class="generic-pill">Cetirizine</span>) أو <span class="trade-pill">Telfast 180mg</span> (<span class="generic-pill">Fexofenadine</span>) مساءً (لا تعبر <span class="en-term">BBB</span> ولا تسبب نعاساً نهاراً).</td>
+                    <td data-label="التحذير الإكلينيكي الصارم (Critical Caveat)">أقصى مدة لقطرات الاحتقان الموضعية <strong>3–5 أيام فقط</strong> لمنع الاحتقان الارتدادي التدميري <bdi dir="ltr">(&#8288;<span class="en-term">Rhinitis Medicamentosa / Rebound Congestion</span>&#8288;)</bdi>.</td>
                   </tr>
                   <tr>
-                    <td><strong>احتقان وألم الحلق</strong><br><span class="en-term">Sore Throat / Pharyngitis</span></td>
-                    <td><strong><span class="en-term">Lozenges (مطهر / ملطّف / عشبي):</span></strong><br><span class="trade-pill">Larypro</span> (<span class="generic-pill">Lysozyme 10 mg + Dequalinium 0.25 mg</span> — مطهر) أو <span class="trade-pill">Pectol</span> (<span class="generic-pill">Menthol + عسل</span> — ملطّف بدون مطهر) أو <span class="trade-pill">Bronchicum Lozenges</span> (<span class="generic-pill">Thyme extract 100 mg</span> — عشبي طارد للبلغم) (استحلاب 4 مرات يومياً — بدائل اقتصادية لـ <span class="en-term">Strepsils</span>) + سوائل دافئة.<br><span style="font-size:0.72rem;color:var(--text-muted);">المصادر: EDA · October Pharma (Larypro) · Olis Trading (Pectol) · Sanofi Egypt (Bronchicum)</span></td>
-                    <td><strong><span class="en-term">Systemic Analgesics:</span></strong><br><span class="trade-pill">Doliprane 1g</span> أو <span class="trade-pill">Panadol / Paramol 500mg</span> (<span class="generic-pill">Paracetamol</span>) كل 8 ساعات.</td>
-                    <td>المشروبات الدافئة تسبب <span class="en-term">Local Vasodilation</span> وتغير بيئة الميكروب فتقلل الاحتقان والألم.</td>
+                    <td data-label="العَرَض السريري (Target Symptom)"><strong>احتقان وألم الحلق</strong><br><span class="en-term">Sore Throat / Pharyngitis</span></td>
+                    <td data-label="الخط الموضعي (Local / Topical Line)"><strong><span class="en-term">Lozenges (مطهر / ملطّف / عشبي):</span></strong><br><span class="trade-pill">Larypro</span> (<span class="generic-pill">Lysozyme 10 mg + Dequalinium 0.25 mg</span> — مطهر) أو <span class="trade-pill">Pectol</span> (<span class="generic-pill">Menthol + عسل</span> — ملطّف بدون مطهر) أو <span class="trade-pill">Bronchicum Lozenges</span> (<span class="generic-pill">Thyme extract 100 mg</span> — عشبي طارد للبلغم) (استحلاب 4 مرات يومياً — بدائل اقتصادية لـ <span class="en-term">Strepsils</span>) + سوائل دافئة.<br><span style="font-size:0.72rem;color:var(--text-muted);">المصادر: EDA · October Pharma (Larypro) · Olis Trading (Pectol) · Sanofi Egypt (Bronchicum)</span></td>
+                    <td data-label="الخط الجهازي (Systemic Line)"><strong><span class="en-term">Systemic Analgesics:</span></strong><br><span class="trade-pill">Doliprane 1g</span> أو <span class="trade-pill">Panadol / Paramol 500mg</span> (<span class="generic-pill">Paracetamol</span>) كل 8 ساعات.</td>
+                    <td data-label="التحذير الإكلينيكي الصارم (Critical Caveat)">المشروبات الدافئة تسبب <span class="en-term">Local Vasodilation</span> وتغير بيئة الميكروب فتقلل الاحتقان والألم.</td>
                   </tr>
                   <tr>
-                    <td><strong>الحمى والصداع وتكسير الجسم</strong><br><span class="en-term">Pyrexia, Headache &amp; Myalgia</span></td>
-                    <td>كمادات ماء فاتر <bdi dir="ltr" class="paren-unit">(<span class="en-term">Tepid Water Sponging</span>)</bdi> مع <span class="en-term">Oral Hydration &amp; Bed Rest</span>.</td>
-                    <td><strong>الخط الأول الآمن:</strong> <span class="generic-pill">Paracetamol 500–1000 mg كل ٨ ساعات عند اللزوم (q8h PRN)</span> (أقصى جرعة 3–4 جم/يوم).<br><strong>الخط الثاني (للألم الشديد بدون موانع):</strong> <span class="trade-pill">Brufen 400mg</span> (<span class="generic-pill">Ibuprofen</span>).</td>
-                    <td>الباراسيتامول هو الخيار الآمن الوحيد لمرضى <span class="en-term">Asthma, PUD/GERD, &amp; CKD</span>.</td>
+                    <td data-label="العَرَض السريري (Target Symptom)"><strong>الحمى والصداع وتكسير الجسم</strong><br><span class="en-term">Pyrexia, Headache &amp; Myalgia</span></td>
+                    <td data-label="الخط الموضعي (Local / Topical Line)">كمادات ماء فاتر <bdi dir="ltr" class="paren-unit">(<span class="en-term">Tepid Water Sponging</span>)</bdi> مع <span class="en-term">Oral Hydration &amp; Bed Rest</span>.</td>
+                    <td data-label="الخط الجهازي (Systemic Line)"><strong>الخط الأول الآمن:</strong> <span class="generic-pill">Paracetamol 500–1000 mg كل ٨ ساعات عند اللزوم (q8h PRN)</span> (أقصى جرعة 3–4 جم/يوم).<br><strong>الخط الثاني (للألم الشديد بدون موانع):</strong> <span class="trade-pill">Brufen 400mg</span> (<span class="generic-pill">Ibuprofen</span>).</td>
+                    <td data-label="التحذير الإكلينيكي الصارم (Critical Caveat)">الباراسيتامول هو الخيار الآمن الوحيد لمرضى <span class="en-term">Asthma, PUD/GERD, &amp; CKD</span>.</td>
                   </tr>
                 </tbody>
               </table>
@@ -2174,24 +2191,24 @@
                 </thead>
                 <tbody>
                   <tr>
-                    <td><strong>مضادات الاحتقان الجهازية</strong><br><span class="generic-pill">Pseudoephedrine / Phenylephrine</span></td>
-                    <td><strong style="color:var(--danger);">محظورة قطعياً (Strictly Contraindicated)</strong></td>
-                    <td>تسبب انقباضاً وعائياً مشيمياً <bdi dir="ltr">(&#8288;<span class="en-term">Uteroplacental Vasoconstriction</span>&#8288;)</bdi> ⟵ نقص أكسجة الجنين <bdi dir="ltr" class="paren-unit">(<span class="en-term">Fetal Hypoxia</span>)</bdi>، تشوهات جدار البطن <bdi dir="ltr" class="paren-unit">(<span class="en-term">Gastroschisis</span>)</bdi>، وارتفاع ضغط الأم <bdi dir="ltr" class="paren-unit">(<span class="en-term">Preeclampsia</span>)</bdi>.</td>
+                    <td data-label="الفئة الدوائية (Drug Class)"><strong>مضادات الاحتقان الجهازية</strong><br><span class="generic-pill">Pseudoephedrine / Phenylephrine</span></td>
+                    <td data-label="الحكم الإكلينيكي في الحمل والرضاعة (Status)"><strong style="color:var(--danger);">محظورة قطعياً (Strictly Contraindicated)</strong></td>
+                    <td data-label="الميكانيكية الباثولوجية للخطر أو الأمان (Fetal / Neonatal Mechanism)">تسبب انقباضاً وعائياً مشيمياً <bdi dir="ltr">(&#8288;<span class="en-term">Uteroplacental Vasoconstriction</span>&#8288;)</bdi> ⟵ نقص أكسجة الجنين <bdi dir="ltr" class="paren-unit">(<span class="en-term">Fetal Hypoxia</span>)</bdi>، تشوهات جدار البطن <bdi dir="ltr" class="paren-unit">(<span class="en-term">Gastroschisis</span>)</bdi>، وارتفاع ضغط الأم <bdi dir="ltr" class="paren-unit">(<span class="en-term">Preeclampsia</span>)</bdi>.</td>
                   </tr>
                   <tr>
-                    <td><strong>مضادات الالتهاب غير الستيرويدية</strong><br><span class="trade-pill">Brufen / Voltaren</span> (<span class="generic-pill">Ibuprofen / Diclofenac</span>)</td>
-                    <td><strong style="color:var(--danger);">محظورة تماماً (خصوصاً الثلث الثالث 3rd Trimester)</strong></td>
-                    <td>تثبيط البروستاجلاندين يؤدي إلى <strong>إغلاق مبكر للقناة الشريانية للجنين <bdi dir="ltr">(&#8288;<span class="en-term">Premature Closure of Ductus Arteriosus</span>&#8288;)</bdi></strong> ⟵ <span class="en-term">Fetal Pulmonary Hypertension</span>، ونقص السائل الأمينوسي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Oligohydramnios</span>)</bdi>.</td>
+                    <td data-label="الفئة الدوائية (Drug Class)"><strong>مضادات الالتهاب غير الستيرويدية</strong><br><span class="trade-pill">Brufen / Voltaren</span> (<span class="generic-pill">Ibuprofen / Diclofenac</span>)</td>
+                    <td data-label="الحكم الإكلينيكي في الحمل والرضاعة (Status)"><strong style="color:var(--danger);">محظورة تماماً (خصوصاً الثلث الثالث 3rd Trimester)</strong></td>
+                    <td data-label="الميكانيكية الباثولوجية للخطر أو الأمان (Fetal / Neonatal Mechanism)">تثبيط البروستاجلاندين يؤدي إلى <strong>إغلاق مبكر للقناة الشريانية للجنين <bdi dir="ltr">(&#8288;<span class="en-term">Premature Closure of Ductus Arteriosus</span>&#8288;)</bdi></strong> ⟵ <span class="en-term">Fetal Pulmonary Hypertension</span>، ونقص السائل الأمينوسي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Oligohydramnios</span>)</bdi>.</td>
                   </tr>
                   <tr>
-                    <td><strong>مضادات الهيستامين الجيل الأول</strong><br><span class="generic-pill">Chlorpheniramine / Diphenhydramine</span></td>
-                    <td><strong style="color:var(--warning);">تُتجنب في الرضاعة الطبيعية (Avoid in Lactation)</strong></td>
-                    <td>تفرز في لبن الأم فتسبب خمولاً شديداً وتثبيط تنفس للرضيع <bdi dir="ltr" class="paren-unit">(<span class="en-term">Infant Sedation &amp; Apnea</span>)</bdi>، كما تجفف وتقلل إدرار اللبن <bdi dir="ltr">(&#8288;<span class="en-term">Anticholinergic Suppression of Lactation</span>&#8288;)</bdi>.</td>
+                    <td data-label="الفئة الدوائية (Drug Class)"><strong>مضادات الهيستامين الجيل الأول</strong><br><span class="generic-pill">Chlorpheniramine / Diphenhydramine</span></td>
+                    <td data-label="الحكم الإكلينيكي في الحمل والرضاعة (Status)"><strong style="color:var(--warning);">تُتجنب في الرضاعة الطبيعية (Avoid in Lactation)</strong></td>
+                    <td data-label="الميكانيكية الباثولوجية للخطر أو الأمان (Fetal / Neonatal Mechanism)">تفرز في لبن الأم فتسبب خمولاً شديداً وتثبيط تنفس للرضيع <bdi dir="ltr" class="paren-unit">(<span class="en-term">Infant Sedation &amp; Apnea</span>)</bdi>، كما تجفف وتقلل إدرار اللبن <bdi dir="ltr">(&#8288;<span class="en-term">Anticholinergic Suppression of Lactation</span>&#8288;)</bdi>.</td>
                   </tr>
                   <tr>
-                    <td><strong>الخيارات الآمنة المعتمدة للحامل</strong><br><span class="en-term">Safe Maternal-Fetal Regimen</span></td>
-                    <td><strong style="color:var(--success);">آمنة ومعتمدة كخط أول (Proven Safe First-Line)</strong></td>
-                    <td>• خافض حرارة ومسكن: <span class="trade-pill">Paramol / Panadol</span> (<span class="generic-pill">Paracetamol ≤ 3g/day</span>) أو <span class="trade-pill">Perfalgan IV</span> بالطوارئ.<br>
+                    <td data-label="الفئة الدوائية (Drug Class)"><strong>الخيارات الآمنة المعتمدة للحامل</strong><br><span class="en-term">Safe Maternal-Fetal Regimen</span></td>
+                    <td data-label="الحكم الإكلينيكي في الحمل والرضاعة (Status)"><strong style="color:var(--success);">آمنة ومعتمدة كخط أول (Proven Safe First-Line)</strong></td>
+                    <td data-label="الميكانيكية الباثولوجية للخطر أو الأمان (Fetal / Neonatal Mechanism)">• خافض حرارة ومسكن: <span class="trade-pill">Paramol / Panadol</span> (<span class="generic-pill">Paracetamol ≤ 3g/day</span>) أو <span class="trade-pill">Perfalgan IV</span> بالطوارئ.<br>
                     • احتقان الأنف: <span class="trade-pill">Physiomer</span> (<span class="generic-pill">Purified Isotonic Sea Water</span>).<br>
                     • مضاد هيستامين: <span class="trade-pill">Zyrtec 10mg</span> (<span class="generic-pill">Cetirizine</span>).<br>
                     • مضاد حيوي (عند ثبوت عدوى بكتيرية فقط): <span class="trade-pill">Augmentin / Hibiotic</span> (<span class="generic-pill">Penicillins &amp; Cephalosporins</span>).</td>
@@ -2307,29 +2324,29 @@
                 </thead>
                 <tbody>
                   <tr>
-                    <td><strong>1. التوقيت ومصدر التاريخ</strong><br><span class="en-term">Time-Stamping &amp; History Source</span></td>
-                    <td>تسجيل التاريخ والساعة والدقيقة لكل فحص أو دواء، وتحديد مصدر التاريخ المرضي (المريض نفسه / الأب / الإسعاف).</td>
-                    <td>ينفي تهمة التأخر في الاستجابة والتدخل <bdi dir="ltr" class="paren-unit">(<span class="en-term">Delayed Resuscitation Claim</span>)</bdi>.</td>
+                    <td data-label="الركن القانوني (Medico-Legal Pillar)"><strong>1. التوقيت ومصدر التاريخ</strong><br><span class="en-term">Time-Stamping &amp; History Source</span></td>
+                    <td data-label="القاعدة التنفيذية في التذكرة (Mandatory Documentation Rule)">تسجيل التاريخ والساعة والدقيقة لكل فحص أو دواء، وتحديد مصدر التاريخ المرضي (المريض نفسه / الأب / الإسعاف).</td>
+                    <td data-label="الفخ القضائي الذي يحميك منه (Legal Trap Avoided)">ينفي تهمة التأخر في الاستجابة والتدخل <bdi dir="ltr" class="paren-unit">(<span class="en-term">Delayed Resuscitation Claim</span>)</bdi>.</td>
                   </tr>
                   <tr>
-                    <td><strong>2. الفحص السلبي ذو الدلالة</strong><br><span class="en-term">Relevant Negative Findings</span></td>
-                    <td>تدوين غياب علامات الخطر صراحة: <span class="en-term">No Stridor, No Neck Stiffness, Equal Reactive Pupils, Bilateral Equal Air Entry, Intact GCS 15/15</span>.</td>
-                    <td>يثبت أنك فحصت المريض لاستبعاد <span class="en-term">Meningitis / Epiglottitis / Pneumonia</span> ولم تكتفِ بالنظر.</td>
+                    <td data-label="الركن القانوني (Medico-Legal Pillar)"><strong>2. الفحص السلبي ذو الدلالة</strong><br><span class="en-term">Relevant Negative Findings</span></td>
+                    <td data-label="القاعدة التنفيذية في التذكرة (Mandatory Documentation Rule)">تدوين غياب علامات الخطر صراحة: <span class="en-term">No Stridor, No Neck Stiffness, Equal Reactive Pupils, Bilateral Equal Air Entry, Intact GCS 15/15</span>.</td>
+                    <td data-label="الفخ القضائي الذي يحميك منه (Legal Trap Avoided)">يثبت أنك فحصت المريض لاستبعاد <span class="en-term">Meningitis / Epiglottitis / Pneumonia</span> ولم تكتفِ بالنظر.</td>
                   </tr>
                   <tr>
-                    <td><strong>3. توثيق استشارة الأخصائي والتسليم</strong><br><span class="en-term">Senior Liaison &amp; Shift Handover</span></td>
-                    <td>تدوين اسم ودرجة وتخصص الأخصائي المستشار ووقت المكالمة وتعليماته نصاً، وتوثيق <span class="en-term">Outstanding Investigations</span> عند تسليم النوبتجية.</td>
-                    <td>يحميك من فخ الأوامر الشفهية الهاتفية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Verbal Orders Trap</span>)</bdi> التي قد ينكرها الأخصائي عند حدوث مضاعفات.</td>
+                    <td data-label="الركن القانوني (Medico-Legal Pillar)"><strong>3. توثيق استشارة الأخصائي والتسليم</strong><br><span class="en-term">Senior Liaison &amp; Shift Handover</span></td>
+                    <td data-label="القاعدة التنفيذية في التذكرة (Mandatory Documentation Rule)">تدوين اسم ودرجة وتخصص الأخصائي المستشار ووقت المكالمة وتعليماته نصاً، وتوثيق <span class="en-term">Outstanding Investigations</span> عند تسليم النوبتجية.</td>
+                    <td data-label="الفخ القضائي الذي يحميك منه (Legal Trap Avoided)">يحميك من فخ الأوامر الشفهية الهاتفية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Verbal Orders Trap</span>)</bdi> التي قد ينكرها الأخصائي عند حدوث مضاعفات.</td>
                   </tr>
                   <tr>
-                    <td><strong>4. حظر الكشط أو المزيل</strong><br><span class="en-term">No Altering or Correction Fluid</span></td>
-                    <td>يُمنع استخدام الكوريكتور أو طمس الكلمات؛ عند الخطأ اشطب بخط أفقي واحد بسيط يترك الكلمة مقروءة واكتب التصحيح فوقها مع توقيعك والوقت.</td>
-                    <td>يمنع اتهامك بالتزوير في محرر رسمي أو التلاعب بالسجل الطبي بعد تدهور المريض.</td>
+                    <td data-label="الركن القانوني (Medico-Legal Pillar)"><strong>4. حظر الكشط أو المزيل</strong><br><span class="en-term">No Altering or Correction Fluid</span></td>
+                    <td data-label="القاعدة التنفيذية في التذكرة (Mandatory Documentation Rule)">يُمنع استخدام الكوريكتور أو طمس الكلمات؛ عند الخطأ اشطب بخط أفقي واحد بسيط يترك الكلمة مقروءة واكتب التصحيح فوقها مع توقيعك والوقت.</td>
+                    <td data-label="الفخ القضائي الذي يحميك منه (Legal Trap Avoided)">يمنع اتهامك بالتزوير في محرر رسمي أو التلاعب بالسجل الطبي بعد تدهور المريض.</td>
                   </tr>
                   <tr>
-                    <td><strong>5. الخروج ضد النصح الطبي</strong><br><span class="en-term">Legal DAMA / Absconded Protocol</span></td>
-                    <td>التأكد من الأهلية العقلية <bdi dir="ltr">(&#8288;<span class="en-term">Mental Capacity: No hypoxia/delirium</span>&#8288;)</bdi>، شرح مخاطر الوفاة والفشل التنفسي صراحة، وتوقيع المريض وشاهدين (أو إثبات الهروب <span class="en-term">Absconded</span> بتوقيع الطبيب والتمريض).</td>
-                    <td>كلمة «خروج حسب الرغبة» وحدها لا تعفي الطبيب ما لم يثبت كتابةً أنه بصّر المريض بالمخاطر المحدقة بحياته.</td>
+                    <td data-label="الركن القانوني (Medico-Legal Pillar)"><strong>5. الخروج ضد النصح الطبي</strong><br><span class="en-term">Legal DAMA / Absconded Protocol</span></td>
+                    <td data-label="القاعدة التنفيذية في التذكرة (Mandatory Documentation Rule)">التأكد من الأهلية العقلية <bdi dir="ltr">(&#8288;<span class="en-term">Mental Capacity: No hypoxia/delirium</span>&#8288;)</bdi>، شرح مخاطر الوفاة والفشل التنفسي صراحة، وتوقيع المريض وشاهدين (أو إثبات الهروب <span class="en-term">Absconded</span> بتوقيع الطبيب والتمريض).</td>
+                    <td data-label="الفخ القضائي الذي يحميك منه (Legal Trap Avoided)">كلمة «خروج حسب الرغبة» وحدها لا تعفي الطبيب ما لم يثبت كتابةً أنه بصّر المريض بالمخاطر المحدقة بحياته.</td>
                   </tr>
                 </tbody>
               </table>
@@ -4847,6 +4864,21 @@ details.pack-disc .pack-cap a{color:#1d4ed8;text-decoration:underline;text-under
     bdi[dir="ltr"]{unicode-bidi:isolate}
 
     .paren-unit{display:inline-block;max-width:100%;unicode-bidi:isolate}
+
+    .paren-unit .en-term{padding-inline:0;padding-left:0;padding-right:0;margin:0}
+
+    /* fix (measured <480): tables scrolled inside their card; stack each row with its column label instead */
+    @media (max-width: 480px) {
+      .table-responsive{overflow-x:visible}
+      table.clinical-table{display:block;width:100%}
+      table.clinical-table thead{display:none}
+      table.clinical-table tbody,table.clinical-table tr{display:block;width:100%}
+      table.clinical-table tr{border:1px solid var(--border);border-radius:10px;margin-bottom:0.6rem;padding:0.35rem 0.5rem;background:var(--bg-surface)}
+      table.clinical-table td{display:flex;flex-wrap:wrap;gap:0.35rem;border:0;border-bottom:1px dashed var(--border);padding:0.35rem 0;width:100%}
+      table.clinical-table td:last-child{border-bottom:0}
+      table.clinical-table td::before{content:attr(data-label);font-weight:800;color:var(--text-muted);flex:0 0 auto;max-width:100%}
+      table.clinical-table td:not([data-label])::before{content:none}
+    }
 </style>
 
 <script id="pack-photo-js">

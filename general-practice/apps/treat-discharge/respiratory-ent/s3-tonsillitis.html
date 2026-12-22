@@ -1329,6 +1329,38 @@ details.pack-disc .pack-cap a{color:#1d4ed8;text-decoration:underline;text-under
     bdi[dir="ltr"]{unicode-bidi:isolate}
 
     .paren-unit{display:inline-block;max-width:100%;unicode-bidi:isolate}
+
+    .paren-unit .en-term{padding-inline:0;padding-left:0;padding-right:0;margin:0}
+
+    /* fix (measured <480): tables scrolled inside their card; stack each row with its column label instead */
+    @media (max-width: 480px) {
+      .table-responsive{overflow-x:visible}
+      table.clinical-table{display:block;width:100%}
+      table.clinical-table thead{display:none}
+      table.clinical-table tbody,table.clinical-table tr{display:block;width:100%}
+      table.clinical-table tr{border:1px solid var(--border);border-radius:10px;margin-bottom:0.6rem;padding:0.35rem 0.5rem;background:var(--bg-surface)}
+      table.clinical-table td{display:flex;flex-wrap:wrap;gap:0.35rem;border:0;border-bottom:1px dashed var(--border);padding:0.35rem 0;width:100%}
+      table.clinical-table td:last-child{border-bottom:0}
+      table.clinical-table td::before{content:attr(data-label);font-weight:800;color:var(--text-muted);flex:0 0 auto;max-width:100%}
+      table.clinical-table td:not([data-label])::before{content:none}
+    }
+</style>
+<style id="gp-term-pill">
+/* term pill: capsule shape on the English term inside Arabic prose (shape only, no DOM change) */
+.en-term{
+  display:inline;
+  background:var(--primary-soft);
+  color:var(--primary);
+  border:0;
+  border-radius:999px;
+  padding:0.1em 0.5em;
+  font-size:inherit;
+  font-weight:inherit;
+  white-space:normal;
+  -webkit-box-decoration-break:clone;
+  box-decoration-break:clone;
+}
+.paren-unit .en-term{padding:0.1em 0.5em}
 </style>
 </head>
 <body>
@@ -1525,19 +1557,19 @@ details.pack-disc .pack-cap a{color:#1d4ed8;text-decoration:underline;text-under
                 </thead>
                 <tbody>
                   <tr>
-                    <td><strong>Score ≤ 1 (0 أو 1)</strong><br><span class="en-term">FeverPAIN 0–1</span></td>
-                    <td>منخفضة جداً <bdi dir="ltr" class="paren-unit">(<span class="en-term">Risk &lt; 10%</span>)</bdi></td>
-                    <td><strong>لا مضاد حيوي ولا مسحة <bdi dir="ltr">(&#8288;<span class="en-term">No Antibiotics, No Throat Culture</span>&#8288;)</bdi>:</strong> علاج عرضي فقط <bdi dir="ltr">(&#8288;<span class="en-term">Regular Paracetamol / Ibuprofen + Oral Fluids + Lozenges</span>&#8288;)</bdi>.</td>
+                    <td data-label="مجموع النقاط (Centor / McIsaac Score)"><strong>Score ≤ 1 (0 أو 1)</strong><br><span class="en-term">FeverPAIN 0–1</span></td>
+                    <td data-label="احتمالية الإصابة بـ GAS">منخفضة جداً <bdi dir="ltr" class="paren-unit">(<span class="en-term">Risk &lt; 10%</span>)</bdi></td>
+                    <td data-label="القرار الإكلينيكي المعتمد (Evidence-Based Action — Oxford / IDSA / NICE)"><strong>لا مضاد حيوي ولا مسحة <bdi dir="ltr">(&#8288;<span class="en-term">No Antibiotics, No Throat Culture</span>&#8288;)</bdi>:</strong> علاج عرضي فقط <bdi dir="ltr">(&#8288;<span class="en-term">Regular Paracetamol / Ibuprofen + Oral Fluids + Lozenges</span>&#8288;)</bdi>.</td>
                   </tr>
                   <tr>
-                    <td><strong>Score 2 – 3</strong><br><span class="en-term">FeverPAIN 2–3</span></td>
-                    <td>متوسطة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Risk 15% – 35%</span>)</bdi></td>
-                    <td>إجراء <span class="en-term">Rapid Antigen Detection Test (RADT)</span> (أو <span class="en-term">Throat Culture</span> في الأطفال)؛ يُعطى المضاد الحيوي إذا كانت النتيجة إيجابية، أو كـ <span class="en-term">Back-up / Immediate Prescription</span> في غياب التحليل مع صديد واضح.</td>
+                    <td data-label="مجموع النقاط (Centor / McIsaac Score)"><strong>Score 2 – 3</strong><br><span class="en-term">FeverPAIN 2–3</span></td>
+                    <td data-label="احتمالية الإصابة بـ GAS">متوسطة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Risk 15% – 35%</span>)</bdi></td>
+                    <td data-label="القرار الإكلينيكي المعتمد (Evidence-Based Action — Oxford / IDSA / NICE)">إجراء <span class="en-term">Rapid Antigen Detection Test (RADT)</span> (أو <span class="en-term">Throat Culture</span> في الأطفال)؛ يُعطى المضاد الحيوي إذا كانت النتيجة إيجابية، أو كـ <span class="en-term">Back-up / Immediate Prescription</span> في غياب التحليل مع صديد واضح.</td>
                   </tr>
                   <tr>
-                    <td><strong>Score ≥ 4 (4 أو 5)</strong><br><span class="en-term">FeverPAIN 4–5</span></td>
-                    <td>مرتفعة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Risk &gt; 50%</span>)</bdi></td>
-                    <td>البدء في <span class="en-term">Empiric Antibiotic Coverage</span> (أو تأكيده بـ <span class="en-term">RADT</span>) لمدة 10 أيام للقضاء على <span class="en-term">GAS</span> ومنع <span class="en-term">Acute Rheumatic Fever &amp; Quinsy</span>.</td>
+                    <td data-label="مجموع النقاط (Centor / McIsaac Score)"><strong>Score ≥ 4 (4 أو 5)</strong><br><span class="en-term">FeverPAIN 4–5</span></td>
+                    <td data-label="احتمالية الإصابة بـ GAS">مرتفعة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Risk &gt; 50%</span>)</bdi></td>
+                    <td data-label="القرار الإكلينيكي المعتمد (Evidence-Based Action — Oxford / IDSA / NICE)">البدء في <span class="en-term">Empiric Antibiotic Coverage</span> (أو تأكيده بـ <span class="en-term">RADT</span>) لمدة 10 أيام للقضاء على <span class="en-term">GAS</span> ومنع <span class="en-term">Acute Rheumatic Fever &amp; Quinsy</span>.</td>
                   </tr>
                 </tbody>
               </table>
@@ -1601,22 +1633,22 @@ details.pack-disc .pack-cap a{color:#1d4ed8;text-decoration:underline;text-under
                 </thead>
                 <tbody>
                   <tr>
-                    <td><strong>التماثل التشريحي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Symmetry</span>)</bdi></strong></td>
-                    <td>ثنائي الجانب متماثل <bdi dir="ltr">(&#8288;<span class="en-term">Bilateral symmetric tonsillar hypertrophy with white/yellow follicular exudates</span>&#8288;)</bdi>.</td>
-                    <td><strong>أحادي الجانب غير متماثل <bdi dir="ltr">(&#8288;<span class="en-term">Unilateral asymmetric enlargement</span>&#8288;)</bdi></strong> مع بروز الحنك الرخو <bdi dir="ltr">(&#8288;<span class="en-term">Palatal bulge &amp; pocket filled with pus</span>&#8288;)</bdi>.</td>
-                    <td>• <span class="en-term">Ludwig's Angina:</span> تحجر ثنائي تحت الفك <bdi dir="ltr">(&#8288;<span class="en-term">Woody submandibular floor &amp; tongue elevation</span>&#8288;)</bdi>.<br>• <span class="en-term">Retropharyngeal:</span> تيبس رقبة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Torticollis</span>)</bdi> في طفل &lt;5 سنوات.</td>
+                    <td data-label="وجه المقارنة (Clinical Feature)"><strong>التماثل التشريحي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Symmetry</span>)</bdi></strong></td>
+                    <td data-label="التهاب اللوزتين البكتيري الحاد Acute Bilateral Tonsillitis">ثنائي الجانب متماثل <bdi dir="ltr">(&#8288;<span class="en-term">Bilateral symmetric tonsillar hypertrophy with white/yellow follicular exudates</span>&#8288;)</bdi>.</td>
+                    <td data-label="خراج حول اللوزة Peritonsillar Abscess (Quinsy)"><strong>أحادي الجانب غير متماثل <bdi dir="ltr">(&#8288;<span class="en-term">Unilateral asymmetric enlargement</span>&#8288;)</bdi></strong> مع بروز الحنك الرخو <bdi dir="ltr">(&#8288;<span class="en-term">Palatal bulge &amp; pocket filled with pus</span>&#8288;)</bdi>.</td>
+                    <td data-label="عدوى الرقبة العميقة الأخرى Lemierre&#x27;s / Ludwig&#x27;s / Retropharyngeal">• <span class="en-term">Ludwig's Angina:</span> تحجر ثنائي تحت الفك <bdi dir="ltr">(&#8288;<span class="en-term">Woody submandibular floor &amp; tongue elevation</span>&#8288;)</bdi>.<br>• <span class="en-term">Retropharyngeal:</span> تيبس رقبة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Torticollis</span>)</bdi> في طفل &lt;5 سنوات.</td>
                   </tr>
                   <tr>
-                    <td><strong>موضع اللهاة وحركة الفك <bdi dir="ltr" class="paren-unit">(<span class="en-term">Uvula &amp; Jaw</span>)</bdi></strong></td>
-                    <td>اللهاة في المنتصف <bdi dir="ltr" class="paren-unit">(<span class="en-term">Midline uvula</span>)</bdi>، ولا يوجد <span class="en-term">Trismus</span>.</td>
-                    <td><strong>انحراف اللهاة للجهة العكسية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Deviated uvula</span>)</bdi> + <span class="en-term">Severe Trismus</span></strong> + <span class="en-term">Hot potato voice</span>.</td>
-                    <td>• <span class="en-term">Lemierre's Syndrome (Fusobacterium necrophorum):</span> خثار إنتاني بالوريد الوداجي الداخلي <bdi dir="ltr">(&#8288;<span class="en-term">IJV Septic Thrombophlebitis + Rigors + Septic Pulmonary Emboli</span>&#8288;)</bdi>.</td>
+                    <td data-label="وجه المقارنة (Clinical Feature)"><strong>موضع اللهاة وحركة الفك <bdi dir="ltr" class="paren-unit">(<span class="en-term">Uvula &amp; Jaw</span>)</bdi></strong></td>
+                    <td data-label="التهاب اللوزتين البكتيري الحاد Acute Bilateral Tonsillitis">اللهاة في المنتصف <bdi dir="ltr" class="paren-unit">(<span class="en-term">Midline uvula</span>)</bdi>، ولا يوجد <span class="en-term">Trismus</span>.</td>
+                    <td data-label="خراج حول اللوزة Peritonsillar Abscess (Quinsy)"><strong>انحراف اللهاة للجهة العكسية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Deviated uvula</span>)</bdi> + <span class="en-term">Severe Trismus</span></strong> + <span class="en-term">Hot potato voice</span>.</td>
+                    <td data-label="عدوى الرقبة العميقة الأخرى Lemierre&#x27;s / Ludwig&#x27;s / Retropharyngeal">• <span class="en-term">Lemierre's Syndrome (Fusobacterium necrophorum):</span> خثار إنتاني بالوريد الوداجي الداخلي <bdi dir="ltr">(&#8288;<span class="en-term">IJV Septic Thrombophlebitis + Rigors + Septic Pulmonary Emboli</span>&#8288;)</bdi>.</td>
                   </tr>
                   <tr>
-                    <td><strong>القرار العلاجي الحاسم <bdi dir="ltr" class="paren-unit">(<span class="en-term">Definitive Management</span>)</bdi></strong></td>
-                    <td>مضاد حيوي فموي بالمنزل (أو وريدي إذا عجز عن البلع) + مسكنات وسوائل.</td>
-                    <td><strong>يُحظر إرساله للمنزل بمضاد حيوي فقط!</strong> يجب تحويله فوراً لـ <span class="en-term">ENT</span> لإجراء <strong>تفريغ جراحي <bdi dir="ltr">(&#8288;<span class="en-term">Needle Aspiration or Incision &amp; Drainage - I&amp;D</span>&#8288;)</bdi></strong> + محاليل ومضاد حيوي وريدي <bdi dir="ltr">(&#8288;<span class="en-term">Ampicillin-Sulbactam / Clindamycin IV</span>&#8288;)</bdi>.</td>
-                    <td>تأمين مجرى الهواء أولاً (لا ترسل مريض <span class="en-term">Stridor</span> لقسم الأشعة لعمل <span class="en-term">CT Neck</span> قبل تأمين الـ <span class="en-term">Airway</span>!) + مضادات وريدية واسعة الطيف وتدخل جراحي.</td>
+                    <td data-label="وجه المقارنة (Clinical Feature)"><strong>القرار العلاجي الحاسم <bdi dir="ltr" class="paren-unit">(<span class="en-term">Definitive Management</span>)</bdi></strong></td>
+                    <td data-label="التهاب اللوزتين البكتيري الحاد Acute Bilateral Tonsillitis">مضاد حيوي فموي بالمنزل (أو وريدي إذا عجز عن البلع) + مسكنات وسوائل.</td>
+                    <td data-label="خراج حول اللوزة Peritonsillar Abscess (Quinsy)"><strong>يُحظر إرساله للمنزل بمضاد حيوي فقط!</strong> يجب تحويله فوراً لـ <span class="en-term">ENT</span> لإجراء <strong>تفريغ جراحي <bdi dir="ltr">(&#8288;<span class="en-term">Needle Aspiration or Incision &amp; Drainage - I&amp;D</span>&#8288;)</bdi></strong> + محاليل ومضاد حيوي وريدي <bdi dir="ltr">(&#8288;<span class="en-term">Ampicillin-Sulbactam / Clindamycin IV</span>&#8288;)</bdi>.</td>
+                    <td data-label="عدوى الرقبة العميقة الأخرى Lemierre&#x27;s / Ludwig&#x27;s / Retropharyngeal">تأمين مجرى الهواء أولاً (لا ترسل مريض <span class="en-term">Stridor</span> لقسم الأشعة لعمل <span class="en-term">CT Neck</span> قبل تأمين الـ <span class="en-term">Airway</span>!) + مضادات وريدية واسعة الطيف وتدخل جراحي.</td>
                   </tr>
                 </tbody>
               </table>
@@ -1694,34 +1726,34 @@ details.pack-disc .pack-cap a{color:#1d4ed8;text-decoration:underline;text-under
                 </thead>
                 <tbody>
                   <tr>
-                    <td><strong>1. المضاد الحيوي — الخط الأول</strong><br><span class="en-term">First-Line Beta-Lactams</span></td>
-                    <td><strong>= Augmentin 625mg or 1g Tabs</strong><br><strong>= Hibiotic 625mg or 1g Tabs</strong><br><strong>= Curam / Megamox / E-Moxclav 1g</strong><br>(أو <span class="en-term">Amoxicillin 500mg = E-Mox / Biomox</span>)</td>
-                    <td>قرص واحد كل 12 ساعة بعد الأكل لمدة <strong>7 إلى 10 أيام</strong> (أو أموكسيسيلين 500 مجم كل 8 ساعات لمدة 10 أيام).</td>
-                    <td>إتمام الكورس (10 أيام) ضروري للقضاء التام على <span class="en-term">GAS</span> في البلعوم ومنع <span class="en-term">Rheumatic Fever</span>.</td>
+                    <td data-label="الفئة العلاجية (Therapeutic Class)"><strong>1. المضاد الحيوي — الخط الأول</strong><br><span class="en-term">First-Line Beta-Lactams</span></td>
+                    <td data-label="الأصناف التجارية في السوق المصري (Egyptian Brands)"><strong>= Augmentin 625mg or 1g Tabs</strong><br><strong>= Hibiotic 625mg or 1g Tabs</strong><br><strong>= Curam / Megamox / E-Moxclav 1g</strong><br>(أو <span class="en-term">Amoxicillin 500mg = E-Mox / Biomox</span>)</td>
+                    <td data-label="الجرعة المعتمدة للبالغين والمراهقين (&gt;12 سنة)">قرص واحد كل 12 ساعة بعد الأكل لمدة <strong>7 إلى 10 أيام</strong> (أو أموكسيسيلين 500 مجم كل 8 ساعات لمدة 10 أيام).</td>
+                    <td data-label="ملاحظات إكلينيكية ومحاذير (Clinical Caveats)">إتمام الكورس (10 أيام) ضروري للقضاء التام على <span class="en-term">GAS</span> في البلعوم ومنع <span class="en-term">Rheumatic Fever</span>.</td>
                   </tr>
                   <tr>
-                    <td><strong>2. بدائل حساسية البنسلين</strong><br><span class="en-term">Penicillin-Allergic Regimens</span></td>
-                    <td>• <span class="en-term">*Clarithromycin:</span> <strong>= Klacid 500mg</strong><br>• <span class="en-term">*Azithromycin:</span> <strong>= Zithromax / Azrolid 500mg</strong><br>• <span class="en-term">*Cefixime / *Cefdinir (Non-anaphylactic):</span> <strong>= Suprax 400mg</strong> (أو <span class="en-term">*Cefdinir 300mg</span>)<br>• <span class="en-term">*Clindamycin:</span> <strong>= Dalacin C 300mg</strong></td>
-                    <td>• كلاسيد: قرص كل 12 ساعة (5–10 أيام).<br>• زيثروماكس: قرص يومياً لمدة 5 أيام.<br>• سوبراكس: كبسولة 400 مجم يومياً (أو سيفدينير 300 مجم كل 12 ساعة).<br>• دالاسين: كبسولة كل 8 ساعات لمدة 5–7 أيام.</td>
-                    <td>الـ <span class="en-term">Clindamycin</span> ممتاز في حالات التهاب اللوز المتكرر المقاوم أو الخراج المبدئي لتغطيته اللاهوائية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Anaerobes</span>)</bdi>.</td>
+                    <td data-label="الفئة العلاجية (Therapeutic Class)"><strong>2. بدائل حساسية البنسلين</strong><br><span class="en-term">Penicillin-Allergic Regimens</span></td>
+                    <td data-label="الأصناف التجارية في السوق المصري (Egyptian Brands)">• <span class="en-term">*Clarithromycin:</span> <strong>= Klacid 500mg</strong><br>• <span class="en-term">*Azithromycin:</span> <strong>= Zithromax / Azrolid 500mg</strong><br>• <span class="en-term">*Cefixime / *Cefdinir (Non-anaphylactic):</span> <strong>= Suprax 400mg</strong> (أو <span class="en-term">*Cefdinir 300mg</span>)<br>• <span class="en-term">*Clindamycin:</span> <strong>= Dalacin C 300mg</strong></td>
+                    <td data-label="الجرعة المعتمدة للبالغين والمراهقين (&gt;12 سنة)">• كلاسيد: قرص كل 12 ساعة (5–10 أيام).<br>• زيثروماكس: قرص يومياً لمدة 5 أيام.<br>• سوبراكس: كبسولة 400 مجم يومياً (أو سيفدينير 300 مجم كل 12 ساعة).<br>• دالاسين: كبسولة كل 8 ساعات لمدة 5–7 أيام.</td>
+                    <td data-label="ملاحظات إكلينيكية ومحاذير (Clinical Caveats)">الـ <span class="en-term">Clindamycin</span> ممتاز في حالات التهاب اللوز المتكرر المقاوم أو الخراج المبدئي لتغطيته اللاهوائية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Anaerobes</span>)</bdi>.</td>
                   </tr>
                   <tr>
-                    <td><strong>3. خافض الحرارة والمسكن الآمن</strong><br><span class="en-term">First-Line Antipyretic/Analgesic</span></td>
-                    <td><strong>= Cetal 500mg / 1g Tabs</strong><br><strong>= Panadol / Paramol / Doliprane</strong><br><bdi dir="ltr" class="paren-unit">(<span class="en-term">*Paracetamol</span>)</bdi></td>
-                    <td>قرص إلى قرصين (500–1000 مجم) كل 6–8 ساعات عند اللزوم للألم أو الحرارة (بحد أقصى 4 جم/يوم).</td>
-                    <td>الخط الأول الآمن دائماً لمرضى قرحة المعدة <bdi dir="ltr" class="paren-unit">(<span class="en-term">PUD</span>)</bdi>، الربو <bdi dir="ltr" class="paren-unit">(<span class="en-term">Asthma</span>)</bdi>، الكلى، والحوامل.</td>
+                    <td data-label="الفئة العلاجية (Therapeutic Class)"><strong>3. خافض الحرارة والمسكن الآمن</strong><br><span class="en-term">First-Line Antipyretic/Analgesic</span></td>
+                    <td data-label="الأصناف التجارية في السوق المصري (Egyptian Brands)"><strong>= Cetal 500mg / 1g Tabs</strong><br><strong>= Panadol / Paramol / Doliprane</strong><br><bdi dir="ltr" class="paren-unit">(<span class="en-term">*Paracetamol</span>)</bdi></td>
+                    <td data-label="الجرعة المعتمدة للبالغين والمراهقين (&gt;12 سنة)">قرص إلى قرصين (500–1000 مجم) كل 6–8 ساعات عند اللزوم للألم أو الحرارة (بحد أقصى 4 جم/يوم).</td>
+                    <td data-label="ملاحظات إكلينيكية ومحاذير (Clinical Caveats)">الخط الأول الآمن دائماً لمرضى قرحة المعدة <bdi dir="ltr" class="paren-unit">(<span class="en-term">PUD</span>)</bdi>، الربو <bdi dir="ltr" class="paren-unit">(<span class="en-term">Asthma</span>)</bdi>، الكلى، والحوامل.</td>
                   </tr>
                   <tr>
-                    <td><strong>4. مضاد الالتهاب القوي (عند اللزوم)</strong><br><span class="en-term">Systemic NSAIDs (If no contraindication)</span></td>
-                    <td><strong>= Catafast 50mg Sachets / Cataflam</strong><br><strong>= Voltaren 50mg / Brufen 400–600mg</strong><br><bdi dir="ltr" class="paren-unit">(<span class="en-term">*Diclofenac / *Ibuprofen</span>)</bdi></td>
-                    <td>كيس فوار أو قرص بعد الأكل كل 8–12 ساعة لمدة 3–5 أيام لتقليل وذمة البلعوم وألم البلع <bdi dir="ltr" class="paren-unit">(<span class="en-term">Odynophagia</span>)</bdi>.</td>
-                    <td>⛔ يُحظر تماماً في مرضى <span class="en-term">Peptic Ulcer Disease (PUD)</span>، الربو الشعبي، الجفاف، أو الحمل.</td>
+                    <td data-label="الفئة العلاجية (Therapeutic Class)"><strong>4. مضاد الالتهاب القوي (عند اللزوم)</strong><br><span class="en-term">Systemic NSAIDs (If no contraindication)</span></td>
+                    <td data-label="الأصناف التجارية في السوق المصري (Egyptian Brands)"><strong>= Catafast 50mg Sachets / Cataflam</strong><br><strong>= Voltaren 50mg / Brufen 400–600mg</strong><br><bdi dir="ltr" class="paren-unit">(<span class="en-term">*Diclofenac / *Ibuprofen</span>)</bdi></td>
+                    <td data-label="الجرعة المعتمدة للبالغين والمراهقين (&gt;12 سنة)">كيس فوار أو قرص بعد الأكل كل 8–12 ساعة لمدة 3–5 أيام لتقليل وذمة البلعوم وألم البلع <bdi dir="ltr" class="paren-unit">(<span class="en-term">Odynophagia</span>)</bdi>.</td>
+                    <td data-label="ملاحظات إكلينيكية ومحاذير (Clinical Caveats)">⛔ يُحظر تماماً في مرضى <span class="en-term">Peptic Ulcer Disease (PUD)</span>، الربو الشعبي، الجفاف، أو الحمل.</td>
                   </tr>
                   <tr>
-                    <td><strong>5. العلاجات الموضعية والداعمة</strong><br><span class="en-term">Topical Lozenges, Sprays &amp; Gargles</span></td>
-                    <td>• استحلاب: <strong>= Larypro / Strepsils / Zora-C Lozenges</strong><br>• بخاخ/غرغرة: <strong>= Tantum Verde / BBSpray</strong> + غرغرة ماء دافئ وملح <bdi dir="ltr" class="paren-unit">(<span class="en-term">Warm Saline Gargle</span>)</bdi>.</td>
-                    <td>قرص استحلاب أو بختان للحلق كل 4–6 ساعات + غرغرة دافئة 4 مرات يومياً.</td>
-                    <td>الغرغرة الملحية الدافئة تسحب السوائل بالتناضح <bdi dir="ltr" class="paren-unit">(<span class="en-term">Osmotic Edema Reduction</span>)</bdi> وتهدئ الاحتقان.</td>
+                    <td data-label="الفئة العلاجية (Therapeutic Class)"><strong>5. العلاجات الموضعية والداعمة</strong><br><span class="en-term">Topical Lozenges, Sprays &amp; Gargles</span></td>
+                    <td data-label="الأصناف التجارية في السوق المصري (Egyptian Brands)">• استحلاب: <strong>= Larypro / Strepsils / Zora-C Lozenges</strong><br>• بخاخ/غرغرة: <strong>= Tantum Verde / BBSpray</strong> + غرغرة ماء دافئ وملح <bdi dir="ltr" class="paren-unit">(<span class="en-term">Warm Saline Gargle</span>)</bdi>.</td>
+                    <td data-label="الجرعة المعتمدة للبالغين والمراهقين (&gt;12 سنة)">قرص استحلاب أو بختان للحلق كل 4–6 ساعات + غرغرة دافئة 4 مرات يومياً.</td>
+                    <td data-label="ملاحظات إكلينيكية ومحاذير (Clinical Caveats)">الغرغرة الملحية الدافئة تسحب السوائل بالتناضح <bdi dir="ltr" class="paren-unit">(<span class="en-term">Osmotic Edema Reduction</span>)</bdi> وتهدئ الاحتقان.</td>
                   </tr>
                 </tbody>
               </table>
@@ -1789,34 +1821,34 @@ details.pack-disc .pack-cap a{color:#1d4ed8;text-decoration:underline;text-under
                 </thead>
                 <tbody>
                   <tr>
-                    <td><strong>طفل وزن 6 إلى 7 كجم</strong></td>
-                    <td><strong>= Augmentin 457 mg / 5 ml Susp</strong></td>
-                    <td><strong>1.5 مل (سم)</strong> بالفم كل 12 ساعة لمدة 7–10 أيام.</td>
+                    <td data-label="وزن الطفل الحقيقي على الميزان (Weight in kg)"><strong>طفل وزن 6 إلى 7 كجم</strong></td>
+                    <td data-label="الاسم التجاري والتركيز من الصيدلية المصرية"><strong>= Augmentin 457 mg / 5 ml Susp</strong></td>
+                    <td data-label="الجرعة العملية بالـ (mL) مكتوبة صراحةً في الروشتة (بسرنجة مدرجة)"><strong>1.5 مل (سم)</strong> بالفم كل 12 ساعة لمدة 7–10 أيام.</td>
                   </tr>
                   <tr>
-                    <td><strong>طفل وزن 10 كجم</strong></td>
-                    <td><strong>= Hibiotic 457 mg / 5 ml Susp</strong></td>
-                    <td><strong>2.5 مل (سم)</strong> بالفم كل 12 ساعة لمدة 7–10 أيام.</td>
+                    <td data-label="وزن الطفل الحقيقي على الميزان (Weight in kg)"><strong>طفل وزن 10 كجم</strong></td>
+                    <td data-label="الاسم التجاري والتركيز من الصيدلية المصرية"><strong>= Hibiotic 457 mg / 5 ml Susp</strong></td>
+                    <td data-label="الجرعة العملية بالـ (mL) مكتوبة صراحةً في الروشتة (بسرنجة مدرجة)"><strong>2.5 مل (سم)</strong> بالفم كل 12 ساعة لمدة 7–10 أيام.</td>
                   </tr>
                   <tr>
-                    <td><strong>طفل وزن 12 كجم</strong></td>
-                    <td><strong>= Curam 457 mg / 5 ml Susp</strong></td>
-                    <td><strong>3 مل (سم)</strong> بالفم كل 12 ساعة لمدة 7–10 أيام.</td>
+                    <td data-label="وزن الطفل الحقيقي على الميزان (Weight in kg)"><strong>طفل وزن 12 كجم</strong></td>
+                    <td data-label="الاسم التجاري والتركيز من الصيدلية المصرية"><strong>= Curam 457 mg / 5 ml Susp</strong></td>
+                    <td data-label="الجرعة العملية بالـ (mL) مكتوبة صراحةً في الروشتة (بسرنجة مدرجة)"><strong>3 مل (سم)</strong> بالفم كل 12 ساعة لمدة 7–10 أيام.</td>
                   </tr>
                   <tr>
-                    <td><strong>طفل وزن 16 كجم</strong></td>
-                    <td><strong>= Megamox 457 mg / 5 ml Susp</strong></td>
-                    <td><strong>4 مل (سم)</strong> بالفم كل 12 ساعة لمدة 7–10 أيام.</td>
+                    <td data-label="وزن الطفل الحقيقي على الميزان (Weight in kg)"><strong>طفل وزن 16 كجم</strong></td>
+                    <td data-label="الاسم التجاري والتركيز من الصيدلية المصرية"><strong>= Megamox 457 mg / 5 ml Susp</strong></td>
+                    <td data-label="الجرعة العملية بالـ (mL) مكتوبة صراحةً في الروشتة (بسرنجة مدرجة)"><strong>4 مل (سم)</strong> بالفم كل 12 ساعة لمدة 7–10 أيام.</td>
                   </tr>
                   <tr>
-                    <td><strong>طفل وزن 20 كجم</strong></td>
-                    <td><strong>= Curam 457 mg / 5 ml Susp</strong></td>
-                    <td><strong>5 مل (سم)</strong> بالفم كل 12 ساعة لمدة 7–10 أيام.</td>
+                    <td data-label="وزن الطفل الحقيقي على الميزان (Weight in kg)"><strong>طفل وزن 20 كجم</strong></td>
+                    <td data-label="الاسم التجاري والتركيز من الصيدلية المصرية"><strong>= Curam 457 mg / 5 ml Susp</strong></td>
+                    <td data-label="الجرعة العملية بالـ (mL) مكتوبة صراحةً في الروشتة (بسرنجة مدرجة)"><strong>5 مل (سم)</strong> بالفم كل 12 ساعة لمدة 7–10 أيام.</td>
                   </tr>
                   <tr>
-                    <td><strong>طفل وزن 24 كجم</strong></td>
-                    <td><strong>= E-Moxclav 457 mg / 5 ml Susp</strong></td>
-                    <td><strong>6 مل (سم)</strong> بالفم كل 12 ساعة لمدة 7–10 أيام.</td>
+                    <td data-label="وزن الطفل الحقيقي على الميزان (Weight in kg)"><strong>طفل وزن 24 كجم</strong></td>
+                    <td data-label="الاسم التجاري والتركيز من الصيدلية المصرية"><strong>= E-Moxclav 457 mg / 5 ml Susp</strong></td>
+                    <td data-label="الجرعة العملية بالـ (mL) مكتوبة صراحةً في الروشتة (بسرنجة مدرجة)"><strong>6 مل (سم)</strong> بالفم كل 12 ساعة لمدة 7–10 أيام.</td>
                   </tr>
                 </tbody>
               </table>
@@ -1877,28 +1909,28 @@ details.pack-disc .pack-cap a{color:#1d4ed8;text-decoration:underline;text-under
                 </thead>
                 <tbody>
                   <tr>
-                    <td><strong style="color:var(--success);">1. مضادات حيوية آمنة ومعتمدة</strong><br><span class="en-term">Safe First-Line (FDA Category B)</span></td>
-                    <td>• <strong><span class="en-term">*Penicillins:</span></strong> <strong>= Augmentin / Hibiotic 625mg or 1g</strong>، <strong>= E-Mox</strong>.<br>
+                    <td data-label="التصنيف في الحمل والرضاعة"><strong style="color:var(--success);">1. مضادات حيوية آمنة ومعتمدة</strong><br><span class="en-term">Safe First-Line (FDA Category B)</span></td>
+                    <td data-label="المجموعات الدوائية والأمثلة المصرية">• <strong><span class="en-term">*Penicillins:</span></strong> <strong>= Augmentin / Hibiotic 625mg or 1g</strong>، <strong>= E-Mox</strong>.<br>
                     • <strong><span class="en-term">*Cephalosporins:</span></strong> <strong>= Suprax 400mg</strong> <bdi dir="ltr" class="paren-unit">(<span class="en-term">Cefixime</span>)</bdi>، <strong>= Ceftriaxone / Cefotax</strong>.<br>
                     • <strong><span class="en-term">*Macrolides:</span></strong> <strong>= Erythrocin</strong> <bdi dir="ltr" class="paren-unit">(<span class="en-term">Erythromycin</span>)</bdi> أو <strong>= Zithromax 500mg</strong> <bdi dir="ltr" class="paren-unit">(<span class="en-term">Azithromycin</span>)</bdi>.</td>
-                    <td>آمنة في جميع مراحل الحمل وأثناء الرضاعة الطبيعية (الكمية المفرزة في لبن الأم <span class="en-term">Clinically Insignificant</span> ويمكن للأم إكمال الرضاعة بأمان).</td>
+                    <td data-label="التفسير الباثولوجي والمحاذير السريرية الدقيقة">آمنة في جميع مراحل الحمل وأثناء الرضاعة الطبيعية (الكمية المفرزة في لبن الأم <span class="en-term">Clinically Insignificant</span> ويمكن للأم إكمال الرضاعة بأمان).</td>
                   </tr>
                   <tr>
-                    <td><strong style="color:var(--danger);">2. مضادات حيوية محظورة قطعياً</strong><br><span class="en-term">Strictly Contraindicated in Pregnancy</span></td>
-                    <td>• <strong><span class="en-term">*Tetracyclines</span></strong> <bdi dir="ltr" class="paren-unit">(<span class="en-term">Doxycycline / Vibramycin</span>)</bdi>.<br>
+                    <td data-label="التصنيف في الحمل والرضاعة"><strong style="color:var(--danger);">2. مضادات حيوية محظورة قطعياً</strong><br><span class="en-term">Strictly Contraindicated in Pregnancy</span></td>
+                    <td data-label="المجموعات الدوائية والأمثلة المصرية">• <strong><span class="en-term">*Tetracyclines</span></strong> <bdi dir="ltr" class="paren-unit">(<span class="en-term">Doxycycline / Vibramycin</span>)</bdi>.<br>
                     • <strong><span class="en-term">*Fluoroquinolones</span></strong> <bdi dir="ltr" class="paren-unit">(<span class="en-term">Ciprofloxacin / Tavanic</span>)</bdi>.<br>
                     • <strong><span class="en-term">*Aminoglycosides</span></strong> <bdi dir="ltr" class="paren-unit">(<span class="en-term">Gentamicin / Amikin</span>)</bdi>.<br>
                     • <strong><span class="en-term">*Nitrofurantoin</span></strong> (في الـ <span class="en-term">1st &amp; Late 3rd Trimester</span>).</td>
-                    <td>• التتراسيكلين: <span class="en-term">Fetal Tooth Discoloration &amp; Bone Growth Inhibition</span>.<br>
+                    <td data-label="التفسير الباثولوجي والمحاذير السريرية الدقيقة">• التتراسيكلين: <span class="en-term">Fetal Tooth Discoloration &amp; Bone Growth Inhibition</span>.<br>
                     • الكينولونات: تلف غضاريف الجنين <bdi dir="ltr">(&#8288;<span class="en-term">Cartilage Damage / Arthropathy</span>&#8288;)</bdi>.<br>
                     • الأمينوجليكوزيد: صمم الجنين وتسمم الكلى <bdi dir="ltr">(&#8288;<span class="en-term">Fetal Ototoxicity &amp; Nephrotoxicity — Cat D</span>&#8288;)</bdi>.<br>
                     • النيتروفورانتوين: <span class="en-term">Neonatal Hemolytic Anemia</span> في أواخر الحمل.</td>
                   </tr>
                   <tr>
-                    <td><strong style="color:var(--warning);">3. سيناريو إكلينيكي ربطي: UTI في الحمل</strong><br><span class="en-term">Pregnancy UTI Protocol</span></td>
-                    <td>• <strong>= Hibiotic 625mg / Augmentin 625mg</strong> قرص كل 12 ساعة.<br>
+                    <td data-label="التصنيف في الحمل والرضاعة"><strong style="color:var(--warning);">3. سيناريو إكلينيكي ربطي: UTI في الحمل</strong><br><span class="en-term">Pregnancy UTI Protocol</span></td>
+                    <td data-label="المجموعات الدوائية والأمثلة المصرية">• <strong>= Hibiotic 625mg / Augmentin 625mg</strong> قرص كل 12 ساعة.<br>
                     • أو <strong>= Suprax 400mg</strong> <bdi dir="ltr" class="paren-unit">(<span class="en-term">*Cefixime</span>)</bdi> كبسولة مرة يومياً.</td>
-                    <td>حالة <span class="en-term">Must-Not-Miss</span>؛ ولا تنسَ كمشرف استبعاد الطوارئ التوليدية <bdi dir="ltr">(&#8288;<span class="en-term">Ectopic Pregnancy / Pre-eclampsia</span>&#8288;)</bdi> عند وجود أي ألم بطني أو نزيف قبل تشخيص عدوى بسيطة.</td>
+                    <td data-label="التفسير الباثولوجي والمحاذير السريرية الدقيقة">حالة <span class="en-term">Must-Not-Miss</span>؛ ولا تنسَ كمشرف استبعاد الطوارئ التوليدية <bdi dir="ltr">(&#8288;<span class="en-term">Ectopic Pregnancy / Pre-eclampsia</span>&#8288;)</bdi> عند وجود أي ألم بطني أو نزيف قبل تشخيص عدوى بسيطة.</td>
                   </tr>
                 </tbody>
               </table>
@@ -2006,29 +2038,29 @@ details.pack-disc .pack-cap a{color:#1d4ed8;text-decoration:underline;text-under
                 </thead>
                 <tbody>
                   <tr>
-                    <td><strong>1. علامات الخطر الحادة الفورية</strong><br><span class="en-term">Immediate Acute Danger Signs</span></td>
-                    <td>خلال الساعات أو الأيام الأولى من المرض</td>
-                    <td>• <strong>انسداد الهواء <bdi dir="ltr" class="paren-unit">(<span class="en-term">Airway</span>)</bdi>:</strong> <span class="en-term">Stridor, Drooling, Inability to swallow secretions, Trismus</span>.<br>
+                    <td data-label="مسار المراقبة (Surveillance Track)"><strong>1. علامات الخطر الحادة الفورية</strong><br><span class="en-term">Immediate Acute Danger Signs</span></td>
+                    <td data-label="الإطار الزمني لظهور المضاعفات (Time Window)">خلال الساعات أو الأيام الأولى من المرض</td>
+                    <td data-label="العلامات السريرية التحذيرية (Key Clinical Red Flags to Educate Parents)">• <strong>انسداد الهواء <bdi dir="ltr" class="paren-unit">(<span class="en-term">Airway</span>)</bdi>:</strong> <span class="en-term">Stridor, Drooling, Inability to swallow secretions, Trismus</span>.<br>
                     • <strong>التسمم الجهازي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Systemic Toxicity</span>)</bdi>:</strong> حرارة عنيدة لا تستجيب للخوافض. أو <span class="en-term">Lethargy / Difficulty to arouse</span>.<br>
                     • <strong>الجفاف الحاد <bdi dir="ltr" class="paren-unit">(<span class="en-term">Severe Dehydration</span>)</bdi>:</strong> انقطاع البول <bdi dir="ltr" class="paren-unit">(<span class="en-term">Anuria/Oliguria &gt; 8–12 hours</span>)</bdi> وجفاف اللسان.</td>
-                    <td>عودة فورية لطوارئ المستشفى وحجز المريض <bdi dir="ltr">(&#8288;<span class="en-term">Inpatient Admission + IV Fluids + ENT Consult</span>&#8288;)</bdi>.</td>
+                    <td data-label="التصرف الإكلينيكي المطلوب (Action Required)">عودة فورية لطوارئ المستشفى وحجز المريض <bdi dir="ltr">(&#8288;<span class="en-term">Inpatient Admission + IV Fluids + ENT Consult</span>&#8288;)</bdi>.</td>
                   </tr>
                   <tr>
-                    <td><strong>2. رصد الحمى الروماتيزمية الحادة</strong><br><span class="en-term">Acute Rheumatic Fever (ARF — Jones Criteria)</span></td>
-                    <td><strong>بعد 2 إلى 3 أسابيع</strong> من التهاب الحلق السبحي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Latent Period 14–21 Days</span>)</bdi></td>
-                    <td>• التهاب مفاصل كبير متنقل ومؤلم <bdi dir="ltr">(&#8288;<span class="en-term">Migratory Polyarthritis: Knees, Ankles, Elbows, Wrists</span>&#8288;)</bdi>.<br>
+                    <td data-label="مسار المراقبة (Surveillance Track)"><strong>2. رصد الحمى الروماتيزمية الحادة</strong><br><span class="en-term">Acute Rheumatic Fever (ARF — Jones Criteria)</span></td>
+                    <td data-label="الإطار الزمني لظهور المضاعفات (Time Window)"><strong>بعد 2 إلى 3 أسابيع</strong> من التهاب الحلق السبحي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Latent Period 14–21 Days</span>)</bdi></td>
+                    <td data-label="العلامات السريرية التحذيرية (Key Clinical Red Flags to Educate Parents)">• التهاب مفاصل كبير متنقل ومؤلم <bdi dir="ltr">(&#8288;<span class="en-term">Migratory Polyarthritis: Knees, Ankles, Elbows, Wrists</span>&#8288;)</bdi>.<br>
                     • نهجان أو خفقان وتعب سريع <bdi dir="ltr" class="paren-unit">(<span class="en-term">Pancarditis / Valvulitis</span>)</bdi>.<br>
                     • حركات لا إرادية غير هادفة بالوجه والأطراف <bdi dir="ltr" class="paren-unit">(<span class="en-term">Sydenham's Chorea</span>)</bdi>.<br>
                     • طفح جلدي حلقي غير حاك <bdi dir="ltr" class="paren-unit">(<span class="en-term">Erythema Marginatum</span>)</bdi> أو عقد تحت الجلد <bdi dir="ltr" class="paren-unit">(<span class="en-term">Subcutaneous Nodules</span>)</bdi>.</td>
-                    <td>سحب <span class="en-term">ASO Titer, ESR, CRP, ECG &amp; Echocardiography</span>، والبدء في بروتوكول استئصال السبحيات والوقاية طويلة الأمد <bdi dir="ltr" class="paren-unit">(<span class="en-term">Benzathine Penicillin G</span>)</bdi>.</td>
+                    <td data-label="التصرف الإكلينيكي المطلوب (Action Required)">سحب <span class="en-term">ASO Titer, ESR, CRP, ECG &amp; Echocardiography</span>، والبدء في بروتوكول استئصال السبحيات والوقاية طويلة الأمد <bdi dir="ltr" class="paren-unit">(<span class="en-term">Benzathine Penicillin G</span>)</bdi>.</td>
                   </tr>
                   <tr>
-                    <td><strong>3. رصد التهاب كبيبات الكلى الحاد</strong><br><span class="en-term">Post-Streptococcal Glomerulonephritis (PSGN)</span></td>
-                    <td><strong>بعد 1 إلى 2 أسبوع</strong> من التهاب الحلق السبحي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Latent Period 7–14 Days</span>)</bdi></td>
-                    <td>• <strong>تغير لون البول للون الكوكاكولا أو الشاي الداكن <bdi dir="ltr">(&#8288;<span class="en-term">Coca-Cola / Smoky Dark Gross Hematuria</span>&#8288;)</bdi></strong>.<br>
+                    <td data-label="مسار المراقبة (Surveillance Track)"><strong>3. رصد التهاب كبيبات الكلى الحاد</strong><br><span class="en-term">Post-Streptococcal Glomerulonephritis (PSGN)</span></td>
+                    <td data-label="الإطار الزمني لظهور المضاعفات (Time Window)"><strong>بعد 1 إلى 2 أسبوع</strong> من التهاب الحلق السبحي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Latent Period 7–14 Days</span>)</bdi></td>
+                    <td data-label="العلامات السريرية التحذيرية (Key Clinical Red Flags to Educate Parents)">• <strong>تغير لون البول للون الكوكاكولا أو الشاي الداكن <bdi dir="ltr">(&#8288;<span class="en-term">Coca-Cola / Smoky Dark Gross Hematuria</span>&#8288;)</bdi></strong>.<br>
                     • <strong>تورم حول العينين صباحاً <bdi dir="ltr" class="paren-unit">(<span class="en-term">Periorbital Edema</span>)</bdi></strong> وتورم الساقين.<br>
                     • قلة كمية البول <bdi dir="ltr" class="paren-unit">(<span class="en-term">Oliguria</span>)</bdi> وصداع نتيجة ارتفاع ضغط الدم <bdi dir="ltr" class="paren-unit">(<span class="en-term">Acute Nephritic Hypertension</span>)</bdi>.</td>
-                    <td>قياس ضغط الدم فوراً، عمل تحليل بول <bdi dir="ltr" class="paren-unit">(<span class="en-term">Dysmorphic RBCs &amp; RBC Casts</span>)</bdi>، وظائف كلى <bdi dir="ltr" class="paren-unit">(<span class="en-term">Creatinine, Electrolytes</span>)</bdi>، ومستوى <span class="en-term">Complement C3 (Low C3)</span>.</td>
+                    <td data-label="التصرف الإكلينيكي المطلوب (Action Required)">قياس ضغط الدم فوراً، عمل تحليل بول <bdi dir="ltr" class="paren-unit">(<span class="en-term">Dysmorphic RBCs &amp; RBC Casts</span>)</bdi>، وظائف كلى <bdi dir="ltr" class="paren-unit">(<span class="en-term">Creatinine, Electrolytes</span>)</bdi>، ومستوى <span class="en-term">Complement C3 (Low C3)</span>.</td>
                   </tr>
                 </tbody>
               </table>
@@ -2254,12 +2286,12 @@ details.pack-disc .pack-cap a{color:#1d4ed8;text-decoration:underline;text-under
           <table class="clinical-table">
             <thead><tr><th>الاختصار</th><th>معناه</th><th>مثال على الروشتة</th></tr></thead>
             <tbody>
-              <tr><td><strong>QDS</strong></td><td>أربع مرات يومياً</td><td><span dir="ltr" style="unicode-bidi:isolate;display:inline-block;font-family:IBM Plex Mono,monospace;">500 mg QDS</span></td></tr>
-              <tr><td><strong>TDS</strong></td><td>ثلاث مرات يومياً</td><td><span dir="ltr" style="unicode-bidi:isolate;display:inline-block;font-family:IBM Plex Mono,monospace;">500 mg TDS</span></td></tr>
-              <tr><td><strong>BD</strong></td><td>مرتين يومياً</td><td><span dir="ltr" style="unicode-bidi:isolate;display:inline-block;font-family:IBM Plex Mono,monospace;">1 g BD</span></td></tr>
-              <tr><td><strong>OD</strong></td><td>مرة واحدة يومياً</td><td><span dir="ltr" style="unicode-bidi:isolate;display:inline-block;font-family:IBM Plex Mono,monospace;">40 mg OD</span></td></tr>
-              <tr><td><strong>PRN</strong></td><td>عند اللزوم</td><td><span dir="ltr" style="unicode-bidi:isolate;display:inline-block;font-family:IBM Plex Mono,monospace;">q8h PRN</span></td></tr>
-              <tr><td><strong>PO</strong></td><td>بالفم</td><td><span dir="ltr" style="unicode-bidi:isolate;display:inline-block;font-family:IBM Plex Mono,monospace;">PO</span> <span style="font-size:0.78rem;">= بالفم مش حقن</span></td></tr>
+              <tr><td data-label="الاختصار"><strong>QDS</strong></td><td data-label="معناه">أربع مرات يومياً</td><td data-label="مثال على الروشتة"><span dir="ltr" style="unicode-bidi:isolate;display:inline-block;font-family:IBM Plex Mono,monospace;">500 mg QDS</span></td></tr>
+              <tr><td data-label="الاختصار"><strong>TDS</strong></td><td data-label="معناه">ثلاث مرات يومياً</td><td data-label="مثال على الروشتة"><span dir="ltr" style="unicode-bidi:isolate;display:inline-block;font-family:IBM Plex Mono,monospace;">500 mg TDS</span></td></tr>
+              <tr><td data-label="الاختصار"><strong>BD</strong></td><td data-label="معناه">مرتين يومياً</td><td data-label="مثال على الروشتة"><span dir="ltr" style="unicode-bidi:isolate;display:inline-block;font-family:IBM Plex Mono,monospace;">1 g BD</span></td></tr>
+              <tr><td data-label="الاختصار"><strong>OD</strong></td><td data-label="معناه">مرة واحدة يومياً</td><td data-label="مثال على الروشتة"><span dir="ltr" style="unicode-bidi:isolate;display:inline-block;font-family:IBM Plex Mono,monospace;">40 mg OD</span></td></tr>
+              <tr><td data-label="الاختصار"><strong>PRN</strong></td><td data-label="معناه">عند اللزوم</td><td data-label="مثال على الروشتة"><span dir="ltr" style="unicode-bidi:isolate;display:inline-block;font-family:IBM Plex Mono,monospace;">q8h PRN</span></td></tr>
+              <tr><td data-label="الاختصار"><strong>PO</strong></td><td data-label="معناه">بالفم</td><td data-label="مثال على الروشتة"><span dir="ltr" style="unicode-bidi:isolate;display:inline-block;font-family:IBM Plex Mono,monospace;">PO</span> <span style="font-size:0.78rem;">= بالفم مش حقن</span></td></tr>
             </tbody>
           </table>
         </div>

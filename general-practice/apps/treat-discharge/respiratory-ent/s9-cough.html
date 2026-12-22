@@ -1403,6 +1403,38 @@ details.pack-disc .pack-cap a{color:#1d4ed8;text-decoration:underline;text-under
     bdi[dir="ltr"]{unicode-bidi:isolate}
 
     .paren-unit{display:inline-block;max-width:100%;unicode-bidi:isolate}
+
+    .paren-unit .en-term{padding-inline:0;padding-left:0;padding-right:0;margin:0}
+
+    /* fix (measured <480): tables scrolled inside their card; stack each row with its column label instead */
+    @media (max-width: 480px) {
+      .table-responsive{overflow-x:visible}
+      table.clinical-table{display:block;width:100%}
+      table.clinical-table thead{display:none}
+      table.clinical-table tbody,table.clinical-table tr{display:block;width:100%}
+      table.clinical-table tr{border:1px solid var(--border);border-radius:10px;margin-bottom:0.6rem;padding:0.35rem 0.5rem;background:var(--bg-surface)}
+      table.clinical-table td{display:flex;flex-wrap:wrap;gap:0.35rem;border:0;border-bottom:1px dashed var(--border);padding:0.35rem 0;width:100%}
+      table.clinical-table td:last-child{border-bottom:0}
+      table.clinical-table td::before{content:attr(data-label);font-weight:800;color:var(--text-muted);flex:0 0 auto;max-width:100%}
+      table.clinical-table td:not([data-label])::before{content:none}
+    }
+</style>
+<style id="gp-term-pill">
+/* term pill: capsule shape on the English term inside Arabic prose (shape only, no DOM change) */
+.en-term{
+  display:inline;
+  background:var(--primary-soft);
+  color:var(--primary);
+  border:0;
+  border-radius:999px;
+  padding:0.1em 0.5em;
+  font-size:inherit;
+  font-weight:inherit;
+  white-space:normal;
+  -webkit-box-decoration-break:clone;
+  box-decoration-break:clone;
+}
+.paren-unit .en-term{padding:0.1em 0.5em}
 </style>
 </head>
 <body>
@@ -1639,28 +1671,28 @@ details.pack-disc .pack-cap a{color:#1d4ed8;text-decoration:underline;text-under
                 </thead>
                 <tbody>
                   <tr>
-                    <td><strong>القدرة على الكلام والخطاب</strong></td>
-                    <td>عاجز عن إكمال جملة واحدة دون التوقف لأخذ النفس <bdi dir="ltr" class="paren-unit">(<span class="en-term">Speech in broken phrases</span>)</bdi>.</td>
-                    <td>الرضيع عاجز عن الرضاعة أو البكاء المتواصل، والطفل يتحدث بكلمات متقطعة مجهدة.</td>
-                    <td>فشل تنفسي وشيك ومطلق <bdi dir="ltr" class="paren-unit">(<span class="en-term">Imminent Respiratory Failure</span>)</bdi>.</td>
+                    <td data-label="المؤشر السريري الفسيولوجي"><strong>القدرة على الكلام والخطاب</strong></td>
+                    <td data-label="التقييم في البالغين (Adult Triage)">عاجز عن إكمال جملة واحدة دون التوقف لأخذ النفس <bdi dir="ltr" class="paren-unit">(<span class="en-term">Speech in broken phrases</span>)</bdi>.</td>
+                    <td data-label="التقييم في الأطفال والرضع (Pediatric Triage)">الرضيع عاجز عن الرضاعة أو البكاء المتواصل، والطفل يتحدث بكلمات متقطعة مجهدة.</td>
+                    <td data-label="دلالة الخطورة والحالة الوظيفية">فشل تنفسي وشيك ومطلق <bdi dir="ltr" class="paren-unit">(<span class="en-term">Imminent Respiratory Failure</span>)</bdi>.</td>
                   </tr>
                   <tr>
-                    <td><strong>استخدام العضلات المساعدة</strong><br><span class="en-term">Accessory Muscles</span></td>
-                    <td>تشغيل عضلات الرقبة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Sternocleidomastoid</span>)</bdi> والجلوس في وضع الاستناد للأمام <bdi dir="ltr" class="paren-unit">(<span class="en-term">Tripod Position</span>)</bdi>.</td>
-                    <td>• سحب تحت الضلوع <bdi dir="ltr" class="paren-unit">(<span class="en-term">Subcostal retractions</span>)</bdi>.<br>• سحب فوق الترقوة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Suprasternal</span>)</bdi>.<br>• اتساع فتحتي الأنف <bdi dir="ltr" class="paren-unit">(<span class="en-term">Nasal flaring</span>)</bdi>.</td>
-                    <td>مجهود ميكانيكي تعويضي عنيف للتغلب على انسداد الشعب أو انهيار الحويصلات.</td>
+                    <td data-label="المؤشر السريري الفسيولوجي"><strong>استخدام العضلات المساعدة</strong><br><span class="en-term">Accessory Muscles</span></td>
+                    <td data-label="التقييم في البالغين (Adult Triage)">تشغيل عضلات الرقبة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Sternocleidomastoid</span>)</bdi> والجلوس في وضع الاستناد للأمام <bdi dir="ltr" class="paren-unit">(<span class="en-term">Tripod Position</span>)</bdi>.</td>
+                    <td data-label="التقييم في الأطفال والرضع (Pediatric Triage)">• سحب تحت الضلوع <bdi dir="ltr" class="paren-unit">(<span class="en-term">Subcostal retractions</span>)</bdi>.<br>• سحب فوق الترقوة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Suprasternal</span>)</bdi>.<br>• اتساع فتحتي الأنف <bdi dir="ltr" class="paren-unit">(<span class="en-term">Nasal flaring</span>)</bdi>.</td>
+                    <td data-label="دلالة الخطورة والحالة الوظيفية">مجهود ميكانيكي تعويضي عنيف للتغلب على انسداد الشعب أو انهيار الحويصلات.</td>
                   </tr>
                   <tr>
-                    <td><strong>العلامات الحيوية الصارمة</strong></td>
-                    <td>• معدل التنفس <span class="en-term">RR &gt; 30/min</span>.<br>• تشبع الأكسجين <span class="en-term">SpO2 &lt; 92%</span>.</td>
-                    <td>• الرضيع: <span class="en-term">RR &gt; 60/min</span> | الطفل: <span class="en-term">RR &gt; 40/min</span>.<br>• تشبع الأكسجين <span class="en-term">SpO2 &lt; 92%</span>.</td>
-                    <td>نقص أكسجة حاد <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hypoxemia</span>)</bdi> ودخول مرحلة عدم المعاوضة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Decompensation</span>)</bdi>.</td>
+                    <td data-label="المؤشر السريري الفسيولوجي"><strong>العلامات الحيوية الصارمة</strong></td>
+                    <td data-label="التقييم في البالغين (Adult Triage)">• معدل التنفس <span class="en-term">RR &gt; 30/min</span>.<br>• تشبع الأكسجين <span class="en-term">SpO2 &lt; 92%</span>.</td>
+                    <td data-label="التقييم في الأطفال والرضع (Pediatric Triage)">• الرضيع: <span class="en-term">RR &gt; 60/min</span> | الطفل: <span class="en-term">RR &gt; 40/min</span>.<br>• تشبع الأكسجين <span class="en-term">SpO2 &lt; 92%</span>.</td>
+                    <td data-label="دلالة الخطورة والحالة الوظيفية">نقص أكسجة حاد <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hypoxemia</span>)</bdi> ودخول مرحلة عدم المعاوضة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Decompensation</span>)</bdi>.</td>
                   </tr>
                   <tr>
-                    <td><strong>الأصوات التنفسية المسموعة</strong></td>
-                    <td>تزييق حاد مسموع بدون سماعة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Audible Stridor or Wheeze</span>)</bdi>.</td>
-                    <td>صوت الخنخرة/الأنين مع كل زفير <bdi dir="ltr" class="paren-unit">(<span class="en-term">Expiratory Grunting</span>)</bdi> أو <span class="en-term">Inspiratory Stridor</span>.</td>
-                    <td>انغلاق ميكانيكي حرج في مجرى الهواء العلوي أو السفلي <bdi dir="ltr">(&#8288;<span class="en-term">Critical Upper/Lower Airway Obstruction</span>&#8288;)</bdi> يتطلب تدخلاً إسعافياً <bdi dir="ltr" class="paren-unit">(<span class="en-term">Immediate Airway Rescue</span>)</bdi>.</td>
+                    <td data-label="المؤشر السريري الفسيولوجي"><strong>الأصوات التنفسية المسموعة</strong></td>
+                    <td data-label="التقييم في البالغين (Adult Triage)">تزييق حاد مسموع بدون سماعة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Audible Stridor or Wheeze</span>)</bdi>.</td>
+                    <td data-label="التقييم في الأطفال والرضع (Pediatric Triage)">صوت الخنخرة/الأنين مع كل زفير <bdi dir="ltr" class="paren-unit">(<span class="en-term">Expiratory Grunting</span>)</bdi> أو <span class="en-term">Inspiratory Stridor</span>.</td>
+                    <td data-label="دلالة الخطورة والحالة الوظيفية">انغلاق ميكانيكي حرج في مجرى الهواء العلوي أو السفلي <bdi dir="ltr">(&#8288;<span class="en-term">Critical Upper/Lower Airway Obstruction</span>&#8288;)</bdi> يتطلب تدخلاً إسعافياً <bdi dir="ltr" class="paren-unit">(<span class="en-term">Immediate Airway Rescue</span>)</bdi>.</td>
                   </tr>
                 </tbody>
               </table>
@@ -1720,28 +1752,28 @@ details.pack-disc .pack-cap a{color:#1d4ed8;text-decoration:underline;text-under
                 </thead>
                 <tbody>
                   <tr>
-                    <td><strong>1. جلطة الشريان الرئوي</strong><br><span class="en-term">Acute Pulmonary Embolism (PE)</span></td>
-                    <td>إفراز <span class="en-term">Thromboxane A2</span> واستثارة المستقبلات الرئوية ⟵ كحة جافة مفاجئة ومباغتة.</td>
-                    <td><strong>تناقض مرعب:</strong> نهجان شديد مفاجئ + <span class="en-term">HR &gt; 100</span> + <span class="en-term">Pleuritic chest pain</span> مع <strong>صدر نظيف تماماً بالسماعة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Clear Chest</span>)</bdi></strong>!</td>
-                    <td>حساب <span class="en-term">Wells Score</span>، رسم قلب <bdi dir="ltr" class="paren-unit">(<span class="en-term">Sinus Tachycardia / S1Q3T3</span>)</bdi>، <span class="en-term">D-dimer</span>، و <span class="en-term">CTPA</span>.</td>
+                    <td data-label="المحاكي الشرس (Dangerous Mimic)"><strong>1. جلطة الشريان الرئوي</strong><br><span class="en-term">Acute Pulmonary Embolism (PE)</span></td>
+                    <td data-label="الآلية الفسيولوجية وطبيعة الكحة">إفراز <span class="en-term">Thromboxane A2</span> واستثارة المستقبلات الرئوية ⟵ كحة جافة مفاجئة ومباغتة.</td>
+                    <td data-label="العلامة الحاسمة بجانب السرير (Bedside Red Flag)"><strong>تناقض مرعب:</strong> نهجان شديد مفاجئ + <span class="en-term">HR &gt; 100</span> + <span class="en-term">Pleuritic chest pain</span> مع <strong>صدر نظيف تماماً بالسماعة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Clear Chest</span>)</bdi></strong>!</td>
+                    <td data-label="الإجراء الفوري المنقذ للحياة">حساب <span class="en-term">Wells Score</span>، رسم قلب <bdi dir="ltr" class="paren-unit">(<span class="en-term">Sinus Tachycardia / S1Q3T3</span>)</bdi>، <span class="en-term">D-dimer</span>، و <span class="en-term">CTPA</span>.</td>
                   </tr>
                   <tr>
-                    <td><strong>2. ارتشاح الرئة الحاد</strong><br><span class="en-term">Acute LV Failure / Pulmonary Edema</span></td>
-                    <td>ارتفاع الضغط الهيدروستاتيكي وارتشاح السائل بالحويصلات <bdi dir="ltr" class="paren-unit">(<span class="en-term">Alveolar flooding</span>)</bdi> ⟵ كحة رطبة متفاقمة ليلاً.</td>
-                    <td>بلغم رغوي وردي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Frothy Pink Sputum</span>)</bdi> + <span class="en-term">Orthopnea / PND</span> + <span class="en-term">Bilateral Basal Crepitations &amp; S3 Gallop</span>.</td>
-                    <td>إجلاس المريض قائماً، إيقاف المحاليل، أكسجين عالي التدفق، ومدرات بول وريدية <span class="trade-pill">Lasix IV</span> (<span class="generic-pill">Furosemide</span>).</td>
+                    <td data-label="المحاكي الشرس (Dangerous Mimic)"><strong>2. ارتشاح الرئة الحاد</strong><br><span class="en-term">Acute LV Failure / Pulmonary Edema</span></td>
+                    <td data-label="الآلية الفسيولوجية وطبيعة الكحة">ارتفاع الضغط الهيدروستاتيكي وارتشاح السائل بالحويصلات <bdi dir="ltr" class="paren-unit">(<span class="en-term">Alveolar flooding</span>)</bdi> ⟵ كحة رطبة متفاقمة ليلاً.</td>
+                    <td data-label="العلامة الحاسمة بجانب السرير (Bedside Red Flag)">بلغم رغوي وردي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Frothy Pink Sputum</span>)</bdi> + <span class="en-term">Orthopnea / PND</span> + <span class="en-term">Bilateral Basal Crepitations &amp; S3 Gallop</span>.</td>
+                    <td data-label="الإجراء الفوري المنقذ للحياة">إجلاس المريض قائماً، إيقاف المحاليل، أكسجين عالي التدفق، ومدرات بول وريدية <span class="trade-pill">Lasix IV</span> (<span class="generic-pill">Furosemide</span>).</td>
                   </tr>
                   <tr>
-                    <td><strong>3. تمدد الأورطي الصدري</strong><br><span class="en-term">Thoracic Aortic Aneurysm</span></td>
-                    <td>ضغط ميكانيكي مباشر على القصبة الهوائية والعصب الحنجري الراجع <bdi dir="ltr">(&#8288;<span class="en-term">Left Recurrent Laryngeal Nerve</span>&#8288;)</bdi>.</td>
-                    <td>كحة معدنية رنانة شاحبة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Bovine Cough</span>)</bdi> + بحة مستجدة في الصوت <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hoarseness</span>)</bdi> في مسن مدخن مريض ضغط.</td>
-                    <td>حظر المهدئات العشوائية وطلب أشعة مقطعية بالصبغة على الأورطي <bdi dir="ltr" class="paren-unit">(<span class="en-term">CT Aortography</span>)</bdi>.</td>
+                    <td data-label="المحاكي الشرس (Dangerous Mimic)"><strong>3. تمدد الأورطي الصدري</strong><br><span class="en-term">Thoracic Aortic Aneurysm</span></td>
+                    <td data-label="الآلية الفسيولوجية وطبيعة الكحة">ضغط ميكانيكي مباشر على القصبة الهوائية والعصب الحنجري الراجع <bdi dir="ltr">(&#8288;<span class="en-term">Left Recurrent Laryngeal Nerve</span>&#8288;)</bdi>.</td>
+                    <td data-label="العلامة الحاسمة بجانب السرير (Bedside Red Flag)">كحة معدنية رنانة شاحبة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Bovine Cough</span>)</bdi> + بحة مستجدة في الصوت <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hoarseness</span>)</bdi> في مسن مدخن مريض ضغط.</td>
+                    <td data-label="الإجراء الفوري المنقذ للحياة">حظر المهدئات العشوائية وطلب أشعة مقطعية بالصبغة على الأورطي <bdi dir="ltr" class="paren-unit">(<span class="en-term">CT Aortography</span>)</bdi>.</td>
                   </tr>
                   <tr>
-                    <td><strong>4. استنشاق جسم غريب</strong><br><span class="en-term">Foreign Body Aspiration</span></td>
-                    <td>انسداد ميكانيكي حرج (لب، سوداني، خرزة) ⟵ كحة اختناقية تدميرية مباغتة أثناء اللعب/الأكل.</td>
-                    <td>نقص حاد في دخول الهواء وتزييق أحادي النغمة في <strong>ناحية واحدة فقط <bdi dir="ltr">(&#8288;<span class="en-term">Unilateral Weak Air Entry &amp; Localized Monophonic Wheeze</span>&#8288;)</bdi></strong>.</td>
-                    <td>حظر مهدئات الكحة، وتحويل فوري لمنظار شعبي صلب عاجل <bdi dir="ltr" class="paren-unit">(<span class="en-term">Urgent Rigid Bronchoscopy</span>)</bdi>.</td>
+                    <td data-label="المحاكي الشرس (Dangerous Mimic)"><strong>4. استنشاق جسم غريب</strong><br><span class="en-term">Foreign Body Aspiration</span></td>
+                    <td data-label="الآلية الفسيولوجية وطبيعة الكحة">انسداد ميكانيكي حرج (لب، سوداني، خرزة) ⟵ كحة اختناقية تدميرية مباغتة أثناء اللعب/الأكل.</td>
+                    <td data-label="العلامة الحاسمة بجانب السرير (Bedside Red Flag)">نقص حاد في دخول الهواء وتزييق أحادي النغمة في <strong>ناحية واحدة فقط <bdi dir="ltr">(&#8288;<span class="en-term">Unilateral Weak Air Entry &amp; Localized Monophonic Wheeze</span>&#8288;)</bdi></strong>.</td>
+                    <td data-label="الإجراء الفوري المنقذ للحياة">حظر مهدئات الكحة، وتحويل فوري لمنظار شعبي صلب عاجل <bdi dir="ltr" class="paren-unit">(<span class="en-term">Urgent Rigid Bronchoscopy</span>)</bdi>.</td>
                   </tr>
                 </tbody>
               </table>
@@ -1777,22 +1809,22 @@ details.pack-disc .pack-cap a{color:#1d4ed8;text-decoration:underline;text-under
                 </thead>
                 <tbody>
                   <tr>
-                    <td><strong>1. سيلان الأنف الخلفي</strong><br><span class="en-term">Upper Airway Cough Syndrome (UACS / PND)</span></td>
-                    <td>تساقط الإفرازات المخاطية هيدروليكياً من الأنف والجيوب الأنفية <bdi dir="ltr">(&#8288;<span class="en-term">Rhinosinusitis / Allergic Rhinitis</span>&#8288;)</bdi> عند الاستلقاء فوق الحنجرة والأوتار الصوتية محفزاً مستقبلات <span class="en-term">Laryngeal Mechanoreceptors</span>.</td>
-                    <td>• إحساس «بلغم محشور في زوري» ونحنحة مستمرة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Frequent Throat Clearing</span>)</bdi>.<br>• فحص البلعوم الخلفي بخافض اللسان يكشف <strong>المظهر المرصوف بالحصى <bdi dir="ltr" class="paren-unit">(<span class="en-term">Cobblestone Appearance</span>)</bdi></strong> وخيوط مخاط هابطة.</td>
-                    <td>بخاخ كورتيزون أنفي موضعي <span class="trade-pill">Nasonex / Flixonase</span> + مضاد هيستامين <span class="trade-pill">Telfast / Zyrtec</span> (أو جيل أول ليلاً مثل <span class="trade-pill">Allergyl / Anallerge</span> لتجفيف المخاط بفعالية <span class="en-term">Anticholinergic</span>).</td>
+                    <td data-label="الضلع التشخيصي (Diagnostic Arm)"><strong>1. سيلان الأنف الخلفي</strong><br><span class="en-term">Upper Airway Cough Syndrome (UACS / PND)</span></td>
+                    <td data-label="الآلية الفسيولوجية (Pathophysiological Mechanism)">تساقط الإفرازات المخاطية هيدروليكياً من الأنف والجيوب الأنفية <bdi dir="ltr">(&#8288;<span class="en-term">Rhinosinusitis / Allergic Rhinitis</span>&#8288;)</bdi> عند الاستلقاء فوق الحنجرة والأوتار الصوتية محفزاً مستقبلات <span class="en-term">Laryngeal Mechanoreceptors</span>.</td>
+                    <td data-label="البصمة التاريخية ومناورة الفحص بجانب السرير">• إحساس «بلغم محشور في زوري» ونحنحة مستمرة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Frequent Throat Clearing</span>)</bdi>.<br>• فحص البلعوم الخلفي بخافض اللسان يكشف <strong>المظهر المرصوف بالحصى <bdi dir="ltr" class="paren-unit">(<span class="en-term">Cobblestone Appearance</span>)</bdi></strong> وخيوط مخاط هابطة.</td>
+                    <td data-label="المفتاح العلاجي الاختباري (Diagnostic-Therapeutic Trial)">بخاخ كورتيزون أنفي موضعي <span class="trade-pill">Nasonex / Flixonase</span> + مضاد هيستامين <span class="trade-pill">Telfast / Zyrtec</span> (أو جيل أول ليلاً مثل <span class="trade-pill">Allergyl / Anallerge</span> لتجفيف المخاط بفعالية <span class="en-term">Anticholinergic</span>).</td>
                   </tr>
                   <tr>
-                    <td><strong>2. ربو الكحة المستتر</strong><br><span class="en-term">Cough-Variant Asthma (CVA)</span></td>
-                    <td>استثارة مفرطة للشعب <bdi dir="ltr" class="paren-unit">(<span class="en-term">Airway Hyperresponsiveness</span>)</bdi> وانقباض عضلي خفيف يمط المستقبلات الميكانيكية فيفجر كحة جافة كعرض وحيد بدون تزييق ظاهر.</td>
-                    <td>• كحة جافة تتوحش ليلاً وتثار بالضحك، المجهود، الهواء البارد، أو روائح الكلور والمنظفات.<br>• <strong>مناورة الزفير القسري <bdi dir="ltr" class="paren-unit">(<span class="en-term">Forced Expiratory Maneuver</span>)</bdi>:</strong> تكشف <span class="en-term">End-expiratory Wheeze</span> مستتراً.</td>
-                    <td>استجابة سريعة لموسع الشعب <span class="trade-pill">Ventolin</span> والسيطرة الكاملة ببخاخ مدمج <span class="trade-pill">Symbicort / Seretide</span> (<span class="generic-pill">ICS + LABA</span>).</td>
+                    <td data-label="الضلع التشخيصي (Diagnostic Arm)"><strong>2. ربو الكحة المستتر</strong><br><span class="en-term">Cough-Variant Asthma (CVA)</span></td>
+                    <td data-label="الآلية الفسيولوجية (Pathophysiological Mechanism)">استثارة مفرطة للشعب <bdi dir="ltr" class="paren-unit">(<span class="en-term">Airway Hyperresponsiveness</span>)</bdi> وانقباض عضلي خفيف يمط المستقبلات الميكانيكية فيفجر كحة جافة كعرض وحيد بدون تزييق ظاهر.</td>
+                    <td data-label="البصمة التاريخية ومناورة الفحص بجانب السرير">• كحة جافة تتوحش ليلاً وتثار بالضحك، المجهود، الهواء البارد، أو روائح الكلور والمنظفات.<br>• <strong>مناورة الزفير القسري <bdi dir="ltr" class="paren-unit">(<span class="en-term">Forced Expiratory Maneuver</span>)</bdi>:</strong> تكشف <span class="en-term">End-expiratory Wheeze</span> مستتراً.</td>
+                    <td data-label="المفتاح العلاجي الاختباري (Diagnostic-Therapeutic Trial)">استجابة سريعة لموسع الشعب <span class="trade-pill">Ventolin</span> والسيطرة الكاملة ببخاخ مدمج <span class="trade-pill">Symbicort / Seretide</span> (<span class="generic-pill">ICS + LABA</span>).</td>
                   </tr>
                   <tr>
-                    <td><strong>3. ارتجاع المريء الصامت</strong><br><span class="en-term">Silent GERD (Esophago-Bronchial Reflex)</span></td>
-                    <td>1) <strong><span class="en-term">Vagal Reflex Arc</span>:</strong> المريء السفلي والشعب يشتركان في أصل جنيني واحد <bdi dir="ltr" class="paren-unit">(<span class="en-term">Foregut</span>)</bdi> وعصب واحد <bdi dir="ltr" class="paren-unit">(<span class="en-term">Vagus CN X</span>)</bdi>؛ حمض المريء يطلق كحة انعكاسية دون وصول الحمض للرئة!<br>2) <strong><span class="en-term">Micro-aspiration</span></strong> للحنجرة ليلاً.</td>
-                    <td>• تشتعل بعد الوجبات الدسمة/المقليات أو عند الاستلقاء.<br>• <strong>فخ شائع:</strong> الفحص الصدري سليم 100%، وفي <strong>75% من الحالات لا يشكو المريض من حرقان <bdi dir="ltr" class="paren-unit">(<span class="en-term">No Heartburn!</span>)</bdi></strong>.</td>
-                    <td>بروتوكول تجريبي بمثبط مضخة البروتون <span class="trade-pill">Controloc 40mg</span> (<span class="generic-pill">Pantoprazole</span>) أو <span class="trade-pill">Nexicure / Omez</span> قبل الإفطار والعشاء بـ 30–60 دقيقة لمدة 2–4 أسابيع مع رفع رأس السرير ومنع الأكل قبل النوم بـ 3 ساعات.</td>
+                    <td data-label="الضلع التشخيصي (Diagnostic Arm)"><strong>3. ارتجاع المريء الصامت</strong><br><span class="en-term">Silent GERD (Esophago-Bronchial Reflex)</span></td>
+                    <td data-label="الآلية الفسيولوجية (Pathophysiological Mechanism)">1) <strong><span class="en-term">Vagal Reflex Arc</span>:</strong> المريء السفلي والشعب يشتركان في أصل جنيني واحد <bdi dir="ltr" class="paren-unit">(<span class="en-term">Foregut</span>)</bdi> وعصب واحد <bdi dir="ltr" class="paren-unit">(<span class="en-term">Vagus CN X</span>)</bdi>؛ حمض المريء يطلق كحة انعكاسية دون وصول الحمض للرئة!<br>2) <strong><span class="en-term">Micro-aspiration</span></strong> للحنجرة ليلاً.</td>
+                    <td data-label="البصمة التاريخية ومناورة الفحص بجانب السرير">• تشتعل بعد الوجبات الدسمة/المقليات أو عند الاستلقاء.<br>• <strong>فخ شائع:</strong> الفحص الصدري سليم 100%، وفي <strong>75% من الحالات لا يشكو المريض من حرقان <bdi dir="ltr" class="paren-unit">(<span class="en-term">No Heartburn!</span>)</bdi></strong>.</td>
+                    <td data-label="المفتاح العلاجي الاختباري (Diagnostic-Therapeutic Trial)">بروتوكول تجريبي بمثبط مضخة البروتون <span class="trade-pill">Controloc 40mg</span> (<span class="generic-pill">Pantoprazole</span>) أو <span class="trade-pill">Nexicure / Omez</span> قبل الإفطار والعشاء بـ 30–60 دقيقة لمدة 2–4 أسابيع مع رفع رأس السرير ومنع الأكل قبل النوم بـ 3 ساعات.</td>
                   </tr>
                 </tbody>
               </table>
@@ -1831,25 +1863,25 @@ details.pack-disc .pack-cap a{color:#1d4ed8;text-decoration:underline;text-under
                 </thead>
                 <tbody>
                   <tr>
-                    <td><strong>النمط الانسدادي — ربو</strong><br><span class="en-term">Reversible Obstructive (Asthma)</span></td>
-                    <td><strong>أقل من 70%</strong><br><bdi dir="ltr" class="paren-unit">(<span class="en-term">&lt; 0.70</span>)</bdi></td>
-                    <td>طبيعية (&ge; 80%) أو منخفضة كذباً بسبب <span class="en-term">Air Trapping</span>.</td>
-                    <td><strong>إيجابي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Positive Reversibility</span>)</bdi>:</strong> ارتفاع <span class="en-term">FEV1</span> بأكثر من <strong>12%</strong> وزيادة مطلقة <strong>&gt; 200 مل</strong>.</td>
-                    <td>انقباض عضلي والتهاب شعبي ديناميكي قابل للارتجاع الكامل <bdi dir="ltr" class="paren-unit">(<span class="en-term">Bronchial Asthma / CVA</span>)</bdi>.</td>
+                    <td data-label="النمط الوظيفي (Spirometric Pattern)"><strong>النمط الانسدادي — ربو</strong><br><span class="en-term">Reversible Obstructive (Asthma)</span></td>
+                    <td data-label="نسبة (FEV1 / FVC Ratio)"><strong>أقل من 70%</strong><br><bdi dir="ltr" class="paren-unit">(<span class="en-term">&lt; 0.70</span>)</bdi></td>
+                    <td data-label="السعة الحيوية (FVC % Predicted)">طبيعية (&ge; 80%) أو منخفضة كذباً بسبب <span class="en-term">Air Trapping</span>.</td>
+                    <td data-label="اختبار موسع الشعب (4 بخات Ventolin بعد 15 د)"><strong>إيجابي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Positive Reversibility</span>)</bdi>:</strong> ارتفاع <span class="en-term">FEV1</span> بأكثر من <strong>12%</strong> وزيادة مطلقة <strong>&gt; 200 مل</strong>.</td>
+                    <td data-label="الأمثلة الإكلينيكية والآلية الفسيولوجية">انقباض عضلي والتهاب شعبي ديناميكي قابل للارتجاع الكامل <bdi dir="ltr" class="paren-unit">(<span class="en-term">Bronchial Asthma / CVA</span>)</bdi>.</td>
                   </tr>
                   <tr>
-                    <td><strong>النمط الانسدادي — سدة رئوية</strong><br><span class="en-term">Fixed Obstructive (COPD)</span></td>
-                    <td><strong>أقل من 70%</strong><br><bdi dir="ltr" class="paren-unit">(<span class="en-term">&lt; 0.70 Post-Bronchodilator</span>)</bdi></td>
-                    <td>طبيعية أو منخفضة نتيجة حبس الهواء <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hyperinflation</span>)</bdi>.</td>
-                    <td><strong>سلبي أو طفيف <bdi dir="ltr" class="paren-unit">(<span class="en-term">Fixed / Non-reversible</span>)</bdi>:</strong> التحسن في <span class="en-term">FEV1 &lt; 12%</span> أو &lt; 200 مل.</td>
-                    <td>تدمير تشريحي ثابت في جدران الحويصلات والشعب لدى المدخنين <bdi dir="ltr">(&#8288;<span class="en-term">COPD: Emphysema &amp; Chronic Bronchitis</span>&#8288;)</bdi>.</td>
+                    <td data-label="النمط الوظيفي (Spirometric Pattern)"><strong>النمط الانسدادي — سدة رئوية</strong><br><span class="en-term">Fixed Obstructive (COPD)</span></td>
+                    <td data-label="نسبة (FEV1 / FVC Ratio)"><strong>أقل من 70%</strong><br><bdi dir="ltr" class="paren-unit">(<span class="en-term">&lt; 0.70 Post-Bronchodilator</span>)</bdi></td>
+                    <td data-label="السعة الحيوية (FVC % Predicted)">طبيعية أو منخفضة نتيجة حبس الهواء <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hyperinflation</span>)</bdi>.</td>
+                    <td data-label="اختبار موسع الشعب (4 بخات Ventolin بعد 15 د)"><strong>سلبي أو طفيف <bdi dir="ltr" class="paren-unit">(<span class="en-term">Fixed / Non-reversible</span>)</bdi>:</strong> التحسن في <span class="en-term">FEV1 &lt; 12%</span> أو &lt; 200 مل.</td>
+                    <td data-label="الأمثلة الإكلينيكية والآلية الفسيولوجية">تدمير تشريحي ثابت في جدران الحويصلات والشعب لدى المدخنين <bdi dir="ltr">(&#8288;<span class="en-term">COPD: Emphysema &amp; Chronic Bronchitis</span>&#8288;)</bdi>.</td>
                   </tr>
                   <tr>
-                    <td><strong>النمط التقييدي</strong><br><span class="en-term">Restrictive Pattern (ILD / Chest Wall)</span></td>
-                    <td><strong>طبيعية أو مرتفعة</strong><br><bdi dir="ltr" class="paren-unit">(<span class="en-term">&ge; 70% to 80%</span>)</bdi></td>
-                    <td><strong>منخفضة (&lt; 80% من المتوقع)</strong></td>
-                    <td>سلبي تماماً (لا يوجد توسع شعبي).</td>
-                    <td>تصلب وتليف نسيج الرئة <bdi dir="ltr">(&#8288;<span class="en-term">Interstitial Lung Disease - ILD</span>&#8288;)</bdi> أو تقييد القفص الصدري؛ <strong>يتطلب قياس <span class="en-term">TLC &lt; 80%</span> للتأكيد النهائي</strong>.</td>
+                    <td data-label="النمط الوظيفي (Spirometric Pattern)"><strong>النمط التقييدي</strong><br><span class="en-term">Restrictive Pattern (ILD / Chest Wall)</span></td>
+                    <td data-label="نسبة (FEV1 / FVC Ratio)"><strong>طبيعية أو مرتفعة</strong><br><bdi dir="ltr" class="paren-unit">(<span class="en-term">&ge; 70% to 80%</span>)</bdi></td>
+                    <td data-label="السعة الحيوية (FVC % Predicted)"><strong>منخفضة (&lt; 80% من المتوقع)</strong></td>
+                    <td data-label="اختبار موسع الشعب (4 بخات Ventolin بعد 15 د)">سلبي تماماً (لا يوجد توسع شعبي).</td>
+                    <td data-label="الأمثلة الإكلينيكية والآلية الفسيولوجية">تصلب وتليف نسيج الرئة <bdi dir="ltr">(&#8288;<span class="en-term">Interstitial Lung Disease - ILD</span>&#8288;)</bdi> أو تقييد القفص الصدري؛ <strong>يتطلب قياس <span class="en-term">TLC &lt; 80%</span> للتأكيد النهائي</strong>.</td>
                   </tr>
                 </tbody>
               </table>
@@ -1899,28 +1931,28 @@ details.pack-disc .pack-cap a{color:#1d4ed8;text-decoration:underline;text-under
                 </thead>
                 <tbody>
                   <tr>
-                    <td><strong>مخاطي شفاف/أبيض لزج</strong><br><span class="en-term">Mucoid Sputum</span></td>
-                    <td>فرط إفراز مخاطي بدون عدوى بكتيرية حادة.</td>
-                    <td>كثافة <span class="en-term">Eosinophils (&gt;4% in CBC)</span>، لا توجد بكتيريا، و <span class="en-term">CRP &lt; 10–20 mg/L</span>.</td>
-                    <td>ربو شعبي، حساسية صدر، أو نزلة فيروسية؛ يُحظر المضاد الحيوي وتُعطى موسعات شعب/بخاخات كورتيزون.</td>
+                    <td data-label="مظهر البلغم عيانياً (Macroscopy)"><strong>مخاطي شفاف/أبيض لزج</strong><br><span class="en-term">Mucoid Sputum</span></td>
+                    <td data-label="التفسير البيوكيميائي والخلوي">فرط إفراز مخاطي بدون عدوى بكتيرية حادة.</td>
+                    <td data-label="مؤشرات الميكروسكوب والدم (CBC &amp; CRP)">كثافة <span class="en-term">Eosinophils (&gt;4% in CBC)</span>، لا توجد بكتيريا، و <span class="en-term">CRP &lt; 10–20 mg/L</span>.</td>
+                    <td data-label="التشخيص والمسار العلاجي المستهدف">ربو شعبي، حساسية صدر، أو نزلة فيروسية؛ يُحظر المضاد الحيوي وتُعطى موسعات شعب/بخاخات كورتيزون.</td>
                   </tr>
                   <tr>
-                    <td><strong>صديدي أصفر أو أخضر داكن</strong><br><span class="en-term">Purulent Sputum</span></td>
-                    <td>اللون الأخضر ناتج عن إنزيم <span class="en-term">Myeloperoxidase (MPO)</span> المحرر من تحلل خلايا <span class="en-term">Polymorphonuclear Neutrophils (PMNs)</span> (مع تنبيه أنه قد يظهر في <span class="en-term">Viral Bronchitis</span> أيضاً دون بكتيريا).</td>
-                    <td><span class="en-term">&gt; 25 Neutrophils + Bacteria</span>، مع <span class="en-term">Leukocytosis (Neutrophilia &gt; 75%)</span> و <span class="en-term">CRP &gt; 50–100 mg/L</span>.</td>
-                    <td>التهاب رئوي بكتيري <bdi dir="ltr" class="paren-unit">(<span class="en-term">Bacterial Pneumonia</span>)</bdi> أو <span class="en-term">Infective Bronchiectasis / COPD Flare</span> ⟵ مضاد حيوي موجه.</td>
+                    <td data-label="مظهر البلغم عيانياً (Macroscopy)"><strong>صديدي أصفر أو أخضر داكن</strong><br><span class="en-term">Purulent Sputum</span></td>
+                    <td data-label="التفسير البيوكيميائي والخلوي">اللون الأخضر ناتج عن إنزيم <span class="en-term">Myeloperoxidase (MPO)</span> المحرر من تحلل خلايا <span class="en-term">Polymorphonuclear Neutrophils (PMNs)</span> (مع تنبيه أنه قد يظهر في <span class="en-term">Viral Bronchitis</span> أيضاً دون بكتيريا).</td>
+                    <td data-label="مؤشرات الميكروسكوب والدم (CBC &amp; CRP)"><span class="en-term">&gt; 25 Neutrophils + Bacteria</span>، مع <span class="en-term">Leukocytosis (Neutrophilia &gt; 75%)</span> و <span class="en-term">CRP &gt; 50–100 mg/L</span>.</td>
+                    <td data-label="التشخيص والمسار العلاجي المستهدف">التهاب رئوي بكتيري <bdi dir="ltr" class="paren-unit">(<span class="en-term">Bacterial Pneumonia</span>)</bdi> أو <span class="en-term">Infective Bronchiectasis / COPD Flare</span> ⟵ مضاد حيوي موجه.</td>
                   </tr>
                   <tr>
-                    <td><strong>بني صدئي داكن</strong><br><span class="en-term">Rusty Sputum</span></td>
-                    <td>تحلل كرات الدم الحمراء بالحويصلات واختلاطها بالـ <span class="en-term">Hemosiderin</span>.</td>
-                    <td><span class="en-term">Gram-positive diplococci</span> مع ارتفاع شديد في <span class="en-term">WBCs &amp; CRP</span> و <span class="en-term">Lobar Consolidation</span>.</td>
-                    <td>البصمة الكلاسيكية لـ <span class="en-term">Streptococcus pneumoniae Lobar Pneumonia</span>.</td>
+                    <td data-label="مظهر البلغم عيانياً (Macroscopy)"><strong>بني صدئي داكن</strong><br><span class="en-term">Rusty Sputum</span></td>
+                    <td data-label="التفسير البيوكيميائي والخلوي">تحلل كرات الدم الحمراء بالحويصلات واختلاطها بالـ <span class="en-term">Hemosiderin</span>.</td>
+                    <td data-label="مؤشرات الميكروسكوب والدم (CBC &amp; CRP)"><span class="en-term">Gram-positive diplococci</span> مع ارتفاع شديد في <span class="en-term">WBCs &amp; CRP</span> و <span class="en-term">Lobar Consolidation</span>.</td>
+                    <td data-label="التشخيص والمسار العلاجي المستهدف">البصمة الكلاسيكية لـ <span class="en-term">Streptococcus pneumoniae Lobar Pneumonia</span>.</td>
                   </tr>
                   <tr>
-                    <td><strong>موشح بخيوط دم أو مدمم</strong><br><span class="en-term">Blood-Tinged / Hemoptysis</span></td>
-                    <td>تمزق الشعيرات الدموية أو تآكل نسيجي/وعائي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Tissue necrosis</span>)</bdi>.</td>
-                    <td>فحص <span class="en-term">AFB (Ziehl-Neelsen × 3)</span> + <span class="en-term">CXR / CT Chest</span>.</td>
-                    <td>استبعاد فوري لـ <span class="en-term">Pulmonary TB, Bronchogenic Carcinoma, Bronchiectasis, or PE</span>.</td>
+                    <td data-label="مظهر البلغم عيانياً (Macroscopy)"><strong>موشح بخيوط دم أو مدمم</strong><br><span class="en-term">Blood-Tinged / Hemoptysis</span></td>
+                    <td data-label="التفسير البيوكيميائي والخلوي">تمزق الشعيرات الدموية أو تآكل نسيجي/وعائي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Tissue necrosis</span>)</bdi>.</td>
+                    <td data-label="مؤشرات الميكروسكوب والدم (CBC &amp; CRP)">فحص <span class="en-term">AFB (Ziehl-Neelsen × 3)</span> + <span class="en-term">CXR / CT Chest</span>.</td>
+                    <td data-label="التشخيص والمسار العلاجي المستهدف">استبعاد فوري لـ <span class="en-term">Pulmonary TB, Bronchogenic Carcinoma, Bronchiectasis, or PE</span>.</td>
                   </tr>
                 </tbody>
               </table>
@@ -1956,39 +1988,39 @@ details.pack-disc .pack-cap a{color:#1d4ed8;text-decoration:underline;text-under
                 </thead>
                 <tbody>
                   <tr>
-                    <td><strong>مهدئ كحة محيطي (الخط الأول للكحة الجافة نهاراً)</strong><br><span class="en-term">Peripheral Non-Opioid Antitussive</span></td>
-                    <td><span class="generic-pill">Levodropropizine</span></td>
-                    <td>Trade names: <span class="trade-pill">Tussistop</span> <span class="trade-pill">OmegaCough</span></td>
-                    <td>يثبط الألياف الحسية <span class="en-term">C-fibers</span> في الشجرة الشعبية موضعياً دون عبور المخ (<strong>Zero CNS Sedation</strong>). الجرعة: 10 مل شراب أو قرص كل 8 ساعات قبل الأكل.</td>
-                    <td>يُمنع تماماً في الكحة المصحوبة ببلغم <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hypersecretory states</span>)</bdi> وفي الثلث الأول للحمل.</td>
+                    <td data-label="الفئة الصيدلانية (Pharmacological Class)"><strong>مهدئ كحة محيطي (الخط الأول للكحة الجافة نهاراً)</strong><br><span class="en-term">Peripheral Non-Opioid Antitussive</span></td>
+                    <td data-label="المادة الفعالة (Generic)"><span class="generic-pill">Levodropropizine</span></td>
+                    <td data-label="أدوية السوق المصري الموثقة (Egyptian Brands)">Trade names: <span class="trade-pill">Tussistop</span> <span class="trade-pill">OmegaCough</span></td>
+                    <td data-label="الآلية الفسيولوجية والجرعة القياسية للبالغين">يثبط الألياف الحسية <span class="en-term">C-fibers</span> في الشجرة الشعبية موضعياً دون عبور المخ (<strong>Zero CNS Sedation</strong>). الجرعة: 10 مل شراب أو قرص كل 8 ساعات قبل الأكل.</td>
+                    <td data-label="المحاذير الفسيولوجية الحاسمة">يُمنع تماماً في الكحة المصحوبة ببلغم <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hypersecretory states</span>)</bdi> وفي الثلث الأول للحمل.</td>
                   </tr>
                   <tr>
-                    <td><strong>مهدئ كحة مركزي غير مخدر</strong><br><span class="en-term">Central Non-Opioid Antitussive</span></td>
-                    <td><span class="generic-pill">Dextromethorphan</span><br><span class="generic-pill">Pipazethate</span></td>
-                    <td>Trade names: <span class="trade-pill">Codilar</span> <span class="trade-pill">Tussivan-N</span> <span class="trade-pill">Selgon</span></td>
-                    <td>يرفع عتبة مركز الكحة في <span class="en-term">Medulla Oblongata</span> <bdi dir="ltr">(&#8288;<span class="en-term">Selgon</span> له أيضاً تأثير مخدر موضعي خفيف). الجرعة: 10 مل كل 8 ساعات أو <span class="trade-pill">Selgon</span> قرص إلى قرصين كل 8 ساعات.</td>
-                    <td><span class="generic-pill">Dextromethorphan</span> محظور مع <span class="en-term">MAOIs (Serotonin Syndrome)</span> وتحت 6 سنوات. لا تمضغ أقراص <span class="trade-pill">Selgon</span> لتجنب تخدير الحلق.</td>
+                    <td data-label="الفئة الصيدلانية (Pharmacological Class)"><strong>مهدئ كحة مركزي غير مخدر</strong><br><span class="en-term">Central Non-Opioid Antitussive</span></td>
+                    <td data-label="المادة الفعالة (Generic)"><span class="generic-pill">Dextromethorphan</span><br><span class="generic-pill">Pipazethate</span></td>
+                    <td data-label="أدوية السوق المصري الموثقة (Egyptian Brands)">Trade names: <span class="trade-pill">Codilar</span> <span class="trade-pill">Tussivan-N</span> <span class="trade-pill">Selgon</span></td>
+                    <td data-label="الآلية الفسيولوجية والجرعة القياسية للبالغين">يرفع عتبة مركز الكحة في <span class="en-term">Medulla Oblongata</span> <bdi dir="ltr">(&#8288;<span class="en-term">Selgon</span> له أيضاً تأثير مخدر موضعي خفيف). الجرعة: 10 مل كل 8 ساعات أو <span class="trade-pill">Selgon</span> قرص إلى قرصين كل 8 ساعات.</td>
+                    <td data-label="المحاذير الفسيولوجية الحاسمة"><span class="generic-pill">Dextromethorphan</span> محظور مع <span class="en-term">MAOIs (Serotonin Syndrome)</span> وتحت 6 سنوات. لا تمضغ أقراص <span class="trade-pill">Selgon</span> لتجنب تخدير الحلق.</td>
                   </tr>
                   <tr>
-                    <td><strong>مذيب مباشر لروابط المخاط</strong><br><span class="en-term">Direct Disulfide-Cleaving Mucolytic</span></td>
-                    <td><span class="generic-pill">N-Acetylcysteine (NAC)</span></td>
-                    <td>Trade names: <span class="generic-pill">N-Acetylcysteine 200/600mg</span> <span class="trade-pill">Fluimucil</span></td>
-                    <td>مجموعة السلفهيدريل الحرة (<span class="en-term">Free Sulfhydryl -SH Group</span>&#8288;)</bdi> تكسر روابط الدايسلفايد <bdi dir="ltr" class="paren-unit">(<span class="en-term">Disulfide S–S Bonds</span>)</bdi> في سلاسل <span class="en-term">Mucopolysaccharides / Mucin Glycoproteins</span> فتخفض اللزوجة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Sputum Viscosity</span>)</bdi>. الجرعة: كيس 600 مجم مرة يومياً (أو 200 مجم × 3) مع شرب ماء وفير.</td>
-                    <td>يُحذر في قرحة المعدة النشطة والربو الحاد، و<strong>يُمنع تماماً في مرضى ضعف عضلات البلعوم/الجلطات <bdi dir="ltr">(&#8288;<span class="en-term">Bulbar Palsy / Weak Cough Reflex</span>&#8288;)</bdi></strong> والأطفال &lt; سنتين لخطر الاختناق بالبلغم المذاب!</td>
+                    <td data-label="الفئة الصيدلانية (Pharmacological Class)"><strong>مذيب مباشر لروابط المخاط</strong><br><span class="en-term">Direct Disulfide-Cleaving Mucolytic</span></td>
+                    <td data-label="المادة الفعالة (Generic)"><span class="generic-pill">N-Acetylcysteine (NAC)</span></td>
+                    <td data-label="أدوية السوق المصري الموثقة (Egyptian Brands)">Trade names: <span class="generic-pill">N-Acetylcysteine 200/600mg</span> <span class="trade-pill">Fluimucil</span></td>
+                    <td data-label="الآلية الفسيولوجية والجرعة القياسية للبالغين">مجموعة السلفهيدريل الحرة (<span class="en-term">Free Sulfhydryl -SH Group</span>&#8288;)</bdi> تكسر روابط الدايسلفايد <bdi dir="ltr" class="paren-unit">(<span class="en-term">Disulfide S–S Bonds</span>)</bdi> في سلاسل <span class="en-term">Mucopolysaccharides / Mucin Glycoproteins</span> فتخفض اللزوجة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Sputum Viscosity</span>)</bdi>. الجرعة: كيس 600 مجم مرة يومياً (أو 200 مجم × 3) مع شرب ماء وفير.</td>
+                    <td data-label="المحاذير الفسيولوجية الحاسمة">يُحذر في قرحة المعدة النشطة والربو الحاد، و<strong>يُمنع تماماً في مرضى ضعف عضلات البلعوم/الجلطات <bdi dir="ltr">(&#8288;<span class="en-term">Bulbar Palsy / Weak Cough Reflex</span>&#8288;)</bdi></strong> والأطفال &lt; سنتين لخطر الاختناق بالبلغم المذاب!</td>
                   </tr>
                   <tr>
-                    <td><strong>محفز السيرفاكتانت والمنظم الخلوي</strong><br><span class="en-term">Surfactant Stimulator &amp; Mucoregulator</span></td>
-                    <td><span class="generic-pill">Ambroxol</span><br><span class="generic-pill">Bromhexine</span><br><span class="generic-pill">Carbocisteine</span><br><span class="generic-pill">Erdosteine</span></td>
-                    <td>Trade names: <span class="trade-pill">Bronchopro</span> <span class="trade-pill">Mucosolvan</span> <span class="trade-pill">Bisolvon</span> <span class="trade-pill">Mucosol</span> <span class="trade-pill">Mucotec 300mg</span></td>
-                    <td>يحفز تصنيع <span class="en-term">Alveolar Surfactant</span> وحركة الأهداب <bdi dir="ltr" class="paren-unit">(<span class="en-term">Mucociliary clearance</span>)</bdi> ويرفع تركيز المضادات الحيوية بالرئة. الجرعة: 10 مل كل 8 ساعات أو كبسولة <span class="trade-pill">Bronchopro Retard</span> يومياً.</td>
-                    <td><strong>قاعدة الـ 6 مساءً <bdi dir="ltr" class="paren-unit">(<span class="en-term">Before 6 PM Rule</span>)</bdi>:</strong> آخر جرعة لأي مذيب أو طارد بلغم تكون الساعة 6 مساءً وليس قبل النوم حتى لا تشتعل نوبات الكح الطارد أثناء الاستلقاء.</td>
+                    <td data-label="الفئة الصيدلانية (Pharmacological Class)"><strong>محفز السيرفاكتانت والمنظم الخلوي</strong><br><span class="en-term">Surfactant Stimulator &amp; Mucoregulator</span></td>
+                    <td data-label="المادة الفعالة (Generic)"><span class="generic-pill">Ambroxol</span><br><span class="generic-pill">Bromhexine</span><br><span class="generic-pill">Carbocisteine</span><br><span class="generic-pill">Erdosteine</span></td>
+                    <td data-label="أدوية السوق المصري الموثقة (Egyptian Brands)">Trade names: <span class="trade-pill">Bronchopro</span> <span class="trade-pill">Mucosolvan</span> <span class="trade-pill">Bisolvon</span> <span class="trade-pill">Mucosol</span> <span class="trade-pill">Mucotec 300mg</span></td>
+                    <td data-label="الآلية الفسيولوجية والجرعة القياسية للبالغين">يحفز تصنيع <span class="en-term">Alveolar Surfactant</span> وحركة الأهداب <bdi dir="ltr" class="paren-unit">(<span class="en-term">Mucociliary clearance</span>)</bdi> ويرفع تركيز المضادات الحيوية بالرئة. الجرعة: 10 مل كل 8 ساعات أو كبسولة <span class="trade-pill">Bronchopro Retard</span> يومياً.</td>
+                    <td data-label="المحاذير الفسيولوجية الحاسمة"><strong>قاعدة الـ 6 مساءً <bdi dir="ltr" class="paren-unit">(<span class="en-term">Before 6 PM Rule</span>)</bdi>:</strong> آخر جرعة لأي مذيب أو طارد بلغم تكون الساعة 6 مساءً وليس قبل النوم حتى لا تشتعل نوبات الكح الطارد أثناء الاستلقاء.</td>
                   </tr>
                   <tr>
-                    <td><strong>طارد البلغم الميكانيكي</strong><br><span class="en-term">Secretomotor Expectorant</span></td>
-                    <td><span class="generic-pill">Guaifenesin</span></td>
-                    <td>Trade names: <span class="trade-pill">Guaifen</span> <span class="trade-pill">Farcosolvin</span> <span class="trade-pill">All-Vent</span></td>
-                    <td>يحفز مستقبلات العصب الحائر بالمعدة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Gastro-pulmonary vagal reflex</span>)</bdi> لزيادة المحتوى المائي للمخاط.</td>
-                    <td>الأدوية المركبة المحتوية على <span class="generic-pill">Theophylline / Ephedrine / Terbutaline</span> مثل <span class="trade-pill">Farcosolvin / All-Vent</span> تسبب <span class="en-term">Tachycardia &amp; Tremors</span> وتُتجنب في مرضى القلب والضغط.</td>
+                    <td data-label="الفئة الصيدلانية (Pharmacological Class)"><strong>طارد البلغم الميكانيكي</strong><br><span class="en-term">Secretomotor Expectorant</span></td>
+                    <td data-label="المادة الفعالة (Generic)"><span class="generic-pill">Guaifenesin</span></td>
+                    <td data-label="أدوية السوق المصري الموثقة (Egyptian Brands)">Trade names: <span class="trade-pill">Guaifen</span> <span class="trade-pill">Farcosolvin</span> <span class="trade-pill">All-Vent</span></td>
+                    <td data-label="الآلية الفسيولوجية والجرعة القياسية للبالغين">يحفز مستقبلات العصب الحائر بالمعدة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Gastro-pulmonary vagal reflex</span>)</bdi> لزيادة المحتوى المائي للمخاط.</td>
+                    <td data-label="المحاذير الفسيولوجية الحاسمة">الأدوية المركبة المحتوية على <span class="generic-pill">Theophylline / Ephedrine / Terbutaline</span> مثل <span class="trade-pill">Farcosolvin / All-Vent</span> تسبب <span class="en-term">Tachycardia &amp; Tremors</span> وتُتجنب في مرضى القلب والضغط.</td>
                   </tr>
                 </tbody>
               </table>
@@ -2058,22 +2090,22 @@ details.pack-disc .pack-cap a{color:#1d4ed8;text-decoration:underline;text-under
                 </thead>
                 <tbody>
                   <tr>
-                    <td><strong>الرضع أقل من سنة</strong><br><span class="en-term">Infants &lt; 1 Year</span></td>
-                    <td>غسيل الأنف بمحلول ملح نقي <span class="trade-pill">Otrivin Baby Saline / Physiomer Baby</span> + تشفيط المخاط قبل الرضاعة + ترطيب وبخار دافئ.</td>
-                    <td>⛔ <strong>عسل النحل الطبيعي <bdi dir="ltr">(&#8288;<span class="en-term">Honey Ban &lt; 1 yr: Infantile Botulism / Floppy Baby Syndrome</span>&#8288;)</bdi></strong>، المذيبات، المهدئات، وأوتريفين الكبار.</td>
-                    <td>راقب علامة تمايل الرأس مع التنفس <bdi dir="ltr" class="paren-unit">(<span class="en-term">Head Bobbing</span>)</bdi> وصوت الأنين الزفيري <bdi dir="ltr" class="paren-unit">(<span class="en-term">Grunting</span>)</bdi> ⟵ نقل فوري للـ <span class="en-term">PICU</span>!</td>
+                    <td data-label="الفئة العمرية للطفل"><strong>الرضع أقل من سنة</strong><br><span class="en-term">Infants &lt; 1 Year</span></td>
+                    <td data-label="المسار العلاجي الآمن فسيولوجياً بمصر">غسيل الأنف بمحلول ملح نقي <span class="trade-pill">Otrivin Baby Saline / Physiomer Baby</span> + تشفيط المخاط قبل الرضاعة + ترطيب وبخار دافئ.</td>
+                    <td data-label="الأدوية المحظورة قطعياً (Strictly Contraindicated)">⛔ <strong>عسل النحل الطبيعي <bdi dir="ltr">(&#8288;<span class="en-term">Honey Ban &lt; 1 yr: Infantile Botulism / Floppy Baby Syndrome</span>&#8288;)</bdi></strong>، المذيبات، المهدئات، وأوتريفين الكبار.</td>
+                    <td data-label="الدعم الميكانيكي وعلامات الخطر للامتياز">راقب علامة تمايل الرأس مع التنفس <bdi dir="ltr" class="paren-unit">(<span class="en-term">Head Bobbing</span>)</bdi> وصوت الأنين الزفيري <bdi dir="ltr" class="paren-unit">(<span class="en-term">Grunting</span>)</bdi> ⟵ نقل فوري للـ <span class="en-term">PICU</span>!</td>
                   </tr>
                   <tr>
-                    <td><strong>من سنة إلى سنتين</strong><br><span class="en-term">Toddlers 1–2 Years</span></td>
-                    <td>• <strong>عسل النحل الطبيعي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Pure Honey</span>)</bdi>:</strong> نصف ملعقة صغيرة (2.5 مل) قبل النوم (يعمل كـ <span class="en-term">Demulcent</span> يتفوق علمياً على الديكستروميثورفان!).<br>• غسيل الأنف بماء البحر وسوائل دافئة.</td>
-                    <td>⛔ أدوية الكحة المركبة الفموية (<span class="trade-pill">Tusskan</span> <span class="trade-pill">Oplex-N</span> <span class="trade-pill">Farcosolvin</span>) ومذيبات البلغم الكيميائية.</td>
-                    <td>في حال الاشتباه في <span class="en-term">Viral Croup (Barking Cough + Stridor)</span>: جلسة أدرينالين استنشاقي + جرعة <span class="generic-pill">Dexamethasone</span>/<span class="trade-pill">Predsol</span>.</td>
+                    <td data-label="الفئة العمرية للطفل"><strong>من سنة إلى سنتين</strong><br><span class="en-term">Toddlers 1–2 Years</span></td>
+                    <td data-label="المسار العلاجي الآمن فسيولوجياً بمصر">• <strong>عسل النحل الطبيعي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Pure Honey</span>)</bdi>:</strong> نصف ملعقة صغيرة (2.5 مل) قبل النوم (يعمل كـ <span class="en-term">Demulcent</span> يتفوق علمياً على الديكستروميثورفان!).<br>• غسيل الأنف بماء البحر وسوائل دافئة.</td>
+                    <td data-label="الأدوية المحظورة قطعياً (Strictly Contraindicated)">⛔ أدوية الكحة المركبة الفموية (<span class="trade-pill">Tusskan</span> <span class="trade-pill">Oplex-N</span> <span class="trade-pill">Farcosolvin</span>) ومذيبات البلغم الكيميائية.</td>
+                    <td data-label="الدعم الميكانيكي وعلامات الخطر للامتياز">في حال الاشتباه في <span class="en-term">Viral Croup (Barking Cough + Stridor)</span>: جلسة أدرينالين استنشاقي + جرعة <span class="generic-pill">Dexamethasone</span>/<span class="trade-pill">Predsol</span>.</td>
                   </tr>
                   <tr>
-                    <td><strong>من سنتين إلى 6 سنوات</strong><br><span class="en-term">Children 2–6 Years</span></td>
-                    <td>• عسل النحل قبل النوم + مستخلص أوراق اللبلاب المقنن <span class="trade-pill">Prospan</span> <span class="trade-pill">Ivyrospan</span> <span class="trade-pill">Ivypront</span> (<span class="generic-pill">Dried Ivy Leaf Extract — Alpha-hederin</span>): <strong>2.5 مل 3 مرات يومياً</strong>، أو الزعتر <span class="trade-pill">Bronchicum Elixir</span>.</td>
-                    <td>⛔ الخلطات التجارية متعددة المواد الفعالة، ومشتقات الكوديين، والقطرات القابضة لأكثر من 3–5 أيام <bdi dir="ltr" class="paren-unit">(<span class="en-term">Rhinitis Medicamentosa</span>)</bdi>.</td>
-                    <td>حساب الجرعات بالسرنجة المدرجة فقط والتأكد من عدم وجود <span class="en-term">Foreign Body Aspiration</span> إذا بدأت الكحة فجأة.</td>
+                    <td data-label="الفئة العمرية للطفل"><strong>من سنتين إلى 6 سنوات</strong><br><span class="en-term">Children 2–6 Years</span></td>
+                    <td data-label="المسار العلاجي الآمن فسيولوجياً بمصر">• عسل النحل قبل النوم + مستخلص أوراق اللبلاب المقنن <span class="trade-pill">Prospan</span> <span class="trade-pill">Ivyrospan</span> <span class="trade-pill">Ivypront</span> (<span class="generic-pill">Dried Ivy Leaf Extract — Alpha-hederin</span>): <strong>2.5 مل 3 مرات يومياً</strong>، أو الزعتر <span class="trade-pill">Bronchicum Elixir</span>.</td>
+                    <td data-label="الأدوية المحظورة قطعياً (Strictly Contraindicated)">⛔ الخلطات التجارية متعددة المواد الفعالة، ومشتقات الكوديين، والقطرات القابضة لأكثر من 3–5 أيام <bdi dir="ltr" class="paren-unit">(<span class="en-term">Rhinitis Medicamentosa</span>)</bdi>.</td>
+                    <td data-label="الدعم الميكانيكي وعلامات الخطر للامتياز">حساب الجرعات بالسرنجة المدرجة فقط والتأكد من عدم وجود <span class="en-term">Foreign Body Aspiration</span> إذا بدأت الكحة فجأة.</td>
                   </tr>
                 </tbody>
               </table>
@@ -2119,19 +2151,19 @@ details.pack-disc .pack-cap a{color:#1d4ed8;text-decoration:underline;text-under
                 </thead>
                 <tbody>
                   <tr>
-                    <td><strong>🟢 1. علاج منزلي خارجي</strong><br><span class="en-term">Safe Outpatient Care</span></td>
-                    <td><span class="en-term">CURB-65 = 0–1</span>، <span class="en-term">SpO2 ≥ 95% on RA</span>، بدون نهجان أو سحب عضلات، ولا يوجد نفث دموي.</td>
-                    <td>علاج فموي موجه للسبب + متابعة خلال 48 ساعة + تدوين علامات العودة الفورية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Safety Netting</span>)</bdi>.</td>
+                    <td data-label="مستوى التوجيه (Disposition Level)"><strong>🟢 1. علاج منزلي خارجي</strong><br><span class="en-term">Safe Outpatient Care</span></td>
+                    <td data-label="المعايير الموضوعية ومقياس CURB-65"><span class="en-term">CURB-65 = 0–1</span>، <span class="en-term">SpO2 ≥ 95% on RA</span>، بدون نهجان أو سحب عضلات، ولا يوجد نفث دموي.</td>
+                    <td data-label="القرار الإجرائي وخطة العمل (Clinical Action Plan)">علاج فموي موجه للسبب + متابعة خلال 48 ساعة + تدوين علامات العودة الفورية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Safety Netting</span>)</bdi>.</td>
                   </tr>
                   <tr>
-                    <td><strong>🟡 2. حجز بالقسم الداخلي</strong><br><span class="en-term">Inpatient Ward Admission</span></td>
-                    <td><span class="en-term">CURB-65 = 2</span> (كل بند بنقطة: <strong>C</strong>onfusion، <strong>U</strong>rea &gt; 42 mg/dL [7 mmol/L]، <strong>R</strong>R &ge; 30، <strong>B</strong>P &lt; 90/60، Age &ge; <strong>65</strong>)، أو ارتشاح متعدد الفصوص، أو <span class="en-term">Cor Pulmonale</span>.</td>
-                    <td>حجز بالقسم الداخلي، مضادات حيوية وريدية، جلسات استنشاق وتنظيف صدر، ومراقبة حيوية لصيقة.</td>
+                    <td data-label="مستوى التوجيه (Disposition Level)"><strong>🟡 2. حجز بالقسم الداخلي</strong><br><span class="en-term">Inpatient Ward Admission</span></td>
+                    <td data-label="المعايير الموضوعية ومقياس CURB-65"><span class="en-term">CURB-65 = 2</span> (كل بند بنقطة: <strong>C</strong>onfusion، <strong>U</strong>rea &gt; 42 mg/dL [7 mmol/L]، <strong>R</strong>R &ge; 30، <strong>B</strong>P &lt; 90/60، Age &ge; <strong>65</strong>)، أو ارتشاح متعدد الفصوص، أو <span class="en-term">Cor Pulmonale</span>.</td>
+                    <td data-label="القرار الإجرائي وخطة العمل (Clinical Action Plan)">حجز بالقسم الداخلي، مضادات حيوية وريدية، جلسات استنشاق وتنظيف صدر، ومراقبة حيوية لصيقة.</td>
                   </tr>
                   <tr>
-                    <td><strong>🔴 3. حجز فوري بالرعاية المركزة</strong><br><span class="en-term">Urgent ICU / Resuscitation Admission</span></td>
-                    <td><span class="en-term">CURB-65 = 3–5</span>، أو <span class="en-term">Acute Respiratory Failure (SpO2 &lt; 90% despite O2, RR &gt; 30, Hypercapnic Acidosis)</span>، أو <span class="en-term">Massive Hemoptysis</span>، أو <span class="en-term">Septic Shock</span>.</td>
-                    <td>نقل فوري للـ <span class="en-term">ICU</span>، سحب <span class="en-term">ABG + Lactate</span>، بدء <span class="en-term">NIV (BiPAP/CPAP)</span> أو <span class="en-term">Mechanical Ventilation</span>، ودعم الدورة الدموية.</td>
+                    <td data-label="مستوى التوجيه (Disposition Level)"><strong>🔴 3. حجز فوري بالرعاية المركزة</strong><br><span class="en-term">Urgent ICU / Resuscitation Admission</span></td>
+                    <td data-label="المعايير الموضوعية ومقياس CURB-65"><span class="en-term">CURB-65 = 3–5</span>، أو <span class="en-term">Acute Respiratory Failure (SpO2 &lt; 90% despite O2, RR &gt; 30, Hypercapnic Acidosis)</span>، أو <span class="en-term">Massive Hemoptysis</span>، أو <span class="en-term">Septic Shock</span>.</td>
+                    <td data-label="القرار الإجرائي وخطة العمل (Clinical Action Plan)">نقل فوري للـ <span class="en-term">ICU</span>، سحب <span class="en-term">ABG + Lactate</span>، بدء <span class="en-term">NIV (BiPAP/CPAP)</span> أو <span class="en-term">Mechanical Ventilation</span>، ودعم الدورة الدموية.</td>
                   </tr>
                 </tbody>
               </table>
