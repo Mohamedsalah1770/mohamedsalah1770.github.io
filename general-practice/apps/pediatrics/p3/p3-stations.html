@@ -308,7 +308,7 @@
 
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(215px, 100%), 1fr));
       gap: 0.7rem;
     }
 
@@ -581,7 +581,7 @@
 
     .domain-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(410px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(410px, 100%), 1fr));
       gap: 0.95rem;
       margin-bottom: 0.95rem;
     }
@@ -733,7 +733,7 @@
        ========================================================================== */
     .calc-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(410px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(410px, 100%), 1fr));
       gap: 1.2rem;
     }
 
@@ -767,7 +767,7 @@
 
     .form-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(145px, 100%), 1fr));
       gap: 0.58rem;
     }
 
@@ -899,7 +899,7 @@
        ========================================================================== */
     .atlas-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(480px, 100%), 1fr));
       gap: 1.2rem;
     }
 
@@ -993,7 +993,50 @@
       border-radius: 9px;
       cursor: pointer;
     }
-  </style>
+  
+    /* fix (measured <480): tables scrolled inside their card; stack each row with its column label instead */
+    @media (max-width: 480px) {
+      .table-responsive{overflow-x:visible}
+      table.clinical-table{display:block;width:100%}
+      table.clinical-table thead{display:none}
+      table.clinical-table tbody,table.clinical-table tr{display:block;width:100%}
+      table.clinical-table tr{border:1px solid var(--border);border-radius:10px;margin-bottom:0.6rem;padding:0.35rem 0.5rem;background:var(--bg-surface)}
+      table.clinical-table td{display:flex;flex-wrap:wrap;gap:0.35rem;border:0;border-bottom:1px dashed var(--border);padding:0.35rem 0;width:100%}
+      table.clinical-table td:last-child{border-bottom:0}
+      table.clinical-table td::before{content:attr(data-label);font-weight:800;color:var(--text-muted);flex:0 0 auto;max-width:100%}
+      table.clinical-table td:not([data-label])::before{content:none}
+    }
+
+    /* fix (measured 320/390): brand badge could not shrink inside the utility bar -> page-wide horizontal scroll */
+    .brand-badge{white-space:normal;overflow-wrap:anywhere;max-width:100%}
+    .brand-cluster{flex-wrap:wrap;min-width:0;max-width:100%}
+    .utility-inner{min-width:0;max-width:100%}
+    .util-btn{max-width:100%;white-space:normal}
+    .originator-pill{white-space:normal;max-width:100%}
+
+    /* fix (measured 320/390): .sub-heading could not wrap -> clipped text and page-wide overflow */
+    .sub-heading{white-space:normal;overflow-wrap:anywhere;max-width:100%;min-width:0}
+    .micro-card{min-width:0}
+    .micro-body{min-width:0}
+
+    /* fix (measured 320): tracker/utility inner rows could not shrink */
+    .study-tracker-inner,.utility-inner,.domain-grid{min-width:0;max-width:100%}
+    .study-tracker-inner{flex-wrap:wrap}
+    .study-tracker-bar{min-width:0;max-width:100%}
+
+    /* fix (measured 320): grid/flex children kept their min-content width and pushed the page */
+    .domain-grid > *,.study-tracker-inner > *,.tracker-stats > *,.case-header > *{min-width:0;max-width:100%}
+    .domain-box,.tracker-stats,.case-card,.case-header,.examiner-script-box,.viva-box{min-width:0;max-width:100%;overflow-wrap:anywhere}
+    .tracker-stats{flex-wrap:wrap}
+
+    /* fix (measured 320): utility bar children kept min-content width */
+    .utility-inner{flex-wrap:wrap;min-width:0;max-width:100%}
+    .utility-inner > *{min-width:0;max-width:100%}
+    .brand-cluster{min-width:0;max-width:100%;flex-wrap:wrap}
+    .brand-title{min-width:0;max-width:100%;overflow-wrap:anywhere}
+    .util-label,.util-btn{max-width:100%;white-space:normal;min-width:0}
+    .top-utility-bar{min-width:0;max-width:100%}
+</style>
 </head>
 <body>
 
@@ -1177,28 +1220,28 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>First-Degree (Superficial Epidermal)</strong></td>
-                <td>البشرة فقط (<span class="en-term">Epidermis only</span>).</td>
-                <td>احمرار جاف بدون فقاعات (<span class="en-term">Erythematous, Dry, Blanches, No Blisters</span>)، مؤلم، يلتئم خلال 3–5 أيام بدون ندبات.</td>
-                <td><span class="act-stop">NO — EXCLUDED!</span> لا يُحسب أبداً في معادلة باركلاند.</td>
+                <td data-label="درجة الحرق ( Burn Depth )"><strong>First-Degree (Superficial Epidermal)</strong></td>
+                <td data-label="الطبقات المصابة ( Histology )">البشرة فقط (<span class="en-term">Epidermis only</span>).</td>
+                <td data-label="المظهر الإكلينيكي والألم ( Bedside Appearance &amp; Pain )">احمرار جاف بدون فقاعات (<span class="en-term">Erythematous, Dry, Blanches, No Blisters</span>)، مؤلم، يلتئم خلال 3–5 أيام بدون ندبات.</td>
+                <td data-label="هل يدخل في حساب باركلاند ( %TBSA )؟"><span class="act-stop">NO — EXCLUDED!</span> لا يُحسب أبداً في معادلة باركلاند.</td>
               </tr>
               <tr>
-                <td><strong>Second-Degree Superficial Partial-Thickness</strong></td>
-                <td>البشرة + الجزء السطحي من الأدمة (<span class="en-term">Papillary Dermis</span>).</td>
-                <td>فقاعات مائية واضحة (<span class="en-term">Intact or Ruptured Bullae/Blisters</span>)، قاع وردي رطب يبيض بالضغط (<span class="en-term">Weeping Pink, Brisk Capillary Refill</span>)، <strong>شديد الألم جداً</strong>.</td>
-                <td><span class="act-keep">YES — INCLUDED!</span> يُحسب بالكامل في الـ <span class="en-term">%TBSA</span>.</td>
+                <td data-label="درجة الحرق ( Burn Depth )"><strong>Second-Degree Superficial Partial-Thickness</strong></td>
+                <td data-label="الطبقات المصابة ( Histology )">البشرة + الجزء السطحي من الأدمة (<span class="en-term">Papillary Dermis</span>).</td>
+                <td data-label="المظهر الإكلينيكي والألم ( Bedside Appearance &amp; Pain )">فقاعات مائية واضحة (<span class="en-term">Intact or Ruptured Bullae/Blisters</span>)، قاع وردي رطب يبيض بالضغط (<span class="en-term">Weeping Pink, Brisk Capillary Refill</span>)، <strong>شديد الألم جداً</strong>.</td>
+                <td data-label="هل يدخل في حساب باركلاند ( %TBSA )؟"><span class="act-keep">YES — INCLUDED!</span> يُحسب بالكامل في الـ <span class="en-term">%TBSA</span>.</td>
               </tr>
               <tr>
-                <td><strong>Second-Degree Deep Partial-Thickness</strong></td>
-                <td>يمتد للأدمة العميقة (<span class="en-term">Reticular Dermis</span>).</td>
-                <td>مرقط أحمر وأبيض (<span class="en-term">Mottled Cherry-Red/White</span>)، بطء في عودة الشعيرات، ألم أقل (تلف جزئي للأعصاب)، يحتاج ترقيع غالباً.</td>
-                <td><span class="act-keep">YES — INCLUDED!</span> يُحسب بالكامل في الـ <span class="en-term">%TBSA</span>.</td>
+                <td data-label="درجة الحرق ( Burn Depth )"><strong>Second-Degree Deep Partial-Thickness</strong></td>
+                <td data-label="الطبقات المصابة ( Histology )">يمتد للأدمة العميقة (<span class="en-term">Reticular Dermis</span>).</td>
+                <td data-label="المظهر الإكلينيكي والألم ( Bedside Appearance &amp; Pain )">مرقط أحمر وأبيض (<span class="en-term">Mottled Cherry-Red/White</span>)، بطء في عودة الشعيرات، ألم أقل (تلف جزئي للأعصاب)، يحتاج ترقيع غالباً.</td>
+                <td data-label="هل يدخل في حساب باركلاند ( %TBSA )؟"><span class="act-keep">YES — INCLUDED!</span> يُحسب بالكامل في الـ <span class="en-term">%TBSA</span>.</td>
               </tr>
               <tr>
-                <td><strong>Third-Degree (Full-Thickness)</strong></td>
-                <td>كامل البشرة والأدمة واللواحق الجلدية (<span class="en-term">Entire Dermis &amp; Adnexa</span>).</td>
-                <td>قشرة جلدية متفحمة أو شمعية بيضاء/بنية يابسة كالجلد المدبوغ (<span class="en-term">Dry, Leathery, Inelastic Eschar</span>)، <strong>غير مؤلم للوخز (<span class="en-term">Insensate / Painless</span>)</strong> لتدمير النهايات العصبية.</td>
-                <td><span class="act-keep">YES — INCLUDED!</span> يُحسب بالكامل + قد يحتاج <span class="en-term">Escharotomy</span>.</td>
+                <td data-label="درجة الحرق ( Burn Depth )"><strong>Third-Degree (Full-Thickness)</strong></td>
+                <td data-label="الطبقات المصابة ( Histology )">كامل البشرة والأدمة واللواحق الجلدية (<span class="en-term">Entire Dermis &amp; Adnexa</span>).</td>
+                <td data-label="المظهر الإكلينيكي والألم ( Bedside Appearance &amp; Pain )">قشرة جلدية متفحمة أو شمعية بيضاء/بنية يابسة كالجلد المدبوغ (<span class="en-term">Dry, Leathery, Inelastic Eschar</span>)، <strong>غير مؤلم للوخز (<span class="en-term">Insensate / Painless</span>)</strong> لتدمير النهايات العصبية.</td>
+                <td data-label="هل يدخل في حساب باركلاند ( %TBSA )؟"><span class="act-keep">YES — INCLUDED!</span> يُحسب بالكامل + قد يحتاج <span class="en-term">Escharotomy</span>.</td>
               </tr>
             </tbody>
           </table>
@@ -1337,32 +1380,32 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>Class I (Mild)</strong></td>
-                <td><span class="en-term">&lt; 15%</span> (حجم دم الطفل الكلي ~80 ml/kg)</td>
-                <td>نبض طبيعي أو متسارع طفيفاً، <span class="en-term">CRT &lt; 2s</span>، قلق خفيف.</td>
-                <td><strong>طبيعي تماماً (<span class="en-term">Normal BP</span>)</strong>.</td>
-                <td>محاليل وريدية تعويضية وملاحظة دقيقة.</td>
+                <td data-label="درجة الصدمة النزفية ( ATLS Class )"><strong>Class I (Mild)</strong></td>
+                <td data-label="نسبة فقدان حجم الدم ( % Blood Volume Loss )"><span class="en-term">&lt; 15%</span> (حجم دم الطفل الكلي ~80 ml/kg)</td>
+                <td data-label="النبض والتروية الطرفية والوعي">نبض طبيعي أو متسارع طفيفاً، <span class="en-term">CRT &lt; 2s</span>، قلق خفيف.</td>
+                <td data-label="ضغط الدم الانقباضي ( Systolic BP )"><strong>طبيعي تماماً (<span class="en-term">Normal BP</span>)</strong>.</td>
+                <td data-label="خطة الإنعاش الفورية ( Resuscitation Plan )">محاليل وريدية تعويضية وملاحظة دقيقة.</td>
               </tr>
               <tr>
-                <td><strong>Class II (Moderate — Compensated)</strong></td>
-                <td><span class="en-term">15% – 30%</span></td>
-                <td>تسرع قلب واضح (<span class="en-term">Marked Tachycardia</span>)، أطراف باردة، <span class="en-term">CRT &gt; 2–3s</span>، هياج.</td>
-                <td><strong>طبيعي (<span class="en-term">Normal Systolic BP</span>)</strong> مع ضيق ضغط النبض (<span class="en-term">Narrowed Pulse Pressure</span>).</td>
-                <td>بولص <span class="en-term">20 mL/kg Warmed LR/NS</span> + تجهيز دم فوري.</td>
+                <td data-label="درجة الصدمة النزفية ( ATLS Class )"><strong>Class II (Moderate — Compensated)</strong></td>
+                <td data-label="نسبة فقدان حجم الدم ( % Blood Volume Loss )"><span class="en-term">15% – 30%</span></td>
+                <td data-label="النبض والتروية الطرفية والوعي">تسرع قلب واضح (<span class="en-term">Marked Tachycardia</span>)، أطراف باردة، <span class="en-term">CRT &gt; 2–3s</span>، هياج.</td>
+                <td data-label="ضغط الدم الانقباضي ( Systolic BP )"><strong>طبيعي (<span class="en-term">Normal Systolic BP</span>)</strong> مع ضيق ضغط النبض (<span class="en-term">Narrowed Pulse Pressure</span>).</td>
+                <td data-label="خطة الإنعاش الفورية ( Resuscitation Plan )">بولص <span class="en-term">20 mL/kg Warmed LR/NS</span> + تجهيز دم فوري.</td>
               </tr>
               <tr>
-                <td><strong>Class III (Severe — Decompensated)</strong></td>
-                <td><span class="en-term">30% – 40%</span></td>
-                <td>تسرع قلب شديد، نبض طرفي خيطي ضعيف، خمول شديد (<span class="en-term">Lethargy</span>)، قلة بول.</td>
-                <td><strong>بداية هبوط ضغط الدم (<span class="en-term">Hypotension Appears Here!</span>)</strong>.</td>
-                <td>نقل دم فوري <span class="en-term">pRBCs 10–20 mL/kg</span> + <span class="en-term">TXA 15 mg/kg</span> + استشارة جراحة.</td>
+                <td data-label="درجة الصدمة النزفية ( ATLS Class )"><strong>Class III (Severe — Decompensated)</strong></td>
+                <td data-label="نسبة فقدان حجم الدم ( % Blood Volume Loss )"><span class="en-term">30% – 40%</span></td>
+                <td data-label="النبض والتروية الطرفية والوعي">تسرع قلب شديد، نبض طرفي خيطي ضعيف، خمول شديد (<span class="en-term">Lethargy</span>)، قلة بول.</td>
+                <td data-label="ضغط الدم الانقباضي ( Systolic BP )"><strong>بداية هبوط ضغط الدم (<span class="en-term">Hypotension Appears Here!</span>)</strong>.</td>
+                <td data-label="خطة الإنعاش الفورية ( Resuscitation Plan )">نقل دم فوري <span class="en-term">pRBCs 10–20 mL/kg</span> + <span class="en-term">TXA 15 mg/kg</span> + استشارة جراحة.</td>
               </tr>
               <tr>
-                <td><strong>Class IV (Pre-Terminal / Moribund)</strong></td>
-                <td><span class="en-term">&gt; 40%</span></td>
-                <td>تسرع قلب يتحول إلى بطء قلب (<span class="en-term">Bradycardia</span>)، غياب النبض الطرفي، غيبوبة، انعدام البول.</td>
-                <td><strong>هبوط ضغط سحيق غير مقاس (<span class="en-term">Profound Hypotension</span>)</strong>.</td>
-                <td><span class="en-term">Massive Transfusion Protocol (1:1:1)</span> + إيقاف جراحي فوري للنزيف.</td>
+                <td data-label="درجة الصدمة النزفية ( ATLS Class )"><strong>Class IV (Pre-Terminal / Moribund)</strong></td>
+                <td data-label="نسبة فقدان حجم الدم ( % Blood Volume Loss )"><span class="en-term">&gt; 40%</span></td>
+                <td data-label="النبض والتروية الطرفية والوعي">تسرع قلب يتحول إلى بطء قلب (<span class="en-term">Bradycardia</span>)، غياب النبض الطرفي، غيبوبة، انعدام البول.</td>
+                <td data-label="ضغط الدم الانقباضي ( Systolic BP )"><strong>هبوط ضغط سحيق غير مقاس (<span class="en-term">Profound Hypotension</span>)</strong>.</td>
+                <td data-label="خطة الإنعاش الفورية ( Resuscitation Plan )"><span class="en-term">Massive Transfusion Protocol (1:1:1)</span> + إيقاف جراحي فوري للنزيف.</td>
               </tr>
             </tbody>
           </table>
@@ -1435,34 +1478,34 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>Type I (~5%)</strong></td>
-                <td><strong>S — Straight Across</strong></td>
-                <td>يمر أفقياً عبر صفيحة النمو الغضروفية فقط (<span class="en-term">Through Physis only</span>؛ الأشعة قد تبدو طبيعية!).</td>
-                <td>إنذار ممتاز؛ رد مغلق وتثبيت بالجبس (<span class="en-term">Closed Reduction &amp; Casting</span>).</td>
+                <td data-label="تصنيف سالتر-هاريس ( Salter-Harris Type )"><strong>Type I (~5%)</strong></td>
+                <td data-label="شفرة الحفظ ( SALTER Mnemonic )"><strong>S — Straight Across</strong></td>
+                <td data-label="مسار خط الكسر تشريحياً">يمر أفقياً عبر صفيحة النمو الغضروفية فقط (<span class="en-term">Through Physis only</span>؛ الأشعة قد تبدو طبيعية!).</td>
+                <td data-label="خطر توقف النمو والعلاج ( Prognosis &amp; Management )">إنذار ممتاز؛ رد مغلق وتثبيت بالجبس (<span class="en-term">Closed Reduction &amp; Casting</span>).</td>
               </tr>
               <tr>
-                <td><strong>Type II (~75% — Most Common!)</strong></td>
-                <td><strong>A — Above</strong></td>
-                <td>يمر عبر صفيحة النمو ويمتد لأعلى داخل الكردوس (<span class="en-term">Physis + Metaphyseal Thurston-Holland Fragment</span>).</td>
-                <td>الأكثر شيوعاً على الإطلاق؛ إنذار ممتاز؛ رد مغلق وتثبيت بالجبس.</td>
+                <td data-label="تصنيف سالتر-هاريس ( Salter-Harris Type )"><strong>Type II (~75% — Most Common!)</strong></td>
+                <td data-label="شفرة الحفظ ( SALTER Mnemonic )"><strong>A — Above</strong></td>
+                <td data-label="مسار خط الكسر تشريحياً">يمر عبر صفيحة النمو ويمتد لأعلى داخل الكردوس (<span class="en-term">Physis + Metaphyseal Thurston-Holland Fragment</span>).</td>
+                <td data-label="خطر توقف النمو والعلاج ( Prognosis &amp; Management )">الأكثر شيوعاً على الإطلاق؛ إنذار ممتاز؛ رد مغلق وتثبيت بالجبس.</td>
               </tr>
               <tr>
-                <td><strong>Type III (~10%)</strong></td>
-                <td><strong>L — Lower / BeLow</strong></td>
-                <td>يمر عبر صفيحة النمو ويمتد لأسفل عبر المشاشة لداخل المفصل (<span class="en-term">Intra-articular through Epiphysis</span>).</td>
-                <td><strong>كسر داخل المفصل؛</strong> يحتاج رداً تشريحياً دقيقاً وتثبيتاً داخلياً (<span class="en-term">ORIF</span>) لمنع خشونة المفصل وتوقف النمو.</td>
+                <td data-label="تصنيف سالتر-هاريس ( Salter-Harris Type )"><strong>Type III (~10%)</strong></td>
+                <td data-label="شفرة الحفظ ( SALTER Mnemonic )"><strong>L — Lower / BeLow</strong></td>
+                <td data-label="مسار خط الكسر تشريحياً">يمر عبر صفيحة النمو ويمتد لأسفل عبر المشاشة لداخل المفصل (<span class="en-term">Intra-articular through Epiphysis</span>).</td>
+                <td data-label="خطر توقف النمو والعلاج ( Prognosis &amp; Management )"><strong>كسر داخل المفصل؛</strong> يحتاج رداً تشريحياً دقيقاً وتثبيتاً داخلياً (<span class="en-term">ORIF</span>) لمنع خشونة المفصل وتوقف النمو.</td>
               </tr>
               <tr>
-                <td><strong>Type IV (~10%)</strong></td>
-                <td><strong>T — Through Everything</strong></td>
-                <td>يخترق الكردوس وصفيحة النمو والمشاشة معاً (<span class="en-term">Metaphysis + Physis + Epiphysis</span>).</td>
-                <td><strong>خطر عالٍ لتكون جسر عظمي وتوقف النمو (<span class="en-term">Physeal Bar Arrest</span>)؛</strong> يستوجب <span class="en-term">ORIF</span>.</td>
+                <td data-label="تصنيف سالتر-هاريس ( Salter-Harris Type )"><strong>Type IV (~10%)</strong></td>
+                <td data-label="شفرة الحفظ ( SALTER Mnemonic )"><strong>T — Through Everything</strong></td>
+                <td data-label="مسار خط الكسر تشريحياً">يخترق الكردوس وصفيحة النمو والمشاشة معاً (<span class="en-term">Metaphysis + Physis + Epiphysis</span>).</td>
+                <td data-label="خطر توقف النمو والعلاج ( Prognosis &amp; Management )"><strong>خطر عالٍ لتكون جسر عظمي وتوقف النمو (<span class="en-term">Physeal Bar Arrest</span>)؛</strong> يستوجب <span class="en-term">ORIF</span>.</td>
               </tr>
               <tr>
-                <td><strong>Type V (&lt; 1% — Worst!)</strong></td>
-                <td><strong>ER — ERasure / Crush</strong></td>
-                <td>انضغاط وهرس محوري للخلايا الغضروفية المولدة في صفيحة النمو (<span class="en-term">Axial Compression Crush Injury</span>).</td>
-                <td><strong>أسوأ إنذار على الإطلاق؛</strong> يُشخص غالباً بأثر رجعي بعد توقف نمو الطرف وقصره (<span class="en-term">Growth Arrest</span>).</td>
+                <td data-label="تصنيف سالتر-هاريس ( Salter-Harris Type )"><strong>Type V (&lt; 1% — Worst!)</strong></td>
+                <td data-label="شفرة الحفظ ( SALTER Mnemonic )"><strong>ER — ERasure / Crush</strong></td>
+                <td data-label="مسار خط الكسر تشريحياً">انضغاط وهرس محوري للخلايا الغضروفية المولدة في صفيحة النمو (<span class="en-term">Axial Compression Crush Injury</span>).</td>
+                <td data-label="خطر توقف النمو والعلاج ( Prognosis &amp; Management )"><strong>أسوأ إنذار على الإطلاق؛</strong> يُشخص غالباً بأثر رجعي بعد توقف نمو الطرف وقصره (<span class="en-term">Growth Arrest</span>).</td>
               </tr>
             </tbody>
           </table>
@@ -1555,24 +1598,24 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>الجرعة السامة وآلية التدمير</strong></td>
-                <td><span class="en-term">&ge; 150–200 mg/kg</span> ➔ تكوين <span class="en-term">NAPQI</span> واستنزاف الجلوتاثيون ➔ <span class="en-term">Zone 3 Hepatic Necrosis</span>.</td>
-                <td><span class="en-term">&gt; 40–60 mg/kg Elemental Iron</span> ➔ كاوٍ موضعي للمعدة + شوارد حرة وتدمير الميتوكوندريا.</td>
+                <td data-label="وجه المقارنة"><strong>الجرعة السامة وآلية التدمير</strong></td>
+                <td data-label="التسمم الحاد بالباراسيتامول ( Paracetamol Overdose )"><span class="en-term">&ge; 150–200 mg/kg</span> ➔ تكوين <span class="en-term">NAPQI</span> واستنزاف الجلوتاثيون ➔ <span class="en-term">Zone 3 Hepatic Necrosis</span>.</td>
+                <td data-label="التسمم الحاد بالحديد ( Acute Iron Poisoning )"><span class="en-term">&gt; 40–60 mg/kg Elemental Iron</span> ➔ كاوٍ موضعي للمعدة + شوارد حرة وتدمير الميتوكوندريا.</td>
               </tr>
               <tr>
-                <td><strong>دور الفحم النشط والأشعة</strong></td>
-                <td><strong>الفحم النشط فعال جداً</strong> خلال أول 1–2 ساعة (<span class="en-term">1 g/kg</span>)؛ الأقراص لا تظهر بالأشعة.</td>
-                <td><strong>الفحم النشط عديم الفائدة!</strong> الأقراص تظهر في أشعة <span class="en-term">KUB</span> وتُزال بـ <span class="en-term">Whole Bowel Irrigation (PEG)</span>.</td>
+                <td data-label="وجه المقارنة"><strong>دور الفحم النشط والأشعة</strong></td>
+                <td data-label="التسمم الحاد بالباراسيتامول ( Paracetamol Overdose )"><strong>الفحم النشط فعال جداً</strong> خلال أول 1–2 ساعة (<span class="en-term">1 g/kg</span>)؛ الأقراص لا تظهر بالأشعة.</td>
+                <td data-label="التسمم الحاد بالحديد ( Acute Iron Poisoning )"><strong>الفحم النشط عديم الفائدة!</strong> الأقراص تظهر في أشعة <span class="en-term">KUB</span> وتُزال بـ <span class="en-term">Whole Bowel Irrigation (PEG)</span>.</td>
               </tr>
               <tr>
-                <td><strong>التوقيت الذهبي لسحب مستوى الدم</strong></td>
-                <td>عند <strong>الساعة 4 بعد البلع</strong> لتوقيعه على <span class="en-term">Rumack-Matthew Nomogram</span> (<span class="en-term">&ge; 150 mcg/mL at 4h</span>).</td>
-                <td>عند <strong>الساعة 4 إلى 6 بعد البلع</strong> (قمة الامتصاص): <span class="en-term">&gt; 500 mcg/dL</span> = سمية شديدة.</td>
+                <td data-label="وجه المقارنة"><strong>التوقيت الذهبي لسحب مستوى الدم</strong></td>
+                <td data-label="التسمم الحاد بالباراسيتامول ( Paracetamol Overdose )">عند <strong>الساعة 4 بعد البلع</strong> لتوقيعه على <span class="en-term">Rumack-Matthew Nomogram</span> (<span class="en-term">&ge; 150 mcg/mL at 4h</span>).</td>
+                <td data-label="التسمم الحاد بالحديد ( Acute Iron Poisoning )">عند <strong>الساعة 4 إلى 6 بعد البلع</strong> (قمة الامتصاص): <span class="en-term">&gt; 500 mcg/dL</span> = سمية شديدة.</td>
               </tr>
               <tr>
-                <td><strong>الترياق النوعي (<span class="en-term">Specific Antidote</span>)</strong></td>
-                <td><span class="generic-pill">N-Acetylcysteine (NAC)</span> (<span class="brand-crown">👑 Rotahepa / Acetylcysteine</span>) وريدياً على 21 ساعة (أو فموياً 72 ساعة).</td>
-                <td><span class="generic-pill">Deferoxamine</span> (<span class="brand-crown">👑 Desferal</span>) <span class="en-term">15 mg/kg/hr IV</span> (يحول البول للون <span class="en-term">Vin-Rosé</span>).</td>
+                <td data-label="وجه المقارنة"><strong>الترياق النوعي (<span class="en-term">Specific Antidote</span>)</strong></td>
+                <td data-label="التسمم الحاد بالباراسيتامول ( Paracetamol Overdose )"><span class="generic-pill">N-Acetylcysteine (NAC)</span> (<span class="brand-crown">👑 Rotahepa / Acetylcysteine</span>) وريدياً على 21 ساعة (أو فموياً 72 ساعة).</td>
+                <td data-label="التسمم الحاد بالحديد ( Acute Iron Poisoning )"><span class="generic-pill">Deferoxamine</span> (<span class="brand-crown">👑 Desferal</span>) <span class="en-term">15 mg/kg/hr IV</span> (يحول البول للون <span class="en-term">Vin-Rosé</span>).</td>
               </tr>
             </tbody>
           </table>
@@ -1766,24 +1809,24 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>Fractional Excretion of Sodium (<span class="en-term">FeNa %</span>)</strong><br><span class="en-term">(UNa &times; PCr) / (PNa &times; UCr) &times; 100</span></td>
-                <td><strong><span class="en-term">&lt; 1%</span></strong> (في حديثي الولادة <span class="en-term">&lt; 2.5%</span>) — الأنابيب السليمة تمتص الصوديوم بشراهة.</td>
-                <td><strong><span class="en-term">&gt; 2%</span></strong> (في حديثي الولادة <span class="en-term">&gt; 3%</span>) — الأنابيب التالفة تفقد الصوديوم في البول.</td>
+                <td data-label="المؤشر المعملي ( Diagnostic Index )"><strong>Fractional Excretion of Sodium (<span class="en-term">FeNa %</span>)</strong><br><span class="en-term">(UNa &times; PCr) / (PNa &times; UCr) &times; 100</span></td>
+                <td data-label="قصور ما قبل الكلوي ( Pre-Renal AKI )"><strong><span class="en-term">&lt; 1%</span></strong> (في حديثي الولادة <span class="en-term">&lt; 2.5%</span>) — الأنابيب السليمة تمتص الصوديوم بشراهة.</td>
+                <td data-label="نخر أنبوبي حاد داخلي ( Intrinsic ATN )"><strong><span class="en-term">&gt; 2%</span></strong> (في حديثي الولادة <span class="en-term">&gt; 3%</span>) — الأنابيب التالفة تفقد الصوديوم في البول.</td>
               </tr>
               <tr>
-                <td><strong>تركيز الصوديوم في البول (<span class="en-term">Urine Na</span>)</strong></td>
-                <td><span class="en-term">&lt; 20 mEq/L</span>.</td>
-                <td><span class="en-term">&gt; 40 mEq/L</span>.</td>
+                <td data-label="المؤشر المعملي ( Diagnostic Index )"><strong>تركيز الصوديوم في البول (<span class="en-term">Urine Na</span>)</strong></td>
+                <td data-label="قصور ما قبل الكلوي ( Pre-Renal AKI )"><span class="en-term">&lt; 20 mEq/L</span>.</td>
+                <td data-label="نخر أنبوبي حاد داخلي ( Intrinsic ATN )"><span class="en-term">&gt; 40 mEq/L</span>.</td>
               </tr>
               <tr>
-                <td><strong>أسمولية البول والكثافة النوعية (<span class="en-term">Urine Osmolality</span>)</strong></td>
-                <td>بول مركز (<span class="en-term">&gt; 500 mOsm/kg | Specific Gravity &gt; 1.020</span>).</td>
-                <td>بول مخفف فاقد القدرة على التركيز (<span class="en-term">&lt; 350 mOsm/kg | SG ~1.010 Isosthenuria</span>).</td>
+                <td data-label="المؤشر المعملي ( Diagnostic Index )"><strong>أسمولية البول والكثافة النوعية (<span class="en-term">Urine Osmolality</span>)</strong></td>
+                <td data-label="قصور ما قبل الكلوي ( Pre-Renal AKI )">بول مركز (<span class="en-term">&gt; 500 mOsm/kg | Specific Gravity &gt; 1.020</span>).</td>
+                <td data-label="نخر أنبوبي حاد داخلي ( Intrinsic ATN )">بول مخفف فاقد القدرة على التركيز (<span class="en-term">&lt; 350 mOsm/kg | SG ~1.010 Isosthenuria</span>).</td>
               </tr>
               <tr>
-                <td><strong>نسبة اليوريا للكرياتينين (<span class="en-term">BUN : Cr Ratio</span>) والرواسب</strong></td>
-                <td><span class="en-term">&gt; 20 : 1</span> | أسطوانات شفافة (<span class="en-term">Bland / Hyaline Casts</span>).</td>
-                <td><span class="en-term">10–15 : 1</span> | أسطوانات حبيبية بنية طينية (<span class="en-term">Muddy Brown Granular &amp; Epithelial Casts</span>).</td>
+                <td data-label="المؤشر المعملي ( Diagnostic Index )"><strong>نسبة اليوريا للكرياتينين (<span class="en-term">BUN : Cr Ratio</span>) والرواسب</strong></td>
+                <td data-label="قصور ما قبل الكلوي ( Pre-Renal AKI )"><span class="en-term">&gt; 20 : 1</span> | أسطوانات شفافة (<span class="en-term">Bland / Hyaline Casts</span>).</td>
+                <td data-label="نخر أنبوبي حاد داخلي ( Intrinsic ATN )"><span class="en-term">10–15 : 1</span> | أسطوانات حبيبية بنية طينية (<span class="en-term">Muddy Brown Granular &amp; Epithelial Casts</span>).</td>
               </tr>
             </tbody>
           </table>
@@ -1972,28 +2015,28 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>1. Acute Hemolytic Reaction (AHTR)</strong></td>
-                <td>عدم توافق فصائل <span class="en-term">ABO Incompatibility (IgM Complement Intravascular Hemolysis)</span>.</td>
-                <td>حمى ورعشة فورية، ألم شديد بالظهر/الجنب ومكان الكانيولا، هبوط ضغط، <strong>بول أحمر/بني (<span class="en-term">Hemoglobinuria</span>)</strong>، نزيف <span class="en-term">DIC</span>، وفشل كلوي.</td>
-                <td>إيقاف النقل فوراً + إرواء بمحلول ملحي <span class="en-term">0.9% NS</span> + <span class="generic-pill">Furosemide</span> للحفاظ على إدرار البول <span class="en-term">&gt; 1–2 mL/kg/hr</span> ومنع ترسب الهيموجلوبين بالكلى.</td>
+                <td data-label="نوع التفاعل ( Reaction Type )"><strong>1. Acute Hemolytic Reaction (AHTR)</strong></td>
+                <td data-label="الآلية المناعية والسبب">عدم توافق فصائل <span class="en-term">ABO Incompatibility (IgM Complement Intravascular Hemolysis)</span>.</td>
+                <td data-label="الصورة الإكلينيكية المميزة ( Key Bedside Features )">حمى ورعشة فورية، ألم شديد بالظهر/الجنب ومكان الكانيولا، هبوط ضغط، <strong>بول أحمر/بني (<span class="en-term">Hemoglobinuria</span>)</strong>، نزيف <span class="en-term">DIC</span>، وفشل كلوي.</td>
+                <td data-label="العلاج الفوري والوقاية ( Management &amp; Prevention )">إيقاف النقل فوراً + إرواء بمحلول ملحي <span class="en-term">0.9% NS</span> + <span class="generic-pill">Furosemide</span> للحفاظ على إدرار البول <span class="en-term">&gt; 1–2 mL/kg/hr</span> ومنع ترسب الهيموجلوبين بالكلى.</td>
               </tr>
               <tr>
-                <td><strong>2. Febrile Non-Hemolytic (FNHTR)</strong></td>
-                <td>سيتوكينات متراكمة بالكيس أو أجسام مضادة ضد كرات الدم البيضاء (<span class="en-term">Anti-HLA</span>).</td>
-                <td>ارتفاع حرارة <span class="en-term">&ge; 1°C</span> ورعشة بدون تكسير دم ولا هبوط ضغط ولا ضيق تنفس (تشخيص بالاستبعاد!).</td>
-                <td>إيقاف النقل واستبعاد الانحلال والتلوث البكتيري + <span class="generic-pill">Paracetamol</span>؛ الوقاية: <strong>دم مفلتر منزوع كرات الدم البيضاء (<span class="en-term">Leukoreduced Blood</span>)</strong>.</td>
+                <td data-label="نوع التفاعل ( Reaction Type )"><strong>2. Febrile Non-Hemolytic (FNHTR)</strong></td>
+                <td data-label="الآلية المناعية والسبب">سيتوكينات متراكمة بالكيس أو أجسام مضادة ضد كرات الدم البيضاء (<span class="en-term">Anti-HLA</span>).</td>
+                <td data-label="الصورة الإكلينيكية المميزة ( Key Bedside Features )">ارتفاع حرارة <span class="en-term">&ge; 1°C</span> ورعشة بدون تكسير دم ولا هبوط ضغط ولا ضيق تنفس (تشخيص بالاستبعاد!).</td>
+                <td data-label="العلاج الفوري والوقاية ( Management &amp; Prevention )">إيقاف النقل واستبعاد الانحلال والتلوث البكتيري + <span class="generic-pill">Paracetamol</span>؛ الوقاية: <strong>دم مفلتر منزوع كرات الدم البيضاء (<span class="en-term">Leukoreduced Blood</span>)</strong>.</td>
               </tr>
               <tr>
-                <td><strong>3. Allergic vs Anaphylactic</strong></td>
-                <td>حساسية لبروتينات بلازما المتبرع؛ أو <strong>نقص <span class="en-term">IgA</span> الخلقي مع وجود <span class="en-term">Anti-IgA</span></strong> (في الصدمة التأقية).</td>
-                <td><em>البسيط:</em> أرتيكاريا وحكة فقط بدون ضيق تنفس.<br><em>التأقي (<span class="en-term">Anaphylaxis</span>):</em> صرير حنجري، تزييق، هبوط ضغط، ووذمة وعائية بعد قطرات قليلة!</td>
-                <td><em>الأرتيكاريا البسيطة فقط:</em> الإيقاف المؤقت + مضاد هستامين، وإذا اختفت خلال 30 دقيقة يمكن استئناف النقل ببطء.<br><em>التأقي:</em> إيقاف نهائي + <strong><span class="generic-pill">IM Epinephrine 0.01 mg/kg (1:1000)</span></strong>؛ الوقاية: <strong>كرات دم مغسولة (<span class="en-term">Washed RBCs</span>)</strong>.</td>
+                <td data-label="نوع التفاعل ( Reaction Type )"><strong>3. Allergic vs Anaphylactic</strong></td>
+                <td data-label="الآلية المناعية والسبب">حساسية لبروتينات بلازما المتبرع؛ أو <strong>نقص <span class="en-term">IgA</span> الخلقي مع وجود <span class="en-term">Anti-IgA</span></strong> (في الصدمة التأقية).</td>
+                <td data-label="الصورة الإكلينيكية المميزة ( Key Bedside Features )"><em>البسيط:</em> أرتيكاريا وحكة فقط بدون ضيق تنفس.<br><em>التأقي (<span class="en-term">Anaphylaxis</span>):</em> صرير حنجري، تزييق، هبوط ضغط، ووذمة وعائية بعد قطرات قليلة!</td>
+                <td data-label="العلاج الفوري والوقاية ( Management &amp; Prevention )"><em>الأرتيكاريا البسيطة فقط:</em> الإيقاف المؤقت + مضاد هستامين، وإذا اختفت خلال 30 دقيقة يمكن استئناف النقل ببطء.<br><em>التأقي:</em> إيقاف نهائي + <strong><span class="generic-pill">IM Epinephrine 0.01 mg/kg (1:1000)</span></strong>؛ الوقاية: <strong>كرات دم مغسولة (<span class="en-term">Washed RBCs</span>)</strong>.</td>
               </tr>
               <tr>
-                <td><strong>4. TRALI vs 5. TACO</strong></td>
-                <td><em>TRALI:</em> أجسام مضادة بالبلازما ضد العدلات.<br><em>TACO:</em> فرط حجم سائل وسرعة نقل.</td>
-                <td><em>TRALI:</em> حمى + <strong>هبوط ضغط</strong> + <span class="en-term">Normal JVP/BNP</span>.<br><em>TACO:</em> <strong>ارتفاع ضغط</strong> + <span class="en-term">Raised JVP/Hepatomegaly + High BNP</span>.</td>
-                <td><em>TRALI:</em> أكسجين و<span class="en-term">PEEP</span> (ممنوع اللازيكس!).<br><em>TACO:</em> إجلاس الطفل + <span class="generic-pill">IV Furosemide (Lasix)</span>؛ الوقاية: النقل البطيء <span class="en-term">2–5 mL/kg/hr</span>.</td>
+                <td data-label="نوع التفاعل ( Reaction Type )"><strong>4. TRALI vs 5. TACO</strong></td>
+                <td data-label="الآلية المناعية والسبب"><em>TRALI:</em> أجسام مضادة بالبلازما ضد العدلات.<br><em>TACO:</em> فرط حجم سائل وسرعة نقل.</td>
+                <td data-label="الصورة الإكلينيكية المميزة ( Key Bedside Features )"><em>TRALI:</em> حمى + <strong>هبوط ضغط</strong> + <span class="en-term">Normal JVP/BNP</span>.<br><em>TACO:</em> <strong>ارتفاع ضغط</strong> + <span class="en-term">Raised JVP/Hepatomegaly + High BNP</span>.</td>
+                <td data-label="العلاج الفوري والوقاية ( Management &amp; Prevention )"><em>TRALI:</em> أكسجين و<span class="en-term">PEEP</span> (ممنوع اللازيكس!).<br><em>TACO:</em> إجلاس الطفل + <span class="generic-pill">IV Furosemide (Lasix)</span>؛ الوقاية: النقل البطيء <span class="en-term">2–5 mL/kg/hr</span>.</td>
               </tr>
             </tbody>
           </table>
@@ -2178,24 +2221,24 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>العمر النموذجي (<span class="en-term">Typical Age</span>)</strong></td>
-                <td>الأطفال الصغار <strong>أصغر من 5 سنوات</strong> (80% تحت 5 سنوات، الذروة 1–2 سنة).</td>
-                <td>الأطفال الأكبر سناً والمراهقون (<strong>متوسط العمر 8–11 سنة</strong>).</td>
+                <td data-label="وجه المقارنة"><strong>العمر النموذجي (<span class="en-term">Typical Age</span>)</strong></td>
+                <td data-label="مرض كاواساكي الكلاسيكي ( Classic Kawasaki Disease )">الأطفال الصغار <strong>أصغر من 5 سنوات</strong> (80% تحت 5 سنوات، الذروة 1–2 سنة).</td>
+                <td data-label="متلازمة الالتهاب متعدد الأجهزة ( MIS-C / PIMS-TS Post-COVID )">الأطفال الأكبر سناً والمراهقون (<strong>متوسط العمر 8–11 سنة</strong>).</td>
               </tr>
               <tr>
-                <td><strong>الأعراض الهضمية والصدمة (<span class="en-term">GI &amp; Shock</span>)</strong></td>
-                <td>الأعراض الهضمية خفيفة (أو <span class="en-term">Gallbladder Hydrops</span>)؛ الصدمة نادرة (&lt; 5%).</td>
-                <td><strong>أعراض هضمية عنيفة تحاكي الزائدة الدودية (85%–90%) + صدمة قلبية وضعف انقباض البطين الأيسر (50%–70%)!</strong></td>
+                <td data-label="وجه المقارنة"><strong>الأعراض الهضمية والصدمة (<span class="en-term">GI &amp; Shock</span>)</strong></td>
+                <td data-label="مرض كاواساكي الكلاسيكي ( Classic Kawasaki Disease )">الأعراض الهضمية خفيفة (أو <span class="en-term">Gallbladder Hydrops</span>)؛ الصدمة نادرة (&lt; 5%).</td>
+                <td data-label="متلازمة الالتهاب متعدد الأجهزة ( MIS-C / PIMS-TS Post-COVID )"><strong>أعراض هضمية عنيفة تحاكي الزائدة الدودية (85%–90%) + صدمة قلبية وضعف انقباض البطين الأيسر (50%–70%)!</strong></td>
               </tr>
               <tr>
-                <td><strong>صورة الدم والالتهاب (<span class="en-term">CBC &amp; Biomarkers</span>)</strong></td>
-                <td>ارتفاع كرات الدم البيضاء + <strong>ارتفاع شديد في الصفائح (<span class="en-term">Thrombocytosis &gt; 450,000</span>)</strong> في الأسبوع الثاني.</td>
-                <td><strong>نقص الليمفاويات (<span class="en-term">Marked Lymphopenia</span>) + نقص الصفائح (<span class="en-term">Thrombocytopenia</span>)</strong> + ارتفاع فلكي في <span class="en-term">Ferritin, D-Dimer, Troponin &amp; BNP</span>.</td>
+                <td data-label="وجه المقارنة"><strong>صورة الدم والالتهاب (<span class="en-term">CBC &amp; Biomarkers</span>)</strong></td>
+                <td data-label="مرض كاواساكي الكلاسيكي ( Classic Kawasaki Disease )">ارتفاع كرات الدم البيضاء + <strong>ارتفاع شديد في الصفائح (<span class="en-term">Thrombocytosis &gt; 450,000</span>)</strong> في الأسبوع الثاني.</td>
+                <td data-label="متلازمة الالتهاب متعدد الأجهزة ( MIS-C / PIMS-TS Post-COVID )"><strong>نقص الليمفاويات (<span class="en-term">Marked Lymphopenia</span>) + نقص الصفائح (<span class="en-term">Thrombocytopenia</span>)</strong> + ارتفاع فلكي في <span class="en-term">Ferritin, D-Dimer, Troponin &amp; BNP</span>.</td>
               </tr>
               <tr>
-                <td><strong>العلاج الأساسي (<span class="en-term">First-Line Therapy</span>)</strong></td>
-                <td><span class="generic-pill">IVIG 2 g/kg</span> + <span class="generic-pill">Aspirin</span> (الكورتيزون للحالات عالية الخطورة أو المقاومة).</td>
-                <td><span class="generic-pill">IVIG 2 g/kg</span> + <strong><span class="generic-pill">IV Methylprednisolone (1–2 mg/kg/day)</span> من اليوم الأول</strong> + دعم القابضات الوعائية ومضادات التجلط!</td>
+                <td data-label="وجه المقارنة"><strong>العلاج الأساسي (<span class="en-term">First-Line Therapy</span>)</strong></td>
+                <td data-label="مرض كاواساكي الكلاسيكي ( Classic Kawasaki Disease )"><span class="generic-pill">IVIG 2 g/kg</span> + <span class="generic-pill">Aspirin</span> (الكورتيزون للحالات عالية الخطورة أو المقاومة).</td>
+                <td data-label="متلازمة الالتهاب متعدد الأجهزة ( MIS-C / PIMS-TS Post-COVID )"><span class="generic-pill">IVIG 2 g/kg</span> + <strong><span class="generic-pill">IV Methylprednisolone (1–2 mg/kg/day)</span> من اليوم الأول</strong> + دعم القابضات الوعائية ومضادات التجلط!</td>
               </tr>
             </tbody>
           </table>
