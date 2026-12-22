@@ -501,7 +501,20 @@
       .app-header, .no-print { display: none !important; }
       .drug-card, .prestigious-rx-sheet { box-shadow: none !important; break-inside: avoid; }
     }
-  </style>
+  
+    /* fix (measured <480): tables scrolled inside their card; stack each row with its column label instead */
+    @media (max-width: 480px) {
+      .table-responsive{overflow-x:visible}
+      table.clinical-table{display:block;width:100%}
+      table.clinical-table thead{display:none}
+      table.clinical-table tbody,table.clinical-table tr{display:block;width:100%}
+      table.clinical-table tr{border:1px solid var(--border);border-radius:10px;margin-bottom:0.6rem;padding:0.35rem 0.5rem;background:var(--bg-surface)}
+      table.clinical-table td{display:flex;flex-wrap:wrap;gap:0.35rem;border:0;border-bottom:1px dashed var(--border);padding:0.35rem 0;width:100%}
+      table.clinical-table td:last-child{border-bottom:0}
+      table.clinical-table td::before{content:attr(data-label);font-weight:800;color:var(--text-muted);flex:0 0 auto;max-width:100%}
+      table.clinical-table td:not([data-label])::before{content:none}
+    }
+</style>
 </head>
 <body>
 
@@ -549,6 +562,11 @@
 
     <!-- ==================== TAB 1: STEPWISE CLINICAL ALGORITHMS EXPLORER ==================== -->
     <section id="tab-explorer" class="tab-panel active">
+
+      <div class="callout" style="margin:0.9rem 0;border-right:5px solid var(--accent,#0e7490);">
+        <div class="callout-title" style="font-weight:900;">📌 دي نسخة مركزة من الخوارزميات</div>
+        <p style="margin:6px 0 0;font-size:0.92rem;">الصفحة دي فيها الخوارزميات لوحدها للسرعة. <strong>المرجع الأساسي</strong> للخوارزميات هو صفحة حالات الاستقبال، لأن فيها نفس المسارات مع الحالة والتوثيق: <a href="/general-practice/apps/er-cases/index.html">حالات الاستقبال — المرجع الأساسي</a>. أي تعديل على خوارزمية بيتم هناك، والصفحة دي بتتحدّث بعده.</p>
+      </div>
       <div class="hero-banner">
         <div class="hero-text">
           <h2 id="heroPathwayTitle">🧭 Stepwise Clinical Treatment Algorithms (100% Pure English — Keep / Add-On / Switch)</h2>
