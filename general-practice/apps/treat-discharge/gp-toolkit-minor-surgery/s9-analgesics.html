@@ -1063,7 +1063,27 @@
         display: block !important;
       }
     }
-  </style>
+  
+    /* brackets stay glued to the Latin term; the term itself may still wrap if it is very long */
+    bdi[dir="ltr"]{unicode-bidi:isolate}
+
+    .paren-unit{display:inline-block;max-width:100%;unicode-bidi:isolate}
+
+    .paren-unit .en-term{padding-inline:0;padding-left:0;padding-right:0;margin:0}
+
+    /* fix (measured <480): tables scrolled inside their card; stack each row with its column label instead */
+    @media (max-width: 480px) {
+      .table-responsive{overflow-x:visible}
+      table.clinical-table{display:block;width:100%}
+      table.clinical-table thead{display:none}
+      table.clinical-table tbody,table.clinical-table tr{display:block;width:100%}
+      table.clinical-table tr{border:1px solid var(--border);border-radius:10px;margin-bottom:0.6rem;padding:0.35rem 0.5rem;background:var(--bg-surface)}
+      table.clinical-table td{display:flex;flex-wrap:wrap;gap:0.35rem;border:0;border-bottom:1px dashed var(--border);padding:0.35rem 0;width:100%}
+      table.clinical-table td:last-child{border-bottom:0}
+      table.clinical-table td::before{content:attr(data-label);font-weight:800;color:var(--text-muted);flex:0 0 auto;max-width:100%}
+      table.clinical-table td:not([data-label])::before{content:none}
+    }
+</style>
 </head>
 <body>
 
@@ -1163,9 +1183,9 @@
       <div class="level1-dashboard">
         <div class="level1-header">
           <div>
-            <div class="level1-title">🧭 الورقة الشاملة لحوكمة المسكنات وإدارة الألم (<span class="en-term">Level 1 Master Clinical Sheet: Analgesics &amp; Pain Management Physics</span>)</div>
+            <div class="level1-title">🧭 الورقة الشاملة لحوكمة المسكنات وإدارة الألم <bdi dir="ltr">(&#8288;<span class="en-term">Level 1 Master Clinical Sheet: Analgesics &amp; Pain Management Physics</span>&#8288;)</bdi></div>
             <p style="font-size:0.9rem;color:var(--text-muted);margin-top:0.25rem;">
-              مرجع الطوارئ والعيادة الفوري: سلم الألم العالمي (<span class="en-term">WHO Pain Ladder</span>)، معادلة (<span class="en-term">COX-1 vs COX-2</span>)، تكتيك (<span class="en-term">Step-Down vs Step-Up</span>)، وموانع الاستعمال القطعية في مرضى الكلى والمعدة والقلب.
+              مرجع الطوارئ والعيادة الفوري: سلم الألم العالمي <bdi dir="ltr" class="paren-unit">(<span class="en-term">WHO Pain Ladder</span>)</bdi>، معادلة <bdi dir="ltr" class="paren-unit">(<span class="en-term">COX-1 vs COX-2</span>)</bdi>، تكتيك <bdi dir="ltr" class="paren-unit">(<span class="en-term">Step-Down vs Step-Up</span>)</bdi>، وموانع الاستعمال القطعية في مرضى الكلى والمعدة والقلب.
             </p>
           </div>
           <span class="math-pill" style="font-size:0.92rem;padding:0.25rem 0.75rem;">VAS 1–10 | Max PCM 4g/d | Zero NSAIDs in CKD</span>
@@ -1173,56 +1193,56 @@
 
         <div class="level1-grid-6">
           <div class="level1-card">
-            <h3 style="color:var(--primary);">🪜 1. سلم منظمة الصحة العالمية لتسكين الألم (<span class="en-term">WHO 3-Step Pain Ladder &amp; VAS Scale</span>)</h3>
+            <h3 style="color:var(--primary);">🪜 1. سلم منظمة الصحة العالمية لتسكين الألم <bdi dir="ltr">(&#8288;<span class="en-term">WHO 3-Step Pain Ladder &amp; VAS Scale</span>&#8288;)</bdi></h3>
             <div class="formula-box">
-              • <strong>الدرجة الأولى (<span class="en-term">Step 1: Mild Pain — VAS 1–3/10</span>):</strong> مسكنات غير أفيونية (<span class="en-term">Non-Opioids</span>): باراسيتامول (<span class="generic-pill">Paracetamol</span>: <span class="trade-pill">Panadol</span> / <span class="trade-pill">Perfalgan</span>) أو (<span class="en-term">NSAIDs</span>) ± أدوية مساعدة (<span class="en-term">Adjuvants</span>).<br>
-              • <strong>الدرجة الثانية (<span class="en-term">Step 2: Moderate Pain — VAS 4–6/10</span>):</strong> أفيونيات ضعيفة (<span class="en-term">Weak Opioids</span>: <span class="generic-pill">Tramadol</span> [<span class="trade-pill">Amydol</span> / <span class="trade-pill">Tamol</span>] أو <span class="generic-pill">Codeine</span>) بالتكامل مع مسكنات الدرجة الأولى.<br>
-              • <strong>الدرجة الثالثة (<span class="en-term">Step 3: Severe Pain — VAS 7–10/10</span>):</strong> أفيونيات قوية (<span class="en-term">Strong Opioids</span>: <span class="generic-pill">Morphine</span>، <span class="generic-pill">Fentanyl</span>، <span class="generic-pill">Pethidine</span>، أو <span class="generic-pill">Nalbuphine</span> [<span class="trade-pill">Nalufin</span>]) ± مسكنات غير أفيونية.
+              • <strong>الدرجة الأولى <bdi dir="ltr">(&#8288;<span class="en-term">Step 1: Mild Pain — VAS 1–3/10</span>&#8288;)</bdi>:</strong> مسكنات غير أفيونية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Non-Opioids</span>)</bdi>: باراسيتامول (<span class="generic-pill">Paracetamol</span>: <span class="trade-pill">Panadol</span> / <span class="trade-pill">Perfalgan</span>) أو <bdi dir="ltr" class="paren-unit">(<span class="en-term">NSAIDs</span>)</bdi> ± أدوية مساعدة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Adjuvants</span>)</bdi>.<br>
+              • <strong>الدرجة الثانية <bdi dir="ltr">(&#8288;<span class="en-term">Step 2: Moderate Pain — VAS 4–6/10</span>&#8288;)</bdi>:</strong> أفيونيات ضعيفة <bdi dir="ltr">(&#8288;<span class="en-term">Weak Opioids</span>: <span class="generic-pill">Tramadol</span> [<span class="trade-pill">Amydol</span> / <span class="trade-pill">Tamol</span>] أو <span class="generic-pill">Codeine</span>&#8288;)</bdi> بالتكامل مع مسكنات الدرجة الأولى.<br>
+              • <strong>الدرجة الثالثة <bdi dir="ltr">(&#8288;<span class="en-term">Step 3: Severe Pain — VAS 7–10/10</span>&#8288;)</bdi>:</strong> أفيونيات قوية <bdi dir="ltr">(&#8288;<span class="en-term">Strong Opioids</span>: <span class="generic-pill">Morphine</span>، <span class="generic-pill">Fentanyl</span>، <span class="generic-pill">Pethidine</span>، أو <span class="generic-pill">Nalbuphine</span> [<span class="trade-pill">Nalufin</span>]) ± مسكنات غير أفيونية.
             </div>
           </div>
 
           <div class="level1-card">
-            <h3 style="color:var(--accent);">🧬 2. الفارق الفسيولوجي الحاسم (<span class="en-term">COX-1 Constitutive vs COX-2 Inducible</span>)</h3>
+            <h3 style="color:var(--accent);">🧬 2. الفارق الفسيولوجي الحاسم (<span class="en-term">COX-1 Constitutive vs COX-2 Inducible</span>&#8288;)</bdi></h3>
             <div class="formula-box">
-              • <strong>إنزيم كوكس-1 الحامي (<span class="en-term">COX-1 Constitutive Housekeeping Enzyme</span>):</strong> يفرز (<span class="en-term">PGE2 &amp; PGI2</span>) لحماية جدار المعدة بالمخاط والبيكربونات (<span class="en-term">Gastric Mucosal Barrier</span>) وتوسيع الشريان الكلوي الوارد (<span class="en-term">Afferent Arteriole Vasodilation</span>). تثبيطه بواسطة (<span class="en-term">Non-Selective NSAIDs</span>: <span class="trade-pill">Ketolak</span> / <span class="trade-pill">Voltaren</span>) يسبب قرحة نازفة وفشلاً كلوياً حاداً!<br>
-              • <strong>إنزيم كوكس-2 الالتهابي (<span class="en-term">COX-2 Inducible Inflammatory Enzyme</span>):</strong> يُستحث في بؤرة الالتهاب. تثبيطه انتقائياً (<span class="en-term">Selective COX-2 Inhibitors</span>: <span class="trade-pill">Celebrex</span> / <span class="trade-pill">Arthrofast</span>) يحمي المعدة، لكنه يزيد نسبياً خطر التجلط الوعائي (<span class="en-term">Cardiovascular Thrombotic Risk</span>) ولا يحمي الكلى!
+              • <strong>إنزيم كوكس-1 الحامي <bdi dir="ltr">(&#8288;<span class="en-term">COX-1 Constitutive Housekeeping Enzyme</span>&#8288;)</bdi>:</strong> يفرز <bdi dir="ltr" class="paren-unit">(<span class="en-term">PGE2 &amp; PGI2</span>)</bdi> لحماية جدار المعدة بالمخاط والبيكربونات <bdi dir="ltr" class="paren-unit">(<span class="en-term">Gastric Mucosal Barrier</span>)</bdi> وتوسيع الشريان الكلوي الوارد <bdi dir="ltr">(&#8288;<span class="en-term">Afferent Arteriole Vasodilation</span>&#8288;)</bdi>. تثبيطه بواسطة <bdi dir="ltr">(&#8288;<span class="en-term">Non-Selective NSAIDs</span>: <span class="trade-pill">Ketolak</span> / <span class="trade-pill">Voltaren</span>&#8288;)</bdi> يسبب قرحة نازفة وفشلاً كلوياً حاداً!<br>
+              • <strong>إنزيم كوكس-2 الالتهابي <bdi dir="ltr">(&#8288;<span class="en-term">COX-2 Inducible Inflammatory Enzyme</span>&#8288;)</bdi>:</strong> يُستحث في بؤرة الالتهاب. تثبيطه انتقائياً <bdi dir="ltr">(&#8288;<span class="en-term">Selective COX-2 Inhibitors</span>: <span class="trade-pill">Celebrex</span> / <span class="trade-pill">Arthrofast</span>&#8288;)</bdi> يحمي المعدة، لكنه يزيد نسبياً خطر التجلط الوعائي <bdi dir="ltr">(&#8288;<span class="en-term">Cardiovascular Thrombotic Risk</span>&#8288;)</bdi> ولا يحمي الكلى!
             </div>
           </div>
 
           <div class="level1-card">
-            <h3 style="color:#d97706;">🔄 3. تكتيك الألم الحاد مقابل المزمن (<span class="en-term">Step-Down vs Step-Up Strategy</span>)</h3>
+            <h3 style="color:#d97706;">🔄 3. تكتيك الألم الحاد مقابل المزمن <bdi dir="ltr" class="paren-unit">(<span class="en-term">Step-Down vs Step-Up Strategy</span>)</bdi></h3>
             <div class="formula-box">
-              • <strong>الألم الحاد العاصف بالاستقبال (<span class="en-term">Acute Pain: Step-Down Approach</span>):</strong> في المغص الكلوي أو المراري الحاد (<span class="math-pill">VAS 8–10</span>)، ابدأ من قمة السلم بأقوى مسكن وريدي آمن لكسر شوكة الألم فوراً (<span class="trade-pill">Nalufin 10–20mg IV</span> أو <span class="trade-pill">Ketolak 30mg IV Slow</span> إذا الكلى سليمة)، ثم اهبط عند التخريج لمسكن فموي من الدرجة الأولى (<span class="trade-pill">Panadol</span>).<br>
-              • <strong>الألم المزمن بالعيادة (<span class="en-term">Chronic Pain: Step-Up Approach</span>):</strong> في خشونة المفاصل أو ألم الظهر المزمن، ابدأ من قاعدة السلم بـ (<span class="generic-pill">Paracetamol</span>) بانتظام، ثم اصعد بحذر إلى (<span class="en-term">Selective COX-2 Inhibitor</span>: <span class="trade-pill">Celebrex</span>) لأقصر مدة، ثم (<span class="en-term">Weak Opioid</span>: <span class="trade-pill">Amydol</span>) عند الضرورة القصوى.
+              • <strong>الألم الحاد العاصف بالاستقبال <bdi dir="ltr">(&#8288;<span class="en-term">Acute Pain: Step-Down Approach</span>&#8288;)</bdi>:</strong> في المغص الكلوي أو المراري الحاد (<span class="math-pill">VAS 8–10</span>)، ابدأ من قمة السلم بأقوى مسكن وريدي آمن لكسر شوكة الألم فوراً (<span class="trade-pill">Nalufin 10–20mg IV</span> أو <span class="trade-pill">Ketolak 30mg IV Slow</span> إذا الكلى سليمة)، ثم اهبط عند التخريج لمسكن فموي من الدرجة الأولى (<span class="trade-pill">Panadol</span>).<br>
+              • <strong>الألم المزمن بالعيادة <bdi dir="ltr">(&#8288;<span class="en-term">Chronic Pain: Step-Up Approach</span>&#8288;)</bdi>:</strong> في خشونة المفاصل أو ألم الظهر المزمن، ابدأ من قاعدة السلم بـ (<span class="generic-pill">Paracetamol</span>) بانتظام، ثم اصعد بحذر إلى <bdi dir="ltr">(&#8288;<span class="en-term">Selective COX-2 Inhibitor</span>: <span class="trade-pill">Celebrex</span>&#8288;)</bdi> لأقصر مدة، ثم <bdi dir="ltr" class="paren-unit">(<span class="en-term">Weak Opioid</span>: <span class="trade-pill">Amydol</span>)</bdi> عند الضرورة القصوى.
             </div>
           </div>
 
           <div class="level1-card">
-            <h3 style="color:var(--danger);">🚨 4. الجريمة الكلوية القاتلة (<span class="en-term">The CKD Nephric Homicide &amp; ATN</span>)</h3>
+            <h3 style="color:var(--danger);">🚨 4. الجريمة الكلوية القاتلة <bdi dir="ltr">(&#8288;<span class="en-term">The CKD Nephric Homicide &amp; ATN</span>&#8288;)</bdi></h3>
             <div class="formula-box">
-              • <strong>الآلية الباثوفسيولوجية:</strong> مريض القصور الكلوي المزمن (<span class="en-term">CKD Stage 3–5 / eGFR &lt; 60</span>) يعتمد كلياً على البروستاجلاندين (<span class="en-term">PGE2 / PGI2</span>) لإبقاء الشريان الكلوي الوارد مفتوحاً (<span class="en-term">Afferent Vasodilation</span>).<br>
-              • <strong>الرصاصة القاتلة:</strong> حقن أمبول (<span class="trade-pill">Ketolak</span> أو <span class="trade-pill">Voltaren</span>) يغلق الشريان الوارد فجأة فيسقط الضغط الكبيبي، ويتوقف البول خلال <span class="math-pill">24 Hours</span> بتموت أنبوبي حاد (<span class="en-term">Acute Tubular Necrosis — ATN</span>) وارتشاح رئوي!<br>
+              • <strong>الآلية الباثوفسيولوجية:</strong> مريض القصور الكلوي المزمن <bdi dir="ltr" class="paren-unit">(<span class="en-term">CKD Stage 3–5 / eGFR &lt; 60</span>)</bdi> يعتمد كلياً على البروستاجلاندين <bdi dir="ltr" class="paren-unit">(<span class="en-term">PGE2 / PGI2</span>)</bdi> لإبقاء الشريان الكلوي الوارد مفتوحاً <bdi dir="ltr" class="paren-unit">(<span class="en-term">Afferent Vasodilation</span>)</bdi>.<br>
+              • <strong>الرصاصة القاتلة:</strong> حقن أمبول (<span class="trade-pill">Ketolak</span> أو <span class="trade-pill">Voltaren</span>) يغلق الشريان الوارد فجأة فيسقط الضغط الكبيبي، ويتوقف البول خلال <span class="math-pill">24 Hours</span> بتموت أنبوبي حاد <bdi dir="ltr" class="paren-unit">(<span class="en-term">Acute Tubular Necrosis — ATN</span>)</bdi> وارتشاح رئوي!<br>
               • <strong>البديل الآمن الوحيد:</strong> (<span class="generic-pill">Paracetamol</span>: <span class="trade-pill">Panadol</span> / <span class="trade-pill">Perfalgan 1g IV</span>).
             </div>
           </div>
 
           <div class="level1-card">
-            <h3 style="color:#7c3aed;">🩸 5. فخ نزيف المعدة والدمج الوقائي (<span class="en-term">Peptic Ulcer Hemorrhage Trap &amp; PPI Shield</span>)</h3>
+            <h3 style="color:#7c3aed;">🩸 5. فخ نزيف المعدة والدمج الوقائي <bdi dir="ltr">(&#8288;<span class="en-term">Peptic Ulcer Hemorrhage Trap &amp; PPI Shield</span>&#8288;)</bdi></h3>
             <div class="formula-box">
-              • <strong>الفخ الكارثي:</strong> كتابة أقراص (<span class="trade-pill">Cataflam</span> أو <span class="trade-pill">Brufen</span> أو <span class="trade-pill">Ketofan</span>) بجرعات عالية لمدة أسبوعين دون سؤال المريض عن تاريخ قرحة المعدة (<span class="en-term">Silent Peptic Ulcer Disease — PUD</span>) يدمر دفاعات (<span class="en-term">COX-1</span>) ويفجر نزيفاً علوياً صاعقاً (<span class="en-term">Hematemesis &amp; Coffee-Ground Vomitus</span>)!<br>
-              • <strong>قاعدة الحماية الإجبارية:</strong> عند الاضطرار لوصف (<span class="en-term">NSAID</span>) لمريض لديه حساسية معدية، ادمجه إجبارياً مع مثبط مضخة البروتون (<span class="generic-pill">Pantoprazole</span>: <span class="trade-pill">Controloc 40mg Tab</span>) قرص قبل الإفطار بـ 30 دقيقة، أو استبدله بـ (<span class="trade-pill">Celebrex</span> + <span class="trade-pill">Controloc</span>).
+              • <strong>الفخ الكارثي:</strong> كتابة أقراص (<span class="trade-pill">Cataflam</span> أو <span class="trade-pill">Brufen</span> أو <span class="trade-pill">Ketofan</span>) بجرعات عالية لمدة أسبوعين دون سؤال المريض عن تاريخ قرحة المعدة <bdi dir="ltr">(&#8288;<span class="en-term">Silent Peptic Ulcer Disease — PUD</span>&#8288;)</bdi> يدمر دفاعات <bdi dir="ltr" class="paren-unit">(<span class="en-term">COX-1</span>)</bdi> ويفجر نزيفاً علوياً صاعقاً <bdi dir="ltr">(&#8288;<span class="en-term">Hematemesis &amp; Coffee-Ground Vomitus</span>&#8288;)</bdi>!<br>
+              • <strong>قاعدة الحماية الإجبارية:</strong> عند الاضطرار لوصف <bdi dir="ltr" class="paren-unit">(<span class="en-term">NSAID</span>)</bdi> لمريض لديه حساسية معدية، ادمجه إجبارياً مع مثبط مضخة البروتون (<span class="generic-pill">Pantoprazole</span>: <span class="trade-pill">Controloc 40mg Tab</span>) قرص قبل الإفطار بـ 30 دقيقة، أو استبدله بـ (<span class="trade-pill">Celebrex</span> + <span class="trade-pill">Controloc</span>).
             </div>
           </div>
 
           <div class="level1-card">
-            <h3 style="color:var(--success);">⚖️ 6. القواعد الذهبية للتوثيق الشرعي (<span class="en-term">5-Point Medico-Legal Documentation</span>)</h3>
+            <h3 style="color:var(--success);">⚖️ 6. القواعد الذهبية للتوثيق الشرعي <bdi dir="ltr">(&#8288;<span class="en-term">5-Point Medico-Legal Documentation</span>&#8288;)</bdi></h3>
             <div class="formula-box">
               قبل وبعد إعطاء أي أمبول مسكن في الاستقبال، سجل في التذكرة:<br>
-              1️⃣ درجة الألم على (<span class="en-term">Visual Analog Scale — VAS .../10</span>) عند الدخول.<br>
-              2️⃣ نفي موانع الاستعمال (<span class="en-term">No History of PUD, GI Bleeding, or Renal Impairment / CKD</span>).<br>
-              3️⃣ المؤشرات الحيوية قبل الحقن (<span class="en-term">Pre-Injection BP &amp; HR</span>) لنفي الصدمة.<br>
+              1️⃣ درجة الألم على <bdi dir="ltr">(&#8288;<span class="en-term">Visual Analog Scale — VAS .../10</span>&#8288;)</bdi> عند الدخول.<br>
+              2️⃣ نفي موانع الاستعمال <bdi dir="ltr">(&#8288;<span class="en-term">No History of PUD, GI Bleeding, or Renal Impairment / CKD</span>&#8288;)</bdi>.<br>
+              3️⃣ المؤشرات الحيوية قبل الحقن <bdi dir="ltr" class="paren-unit">(<span class="en-term">Pre-Injection BP &amp; HR</span>)</bdi> لنفي الصدمة.<br>
               4️⃣ اسم الدواء، التركيز، طريقة الإعطاء (وريدي ببطء في <span class="math-pill">100 ml Normal Saline</span> أو عضل عميق)، والساعة.<br>
-              5️⃣ إعادة التقييم بعد <span class="math-pill">30 Minutes</span> (<span class="en-term">Post-Injection VAS .../10 &amp; Vital Stability</span>).
+              5️⃣ إعادة التقييم بعد <span class="math-pill">30 Minutes</span> <bdi dir="ltr">(&#8288;<span class="en-term">Post-Injection VAS .../10 &amp; Vital Stability</span>&#8288;)</bdi>.
             </div>
           </div>
         </div>
@@ -1239,76 +1259,76 @@
           <div class="micro-header-left">
             <input type="checkbox" class="micro-complete-cb" data-id="1" onclick="markMicroComplete(1, this, event)" title="تحديد كمكتمل" />
             <span class="micro-num-badge">محطة 1</span>
-            <h2 class="micro-title">سلم منظمة الصحة العالمية لتسكين الألم (<span class="en-term">WHO 3-Step Analgesic Ladder</span>) ومقياس الألم البصري (<span class="en-term">Visual Analog Scale — VAS 1–10</span>)</h2>
+            <h2 class="micro-title">سلم منظمة الصحة العالمية لتسكين الألم <bdi dir="ltr" class="paren-unit">(<span class="en-term">WHO 3-Step Analgesic Ladder</span>)</bdi> ومقياس الألم البصري <bdi dir="ltr">(&#8288;<span class="en-term">Visual Analog Scale — VAS 1–10</span>&#8288;)</bdi></h2>
           </div>
           <span style="font-weight:900;color:var(--primary);">▼</span>
         </div>
         <div class="micro-body">
           <div class="alert-box alert-danger">
-            <strong>🚨 الكارثة الفادحة في الاستقبال والعيادات المصرية (<span class="en-term">The Blind Analgesic Prescribing Crisis</span>):</strong><br>
-            يُعامل أمبول (<span class="trade-pill">Ketolak</span>) أو حقنة (<span class="trade-pill">Voltaren</span>) في كثير من غرف الطوارئ كأنهما ماء معقم يُعطى لكل من يصرخ من الألم، دون أي تقييم لدرجة الألم أو وعي بالفسيولوجيا المرضية لتأثير هذه الأدوية على خلايا الكلى (<span class="en-term">Renal Glomerular Hemodynamics</span>) وجدار المعدة (<span class="en-term">Gastric Mucosal Barrier</span>). إدارة الألم الاحترافية تبدأ بتحويل شكوى المريض الذاتية إلى رقم إكلينيكي منضبط!
+            <strong>🚨 الكارثة الفادحة في الاستقبال والعيادات المصرية <bdi dir="ltr">(&#8288;<span class="en-term">The Blind Analgesic Prescribing Crisis</span>&#8288;)</bdi>:</strong><br>
+            يُعامل أمبول (<span class="trade-pill">Ketolak</span>) أو حقنة (<span class="trade-pill">Voltaren</span>) في كثير من غرف الطوارئ كأنهما ماء معقم يُعطى لكل من يصرخ من الألم، دون أي تقييم لدرجة الألم أو وعي بالفسيولوجيا المرضية لتأثير هذه الأدوية على خلايا الكلى <bdi dir="ltr" class="paren-unit">(<span class="en-term">Renal Glomerular Hemodynamics</span>)</bdi> وجدار المعدة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Gastric Mucosal Barrier</span>)</bdi>. إدارة الألم الاحترافية تبدأ بتحويل شكوى المريض الذاتية إلى رقم إكلينيكي منضبط!
           </div>
 
-          <h3 class="section-h3">1. المفهوم الفسيولوجي لسلم منظمة الصحة العالمية (<span class="en-term">WHO Analgesic Ladder Mechanics</span>)</h3>
+          <h3 class="section-h3">1. المفهوم الفسيولوجي لسلم منظمة الصحة العالمية <bdi dir="ltr">(&#8288;<span class="en-term">WHO Analgesic Ladder Mechanics</span>&#8288;)</bdi></h3>
           <p>
-            صُمم سلم منظمة الصحة العالمية (<span class="en-term">WHO Pain Ladder</span>) كبروتوكول حركي تدريجي يتكون من <strong>ثلاث درجات (<span class="en-term">3 Clinical Tiers</span>)</strong>، لتوجيه الطبيب في اختيار القوة الفارماكولوجية للمسكن بناءً على شدة الألم التي يصفها المريض من <span class="math-pill">1</span> إلى <span class="math-pill">10</span> على مقياس الألم البصري أو الرقمي (<span class="en-term">Visual Analog Scale — VAS / Numeric Rating Scale — NRS</span>):
+            صُمم سلم منظمة الصحة العالمية <bdi dir="ltr" class="paren-unit">(<span class="en-term">WHO Pain Ladder</span>)</bdi> كبروتوكول حركي تدريجي يتكون من <strong>ثلاث درجات <bdi dir="ltr" class="paren-unit">(<span class="en-term">3 Clinical Tiers</span>)</bdi></strong>، لتوجيه الطبيب في اختيار القوة الفارماكولوجية للمسكن بناءً على شدة الألم التي يصفها المريض من <span class="math-pill">1</span> إلى <span class="math-pill">10</span> على مقياس الألم البصري أو الرقمي <bdi dir="ltr">(&#8288;<span class="en-term">Visual Analog Scale — VAS / Numeric Rating Scale — NRS</span>&#8288;)</bdi>:
           </p>
 
           <div class="table-wrap">
             <table class="clinical-table">
               <thead>
                 <tr>
-                  <th>درجة السلم (<span class="en-term">WHO Step</span>)</th>
-                  <th>شدة الألم (<span class="en-term">VAS Score</span>)</th>
-                  <th>العائلة الدوائية الحاكمة (<span class="en-term">Pharmacological Class</span>)</th>
-                  <th>أمثلة السوق المصري (<span class="en-term">Egyptian Market Examples</span>)</th>
-                  <th>الأدوية المساعدة (<span class="en-term">Adjuvants</span>)</th>
+                  <th>درجة السلم <bdi dir="ltr" class="paren-unit">(<span class="en-term">WHO Step</span>)</bdi></th>
+                  <th>شدة الألم <bdi dir="ltr" class="paren-unit">(<span class="en-term">VAS Score</span>)</bdi></th>
+                  <th>العائلة الدوائية الحاكمة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Pharmacological Class</span>)</bdi></th>
+                  <th>أمثلة السوق المصري <bdi dir="ltr" class="paren-unit">(<span class="en-term">Egyptian Market Examples</span>)</bdi></th>
+                  <th>الأدوية المساعدة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Adjuvants</span>)</bdi></th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>الدرجة الأولى (<span class="en-term">Step 1: Mild Pain</span>)</strong></td>
-                  <td><span class="math-pill">VAS 1 – 3 / 10</span><br>(ألم خفيف محتمل لا يعيق النوم)</td>
-                  <td>مسكنات غير أفيونية (<span class="en-term">Non-Opioid Analgesics</span>): باراسيتامول أو مضادات التهاب غير ستيرويدية بجرعة صغيرة</td>
-                  <td>
+                  <td data-label="درجة السلم ( WHO Step )"><strong>الدرجة الأولى <bdi dir="ltr" class="paren-unit">(<span class="en-term">Step 1: Mild Pain</span>)</bdi></strong></td>
+                  <td data-label="شدة الألم ( VAS Score )"><span class="math-pill">VAS 1 – 3 / 10</span><br>(ألم خفيف محتمل لا يعيق النوم)</td>
+                  <td data-label="العائلة الدوائية الحاكمة ( Pharmacological Class )">مسكنات غير أفيونية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Non-Opioid Analgesics</span>)</bdi>: باراسيتامول أو مضادات التهاب غير ستيرويدية بجرعة صغيرة</td>
+                  <td data-label="أمثلة السوق المصري ( Egyptian Market Examples )">
                     • <span class="generic-pill">Paracetamol</span> (<span class="trade-pill">Panadol</span> / <span class="trade-pill">Cetal</span> / <span class="trade-pill">Paramol</span>)<br>
                     • <span class="generic-pill">Ibuprofen</span> (<span class="trade-pill">Brufen 400mg</span>)<br>
                     • <span class="generic-pill">Celecoxib</span> (<span class="trade-pill">Celebrex 100–200mg</span>)
                   </td>
-                  <td>± باسط عضلات (<span class="en-term">Muscle Relaxants</span>: <span class="trade-pill">Sirdalud</span>) أو مضاد تقلصات (<span class="trade-pill">Visceralgine</span>)</td>
+                  <td data-label="الأدوية المساعدة ( Adjuvants )">± باسط عضلات <bdi dir="ltr" class="paren-unit">(<span class="en-term">Muscle Relaxants</span>: <span class="trade-pill">Sirdalud</span>)</bdi> أو مضاد تقلصات (<span class="trade-pill">Visceralgine</span>)</td>
                 </tr>
                 <tr>
-                  <td><strong>الدرجة الثانية (<span class="en-term">Step 2: Moderate Pain</span>)</strong></td>
-                  <td><span class="math-pill">VAS 4 – 6 / 10</span><br>(ألم متوسط يعيق النشاط اليومي)</td>
-                  <td>أفيونيات ضعيفة للألم المتوسط (<span class="en-term">Weak Opioids</span>) <strong>بالتكامل مع</strong> مسكنات الدرجة الأولى (<span class="en-term">Multimodal Synergy</span>)</td>
-                  <td>
+                  <td data-label="درجة السلم ( WHO Step )"><strong>الدرجة الثانية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Step 2: Moderate Pain</span>)</bdi></strong></td>
+                  <td data-label="شدة الألم ( VAS Score )"><span class="math-pill">VAS 4 – 6 / 10</span><br>(ألم متوسط يعيق النشاط اليومي)</td>
+                  <td data-label="العائلة الدوائية الحاكمة ( Pharmacological Class )">أفيونيات ضعيفة للألم المتوسط <bdi dir="ltr" class="paren-unit">(<span class="en-term">Weak Opioids</span>)</bdi> <strong>بالتكامل مع</strong> مسكنات الدرجة الأولى <bdi dir="ltr" class="paren-unit">(<span class="en-term">Multimodal Synergy</span>)</bdi></td>
+                  <td data-label="أمثلة السوق المصري ( Egyptian Market Examples )">
                     • <span class="generic-pill">Tramadol HCl</span> (<span class="trade-pill">Amydol 50mg</span> / <span class="trade-pill">Tamol</span> / <span class="trade-pill">Trama SR</span>)<br>
                     • <span class="generic-pill">Codeine + Paracetamol</span> (<span class="trade-pill">Solpadeine</span>)<br>
                     • أو حقن <span class="generic-pill">Paracetamol IV</span> (<span class="trade-pill">Perfalgan 1g</span>) + جرعة مقننة من <span class="en-term">NSAID</span>
                   </td>
-                  <td>± مضادات ألم الأعصاب (<span class="generic-pill">Pregabalin</span> [<span class="trade-pill">Lyrica</span>] / <span class="generic-pill">Gabapentin</span> [<span class="trade-pill">Conventin</span>] / <span class="generic-pill">Duloxetine</span> [<span class="trade-pill">Cymbalta</span>])</td>
+                  <td data-label="الأدوية المساعدة ( Adjuvants )">± مضادات ألم الأعصاب (<span class="generic-pill">Pregabalin</span> [<span class="trade-pill">Lyrica</span>] / <span class="generic-pill">Gabapentin</span> [<span class="trade-pill">Conventin</span>] / <span class="generic-pill">Duloxetine</span> [<span class="trade-pill">Cymbalta</span>])</td>
                 </tr>
                 <tr>
-                  <td><strong>الدرجة الثالثة (<span class="en-term">Step 3: Severe Pain</span>)</strong></td>
-                  <td><span class="math-pill">VAS 7 – 10 / 10</span><br>(ألم شديد عاصف يسبب صراخاً وعرقاً وتسرع نبض)</td>
-                  <td>أفيونيات قوية (<span class="en-term">Strong Opioids</span>) لتأمين الألم العاصف (كالأورام، الكسور الكبرى، المغص الكلوي العاصف، أو ما بعد عمليات فتح البطن <span class="en-term">Post-Laparotomy</span>)</td>
-                  <td>
+                  <td data-label="درجة السلم ( WHO Step )"><strong>الدرجة الثالثة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Step 3: Severe Pain</span>)</bdi></strong></td>
+                  <td data-label="شدة الألم ( VAS Score )"><span class="math-pill">VAS 7 – 10 / 10</span><br>(ألم شديد عاصف يسبب صراخاً وعرقاً وتسرع نبض)</td>
+                  <td data-label="العائلة الدوائية الحاكمة ( Pharmacological Class )">أفيونيات قوية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Strong Opioids</span>)</bdi> لتأمين الألم العاصف (كالأورام، الكسور الكبرى، المغص الكلوي العاصف، أو ما بعد عمليات فتح البطن <span class="en-term">Post-Laparotomy</span>)</td>
+                  <td data-label="أمثلة السوق المصري ( Egyptian Market Examples )">
                     • <span class="generic-pill">Nalbuphine</span> (<span class="trade-pill">Nalufin 20mg Amp</span>)<br>
                     • <span class="generic-pill">Morphine Sulfate</span> (<span class="math-pill">10mg/ml Amp</span>)<br>
                     • <span class="generic-pill">Pethidine / Meperidine</span> (<span class="math-pill">50–100mg Amp</span>)<br>
                     • <span class="generic-pill">Fentanyl</span> (<span class="trade-pill">Durogesic Patch</span> / <span class="en-term">IV Amp</span>)
                   </td>
-                  <td>± <span class="generic-pill">Paracetamol IV</span> (<span class="trade-pill">Perfalgan</span>) لتقليل الجرعة الأفيونية المطلوبة بنسبة <span class="math-pill">30–40%</span> (<span class="en-term">Opioid-Sparing Effect</span>)</td>
+                  <td data-label="الأدوية المساعدة ( Adjuvants )">± <span class="generic-pill">Paracetamol IV</span> (<span class="trade-pill">Perfalgan</span>) لتقليل الجرعة الأفيونية المطلوبة بنسبة <span class="math-pill">30–40%</span> <bdi dir="ltr" class="paren-unit">(<span class="en-term">Opioid-Sparing Effect</span>)</bdi></td>
                 </tr>
               </tbody>
             </table>
           </div>
 
-          <h3 class="section-h3">2. التفرقة السريرية بين أنماط الألم (<span class="en-term">Pathophysiological Pain Phenotypes</span>)</h3>
+          <h3 class="section-h3">2. التفرقة السريرية بين أنماط الألم <bdi dir="ltr">(&#8288;<span class="en-term">Pathophysiological Pain Phenotypes</span>&#8288;)</bdi></h3>
           <ul class="clinical-list">
-            <li><strong>الألم الجسدي الميكانيكي (<span class="en-term">Somatic Nociceptive Pain</span>):</strong> ألم محدد الموقع بدقة (مثل التواء الكاحل، خشونة الركبة، الكسور، الجروح القطعية)، يزداد بالحركة والتحميل، ويستجيب بامتياز لـ (<span class="generic-pill">Paracetamol</span>) و(<span class="en-term">NSAIDs</span>).</li>
-            <li><strong>الألم الحشوي العميق (<span class="en-term">Visceral Nociceptive Pain</span>):</strong> ألم غير محدد بدقة (مغص كلوي، مغص مراري، إقفار مساريقي)، يصاحبه غثيان وتعرق واستثارة للعصب الحائر (<span class="en-term">Autonomic Vagal Symptoms</span>). يستجيب لدمج المسكنات القوية (<span class="trade-pill">Nalufin</span> أو <span class="trade-pill">Ketolak</span> عند سلامة الكلى) مع مضادات التقلص (<span class="generic-pill">Tiemonium</span> [<span class="trade-pill">Visceralgine</span>] أو <span class="generic-pill">Hyoscine</span> [<span class="trade-pill">Buscopan</span>]).</li>
-            <li><strong>الألم العصبي (<span class="en-term">Neuropathic Pain</span>):</strong> يوصف بحرقان، كهرباء، وخز دبابيس، أو تنميل (<span class="en-term">Burning, Shooting, Electric-Shock Like, Allodynia</span>) كما في عرق النسا الضاغط أو التهاب الأعصاب السكري. <strong>لا يستجيب لمسكنات الـ <span class="en-term">NSAIDs</span> التقليدية بمفردها</strong>، بل يتطلب معدلات القنوات العصبية (<span class="generic-pill">Pregabalin</span> / <span class="generic-pill">Gabapentin</span>) أو مثبطات استرداد السيروتونين والنورأدرينالين (<span class="generic-pill">Duloxetine</span> [<span class="trade-pill">Cymbalta</span>]).</li>
+            <li><strong>الألم الجسدي الميكانيكي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Somatic Nociceptive Pain</span>)</bdi>:</strong> ألم محدد الموقع بدقة (مثل التواء الكاحل، خشونة الركبة، الكسور، الجروح القطعية)، يزداد بالحركة والتحميل، ويستجيب بامتياز لـ (<span class="generic-pill">Paracetamol</span>) و<bdi dir="ltr" class="paren-unit">(<span class="en-term">NSAIDs</span>)</bdi>.</li>
+            <li><strong>الألم الحشوي العميق <bdi dir="ltr" class="paren-unit">(<span class="en-term">Visceral Nociceptive Pain</span>)</bdi>:</strong> ألم غير محدد بدقة (مغص كلوي، مغص مراري، إقفار مساريقي)، يصاحبه غثيان وتعرق واستثارة للعصب الحائر <bdi dir="ltr" class="paren-unit">(<span class="en-term">Autonomic Vagal Symptoms</span>)</bdi>. يستجيب لدمج المسكنات القوية (<span class="trade-pill">Nalufin</span> أو <span class="trade-pill">Ketolak</span> عند سلامة الكلى) مع مضادات التقلص (<span class="generic-pill">Tiemonium</span> [<span class="trade-pill">Visceralgine</span>] أو <span class="generic-pill">Hyoscine</span> [<span class="trade-pill">Buscopan</span>]).</li>
+            <li><strong>الألم العصبي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Neuropathic Pain</span>)</bdi>:</strong> يوصف بحرقان، كهرباء، وخز دبابيس، أو تنميل <bdi dir="ltr">(&#8288;<span class="en-term">Burning, Shooting, Electric-Shock Like, Allodynia</span>&#8288;)</bdi> كما في عرق النسا الضاغط أو التهاب الأعصاب السكري. <strong>لا يستجيب لمسكنات الـ <span class="en-term">NSAIDs</span> التقليدية بمفردها</strong>، بل يتطلب معدلات القنوات العصبية (<span class="generic-pill">Pregabalin</span> / <span class="generic-pill">Gabapentin</span>) أو مثبطات استرداد السيروتونين والنورأدرينالين (<span class="generic-pill">Duloxetine</span> [<span class="trade-pill">Cymbalta</span>]).</li>
           </ul>
         </div>
       </article>
@@ -1319,41 +1339,41 @@
           <div class="micro-header-left">
             <input type="checkbox" class="micro-complete-cb" data-id="2" onclick="markMicroComplete(2, this, event)" title="تحديد كمكتمل" />
             <span class="micro-num-badge">محطة 2</span>
-            <h2 class="micro-title">التمييز الفسيولوجي بين مثبطات كوكس-1 وكوكس-2 (<span class="en-term">COX-1 Constitutive vs COX-2 Inducible Inhibitors</span>)</h2>
+            <h2 class="micro-title">التمييز الفسيولوجي بين مثبطات كوكس-1 وكوكس-2 <bdi dir="ltr">(&#8288;<span class="en-term">COX-1 Constitutive vs COX-2 Inducible Inhibitors</span>&#8288;)</bdi></h2>
           </div>
           <span style="font-weight:900;color:var(--primary);">▼</span>
         </div>
         <div class="micro-body">
           <p>
-            تعمل عائلة مضادات الالتهاب غير الستيرويدية (<span class="en-term">Non-Steroidal Anti-Inflammatory Drugs — NSAIDs</span>) على تثبيط إنزيم سيكلوأكسجينيز (<span class="en-term">Cyclooxygenase — COX</span>) المسؤول عن تحويل حمض الأراكيدونيك (<span class="en-term">Arachidonic Acid</span>) في جدار الخلية إلى البروستاجلاندينات (<span class="en-term">Prostaglandins — PGE2, PGI2</span>) والثرومبوكسان (<span class="en-term">Thromboxane A2 — TXA2</span>). لكن هذا الإنزيم يمتلك شقين فسيولوجيين متناقضين تماماً:
+            تعمل عائلة مضادات الالتهاب غير الستيرويدية <bdi dir="ltr">(&#8288;<span class="en-term">Non-Steroidal Anti-Inflammatory Drugs — NSAIDs</span>&#8288;)</bdi> على تثبيط إنزيم سيكلوأكسجينيز <bdi dir="ltr" class="paren-unit">(<span class="en-term">Cyclooxygenase — COX</span>)</bdi> المسؤول عن تحويل حمض الأراكيدونيك <bdi dir="ltr" class="paren-unit">(<span class="en-term">Arachidonic Acid</span>)</bdi> في جدار الخلية إلى البروستاجلاندينات <bdi dir="ltr" class="paren-unit">(<span class="en-term">Prostaglandins — PGE2, PGI2</span>)</bdi> والثرومبوكسان <bdi dir="ltr" class="paren-unit">(<span class="en-term">Thromboxane A2 — TXA2</span>)</bdi>. لكن هذا الإنزيم يمتلك شقين فسيولوجيين متناقضين تماماً:
           </p>
 
           <div class="grid-2" style="margin-top:0.85rem;">
             <div class="info-card" style="border-top:4px solid var(--success);">
-              <h3 style="color:var(--success);font-weight:900;margin-bottom:0.5rem;">🛡️ 1. إنزيم كوكس-1 الحامي الصديق (<span class="en-term">COX-1: Constitutive Housekeeping Isoform</span>)</h3>
+              <h3 style="color:var(--success);font-weight:900;margin-bottom:0.5rem;">🛡️ 1. إنزيم كوكس-1 الحامي الصديق <bdi dir="ltr">(&#8288;<span class="en-term">COX-1: Constitutive Housekeeping Isoform</span>&#8288;)</bdi></h3>
               <ul class="clinical-list">
                 <li><strong>طبيعته الفسيولوجية:</strong> موجود ومستقر بانتظام على مدار الساعة في الأنسجة السليمة لأداء وظائف الحماية الحيوية.</li>
-                <li><strong>في جدار المعدة (<span class="en-term">Gastric Mucosa</span>):</strong> يفرز (<span class="en-term">PGE2 &amp; PGI2</span>) اللذين يحفزان إفراز المخاط الواقي (<span class="en-term">Protective Mucus Gel</span>) والبيكربونات المعادلة للحمض (<span class="en-term">Mucosal Bicarbonate Secretion</span>)، ويحافظان على التروية الدموية لبطانة المعدة، ويقللان إفراز حمض الهيدروكلوريك (<span class="en-term">HCl</span>).</li>
-                <li><strong>في الكلى (<span class="en-term">Renal Hemodynamics</span>):</strong> يؤمن تدفق الدم الكلوي (<span class="en-term">Renal Blood Flow — RBF</span>) ومعدل الترشيح الكبيبي (<span class="en-term">GFR</span>) عبر توسيع الشريان الكلوي الوارد (<span class="en-term">Afferent Arteriole Vasodilation</span>).</li>
-                <li><strong>في الصفائح الدموية (<span class="en-term">Platelets</span>):</strong> ينتج (<span class="en-term">Thromboxane A2 — TXA2</span>) المحفز لتجمع الصفائح وانقباض الأوعية لإيقاف النزيف.</li>
-                <li><strong>نتيجة تثبيطه بعنف (<span class="en-term">Non-Selective COX Inhibition</span>):</strong> المسكنات غير المتخصصة (مثل <span class="generic-pill">Ketorolac</span> [<span class="trade-pill">Ketolak</span>]، <span class="generic-pill">Ibuprofen</span> [<span class="trade-pill">Brufen</span>]، <span class="generic-pill">Ketoprofen</span> [<span class="trade-pill">Ketofan</span>]) تعري جدار المعدة للحمض وتوقف تروية الكلى بالثواني وتزيد قابلية النزيف!</li>
+                <li><strong>في جدار المعدة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Gastric Mucosa</span>)</bdi>:</strong> يفرز <bdi dir="ltr" class="paren-unit">(<span class="en-term">PGE2 &amp; PGI2</span>)</bdi> اللذين يحفزان إفراز المخاط الواقي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Protective Mucus Gel</span>)</bdi> والبيكربونات المعادلة للحمض <bdi dir="ltr" class="paren-unit">(<span class="en-term">Mucosal Bicarbonate Secretion</span>)</bdi>، ويحافظان على التروية الدموية لبطانة المعدة، ويقللان إفراز حمض الهيدروكلوريك <bdi dir="ltr" class="paren-unit">(<span class="en-term">HCl</span>)</bdi>.</li>
+                <li><strong>في الكلى <bdi dir="ltr" class="paren-unit">(<span class="en-term">Renal Hemodynamics</span>)</bdi>:</strong> يؤمن تدفق الدم الكلوي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Renal Blood Flow — RBF</span>)</bdi> ومعدل الترشيح الكبيبي <bdi dir="ltr" class="paren-unit">(<span class="en-term">GFR</span>)</bdi> عبر توسيع الشريان الكلوي الوارد <bdi dir="ltr">(&#8288;<span class="en-term">Afferent Arteriole Vasodilation</span>&#8288;)</bdi>.</li>
+                <li><strong>في الصفائح الدموية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Platelets</span>)</bdi>:</strong> ينتج <bdi dir="ltr" class="paren-unit">(<span class="en-term">Thromboxane A2 — TXA2</span>)</bdi> المحفز لتجمع الصفائح وانقباض الأوعية لإيقاف النزيف.</li>
+                <li><strong>نتيجة تثبيطه بعنف <bdi dir="ltr" class="paren-unit">(<span class="en-term">Non-Selective COX Inhibition</span>)</bdi>:</strong> المسكنات غير المتخصصة (مثل <span class="generic-pill">Ketorolac</span> [<span class="trade-pill">Ketolak</span>]، <span class="generic-pill">Ibuprofen</span> [<span class="trade-pill">Brufen</span>]، <span class="generic-pill">Ketoprofen</span> [<span class="trade-pill">Ketofan</span>]) تعري جدار المعدة للحمض وتوقف تروية الكلى بالثواني وتزيد قابلية النزيف!</li>
               </ul>
             </div>
 
             <div class="info-card" style="border-top:4px solid var(--primary);">
-              <h3 style="color:var(--primary);font-weight:900;margin-bottom:0.5rem;">🔥 2. إنزيم كوكس-2 الالتهابي المستحث (<span class="en-term">COX-2: Inducible Inflammatory Isoform</span>)</h3>
+              <h3 style="color:var(--primary);font-weight:900;margin-bottom:0.5rem;">🔥 2. إنزيم كوكس-2 الالتهابي المستحث <bdi dir="ltr">(&#8288;<span class="en-term">COX-2: Inducible Inflammatory Isoform</span>&#8288;)</bdi></h3>
               <ul class="clinical-list">
-                <li><strong>طبيعته الفسيولوجية:</strong> لا يظهر في معظم الأنسجة إلا عند حدوث إصابة أو التهاب بتحفيز من السيتوكينات الالتهابية (<span class="en-term">IL-1, TNF-alpha</span>) في بؤرة النسيج المدمر لإنتاج البروستاجلاندينات المسببة للألم والتورم والحمى (<span class="en-term">Hyperalgesia, Edema &amp; Pyrexia</span>).</li>
-                <li><strong>استثناءان فسيولوجيان مهمان لـ <span class="en-term">COX-2</span>:</strong> يوجد بشكل طبيعي (<span class="en-term">Constitutively Expressed</span>) في <strong>البطانة الوعائية (<span class="en-term">Vascular Endothelium</span>)</strong> لإنتاج البروستاسيكلين الموسع للأوعية والمانع للتجلط (<span class="en-term">Prostacyclin — PGI2</span>)، وفي <strong>الكلى (<span class="en-term">Renal Macula Densa</span>)</strong>!</li>
-                <li><strong>نتيجة تثبيطه انتقائياً (<span class="en-term">Selective COX-2 Inhibitors — Coxibs</span>):</strong> أدوية مثل (<span class="generic-pill">Celecoxib</span> [<span class="trade-pill">Celebrex</span>] و<span class="generic-pill">Etoricoxib</span> [<span class="trade-pill">Arthrofast</span>]) تسكن الألم وتضاد الالتهاب بقوة <strong>دون الإضرار ببطانة المعدة أو الصفائح الدموية</strong>.</li>
-                <li><strong>الضريبة القلبية والكلوية للـ <span class="en-term">Coxibs</span>:</strong> لأنها تثبط البروستاسيكلين الوعائي الواقي (<span class="en-term">PGI2</span>) وتترك الثرومبوكسان الصفيحي (<span class="en-term">TXA2</span>) نشطاً دون رادع، فإنها ترفع نسبياً من مخاطر الجلطات القلبية والدماغية (<span class="en-term">Atherothrombotic Events: MI &amp; Stroke</span>) إذا أسيء استخدامها في مرضى الشرايين التاجية، <strong>كما أنها سامة للكلى تماماً مثل المسكنات التقليدية!</strong></li>
+                <li><strong>طبيعته الفسيولوجية:</strong> لا يظهر في معظم الأنسجة إلا عند حدوث إصابة أو التهاب بتحفيز من السيتوكينات الالتهابية <bdi dir="ltr" class="paren-unit">(<span class="en-term">IL-1, TNF-alpha</span>)</bdi> في بؤرة النسيج المدمر لإنتاج البروستاجلاندينات المسببة للألم والتورم والحمى <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hyperalgesia, Edema &amp; Pyrexia</span>)</bdi>.</li>
+                <li><strong>استثناءان فسيولوجيان مهمان لـ <span class="en-term">COX-2</span>:</strong> يوجد بشكل طبيعي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Constitutively Expressed</span>)</bdi> في <strong>البطانة الوعائية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Vascular Endothelium</span>)</bdi></strong> لإنتاج البروستاسيكلين الموسع للأوعية والمانع للتجلط <bdi dir="ltr" class="paren-unit">(<span class="en-term">Prostacyclin — PGI2</span>)</bdi>، وفي <strong>الكلى <bdi dir="ltr" class="paren-unit">(<span class="en-term">Renal Macula Densa</span>)</bdi></strong>!</li>
+                <li><strong>نتيجة تثبيطه انتقائياً <bdi dir="ltr">(&#8288;<span class="en-term">Selective COX-2 Inhibitors — Coxibs</span>&#8288;)</bdi>:</strong> أدوية مثل (<span class="generic-pill">Celecoxib</span> [<span class="trade-pill">Celebrex</span>] و<span class="generic-pill">Etoricoxib</span> [<span class="trade-pill">Arthrofast</span>]) تسكن الألم وتضاد الالتهاب بقوة <strong>دون الإضرار ببطانة المعدة أو الصفائح الدموية</strong>.</li>
+                <li><strong>الضريبة القلبية والكلوية للـ <span class="en-term">Coxibs</span>:</strong> لأنها تثبط البروستاسيكلين الوعائي الواقي <bdi dir="ltr" class="paren-unit">(<span class="en-term">PGI2</span>)</bdi> وتترك الثرومبوكسان الصفيحي <bdi dir="ltr" class="paren-unit">(<span class="en-term">TXA2</span>)</bdi> نشطاً دون رادع، فإنها ترفع نسبياً من مخاطر الجلطات القلبية والدماغية <bdi dir="ltr">(&#8288;<span class="en-term">Atherothrombotic Events: MI &amp; Stroke</span>&#8288;)</bdi> إذا أسيء استخدامها في مرضى الشرايين التاجية، <strong>كما أنها سامة للكلى تماماً مثل المسكنات التقليدية!</strong></li>
               </ul>
             </div>
           </div>
 
           <div class="alert-box alert-warning">
-            <strong>💡 لؤلؤة المشرف الإكلينيكي (<span class="en-term">Supervisor's Golden Rule on Coxibs &amp; Kidneys</span>):</strong><br>
-            إياك أن تظن أن (<span class="trade-pill">Celebrex</span>) أو (<span class="trade-pill">Arthrofast</span>) "آمن على الكلى" لأنه انتقائي لـ (<span class="en-term">COX-2</span>)! الكلية تعتمد على كِلا الإنزيمين (<span class="en-term">COX-1 &amp; COX-2</span>) لتصنيع البروستاجلاندين الكلوي الموسع للشريان الوارد. جميع عائلات الـ (<span class="en-term">NSAIDs</span>) — سواء غير انتقائية أو انتقائية لـ (<span class="en-term">COX-2</span>) — <strong>ممنوعة منعاً باتاً في مرضى القصور الكلوي (<span class="en-term">CKD</span>)</strong>!
+            <strong>💡 لؤلؤة المشرف الإكلينيكي <bdi dir="ltr">(&#8288;<span class="en-term">Supervisor's Golden Rule on Coxibs &amp; Kidneys</span>&#8288;)</bdi>:</strong><br>
+            إياك أن تظن أن (<span class="trade-pill">Celebrex</span>) أو (<span class="trade-pill">Arthrofast</span>) "آمن على الكلى" لأنه انتقائي لـ <bdi dir="ltr" class="paren-unit">(<span class="en-term">COX-2</span>)</bdi>! الكلية تعتمد على كِلا الإنزيمين <bdi dir="ltr" class="paren-unit">(<span class="en-term">COX-1 &amp; COX-2</span>)</bdi> لتصنيع البروستاجلاندين الكلوي الموسع للشريان الوارد. جميع عائلات الـ <bdi dir="ltr" class="paren-unit">(<span class="en-term">NSAIDs</span>)</bdi> — سواء غير انتقائية أو انتقائية لـ <bdi dir="ltr" class="paren-unit">(<span class="en-term">COX-2</span>)</bdi> — <strong>ممنوعة منعاً باتاً في مرضى القصور الكلوي <bdi dir="ltr" class="paren-unit">(<span class="en-term">CKD</span>)</bdi></strong>!
           </div>
         </div>
       </article>
@@ -1364,63 +1384,63 @@
           <div class="micro-header-left">
             <input type="checkbox" class="micro-complete-cb" data-id="3" onclick="markMicroComplete(3, this, event)" title="تحديد كمكتمل" />
             <span class="micro-num-badge">محطة 3</span>
-            <h2 class="micro-title">عائلة الباراسيتامول بالسوق المصري (<span class="en-term">Paracetamol / Acetaminophen Mechanics &amp; Hepatotoxicity Ceiling</span>)</h2>
+            <h2 class="micro-title">عائلة الباراسيتامول بالسوق المصري <bdi dir="ltr">(&#8288;<span class="en-term">Paracetamol / Acetaminophen Mechanics &amp; Hepatotoxicity Ceiling</span>&#8288;)</bdi></h2>
           </div>
           <span style="font-weight:900;color:var(--primary);">▼</span>
         </div>
         <div class="micro-body">
-          <h3 class="section-h3">1. الآلية الفسيولوجية ومزايا الأمان العضوي (<span class="en-term">Central Analgesic &amp; Antipyretic Action</span>)</h3>
+          <h3 class="section-h3">1. الآلية الفسيولوجية ومزايا الأمان العضوي <bdi dir="ltr">(&#8288;<span class="en-term">Central Analgesic &amp; Antipyretic Action</span>&#8288;)</bdi></h3>
           <ul class="clinical-list">
-            <li><strong>الآلية الدوائية:</strong> يعمل الباراسيتامول (<span class="generic-pill">Paracetamol / Acetaminophen</span>) كمسكن مركزي وخافض للحرارة (<span class="en-term">Central Prostaglandin Synthesis Inhibitor in CNS &amp; Hypothalamic Heat-Regulating Center</span>) مع تنشيط المسارات الهابطة السيروتونينية (<span class="en-term">Descending Serotonergic Inhibitory Pathways</span>) ومستقبلات (<span class="en-term">AM404 / Cannabinoid CB1</span>).</li>
-            <li><strong>لماذا لا يضر المعدة أو الكلى أو الصفائح؟</strong> لأنه يفتقر لتأثير التثبيط الطرفي القوي على (<span class="en-term">Peripheral COX-1 / COX-2</span>) في الأنسجة الملتهبة الغنية بالبيروكسيدات؛ وبالتالي فهو <strong>آمن تماماً على جدار المعدة، وتدفق الدم الكلوي، ووظائف الصفائح الدموية، ومرضى الربو والحوامل</strong>.</li>
-            <li><strong>حركية الزجاجة الوريدية (<span class="en-term">IV Paracetamol Pharmacokinetics</span>):</strong> زجاجة الباراسيتامول الوريدي (<span class="math-pill">1000 mg / 100 ml Vial</span>) تمتلك إتاحة حيوية بنسبة <span class="math-pill">100% Bioavailability</span>، وتُعطى بالتنقيط الوريدي على مدار <span class="math-pill">15 Minutes</span>، وتصل لقمة تركيزها في السائل النخاعي (<span class="en-term">CSF Peak Effect</span>) خلال <span class="math-pill">15–20 Minutes</span> فقط، مما يجعلها حجر الزاوية في تسكين الطوارئ وما بعد الجراحة.</li>
+            <li><strong>الآلية الدوائية:</strong> يعمل الباراسيتامول (<span class="generic-pill">Paracetamol / Acetaminophen</span>) كمسكن مركزي وخافض للحرارة <bdi dir="ltr">(&#8288;<span class="en-term">Central Prostaglandin Synthesis Inhibitor in CNS &amp; Hypothalamic Heat-Regulating Center</span>&#8288;)</bdi> مع تنشيط المسارات الهابطة السيروتونينية <bdi dir="ltr">(&#8288;<span class="en-term">Descending Serotonergic Inhibitory Pathways</span>&#8288;)</bdi> ومستقبلات <bdi dir="ltr" class="paren-unit">(<span class="en-term">AM404 / Cannabinoid CB1</span>)</bdi>.</li>
+            <li><strong>لماذا لا يضر المعدة أو الكلى أو الصفائح؟</strong> لأنه يفتقر لتأثير التثبيط الطرفي القوي على <bdi dir="ltr" class="paren-unit">(<span class="en-term">Peripheral COX-1 / COX-2</span>)</bdi> في الأنسجة الملتهبة الغنية بالبيروكسيدات؛ وبالتالي فهو <strong>آمن تماماً على جدار المعدة، وتدفق الدم الكلوي، ووظائف الصفائح الدموية، ومرضى الربو والحوامل</strong>.</li>
+            <li><strong>حركية الزجاجة الوريدية <bdi dir="ltr">(&#8288;<span class="en-term">IV Paracetamol Pharmacokinetics</span>&#8288;)</bdi>:</strong> زجاجة الباراسيتامول الوريدي (<span class="math-pill">1000 mg / 100 ml Vial</span>) تمتلك إتاحة حيوية بنسبة <span class="math-pill">100% Bioavailability</span>، وتُعطى بالتنقيط الوريدي على مدار <span class="math-pill">15 Minutes</span>، وتصل لقمة تركيزها في السائل النخاعي <bdi dir="ltr" class="paren-unit">(<span class="en-term">CSF Peak Effect</span>)</bdi> خلال <span class="math-pill">15–20 Minutes</span> فقط، مما يجعلها حجر الزاوية في تسكين الطوارئ وما بعد الجراحة.</li>
           </ul>
 
-          <h3 class="section-h3">2. أشهر الأسماء التجارية والأشكال الصيدلانية في مصر (<span class="en-term">Egyptian Market Brands &amp; Formulations</span>)</h3>
+          <h3 class="section-h3">2. أشهر الأسماء التجارية والأشكال الصيدلانية في مصر <bdi dir="ltr">(&#8288;<span class="en-term">Egyptian Market Brands &amp; Formulations</span>&#8288;)</bdi></h3>
           <div class="table-wrap">
             <table class="clinical-table">
               <thead>
                 <tr>
-                  <th>الشكل الصيدلاني (<span class="en-term">Formulation</span>)</th>
-                  <th>أشهر الأسماء التجارية بمصر (<span class="en-term">Trade Names</span>)</th>
-                  <th>التركيز (<span class="en-term">Strength</span>)</th>
-                  <th>الجرعة القياسية للبالغين (<span class="en-term">Adult Dosing &amp; Ceiling</span>)</th>
+                  <th>الشكل الصيدلاني <bdi dir="ltr" class="paren-unit">(<span class="en-term">Formulation</span>)</bdi></th>
+                  <th>أشهر الأسماء التجارية بمصر <bdi dir="ltr" class="paren-unit">(<span class="en-term">Trade Names</span>)</bdi></th>
+                  <th>التركيز <bdi dir="ltr" class="paren-unit">(<span class="en-term">Strength</span>)</bdi></th>
+                  <th>الجرعة القياسية للبالغين <bdi dir="ltr" class="paren-unit">(<span class="en-term">Adult Dosing &amp; Ceiling</span>)</bdi></th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>أقراص فموية (<span class="en-term">Oral Tablets</span>)</strong></td>
-                  <td><span class="trade-pill">Panadol Advance</span> / <span class="trade-pill">Cetal</span> / <span class="trade-pill">Paramol</span> / <span class="trade-pill">Abimol</span> / <span class="trade-pill">Adol</span> / <span class="trade-pill">Perfalgan Tab</span></td>
-                  <td><span class="math-pill">500 mg</span> أو <span class="math-pill">1000 mg (1g)</span></td>
-                  <td><span class="math-pill">500–1000 mg</span> كل <span class="math-pill">6–8 Hours</span> (الحد الأقصى للبالغ السليم <span class="math-pill">4000 mg = 4g/day</span>)</td>
+                  <td data-label="الشكل الصيدلاني ( Formulation )"><strong>أقراص فموية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Oral Tablets</span>)</bdi></strong></td>
+                  <td data-label="أشهر الأسماء التجارية بمصر ( Trade Names )"><span class="trade-pill">Panadol Advance</span> / <span class="trade-pill">Cetal</span> / <span class="trade-pill">Paramol</span> / <span class="trade-pill">Abimol</span> / <span class="trade-pill">Adol</span> / <span class="trade-pill">Perfalgan Tab</span></td>
+                  <td data-label="التركيز ( Strength )"><span class="math-pill">500 mg</span> أو <span class="math-pill">1000 mg (1g)</span></td>
+                  <td data-label="الجرعة القياسية للبالغين ( Adult Dosing &amp; Ceiling )"><span class="math-pill">500–1000 mg</span> كل <span class="math-pill">6–8 Hours</span> (الحد الأقصى للبالغ السليم <span class="math-pill">4000 mg = 4g/day</span>)</td>
                 </tr>
                 <tr>
-                  <td><strong>أقراص ممتدة المفعول (<span class="en-term">Modified-Release</span>)</strong></td>
-                  <td><span class="trade-pill">Panadol Joint</span> / <span class="trade-pill">Panadol Extend</span></td>
-                  <td><span class="math-pill">665 mg Bilayer Tablet</span></td>
-                  <td>قرصان (<span class="math-pill">1330 mg</span>) كل <span class="math-pill">8 Hours</span> لآلام خشونة المفاصل المزمنة (بحد أقصى 6 أقراص يومياً)</td>
+                  <td data-label="الشكل الصيدلاني ( Formulation )"><strong>أقراص ممتدة المفعول <bdi dir="ltr" class="paren-unit">(<span class="en-term">Modified-Release</span>)</bdi></strong></td>
+                  <td data-label="أشهر الأسماء التجارية بمصر ( Trade Names )"><span class="trade-pill">Panadol Joint</span> / <span class="trade-pill">Panadol Extend</span></td>
+                  <td data-label="التركيز ( Strength )"><span class="math-pill">665 mg Bilayer Tablet</span></td>
+                  <td data-label="الجرعة القياسية للبالغين ( Adult Dosing &amp; Ceiling )">قرصان (<span class="math-pill">1330 mg</span>) كل <span class="math-pill">8 Hours</span> لآلام خشونة المفاصل المزمنة (بحد أقصى 6 أقراص يومياً)</td>
                 </tr>
                 <tr>
-                  <td><strong>أقراص مدمجة مع الكافيين (<span class="en-term">Caffeine Adjuvant</span>)</strong></td>
-                  <td><span class="trade-pill">Panadol Extra</span> / <span class="trade-pill">Cetal Extra</span> / <span class="trade-pill">Abimol Extra</span></td>
-                  <td><span class="math-pill">500 mg PCM + 65 mg Caffeine</span></td>
-                  <td>الكافيين يرفع القوة التسكينية للباراسيتامول بنسبة <span class="math-pill">~30%</span> في الصداع النصفي وآلام الأسنان (تجنبه ليلاً وفي مرضى الضغط/الرفرفة الأذينية)</td>
+                  <td data-label="الشكل الصيدلاني ( Formulation )"><strong>أقراص مدمجة مع الكافيين <bdi dir="ltr" class="paren-unit">(<span class="en-term">Caffeine Adjuvant</span>)</bdi></strong></td>
+                  <td data-label="أشهر الأسماء التجارية بمصر ( Trade Names )"><span class="trade-pill">Panadol Extra</span> / <span class="trade-pill">Cetal Extra</span> / <span class="trade-pill">Abimol Extra</span></td>
+                  <td data-label="التركيز ( Strength )"><span class="math-pill">500 mg PCM + 65 mg Caffeine</span></td>
+                  <td data-label="الجرعة القياسية للبالغين ( Adult Dosing &amp; Ceiling )">الكافيين يرفع القوة التسكينية للباراسيتامول بنسبة <span class="math-pill">~30%</span> في الصداع النصفي وآلام الأسنان (تجنبه ليلاً وفي مرضى الضغط/الرفرفة الأذينية)</td>
                 </tr>
                 <tr>
-                  <td><strong>محلول للحقن الوريدي (<span class="en-term">IV Infusion Vial</span>)</strong></td>
-                  <td><span class="trade-pill">Perfalgan</span> / <span class="trade-pill">Infulgan</span> / <span class="trade-pill">Cetal IV</span> / <span class="trade-pill">Injectmol</span></td>
-                  <td><span class="math-pill">1000 mg / 100 ml (10 mg/ml)</span></td>
-                  <td>زجاجة وريدية على مدار <span class="math-pill">15 Minutes</span> كل <span class="math-pill">6–8 Hours</span> (إذا وزن المريض <span class="math-pill">&lt; 50 kg</span> تُحسب الجرعة بـ <span class="math-pill">15 mg/kg/dose</span>!)</td>
+                  <td data-label="الشكل الصيدلاني ( Formulation )"><strong>محلول للحقن الوريدي <bdi dir="ltr" class="paren-unit">(<span class="en-term">IV Infusion Vial</span>)</bdi></strong></td>
+                  <td data-label="أشهر الأسماء التجارية بمصر ( Trade Names )"><span class="trade-pill">Perfalgan</span> / <span class="trade-pill">Infulgan</span> / <span class="trade-pill">Cetal IV</span> / <span class="trade-pill">Injectmol</span></td>
+                  <td data-label="التركيز ( Strength )"><span class="math-pill">1000 mg / 100 ml (10 mg/ml)</span></td>
+                  <td data-label="الجرعة القياسية للبالغين ( Adult Dosing &amp; Ceiling )">زجاجة وريدية على مدار <span class="math-pill">15 Minutes</span> كل <span class="math-pill">6–8 Hours</span> (إذا وزن المريض <span class="math-pill">&lt; 50 kg</span> تُحسب الجرعة بـ <span class="math-pill">15 mg/kg/dose</span>!)</td>
                 </tr>
               </tbody>
             </table>
           </div>
 
           <div class="alert-box alert-danger">
-            <strong>⚠️ تحذير التسمم الكبدي بجرعة الباراسيتامول الزائدة (<span class="en-term">NAPQI Hepatotoxicity &amp; Hepatic Ceiling Rule</span>):</strong><br>
-            يُستقلب <span class="math-pill">90%</span> من الباراسيتامول بأمان في الكبد عبر (<span class="en-term">Glucuronidation &amp; Sulfation</span>)، بينما يتحول <span class="math-pill">5–10%</span> عبر إنزيم (<span class="en-term">CYP2E1</span>) إلى مركب سام جداً للكبد هو (<span class="en-term">N-acetyl-p-benzoquinone imine — NAPQI</span>) يتم معادلته فوراً بواسطة مخزون الجلوتاثيون الكبدي (<span class="en-term">Hepatic Glutathione — GSH</span>). عند تجاوز جرعة <span class="math-pill">4 g/day</span> (أو <span class="math-pill">&gt; 150 mg/kg</span> في التسمم الحاد)، ينفد الجلوتاثيون ويدمر الـ (<span class="en-term">NAPQI</span>) خلايا الكبد (<span class="en-term">Centrilobular Hepatic Necrosis</span>).
-            <br>• <strong>في مرضى التليف الكبدي (<span class="en-term">Hepatic Cirrhosis / Chronic Liver Disease</span>):</strong> الباراسيتامول <strong>ليس ممنوعاً</strong> (بل هو المسكن الآمن مقارنة بالـ <span class="en-term">NSAIDs</span> التي تفجر النزيف والمتلازمة الكبدية الكلوية <span class="en-term">Hepatorenal Syndrome</span>)، ولكن يجب خفض سقف الجرعة اليومية القصوى بصرامة إلى <strong><span class="math-pill">2000 mg (2g/day)</span></strong> فقط!
-            <br>• <strong>الترياق المنقذ للحياة (<span class="en-term">Specific Antidote</span>):</strong> أسيتيل سيستايين (<span class="generic-pill">N-Acetylcysteine — NAC</span>) وريدياً لتعويض مخازن الجلوتاثيون.
+            <strong>⚠️ تحذير التسمم الكبدي بجرعة الباراسيتامول الزائدة <bdi dir="ltr">(&#8288;<span class="en-term">NAPQI Hepatotoxicity &amp; Hepatic Ceiling Rule</span>&#8288;)</bdi>:</strong><br>
+            يُستقلب <span class="math-pill">90%</span> من الباراسيتامول بأمان في الكبد عبر <bdi dir="ltr" class="paren-unit">(<span class="en-term">Glucuronidation &amp; Sulfation</span>)</bdi>، بينما يتحول <span class="math-pill">5–10%</span> عبر إنزيم <bdi dir="ltr" class="paren-unit">(<span class="en-term">CYP2E1</span>)</bdi> إلى مركب سام جداً للكبد هو <bdi dir="ltr">(&#8288;<span class="en-term">N-acetyl-p-benzoquinone imine — NAPQI</span>&#8288;)</bdi> يتم معادلته فوراً بواسطة مخزون الجلوتاثيون الكبدي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hepatic Glutathione — GSH</span>)</bdi>. عند تجاوز جرعة <span class="math-pill">4 g/day</span> (أو <span class="math-pill">&gt; 150 mg/kg</span> في التسمم الحاد)، ينفد الجلوتاثيون ويدمر الـ <bdi dir="ltr" class="paren-unit">(<span class="en-term">NAPQI</span>)</bdi> خلايا الكبد <bdi dir="ltr">(&#8288;<span class="en-term">Centrilobular Hepatic Necrosis</span>&#8288;)</bdi>.
+            <br>• <strong>في مرضى التليف الكبدي <bdi dir="ltr">(&#8288;<span class="en-term">Hepatic Cirrhosis / Chronic Liver Disease</span>&#8288;)</bdi>:</strong> الباراسيتامول <strong>ليس ممنوعاً</strong> (بل هو المسكن الآمن مقارنة بالـ <span class="en-term">NSAIDs</span> التي تفجر النزيف والمتلازمة الكبدية الكلوية <span class="en-term">Hepatorenal Syndrome</span>)، ولكن يجب خفض سقف الجرعة اليومية القصوى بصرامة إلى <strong><span class="math-pill">2000 mg (2g/day)</span></strong> فقط!
+            <br>• <strong>الترياق المنقذ للحياة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Specific Antidote</span>)</bdi>:</strong> أسيتيل سيستايين (<span class="generic-pill">N-Acetylcysteine — NAC</span>) وريدياً لتعويض مخازن الجلوتاثيون.
           </div>
         </div>
       </article>
@@ -1431,96 +1451,96 @@
           <div class="micro-header-left">
             <input type="checkbox" class="micro-complete-cb" data-id="4" onclick="markMicroComplete(4, this, event)" title="تحديد كمكتمل" />
             <span class="micro-num-badge">محطة 4</span>
-            <h2 class="micro-title">تصنيف مضادات الالتهاب غير الستيرويدية بالسوق المصري (<span class="en-term">Non-Selective vs Selective COX-2 Inhibitors in Egypt</span>)</h2>
+            <h2 class="micro-title">تصنيف مضادات الالتهاب غير الستيرويدية بالسوق المصري <bdi dir="ltr">(&#8288;<span class="en-term">Non-Selective vs Selective COX-2 Inhibitors in Egypt</span>&#8288;)</bdi></h2>
           </div>
           <span style="font-weight:900;color:var(--primary);">▼</span>
         </div>
         <div class="micro-body">
           <p>
-            تنقسم عائلة مضادات الالتهاب غير الستيرويدية (<span class="en-term">NSAIDs</span>) في السوق الدوائي المصري إلى قسمين رئيسيين يجب على كل طبيب حفظ أشكالهما الصيدلانية، وفروق سرعة الامتصاص، وسقف الجرعات بالمليمتر:
+            تنقسم عائلة مضادات الالتهاب غير الستيرويدية <bdi dir="ltr" class="paren-unit">(<span class="en-term">NSAIDs</span>)</bdi> في السوق الدوائي المصري إلى قسمين رئيسيين يجب على كل طبيب حفظ أشكالهما الصيدلانية، وفروق سرعة الامتصاص، وسقف الجرعات بالمليمتر:
           </p>
 
-          <h3 class="section-h3">أولاً: المسكنات غير المتخصصة (<span class="en-term">Non-Selective COX-1 &amp; COX-2 Inhibitors</span>) — قوية جداً ولكنها عالية الخطورة على المعدة والكلى</h3>
+          <h3 class="section-h3">أولاً: المسكنات غير المتخصصة <bdi dir="ltr">(&#8288;<span class="en-term">Non-Selective COX-1 &amp; COX-2 Inhibitors</span>&#8288;)</bdi> — قوية جداً ولكنها عالية الخطورة على المعدة والكلى</h3>
           <div class="table-wrap">
             <table class="clinical-table">
               <thead>
                 <tr>
-                  <th>المادة الفعالة (<span class="en-term">Generic Name</span>)</th>
-                  <th>الأشكال التجارية بمصر (<span class="en-term">Egyptian Brands</span>)</th>
-                  <th>الخصائص الفارماكولوجية والسريرية (<span class="en-term">Clinical Kinetics &amp; Pearls</span>)</th>
-                  <th>الجرعة وسقف الأمان (<span class="en-term">Dosing &amp; Hard Ceiling</span>)</th>
+                  <th>المادة الفعالة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Generic Name</span>)</bdi></th>
+                  <th>الأشكال التجارية بمصر <bdi dir="ltr" class="paren-unit">(<span class="en-term">Egyptian Brands</span>)</bdi></th>
+                  <th>الخصائص الفارماكولوجية والسريرية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Clinical Kinetics &amp; Pearls</span>)</bdi></th>
+                  <th>الجرعة وسقف الأمان <bdi dir="ltr" class="paren-unit">(<span class="en-term">Dosing &amp; Hard Ceiling</span>)</bdi></th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td><span class="generic-pill">Ketorolac Tromethamine</span></td>
-                  <td><span class="trade-pill">Ketolak 30mg/2ml Amp</span><br><span class="trade-pill">Ketoram Amp</span><br><span class="trade-pill">Adolor 30mg Amp / 10mg Tab</span></td>
-                  <td>أقوى <span class="en-term">Parenteral NSAID</span> في الطوارئ؛ قوته التسكينية تقترب من المورفين في المغص الكلوي والآلام الجراحية، لكنه <strong>الأشد سمية على المعدة والكلى على الإطلاق!</strong></td>
-                  <td><span class="math-pill">15–30 mg IM or Slow IV</span> كل <span class="math-pill">8 Hours</span>.<br><strong>قاعدة صارمة:</strong> يُمنع استخدامه لأكثر من <strong><span class="math-pill">5 Days Maximum</span></strong>!</td>
+                  <td data-label="المادة الفعالة ( Generic Name )"><span class="generic-pill">Ketorolac Tromethamine</span></td>
+                  <td data-label="الأشكال التجارية بمصر ( Egyptian Brands )"><span class="trade-pill">Ketolak 30mg/2ml Amp</span><br><span class="trade-pill">Ketoram Amp</span><br><span class="trade-pill">Adolor 30mg Amp / 10mg Tab</span></td>
+                  <td data-label="الخصائص الفارماكولوجية والسريرية ( Clinical Kinetics &amp; Pearls )">أقوى <span class="en-term">Parenteral NSAID</span> في الطوارئ؛ قوته التسكينية تقترب من المورفين في المغص الكلوي والآلام الجراحية، لكنه <strong>الأشد سمية على المعدة والكلى على الإطلاق!</strong></td>
+                  <td data-label="الجرعة وسقف الأمان ( Dosing &amp; Hard Ceiling )"><span class="math-pill">15–30 mg IM or Slow IV</span> كل <span class="math-pill">8 Hours</span>.<br><strong>قاعدة صارمة:</strong> يُمنع استخدامه لأكثر من <strong><span class="math-pill">5 Days Maximum</span></strong>!</td>
                 </tr>
                 <tr>
-                  <td><span class="generic-pill">Diclofenac Sodium</span></td>
-                  <td><span class="trade-pill">Voltaren 75mg/3ml Amp</span><br><span class="trade-pill">Olfen 75mg Amp</span><br><span class="trade-pill">Declophen Amp</span><br><span class="trade-pill">Voltaren SR 75/100mg Tab</span></td>
-                  <td>ملح الصوديوم (<span class="en-term">Sodium Salt</span>) يمتص ببطء نسبياً ويمتلك فترة عمل أطول؛ مثالي كحقن عضلي أو أقراص ممتدة المفعول (<span class="en-term">SR</span>) للالتهابات المفصلية والظهر.</td>
-                  <td>أمبول <span class="math-pill">75 mg Deep IM</span> مرة أو مرتين يومياً (بحد أقصى <span class="math-pill">150 mg/day</span>؛ لا تتجاوز يومين كحقن).</td>
+                  <td data-label="المادة الفعالة ( Generic Name )"><span class="generic-pill">Diclofenac Sodium</span></td>
+                  <td data-label="الأشكال التجارية بمصر ( Egyptian Brands )"><span class="trade-pill">Voltaren 75mg/3ml Amp</span><br><span class="trade-pill">Olfen 75mg Amp</span><br><span class="trade-pill">Declophen Amp</span><br><span class="trade-pill">Voltaren SR 75/100mg Tab</span></td>
+                  <td data-label="الخصائص الفارماكولوجية والسريرية ( Clinical Kinetics &amp; Pearls )">ملح الصوديوم <bdi dir="ltr" class="paren-unit">(<span class="en-term">Sodium Salt</span>)</bdi> يمتص ببطء نسبياً ويمتلك فترة عمل أطول؛ مثالي كحقن عضلي أو أقراص ممتدة المفعول <bdi dir="ltr" class="paren-unit">(<span class="en-term">SR</span>)</bdi> للالتهابات المفصلية والظهر.</td>
+                  <td data-label="الجرعة وسقف الأمان ( Dosing &amp; Hard Ceiling )">أمبول <span class="math-pill">75 mg Deep IM</span> مرة أو مرتين يومياً (بحد أقصى <span class="math-pill">150 mg/day</span>؛ لا تتجاوز يومين كحقن).</td>
                 </tr>
                 <tr>
-                  <td><span class="generic-pill">Diclofenac Potassium</span></td>
-                  <td><span class="trade-pill">Cataflam 25/50mg Tab</span><br><span class="trade-pill">Catafast 50mg Sachet</span><br><span class="trade-pill">Dolphin K</span></td>
-                  <td>ملح البوتاسيوم (<span class="en-term">Potassium Salt</span>) سريع الذوبان والامتصاص جداً (يبدأ مفعول فوار <span class="trade-pill">Catafast</span> خلال <span class="math-pill">15–20 Minutes</span>)؛ مثالي لألم الأسنان الحاد والصداع النصفي وعسر الطمث.</td>
-                  <td><span class="math-pill">50 mg PO TID</span> بعد الأكل (بحد أقصى <span class="math-pill">150 mg/day</span>).</td>
+                  <td data-label="المادة الفعالة ( Generic Name )"><span class="generic-pill">Diclofenac Potassium</span></td>
+                  <td data-label="الأشكال التجارية بمصر ( Egyptian Brands )"><span class="trade-pill">Cataflam 25/50mg Tab</span><br><span class="trade-pill">Catafast 50mg Sachet</span><br><span class="trade-pill">Dolphin K</span></td>
+                  <td data-label="الخصائص الفارماكولوجية والسريرية ( Clinical Kinetics &amp; Pearls )">ملح البوتاسيوم <bdi dir="ltr" class="paren-unit">(<span class="en-term">Potassium Salt</span>)</bdi> سريع الذوبان والامتصاص جداً (يبدأ مفعول فوار <span class="trade-pill">Catafast</span> خلال <span class="math-pill">15–20 Minutes</span>)؛ مثالي لألم الأسنان الحاد والصداع النصفي وعسر الطمث.</td>
+                  <td data-label="الجرعة وسقف الأمان ( Dosing &amp; Hard Ceiling )"><span class="math-pill">50 mg PO TID</span> بعد الأكل (بحد أقصى <span class="math-pill">150 mg/day</span>).</td>
                 </tr>
                 <tr>
-                  <td><span class="generic-pill">Ibuprofen</span></td>
-                  <td><span class="trade-pill">Brufen 200/400/600mg Tab</span><br><span class="trade-pill">Brufen Syrup 100mg/5ml</span><br><span class="trade-pill">Flamotal</span> / <span class="trade-pill">Marcofen</span></td>
-                  <td>نصف عمر قصير (<span class="math-pill">t½ ~ 2 hours</span>)؛ يعد الأقل إحداثاً لقرح المعدة بين المسكنات غير الانتقائية إذا استُخدم بجرعة منخفضة (<span class="math-pill">≤1200 mg/day</span>).</td>
-                  <td><span class="math-pill">400–600 mg PO TID</span> بعد الأكل (سقف الجرعة الالتهابية <span class="math-pill">2400 mg/day</span>).</td>
+                  <td data-label="المادة الفعالة ( Generic Name )"><span class="generic-pill">Ibuprofen</span></td>
+                  <td data-label="الأشكال التجارية بمصر ( Egyptian Brands )"><span class="trade-pill">Brufen 200/400/600mg Tab</span><br><span class="trade-pill">Brufen Syrup 100mg/5ml</span><br><span class="trade-pill">Flamotal</span> / <span class="trade-pill">Marcofen</span></td>
+                  <td data-label="الخصائص الفارماكولوجية والسريرية ( Clinical Kinetics &amp; Pearls )">نصف عمر قصير (<span class="math-pill">t½ ~ 2 hours</span>)؛ يعد الأقل إحداثاً لقرح المعدة بين المسكنات غير الانتقائية إذا استُخدم بجرعة منخفضة (<span class="math-pill">≤1200 mg/day</span>).</td>
+                  <td data-label="الجرعة وسقف الأمان ( Dosing &amp; Hard Ceiling )"><span class="math-pill">400–600 mg PO TID</span> بعد الأكل (سقف الجرعة الالتهابية <span class="math-pill">2400 mg/day</span>).</td>
                 </tr>
                 <tr>
-                  <td><span class="generic-pill">Ketoprofen</span> / <span class="generic-pill">Dexketoprofen</span></td>
-                  <td><span class="trade-pill">Ketofan 50mg Cap / 100mg Amp</span><br><span class="trade-pill">Bi-Profenid 150mg Tab</span><br><span class="trade-pill">Ketesse 25mg Tab/Sachet</span></td>
-                  <td>مسكن قوي وسريع، لكن الكيتوبروفين يمتلك خطورة عالية لتقرحات المعدة، بينما الديكسكيتوبروفين (<span class="trade-pill">Ketesse</span>) هو النظير النشط (<span class="en-term">S-Enantiomer</span>) بنصف الجرعة وألطف نسبياً.</td>
-                  <td><span class="trade-pill">Ketofan</span>: <span class="math-pill">50 mg TID</span> (أقصى جرعة <span class="math-pill">200 mg/day</span>).<br><span class="trade-pill">Ketesse</span>: <span class="math-pill">25 mg TID</span>.</td>
+                  <td data-label="المادة الفعالة ( Generic Name )"><span class="generic-pill">Ketoprofen</span> / <span class="generic-pill">Dexketoprofen</span></td>
+                  <td data-label="الأشكال التجارية بمصر ( Egyptian Brands )"><span class="trade-pill">Ketofan 50mg Cap / 100mg Amp</span><br><span class="trade-pill">Bi-Profenid 150mg Tab</span><br><span class="trade-pill">Ketesse 25mg Tab/Sachet</span></td>
+                  <td data-label="الخصائص الفارماكولوجية والسريرية ( Clinical Kinetics &amp; Pearls )">مسكن قوي وسريع، لكن الكيتوبروفين يمتلك خطورة عالية لتقرحات المعدة، بينما الديكسكيتوبروفين (<span class="trade-pill">Ketesse</span>) هو النظير النشط <bdi dir="ltr" class="paren-unit">(<span class="en-term">S-Enantiomer</span>)</bdi> بنصف الجرعة وألطف نسبياً.</td>
+                  <td data-label="الجرعة وسقف الأمان ( Dosing &amp; Hard Ceiling )"><span class="trade-pill">Ketofan</span>: <span class="math-pill">50 mg TID</span> (أقصى جرعة <span class="math-pill">200 mg/day</span>).<br><span class="trade-pill">Ketesse</span>: <span class="math-pill">25 mg TID</span>.</td>
                 </tr>
                 <tr>
-                  <td><span class="generic-pill">Naproxen</span></td>
-                  <td><span class="trade-pill">Naprosyn 250/500mg Tab</span><br><span class="trade-pill">Naprofen</span></td>
-                  <td>نصف عمر طويل (<span class="math-pill">t½ ~ 12–15 hours</span>)؛ يُعتبر <strong>الأقل خطورة على الشرايين التاجية والقلب (<span class="en-term">Most Cardiosafe Non-Selective NSAID</span>)</strong>، لكنه متوسط/عالي الخطورة على المعدة (يُعطى مع <span class="trade-pill">Controloc</span>).</td>
-                  <td><span class="math-pill">250–500 mg PO BID</span> كل 12 ساعة بعد الأكل.</td>
+                  <td data-label="المادة الفعالة ( Generic Name )"><span class="generic-pill">Naproxen</span></td>
+                  <td data-label="الأشكال التجارية بمصر ( Egyptian Brands )"><span class="trade-pill">Naprosyn 250/500mg Tab</span><br><span class="trade-pill">Naprofen</span></td>
+                  <td data-label="الخصائص الفارماكولوجية والسريرية ( Clinical Kinetics &amp; Pearls )">نصف عمر طويل (<span class="math-pill">t½ ~ 12–15 hours</span>)؛ يُعتبر <strong>الأقل خطورة على الشرايين التاجية والقلب <bdi dir="ltr">(&#8288;<span class="en-term">Most Cardiosafe Non-Selective NSAID</span>&#8288;)</bdi></strong>، لكنه متوسط/عالي الخطورة على المعدة (يُعطى مع <span class="trade-pill">Controloc</span>).</td>
+                  <td data-label="الجرعة وسقف الأمان ( Dosing &amp; Hard Ceiling )"><span class="math-pill">250–500 mg PO BID</span> كل 12 ساعة بعد الأكل.</td>
                 </tr>
               </tbody>
             </table>
           </div>
 
-          <h3 class="section-h3">ثانياً: المسكنات المتخصصة والتفضيلية لـ كوكس-2 (<span class="en-term">Selective &amp; Preferential COX-2 Inhibitors</span>) — آمنة على المعدة</h3>
+          <h3 class="section-h3">ثانياً: المسكنات المتخصصة والتفضيلية لـ كوكس-2 <bdi dir="ltr">(&#8288;<span class="en-term">Selective &amp; Preferential COX-2 Inhibitors</span>&#8288;)</bdi> — آمنة على المعدة</h3>
           <div class="table-wrap">
             <table class="clinical-table">
               <thead>
                 <tr>
-                  <th>المادة الفعالة (<span class="en-term">Generic Name</span>)</th>
-                  <th>الأشكال التجارية بمصر (<span class="en-term">Egyptian Brands</span>)</th>
-                  <th>درجة الانتقائية والمزايا (<span class="en-term">Selectivity &amp; Clinical Profile</span>)</th>
-                  <th>الجرعة وموانع الاستعمال (<span class="en-term">Dosing &amp; Contraindications</span>)</th>
+                  <th>المادة الفعالة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Generic Name</span>)</bdi></th>
+                  <th>الأشكال التجارية بمصر <bdi dir="ltr" class="paren-unit">(<span class="en-term">Egyptian Brands</span>)</bdi></th>
+                  <th>درجة الانتقائية والمزايا <bdi dir="ltr">(&#8288;<span class="en-term">Selectivity &amp; Clinical Profile</span>&#8288;)</bdi></th>
+                  <th>الجرعة وموانع الاستعمال <bdi dir="ltr" class="paren-unit">(<span class="en-term">Dosing &amp; Contraindications</span>)</bdi></th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td><span class="generic-pill">Celecoxib</span></td>
-                  <td><span class="trade-pill">Celebrex 100/200mg Cap</span><br><span class="trade-pill">Eurocox 200mg Cap</span><br><span class="trade-pill">Arthrex</span> / <span class="trade-pill">Rhuma-Max</span></td>
-                  <td>مثبط انتقائي لـ (<span class="en-term">Selective COX-2 Inhibitor</span>)؛ يتفوق بأمان عالٍ على المعدة ولا يؤثر على تجمع الصفائح الدموية. يحتوي على مجموعة (<span class="en-term">Sulfonamide Moiety</span>).</td>
-                  <td><span class="math-pill">100–200 mg PO OD or BID</span>.<br><strong>ممنوع في:</strong> حساسية السلفا الشديدة، قصور الشرايين التاجية (<span class="en-term">IHD</span>)، والقصور الكلوي (<span class="en-term">CKD</span>).</td>
+                  <td data-label="المادة الفعالة ( Generic Name )"><span class="generic-pill">Celecoxib</span></td>
+                  <td data-label="الأشكال التجارية بمصر ( Egyptian Brands )"><span class="trade-pill">Celebrex 100/200mg Cap</span><br><span class="trade-pill">Eurocox 200mg Cap</span><br><span class="trade-pill">Arthrex</span> / <span class="trade-pill">Rhuma-Max</span></td>
+                  <td data-label="درجة الانتقائية والمزايا (⁠ Selectivity &amp; Clinical Profile ⁠)">مثبط انتقائي لـ <bdi dir="ltr" class="paren-unit">(<span class="en-term">Selective COX-2 Inhibitor</span>)</bdi>؛ يتفوق بأمان عالٍ على المعدة ولا يؤثر على تجمع الصفائح الدموية. يحتوي على مجموعة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Sulfonamide Moiety</span>)</bdi>.</td>
+                  <td data-label="الجرعة وموانع الاستعمال ( Dosing &amp; Contraindications )"><span class="math-pill">100–200 mg PO OD or BID</span>.<br><strong>ممنوع في:</strong> حساسية السلفا الشديدة، قصور الشرايين التاجية <bdi dir="ltr" class="paren-unit">(<span class="en-term">IHD</span>)</bdi>، والقصور الكلوي <bdi dir="ltr" class="paren-unit">(<span class="en-term">CKD</span>)</bdi>.</td>
                 </tr>
                 <tr>
-                  <td><span class="generic-pill">Etoricoxib</span></td>
-                  <td><span class="trade-pill">Arthrofast 60/90/120mg Tab</span><br><span class="trade-pill">Etoria 60/90/120mg Tab</span><br><span class="trade-pill">Arcoxia</span> / <span class="trade-pill">Oricox</span></td>
-                  <td>أعلى انتقائية لـ (<span class="en-term">COX-2</span>) بنصف عمر طويل (<span class="math-pill">22 Hours</span> — قرص واحد يومياً)؛ فعال جداً في نوبات النقرس الحادة وخشونة المفاصل والعمود الفقري.</td>
-                  <td>• خشونة المفاصل: <span class="math-pill">60 mg OD</span><br>• ألم الظهر/التهاب المفاصل: <span class="math-pill">90 mg OD</span><br>• نوبة النقرس الحادة: <span class="math-pill">120 mg OD</span> (لمدة <strong><span class="math-pill">≤8 Days</span></strong> فقط!).<br><strong>ممنوع في:</strong> ضغط الدم غير المنضبط (<span class="en-term">Uncontrolled HTN</span>) وأمراض القلب والكلى!</td>
+                  <td data-label="المادة الفعالة ( Generic Name )"><span class="generic-pill">Etoricoxib</span></td>
+                  <td data-label="الأشكال التجارية بمصر ( Egyptian Brands )"><span class="trade-pill">Arthrofast 60/90/120mg Tab</span><br><span class="trade-pill">Etoria 60/90/120mg Tab</span><br><span class="trade-pill">Arcoxia</span> / <span class="trade-pill">Oricox</span></td>
+                  <td data-label="درجة الانتقائية والمزايا (⁠ Selectivity &amp; Clinical Profile ⁠)">أعلى انتقائية لـ <bdi dir="ltr" class="paren-unit">(<span class="en-term">COX-2</span>)</bdi> بنصف عمر طويل (<span class="math-pill">22 Hours</span> — قرص واحد يومياً)؛ فعال جداً في نوبات النقرس الحادة وخشونة المفاصل والعمود الفقري.</td>
+                  <td data-label="الجرعة وموانع الاستعمال ( Dosing &amp; Contraindications )">• خشونة المفاصل: <span class="math-pill">60 mg OD</span><br>• ألم الظهر/التهاب المفاصل: <span class="math-pill">90 mg OD</span><br>• نوبة النقرس الحادة: <span class="math-pill">120 mg OD</span> (لمدة <strong><span class="math-pill">≤8 Days</span></strong> فقط!).<br><strong>ممنوع في:</strong> ضغط الدم غير المنضبط <bdi dir="ltr" class="paren-unit">(<span class="en-term">Uncontrolled HTN</span>)</bdi> وأمراض القلب والكلى!</td>
                 </tr>
                 <tr>
-                  <td><span class="generic-pill">Meloxicam</span></td>
-                  <td><span class="trade-pill">Mobic 7.5/15mg Tab &amp; 15mg Amp</span><br><span class="trade-pill">Anti-Cox II 7.5/15mg</span><br><span class="trade-pill">Mexicam</span></td>
-                  <td>مثبط تفضيلي لـ (<span class="en-term">Preferential COX-2 Inhibitor</span>) عند الجرعة المنخفضة (<span class="math-pill">7.5 mg</span>)، لكنه يفقد انتقائيته ويثبط (<span class="en-term">COX-1</span>) إذا تجاوزت الجرعة <span class="math-pill">15 mg/day</span>.</td>
-                  <td><span class="math-pill">7.5–15 mg OD</span> مرة واحدة يومياً بعد الغداء.</td>
+                  <td data-label="المادة الفعالة ( Generic Name )"><span class="generic-pill">Meloxicam</span></td>
+                  <td data-label="الأشكال التجارية بمصر ( Egyptian Brands )"><span class="trade-pill">Mobic 7.5/15mg Tab &amp; 15mg Amp</span><br><span class="trade-pill">Anti-Cox II 7.5/15mg</span><br><span class="trade-pill">Mexicam</span></td>
+                  <td data-label="درجة الانتقائية والمزايا (⁠ Selectivity &amp; Clinical Profile ⁠)">مثبط تفضيلي لـ <bdi dir="ltr" class="paren-unit">(<span class="en-term">Preferential COX-2 Inhibitor</span>)</bdi> عند الجرعة المنخفضة (<span class="math-pill">7.5 mg</span>)، لكنه يفقد انتقائيته ويثبط <bdi dir="ltr" class="paren-unit">(<span class="en-term">COX-1</span>)</bdi> إذا تجاوزت الجرعة <span class="math-pill">15 mg/day</span>.</td>
+                  <td data-label="الجرعة وموانع الاستعمال ( Dosing &amp; Contraindications )"><span class="math-pill">7.5–15 mg OD</span> مرة واحدة يومياً بعد الغداء.</td>
                 </tr>
               </tbody>
             </table>
@@ -1534,25 +1554,25 @@
           <div class="micro-header-left">
             <input type="checkbox" class="micro-complete-cb" data-id="5" onclick="markMicroComplete(5, this, event)" title="تحديد كمكتمل" />
             <span class="micro-num-badge">محطة 5</span>
-            <h2 class="micro-title">عائلة الأفيونيات المتاحة بمصر (<span class="en-term">Opioids Available in Egypt: Tramadol, Nalbuphine, Morphine &amp; Pethidine</span>)</h2>
+            <h2 class="micro-title">عائلة الأفيونيات المتاحة بمصر <bdi dir="ltr">(&#8288;<span class="en-term">Opioids Available in Egypt: Tramadol, Nalbuphine, Morphine &amp; Pethidine</span>&#8288;)</bdi></h2>
           </div>
           <span style="font-weight:900;color:var(--primary);">▼</span>
         </div>
         <div class="micro-body">
           <p>
-            الأفيونيات (<span class="en-term">Opioid Analgesics</span>) هي أدوية جدول تخضع لرقابة صارمة لتسكين الآلام المتوسطة والشديدة العاصفة عبر العمل على مستقبلات الأفيون المركزية والطرفية (<span class="en-term">Mu [μ], Kappa [κ], and Delta [δ] Opioid Receptors</span>). فهم الفروق الدقيقة بين أفراد هذه العائلة في مصر يحميك من كوارث التثبيط التنفسي والتشنجات وأعراض الانسحاب الحادة:
+            الأفيونيات <bdi dir="ltr" class="paren-unit">(<span class="en-term">Opioid Analgesics</span>)</bdi> هي أدوية جدول تخضع لرقابة صارمة لتسكين الآلام المتوسطة والشديدة العاصفة عبر العمل على مستقبلات الأفيون المركزية والطرفية <bdi dir="ltr">(&#8288;<span class="en-term">Mu [μ], Kappa [κ], and Delta [δ] Opioid Receptors</span>&#8288;)</bdi>. فهم الفروق الدقيقة بين أفراد هذه العائلة في مصر يحميك من كوارث التثبيط التنفسي والتشنجات وأعراض الانسحاب الحادة:
           </p>
 
           <div class="grid-2" style="margin-top:0.85rem;">
             <div class="info-card" style="border-right:5px solid #d97706;">
               <h3 style="color:#d97706;font-weight:900;margin-bottom:0.5rem;">💊 1. الترامادول (<span class="generic-pill">Tramadol HCl</span>: <span class="trade-pill">Amydol</span> / <span class="trade-pill">Tamol</span> / <span class="trade-pill">Trama SR</span> / <span class="trade-pill">Contramal</span>)</h3>
               <ul class="clinical-list">
-                <li><strong>الدرجة على سلم الألم:</strong> الدرجة الثانية (<span class="en-term">Step 2: Weak Opioid for Moderate Pain</span>).</li>
-                <li><strong>الآلية المزدوجة (<span class="en-term">Dual Mechanism of Action</span>):</strong> ناهض ضعيف لمستقبلات (<span class="en-term">Weak Mu-Opioid Agonist</span>) + يثبط إعادة امتصاص السيروتونين والنورأدرينالين في الحبل الشوكي (<span class="en-term">SNRI-like Descending Pain Inhibition</span>).</li>
+                <li><strong>الدرجة على سلم الألم:</strong> الدرجة الثانية <bdi dir="ltr">(&#8288;<span class="en-term">Step 2: Weak Opioid for Moderate Pain</span>&#8288;)</bdi>.</li>
+                <li><strong>الآلية المزدوجة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Dual Mechanism of Action</span>)</bdi>:</strong> ناهض ضعيف لمستقبلات <bdi dir="ltr" class="paren-unit">(<span class="en-term">Weak Mu-Opioid Agonist</span>)</bdi> + يثبط إعادة امتصاص السيروتونين والنورأدرينالين في الحبل الشوكي <bdi dir="ltr">(&#8288;<span class="en-term">SNRI-like Descending Pain Inhibition</span>&#8288;)</bdi>.</li>
                 <li><strong>الجرعة القياسية:</strong> <span class="math-pill">50–100 mg PO/IM/IV</span> كل <span class="math-pill">6–8 Hours</span> (الحد الأقصى للبالغ السليم <span class="math-pill">400 mg/day</span>؛ وفي كبار السن <span class="math-pill">&gt;75 yrs</span> أو القصور الكلوي <span class="math-pill">Max 200 mg/day</span>).</li>
                 <li><strong>خطران قاتلان للترامادول يجب فحصهما قبل الوصف:</strong>
-                  <br>1️⃣ <strong>خفض عتبة التشنجات (<span class="en-term">Lowers Seizure Threshold</span>):</strong> ممنوع تماماً في مرضى الصرع (<span class="en-term">Epilepsy</span>) أو إصابات الرأس.
-                  <br>2️⃣ <strong>متلازمة السيروتونين القاتلة (<span class="en-term">Serotonin Syndrome</span>):</strong> إذا أُعطي لمريض يتناول مضادات الاكتئاب (<span class="en-term">SSRIs / SNRIs / MAOIs</span> مثل <span class="trade-pill">Cipralex</span> أو <span class="trade-pill">Prozac</span>)، قد يفجر حمى، هذياناً، ارتجافاً عضلياً (<span class="en-term">Clonus &amp; Hyperreflexia</span>)، وانهياراً وعائياً!
+                  <br>1️⃣ <strong>خفض عتبة التشنجات <bdi dir="ltr" class="paren-unit">(<span class="en-term">Lowers Seizure Threshold</span>)</bdi>:</strong> ممنوع تماماً في مرضى الصرع <bdi dir="ltr" class="paren-unit">(<span class="en-term">Epilepsy</span>)</bdi> أو إصابات الرأس.
+                  <br>2️⃣ <strong>متلازمة السيروتونين القاتلة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Serotonin Syndrome</span>)</bdi>:</strong> إذا أُعطي لمريض يتناول مضادات الاكتئاب <bdi dir="ltr">(&#8288;<span class="en-term">SSRIs / SNRIs / MAOIs</span> مثل <span class="trade-pill">Cipralex</span> أو <span class="trade-pill">Prozac</span>&#8288;)</bdi>، قد يفجر حمى، هذياناً، ارتجافاً عضلياً <bdi dir="ltr" class="paren-unit">(<span class="en-term">Clonus &amp; Hyperreflexia</span>)</bdi>، وانهياراً وعائياً!
                 </li>
               </ul>
             </div>
@@ -1561,51 +1581,51 @@
               <h3 style="color:var(--primary);font-weight:900;margin-bottom:0.5rem;">💉 2. النالبوفين (<span class="generic-pill">Nalbuphine HCl</span>: <span class="trade-pill">Nalufin 20mg/ml Amp</span>)</h3>
               <ul class="clinical-list">
                 <li><strong>موقعه في الاستقبال المصري:</strong> المسكن القوي الأكثر شيوعاً في طوارئ المستشفيات المصرية لتسكين المغص الكلوي الحاد، المغص المراري، وآلام الولادة والكسور.</li>
-                <li><strong>الآلية الفارماكولوجية الفريدة (<span class="en-term">Mixed Kappa-Agonist / Partial Mu-Antagonist</span>):</strong> ينشط مستقبلات (<span class="en-term">Kappa [κ] Receptors</span>) بقوة لتسكين الألم الحشوي والجسدي، بينما يغلق مستقبلات (<span class="en-term">Mu [μ] Receptors</span>) جزئياً!</li>
-                <li><strong>ميزة الأمان التنفسي (<span class="en-term">Ceiling Effect on Respiratory Depression</span>):</strong> يمتلك سقفاً لا يتجاوزه في التثبيط التنفسي ولا يسبب تشنج عضلة أودي المرارية (<span class="en-term">Less Sphincter of Oddi Spasm than Morphine</span>).</li>
+                <li><strong>الآلية الفارماكولوجية الفريدة <bdi dir="ltr">(&#8288;<span class="en-term">Mixed Kappa-Agonist / Partial Mu-Antagonist</span>&#8288;)</bdi>:</strong> ينشط مستقبلات <bdi dir="ltr" class="paren-unit">(<span class="en-term">Kappa [κ] Receptors</span>)</bdi> بقوة لتسكين الألم الحشوي والجسدي، بينما يغلق مستقبلات <bdi dir="ltr" class="paren-unit">(<span class="en-term">Mu [μ] Receptors</span>)</bdi> جزئياً!</li>
+                <li><strong>ميزة الأمان التنفسي <bdi dir="ltr">(&#8288;<span class="en-term">Ceiling Effect on Respiratory Depression</span>&#8288;)</bdi>:</strong> يمتلك سقفاً لا يتجاوزه في التثبيط التنفسي ولا يسبب تشنج عضلة أودي المرارية <bdi dir="ltr">(&#8288;<span class="en-term">Less Sphincter of Oddi Spasm than Morphine</span>&#8288;)</bdi>.</li>
                 <li><strong>الجرعة بالاستقبال:</strong> <span class="math-pill">10–20 mg IM, SC, or Slow IV</span> (يُخفف الأمبول في <span class="math-pill">10–20 ml Normal Saline</span> ويُعطى ببطء على مدار <span class="math-pill">5–10 Minutes</span> مع مضاد قيء مثل <span class="trade-pill">Zofran / Danset 4mg IV</span>).</li>
-                <li><strong>فخ قاتل مع النالبوفين (<span class="en-term">Precipitated Opioid Withdrawal</span>):</strong> لأن (<span class="trade-pill">Nalufin</span>) يغلق مستقبلات (<span class="en-term">Mu</span>)، فإنه إذا أُعطي لمريض معتمد مزمناً على المورفين أو الترامادول أو الفينتانيل، سيطرد الأفيون من مستقبلاته فوراً ويفجر <strong>نوبة انسحاب أفيوني صاعقة وألماً متفجراً!</strong></li>
+                <li><strong>فخ قاتل مع النالبوفين <bdi dir="ltr">(&#8288;<span class="en-term">Precipitated Opioid Withdrawal</span>&#8288;)</bdi>:</strong> لأن (<span class="trade-pill">Nalufin</span>) يغلق مستقبلات <bdi dir="ltr" class="paren-unit">(<span class="en-term">Mu</span>)</bdi>، فإنه إذا أُعطي لمريض معتمد مزمناً على المورفين أو الترامادول أو الفينتانيل، سيطرد الأفيون من مستقبلاته فوراً ويفجر <strong>نوبة انسحاب أفيوني صاعقة وألماً متفجراً!</strong></li>
               </ul>
             </div>
           </div>
 
-          <h3 class="section-h3">3. الأفيونيات النقية القوية بالعمليات والعناية (<span class="en-term">Pure Mu-Agonists: Morphine, Pethidine &amp; Fentanyl</span>)</h3>
+          <h3 class="section-h3">3. الأفيونيات النقية القوية بالعمليات والعناية <bdi dir="ltr">(&#8288;<span class="en-term">Pure Mu-Agonists: Morphine, Pethidine &amp; Fentanyl</span>&#8288;)</bdi></h3>
           <div class="table-wrap">
             <table class="clinical-table">
               <thead>
                 <tr>
-                  <th>العقار (<span class="en-term">Drug</span>)</th>
-                  <th>التركيز والجرعة (<span class="en-term">Strength &amp; Titration</span>)</th>
-                  <th>الاستخدام السريري الأمثل (<span class="en-term">Primary Indication</span>)</th>
-                  <th>المطبات الباثوفسيولوجية (<span class="en-term">Critical Pitfalls</span>)</th>
+                  <th>العقار <bdi dir="ltr" class="paren-unit">(<span class="en-term">Drug</span>)</bdi></th>
+                  <th>التركيز والجرعة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Strength &amp; Titration</span>)</bdi></th>
+                  <th>الاستخدام السريري الأمثل <bdi dir="ltr" class="paren-unit">(<span class="en-term">Primary Indication</span>)</bdi></th>
+                  <th>المطبات الباثوفسيولوجية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Critical Pitfalls</span>)</bdi></th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td><span class="generic-pill">Morphine Sulfate</span></td>
-                  <td>أمبول <span class="math-pill">10 mg/ml</span> أو <span class="math-pill">20 mg/ml</span>؛ يُخفف في <span class="math-pill">10 ml NS</span> ليصبح <span class="math-pill">1 mg/ml</span> ويُعطى <span class="math-pill">2–5 mg IV Slow</span> بالتدريج كل 10 دقائق</td>
-                  <td>المعيار الذهبي لاحتشاء عضلة القلب (<span class="en-term">STEMI Resistant to Nitrates</span>)، الارتشاح الرئوي، آلام الأورام، وما بعد الجراحات الكبرى</td>
-                  <td>يسبب انخفاض الضغط عبر إفراز الهيستامين (<span class="en-term">Histamine Release &amp; Venodilation</span>)، ويتراكم ناتجه النشط (<span class="en-term">Morphine-6-Glucuronide</span>) في الفشل الكلوي مسبباً غيبوبة وتوقف تنفس!</td>
+                  <td data-label="العقار ( Drug )"><span class="generic-pill">Morphine Sulfate</span></td>
+                  <td data-label="التركيز والجرعة ( Strength &amp; Titration )">أمبول <span class="math-pill">10 mg/ml</span> أو <span class="math-pill">20 mg/ml</span>؛ يُخفف في <span class="math-pill">10 ml NS</span> ليصبح <span class="math-pill">1 mg/ml</span> ويُعطى <span class="math-pill">2–5 mg IV Slow</span> بالتدريج كل 10 دقائق</td>
+                  <td data-label="الاستخدام السريري الأمثل ( Primary Indication )">المعيار الذهبي لاحتشاء عضلة القلب <bdi dir="ltr" class="paren-unit">(<span class="en-term">STEMI Resistant to Nitrates</span>)</bdi>، الارتشاح الرئوي، آلام الأورام، وما بعد الجراحات الكبرى</td>
+                  <td data-label="المطبات الباثوفسيولوجية ( Critical Pitfalls )">يسبب انخفاض الضغط عبر إفراز الهيستامين <bdi dir="ltr">(&#8288;<span class="en-term">Histamine Release &amp; Venodilation</span>&#8288;)</bdi>، ويتراكم ناتجه النشط <bdi dir="ltr" class="paren-unit">(<span class="en-term">Morphine-6-Glucuronide</span>)</bdi> في الفشل الكلوي مسبباً غيبوبة وتوقف تنفس!</td>
                 </tr>
                 <tr>
-                  <td><span class="generic-pill">Pethidine (Meperidine)</span></td>
-                  <td>أمبول <span class="math-pill">50 mg</span> أو <span class="math-pill">100 mg/2ml</span>؛ يُعطى <span class="math-pill">25–50 mg Slow IV</span> أو <span class="math-pill">50–100 mg IM</span></td>
-                  <td>تسكين الآلام الحادة قصيرة الأمد ورعشة ما بعد التخدير (<span class="en-term">Post-Anesthetic Shivering</span>)</td>
-                  <td>يتحول في الكبد إلى مركب سام للأعصاب هو (<span class="en-term">Normeperidine</span>) يتراكم في مرضى الفشل الكلوي ويفجر تشنجات صرعية (<span class="en-term">Myoclonus &amp; Seizures</span>) لا تستجيب للنالوكسون!</td>
+                  <td data-label="العقار ( Drug )"><span class="generic-pill">Pethidine (Meperidine)</span></td>
+                  <td data-label="التركيز والجرعة ( Strength &amp; Titration )">أمبول <span class="math-pill">50 mg</span> أو <span class="math-pill">100 mg/2ml</span>؛ يُعطى <span class="math-pill">25–50 mg Slow IV</span> أو <span class="math-pill">50–100 mg IM</span></td>
+                  <td data-label="الاستخدام السريري الأمثل ( Primary Indication )">تسكين الآلام الحادة قصيرة الأمد ورعشة ما بعد التخدير <bdi dir="ltr" class="paren-unit">(<span class="en-term">Post-Anesthetic Shivering</span>)</bdi></td>
+                  <td data-label="المطبات الباثوفسيولوجية ( Critical Pitfalls )">يتحول في الكبد إلى مركب سام للأعصاب هو <bdi dir="ltr" class="paren-unit">(<span class="en-term">Normeperidine</span>)</bdi> يتراكم في مرضى الفشل الكلوي ويفجر تشنجات صرعية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Myoclonus &amp; Seizures</span>)</bdi> لا تستجيب للنالوكسون!</td>
                 </tr>
                 <tr>
-                  <td><span class="generic-pill">Fentanyl</span></td>
-                  <td>أمبول <span class="math-pill">50–100 mcg/2ml</span> وريدياً بالعناية/العمليات، أو لاصقة جلدية (<span class="trade-pill">Durogesic Patch 25/50/75/100 mcg/hr</span>) كل 72 ساعة</td>
-                  <td>أقوى من المورفين بـ <span class="math-pill">100 مرة</span>؛ لا يفرز هيستامين (آمن هيموديناميكياً في الصدمة) ولا يمتلك نواتج أيض نشطة، مما يجعله <strong>الأفيون القوي الأكثر أماناً في مرضى الفشل الكلوي المزمن!</strong></td>
-                  <td>لاصقة (<span class="trade-pill">Durogesic Patch</span>) تستغرق <span class="math-pill">12–24 Hours</span> لبدء مفعولها؛ <strong>ممنوعة في الألم الحاد وفي المرضى غير المعتادين على الأفيونيات (<span class="en-term">Opioid-Naive Patients</span>)</strong>!</td>
+                  <td data-label="العقار ( Drug )"><span class="generic-pill">Fentanyl</span></td>
+                  <td data-label="التركيز والجرعة ( Strength &amp; Titration )">أمبول <span class="math-pill">50–100 mcg/2ml</span> وريدياً بالعناية/العمليات، أو لاصقة جلدية (<span class="trade-pill">Durogesic Patch 25/50/75/100 mcg/hr</span>) كل 72 ساعة</td>
+                  <td data-label="الاستخدام السريري الأمثل ( Primary Indication )">أقوى من المورفين بـ <span class="math-pill">100 مرة</span>؛ لا يفرز هيستامين (آمن هيموديناميكياً في الصدمة) ولا يمتلك نواتج أيض نشطة، مما يجعله <strong>الأفيون القوي الأكثر أماناً في مرضى الفشل الكلوي المزمن!</strong></td>
+                  <td data-label="المطبات الباثوفسيولوجية ( Critical Pitfalls )">لاصقة (<span class="trade-pill">Durogesic Patch</span>) تستغرق <span class="math-pill">12–24 Hours</span> لبدء مفعولها؛ <strong>ممنوعة في الألم الحاد وفي المرضى غير المعتادين على الأفيونيات <bdi dir="ltr" class="paren-unit">(<span class="en-term">Opioid-Naive Patients</span>)</bdi></strong>!</td>
                 </tr>
               </tbody>
             </table>
           </div>
 
           <div class="alert-box alert-success">
-            <strong>🛟 بروتوكول الترياق الفوري للتسمم الأفيوني (<span class="en-term">Naloxone / Narcan Emergency Reversal</span>):</strong><br>
-            إذا دخل المريض في تثبيط تنفسي أفيوني (<span class="en-term">Opioid Overdose Triad: Pinpoint Pupils [Miosis], Respiratory Rate &lt; 8–10/min, &amp; Coma</span>): أمّن مجرى الهواء والأكسجين بوصلة (<span class="en-term">Bag-Valve-Mask Ventilation</span>) فوراً، واحقن أمبول (<span class="generic-pill">Naloxone</span> <span class="math-pill">0.4 mg/ml</span>) بجرعة متدرجة <strong><span class="math-pill">0.04 – 0.4 mg IV</span></strong> كل <span class="math-pill">2–3 Minutes</span> حتى يعود معدل التنفس <span class="math-pill">&gt; 12/min</span> (تجنب حقن جرعة كبيرة دفعة واحدة في المدمنين حتى لا تفجر وذمة رئوية حادة وانسحاباً عنيفاً!).
+            <strong>🛟 بروتوكول الترياق الفوري للتسمم الأفيوني <bdi dir="ltr">(&#8288;<span class="en-term">Naloxone / Narcan Emergency Reversal</span>&#8288;)</bdi>:</strong><br>
+            إذا دخل المريض في تثبيط تنفسي أفيوني <bdi dir="ltr">(&#8288;<span class="en-term">Opioid Overdose Triad: Pinpoint Pupils [Miosis], Respiratory Rate &lt; 8–10/min, &amp; Coma</span>&#8288;)</bdi>: أمّن مجرى الهواء والأكسجين بوصلة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Bag-Valve-Mask Ventilation</span>)</bdi> فوراً، واحقن أمبول (<span class="generic-pill">Naloxone</span> <span class="math-pill">0.4 mg/ml</span>) بجرعة متدرجة <strong><span class="math-pill">0.04 – 0.4 mg IV</span></strong> كل <span class="math-pill">2–3 Minutes</span> حتى يعود معدل التنفس <span class="math-pill">&gt; 12/min</span> (تجنب حقن جرعة كبيرة دفعة واحدة في المدمنين حتى لا تفجر وذمة رئوية حادة وانسحاباً عنيفاً!).
           </div>
         </div>
       </article>
@@ -1616,22 +1636,22 @@
           <div class="micro-header-left">
             <input type="checkbox" class="micro-complete-cb" data-id="6" onclick="markMicroComplete(6, this, event)" title="تحديد كمكتمل" />
             <span class="micro-num-badge">محطة 6</span>
-            <h2 class="micro-title">التكتيك السريري التصاعدي والتنازلي لإدارة الألم الحاد والمزمن (<span class="en-term">Step-Down Acute Pain vs Step-Up Chronic Pain Strategy</span>)</h2>
+            <h2 class="micro-title">التكتيك السريري التصاعدي والتنازلي لإدارة الألم الحاد والمزمن <bdi dir="ltr">(&#8288;<span class="en-term">Step-Down Acute Pain vs Step-Up Chronic Pain Strategy</span>&#8288;)</bdi></h2>
           </div>
           <span style="font-weight:900;color:var(--primary);">▼</span>
         </div>
         <div class="micro-body">
           <p>
-            الخطأ الشائع بين صغار الأطباء هو تطبيق سلم الألم بنمط واحد جامد في كل المرضى! القاعدة السريرية لعام 2026 تفرق بصرامة بين تكتيك <strong>الألم الحاد المفاجئ بالاستقبال (<span class="en-term">Step-Down Approach</span>)</strong> وتكتيك <strong>الألم المزمن المستمر بالعيادة (<span class="en-term">Step-Up Approach</span>)</strong>:
+            الخطأ الشائع بين صغار الأطباء هو تطبيق سلم الألم بنمط واحد جامد في كل المرضى! القاعدة السريرية لعام 2026 تفرق بصرامة بين تكتيك <strong>الألم الحاد المفاجئ بالاستقبال <bdi dir="ltr" class="paren-unit">(<span class="en-term">Step-Down Approach</span>)</bdi></strong> وتكتيك <strong>الألم المزمن المستمر بالعيادة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Step-Up Approach</span>)</bdi></strong>:
           </p>
 
           <div class="grid-2" style="margin-top:0.85rem;">
             <div class="info-card" style="border-top:5px solid var(--danger);">
-              <h3 style="color:var(--danger);font-weight:900;margin-bottom:0.5rem;">📉 1. بروتوكول الألم الحاد المفاجئ (<span class="en-term">Acute Pain Strategy: Step-Down Approach</span>)</h3>
-              <p style="margin-bottom:0.6rem;"><strong>الفلسفة الحركية:</strong> "الهبوط من قمة السلم للقاعدة (<span class="en-term">Top-to-Bottom De-Escalation</span>)".</p>
+              <h3 style="color:var(--danger);font-weight:900;margin-bottom:0.5rem;">📉 1. بروتوكول الألم الحاد المفاجئ <bdi dir="ltr">(&#8288;<span class="en-term">Acute Pain Strategy: Step-Down Approach</span>&#8288;)</bdi></h3>
+              <p style="margin-bottom:0.6rem;"><strong>الفلسفة الحركية:</strong> "الهبوط من قمة السلم للقاعدة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Top-to-Bottom De-Escalation</span>)</bdi>".</p>
               <ul class="clinical-list">
-                <li><strong>السيناريو الإكلينيكي:</strong> يدخل المريض الاستقبال يصرخ ويتلوى من ألم حاد عاصف (<span class="math-pill">VAS 8–10/10</span>) مثل مغص كلوي حاد (<span class="en-term">Acute Renal Colic</span>) أو كسر حاد أو التهاب مرارة.</li>
-                <li><strong>الخطوة 1 (في الاستقبال فوراً — <span class="en-term">Immediate ER Rescue</span>):</strong> لا تبدأ بأقراص بنادول لمريض يصرخ! نبدأ فوراً بأقوى مسكن وريدي متاح وآمن في الدرجة الثانية أو الثالثة لكسر شوكة الألم العاصف وإيقاف العاصفة السيمبثاوية (<span class="en-term">Sympathetic Catecholamine Surge</span>):
+                <li><strong>السيناريو الإكلينيكي:</strong> يدخل المريض الاستقبال يصرخ ويتلوى من ألم حاد عاصف (<span class="math-pill">VAS 8–10/10</span>) مثل مغص كلوي حاد <bdi dir="ltr" class="paren-unit">(<span class="en-term">Acute Renal Colic</span>)</bdi> أو كسر حاد أو التهاب مرارة.</li>
+                <li><strong>الخطوة 1 (في الاستقبال فوراً — <span class="en-term">Immediate ER Rescue</span>):</strong> لا تبدأ بأقراص بنادول لمريض يصرخ! نبدأ فوراً بأقوى مسكن وريدي متاح وآمن في الدرجة الثانية أو الثالثة لكسر شوكة الألم العاصف وإيقاف العاصفة السيمبثاوية <bdi dir="ltr">(&#8288;<span class="en-term">Sympathetic Catecholamine Surge</span>&#8288;)</bdi>:
                   <br>• إذا كانت وظائف الكلى والمعدة سليمة تماماً: أمبول (<span class="trade-pill">Ketolak 30mg</span>) وريدياً ببطء في <span class="math-pill">100 ml Normal Saline</span> على مدار 20 دقيقة + (<span class="trade-pill">Perfalgan 1g IV</span>).
                   <br>• إذا كان الألم مستعصياً أو توجد أي شبهة قصور كلوي/قرحة معدة: حقنة (<span class="trade-pill">Nalufin 10–20mg IV Slow</span>) مخففة ببطء + (<span class="trade-pill">Perfalgan 1g IV</span>).
                 </li>
@@ -1640,13 +1660,13 @@
             </div>
 
             <div class="info-card" style="border-top:5px solid var(--success);">
-              <h3 style="color:var(--success);font-weight:900;margin-bottom:0.5rem;">📈 2. بروتوكول الألم المزمن المستمر (<span class="en-term">Chronic Pain Strategy: Step-Up Approach</span>)</h3>
-              <p style="margin-bottom:0.6rem;"><strong>الفلسفة الحركية:</strong> "الصعود التدريجي للسلم (<span class="en-term">Bottom-to-Top Titration</span>)".</p>
+              <h3 style="color:var(--success);font-weight:900;margin-bottom:0.5rem;">📈 2. بروتوكول الألم المزمن المستمر <bdi dir="ltr">(&#8288;<span class="en-term">Chronic Pain Strategy: Step-Up Approach</span>&#8288;)</bdi></h3>
+              <p style="margin-bottom:0.6rem;"><strong>الفلسفة الحركية:</strong> "الصعود التدريجي للسلم <bdi dir="ltr" class="paren-unit">(<span class="en-term">Bottom-to-Top Titration</span>)</bdi>".</p>
               <ul class="clinical-list">
-                <li><strong>السيناريو الإكلينيكي:</strong> مريض يعاني من خشونة المفاصل المزمنة (<span class="en-term">Chronic Knee Osteoarthritis</span>) أو آلام أسفل الظهر الميكانيكية المزمنة (<span class="en-term">Chronic Mechanical Low Back Pain</span>).</li>
-                <li><strong>الخطوة 1 (قاعدة السلم — <span class="en-term">Foundation Tier</span>):</strong> نبدأ بأقل الأدوية ضرراً فسيولوجياً على الأعضاء وهو الباراسيتامول بانتظام (<span class="trade-pill">Panadol Joint 665mg</span> قرصان كل 8 ساعات) مع الدهانات الموضعية (<span class="en-term">Topical NSAIDs</span>: <span class="trade-pill">Voltaren Emulgel</span>) والعلاج الطبيعي وتخفيض الوزن.</li>
-                <li><strong>الخطوة 2 (التصعيد الحذر — <span class="en-term">Targeted COX-2 Escalation</span>):</strong> إذا فشل الباراسيتامول في السيطرة على الألم، ننتقل بحذر لجرعات مقننة من الـ (<span class="en-term">Selective COX-2 Inhibitors</span>) كالسيلبريكس (<span class="trade-pill">Celebrex 200mg OD</span>) أو (<span class="trade-pill">Arthrofast 60mg OD</span>) لفترات قصيرة ومحددة (<span class="math-pill">7–14 Days</span>) مع حماية المعدة بـ (<span class="trade-pill">Controloc 40mg OD</span>) بعد التأكد من سلامة الكلى والقلب.</li>
-                <li><strong>الخطوة 3 (الأفيون الضعيف المقنن — <span class="en-term">Supervised Weak Opioid</span>):</strong> إذا فشلت الخطوات السابقة أو كانت ممنوعة عضوياً، ننتقل للأفيونيات الضعيفة مثل الترامادول (<span class="trade-pill">Amydol 50mg</span> أو <span class="trade-pill">Trama SR 100mg</span>) أو مضادات الألم العصبي المركزية (<span class="trade-pill">Cymbalta 30–60mg OD</span>) تحت إشراف دقيق لمنع الاعتماد والإدمان (<span class="en-term">Opioid Dependence &amp; Tolerance</span>).</li>
+                <li><strong>السيناريو الإكلينيكي:</strong> مريض يعاني من خشونة المفاصل المزمنة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Chronic Knee Osteoarthritis</span>)</bdi> أو آلام أسفل الظهر الميكانيكية المزمنة <bdi dir="ltr">(&#8288;<span class="en-term">Chronic Mechanical Low Back Pain</span>&#8288;)</bdi>.</li>
+                <li><strong>الخطوة 1 (قاعدة السلم — <span class="en-term">Foundation Tier</span>):</strong> نبدأ بأقل الأدوية ضرراً فسيولوجياً على الأعضاء وهو الباراسيتامول بانتظام (<span class="trade-pill">Panadol Joint 665mg</span> قرصان كل 8 ساعات) مع الدهانات الموضعية <bdi dir="ltr">(&#8288;<span class="en-term">Topical NSAIDs</span>: <span class="trade-pill">Voltaren Emulgel</span>&#8288;)</bdi> والعلاج الطبيعي وتخفيض الوزن.</li>
+                <li><strong>الخطوة 2 (التصعيد الحذر — <span class="en-term">Targeted COX-2 Escalation</span>):</strong> إذا فشل الباراسيتامول في السيطرة على الألم، ننتقل بحذر لجرعات مقننة من الـ <bdi dir="ltr" class="paren-unit">(<span class="en-term">Selective COX-2 Inhibitors</span>)</bdi> كالسيلبريكس (<span class="trade-pill">Celebrex 200mg OD</span>) أو (<span class="trade-pill">Arthrofast 60mg OD</span>) لفترات قصيرة ومحددة (<span class="math-pill">7–14 Days</span>) مع حماية المعدة بـ (<span class="trade-pill">Controloc 40mg OD</span>) بعد التأكد من سلامة الكلى والقلب.</li>
+                <li><strong>الخطوة 3 (الأفيون الضعيف المقنن — <span class="en-term">Supervised Weak Opioid</span>):</strong> إذا فشلت الخطوات السابقة أو كانت ممنوعة عضوياً، ننتقل للأفيونيات الضعيفة مثل الترامادول (<span class="trade-pill">Amydol 50mg</span> أو <span class="trade-pill">Trama SR 100mg</span>) أو مضادات الألم العصبي المركزية (<span class="trade-pill">Cymbalta 30–60mg OD</span>) تحت إشراف دقيق لمنع الاعتماد والإدمان <bdi dir="ltr" class="paren-unit">(<span class="en-term">Opioid Dependence &amp; Tolerance</span>)</bdi>.</li>
               </ul>
             </div>
           </div>
@@ -1659,38 +1679,38 @@
           <div class="micro-header-left">
             <input type="checkbox" class="micro-complete-cb" data-id="7" onclick="markMicroComplete(7, this, event)" title="تحديد كمكتمل" />
             <span class="micro-num-badge">محطة 7</span>
-            <h2 class="micro-title">الأخطاء القاتلة للممارس العام (<span class="en-term">The CKD Nephric Homicide &amp; The Peptic Ulcer Hemorrhage Trap</span>)</h2>
+            <h2 class="micro-title">الأخطاء القاتلة للممارس العام <bdi dir="ltr">(&#8288;<span class="en-term">The CKD Nephric Homicide &amp; The Peptic Ulcer Hemorrhage Trap</span>&#8288;)</bdi></h2>
           </div>
           <span style="font-weight:900;color:var(--primary);">▼</span>
         </div>
         <div class="micro-body">
           <div class="alert-box alert-danger">
-            <h3 style="color:var(--danger);font-weight:900;margin-bottom:0.45rem;">☠️ أولاً: جريمة حقن الـ NSAIDs لمرضى الفشل الكلوي المزمن (<span class="en-term">The CKD Nephric Homicide</span>)</h3>
+            <h3 style="color:var(--danger);font-weight:900;margin-bottom:0.45rem;">☠️ أولاً: جريمة حقن الـ NSAIDs لمرضى الفشل الكلوي المزمن <bdi dir="ltr" class="paren-unit">(<span class="en-term">The CKD Nephric Homicide</span>)</bdi></h3>
             <p>
-              <strong>السيناريو القاتل بالاستقبال:</strong> يدخل مريض مسن يعاني من ألم في ظهره أو ركبته للاستقبال، وله تاريخ مرضي معروف بمرض الكلى المزمن (<span class="en-term">CKD Stage 3 or 4</span> / كرياتينين <span class="math-pill">2.4 mg/dL</span>). يندفع طبيب الامتياز ويأمر التمريض بحقنه بأمبول (<span class="trade-pill">Voltaren 75mg</span>) أو (<span class="trade-pill">Ketolak 30mg</span>) عضل لتسكين ألم ظهره سريعاً. يخرج المريض لبيته، وخلال <span class="math-pill">24 Hours</span> تنقطع كمية البول لديه تماماً (<span class="en-term">Anuria</span>)، ويدخل في فشل كلوي حاد متفجر فوق المزمن (<span class="en-term">Acute-on-Chronic Kidney Injury</span>) مع ارتشاح رئوي مائي حاد (<span class="en-term">Acute Flash Pulmonary Edema &amp; Hyperkalemia</span>) ويحتاج لغسيل كلى طارئ (<span class="en-term">Emergency Hemodialysis</span>) لإنقاذ حياته!
+              <strong>السيناريو القاتل بالاستقبال:</strong> يدخل مريض مسن يعاني من ألم في ظهره أو ركبته للاستقبال، وله تاريخ مرضي معروف بمرض الكلى المزمن <bdi dir="ltr">(&#8288;<span class="en-term">CKD Stage 3 or 4</span> / كرياتينين <span class="math-pill">2.4 mg/dL</span>&#8288;)</bdi>. يندفع طبيب الامتياز ويأمر التمريض بحقنه بأمبول (<span class="trade-pill">Voltaren 75mg</span>) أو (<span class="trade-pill">Ketolak 30mg</span>) عضل لتسكين ألم ظهره سريعاً. يخرج المريض لبيته، وخلال <span class="math-pill">24 Hours</span> تنقطع كمية البول لديه تماماً <bdi dir="ltr" class="paren-unit">(<span class="en-term">Anuria</span>)</bdi>، ويدخل في فشل كلوي حاد متفجر فوق المزمن <bdi dir="ltr">(&#8288;<span class="en-term">Acute-on-Chronic Kidney Injury</span>&#8288;)</bdi> مع ارتشاح رئوي مائي حاد <bdi dir="ltr">(&#8288;<span class="en-term">Acute Flash Pulmonary Edema &amp; Hyperkalemia</span>&#8288;)</bdi> ويحتاج لغسيل كلى طارئ <bdi dir="ltr" class="paren-unit">(<span class="en-term">Emergency Hemodialysis</span>)</bdi> لإنقاذ حياته!
             </p>
             <p style="margin-top:0.55rem;">
-              <strong>تحذير المشرف الصارم والنهائي لعام 2026:</strong> حقن الـ (<span class="en-term">NSAIDs</span>) لمريض الكلى هي بمثابة رصاصة مباشرة تطلقها على أوعيته الدموية الكلوية! فسيولوجياً، يعتمد مريض الكلى المزمن (أو مريض الجفاف أو هبوط القلب) حركياً على البروستاجلاندينات (<span class="en-term">Prostaglandins PGE2 &amp; PGI2</span>) للحفاظ على اتساع الشريان الكلوي الوارد (<span class="en-term">Afferent Arteriole Vasodilation</span>) لضمان تدفق الحد الأدنى من الدم لترشيح الكلى. عندما تقوم بحقن الكيتولاك، أنت تمنع إنتاج البروستاجلاندين فجأة، فينقبض الشريان الكلوي الوارد تماماً (<span class="en-term">Severe Unopposed Afferent Vasoconstriction</span>) وينقطع الدم عن الكلى صدمياً لتصاب الخلايا بالموت الحاد بالتموت الأنبوبي الحاد (<span class="en-term">Acute Tubular Necrosis — ATN</span>).
+              <strong>تحذير المشرف الصارم والنهائي لعام 2026:</strong> حقن الـ <bdi dir="ltr" class="paren-unit">(<span class="en-term">NSAIDs</span>)</bdi> لمريض الكلى هي بمثابة رصاصة مباشرة تطلقها على أوعيته الدموية الكلوية! فسيولوجياً، يعتمد مريض الكلى المزمن (أو مريض الجفاف أو هبوط القلب) حركياً على البروستاجلاندينات <bdi dir="ltr" class="paren-unit">(<span class="en-term">Prostaglandins PGE2 &amp; PGI2</span>)</bdi> للحفاظ على اتساع الشريان الكلوي الوارد <bdi dir="ltr">(&#8288;<span class="en-term">Afferent Arteriole Vasodilation</span>&#8288;)</bdi> لضمان تدفق الحد الأدنى من الدم لترشيح الكلى. عندما تقوم بحقن الكيتولاك، أنت تمنع إنتاج البروستاجلاندين فجأة، فينقبض الشريان الكلوي الوارد تماماً <bdi dir="ltr">(&#8288;<span class="en-term">Severe Unopposed Afferent Vasoconstriction</span>&#8288;)</bdi> وينقطع الدم عن الكلى صدمياً لتصاب الخلايا بالموت الحاد بالتموت الأنبوبي الحاد <bdi dir="ltr" class="paren-unit">(<span class="en-term">Acute Tubular Necrosis — ATN</span>)</bdi>.
             </p>
             <p style="margin-top:0.55rem;font-weight:900;">
-              🛡️ القاعدة الفولاذية لعام 2026: يُمنع خط قلمك أو لمس يدك لأي أمبول أو قرص (<span class="en-term">NSAIDs</span>: <span class="trade-pill">Voltaren</span>، <span class="trade-pill">Ketolak</span>، <span class="trade-pill">Cataflam</span>، <span class="trade-pill">Ketofan</span>، أو حتى <span class="trade-pill">Celebrex</span>) لمريض يعاني من ارتفاع وظائف الكلى أو تشخيص (<span class="en-term">CKD</span>)، والمسكن الآمن والوحيد له فسيولوجياً هو الباراسيتامول (<span class="trade-pill">Panadol</span> / <span class="trade-pill">Perfalgan 1g IV</span>)؛ فاحمِ فلاتر مرضى الكلى!
+              🛡️ القاعدة الفولاذية لعام 2026: يُمنع خط قلمك أو لمس يدك لأي أمبول أو قرص <bdi dir="ltr">(&#8288;<span class="en-term">NSAIDs</span>: <span class="trade-pill">Voltaren</span>، <span class="trade-pill">Ketolak</span>، <span class="trade-pill">Cataflam</span>، <span class="trade-pill">Ketofan</span>، أو حتى <span class="trade-pill">Celebrex</span>&#8288;)</bdi> لمريض يعاني من ارتفاع وظائف الكلى أو تشخيص <bdi dir="ltr" class="paren-unit">(<span class="en-term">CKD</span>)</bdi>، والمسكن الآمن والوحيد له فسيولوجياً هو الباراسيتامول (<span class="trade-pill">Panadol</span> / <span class="trade-pill">Perfalgan 1g IV</span>)؛ فاحمِ فلاتر مرضى الكلى!
             </p>
           </div>
 
           <div class="alert-box alert-warning">
-            <h3 style="color:#92400e;font-weight:900;margin-bottom:0.45rem;">🩸 ثانياً: فخ إغفال تاريخ قرحة المعدة والنزيف المعوي (<span class="en-term">The Peptic Ulcer Hemorrhage Trap</span>)</h3>
+            <h3 style="color:#92400e;font-weight:900;margin-bottom:0.45rem;">🩸 ثانياً: فخ إغفال تاريخ قرحة المعدة والنزيف المعوي <bdi dir="ltr">(&#8288;<span class="en-term">The Peptic Ulcer Hemorrhage Trap</span>&#8288;)</bdi></h3>
             <p>
-              <strong>السيناريو القاتل بالعيادة:</strong> مريض يشتكي من ألم في مفصل ركبته أو أسنانه، فيكتب له الطبيب أقراص (<span class="trade-pill">Cataflam 50mg TID</span>) أو (<span class="trade-pill">Brufen 600mg TID</span>) بجرعات عالية ولمدة أسبوعين دون سؤاله عن معدته. المريض يمتلك تاريخاً لقرحة معدية صامتة (<span class="en-term">Silent Peptic Ulcer Disease</span>)؛ وبسبب غياب خط الدفاع المخاطي الذي يدمره الدواء عبر تثبيط (<span class="en-term">COX-1</span>)، تأكل الأحماض جدار وعاء دموي شرياني داخل المعدة أو الاثني عشر (<span class="en-term">Gastroduodenal Artery Erosion</span>)، ليستيقظ المريض وهو يتقيأ لترات من الدم الأسود الداكن (<span class="en-term">Hematemesis / Coffee-Ground Vomitus &amp; Melena</span>) ويدخل في صدمة نزيف حادة حرجة (<span class="en-term">Hypovolemic Hemorrhagic Shock</span>)!
+              <strong>السيناريو القاتل بالعيادة:</strong> مريض يشتكي من ألم في مفصل ركبته أو أسنانه، فيكتب له الطبيب أقراص (<span class="trade-pill">Cataflam 50mg TID</span>) أو (<span class="trade-pill">Brufen 600mg TID</span>) بجرعات عالية ولمدة أسبوعين دون سؤاله عن معدته. المريض يمتلك تاريخاً لقرحة معدية صامتة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Silent Peptic Ulcer Disease</span>)</bdi>؛ وبسبب غياب خط الدفاع المخاطي الذي يدمره الدواء عبر تثبيط <bdi dir="ltr" class="paren-unit">(<span class="en-term">COX-1</span>)</bdi>، تأكل الأحماض جدار وعاء دموي شرياني داخل المعدة أو الاثني عشر <bdi dir="ltr" class="paren-unit">(<span class="en-term">Gastroduodenal Artery Erosion</span>)</bdi>، ليستيقظ المريض وهو يتقيأ لترات من الدم الأسود الداكن <bdi dir="ltr">(&#8288;<span class="en-term">Hematemesis / Coffee-Ground Vomitus &amp; Melena</span>&#8288;)</bdi> ويدخل في صدمة نزيف حادة حرجة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hypovolemic Hemorrhagic Shock</span>)</bdi>!
             </p>
             <p style="margin-top:0.55rem;font-weight:900;">
-              🛡️ تحذير المشرف الصارم: إذا اضطررت لإعطاء الـ (<span class="en-term">NSAIDs</span>) لمريض يعاني من حساسية خفيفة في المعدة، يجب إجبارياً دمجها مع دواء واقٍ للمعدة من عائلة مثبطات مضخة البروتون كأقراص كونترولوك (<span class="generic-pill">Pantoprazole</span>: <span class="trade-pill">Controloc 40mg Tab</span>) قبل الإفطار بـ 30 دقيقة لحماية جدار المعدة كيميائياً وفسيولوجياً، أما إذا كان لديه قرحة نشطة أو نزيف سابق فيُمنع الـ (<span class="en-term">Non-Selective NSAID</span>) تماماً!
+              🛡️ تحذير المشرف الصارم: إذا اضطررت لإعطاء الـ <bdi dir="ltr" class="paren-unit">(<span class="en-term">NSAIDs</span>)</bdi> لمريض يعاني من حساسية خفيفة في المعدة، يجب إجبارياً دمجها مع دواء واقٍ للمعدة من عائلة مثبطات مضخة البروتون كأقراص كونترولوك (<span class="generic-pill">Pantoprazole</span>: <span class="trade-pill">Controloc 40mg Tab</span>) قبل الإفطار بـ 30 دقيقة لحماية جدار المعدة كيميائياً وفسيولوجياً، أما إذا كان لديه قرحة نشطة أو نزيف سابق فيُمنع الـ <bdi dir="ltr" class="paren-unit">(<span class="en-term">Non-Selective NSAID</span>)</bdi> تماماً!
             </p>
           </div>
 
-          <h3 class="section-h3">ثالثاً: الثلاثي الدوائي القاتل للكلى (<span class="en-term">The Lethal "Triple Whammy" Nephrotoxic Combination</span>)</h3>
+          <h3 class="section-h3">ثالثاً: الثلاثي الدوائي القاتل للكلى <bdi dir="ltr">(&#8288;<span class="en-term">The Lethal "Triple Whammy" Nephrotoxic Combination</span>&#8288;)</bdi></h3>
           <p>
-            إياك أن تكتب مسكناً من عائلة (<span class="en-term">NSAIDs</span>) لمريض ضغط أو قلب يتناول بالفعل دواءين هما: <strong>(1) مثبط الإنزيم المحول للأنجيوتنسين أو السارتان (<span class="en-term">ACEi / ARB</span> مثل <span class="trade-pill">Tritace</span> أو <span class="trade-pill">Tareg</span>) + (2) مدر بول (<span class="en-term">Diuretic</span> مثل <span class="trade-pill">Lasix</span> أو <span class="trade-pill">Natrilix</span>)</strong>!
-            <br>• <strong>لماذا يقتل هذا الثلاثي الكلية فوراً؟</strong> مدر البول يقلل الحجم الوعائي (<span class="en-term">Hypovolemia</span>)، ومثبط الـ (<span class="en-term">ACEi/ARB</span>) يوسع الشريان الصادر (<span class="en-term">Efferent Arteriole Dilation</span>)، فإذا أضفت (<span class="en-term">NSAID</span>) يقبض الشريان الوارد (<span class="en-term">Afferent Arteriole Constriction</span>)، يفقد الكبيب الكلوي ضغط الترشيح بالكامل (<span class="math-pill">ΔP = 0</span>) ويتوقف إنتاج البول خلال ساعات!
+            إياك أن تكتب مسكناً من عائلة <bdi dir="ltr" class="paren-unit">(<span class="en-term">NSAIDs</span>)</bdi> لمريض ضغط أو قلب يتناول بالفعل دواءين هما: <strong>(1) مثبط الإنزيم المحول للأنجيوتنسين أو السارتان <bdi dir="ltr">(&#8288;<span class="en-term">ACEi / ARB</span> مثل <span class="trade-pill">Tritace</span> أو <span class="trade-pill">Tareg</span>&#8288;)</bdi> + (2) مدر بول <bdi dir="ltr">(&#8288;<span class="en-term">Diuretic</span> مثل <span class="trade-pill">Lasix</span> أو <span class="trade-pill">Natrilix</span>&#8288;)</bdi></strong>!
+            <br>• <strong>لماذا يقتل هذا الثلاثي الكلية فوراً؟</strong> مدر البول يقلل الحجم الوعائي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hypovolemia</span>)</bdi>، ومثبط الـ <bdi dir="ltr" class="paren-unit">(<span class="en-term">ACEi/ARB</span>)</bdi> يوسع الشريان الصادر <bdi dir="ltr" class="paren-unit">(<span class="en-term">Efferent Arteriole Dilation</span>)</bdi>، فإذا أضفت <bdi dir="ltr" class="paren-unit">(<span class="en-term">NSAID</span>)</bdi> يقبض الشريان الوارد <bdi dir="ltr">(&#8288;<span class="en-term">Afferent Arteriole Constriction</span>&#8288;)</bdi>، يفقد الكبيب الكلوي ضغط الترشيح بالكامل (<span class="math-pill">ΔP = 0</span>) ويتوقف إنتاج البول خلال ساعات!
           </p>
         </div>
       </article>
@@ -1701,13 +1721,13 @@
           <div class="micro-header-left">
             <input type="checkbox" class="micro-complete-cb" data-id="8" onclick="markMicroComplete(8, this, event)" title="تحديد كمكتمل" />
             <span class="micro-num-badge">محطة 8</span>
-            <h2 class="micro-title">التوثيق القانوني والشرعي لحماية الطبيب (<span class="en-term">Medico-Legal Defensive Documentation for Analgesia</span>)</h2>
+            <h2 class="micro-title">التوثيق القانوني والشرعي لحماية الطبيب <bdi dir="ltr">(&#8288;<span class="en-term">Medico-Legal Defensive Documentation for Analgesia</span>&#8288;)</bdi></h2>
           </div>
           <span style="font-weight:900;color:var(--primary);">▼</span>
         </div>
         <div class="micro-body">
           <p>
-            في الطب الشرعي والمساءلة القانونية، إعطاء حقنة مسكن في الاستقبال دون توثيق تقييم الألم، ونفي موانع الاستعمال الكلوية والمعدية، وتسجيل العلامات الحيوية قبل وبعد الحقن يُعد ثغرة قانونية خطيرة إذا تعرض المريض لأي مضاعفات. احفظ وطبق <strong>قالب التوثيق القانوني والشرعي لإدارة الألم وصرف المسكنات (<span class="en-term">Copy-Paste Medico-Legal Charting Template</span>)</strong>:
+            في الطب الشرعي والمساءلة القانونية، إعطاء حقنة مسكن في الاستقبال دون توثيق تقييم الألم، ونفي موانع الاستعمال الكلوية والمعدية، وتسجيل العلامات الحيوية قبل وبعد الحقن يُعد ثغرة قانونية خطيرة إذا تعرض المريض لأي مضاعفات. احفظ وطبق <strong>قالب التوثيق القانوني والشرعي لإدارة الألم وصرف المسكنات <bdi dir="ltr">(&#8288;<span class="en-term">Copy-Paste Medico-Legal Charting Template</span>&#8288;)</bdi></strong>:
           </p>
 
           <div class="rx-card" style="border-color:var(--primary);margin-top:0.85rem;">
@@ -1743,7 +1763,7 @@
           <div>
             <span class="micro-num-badge">أطلس فيزيولوجيا التسكين وحماية الأعضاء</span>
             <h2 style="display:inline-block;font-size:1.18rem;font-weight:900;color:var(--primary);margin-right:0.5rem;">
-              أطلس إدارة الألم التفاعلي فائق الوضوح: سلم الـ (<span class="en-term">WHO Pain Ladder</span>)، مسار (<span class="en-term">COX-1 vs COX-2</span>)، هيموديناميكا النفرون (<span class="en-term">CKD Nephric Homicide</span>)، ومسارات التسكين متعدد الوسائط
+              أطلس إدارة الألم التفاعلي فائق الوضوح: سلم الـ <bdi dir="ltr" class="paren-unit">(<span class="en-term">WHO Pain Ladder</span>)</bdi>، مسار <bdi dir="ltr" class="paren-unit">(<span class="en-term">COX-1 vs COX-2</span>)</bdi>، هيموديناميكا النفرون <bdi dir="ltr" class="paren-unit">(<span class="en-term">CKD Nephric Homicide</span>)</bdi>، ومسارات التسكين متعدد الوسائط
             </h2>
           </div>
           <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
@@ -1959,10 +1979,10 @@
       <div class="grid-2">
         <div class="info-card" style="border-top:5px solid var(--primary);">
           <h3 style="color:var(--primary);font-weight:900;font-size:1.08rem;margin-bottom:0.65rem;">
-            🧮 1. محرك فرز الألم واختيار المسكن الآمن عضوياً (<span class="en-term">Organ-Safe Analgesic Triage Engine</span>)
+            🧮 1. محرك فرز الألم واختيار المسكن الآمن عضوياً <bdi dir="ltr">(&#8288;<span class="en-term">Organ-Safe Analgesic Triage Engine</span>&#8288;)</bdi>
           </h3>
           <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:0.85rem;">
-            أدخل درجة ألم المريض (<span class="en-term">VAS 1–10</span>)، نمط الألم، وحالة الكلى والمعدة والقلب/الربو ليحدد لك النظام المسكن الآمن والأدوية المحظورة قطعياً:
+            أدخل درجة ألم المريض <bdi dir="ltr" class="paren-unit">(<span class="en-term">VAS 1–10</span>)</bdi>، نمط الألم، وحالة الكلى والمعدة والقلب/الربو ليحدد لك النظام المسكن الآمن والأدوية المحظورة قطعياً:
           </p>
 
           <div style="display:grid;gap:0.75rem;">
@@ -2019,7 +2039,7 @@
 
         <div class="info-card" style="border-top:5px solid var(--accent);">
           <h3 style="color:var(--accent);font-weight:900;font-size:1.08rem;margin-bottom:0.65rem;">
-            ⚖️ 2. حاسبة سقف أمان الباراسيتامول والتحويل المتكافئ للأفيونيات (<span class="en-term">PCM Ceiling &amp; Opioid Equianalgesic MME Calculator</span>)
+            ⚖️ 2. حاسبة سقف أمان الباراسيتامول والتحويل المتكافئ للأفيونيات <bdi dir="ltr">(&#8288;<span class="en-term">PCM Ceiling &amp; Opioid Equianalgesic MME Calculator</span>&#8288;)</bdi>
           </h3>
           <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:0.85rem;">
             احسب الحد الأقصى الآمن للباراسيتامول يومياً حسب وزن المريض وحالة الكبد، وحوّل الجرعات بدقة بين المورفين، النالبوفين، الترامادول، والبيثيدين:
@@ -2070,7 +2090,7 @@
         <div style="margin-bottom:0.9rem;">
           <span class="micro-num-badge">100% Pure English Stepwise Algorithms</span>
           <h2 style="display:inline-block;font-size:1.15rem;font-weight:900;color:var(--primary);margin-right:0.5rem;">
-            خوارزميات التدخل الإكلينيكي المتدرج (<span class="en-term">Keep / Add-On / Switch / Stop</span>) في إدارة الألم الحاد والمزمن وحماية الكلى والمعدة
+            خوارزميات التدخل الإكلينيكي المتدرج <bdi dir="ltr" class="paren-unit">(<span class="en-term">Keep / Add-On / Switch / Stop</span>)</bdi> في إدارة الألم الحاد والمزمن وحماية الكلى والمعدة
           </h2>
           <p style="font-size:0.88rem;color:var(--text-muted);margin-top:0.25rem;">
             جميع الخوارزميات مكتوبة باللغة الإنجليزية الطبية الصافية 100% مع توضيح حالة الخط السابق (<span class="act-keep">KEEP</span> / <span class="act-addon">ADD-ON</span> / <span class="act-switch">SWITCH</span> / <span class="act-stop">STOP</span>)، والأسماء التجارية باللون الأخضر، والعلمية بالموف، وتعليمات المريض بالعربية في نهاية كل خطوة.
@@ -2341,7 +2361,7 @@
             <div class="step-status-banner">
               <strong>🧭 Status of Previous Regimen &amp; Action Plan:</strong><br>
               • <span class="act-stop">STOP</span> All opioid infusions/patches immediately (remove <span class="trade-pill">Durogesic Patch</span> if present and wipe skin with cool water!).<br>
-              • <span class="act-addon">ADD-ON</span> Positive-pressure ventilation (<span class="en-term">Ambu Bag with 100% O2</span>) BEFORE/DURING <span class="generic-pill">Naloxone</span> administration to clear CO2 narcosis.<br>
+              • <span class="act-addon">ADD-ON</span> Positive-pressure ventilation <bdi dir="ltr" class="paren-unit">(<span class="en-term">Ambu Bag with 100% O2</span>)</bdi> BEFORE/DURING <span class="generic-pill">Naloxone</span> administration to clear CO2 narcosis.<br>
               • <span class="act-keep">KEEP</span> Graded low-dose <span class="generic-pill">Naloxone</span> titration (endpoint is restoring spontaneous respiratory rate ≥ 12/min, NOT full agitated awakening!).
             </div>
             <ul style="padding-left:1.25rem;margin-bottom:0.6rem;">
@@ -2408,7 +2428,7 @@
           <div>
             <span class="micro-num-badge">Subsection 5: Medico-Legal Shield</span>
             <h2 style="display:inline-block;font-size:1.18rem;font-weight:900;color:var(--primary);margin-right:0.5rem;">
-              مولد التوثيق القانوني والشرعي الذكي لإدارة الألم وصرف المسكنات (<span class="en-term">Interactive Medico-Legal Charting Builder</span>)
+              مولد التوثيق القانوني والشرعي الذكي لإدارة الألم وصرف المسكنات <bdi dir="ltr">(&#8288;<span class="en-term">Interactive Medico-Legal Charting Builder</span>&#8288;)</bdi>
             </h2>
           </div>
           <button class="util-btn active" onclick="copyTextById('dynamic-medicolegal-note')">📋 نسخ التذكرة القانونية المكتملة</button>
@@ -2492,79 +2512,79 @@
           الـ 12 فخاً قاتلاً ولآلئ المشرف الإكلينيكي في إدارة الألم وصرف المسكنات بالعيادات والطوارئ بمصر
         </h2>
         <p style="font-size:0.9rem;color:var(--text-muted);margin-top:0.3rem;">
-          كل بطاقة توضح خطأ طبيب الامتياز أو الممارس العام الشائع (<span class="en-term">Intern Mistake</span>) مقابل التصرف الإكلينيكي الصارم للمشرف لعام 2026 (<span class="en-term">Supervisor's Pearl</span>).
+          كل بطاقة توضح خطأ طبيب الامتياز أو الممارس العام الشائع <bdi dir="ltr" class="paren-unit">(<span class="en-term">Intern Mistake</span>)</bdi> مقابل التصرف الإكلينيكي الصارم للمشرف لعام 2026 <bdi dir="ltr" class="paren-unit">(<span class="en-term">Supervisor's Pearl</span>)</bdi>.
         </p>
       </div>
 
       <div class="grid-2">
         <div class="info-card" style="border-right:6px solid var(--danger);">
-          <h3 style="color:var(--danger);font-weight:900;margin-bottom:0.45rem;">1️⃣ جريمة حقن الـ NSAIDs لمريض الفشل الكلوي (<span class="en-term">The CKD Nephric Homicide</span>)</h3>
-          <p style="font-size:0.9rem;margin-bottom:0.45rem;"><strong>❌ خطأ الطبيب الشائع:</strong> إعطاء أمبول (<span class="trade-pill">Ketolak</span>) أو (<span class="trade-pill">Voltaren</span>) لمريض مسن يعاني من ألم ظهر ولديه قصور كلوي مزمن (<span class="en-term">CKD Stage 3–4</span>).</p>
-          <p style="font-size:0.9rem;color:var(--success);font-weight:700;"><strong>✅ قاعدة المشرف الفولاذية:</strong> كبيب مريض الكلى يعتمد كلياً على (<span class="en-term">PGE2/PGI2</span>) لتوسيع الشريان الكلوي الوارد (<span class="en-term">Afferent Arteriole</span>). حقن الـ (<span class="en-term">NSAID</span>) يغلق الشريان الوارد فوراً ويفجر تموتاً أنبوبياً حاداً (<span class="en-term">ATN</span>) وانقطاعاً للبول وارتشاحاً رئوياً خلال 24 ساعة! المسكن الآمن الوحيد هو (<span class="generic-pill">Paracetamol</span>: <span class="trade-pill">Panadol</span> / <span class="trade-pill">Perfalgan 1g IV</span>).</p>
+          <h3 style="color:var(--danger);font-weight:900;margin-bottom:0.45rem;">1️⃣ جريمة حقن الـ NSAIDs لمريض الفشل الكلوي <bdi dir="ltr" class="paren-unit">(<span class="en-term">The CKD Nephric Homicide</span>)</bdi></h3>
+          <p style="font-size:0.9rem;margin-bottom:0.45rem;"><strong>❌ خطأ الطبيب الشائع:</strong> إعطاء أمبول (<span class="trade-pill">Ketolak</span>) أو (<span class="trade-pill">Voltaren</span>) لمريض مسن يعاني من ألم ظهر ولديه قصور كلوي مزمن <bdi dir="ltr" class="paren-unit">(<span class="en-term">CKD Stage 3–4</span>)</bdi>.</p>
+          <p style="font-size:0.9rem;color:var(--success);font-weight:700;"><strong>✅ قاعدة المشرف الفولاذية:</strong> كبيب مريض الكلى يعتمد كلياً على <bdi dir="ltr" class="paren-unit">(<span class="en-term">PGE2/PGI2</span>)</bdi> لتوسيع الشريان الكلوي الوارد <bdi dir="ltr" class="paren-unit">(<span class="en-term">Afferent Arteriole</span>)</bdi>. حقن الـ <bdi dir="ltr" class="paren-unit">(<span class="en-term">NSAID</span>)</bdi> يغلق الشريان الوارد فوراً ويفجر تموتاً أنبوبياً حاداً <bdi dir="ltr" class="paren-unit">(<span class="en-term">ATN</span>)</bdi> وانقطاعاً للبول وارتشاحاً رئوياً خلال 24 ساعة! المسكن الآمن الوحيد هو (<span class="generic-pill">Paracetamol</span>: <span class="trade-pill">Panadol</span> / <span class="trade-pill">Perfalgan 1g IV</span>).</p>
         </div>
 
         <div class="info-card" style="border-right:6px solid var(--danger);">
-          <h3 style="color:var(--danger);font-weight:900;margin-bottom:0.45rem;">2️⃣ فخ إغفال تاريخ قرحة المعدة والنزيف الهضمي (<span class="en-term">The Peptic Ulcer Hemorrhage Trap</span>)</h3>
+          <h3 style="color:var(--danger);font-weight:900;margin-bottom:0.45rem;">2️⃣ فخ إغفال تاريخ قرحة المعدة والنزيف الهضمي <bdi dir="ltr">(&#8288;<span class="en-term">The Peptic Ulcer Hemorrhage Trap</span>&#8288;)</bdi></h3>
           <p style="font-size:0.9rem;margin-bottom:0.45rem;"><strong>❌ خطأ الطبيب الشائع:</strong> كتابة أقراص (<span class="trade-pill">Cataflam</span>) أو (<span class="trade-pill">Brufen</span>) لمدة أسبوعين لألم الركبة دون سؤال المريض عن تاريخ قرحة المعدة أو الحموضة.</p>
-          <p style="font-size:0.9rem;color:var(--success);font-weight:700;"><strong>✅ قاعدة المشرف الفولاذية:</strong> تثبيط (<span class="en-term">COX-1</span>) يدمر الحاجز المخاطي والبيكربونات ويعري جدار المعدة للحمض، فيستيقظ المريض بنزيف دموي علوي صاعق (<span class="en-term">Hematemesis &amp; Melena</span>). اسأل دائماً عن المعدة، وفي القرحة النشطة امنع جميع الـ (<span class="en-term">NSAIDs</span>)، وفي الحساسية الخفيفة ادمج إجبارياً مع (<span class="trade-pill">Controloc 40mg OD</span>) قبل الإفطار أو استخدم (<span class="trade-pill">Celebrex</span> + <span class="trade-pill">Controloc</span>).</p>
+          <p style="font-size:0.9rem;color:var(--success);font-weight:700;"><strong>✅ قاعدة المشرف الفولاذية:</strong> تثبيط <bdi dir="ltr" class="paren-unit">(<span class="en-term">COX-1</span>)</bdi> يدمر الحاجز المخاطي والبيكربونات ويعري جدار المعدة للحمض، فيستيقظ المريض بنزيف دموي علوي صاعق <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hematemesis &amp; Melena</span>)</bdi>. اسأل دائماً عن المعدة، وفي القرحة النشطة امنع جميع الـ <bdi dir="ltr" class="paren-unit">(<span class="en-term">NSAIDs</span>)</bdi>، وفي الحساسية الخفيفة ادمج إجبارياً مع (<span class="trade-pill">Controloc 40mg OD</span>) قبل الإفطار أو استخدم (<span class="trade-pill">Celebrex</span> + <span class="trade-pill">Controloc</span>).</p>
         </div>
 
         <div class="info-card" style="border-right:6px solid var(--warning);">
-          <h3 style="color:var(--warning);font-weight:900;margin-bottom:0.45rem;">3️⃣ الثلاثي الدوائي القاتل للكلى (<span class="en-term">The Lethal "Triple Whammy" Combination</span>)</h3>
-          <p style="font-size:0.9rem;margin-bottom:0.45rem;"><strong>❌ خطأ الطبيب الشائع:</strong> إضافة مسكن (<span class="en-term">NSAID</span>) لمريض ضغط يتناول (<span class="en-term">ACEi/ARB</span> مثل <span class="trade-pill">Tritace</span>/<span class="trade-pill">Tareg</span>) مع مدر بول (<span class="en-term">Diuretic</span> مثل <span class="trade-pill">Lasix</span>/<span class="trade-pill">Natrilix</span>).</p>
-          <p style="font-size:0.9rem;color:var(--success);font-weight:700;"><strong>✅ قاعدة المشرف الفولاذية:</strong> مدر البول يقلل حجم الدم، والـ (<span class="en-term">ACEi/ARB</span>) يوسع الشريان الصادر (<span class="en-term">Efferent Arteriole</span>)، والـ (<span class="en-term">NSAID</span>) يقبض الشريان الوارد (<span class="en-term">Afferent Arteriole</span>)؛ النتيجة هي سقوط ضغط الترشيح الكبيبي إلى الصفر وفشل كلوي حاد فوري!</p>
+          <h3 style="color:var(--warning);font-weight:900;margin-bottom:0.45rem;">3️⃣ الثلاثي الدوائي القاتل للكلى <bdi dir="ltr">(&#8288;<span class="en-term">The Lethal "Triple Whammy" Combination</span>&#8288;)</bdi></h3>
+          <p style="font-size:0.9rem;margin-bottom:0.45rem;"><strong>❌ خطأ الطبيب الشائع:</strong> إضافة مسكن <bdi dir="ltr" class="paren-unit">(<span class="en-term">NSAID</span>)</bdi> لمريض ضغط يتناول <bdi dir="ltr" class="paren-unit">(<span class="en-term">ACEi/ARB</span> مثل <span class="trade-pill">Tritace</span>/<span class="trade-pill">Tareg</span>)</bdi> مع مدر بول <bdi dir="ltr" class="paren-unit">(<span class="en-term">Diuretic</span> مثل <span class="trade-pill">Lasix</span>/<span class="trade-pill">Natrilix</span>)</bdi>.</p>
+          <p style="font-size:0.9rem;color:var(--success);font-weight:700;"><strong>✅ قاعدة المشرف الفولاذية:</strong> مدر البول يقلل حجم الدم، والـ <bdi dir="ltr" class="paren-unit">(<span class="en-term">ACEi/ARB</span>)</bdi> يوسع الشريان الصادر <bdi dir="ltr" class="paren-unit">(<span class="en-term">Efferent Arteriole</span>)</bdi>، والـ <bdi dir="ltr" class="paren-unit">(<span class="en-term">NSAID</span>)</bdi> يقبض الشريان الوارد <bdi dir="ltr" class="paren-unit">(<span class="en-term">Afferent Arteriole</span>)</bdi>؛ النتيجة هي سقوط ضغط الترشيح الكبيبي إلى الصفر وفشل كلوي حاد فوري!</p>
         </div>
 
         <div class="info-card" style="border-right:6px solid var(--warning);">
-          <h3 style="color:var(--warning);font-weight:900;margin-bottom:0.45rem;">4️⃣ فخ الجمع بين مسكنين من عائلة NSAIDs (<span class="en-term">Dual NSAID Stacking Toxicity</span>)</h3>
+          <h3 style="color:var(--warning);font-weight:900;margin-bottom:0.45rem;">4️⃣ فخ الجمع بين مسكنين من عائلة NSAIDs <bdi dir="ltr" class="paren-unit">(<span class="en-term">Dual NSAID Stacking Toxicity</span>)</bdi></h3>
           <p style="font-size:0.9rem;margin-bottom:0.45rem;"><strong>❌ خطأ الطبيب الشائع:</strong> إعطاء المريض حقنة (<span class="trade-pill">Voltaren</span>) مع كتابة أقراص (<span class="trade-pill">Cataflam</span>) أو (<span class="trade-pill">Ketofan</span>) في نفس اليوم لـ "تقوية التسكين".</p>
-          <p style="font-size:0.9rem;color:var(--success);font-weight:700;"><strong>✅ قاعدة المشرف الفولاذية:</strong> جميع الـ (<span class="en-term">NSAIDs</span>) تتنافس على نفس إنزيم (<span class="en-term">COX</span>) وتمتلك سقفاً تسكينياً (<span class="en-term">Analgesic Ceiling Effect</span>)؛ جمع مسكنين معاً لا يزيد التسكين إطلاقاً بل يضاعف خطر ثقب المعدة والفشل الكلوي 4 أضعاف! إذا أردت تقوية التسكين، ادمج (<span class="en-term">NSAID</span>) مع (<span class="generic-pill">Paracetamol</span>) وليس مع (<span class="en-term">NSAID</span>) آخر.</p>
+          <p style="font-size:0.9rem;color:var(--success);font-weight:700;"><strong>✅ قاعدة المشرف الفولاذية:</strong> جميع الـ <bdi dir="ltr" class="paren-unit">(<span class="en-term">NSAIDs</span>)</bdi> تتنافس على نفس إنزيم <bdi dir="ltr" class="paren-unit">(<span class="en-term">COX</span>)</bdi> وتمتلك سقفاً تسكينياً <bdi dir="ltr" class="paren-unit">(<span class="en-term">Analgesic Ceiling Effect</span>)</bdi>؛ جمع مسكنين معاً لا يزيد التسكين إطلاقاً بل يضاعف خطر ثقب المعدة والفشل الكلوي 4 أضعاف! إذا أردت تقوية التسكين، ادمج <bdi dir="ltr" class="paren-unit">(<span class="en-term">NSAID</span>)</bdi> مع (<span class="generic-pill">Paracetamol</span>) وليس مع <bdi dir="ltr" class="paren-unit">(<span class="en-term">NSAID</span>)</bdi> آخر.</p>
         </div>
 
         <div class="info-card" style="border-right:6px solid var(--danger);">
-          <h3 style="color:var(--danger);font-weight:900;margin-bottom:0.45rem;">5️⃣ تجاوز سقف الـ 5 أيام للكيتورولاك (<span class="en-term">Ketorolac &gt; 5-Day Hard Ceiling Rule</span>)</h3>
+          <h3 style="color:var(--danger);font-weight:900;margin-bottom:0.45rem;">5️⃣ تجاوز سقف الـ 5 أيام للكيتورولاك <bdi dir="ltr">(&#8288;<span class="en-term">Ketorolac &gt; 5-Day Hard Ceiling Rule</span>&#8288;)</bdi></h3>
           <p style="font-size:0.9rem;margin-bottom:0.45rem;"><strong>❌ خطأ الطبيب الشائع:</strong> وصف أمبولات أو أقراص (<span class="trade-pill">Ketolak</span> / <span class="trade-pill">Adolor</span>) لمدة 10–14 يوماً في المنزل.</p>
-          <p style="font-size:0.9rem;color:var(--success);font-weight:700;"><strong>✅ قاعدة المشرف الفولاذية:</strong> الكيتورولاك يمتلك أعلى معامل سمية معدية وكلوية بين جميع المسكنات؛ تحذر الـ (<span class="en-term">FDA Black Box Warning</span>) من أن إجمالي مدة استخدامه (حقن + أقراص مجتمعة) <strong>يجب ألا يتجاوز <span class="math-pill">5 Days Maximum</span> تحت أي ظرف!</strong></p>
+          <p style="font-size:0.9rem;color:var(--success);font-weight:700;"><strong>✅ قاعدة المشرف الفولاذية:</strong> الكيتورولاك يمتلك أعلى معامل سمية معدية وكلوية بين جميع المسكنات؛ تحذر الـ <bdi dir="ltr" class="paren-unit">(<span class="en-term">FDA Black Box Warning</span>)</bdi> من أن إجمالي مدة استخدامه (حقن + أقراص مجتمعة) <strong>يجب ألا يتجاوز <span class="math-pill">5 Days Maximum</span> تحت أي ظرف!</strong></p>
         </div>
 
         <div class="info-card" style="border-right:6px solid var(--warning);">
-          <h3 style="color:var(--warning);font-weight:900;margin-bottom:0.45rem;">6️⃣ وهم أمان الـ Coxibs على الكلى والقلب (<span class="en-term">The Coxib Renal &amp; Cardiac Myth</span>)</h3>
+          <h3 style="color:var(--warning);font-weight:900;margin-bottom:0.45rem;">6️⃣ وهم أمان الـ Coxibs على الكلى والقلب <bdi dir="ltr">(&#8288;<span class="en-term">The Coxib Renal &amp; Cardiac Myth</span>&#8288;)</bdi></h3>
           <p style="font-size:0.9rem;margin-bottom:0.45rem;"><strong>❌ خطأ الطبيب الشائع:</strong> كتابة (<span class="trade-pill">Celebrex</span>) أو (<span class="trade-pill">Arthrofast</span>) لمريض قصور كلوي أو مريض دعامات تاجية باعتبارها "مسكنات آمنة".</p>
-          <p style="font-size:0.9rem;color:var(--success);font-weight:700;"><strong>✅ قاعدة المشرف الفولاذية:</strong> مثبطات (<span class="en-term">COX-2</span>) الانتقائية آمنة على بطانة المعدة فقط، لكنها <strong>سامة للكلى تماماً كالمسكنات التقليدية</strong>، وترفع خطر التجلط التاجي والدماغي (<span class="en-term">Myocardial Infarction &amp; Stroke</span>) لأنها تثبط البروستاسيكلين الوعائي (<span class="en-term">PGI2</span>) دون تثبيط الثرومبوكسان الصفيحي (<span class="en-term">TXA2</span>)!</p>
+          <p style="font-size:0.9rem;color:var(--success);font-weight:700;"><strong>✅ قاعدة المشرف الفولاذية:</strong> مثبطات <bdi dir="ltr" class="paren-unit">(<span class="en-term">COX-2</span>)</bdi> الانتقائية آمنة على بطانة المعدة فقط، لكنها <strong>سامة للكلى تماماً كالمسكنات التقليدية</strong>، وترفع خطر التجلط التاجي والدماغي <bdi dir="ltr">(&#8288;<span class="en-term">Myocardial Infarction &amp; Stroke</span>&#8288;)</bdi> لأنها تثبط البروستاسيكلين الوعائي <bdi dir="ltr" class="paren-unit">(<span class="en-term">PGI2</span>)</bdi> دون تثبيط الثرومبوكسان الصفيحي <bdi dir="ltr" class="paren-unit">(<span class="en-term">TXA2</span>)</bdi>!</p>
         </div>
 
         <div class="info-card" style="border-right:6px solid var(--danger);">
-          <h3 style="color:var(--danger);font-weight:900;margin-bottom:0.45rem;">7️⃣ فخ حقن النالبوفين لمريض معتمد على الأفيونيات (<span class="en-term">Nalbuphine Precipitated Withdrawal</span>)</h3>
+          <h3 style="color:var(--danger);font-weight:900;margin-bottom:0.45rem;">7️⃣ فخ حقن النالبوفين لمريض معتمد على الأفيونيات <bdi dir="ltr">(&#8288;<span class="en-term">Nalbuphine Precipitated Withdrawal</span>&#8288;)</bdi></h3>
           <p style="font-size:0.9rem;margin-bottom:0.45rem;"><strong>❌ خطأ الطبيب الشائع:</strong> إعطاء أمبول (<span class="trade-pill">Nalufin</span>) لتسكين ألم مريض يتعاطى الترامادول أو المورفين بانتظام.</p>
-          <p style="font-size:0.9rem;color:var(--success);font-weight:700;"><strong>✅ قاعدة المشرف الفولاذية:</strong> عقار (<span class="generic-pill">Nalbuphine</span>) هو (<span class="en-term">Kappa-Agonist / Mu-Antagonist</span>)؛ إعطاؤه لمريض معتمد على ناهضات (<span class="en-term">Mu</span>) يطرد الأفيون من مستقبلاته فوراً ويفجر عاصفة انسحاب أفيوني حادة (هياج، قيء، إسهال، تسرع قلب، وألم مضاعف)!</p>
+          <p style="font-size:0.9rem;color:var(--success);font-weight:700;"><strong>✅ قاعدة المشرف الفولاذية:</strong> عقار (<span class="generic-pill">Nalbuphine</span>) هو <bdi dir="ltr" class="paren-unit">(<span class="en-term">Kappa-Agonist / Mu-Antagonist</span>)</bdi>؛ إعطاؤه لمريض معتمد على ناهضات <bdi dir="ltr" class="paren-unit">(<span class="en-term">Mu</span>)</bdi> يطرد الأفيون من مستقبلاته فوراً ويفجر عاصفة انسحاب أفيوني حادة (هياج، قيء، إسهال، تسرع قلب، وألم مضاعف)!</p>
         </div>
 
         <div class="info-card" style="border-right:6px solid var(--danger);">
-          <h3 style="color:var(--danger);font-weight:900;margin-bottom:0.45rem;">8️⃣ فخ الترامادول مع مضادات الاكتئاب والصرع (<span class="en-term">Tramadol Serotonin Syndrome &amp; Seizures</span>)</h3>
+          <h3 style="color:var(--danger);font-weight:900;margin-bottom:0.45rem;">8️⃣ فخ الترامادول مع مضادات الاكتئاب والصرع <bdi dir="ltr">(&#8288;<span class="en-term">Tramadol Serotonin Syndrome &amp; Seizures</span>&#8288;)</bdi></h3>
           <p style="font-size:0.9rem;margin-bottom:0.45rem;"><strong>❌ خطأ الطبيب الشائع:</strong> وصف (<span class="trade-pill">Amydol</span> / <span class="trade-pill">Tamol</span>) لمريض يأخذ (<span class="trade-pill">Cipralex</span> / <span class="trade-pill">Prozac</span> / <span class="trade-pill">Cymbalta</span>) أو مريض لديه تاريخ تشنجات.</p>
-          <p style="font-size:0.9rem;color:var(--success);font-weight:700;"><strong>✅ قاعدة المشرف الفولاذية:</strong> الترامادول يثبط استرداد السيروتونين والنورأدرينالين ويخفض عتبة التشنجات (<span class="en-term">Lowers Seizure Threshold</span>)؛ جمعه مع مضادات الاكتئاب يفجر <strong>متلازمة السيروتونين القاتلة (<span class="en-term">Serotonin Syndrome: Hyperthermia, Clonus, Agitation</span>)</strong> ونوبات صرع كبرى!</p>
+          <p style="font-size:0.9rem;color:var(--success);font-weight:700;"><strong>✅ قاعدة المشرف الفولاذية:</strong> الترامادول يثبط استرداد السيروتونين والنورأدرينالين ويخفض عتبة التشنجات <bdi dir="ltr" class="paren-unit">(<span class="en-term">Lowers Seizure Threshold</span>)</bdi>؛ جمعه مع مضادات الاكتئاب يفجر <strong>متلازمة السيروتونين القاتلة <bdi dir="ltr">(&#8288;<span class="en-term">Serotonin Syndrome: Hyperthermia, Clonus, Agitation</span>&#8288;)</bdi></strong> ونوبات صرع كبرى!</p>
         </div>
 
         <div class="info-card" style="border-right:6px solid var(--warning);">
-          <h3 style="color:var(--warning);font-weight:900;margin-bottom:0.45rem;">9️⃣ سمية البيثيدين والمورفين في مرضى الفشل الكلوي (<span class="en-term">Normeperidine &amp; M6G Renal Neurotoxicity</span>)</h3>
+          <h3 style="color:var(--warning);font-weight:900;margin-bottom:0.45rem;">9️⃣ سمية البيثيدين والمورفين في مرضى الفشل الكلوي <bdi dir="ltr">(&#8288;<span class="en-term">Normeperidine &amp; M6G Renal Neurotoxicity</span>&#8288;)</bdi></h3>
           <p style="font-size:0.9rem;margin-bottom:0.45rem;"><strong>❌ خطأ الطبيب الشائع:</strong> تكرار حقن (<span class="generic-pill">Pethidine</span>) أو (<span class="generic-pill">Morphine</span>) لمريض قصور كلوي يعاني من ألم حاد بالاستقبال أو العناية.</p>
-          <p style="font-size:0.9rem;color:var(--success);font-weight:700;"><strong>✅ قاعدة المشرف الفولاذية:</strong> البيثيدين يتحول إلى (<span class="en-term">Normeperidine</span>) الذي يتراكم في الفشل الكلوي ويفجر تشنجات صرعية لا تستجيب للنالوكسون، والمورفين يتحول إلى (<span class="en-term">Morphine-6-Glucuronide</span>) المسبب لغيبوبة وتوقف تنفس مطول. الأفيون القوي الآمن كلوياً هو <strong>(<span class="generic-pill">Fentanyl</span>)</strong> لعدم وجود نواتج أيض نشطة!</p>
+          <p style="font-size:0.9rem;color:var(--success);font-weight:700;"><strong>✅ قاعدة المشرف الفولاذية:</strong> البيثيدين يتحول إلى <bdi dir="ltr" class="paren-unit">(<span class="en-term">Normeperidine</span>)</bdi> الذي يتراكم في الفشل الكلوي ويفجر تشنجات صرعية لا تستجيب للنالوكسون، والمورفين يتحول إلى <bdi dir="ltr" class="paren-unit">(<span class="en-term">Morphine-6-Glucuronide</span>)</bdi> المسبب لغيبوبة وتوقف تنفس مطول. الأفيون القوي الآمن كلوياً هو <strong>(<span class="generic-pill">Fentanyl</span>)</strong> لعدم وجود نواتج أيض نشطة!</p>
         </div>
 
         <div class="info-card" style="border-right:6px solid var(--warning);">
-          <h3 style="color:var(--warning);font-weight:900;margin-bottom:0.45rem;">🔟 أزمة الربو القاتلة المحفزة بالمسكنات (<span class="en-term">NSAID-Induced Bronchospasm / AERD</span>)</h3>
-          <p style="font-size:0.9rem;margin-bottom:0.45rem;"><strong>❌ خطأ الطبيب الشائع:</strong> إعطاء حقنة (<span class="trade-pill">Voltaren</span>) أو قرص (<span class="trade-pill">Brufen</span>) لمريض ربو شعبي يعاني من زوائد أنفية (<span class="en-term">Nasal Polyps — Samter's Triad</span>).</p>
-          <p style="font-size:0.9rem;color:var(--success);font-weight:700;"><strong>✅ قاعدة المشرف الفولاذية:</strong> تثبيط مسار (<span class="en-term">COX-1</span>) يحول حمض الأراكيدونيك بالكامل نحو مسار (<span class="en-term">5-Lipoxygenase</span>) لإنتاج الليكوترينات القابضة للشعب الهوائية بعنف (<span class="en-term">Leukotrienes LTC4, LTD4, LTE4</span>)، مما يفجر أزمة ربو خانقة (<span class="en-term">Status Asthmaticus</span>)! استخدم (<span class="generic-pill">Paracetamol</span>) بأمان.</p>
+          <h3 style="color:var(--warning);font-weight:900;margin-bottom:0.45rem;">🔟 أزمة الربو القاتلة المحفزة بالمسكنات <bdi dir="ltr">(&#8288;<span class="en-term">NSAID-Induced Bronchospasm / AERD</span>&#8288;)</bdi></h3>
+          <p style="font-size:0.9rem;margin-bottom:0.45rem;"><strong>❌ خطأ الطبيب الشائع:</strong> إعطاء حقنة (<span class="trade-pill">Voltaren</span>) أو قرص (<span class="trade-pill">Brufen</span>) لمريض ربو شعبي يعاني من زوائد أنفية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Nasal Polyps — Samter's Triad</span>)</bdi>.</p>
+          <p style="font-size:0.9rem;color:var(--success);font-weight:700;"><strong>✅ قاعدة المشرف الفولاذية:</strong> تثبيط مسار <bdi dir="ltr" class="paren-unit">(<span class="en-term">COX-1</span>)</bdi> يحول حمض الأراكيدونيك بالكامل نحو مسار <bdi dir="ltr" class="paren-unit">(<span class="en-term">5-Lipoxygenase</span>)</bdi> لإنتاج الليكوترينات القابضة للشعب الهوائية بعنف <bdi dir="ltr" class="paren-unit">(<span class="en-term">Leukotrienes LTC4, LTD4, LTE4</span>)</bdi>، مما يفجر أزمة ربو خانقة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Status Asthmaticus</span>)</bdi>! استخدم (<span class="generic-pill">Paracetamol</span>) بأمان.</p>
         </div>
 
         <div class="info-card" style="border-right:6px solid var(--success);">
-          <h3 style="color:var(--success);font-weight:900;margin-bottom:0.45rem;">1️⃣1️⃣ قاعدة الـ 2 جرام باراسيتامول في مريض الكبد (<span class="en-term">The 2g/day Cirrhosis Rule vs NSAIDs</span>)</h3>
-          <p style="font-size:0.9rem;margin-bottom:0.45rem;"><strong>❌ خطأ الطبيب الشائع:</strong> منع الباراسيتامول عن مريض التليف الكبدي وإعطاؤه (<span class="en-term">NSAIDs</span>) بدلاً منه خوفاً على الكبد!</p>
-          <p style="font-size:0.9rem;color:var(--success);font-weight:700;"><strong>✅ قاعدة المشرف الفولاذية:</strong> إعطاء (<span class="en-term">NSAIDs</span>) لمريض التليف الكبدي كارثة مزدوجة لأنها تفجر نزيف دوالي المريء وتسبب المتلازمة الكبدية الكلوية القاتلة (<span class="en-term">Hepatorenal Syndrome</span>)! الباراسيتامول هو <strong>المسكن الأول والآمن لمريض تليف الكبد</strong> بشرط خفض سقف الجرعة القصوى إلى <strong><span class="math-pill">2000 mg (2g/day)</span></strong> فقط.</p>
+          <h3 style="color:var(--success);font-weight:900;margin-bottom:0.45rem;">1️⃣1️⃣ قاعدة الـ 2 جرام باراسيتامول في مريض الكبد <bdi dir="ltr">(&#8288;<span class="en-term">The 2g/day Cirrhosis Rule vs NSAIDs</span>&#8288;)</bdi></h3>
+          <p style="font-size:0.9rem;margin-bottom:0.45rem;"><strong>❌ خطأ الطبيب الشائع:</strong> منع الباراسيتامول عن مريض التليف الكبدي وإعطاؤه <bdi dir="ltr" class="paren-unit">(<span class="en-term">NSAIDs</span>)</bdi> بدلاً منه خوفاً على الكبد!</p>
+          <p style="font-size:0.9rem;color:var(--success);font-weight:700;"><strong>✅ قاعدة المشرف الفولاذية:</strong> إعطاء <bdi dir="ltr" class="paren-unit">(<span class="en-term">NSAIDs</span>)</bdi> لمريض التليف الكبدي كارثة مزدوجة لأنها تفجر نزيف دوالي المريء وتسبب المتلازمة الكبدية الكلوية القاتلة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hepatorenal Syndrome</span>)</bdi>! الباراسيتامول هو <strong>المسكن الأول والآمن لمريض تليف الكبد</strong> بشرط خفض سقف الجرعة القصوى إلى <strong><span class="math-pill">2000 mg (2g/day)</span></strong> فقط.</p>
         </div>
 
         <div class="info-card" style="border-right:6px solid var(--danger);">
-          <h3 style="color:var(--danger);font-weight:900;margin-bottom:0.45rem;">1️⃣2️⃣ فخ عودة توقف التنفس بعد إفاقة النالوكسون (<span class="en-term">Recurrent Apnea / Re-Narcosis Trap</span>)</h3>
+          <h3 style="color:var(--danger);font-weight:900;margin-bottom:0.45rem;">1️⃣2️⃣ فخ عودة توقف التنفس بعد إفاقة النالوكسون <bdi dir="ltr">(&#8288;<span class="en-term">Recurrent Apnea / Re-Narcosis Trap</span>&#8288;)</bdi></h3>
           <p style="font-size:0.9rem;margin-bottom:0.45rem;"><strong>❌ خطأ الطبيب الشائع:</strong> تخريج مريض تسمم الترامادول أو المورفين من الاستقبال بمجرد أن أفاق وتحدث بعد حقنة (<span class="generic-pill">Naloxone</span> / <span class="trade-pill">Narcan</span>).</p>
           <p style="font-size:0.9rem;color:var(--success);font-weight:700;"><strong>✅ قاعدة المشرف الفولاذية:</strong> نصف عمر النالوكسون قصير جداً (<span class="math-pill">30–60 Minutes</span>)، بينما نصف عمر الأفيونات المسببة للتسمم يمتد لـ <span class="math-pill">6–12 Hours</span>؛ إذا خرج المريض لبيته سينتهي مفعول الترياق في الطريق ويعود المريض للغيبوبة وتوقف التنفس والوفاة! يجب حجزه تحت الملاحظة اللصيقة لمدة 6–12 ساعة على الأقل.</p>
         </div>
@@ -2604,7 +2624,7 @@
 
       <div class="info-card" style="margin-bottom:1.25rem;border:2px solid var(--primary);">
         <h2 style="color:var(--primary);font-weight:900;margin-bottom:0.65rem;">
-          ⚡ 1. جدول المراجعة السريعة الأول: المقارنة الخماسية لعائلات المسكنات في السوق المصري (<span class="en-term">5-Class Analgesic Pharmacology Matrix</span>)
+          ⚡ 1. جدول المراجعة السريعة الأول: المقارنة الخماسية لعائلات المسكنات في السوق المصري <bdi dir="ltr">(&#8288;<span class="en-term">5-Class Analgesic Pharmacology Matrix</span>&#8288;)</bdi>
         </h2>
         <div class="table-wrap">
           <table class="clinical-table">
@@ -2620,52 +2640,52 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>الآلية الجزيئية (<span class="en-term">Mechanism</span>)</strong></td>
-                <td>تثبيط مركزي للبروستاجلاندين بالمخ + تنشيط المسارات السيروتونينية الهابطة</td>
-                <td>تثبيط غير انتقائي لإنزيمي (<span class="en-term">COX-1 &amp; COX-2</span>) طرفياً ومركزياً</td>
-                <td>تثبيط انتقائي لإنزيم (<span class="en-term">COX-2</span>) الالتهابي مع الحفاظ على (<span class="en-term">COX-1</span>) المعدي</td>
-                <td>ناهض ضعيف لـ (<span class="en-term">Mu-Opioid</span>) + تثبيط استرداد السيروتونين والنورأدرينالين (<span class="en-term">SNRI</span>)</td>
-                <td><span class="trade-pill">Nalufin</span>: (<span class="en-term">κ-Agonist / μ-Antagonist</span>)<br><span class="generic-pill">Morphine/Fentanyl</span>: (<span class="en-term">Pure μ-Agonist</span>)</td>
+                <td data-label="وجه المقارنة"><strong>الآلية الجزيئية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Mechanism</span>)</bdi></strong></td>
+                <td data-label="Paracetamol ( Panadol / Perfalgan )">تثبيط مركزي للبروستاجلاندين بالمخ + تنشيط المسارات السيروتونينية الهابطة</td>
+                <td data-label="Non-Selective NSAIDs ( Ketolak / Voltaren / Brufen )">تثبيط غير انتقائي لإنزيمي <bdi dir="ltr" class="paren-unit">(<span class="en-term">COX-1 &amp; COX-2</span>)</bdi> طرفياً ومركزياً</td>
+                <td data-label="Selective COX-2 (Coxibs) ( Celebrex / Arthrofast )">تثبيط انتقائي لإنزيم <bdi dir="ltr" class="paren-unit">(<span class="en-term">COX-2</span>)</bdi> الالتهابي مع الحفاظ على <bdi dir="ltr" class="paren-unit">(<span class="en-term">COX-1</span>)</bdi> المعدي</td>
+                <td data-label="Weak Opioids (Step 2) ( Amydol / Tamol )">ناهض ضعيف لـ <bdi dir="ltr" class="paren-unit">(<span class="en-term">Mu-Opioid</span>)</bdi> + تثبيط استرداد السيروتونين والنورأدرينالين <bdi dir="ltr" class="paren-unit">(<span class="en-term">SNRI</span>)</bdi></td>
+                <td data-label="Strong Opioids (Step 3) ( Nalufin / Morphine / Fentanyl )"><span class="trade-pill">Nalufin</span>: <bdi dir="ltr" class="paren-unit">(<span class="en-term">κ-Agonist / μ-Antagonist</span>)</bdi><br><span class="generic-pill">Morphine/Fentanyl</span>: <bdi dir="ltr" class="paren-unit">(<span class="en-term">Pure μ-Agonist</span>)</bdi></td>
               </tr>
               <tr>
-                <td><strong>الأمان على المعدة (<span class="en-term">GI Safety</span>)</strong></td>
-                <td><span class="trade-pill">آمن تماماً 100%</span></td>
-                <td><span style="color:var(--danger);font-weight:900;">خطر مرتفع جداً للقرحة والنزيف</span> (الأشد: <span class="trade-pill">Ketolak</span>)</td>
-                <td><span class="trade-pill">آمن نسبياً على المعدة</span> (يُضاف <span class="trade-pill">Controloc</span> في التاريخ السابق للقرحة)</td>
-                <td>لا يسبب قرحة معدية (قد يسبب غثياناً وإمساكاً)</td>
-                <td>لا يسبب قرحة معدية (يسبب غثياناً وتأخر تفريغ المعدة)</td>
+                <td data-label="وجه المقارنة"><strong>الأمان على المعدة <bdi dir="ltr" class="paren-unit">(<span class="en-term">GI Safety</span>)</bdi></strong></td>
+                <td data-label="Paracetamol ( Panadol / Perfalgan )"><span class="trade-pill">آمن تماماً 100%</span></td>
+                <td data-label="Non-Selective NSAIDs ( Ketolak / Voltaren / Brufen )"><span style="color:var(--danger);font-weight:900;">خطر مرتفع جداً للقرحة والنزيف</span> (الأشد: <span class="trade-pill">Ketolak</span>)</td>
+                <td data-label="Selective COX-2 (Coxibs) ( Celebrex / Arthrofast )"><span class="trade-pill">آمن نسبياً على المعدة</span> (يُضاف <span class="trade-pill">Controloc</span> في التاريخ السابق للقرحة)</td>
+                <td data-label="Weak Opioids (Step 2) ( Amydol / Tamol )">لا يسبب قرحة معدية (قد يسبب غثياناً وإمساكاً)</td>
+                <td data-label="Strong Opioids (Step 3) ( Nalufin / Morphine / Fentanyl )">لا يسبب قرحة معدية (يسبب غثياناً وتأخر تفريغ المعدة)</td>
               </tr>
               <tr>
-                <td><strong>الأمان على الكلى (<span class="en-term">Renal Safety</span>)</strong></td>
-                <td><span class="trade-pill">المسكن الأول الآمن في CKD</span></td>
-                <td><span style="color:var(--danger);font-weight:900;">ممنوع قطعياً في CKD</span> (يقبض الشريان الوارد ويسبب ATN)</td>
-                <td><span style="color:var(--danger);font-weight:900;">ممنوع قطعياً في CKD</span> (سام للكلى تماماً كالمسكنات غير الانتقائية!)</td>
-                <td>يُخفض لـ <span class="math-pill">50 mg q12h</span> في القصور الكلوي الشديد</td>
-                <td><span class="generic-pill">Fentanyl</span> آمن كلوياً؛ يُمنع <span class="generic-pill">Pethidine</span> ويُحذر تكرار <span class="generic-pill">Morphine</span></td>
+                <td data-label="وجه المقارنة"><strong>الأمان على الكلى <bdi dir="ltr" class="paren-unit">(<span class="en-term">Renal Safety</span>)</bdi></strong></td>
+                <td data-label="Paracetamol ( Panadol / Perfalgan )"><span class="trade-pill">المسكن الأول الآمن في CKD</span></td>
+                <td data-label="Non-Selective NSAIDs ( Ketolak / Voltaren / Brufen )"><span style="color:var(--danger);font-weight:900;">ممنوع قطعياً في CKD</span> (يقبض الشريان الوارد ويسبب ATN)</td>
+                <td data-label="Selective COX-2 (Coxibs) ( Celebrex / Arthrofast )"><span style="color:var(--danger);font-weight:900;">ممنوع قطعياً في CKD</span> (سام للكلى تماماً كالمسكنات غير الانتقائية!)</td>
+                <td data-label="Weak Opioids (Step 2) ( Amydol / Tamol )">يُخفض لـ <span class="math-pill">50 mg q12h</span> في القصور الكلوي الشديد</td>
+                <td data-label="Strong Opioids (Step 3) ( Nalufin / Morphine / Fentanyl )"><span class="generic-pill">Fentanyl</span> آمن كلوياً؛ يُمنع <span class="generic-pill">Pethidine</span> ويُحذر تكرار <span class="generic-pill">Morphine</span></td>
               </tr>
               <tr>
-                <td><strong>الأمان القلبي الوعائي (<span class="en-term">CV Risk</span>)</strong></td>
-                <td><span class="trade-pill">آمن تماماً</span></td>
-                <td>يرفع الضغط ويزيد خطر الجلطات (الأقل خطراً قلبياً: <span class="trade-pill">Naprosyn</span>)</td>
-                <td><span style="color:var(--danger);font-weight:900;">ممنوع في IHD والدعامات</span> (يثبط PGI2 الوعائي ويرفع التجلط)</td>
-                <td>آمن على الشرايين التاجية (احذر هبوط الضغط الانتصابي)</td>
-                <td><span class="generic-pill">Morphine</span> مفيد في احتشاء القلب والارتشاح الرئوي</td>
+                <td data-label="وجه المقارنة"><strong>الأمان القلبي الوعائي <bdi dir="ltr" class="paren-unit">(<span class="en-term">CV Risk</span>)</bdi></strong></td>
+                <td data-label="Paracetamol ( Panadol / Perfalgan )"><span class="trade-pill">آمن تماماً</span></td>
+                <td data-label="Non-Selective NSAIDs ( Ketolak / Voltaren / Brufen )">يرفع الضغط ويزيد خطر الجلطات (الأقل خطراً قلبياً: <span class="trade-pill">Naprosyn</span>)</td>
+                <td data-label="Selective COX-2 (Coxibs) ( Celebrex / Arthrofast )"><span style="color:var(--danger);font-weight:900;">ممنوع في IHD والدعامات</span> (يثبط PGI2 الوعائي ويرفع التجلط)</td>
+                <td data-label="Weak Opioids (Step 2) ( Amydol / Tamol )">آمن على الشرايين التاجية (احذر هبوط الضغط الانتصابي)</td>
+                <td data-label="Strong Opioids (Step 3) ( Nalufin / Morphine / Fentanyl )"><span class="generic-pill">Morphine</span> مفيد في احتشاء القلب والارتشاح الرئوي</td>
               </tr>
               <tr>
-                <td><strong>الأمان في الربو (<span class="en-term">Asthma</span>)</strong></td>
-                <td><span class="trade-pill">آمن</span></td>
-                <td><span style="color:var(--danger);font-weight:900;">يفجر أزمة ربو حادة (NERD)</span> في 10–20% من مرضى الربو</td>
-                <td>آمن غالباً في الربو الحساس للأسبرين (تحت إشراف طبي)</td>
-                <td>تجنب التثبيط التنفسي في نوبات الربو الحادة</td>
-                <td>تجنب <span class="generic-pill">Morphine</span> في الربو الحاد (يفرز الهيستامين!)</td>
+                <td data-label="وجه المقارنة"><strong>الأمان في الربو <bdi dir="ltr" class="paren-unit">(<span class="en-term">Asthma</span>)</bdi></strong></td>
+                <td data-label="Paracetamol ( Panadol / Perfalgan )"><span class="trade-pill">آمن</span></td>
+                <td data-label="Non-Selective NSAIDs ( Ketolak / Voltaren / Brufen )"><span style="color:var(--danger);font-weight:900;">يفجر أزمة ربو حادة (NERD)</span> في 10–20% من مرضى الربو</td>
+                <td data-label="Selective COX-2 (Coxibs) ( Celebrex / Arthrofast )">آمن غالباً في الربو الحساس للأسبرين (تحت إشراف طبي)</td>
+                <td data-label="Weak Opioids (Step 2) ( Amydol / Tamol )">تجنب التثبيط التنفسي في نوبات الربو الحادة</td>
+                <td data-label="Strong Opioids (Step 3) ( Nalufin / Morphine / Fentanyl )">تجنب <span class="generic-pill">Morphine</span> في الربو الحاد (يفرز الهيستامين!)</td>
               </tr>
               <tr>
-                <td><strong>السقف اليومي والترياق (<span class="en-term">Ceiling &amp; Antidote</span>)</strong></td>
-                <td>سقف <span class="math-pill">4g/day</span> (<span class="math-pill">2g/d</span> في تليف الكبد)<br>الترياق: <span class="generic-pill">N-Acetylcysteine</span></td>
-                <td><span class="trade-pill">Ketolak</span>: أقصى مدة <span class="math-pill">5 Days</span><br><span class="trade-pill">Brufen</span>: أقصى جرعة <span class="math-pill">2400mg/d</span></td>
-                <td><span class="trade-pill">Celebrex</span>: <span class="math-pill">200–400mg/d</span><br><span class="trade-pill">Arthrofast 120mg</span>: أقصى مدة <span class="math-pill">8 Days</span></td>
-                <td>سقف <span class="math-pill">400mg/d</span> (<span class="math-pill">200mg/d</span> للمسنين)<br>الترياق: <span class="generic-pill">Naloxone</span></td>
-                <td>الترياق الفوري للتثبيط التنفسي:<br><span class="generic-pill">Naloxone (Narcan) 0.04–0.4mg IV</span></td>
+                <td data-label="وجه المقارنة"><strong>السقف اليومي والترياق <bdi dir="ltr" class="paren-unit">(<span class="en-term">Ceiling &amp; Antidote</span>)</bdi></strong></td>
+                <td data-label="Paracetamol ( Panadol / Perfalgan )">سقف <span class="math-pill">4g/day</span> (<span class="math-pill">2g/d</span> في تليف الكبد)<br>الترياق: <span class="generic-pill">N-Acetylcysteine</span></td>
+                <td data-label="Non-Selective NSAIDs ( Ketolak / Voltaren / Brufen )"><span class="trade-pill">Ketolak</span>: أقصى مدة <span class="math-pill">5 Days</span><br><span class="trade-pill">Brufen</span>: أقصى جرعة <span class="math-pill">2400mg/d</span></td>
+                <td data-label="Selective COX-2 (Coxibs) ( Celebrex / Arthrofast )"><span class="trade-pill">Celebrex</span>: <span class="math-pill">200–400mg/d</span><br><span class="trade-pill">Arthrofast 120mg</span>: أقصى مدة <span class="math-pill">8 Days</span></td>
+                <td data-label="Weak Opioids (Step 2) ( Amydol / Tamol )">سقف <span class="math-pill">400mg/d</span> (<span class="math-pill">200mg/d</span> للمسنين)<br>الترياق: <span class="generic-pill">Naloxone</span></td>
+                <td data-label="Strong Opioids (Step 3) ( Nalufin / Morphine / Fentanyl )">الترياق الفوري للتثبيط التنفسي:<br><span class="generic-pill">Naloxone (Narcan) 0.04–0.4mg IV</span></td>
               </tr>
             </tbody>
           </table>
@@ -2674,54 +2694,54 @@
 
       <div class="info-card" style="margin-bottom:1.25rem;border:2px solid var(--accent);">
         <h2 style="color:var(--primary);font-weight:900;margin-bottom:0.65rem;">
-          ⚡ 2. جدول المراجعة السريعة الثاني: خريطة اختيار المسكن الآمن في الفئات الخاصة والأمراض المزمنة (<span class="en-term">Special Populations Analgesic Matrix</span>)
+          ⚡ 2. جدول المراجعة السريعة الثاني: خريطة اختيار المسكن الآمن في الفئات الخاصة والأمراض المزمنة <bdi dir="ltr">(&#8288;<span class="en-term">Special Populations Analgesic Matrix</span>&#8288;)</bdi>
         </h2>
         <div class="table-wrap">
           <table class="clinical-table">
             <thead>
               <tr>
-                <th>الفئة المرضية الخاصة (<span class="en-term">Special Population</span>)</th>
-                <th>المسكن الآمن الأول (<span class="en-term">First-Line Safe Choice</span>)</th>
-                <th>المسكن البديل للألم الشديد (<span class="en-term">Second-Line / Severe Pain</span>)</th>
-                <th>الأدوية المحظورة قطعياً (<span class="en-term">Strictly Contraindicated</span>)</th>
-                <th>السبب الباثوفسيولوجي (<span class="en-term">Pathophysiological Rationale</span>)</th>
+                <th>الفئة المرضية الخاصة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Special Population</span>)</bdi></th>
+                <th>المسكن الآمن الأول <bdi dir="ltr" class="paren-unit">(<span class="en-term">First-Line Safe Choice</span>)</bdi></th>
+                <th>المسكن البديل للألم الشديد <bdi dir="ltr" class="paren-unit">(<span class="en-term">Second-Line / Severe Pain</span>)</bdi></th>
+                <th>الأدوية المحظورة قطعياً <bdi dir="ltr" class="paren-unit">(<span class="en-term">Strictly Contraindicated</span>)</bdi></th>
+                <th>السبب الباثوفسيولوجي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Pathophysiological Rationale</span>)</bdi></th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>1. مريض القصور الكلوي المزمن (<span class="en-term">CKD Stage 3–5</span>)</strong></td>
-                <td><span class="generic-pill">Paracetamol</span> (<span class="trade-pill">Panadol</span> / <span class="trade-pill">Perfalgan 1g IV</span>) + دهان موضعي</td>
-                <td><span class="generic-pill">Fentanyl IV</span> أو <span class="trade-pill">Nalufin 5–10mg</span> أو <span class="generic-pill">Pregabalin</span> بجرعة كلوية</td>
-                <td>جميع الـ <span class="en-term">NSAIDs</span> (<span class="trade-pill">Ketolak</span>, <span class="trade-pill">Voltaren</span>) + جميع الـ <span class="en-term">Coxibs</span> (<span class="trade-pill">Celebrex</span>) + <span class="generic-pill">Pethidine</span></td>
-                <td>منع انقباض الشريان الكلوي الوارد والتموت الأنبوبي (<span class="en-term">ATN</span>) ومنع تراكم (<span class="en-term">Normeperidine</span>) المسبب للتشنجات</td>
+                <td data-label="الفئة المرضية الخاصة ( Special Population )"><strong>1. مريض القصور الكلوي المزمن <bdi dir="ltr" class="paren-unit">(<span class="en-term">CKD Stage 3–5</span>)</bdi></strong></td>
+                <td data-label="المسكن الآمن الأول ( First-Line Safe Choice )"><span class="generic-pill">Paracetamol</span> (<span class="trade-pill">Panadol</span> / <span class="trade-pill">Perfalgan 1g IV</span>) + دهان موضعي</td>
+                <td data-label="المسكن البديل للألم الشديد ( Second-Line / Severe Pain )"><span class="generic-pill">Fentanyl IV</span> أو <span class="trade-pill">Nalufin 5–10mg</span> أو <span class="generic-pill">Pregabalin</span> بجرعة كلوية</td>
+                <td data-label="الأدوية المحظورة قطعياً ( Strictly Contraindicated )">جميع الـ <span class="en-term">NSAIDs</span> (<span class="trade-pill">Ketolak</span>, <span class="trade-pill">Voltaren</span>) + جميع الـ <span class="en-term">Coxibs</span> (<span class="trade-pill">Celebrex</span>) + <span class="generic-pill">Pethidine</span></td>
+                <td data-label="السبب الباثوفسيولوجي ( Pathophysiological Rationale )">منع انقباض الشريان الكلوي الوارد والتموت الأنبوبي <bdi dir="ltr" class="paren-unit">(<span class="en-term">ATN</span>)</bdi> ومنع تراكم <bdi dir="ltr" class="paren-unit">(<span class="en-term">Normeperidine</span>)</bdi> المسبب للتشنجات</td>
               </tr>
               <tr>
-                <td><strong>2. مريض التليف الكبدي والاستسقاء (<span class="en-term">Hepatic Cirrhosis</span>)</strong></td>
-                <td><span class="generic-pill">Paracetamol</span> بجرعة مخفضة (<strong>بحد أقصى <span class="math-pill">2 g/day</span></strong>)</td>
-                <td><span class="generic-pill">Fentanyl</span> بجرعة صغيرة جداً تحت المراقبة (تجنب الإمساك لمنع الغيبوبة الكبدية)</td>
-                <td>جميع الـ <span class="en-term">NSAIDs</span> و <span class="en-term">Coxibs</span> + جرعات عالية من <span class="generic-pill">Morphine</span> / <span class="generic-pill">Tramadol</span></td>
-                <td>الـ <span class="en-term">NSAIDs</span> في التليف الكبدي تفجر نزيف الدوالي وتغلق تروية الكلى مسببة (<span class="en-term">Hepatorenal Syndrome</span>) قاتلة!</td>
+                <td data-label="الفئة المرضية الخاصة ( Special Population )"><strong>2. مريض التليف الكبدي والاستسقاء <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hepatic Cirrhosis</span>)</bdi></strong></td>
+                <td data-label="المسكن الآمن الأول ( First-Line Safe Choice )"><span class="generic-pill">Paracetamol</span> بجرعة مخفضة (<strong>بحد أقصى <span class="math-pill">2 g/day</span></strong>)</td>
+                <td data-label="المسكن البديل للألم الشديد ( Second-Line / Severe Pain )"><span class="generic-pill">Fentanyl</span> بجرعة صغيرة جداً تحت المراقبة (تجنب الإمساك لمنع الغيبوبة الكبدية)</td>
+                <td data-label="الأدوية المحظورة قطعياً ( Strictly Contraindicated )">جميع الـ <span class="en-term">NSAIDs</span> و <span class="en-term">Coxibs</span> + جرعات عالية من <span class="generic-pill">Morphine</span> / <span class="generic-pill">Tramadol</span></td>
+                <td data-label="السبب الباثوفسيولوجي ( Pathophysiological Rationale )">الـ <span class="en-term">NSAIDs</span> في التليف الكبدي تفجر نزيف الدوالي وتغلق تروية الكلى مسببة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hepatorenal Syndrome</span>)</bdi> قاتلة!</td>
               </tr>
               <tr>
-                <td><strong>3. قرحة المعدة النشطة أو نزيف سابق (<span class="en-term">Active PUD / GI Bleed</span>)</strong></td>
-                <td><span class="generic-pill">Paracetamol</span> (<span class="trade-pill">Panadol</span> / <span class="trade-pill">Perfalgan IV</span>) + <span class="trade-pill">Controloc 40mg</span></td>
-                <td>في القرحة الملتئمة سابقاً فقط: <span class="trade-pill">Celebrex 200mg</span> + <span class="trade-pill">Controloc 40mg OD</span></td>
-                <td>جميع الـ <span class="en-term">Non-Selective NSAIDs</span> (<span class="trade-pill">Ketolak</span>, <span class="trade-pill">Cataflam</span>, <span class="trade-pill">Ketofan</span>, <span class="trade-pill">Brufen</span>)</td>
-                <td>تثبيط (<span class="en-term">COX-1</span>) يدمر الحاجز المخاطي والبيكربونات ويعيد فتح الوعاء الدموي النازف</td>
+                <td data-label="الفئة المرضية الخاصة ( Special Population )"><strong>3. قرحة المعدة النشطة أو نزيف سابق <bdi dir="ltr" class="paren-unit">(<span class="en-term">Active PUD / GI Bleed</span>)</bdi></strong></td>
+                <td data-label="المسكن الآمن الأول ( First-Line Safe Choice )"><span class="generic-pill">Paracetamol</span> (<span class="trade-pill">Panadol</span> / <span class="trade-pill">Perfalgan IV</span>) + <span class="trade-pill">Controloc 40mg</span></td>
+                <td data-label="المسكن البديل للألم الشديد ( Second-Line / Severe Pain )">في القرحة الملتئمة سابقاً فقط: <span class="trade-pill">Celebrex 200mg</span> + <span class="trade-pill">Controloc 40mg OD</span></td>
+                <td data-label="الأدوية المحظورة قطعياً ( Strictly Contraindicated )">جميع الـ <span class="en-term">Non-Selective NSAIDs</span> (<span class="trade-pill">Ketolak</span>, <span class="trade-pill">Cataflam</span>, <span class="trade-pill">Ketofan</span>, <span class="trade-pill">Brufen</span>)</td>
+                <td data-label="السبب الباثوفسيولوجي ( Pathophysiological Rationale )">تثبيط <bdi dir="ltr" class="paren-unit">(<span class="en-term">COX-1</span>)</bdi> يدمر الحاجز المخاطي والبيكربونات ويعيد فتح الوعاء الدموي النازف</td>
               </tr>
               <tr>
-                <td><strong>4. قصور الشرايين التاجية وهبوط القلب (<span class="en-term">IHD &amp; Heart Failure</span>)</strong></td>
-                <td><span class="generic-pill">Paracetamol</span> + الدهانات الموضعية (<span class="trade-pill">Voltaren Gel</span>)</td>
-                <td>عند الضرورة القصوى في IHD (بدون هبوط قلب): <span class="trade-pill">Naprosyn 250mg BID</span> + <span class="trade-pill">Controloc</span> لأقصر مدة</td>
-                <td>جميع الـ <span class="en-term">Selective COX-2 Inhibitors</span> (<span class="trade-pill">Celebrex</span>, <span class="trade-pill">Arthrofast</span>) و <span class="generic-pill">Diclofenac</span></td>
-                <td>الـ <span class="en-term">Coxibs</span> والديكلوفيناك ترفع خطر تجلط الدعامات واحتشاء القلب وتحبس الصوديوم والماء في هبوط القلب</td>
+                <td data-label="الفئة المرضية الخاصة ( Special Population )"><strong>4. قصور الشرايين التاجية وهبوط القلب <bdi dir="ltr" class="paren-unit">(<span class="en-term">IHD &amp; Heart Failure</span>)</bdi></strong></td>
+                <td data-label="المسكن الآمن الأول ( First-Line Safe Choice )"><span class="generic-pill">Paracetamol</span> + الدهانات الموضعية (<span class="trade-pill">Voltaren Gel</span>)</td>
+                <td data-label="المسكن البديل للألم الشديد ( Second-Line / Severe Pain )">عند الضرورة القصوى في IHD (بدون هبوط قلب): <span class="trade-pill">Naprosyn 250mg BID</span> + <span class="trade-pill">Controloc</span> لأقصر مدة</td>
+                <td data-label="الأدوية المحظورة قطعياً ( Strictly Contraindicated )">جميع الـ <span class="en-term">Selective COX-2 Inhibitors</span> (<span class="trade-pill">Celebrex</span>, <span class="trade-pill">Arthrofast</span>) و <span class="generic-pill">Diclofenac</span></td>
+                <td data-label="السبب الباثوفسيولوجي ( Pathophysiological Rationale )">الـ <span class="en-term">Coxibs</span> والديكلوفيناك ترفع خطر تجلط الدعامات واحتشاء القلب وتحبس الصوديوم والماء في هبوط القلب</td>
               </tr>
               <tr>
-                <td><strong>5. الحمل بجميع مراحله (<span class="en-term">Pregnancy Trimesters 1–3</span>)</strong></td>
-                <td><span class="generic-pill">Paracetamol</span> (<span class="trade-pill">Panadol</span> / <span class="trade-pill">Perfalgan IV</span>) آمن في جميع الشهور</td>
-                <td>في الألم الجراحي/الكلوي العاصف بالمستشفى: أفيون قصير المدى تحت إشراف التوليد</td>
-                <td>جميع الـ <span class="en-term">NSAIDs</span> (خاصة في الثلث الأول والثلث الثالث <span class="math-pill">&gt;20–30 Weeks</span>)</td>
-                <td>الـ <span class="en-term">NSAIDs</span> في الثلث الثالث تسبب <strong>الإغلاق المبكر للقناة الشريانية للجنين (<span class="en-term">Premature Closure of Ductus Arteriosus</span>)</strong> ونقص السائل الأمنيوسي (<span class="en-term">Oligohydramnios</span>)!</td>
+                <td data-label="الفئة المرضية الخاصة ( Special Population )"><strong>5. الحمل بجميع مراحله <bdi dir="ltr" class="paren-unit">(<span class="en-term">Pregnancy Trimesters 1–3</span>)</bdi></strong></td>
+                <td data-label="المسكن الآمن الأول ( First-Line Safe Choice )"><span class="generic-pill">Paracetamol</span> (<span class="trade-pill">Panadol</span> / <span class="trade-pill">Perfalgan IV</span>) آمن في جميع الشهور</td>
+                <td data-label="المسكن البديل للألم الشديد ( Second-Line / Severe Pain )">في الألم الجراحي/الكلوي العاصف بالمستشفى: أفيون قصير المدى تحت إشراف التوليد</td>
+                <td data-label="الأدوية المحظورة قطعياً ( Strictly Contraindicated )">جميع الـ <span class="en-term">NSAIDs</span> (خاصة في الثلث الأول والثلث الثالث <span class="math-pill">&gt;20–30 Weeks</span>)</td>
+                <td data-label="السبب الباثوفسيولوجي ( Pathophysiological Rationale )">الـ <span class="en-term">NSAIDs</span> في الثلث الثالث تسبب <strong>الإغلاق المبكر للقناة الشريانية للجنين <bdi dir="ltr">(&#8288;<span class="en-term">Premature Closure of Ductus Arteriosus</span>&#8288;)</bdi></strong> ونقص السائل الأمنيوسي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Oligohydramnios</span>)</bdi>!</td>
               </tr>
             </tbody>
           </table>
@@ -2733,16 +2753,16 @@
           ✅ قائمة التحقق السريرية الذهبية لحوكمة المسكنات (10-Point GP Analgesic Stewardship Mastery Checklist)
         </h2>
         <ul class="clinical-list" style="font-weight:700;">
-          <li>1️⃣ <strong>تقييم درجة الألم رقماً (<span class="en-term">VAS 1–10</span>):</strong> لا تصرف مسكناً قبل تحديد شدة الألم على مقياس (<span class="en-term">Visual Analog Scale</span>) وتوثيقه في التذكرة.</li>
-          <li>2️⃣ <strong>تطبيق تكتيك (<span class="en-term">Step-Down</span>) في الألم الحاد بالاستقبال:</strong> ابدأ بأقوى مسكن وريدي آمن لكسر شوكة الألم العاصف، ثم اهبط لمسكن فموي من الدرجة الأولى عند التخريج.</li>
-          <li>3️⃣ <strong>تطبيق تكتيك (<span class="en-term">Step-Up</span>) في الألم المزمن بالعيادة:</strong> ابدأ بالباراسيتامول والدهان الموضعي، ولا تصعد لـ (<span class="en-term">COX-2</span>) أو (<span class="en-term">Weak Opioid</span>) إلا عند عدم الاستجابة ولأقصر مدة.</li>
-          <li>4️⃣ <strong>حماية الكلى الفولاذية (<span class="en-term">Zero NSAIDs in CKD</span>):</strong> لا تلمس أي أمبول أو قرص (<span class="en-term">NSAID</span>) أو (<span class="en-term">Coxib</span>) لمريض قصور كلوي أو جفاف أو مريض يتناول (<span class="en-term">ACEi/ARB + Diuretic</span>).</li>
-          <li>5️⃣ <strong>حماية جدار المعدة (<span class="en-term">Gastric Mucosal Shield</span>):</strong> اسأل كل مريض عن تاريخ قرحة المعدة أو القيء الدموي قبل كتابة أي مسكن، وادمج (<span class="trade-pill">Controloc 40mg OD</span>) أو استبدل بـ (<span class="trade-pill">Celebrex</span> + <span class="trade-pill">Controloc</span>) عند وجود خطورة معدية.</li>
-          <li>6️⃣ <strong>منع الازدواج الدوائي (<span class="en-term">No Dual NSAID Stacking</span>):</strong> يُحظر الجمع بين نوعين من الـ (<span class="en-term">NSAIDs</span>) معاً؛ التآزر الحقيقي والآمن يكون بدمج (<span class="generic-pill">Paracetamol</span> + <span class="en-term">Single NSAID</span>).</li>
-          <li>7️⃣ <strong>احترام السقف الزمني للكيتورولاك (<span class="en-term">Ketorolac ≤ 5 Days</span>):</strong> أمبولات وأقراص (<span class="trade-pill">Ketolak</span>) للطوارئ القصيرة فقط ولا تتجاوز 5 أيام إجمالاً، وتُعطى وريدياً ببطء بعد التخفيف في <span class="math-pill">100 ml Normal Saline</span>.</li>
-          <li>8️⃣ <strong>سقف الباراسيتامول في الكبد (<span class="en-term">Paracetamol Hepatic Ceiling</span>):</strong> لا تتجاوز <span class="math-pill">4 g/day</span> في البالغ السليم، واخفض السقف إلى <span class="math-pill">2 g/day</span> في مرضى التليف الكبدي.</li>
-          <li>9️⃣ <strong>حوكمة الترامادول والنالبوفين (<span class="en-term">Opioid Safety Checks</span>):</strong> امنع الترامادول في مرضى الصرع أو مستخدمي مضادات الاكتئاب (<span class="en-term">SSRIs</span>)، وامنع النالبوفين (<span class="trade-pill">Nalufin</span>) في المدمنين على المورفين/الترامادول.</li>
-          <li>🔟 <strong>التوثيق الطبي الشرعي الكامل (<span class="en-term">Medico-Legal Charting</span>):</strong> وثق دائماً (الـ VAS قبل الحقن، نفي موانع الكلى والمعدة، الضغط والنبض، الجرعة وطريقة التخفيف، وإعادة التقييم بعد 30 دقيقة).</li>
+          <li>1️⃣ <strong>تقييم درجة الألم رقماً <bdi dir="ltr" class="paren-unit">(<span class="en-term">VAS 1–10</span>)</bdi>:</strong> لا تصرف مسكناً قبل تحديد شدة الألم على مقياس <bdi dir="ltr" class="paren-unit">(<span class="en-term">Visual Analog Scale</span>)</bdi> وتوثيقه في التذكرة.</li>
+          <li>2️⃣ <strong>تطبيق تكتيك <bdi dir="ltr" class="paren-unit">(<span class="en-term">Step-Down</span>)</bdi> في الألم الحاد بالاستقبال:</strong> ابدأ بأقوى مسكن وريدي آمن لكسر شوكة الألم العاصف، ثم اهبط لمسكن فموي من الدرجة الأولى عند التخريج.</li>
+          <li>3️⃣ <strong>تطبيق تكتيك <bdi dir="ltr" class="paren-unit">(<span class="en-term">Step-Up</span>)</bdi> في الألم المزمن بالعيادة:</strong> ابدأ بالباراسيتامول والدهان الموضعي، ولا تصعد لـ <bdi dir="ltr" class="paren-unit">(<span class="en-term">COX-2</span>)</bdi> أو <bdi dir="ltr" class="paren-unit">(<span class="en-term">Weak Opioid</span>)</bdi> إلا عند عدم الاستجابة ولأقصر مدة.</li>
+          <li>4️⃣ <strong>حماية الكلى الفولاذية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Zero NSAIDs in CKD</span>)</bdi>:</strong> لا تلمس أي أمبول أو قرص <bdi dir="ltr" class="paren-unit">(<span class="en-term">NSAID</span>)</bdi> أو <bdi dir="ltr" class="paren-unit">(<span class="en-term">Coxib</span>)</bdi> لمريض قصور كلوي أو جفاف أو مريض يتناول <bdi dir="ltr" class="paren-unit">(<span class="en-term">ACEi/ARB + Diuretic</span>)</bdi>.</li>
+          <li>5️⃣ <strong>حماية جدار المعدة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Gastric Mucosal Shield</span>)</bdi>:</strong> اسأل كل مريض عن تاريخ قرحة المعدة أو القيء الدموي قبل كتابة أي مسكن، وادمج (<span class="trade-pill">Controloc 40mg OD</span>) أو استبدل بـ (<span class="trade-pill">Celebrex</span> + <span class="trade-pill">Controloc</span>) عند وجود خطورة معدية.</li>
+          <li>6️⃣ <strong>منع الازدواج الدوائي <bdi dir="ltr" class="paren-unit">(<span class="en-term">No Dual NSAID Stacking</span>)</bdi>:</strong> يُحظر الجمع بين نوعين من الـ <bdi dir="ltr" class="paren-unit">(<span class="en-term">NSAIDs</span>)</bdi> معاً؛ التآزر الحقيقي والآمن يكون بدمج (<span class="generic-pill">Paracetamol</span> + <span class="en-term">Single NSAID</span>).</li>
+          <li>7️⃣ <strong>احترام السقف الزمني للكيتورولاك <bdi dir="ltr" class="paren-unit">(<span class="en-term">Ketorolac ≤ 5 Days</span>)</bdi>:</strong> أمبولات وأقراص (<span class="trade-pill">Ketolak</span>) للطوارئ القصيرة فقط ولا تتجاوز 5 أيام إجمالاً، وتُعطى وريدياً ببطء بعد التخفيف في <span class="math-pill">100 ml Normal Saline</span>.</li>
+          <li>8️⃣ <strong>سقف الباراسيتامول في الكبد <bdi dir="ltr" class="paren-unit">(<span class="en-term">Paracetamol Hepatic Ceiling</span>)</bdi>:</strong> لا تتجاوز <span class="math-pill">4 g/day</span> في البالغ السليم، واخفض السقف إلى <span class="math-pill">2 g/day</span> في مرضى التليف الكبدي.</li>
+          <li>9️⃣ <strong>حوكمة الترامادول والنالبوفين <bdi dir="ltr" class="paren-unit">(<span class="en-term">Opioid Safety Checks</span>)</bdi>:</strong> امنع الترامادول في مرضى الصرع أو مستخدمي مضادات الاكتئاب <bdi dir="ltr" class="paren-unit">(<span class="en-term">SSRIs</span>)</bdi>، وامنع النالبوفين (<span class="trade-pill">Nalufin</span>) في المدمنين على المورفين/الترامادول.</li>
+          <li>🔟 <strong>التوثيق الطبي الشرعي الكامل <bdi dir="ltr" class="paren-unit">(<span class="en-term">Medico-Legal Charting</span>)</bdi>:</strong> وثق دائماً (الـ VAS قبل الحقن، نفي موانع الكلى والمعدة، الضغط والنبض، الجرعة وطريقة التخفيف، وإعادة التقييم بعد 30 دقيقة).</li>
         </ul>
       </div>
 
@@ -2994,18 +3014,18 @@
     }
 
     const ATLAS_DETAILS = {
-      step1: '<strong>🪜 الدرجة الأولى (Step 1: Mild Pain — VAS 1–3/10):</strong> تعتمد على المسكنات غير الأفيونية (<span class="en-term">Non-Opioids</span>) وعلى رأسها (<span class="generic-pill">Paracetamol</span>: <span class="trade-pill">Panadol Advance 1g TID</span> أو <span class="trade-pill">Perfalgan 1g IV</span>) مع أو بدون (<span class="en-term">NSAIDs</span>) قصيرة المدى أو دهانات موضعية (<span class="trade-pill">Voltaren Emulgel</span>). هي حجر الأساس الآمن لكل المرضى.',
-      step2: '<strong>🪜 الدرجة الثانية (Step 2: Moderate Pain — VAS 4–6/10):</strong> تُستخدم عندما يفشل مسكن الدرجة الأولى وحده؛ يتم إضافة أفيون ضعيف (<span class="en-term">Weak Opioid</span> مثل <span class="generic-pill">Tramadol</span> [<span class="trade-pill">Amydol 50mg</span> / <span class="trade-pill">Tamol</span>] أو <span class="generic-pill">Codeine</span> [<span class="trade-pill">Solpadeine</span>]) بالتكامل مع استمرار الباراسيتامول لتحقيق التآزر (<span class="en-term">Multimodal Synergy</span>). احذر إعطاء الترامادول لمريض يتناول مضادات اكتئاب (<span class="en-term">SSRIs</span>) أو مريض صرع!',
-      step3: '<strong>🪜 الدرجة الثالثة (Step 3: Severe Pain — VAS 7–10/10):</strong> للألم الحاد العاصف أو آلام الأورام وما بعد الجراحات الكبرى؛ نستخدم الأفيونيات القوية (<span class="en-term">Strong Opioids</span>) مثل (<span class="generic-pill">Nalbuphine</span> [<span class="trade-pill">Nalufin 10–20mg IV</span>] أو <span class="generic-pill">Morphine 2–5mg IV</span> أو <span class="generic-pill">Fentanyl</span>) مع زجاجة (<span class="trade-pill">Perfalgan 1g IV</span>) لتقليل الجرعة الأفيونية بنسبة 30–40%. الترياق الفوري للتثبيط التنفسي هو (<span class="generic-pill">Naloxone 0.04–0.4mg IV</span>).',
+      step1: '<strong>🪜 الدرجة الأولى (Step 1: Mild Pain — VAS 1–3/10):</strong> تعتمد على المسكنات غير الأفيونية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Non-Opioids</span>)</bdi> وعلى رأسها (<span class="generic-pill">Paracetamol</span>: <span class="trade-pill">Panadol Advance 1g TID</span> أو <span class="trade-pill">Perfalgan 1g IV</span>) مع أو بدون <bdi dir="ltr" class="paren-unit">(<span class="en-term">NSAIDs</span>)</bdi> قصيرة المدى أو دهانات موضعية (<span class="trade-pill">Voltaren Emulgel</span>). هي حجر الأساس الآمن لكل المرضى.',
+      step2: '<strong>🪜 الدرجة الثانية (Step 2: Moderate Pain — VAS 4–6/10):</strong> تُستخدم عندما يفشل مسكن الدرجة الأولى وحده؛ يتم إضافة أفيون ضعيف <bdi dir="ltr">(&#8288;<span class="en-term">Weak Opioid</span> مثل <span class="generic-pill">Tramadol</span> [<span class="trade-pill">Amydol 50mg</span> / <span class="trade-pill">Tamol</span>] أو <span class="generic-pill">Codeine</span> [<span class="trade-pill">Solpadeine</span>]) بالتكامل مع استمرار الباراسيتامول لتحقيق التآزر (<span class="en-term">Multimodal Synergy</span>&#8288;)</bdi>. احذر إعطاء الترامادول لمريض يتناول مضادات اكتئاب <bdi dir="ltr" class="paren-unit">(<span class="en-term">SSRIs</span>)</bdi> أو مريض صرع!',
+      step3: '<strong>🪜 الدرجة الثالثة (Step 3: Severe Pain — VAS 7–10/10):</strong> للألم الحاد العاصف أو آلام الأورام وما بعد الجراحات الكبرى؛ نستخدم الأفيونيات القوية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Strong Opioids</span>)</bdi> مثل (<span class="generic-pill">Nalbuphine</span> [<span class="trade-pill">Nalufin 10–20mg IV</span>] أو <span class="generic-pill">Morphine 2–5mg IV</span> أو <span class="generic-pill">Fentanyl</span>) مع زجاجة (<span class="trade-pill">Perfalgan 1g IV</span>) لتقليل الجرعة الأفيونية بنسبة 30–40%. الترياق الفوري للتثبيط التنفسي هو (<span class="generic-pill">Naloxone 0.04–0.4mg IV</span>).',
       stepup: '<strong>📈 بروتوكول الصعود التدريجي للألم المزمن (Chronic Pain: Step-Up Approach):</strong> في خشونة المفاصل وآلام أسفل الظهر المزمنة، ابدأ دائماً من القاعدة بـ (<span class="trade-pill">Panadol Joint</span> + <span class="trade-pill">Voltaren Gel</span>)، وإذا لم يكفِ اصعد بحذر إلى (<span class="trade-pill">Celebrex 200mg OD</span> + <span class="trade-pill">Controloc 40mg OD</span>) لأقصر فترة (7–14 يوماً)، ثم (<span class="trade-pill">Cymbalta</span> أو <span class="trade-pill">Amydol</span>) تحت إشراف دقيق.',
       stepdown: '<strong>📉 بروتوكول الهبوط للألم الحاد بالاستقبال (Acute ER Pain: Step-Down Approach):</strong> في المغص الكلوي أو المراري الحاد (<span class="math-pill">VAS 9–10/10</span>)، ابدأ فوراً من قمة السلم بأقوى مسكن وريدي آمن (<span class="trade-pill">Nalufin IV</span> أو <span class="trade-pill">Ketolak 30mg IV Slow</span> إذا الكلى سليمة) لكسر شوكة الألم فوراً، وعندما يهدأ المريض اهبط عند الخروج لأقراص (<span class="trade-pill">Panadol</span>).',
-      cox1: '<strong>🛡️ إنزيم كوكس-1 الحامي الفسيولوجي (COX-1 Constitutive Isoform):</strong> يعمل بانتظام في الأنسجة السليمة لإنتاج البروستاجلاندينات الحامية لجدار المعدة (<span class="en-term">Mucus &amp; Bicarbonate Barrier</span>) والموسعة للشريان الكلوي الوارد (<span class="en-term">Afferent Arteriole Vasodilation</span>). تثبيطه بالمسكنات غير الانتقائية (<span class="trade-pill">Ketolak</span>, <span class="trade-pill">Voltaren</span>, <span class="trade-pill">Cataflam</span>, <span class="trade-pill">Brufen</span>) يعري جدار المعدة للحمض ويقبض شريان الكلى فوراً!',
-      cox2: '<strong>🔥 إنزيم كوكس-2 الالتهابي المستحث (COX-2 Inducible Isoform):</strong> يُستحث في بؤرة الالتهاب والألم؛ تثبيطه انتقائياً بواسطة (<span class="generic-pill">Celecoxib</span> [<span class="trade-pill">Celebrex</span>] أو <span class="generic-pill">Etoricoxib</span> [<span class="trade-pill">Arthrofast</span>]) يحافظ على مخاط المعدة، لكنه يثبط البروستاسيكلين الوعائي (<span class="en-term">PGI2</span>) مما يرفع خطر الجلطات القلبية، كما أنه سام للكلى تماماً كالمسكنات التقليدية!',
-      ckd_base: '<strong>🫘 الكلية المعتمدة على البروستاجلاندين (Prostaglandin-Dependent Kidney in CKD):</strong> مريض القصور الكلوي المزمن (<span class="en-term">CKD Stage 3–5</span>) يعتمد 100% على (<span class="en-term">PGE2 &amp; PGI2</span>) لإبقاء الشريان الكلوي الوارد مفتوحاً وضمان الترشيح الكبيبي. المسكن الآمن الوحيد له هو (<span class="generic-pill">Paracetamol</span>: <span class="trade-pill">Panadol</span> / <span class="trade-pill">Perfalgan 1g IV</span>)، وفي الألم العاصف جداً بالاستقبال يُستخدم (<span class="generic-pill">Fentanyl IV</span>).',
-      ckd_homicide: '<strong>☠️ جريمة حقن الـ NSAIDs لمريض الكلى (The CKD Nephric Homicide):</strong> حقنة واحدة من (<span class="trade-pill">Ketolak</span>) أو (<span class="trade-pill">Voltaren</span>) تمنع البروستاجلاندين فجأة فينغلق الشريان الكلوي الوارد تماماً، ويدخل المريض خلال 24 ساعة في تموت أنبوبي حاد (<span class="en-term">Acute Tubular Necrosis — ATN</span>) وانقطاع تام للبول وارتشاح رئوي يحتاج لغسيل كلوي طارئ!',
-      mm_periph: '<strong>1️⃣ محطة الاستقبال الطرفي (Peripheral Nociceptor Transduction):</strong> عند حدوث جرح أو التهاب، تفرز الخلايا (<span class="en-term">PGE2, Bradykinin, Histamine</span>) التي تحسس النهايات العصبية؛ تعمل الـ (<span class="en-term">NSAIDs</span>) والدهانات الموضعية (<span class="trade-pill">Voltaren Emulgel</span>) والمخدر الموضعي (<span class="generic-pill">Lidocaine</span>) على إغلاق هذه البؤرة من المنبع.',
+      cox1: '<strong>🛡️ إنزيم كوكس-1 الحامي الفسيولوجي (COX-1 Constitutive Isoform):</strong> يعمل بانتظام في الأنسجة السليمة لإنتاج البروستاجلاندينات الحامية لجدار المعدة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Mucus &amp; Bicarbonate Barrier</span>)</bdi> والموسعة للشريان الكلوي الوارد <bdi dir="ltr">(&#8288;<span class="en-term">Afferent Arteriole Vasodilation</span>&#8288;)</bdi>. تثبيطه بالمسكنات غير الانتقائية (<span class="trade-pill">Ketolak</span>, <span class="trade-pill">Voltaren</span>, <span class="trade-pill">Cataflam</span>, <span class="trade-pill">Brufen</span>) يعري جدار المعدة للحمض ويقبض شريان الكلى فوراً!',
+      cox2: '<strong>🔥 إنزيم كوكس-2 الالتهابي المستحث (COX-2 Inducible Isoform):</strong> يُستحث في بؤرة الالتهاب والألم؛ تثبيطه انتقائياً بواسطة (<span class="generic-pill">Celecoxib</span> [<span class="trade-pill">Celebrex</span>] أو <span class="generic-pill">Etoricoxib</span> [<span class="trade-pill">Arthrofast</span>]) يحافظ على مخاط المعدة، لكنه يثبط البروستاسيكلين الوعائي <bdi dir="ltr" class="paren-unit">(<span class="en-term">PGI2</span>)</bdi> مما يرفع خطر الجلطات القلبية، كما أنه سام للكلى تماماً كالمسكنات التقليدية!',
+      ckd_base: '<strong>🫘 الكلية المعتمدة على البروستاجلاندين (Prostaglandin-Dependent Kidney in CKD):</strong> مريض القصور الكلوي المزمن <bdi dir="ltr" class="paren-unit">(<span class="en-term">CKD Stage 3–5</span>)</bdi> يعتمد 100% على <bdi dir="ltr" class="paren-unit">(<span class="en-term">PGE2 &amp; PGI2</span>)</bdi> لإبقاء الشريان الكلوي الوارد مفتوحاً وضمان الترشيح الكبيبي. المسكن الآمن الوحيد له هو (<span class="generic-pill">Paracetamol</span>: <span class="trade-pill">Panadol</span> / <span class="trade-pill">Perfalgan 1g IV</span>)، وفي الألم العاصف جداً بالاستقبال يُستخدم (<span class="generic-pill">Fentanyl IV</span>).',
+      ckd_homicide: '<strong>☠️ جريمة حقن الـ NSAIDs لمريض الكلى (The CKD Nephric Homicide):</strong> حقنة واحدة من (<span class="trade-pill">Ketolak</span>) أو (<span class="trade-pill">Voltaren</span>) تمنع البروستاجلاندين فجأة فينغلق الشريان الكلوي الوارد تماماً، ويدخل المريض خلال 24 ساعة في تموت أنبوبي حاد <bdi dir="ltr" class="paren-unit">(<span class="en-term">Acute Tubular Necrosis — ATN</span>)</bdi> وانقطاع تام للبول وارتشاح رئوي يحتاج لغسيل كلوي طارئ!',
+      mm_periph: '<strong>1️⃣ محطة الاستقبال الطرفي (Peripheral Nociceptor Transduction):</strong> عند حدوث جرح أو التهاب، تفرز الخلايا <bdi dir="ltr" class="paren-unit">(<span class="en-term">PGE2, Bradykinin, Histamine</span>)</bdi> التي تحسس النهايات العصبية؛ تعمل الـ <bdi dir="ltr" class="paren-unit">(<span class="en-term">NSAIDs</span>)</bdi> والدهانات الموضعية (<span class="trade-pill">Voltaren Emulgel</span>) والمخدر الموضعي (<span class="generic-pill">Lidocaine</span>) على إغلاق هذه البؤرة من المنبع.',
       mm_trans: '<strong>2️⃣ محطة النقل العصبي والتقلص (Transmission &amp; Visceral/Muscular Spasm):</strong> في المغص الكلوي أو الشد العضلي، يغذي التقلصُ الألمَ في حلقة مفرغة؛ إضافة مضاد تقلصات حشوي (<span class="trade-pill">Visceralgine Amp</span>) أو باسط عضلات مركزي (<span class="trade-pill">Sirdalud Tab</span>) يكسر الحلقة الميكانيكية.',
-      mm_spinal: '<strong>3️⃣ محطة القرن الخلفي بالحبل الشوكي (Spinal Dorsal Horn Gate Control):</strong> في الآلام العصبية والجذرية (عرق النسا والتهاب الأعصاب السكري)، تغلق عائلة (<span class="generic-pill">Pregabalin</span> [<span class="trade-pill">Lyrica</span>] و<span class="generic-pill">Gabapentin</span> [<span class="trade-pill">Conventin</span>]) قنوات الكالسيوم (<span class="en-term">α2δ Subunit</span>) وتمنع مرور شحنات الألم للمخ.',
+      mm_spinal: '<strong>3️⃣ محطة القرن الخلفي بالحبل الشوكي (Spinal Dorsal Horn Gate Control):</strong> في الآلام العصبية والجذرية (عرق النسا والتهاب الأعصاب السكري)، تغلق عائلة (<span class="generic-pill">Pregabalin</span> [<span class="trade-pill">Lyrica</span>] و<span class="generic-pill">Gabapentin</span> [<span class="trade-pill">Conventin</span>]) قنوات الكالسيوم <bdi dir="ltr" class="paren-unit">(<span class="en-term">α2δ Subunit</span>)</bdi> وتمنع مرور شحنات الألم للمخ.',
       mm_central: '<strong>4️⃣ محطة الإدراك المركزي بالمخ (Central Thalamic &amp; Cortical Perception):</strong> يعمل (<span class="generic-pill">Paracetamol</span>: <span class="trade-pill">Perfalgan IV</span>) والأفيونيات (<span class="trade-pill">Nalufin</span> / <span class="generic-pill">Morphine</span> / <span class="trade-pill">Amydol</span>) وعقار (<span class="trade-pill">Cymbalta</span>) مركزياً لرفع عتبة الألم وتقوية المسارات الهابطة المثبطة للألم.'
     };
 
@@ -3222,7 +3242,7 @@
       },
       asthma_aerd: {
         title: '🫁 السيناريو 6: مريض ربو شعبي وحساسية أنف وزوائد أنفية (Samter Triad / NERD) يعاني من صداع وألم أسنان',
-        allowed: '<strong>المسكن الآمن للشعب الهوائية:</strong> (<span class="generic-pill">Paracetamol</span>: <span class="trade-pill">Panadol Advance 500–1000mg</span>) آمن تماماً. وعند الحاجة لمضاد التهاب قوي تحت إشراف الطبيب، فإن مثبطات (<span class="en-term">COX-2</span>) الانتقائية مثل (<span class="trade-pill">Celebrex</span>) نادراً ما تسبب تشنج الشعب الهوائية لأنها لا تثبط (<span class="en-term">COX-1</span>).',
+        allowed: '<strong>المسكن الآمن للشعب الهوائية:</strong> (<span class="generic-pill">Paracetamol</span>: <span class="trade-pill">Panadol Advance 500–1000mg</span>) آمن تماماً. وعند الحاجة لمضاد التهاب قوي تحت إشراف الطبيب، فإن مثبطات <bdi dir="ltr" class="paren-unit">(<span class="en-term">COX-2</span>)</bdi> الانتقائية مثل (<span class="trade-pill">Celebrex</span>) نادراً ما تسبب تشنج الشعب الهوائية لأنها لا تثبط <bdi dir="ltr" class="paren-unit">(<span class="en-term">COX-1</span>)</bdi>.',
         discharge: '<strong>في الألم الحاد الشديد:</strong> (<span class="trade-pill">Nalufin</span>) أو (<span class="generic-pill">Fentanyl</span>) أكثر أماناً من المورفين (لأن المورفين يفرز الهيستامين الذي قد يضيق الشعب الهوائية).',
         forbidden: 'يُحظر الأسبرين وجميع المسكنات غير الانتقائية (Voltaren, Cataflam, Brufen, Ketolak, Ketofan) لأن تثبيط COX-1 يحول حمض الأراكيدونيك إلى الليكوترينات ويفجر أزمة ربو حادة قاتلة!'
       },

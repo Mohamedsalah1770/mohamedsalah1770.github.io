@@ -1447,7 +1447,32 @@
     .scroll-top-fab:hover {
       background: var(--primary-dark);
     }
-  </style>
+  
+    /* brackets stay glued to the Latin term; the term itself may still wrap if it is very long */
+    bdi[dir="ltr"]{unicode-bidi:isolate}
+
+    .paren-unit{display:inline-block;max-width:100%;unicode-bidi:isolate}
+
+    /* fix (measured 390/320): .micro-header-left could not shrink -> text clipped inside .micro-card */
+    .micro-header{flex-wrap:wrap}
+    .micro-header-left{min-width:0;max-width:100%;overflow-wrap:anywhere;flex-wrap:wrap}
+    .micro-header-left > *{min-width:0;max-width:100%}
+
+    .paren-unit .en-term{padding-inline:0;padding-left:0;padding-right:0;margin:0}
+
+    /* fix (measured <480): tables scrolled inside their card; stack each row with its column label instead */
+    @media (max-width: 480px) {
+      .table-responsive{overflow-x:visible}
+      table.clinical-table{display:block;width:100%}
+      table.clinical-table thead{display:none}
+      table.clinical-table tbody,table.clinical-table tr{display:block;width:100%}
+      table.clinical-table tr{border:1px solid var(--border);border-radius:10px;margin-bottom:0.6rem;padding:0.35rem 0.5rem;background:var(--bg-surface)}
+      table.clinical-table td{display:flex;flex-wrap:wrap;gap:0.35rem;border:0;border-bottom:1px dashed var(--border);padding:0.35rem 0;width:100%}
+      table.clinical-table td:last-child{border-bottom:0}
+      table.clinical-table td::before{content:attr(data-label);font-weight:800;color:var(--text-muted);flex:0 0 auto;max-width:100%}
+      table.clinical-table td:not([data-label])::before{content:none}
+    }
+</style>
 </head>
 <body>
 
@@ -1531,7 +1556,7 @@
     <div class="progress-card">
       <div style="display:flex;align-items:center;gap:0.75rem;">
         <span class="micro-num-badge" id="progress-count-badge">0 / 7 محطات</span>
-        <strong style="font-size:0.95rem;">معدل استيعاب المنهج الإكلينيكي (<span class="en-term">Pediatric Exanthems &amp; Isolation Mastery</span>):</strong>
+        <strong style="font-size:0.95rem;">معدل استيعاب المنهج الإكلينيكي <bdi dir="ltr">(&#8288;<span class="en-term">Pediatric Exanthems &amp; Isolation Mastery</span>&#8288;)</bdi>:</strong>
       </div>
       <div class="progress-bar-wrap">
         <div class="progress-bar-fill" id="progress-bar-fill"></div>
@@ -1573,10 +1598,10 @@
         <div class="level1-header">
           <div>
             <div class="level1-title">
-              ⚡ المستوى الأول الموسع (Master One-Page Cheat Sheet): الورقة الشاملة لإدارة النكاف، الجديري المائي، والحميات الفيروسية للأطفال (<span class="en-term">Mumps, Varicella &amp; Viral Exanthems</span>)
+              ⚡ المستوى الأول الموسع (Master One-Page Cheat Sheet): الورقة الشاملة لإدارة النكاف، الجديري المائي، والحميات الفيروسية للأطفال <bdi dir="ltr">(&#8288;<span class="en-term">Mumps, Varicella &amp; Viral Exanthems</span>&#8288;)</bdi>
             </div>
             <p style="font-size:0.88rem; color:var(--text-muted); margin-top:0.25rem;">
-              دليل جيب الحميات وطوارئ الأطفال (<span class="en-term">AAP Red Book &amp; Feigin-Cherry Master Sheet</span>): يغطي نوافذ العدوى والعزل، فرز (<span class="en-term">Meningoencephalitis &amp; Ulcerative Stomatitis</span>)، المحاكيات القاتلة (<span class="en-term">Mumps Pancreatitis [Lipase!] • Orchitis • Necrotizing Fasciitis • SSSS</span>)، الخريطة المورفولوجية ولطاخة (<span class="en-term">Tzanck Smear</span>)، حوكمة (<span class="generic-pill">Acyclovir</span> &amp; <span class="generic-pill">VZIG</span>)، والحظر الجنائي للأسبرين (<span class="en-term">Reye's Syndrome</span>) والكورتيزون (<span class="en-term">Disseminated Varicella</span>).
+              دليل جيب الحميات وطوارئ الأطفال <bdi dir="ltr">(&#8288;<span class="en-term">AAP Red Book &amp; Feigin-Cherry Master Sheet</span>&#8288;)</bdi>: يغطي نوافذ العدوى والعزل، فرز <bdi dir="ltr">(&#8288;<span class="en-term">Meningoencephalitis &amp; Ulcerative Stomatitis</span>&#8288;)</bdi>، المحاكيات القاتلة <bdi dir="ltr">(&#8288;<span class="en-term">Mumps Pancreatitis [Lipase!] • Orchitis • Necrotizing Fasciitis • SSSS</span>&#8288;)</bdi>، الخريطة المورفولوجية ولطاخة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Tzanck Smear</span>)</bdi>، حوكمة (<span class="generic-pill">Acyclovir</span> &amp; <span class="generic-pill">VZIG</span>)، والحظر الجنائي للأسبرين <bdi dir="ltr" class="paren-unit">(<span class="en-term">Reye's Syndrome</span>)</bdi> والكورتيزون <bdi dir="ltr" class="paren-unit">(<span class="en-term">Disseminated Varicella</span>)</bdi>.
             </p>
           </div>
           <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
@@ -1589,41 +1614,41 @@
         <div class="level1-grid-6">
           <!-- Card 1: Viremia Kinetics, Infectivity Windows & Triage Red Flags -->
           <div class="level1-card" style="border-top:4px solid var(--primary);">
-            <h3 style="color:var(--primary);">🦠 1. نوافذ العدوى (<span class="en-term">Infectivity Windows</span>) وإنذارات الترياج</h3>
+            <h3 style="color:var(--primary);">🦠 1. نوافذ العدوى <bdi dir="ltr" class="paren-unit">(<span class="en-term">Infectivity Windows</span>)</bdi> وإنذارات الترياج</h3>
             <div class="formula-box">
-              • <strong>النكاف (<span class="en-term">Mumps — Paramyxovirus</span>):</strong> ينتقل بالقطيرات (<span class="en-term">Droplets</span>)؛ يتكاثر بقنوات الغدة النكفية ويهاجم البنكرياس والخصية والسحايا. <strong>فترة العدوى والعزل:</strong> من <span class="math-pill">2 Days Before</span> إلى <span class="math-pill">5 Days After</span> بداية تورم الغدة النكفية.<br>
-              • <strong>الجديري المائي (<span class="en-term">Varicella — VZV</span>):</strong> موجتا تكاثر بالدم (<span class="en-term">Primary &amp; Secondary Viremia at Day 10–14</span>) ثم يختبئ في <span class="en-term">Dorsal Root Ganglia</span>. <strong>فترة العدوى والعزل:</strong> من <span class="math-pill">48 Hours Before</span> ظهور الطفح حتى <strong>تجف جميع الحويصلات تماماً وتتحول لقشور جافة (<span class="en-term">100% Dry Crusted Lesions</span>)</strong>!<br>
-              • <strong>إنذارات الحجز الفوري بالترياج:</strong> تصلب الرقبة وقيء مقذوف (<span class="en-term">Meningoencephalitis: Nuchal Rigidity, Kernig/Brudzinski</span>)، أو جفاف حاد بسبب قرح الفم (<span class="en-term">Ulcerative Stomatitis</span>)، أو بقع نزفية لا تختفي بالضغط (<span class="en-term">Non-Blanching Petechiae</span>).
+              • <strong>النكاف <bdi dir="ltr" class="paren-unit">(<span class="en-term">Mumps — Paramyxovirus</span>)</bdi>:</strong> ينتقل بالقطيرات <bdi dir="ltr" class="paren-unit">(<span class="en-term">Droplets</span>)</bdi>؛ يتكاثر بقنوات الغدة النكفية ويهاجم البنكرياس والخصية والسحايا. <strong>فترة العدوى والعزل:</strong> من <span class="math-pill">2 Days Before</span> إلى <span class="math-pill">5 Days After</span> بداية تورم الغدة النكفية.<br>
+              • <strong>الجديري المائي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Varicella — VZV</span>)</bdi>:</strong> موجتا تكاثر بالدم <bdi dir="ltr">(&#8288;<span class="en-term">Primary &amp; Secondary Viremia at Day 10–14</span>&#8288;)</bdi> ثم يختبئ في <span class="en-term">Dorsal Root Ganglia</span>. <strong>فترة العدوى والعزل:</strong> من <span class="math-pill">48 Hours Before</span> ظهور الطفح حتى <strong>تجف جميع الحويصلات تماماً وتتحول لقشور جافة <bdi dir="ltr" class="paren-unit">(<span class="en-term">100% Dry Crusted Lesions</span>)</bdi></strong>!<br>
+              • <strong>إنذارات الحجز الفوري بالترياج:</strong> تصلب الرقبة وقيء مقذوف <bdi dir="ltr">(&#8288;<span class="en-term">Meningoencephalitis: Nuchal Rigidity, Kernig/Brudzinski</span>&#8288;)</bdi>، أو جفاف حاد بسبب قرح الفم <bdi dir="ltr" class="paren-unit">(<span class="en-term">Ulcerative Stomatitis</span>)</bdi>، أو بقع نزفية لا تختفي بالضغط <bdi dir="ltr" class="paren-unit">(<span class="en-term">Non-Blanching Petechiae</span>)</bdi>.
             </div>
           </div>
 
           <!-- Card 2: Morphological Mapping & Tzanck Smear -->
           <div class="level1-card" style="border-top:4px solid var(--accent);">
-            <h3 style="color:var(--accent);">🔬 2. خريطة الطفح الثلاثية ولطاخة تزانك (<span class="en-term">Tzanck Smear</span>)</h3>
+            <h3 style="color:var(--accent);">🔬 2. خريطة الطفح الثلاثية ولطاخة تزانك <bdi dir="ltr" class="paren-unit">(<span class="en-term">Tzanck Smear</span>)</bdi></h3>
             <div class="formula-box">
-              • <strong><span class="en-term">Varicella (الجديري)</span>:</strong> حويصلات شفافة كـ «قطرات الندى على بتلات الورد» (<span class="en-term">Dewdrops on a Rose Petal</span>) + متعدد الأشكال في نفس الرقعة (<span class="en-term">Pleomorphic Crops: Macule, Papule, Vesicle, Crust</span>) + توزيع جذعي مركزي (<span class="en-term">Centripetal</span>) + <strong>يغزو فروة الرأس (<span class="en-term">Scalp Involvement</span>)</strong>!<br>
-              • <strong><span class="en-term">Measles (الحصبة)</span>:</strong> بقع حمراء داكنة ملتحمة (<span class="en-term">Confluent Morbilliform</span>) تبدأ خلف الأذن وخط الشعر وتزحف لأسفل (<span class="en-term">Centrifugal</span>) + ثلاثية (<span class="en-term">3 Cs: Cough, Coryza, Conjunctivitis + Photophobia</span>) + قشور نخالية (<span class="en-term">Branny Desquamation</span>).<br>
-              • <strong><span class="en-term">Rubella (الحصبة الألمانية)</span>:</strong> بقع وردية منفصلة (<span class="en-term">Discrete Rose-Pink</span>) تختفي في <span class="math-pill">3 Days</span> + تضخم العقد خلف الأذن (<span class="en-term">Post-Auricular &amp; Sub-Occipital Nodes</span>).<br>
-              • <strong><span class="en-term">Tzanck Smear</span>:</strong> كشط <strong>قاعدة الحويصلة (<span class="en-term">Vesicle Base Scrape</span>)</strong> بصبغة جيمسا يظهر <strong><span class="en-term">Multinucleated Giant Cells</span></strong>.
+              • <strong><span class="en-term">Varicella (الجديري)</span>:</strong> حويصلات شفافة كـ «قطرات الندى على بتلات الورد» <bdi dir="ltr" class="paren-unit">(<span class="en-term">Dewdrops on a Rose Petal</span>)</bdi> + متعدد الأشكال في نفس الرقعة <bdi dir="ltr">(&#8288;<span class="en-term">Pleomorphic Crops: Macule, Papule, Vesicle, Crust</span>&#8288;)</bdi> + توزيع جذعي مركزي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Centripetal</span>)</bdi> + <strong>يغزو فروة الرأس <bdi dir="ltr" class="paren-unit">(<span class="en-term">Scalp Involvement</span>)</bdi></strong>!<br>
+              • <strong><span class="en-term">Measles (الحصبة)</span>:</strong> بقع حمراء داكنة ملتحمة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Confluent Morbilliform</span>)</bdi> تبدأ خلف الأذن وخط الشعر وتزحف لأسفل <bdi dir="ltr" class="paren-unit">(<span class="en-term">Centrifugal</span>)</bdi> + ثلاثية <bdi dir="ltr">(&#8288;<span class="en-term">3 Cs: Cough, Coryza, Conjunctivitis + Photophobia</span>&#8288;)</bdi> + قشور نخالية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Branny Desquamation</span>)</bdi>.<br>
+              • <strong><span class="en-term">Rubella (الحصبة الألمانية)</span>:</strong> بقع وردية منفصلة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Discrete Rose-Pink</span>)</bdi> تختفي في <span class="math-pill">3 Days</span> + تضخم العقد خلف الأذن <bdi dir="ltr">(&#8288;<span class="en-term">Post-Auricular &amp; Sub-Occipital Nodes</span>&#8288;)</bdi>.<br>
+              • <strong><span class="en-term">Tzanck Smear</span>:</strong> كشط <strong>قاعدة الحويصلة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Vesicle Base Scrape</span>)</bdi></strong> بصبغة جيمسا يظهر <strong><span class="en-term">Multinucleated Giant Cells</span></strong>.
             </div>
           </div>
 
           <!-- Card 3: Dangerous Surgical, Glandular & Bacterial Mimics -->
           <div class="level1-card" style="border-top:4px solid var(--danger);">
-            <h3 style="color:var(--danger);">🚨 3. المحاكيات القاتلة (<span class="en-term">Pancreatitis, Orchitis &amp; Necrotizing Fasciitis</span>)</h3>
+            <h3 style="color:var(--danger);">🚨 3. المحاكيات القاتلة <bdi dir="ltr">(&#8288;<span class="en-term">Pancreatitis, Orchitis &amp; Necrotizing Fasciitis</span>&#8288;)</bdi></h3>
             <div class="formula-box">
-              • <strong>ألم البطن في النكاف (<span class="en-term">Lipase Over Amylase Rule</span>):</strong> الأميلاز الكلي يرتفع في 90% من مرضى النكاف من الغدة اللعابية (<span class="en-term">Salivary S-Amylase</span>)؛ لتشخيص <span class="en-term">Mumps Pancreatitis</span> اطلب حصرياً <strong><span class="en-term">Serum Lipase</span> (أو <span class="en-term">P-Isoenzyme</span>)</strong> مع استبعاد الزائدة الدودية و<span class="en-term">Oophoritis</span>!<br>
-              • <strong>التهاب الخصية النكافي (<span class="en-term">Mumps Orchitis</span>):</strong> في 30% من الذكور بعد البلوغ؛ التمدد داخل غلاف الـ <span class="en-term">Tunica Albuginea</span> الصلب يصنع <span class="en-term">Testicular Compartment Syndrome</span> وضمور الخصية والعقم! (افحص الخصية، ارفع الصفن + كمادات باردة).<br>
-              • <strong>العدوى البكتيرية الناخرة فوق الجديري:</strong> ألم مرعب يفوق شكل الطفح (<span class="en-term">Pain Out of Proportion</span>) + جلد بنفسجي/رمادي وفرقعات غازية = <strong><span class="en-term">Necrotizing Fasciitis</span> (جراحة فورية!)</strong> | انزلاق البشرة باللمس (<span class="en-term">Positive Nikolsky Sign</span>) = <strong><span class="en-term">SSSS</span></strong>.
+              • <strong>ألم البطن في النكاف <bdi dir="ltr" class="paren-unit">(<span class="en-term">Lipase Over Amylase Rule</span>)</bdi>:</strong> الأميلاز الكلي يرتفع في 90% من مرضى النكاف من الغدة اللعابية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Salivary S-Amylase</span>)</bdi>؛ لتشخيص <span class="en-term">Mumps Pancreatitis</span> اطلب حصرياً <strong><span class="en-term">Serum Lipase</span> (أو <span class="en-term">P-Isoenzyme</span>)</strong> مع استبعاد الزائدة الدودية و<span class="en-term">Oophoritis</span>!<br>
+              • <strong>التهاب الخصية النكافي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Mumps Orchitis</span>)</bdi>:</strong> في 30% من الذكور بعد البلوغ؛ التمدد داخل غلاف الـ <span class="en-term">Tunica Albuginea</span> الصلب يصنع <span class="en-term">Testicular Compartment Syndrome</span> وضمور الخصية والعقم! (افحص الخصية، ارفع الصفن + كمادات باردة).<br>
+              • <strong>العدوى البكتيرية الناخرة فوق الجديري:</strong> ألم مرعب يفوق شكل الطفح <bdi dir="ltr" class="paren-unit">(<span class="en-term">Pain Out of Proportion</span>)</bdi> + جلد بنفسجي/رمادي وفرقعات غازية = <strong><span class="en-term">Necrotizing Fasciitis</span> (جراحة فورية!)</strong> | انزلاق البشرة باللمس <bdi dir="ltr" class="paren-unit">(<span class="en-term">Positive Nikolsky Sign</span>)</bdi> = <strong><span class="en-term">SSSS</span></strong>.
             </div>
           </div>
 
           <!-- Card 4: Neuro-Radiographic Logic (CT Before LP & MRI) -->
           <div class="level1-card" style="border-top:4px solid #7c3aed;">
-            <h3 style="color:#7c3aed;">🧠 4. بوابة الأعصاب: (<span class="en-term">Brain CT Before LP</span>) ورنين الـ (<span class="en-term">Cerebellitis</span>)</h3>
+            <h3 style="color:#7c3aed;">🧠 4. بوابة الأعصاب: <bdi dir="ltr" class="paren-unit">(<span class="en-term">Brain CT Before LP</span>)</bdi> ورنين الـ <bdi dir="ltr" class="paren-unit">(<span class="en-term">Cerebellitis</span>)</bdi></h3>
             <div class="formula-box">
-              • <strong>قانون الأشعة المقطعية قبل البزل القطني (<span class="en-term">Mandatory Brain CT Prior to LP</span>):</strong> في أي طفل يعاني من تدهور وعي أو تشنجات أو علامات عصبية بؤرية، <strong>يُحظر إدخال إبرة البزل النخاعي (<span class="en-term">Lumbar Puncture</span>) قبل عمل <span class="en-term">Emergency Brain CT</span></strong> لنفي الوذمة الدماغية الضاغطة (<span class="en-term">Mass Effect / Midline Shift</span>) ومنع فتق جذع المخ القاتل (<span class="en-term">Fatal Brainstem Herniation</span>)!<br>
-              • <strong>المعيار الذهبي النسيجي والجزيئي:</strong> رنين المخ (<span class="en-term">Brain MRI T2/FLAIR &amp; DWI</span>) يكشف بؤر <span class="en-term">Encephalitis</span> أو وذمة المخيخ (<span class="en-term">Acute Varicella Cerebellitis / Ataxia</span>)، وتحليل <strong><span class="en-term">CSF Multiplex PCR</span></strong> يحسم الفيروس في الساعات الأولى (بينما الـ <span class="en-term">Serum IgM</span> قد يكون سلبياً كاذباً في أول 72 ساعة).
+              • <strong>قانون الأشعة المقطعية قبل البزل القطني <bdi dir="ltr">(&#8288;<span class="en-term">Mandatory Brain CT Prior to LP</span>&#8288;)</bdi>:</strong> في أي طفل يعاني من تدهور وعي أو تشنجات أو علامات عصبية بؤرية، <strong>يُحظر إدخال إبرة البزل النخاعي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Lumbar Puncture</span>)</bdi> قبل عمل <span class="en-term">Emergency Brain CT</span></strong> لنفي الوذمة الدماغية الضاغطة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Mass Effect / Midline Shift</span>)</bdi> ومنع فتق جذع المخ القاتل <bdi dir="ltr" class="paren-unit">(<span class="en-term">Fatal Brainstem Herniation</span>)</bdi>!<br>
+              • <strong>المعيار الذهبي النسيجي والجزيئي:</strong> رنين المخ <bdi dir="ltr" class="paren-unit">(<span class="en-term">Brain MRI T2/FLAIR &amp; DWI</span>)</bdi> يكشف بؤر <span class="en-term">Encephalitis</span> أو وذمة المخيخ <bdi dir="ltr">(&#8288;<span class="en-term">Acute Varicella Cerebellitis / Ataxia</span>&#8288;)</bdi>، وتحليل <strong><span class="en-term">CSF Multiplex PCR</span></strong> يحسم الفيروس في الساعات الأولى (بينما الـ <span class="en-term">Serum IgM</span> قد يكون سلبياً كاذباً في أول 72 ساعة).
             </div>
           </div>
 
@@ -1631,15 +1656,15 @@
           <div class="level1-card" style="border-top:4px solid var(--danger);">
             <h3 style="color:var(--danger);">☠️ 5. حوكمة (<span class="generic-pill">Acyclovir</span>) والحظر الجنائي للأسبرين والكورتيزون</h3>
             <div class="formula-box">
-              • <strong>حظر الأسبرين المطلق (<span class="en-term">Fatal Reye's Syndrome Trap</span>):</strong> إعطاء قرص أسبرين (<span class="trade-pill">Rivo / Jusprin / Aspocid</span>) لطفل مصاب بالجديري أو الإنفلونزا يضرب الميتوكوندريا ويفجر <strong>تشحماً كبدياً دقيقاً (<span class="en-term">Microvesicular Steatosis</span>) وارتفاع أمونيا الدم ووذمة دماغية مميتة!</strong><br>
-              • <strong>حظر الكورتيزون الجهاوي (<span class="trade-pill">Phenadone / Apidone / Dexaglobe</span>):</strong> يشل المناعة التائية (<span class="en-term">T-Cell Immunity</span>) ويحول الجديري الجلدي إلى <strong><span class="en-term">Fatal Disseminated Visceral Varicella</span></strong>!<br>
+              • <strong>حظر الأسبرين المطلق <bdi dir="ltr" class="paren-unit">(<span class="en-term">Fatal Reye's Syndrome Trap</span>)</bdi>:</strong> إعطاء قرص أسبرين (<span class="trade-pill">Rivo / Jusprin / Aspocid</span>) لطفل مصاب بالجديري أو الإنفلونزا يضرب الميتوكوندريا ويفجر <strong>تشحماً كبدياً دقيقاً <bdi dir="ltr" class="paren-unit">(<span class="en-term">Microvesicular Steatosis</span>)</bdi> وارتفاع أمونيا الدم ووذمة دماغية مميتة!</strong><br>
+              • <strong>حظر الكورتيزون الجهاوي (<span class="trade-pill">Phenadone / Apidone / Dexaglobe</span>):</strong> يشل المناعة التائية <bdi dir="ltr" class="paren-unit">(<span class="en-term">T-Cell Immunity</span>)</bdi> ويحول الجديري الجلدي إلى <strong><span class="en-term">Fatal Disseminated Visceral Varicella</span></strong>!<br>
               • <strong>قواعد <span class="generic-pill">Acyclovir</span> (<span class="trade-pill">Zovirax / Lovir</span>):</strong> لا يُعطى روتينياً للأصحاء &lt; 12 سنة؛ يُحتم في (عمر <strong>&gt; 12 سنة</strong>، إكزيما/مرض رئوي مزمن، أو نقص المناعة [وريدياً])، وبشرط البدء <strong>خلال أول <span class="math-pill">24 Hours</span> من ظهور الطفح</strong>!
             </div>
           </div>
 
           <!-- Card 6: Secondary Bacterial Antibiotics, VZIG & Hospital Isolation -->
           <div class="level1-card" style="border-top:4px solid var(--success);">
-            <h3 style="color:var(--success);">🛡️ 6. مضادات البكتيريا الثانوية، الـ (<span class="en-term">VZIG</span>)، وقوانين العزل</h3>
+            <h3 style="color:var(--success);">🛡️ 6. مضادات البكتيريا الثانوية، الـ <bdi dir="ltr" class="paren-unit">(<span class="en-term">VZIG</span>)</bdi>، وقوانين العزل</h3>
             <div class="formula-box">
               • <strong>علاج الـ <span class="en-term">Secondary Impetigo / Cellulitis (GAS &amp; Staph aureus)</span>:</strong><br>
               1) <span class="generic-pill">Flucloxacillin</span> (<span class="trade-pill">Flumox / Flucap</span>) <span class="math-pill">12.5–25 mg/kg/dose Q6H</span> <strong>على معدة فارغة تماماً (قبل الأكل بساعة أو بعده بساعتين!)</strong>.<br>
@@ -1665,59 +1690,59 @@
           <div class="micro-header-left">
             <input type="checkbox" class="micro-complete-cb" data-id="ms1" onchange="onCompleteChange(this, event)" />
             <span class="micro-num-badge">Micro-Section 1 • Subsection A</span>
-            <h2 class="micro-title">البنية الباثوفسيولوجية للتكاثر الفيروسي (<span class="en-term">Primary &amp; Secondary Viremia</span>)، نوافذ العدوى، وعلامات الإنذار بالترياج (<span class="en-term">Meningoencephalitis &amp; Stomatitis Dehydration</span>)</h2>
+            <h2 class="micro-title">البنية الباثوفسيولوجية للتكاثر الفيروسي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Primary &amp; Secondary Viremia</span>)</bdi>، نوافذ العدوى، وعلامات الإنذار بالترياج <bdi dir="ltr">(&#8288;<span class="en-term">Meningoencephalitis &amp; Stomatitis Dehydration</span>&#8288;)</bdi></h2>
           </div>
           <span>▼</span>
         </div>
         <div class="micro-body">
-          <h3 class="section-h3">1. التفكيك الباثوفسيولوجي للتكاثر الفيروسي عبر الأوعية (<span class="en-term">Viral Replication Kinetics &amp; Organ Tropism</span>)</h3>
+          <h3 class="section-h3">1. التفكيك الباثوفسيولوجي للتكاثر الفيروسي عبر الأوعية <bdi dir="ltr">(&#8288;<span class="en-term">Viral Replication Kinetics &amp; Organ Tropism</span>&#8288;)</bdi></h3>
           <div class="grid-2">
             <div class="info-card" style="border-top:4px solid var(--warning);">
-              <h4 style="color:var(--warning);font-weight:900;">腮 أولاً: فيروس النكاف (<span class="en-term">Mumps — Paramyxovirus Loop</span>)</h4>
+              <h4 style="color:var(--warning);font-weight:900;">腮 أولاً: فيروس النكاف <bdi dir="ltr" class="paren-unit">(<span class="en-term">Mumps — Paramyxovirus Loop</span>)</bdi></h4>
               <ul class="clinical-list" style="margin-top:0.35rem;font-size:0.89rem;">
-                <li><strong>ديناميكية القطيرات (<span class="en-term">Droplet Dynamics</span>):</strong> ينتقل عبر قطيرات الرذاذ التنفسي المباشر، ويتكاثر موضعياً في الخلايا الظهارية للجهاز التنفسي العلوي (<span class="en-term">Upper Respiratory Epithelium</span>) والعقد الليمفاوية العنقية.</li>
-                <li><strong>الموجة الوعائية والألفة الغدية والعصبية (<span class="en-term">Viremia &amp; Glandular/Neural Tropism</span>):</strong> ينطلق في الدم (<span class="en-term">Primary Viremia</span>) نحو الخلايا القنواتية للغدد اللعابية (<span class="en-term">Ductal Epithelial Cells of Parotid Glands</span>) مسبباً التهاباً لمفاوياً ووذمة ميكانيكية تفجر التهاب الغدة النكفية (<span class="en-term">Acute Parotitis</span>)، ثم ينطلق في موجة ثانية نحو البنكرياس، الخصيتين/المبيضين، وأغشية السحايا.</li>
+                <li><strong>ديناميكية القطيرات <bdi dir="ltr" class="paren-unit">(<span class="en-term">Droplet Dynamics</span>)</bdi>:</strong> ينتقل عبر قطيرات الرذاذ التنفسي المباشر، ويتكاثر موضعياً في الخلايا الظهارية للجهاز التنفسي العلوي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Upper Respiratory Epithelium</span>)</bdi> والعقد الليمفاوية العنقية.</li>
+                <li><strong>الموجة الوعائية والألفة الغدية والعصبية <bdi dir="ltr">(&#8288;<span class="en-term">Viremia &amp; Glandular/Neural Tropism</span>&#8288;)</bdi>:</strong> ينطلق في الدم <bdi dir="ltr" class="paren-unit">(<span class="en-term">Primary Viremia</span>)</bdi> نحو الخلايا القنواتية للغدد اللعابية <bdi dir="ltr">(&#8288;<span class="en-term">Ductal Epithelial Cells of Parotid Glands</span>&#8288;)</bdi> مسبباً التهاباً لمفاوياً ووذمة ميكانيكية تفجر التهاب الغدة النكفية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Acute Parotitis</span>)</bdi>، ثم ينطلق في موجة ثانية نحو البنكرياس، الخصيتين/المبيضين، وأغشية السحايا.</li>
               </ul>
             </div>
 
             <div class="info-card" style="border-top:4px solid var(--primary);">
-              <h4 style="color:var(--primary);font-weight:900;">🦠 ثانياً: فيروس الجديري المائي (<span class="en-term">Varicella-Zoster Virus — VZV Loop</span>)</h4>
+              <h4 style="color:var(--primary);font-weight:900;">🦠 ثانياً: فيروس الجديري المائي <bdi dir="ltr">(&#8288;<span class="en-term">Varicella-Zoster Virus — VZV Loop</span>&#8288;)</bdi></h4>
               <ul class="clinical-list" style="margin-top:0.35rem;font-size:0.89rem;">
-                <li><strong>الموجة الوعائية المزدوجة (<span class="en-term">Dual Viremic Waves</span>):</strong> يدخل عبر الجهاز التنفسي أو الملتحمة، وفي اليوم 4–6 يطلق (<span class="en-term">Primary Viremia</span>) نحو الكبد والطحال والجهاز الشبكي البطاني (<span class="en-term">Reticuloendothelial System</span>).</li>
-                <li><strong>الانفجار الجلدي والكمون العصبي (<span class="en-term">Secondary Viremia at Day 10–14</span>):</strong> تقذف المليارات الفيروسية في الدم نحو الخلايا الكيراتينية للبشرة (<span class="en-term">Epidermal Keratinocytes</span>) فتصنع الحويصلات المائية، ثم يتسلل الفيروس رجوعاً عبر المحاور العصبية الحسية ليختبئ كامناً مدى الحياة في العقد الجذرية الظهرية (<span class="en-term">Dorsal Root Ganglia Latency</span>).</li>
+                <li><strong>الموجة الوعائية المزدوجة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Dual Viremic Waves</span>)</bdi>:</strong> يدخل عبر الجهاز التنفسي أو الملتحمة، وفي اليوم 4–6 يطلق <bdi dir="ltr" class="paren-unit">(<span class="en-term">Primary Viremia</span>)</bdi> نحو الكبد والطحال والجهاز الشبكي البطاني <bdi dir="ltr" class="paren-unit">(<span class="en-term">Reticuloendothelial System</span>)</bdi>.</li>
+                <li><strong>الانفجار الجلدي والكمون العصبي <bdi dir="ltr">(&#8288;<span class="en-term">Secondary Viremia at Day 10–14</span>&#8288;)</bdi>:</strong> تقذف المليارات الفيروسية في الدم نحو الخلايا الكيراتينية للبشرة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Epidermal Keratinocytes</span>)</bdi> فتصنع الحويصلات المائية، ثم يتسلل الفيروس رجوعاً عبر المحاور العصبية الحسية ليختبئ كامناً مدى الحياة في العقد الجذرية الظهرية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Dorsal Root Ganglia Latency</span>)</bdi>.</li>
               </ul>
             </div>
           </div>
 
-          <h3 class="section-h3">2. نوافذ العدوى السريرية (<span class="en-term">Infectivity Windows</span>) ومصفوفة الفرز بالترياج (<span class="en-term">Triage Red Flags</span>)</h3>
+          <h3 class="section-h3">2. نوافذ العدوى السريرية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Infectivity Windows</span>)</bdi> ومصفوفة الفرز بالترياج <bdi dir="ltr" class="paren-unit">(<span class="en-term">Triage Red Flags</span>)</bdi></h3>
           <div class="table-wrap">
             <table class="clinical-table">
               <thead>
                 <tr>
                   <th>التشخيص المبدئي بالاستقبال</th>
-                  <th>نافذة العدوى السريرية (<span class="en-term">Infectivity Period</span>)</th>
-                  <th>علامات الإنذار الأحمر بالترياج (<span class="en-term">Red Flags</span>)</th>
+                  <th>نافذة العدوى السريرية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Infectivity Period</span>)</bdi></th>
+                  <th>علامات الإنذار الأحمر بالترياج <bdi dir="ltr" class="paren-unit">(<span class="en-term">Red Flags</span>)</bdi></th>
                   <th>الإجراء والقرار السريري الفوري الحاسم</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td><strong><span class="en-term">Mumps Infection</span> (النكاف الحاد)</strong></td>
-                  <td>من <strong><span class="math-pill">2 Days Before</span></strong> إلى <strong><span class="math-pill">5 Days After</span></strong> بداية تورم الغدة النكفية.</td>
-                  <td>صداع عنيف، قيء مقذوف (<span class="en-term">Projectile Vomiting</span>)، تصلب الرقبة (<span class="en-term">Nuchal Rigidity, Kernig/Brudzinski</span>)، أو ألم بطن/خصية حاد.</td>
-                  <td>حجز فوري في عزل الرقطي (<span class="en-term">Droplet Isolation</span>)؛ استبعاد <span class="en-term">Meningoencephalitis</span> و<span class="en-term">Pancreatitis</span>.</td>
+                  <td data-label="التشخيص المبدئي بالاستقبال"><strong><span class="en-term">Mumps Infection</span> (النكاف الحاد)</strong></td>
+                  <td data-label="نافذة العدوى السريرية ( Infectivity Period )">من <strong><span class="math-pill">2 Days Before</span></strong> إلى <strong><span class="math-pill">5 Days After</span></strong> بداية تورم الغدة النكفية.</td>
+                  <td data-label="علامات الإنذار الأحمر بالترياج ( Red Flags )">صداع عنيف، قيء مقذوف <bdi dir="ltr" class="paren-unit">(<span class="en-term">Projectile Vomiting</span>)</bdi>، تصلب الرقبة <bdi dir="ltr">(&#8288;<span class="en-term">Nuchal Rigidity, Kernig/Brudzinski</span>&#8288;)</bdi>، أو ألم بطن/خصية حاد.</td>
+                  <td data-label="الإجراء والقرار السريري الفوري الحاسم">حجز فوري في عزل الرقطي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Droplet Isolation</span>)</bdi>؛ استبعاد <span class="en-term">Meningoencephalitis</span> و<span class="en-term">Pancreatitis</span>.</td>
                 </tr>
                 <tr>
-                  <td><strong><span class="en-term">Varicella-Zoster</span> (الجديري المائي)</strong></td>
-                  <td>من <strong><span class="math-pill">48 Hours Before</span></strong> ظهور الطفح حتى <strong>تحول جميع البثور لقشور جافة (<span class="en-term">All Lesions Crusted</span>)</strong>.</td>
-                  <td>قرح فموية وبلعومية مانعة للشرب (<span class="en-term">Severe Ulcerative Stomatitis + CDS &ge; 5</span>)، أو ترنح مخيخي (<span class="en-term">Ataxia</span>)، أو نهجان.</td>
-                  <td>عزل هوائي ولمسي فوري (<span class="en-term">Airborne + Contact</span>)؛ تركيب كانيولا ومحاليل وريدية و<span class="generic-pill">IV Acyclovir</span> عند اللزوم.</td>
+                  <td data-label="التشخيص المبدئي بالاستقبال"><strong><span class="en-term">Varicella-Zoster</span> (الجديري المائي)</strong></td>
+                  <td data-label="نافذة العدوى السريرية ( Infectivity Period )">من <strong><span class="math-pill">48 Hours Before</span></strong> ظهور الطفح حتى <strong>تحول جميع البثور لقشور جافة <bdi dir="ltr" class="paren-unit">(<span class="en-term">All Lesions Crusted</span>)</bdi></strong>.</td>
+                  <td data-label="علامات الإنذار الأحمر بالترياج ( Red Flags )">قرح فموية وبلعومية مانعة للشرب <bdi dir="ltr">(&#8288;<span class="en-term">Severe Ulcerative Stomatitis + CDS &ge; 5</span>&#8288;)</bdi>، أو ترنح مخيخي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Ataxia</span>)</bdi>، أو نهجان.</td>
+                  <td data-label="الإجراء والقرار السريري الفوري الحاسم">عزل هوائي ولمسي فوري <bdi dir="ltr" class="paren-unit">(<span class="en-term">Airborne + Contact</span>)</bdi>؛ تركيب كانيولا ومحاليل وريدية و<span class="generic-pill">IV Acyclovir</span> عند اللزوم.</td>
                 </tr>
                 <tr>
-                  <td><strong><span class="en-term">Hemorrhagic / Petechial Rash</span> (طفح نزفي)</strong></td>
-                  <td>طارئة بكتيرية/فيروسية فورية.</td>
-                  <td>بقع نزفية أرجوانية لا تختفي بالضغط بالكأس الزجاجي (<span class="en-term">Non-Blanching Petechiae / Purpura</span>) مع حمى وهبوط ضغط.</td>
-                  <td><strong>إنذار <span class="en-term">Meningococcemia</span>!</strong> عزل فوري + سحب مزرعة دم + <span class="generic-pill">IV Ceftriaxone / Cefotaxime</span> في أول ساعة!</td>
+                  <td data-label="التشخيص المبدئي بالاستقبال"><strong><span class="en-term">Hemorrhagic / Petechial Rash</span> (طفح نزفي)</strong></td>
+                  <td data-label="نافذة العدوى السريرية ( Infectivity Period )">طارئة بكتيرية/فيروسية فورية.</td>
+                  <td data-label="علامات الإنذار الأحمر بالترياج ( Red Flags )">بقع نزفية أرجوانية لا تختفي بالضغط بالكأس الزجاجي <bdi dir="ltr">(&#8288;<span class="en-term">Non-Blanching Petechiae / Purpura</span>&#8288;)</bdi> مع حمى وهبوط ضغط.</td>
+                  <td data-label="الإجراء والقرار السريري الفوري الحاسم"><strong>إنذار <span class="en-term">Meningococcemia</span>!</strong> عزل فوري + سحب مزرعة دم + <span class="generic-pill">IV Ceftriaxone / Cefotaxime</span> في أول ساعة!</td>
                 </tr>
               </tbody>
             </table>
@@ -1733,18 +1758,18 @@
           <div class="micro-header-left">
             <input type="checkbox" class="micro-complete-cb" data-id="ms2" onchange="onCompleteChange(this, event)" />
             <span class="micro-num-badge">Micro-Section 2 • Subsection A</span>
-            <h2 class="micro-title">التطور المورفولوجي للطفح وتورم النكفية (<span class="en-term">Ear Lobe Displacement &amp; Pleomorphic Crops</span>) ورادار المحاكيات القاتلة (<span class="en-term">Pancreatitis, Appendicitis, Necrotizing Fasciitis &amp; SSSS</span>)</h2>
+            <h2 class="micro-title">التطور المورفولوجي للطفح وتورم النكفية <bdi dir="ltr">(&#8288;<span class="en-term">Ear Lobe Displacement &amp; Pleomorphic Crops</span>&#8288;)</bdi> ورادار المحاكيات القاتلة <bdi dir="ltr">(&#8288;<span class="en-term">Pancreatitis, Appendicitis, Necrotizing Fasciitis &amp; SSSS</span>&#8288;)</bdi></h2>
           </div>
           <span>▼</span>
         </div>
         <div class="micro-body">
-          <h3 class="section-h3">1. البصمة السريرية للنكاف وتعدد أشكال الجديري المائي (<span class="en-term">Morphological Evolution</span>)</h3>
+          <h3 class="section-h3">1. البصمة السريرية للنكاف وتعدد أشكال الجديري المائي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Morphological Evolution</span>)</bdi></h3>
           <ul class="clinical-list">
-            <li><strong>متلازمة النكاف (<span class="en-term">Mumps Parotitis</span>):</strong> تبدأ بألم خلف زاوية الفك يشتد بشدة عند تذوق الليمون أو المخللات (<span class="en-term">Pain on Salivary Acidic Stimulation</span>)، ثم تتورم الغدة النكفية (في 70% تصبح ثنائية الجانب خلال 24–48 ساعة) فتمحو زاوية الفك السفلي (<span class="en-term">Obliteration of Mandibular Angle</span>) <strong>وترفع شحمة الأذن للأعلى والخارج (<span class="en-term">Upward &amp; Outward Displacement of Ear Lobe</span>)</strong> مع احمرار فتحة قناة ستنسن (<span class="en-term">Wharton/Stensen's Duct Orifice Erythema</span>).</li>
-            <li><strong>التطور المتزامن للجديري المائي (<span class="en-term">Asynchronous Pleomorphic Crops</span>):</strong> تتطور الآفة بسرعة من <span class="en-term">Macule &rarr; Papule &rarr; Clear Vesicle ("Dewdrop on a Rose Petal") &rarr; Clouded Pustule &rarr; Dry Crust</span>؛ وتظهر <strong>جميع هذه الأطوار مجتمعة في نفس الرقعة التشريحية في وقت واحد (<span class="en-term">Hallmark Pleomorphism</span>)</strong> مع حكة جلدية شديدة.</li>
+            <li><strong>متلازمة النكاف <bdi dir="ltr" class="paren-unit">(<span class="en-term">Mumps Parotitis</span>)</bdi>:</strong> تبدأ بألم خلف زاوية الفك يشتد بشدة عند تذوق الليمون أو المخللات <bdi dir="ltr">(&#8288;<span class="en-term">Pain on Salivary Acidic Stimulation</span>&#8288;)</bdi>، ثم تتورم الغدة النكفية (في 70% تصبح ثنائية الجانب خلال 24–48 ساعة) فتمحو زاوية الفك السفلي <bdi dir="ltr">(&#8288;<span class="en-term">Obliteration of Mandibular Angle</span>&#8288;)</bdi> <strong>وترفع شحمة الأذن للأعلى والخارج <bdi dir="ltr">(&#8288;<span class="en-term">Upward &amp; Outward Displacement of Ear Lobe</span>&#8288;)</bdi></strong> مع احمرار فتحة قناة ستنسن <bdi dir="ltr">(&#8288;<span class="en-term">Wharton/Stensen's Duct Orifice Erythema</span>&#8288;)</bdi>.</li>
+            <li><strong>التطور المتزامن للجديري المائي <bdi dir="ltr">(&#8288;<span class="en-term">Asynchronous Pleomorphic Crops</span>&#8288;)</bdi>:</strong> تتطور الآفة بسرعة من <span class="en-term">Macule &rarr; Papule &rarr; Clear Vesicle ("Dewdrop on a Rose Petal") &rarr; Clouded Pustule &rarr; Dry Crust</span>؛ وتظهر <strong>جميع هذه الأطوار مجتمعة في نفس الرقعة التشريحية في وقت واحد <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hallmark Pleomorphism</span>)</bdi></strong> مع حكة جلدية شديدة.</li>
           </ul>
 
-          <h3 class="section-h3">2. مصفوفة المحاكيات الجراحية والبكتيرية الناخرة بالاستقبال (<span class="en-term">Dangerous Mimics Matrix</span>)</h3>
+          <h3 class="section-h3">2. مصفوفة المحاكيات الجراحية والبكتيرية الناخرة بالاستقبال <bdi dir="ltr" class="paren-unit">(<span class="en-term">Dangerous Mimics Matrix</span>)</bdi></h3>
           <div class="table-wrap">
             <table class="clinical-table">
               <thead>
@@ -1757,28 +1782,28 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong><span class="en-term">Mumps + Severe Epigastric Pain &amp; Vomiting</span></strong></td>
-                  <td>التهاب البنكرياس الحاد النكافي (<span class="en-term">Mumps-Induced Acute Pancreatitis</span>).</td>
-                  <td>ألم شرس في فم المعدة يشع للظهر + <strong>ارتفاع نوعي صاروخي في <span class="en-term">Serum Lipase (&gt; 3&times; ULN)</span></strong>.</td>
-                  <td>حجز فوري + منع الفم (<span class="en-term">Strict NPO</span>) + محاليل وريدية متوازنة وتسكين الألم.</td>
+                  <td data-label="اللوحة السريرية بالاستقبال"><strong><span class="en-term">Mumps + Severe Epigastric Pain &amp; Vomiting</span></strong></td>
+                  <td data-label="الكارثة البيولوجية المتنكرة">التهاب البنكرياس الحاد النكافي <bdi dir="ltr">(&#8288;<span class="en-term">Mumps-Induced Acute Pancreatitis</span>&#8288;)</bdi>.</td>
+                  <td data-label="العلامة التشخيصية الفارقة بجانب السرير">ألم شرس في فم المعدة يشع للظهر + <strong>ارتفاع نوعي صاروخي في <span class="en-term">Serum Lipase (&gt; 3&times; ULN)</span></strong>.</td>
+                  <td data-label="الإجراء الطبي والجراحي الإنقاذي الفوري">حجز فوري + منع الفم <bdi dir="ltr" class="paren-unit">(<span class="en-term">Strict NPO</span>)</bdi> + محاليل وريدية متوازنة وتسكين الألم.</td>
                 </tr>
                 <tr>
-                  <td><strong><span class="en-term">Mumps + Right/Lower Iliac Fossa Pain</span></strong></td>
-                  <td>التهاب الزائدة الدودية الحاد المصاحب (<span class="en-term">Acute Appendicitis</span>) أو التهاب المبيض (<span class="en-term">Oophoritis</span>).</td>
-                  <td>فحص البطن يكشف <span class="en-term">Right Iliac Guarding &amp; Rebound Tenderness</span> أو التهاب المبيض بالسونار.</td>
-                  <td>استدعاء جراح الأطفال فوراً وعمل <span class="en-term">Abdominal &amp; Pelvic Ultrasound</span>.</td>
+                  <td data-label="اللوحة السريرية بالاستقبال"><strong><span class="en-term">Mumps + Right/Lower Iliac Fossa Pain</span></strong></td>
+                  <td data-label="الكارثة البيولوجية المتنكرة">التهاب الزائدة الدودية الحاد المصاحب <bdi dir="ltr" class="paren-unit">(<span class="en-term">Acute Appendicitis</span>)</bdi> أو التهاب المبيض <bdi dir="ltr" class="paren-unit">(<span class="en-term">Oophoritis</span>)</bdi>.</td>
+                  <td data-label="العلامة التشخيصية الفارقة بجانب السرير">فحص البطن يكشف <span class="en-term">Right Iliac Guarding &amp; Rebound Tenderness</span> أو التهاب المبيض بالسونار.</td>
+                  <td data-label="الإجراء الطبي والجراحي الإنقاذي الفوري">استدعاء جراح الأطفال فوراً وعمل <span class="en-term">Abdominal &amp; Pelvic Ultrasound</span>.</td>
                 </tr>
                 <tr>
-                  <td><strong><span class="en-term">Varicella + Extreme Pain &amp; Violaceous/Dusky Patch</span></strong></td>
-                  <td>التهاب اللفافة الناخر الثانوي (<span class="en-term">Group A Strep Necrotizing Fasciitis</span>).</td>
-                  <td><strong>ألم مرعب يفوق شكل الجلد (<span class="en-term">Pain Out of Proportion</span>)</strong> + لون بنفسجي/رمادي ميت + <span class="en-term">Crepitus</span> وصدمة تسممية.</td>
-                  <td><strong>تحويل فوري لغرفة العمليات لكشط الأنسجة الميتة (<span class="en-term">Emergency Surgical Debridement</span>)</strong> + <span class="generic-pill">IV Clindamycin + Vancomycin/Penicillin</span>!</td>
+                  <td data-label="اللوحة السريرية بالاستقبال"><strong><span class="en-term">Varicella + Extreme Pain &amp; Violaceous/Dusky Patch</span></strong></td>
+                  <td data-label="الكارثة البيولوجية المتنكرة">التهاب اللفافة الناخر الثانوي <bdi dir="ltr">(&#8288;<span class="en-term">Group A Strep Necrotizing Fasciitis</span>&#8288;)</bdi>.</td>
+                  <td data-label="العلامة التشخيصية الفارقة بجانب السرير"><strong>ألم مرعب يفوق شكل الجلد <bdi dir="ltr" class="paren-unit">(<span class="en-term">Pain Out of Proportion</span>)</bdi></strong> + لون بنفسجي/رمادي ميت + <span class="en-term">Crepitus</span> وصدمة تسممية.</td>
+                  <td data-label="الإجراء الطبي والجراحي الإنقاذي الفوري"><strong>تحويل فوري لغرفة العمليات لكشط الأنسجة الميتة <bdi dir="ltr">(&#8288;<span class="en-term">Emergency Surgical Debridement</span>&#8288;)</bdi></strong> + <span class="generic-pill">IV Clindamycin + Vancomycin/Penicillin</span>!</td>
                 </tr>
                 <tr>
-                  <td><strong><span class="en-term">Varicella + Diffuse Bullae &amp; Sheet-Like Skin Sloughing</span></strong></td>
-                  <td>متلازمة الجلد المسموط العنقودية (<span class="en-term">Staphylococcal Scalded Skin Syndrome — SSSS</span>).</td>
-                  <td>سموم الـ <span class="en-term">Exfoliative Toxins A/B</span> تذيب الـ <span class="en-term">Desmoglein-1</span> ➔ <strong>إيجابية علامة نيكولسكي (<span class="en-term">Positive Nikolsky Sign</span>)</strong>.</td>
-                  <td>حجز بوحدة الحروق/الرعاية + محاليل وريدية + <span class="generic-pill">IV Flucloxacillin / Vancomycin</span>.</td>
+                  <td data-label="اللوحة السريرية بالاستقبال"><strong><span class="en-term">Varicella + Diffuse Bullae &amp; Sheet-Like Skin Sloughing</span></strong></td>
+                  <td data-label="الكارثة البيولوجية المتنكرة">متلازمة الجلد المسموط العنقودية <bdi dir="ltr">(&#8288;<span class="en-term">Staphylococcal Scalded Skin Syndrome — SSSS</span>&#8288;)</bdi>.</td>
+                  <td data-label="العلامة التشخيصية الفارقة بجانب السرير">سموم الـ <span class="en-term">Exfoliative Toxins A/B</span> تذيب الـ <span class="en-term">Desmoglein-1</span> ➔ <strong>إيجابية علامة نيكولسكي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Positive Nikolsky Sign</span>)</bdi></strong>.</td>
+                  <td data-label="الإجراء الطبي والجراحي الإنقاذي الفوري">حجز بوحدة الحروق/الرعاية + محاليل وريدية + <span class="generic-pill">IV Flucloxacillin / Vancomycin</span>.</td>
                 </tr>
               </tbody>
             </table>
@@ -1794,7 +1819,7 @@
           <div class="micro-header-left">
             <input type="checkbox" class="micro-complete-cb" data-id="ms3" onchange="onCompleteChange(this, event)" />
             <span class="micro-num-badge">Micro-Section 3 • Subsection B</span>
-            <h2 class="micro-title">رسم الخرائط الجلدية (<span class="en-term">Varicella vs Measles vs Rubella Mapping</span>)، علامة فروة الرأس، والميكانيكية الخلوية للطاخة تزانك (<span class="en-term">Tzanck Smear</span>)</h2>
+            <h2 class="micro-title">رسم الخرائط الجلدية <bdi dir="ltr">(&#8288;<span class="en-term">Varicella vs Measles vs Rubella Mapping</span>&#8288;)</bdi>، علامة فروة الرأس، والميكانيكية الخلوية للطاخة تزانك <bdi dir="ltr" class="paren-unit">(<span class="en-term">Tzanck Smear</span>)</bdi></h2>
           </div>
           <span>▼</span>
         </div>
@@ -1805,40 +1830,40 @@
               <thead>
                 <tr>
                   <th>وجه المقارنة</th>
-                  <th>الجديري المائي (<span class="en-term">Varicella / Chickenpox</span>)</th>
-                  <th>الحصبة النمطية (<span class="en-term">Measles / Rubeola</span>)</th>
-                  <th>الحصبة الألمانية (<span class="en-term">Rubella / German Measles</span>)</th>
+                  <th>الجديري المائي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Varicella / Chickenpox</span>)</bdi></th>
+                  <th>الحصبة النمطية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Measles / Rubeola</span>)</bdi></th>
+                  <th>الحصبة الألمانية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Rubella / German Measles</span>)</bdi></th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>المظهر المورفولوجي للآفة</strong></td>
-                  <td>حويصلات مائية شفافة فوق قاعدة حمراء (<span class="en-term">Dewdrops on a Rose Petal</span>) <strong>متعددة الأطوار معاً (<span class="en-term">Pleomorphic</span>)</strong>.</td>
-                  <td>طفح بقعي حطاطي أحمر داكن <strong>يلتحم معاً (<span class="en-term">Confluent Maculopapular</span>)</strong> ويترك قشوراً نخالية (<span class="en-term">Branny</span>).</td>
-                  <td>بقع وردية فاتحة صغيرة <strong>منفصلة تماماً (<span class="en-term">Discrete Rose-Pink Macules</span>)</strong> لا تلتحم.</td>
+                  <td data-label="وجه المقارنة"><strong>المظهر المورفولوجي للآفة</strong></td>
+                  <td data-label="الجديري المائي ( Varicella / Chickenpox )">حويصلات مائية شفافة فوق قاعدة حمراء <bdi dir="ltr" class="paren-unit">(<span class="en-term">Dewdrops on a Rose Petal</span>)</bdi> <strong>متعددة الأطوار معاً <bdi dir="ltr" class="paren-unit">(<span class="en-term">Pleomorphic</span>)</bdi></strong>.</td>
+                  <td data-label="الحصبة النمطية ( Measles / Rubeola )">طفح بقعي حطاطي أحمر داكن <strong>يلتحم معاً <bdi dir="ltr" class="paren-unit">(<span class="en-term">Confluent Maculopapular</span>)</bdi></strong> ويترك قشوراً نخالية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Branny</span>)</bdi>.</td>
+                  <td data-label="الحصبة الألمانية ( Rubella / German Measles )">بقع وردية فاتحة صغيرة <strong>منفصلة تماماً <bdi dir="ltr" class="paren-unit">(<span class="en-term">Discrete Rose-Pink Macules</span>)</bdi></strong> لا تلتحم.</td>
                 </tr>
                 <tr>
-                  <td><strong>التوزيع واتجاه الزحف</strong></td>
-                  <td><strong>مركزي (<span class="en-term">Centripetal</span>):</strong> يبدأ في الجذع والبطن والصدر ثم ينتشر للأطراف، <strong>ويغزو فروة الرأس (<span class="en-term">Scalp!</span>)</strong>.</td>
-                  <td><strong>طردي هبوطي (<span class="en-term">Cephalocaudal / Centrifugal</span>):</strong> يبدأ خلف الأذن وخط الشعر وينزل للجذع والأطراف خلال 3 أيام.</td>
-                  <td><strong>طفح الـ 3 أيام (<span class="en-term">3-Day Rash</span>):</strong> يبدأ بالوجه وينزل للجسم ويختفي تماماً خلال 72 ساعة.</td>
+                  <td data-label="وجه المقارنة"><strong>التوزيع واتجاه الزحف</strong></td>
+                  <td data-label="الجديري المائي ( Varicella / Chickenpox )"><strong>مركزي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Centripetal</span>)</bdi>:</strong> يبدأ في الجذع والبطن والصدر ثم ينتشر للأطراف، <strong>ويغزو فروة الرأس <bdi dir="ltr" class="paren-unit">(<span class="en-term">Scalp!</span>)</bdi></strong>.</td>
+                  <td data-label="الحصبة النمطية ( Measles / Rubeola )"><strong>طردي هبوطي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Cephalocaudal / Centrifugal</span>)</bdi>:</strong> يبدأ خلف الأذن وخط الشعر وينزل للجذع والأطراف خلال 3 أيام.</td>
+                  <td data-label="الحصبة الألمانية ( Rubella / German Measles )"><strong>طفح الـ 3 أيام <bdi dir="ltr" class="paren-unit">(<span class="en-term">3-Day Rash</span>)</bdi>:</strong> يبدأ بالوجه وينزل للجسم ويختفي تماماً خلال 72 ساعة.</td>
                 </tr>
                 <tr>
-                  <td><strong>العلامات الفموية والغدية المميزة</strong></td>
-                  <td>قرح حويصلية مؤلمة بسقف الحلق واللثة (<span class="en-term">Palatal Vesicular Enanthem</span>).</td>
-                  <td><strong>بقع كوبليك (<span class="en-term">Koplik Spots</span> — حبات ملح على خلفية حمراء قبالة الأضراس) + الثلاثية (<span class="en-term">3 Cs</span>)</strong>.</td>
-                  <td>بقع فورشهايمر (<span class="en-term">Forchheimer Spots</span>) + <strong>تضخم مؤلم للعقد خلف الأذن (<span class="en-term">Post-Auricular &amp; Sub-Occipital Nodes</span>)</strong>.</td>
+                  <td data-label="وجه المقارنة"><strong>العلامات الفموية والغدية المميزة</strong></td>
+                  <td data-label="الجديري المائي ( Varicella / Chickenpox )">قرح حويصلية مؤلمة بسقف الحلق واللثة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Palatal Vesicular Enanthem</span>)</bdi>.</td>
+                  <td data-label="الحصبة النمطية ( Measles / Rubeola )"><strong>بقع كوبليك <bdi dir="ltr">(&#8288;<span class="en-term">Koplik Spots</span> — حبات ملح على خلفية حمراء قبالة الأضراس) + الثلاثية (<span class="en-term">3 Cs</span>&#8288;)</bdi></strong>.</td>
+                  <td data-label="الحصبة الألمانية ( Rubella / German Measles )">بقع فورشهايمر <bdi dir="ltr" class="paren-unit">(<span class="en-term">Forchheimer Spots</span>)</bdi> + <strong>تضخم مؤلم للعقد خلف الأذن <bdi dir="ltr">(&#8288;<span class="en-term">Post-Auricular &amp; Sub-Occipital Nodes</span>&#8288;)</bdi></strong>.</td>
                 </tr>
               </tbody>
             </table>
           </div>
 
-          <h3 class="section-h3">2. الهندسة الخلوية للطاخة تزانك بجانب السرير (<span class="en-term">Bedside Tzanck Smear Mechanics</span>)</h3>
+          <h3 class="section-h3">2. الهندسة الخلوية للطاخة تزانك بجانب السرير <bdi dir="ltr">(&#8288;<span class="en-term">Bedside Tzanck Smear Mechanics</span>&#8288;)</bdi></h3>
           <div class="alert-box alert-warning">
-            <strong>🔬 قانون كشط القاعدة في لطاخة تزانك (<span class="en-term">The Vesicle Base-Scraping Rule</span>):</strong><br>
-            1) اختر حويصلة طازجة سليمة (<span class="en-term">Intact Fresh Vesicle</span>) وافتح سقفها برفق بسن معقم.<br>
-            2) <strong>لا تكتفِ بمسح السائل الشفاف بالقطنة!</strong> الخلايا المصابة ثقيلة وتلتصق في القاع؛ يجب <strong>كشط قاعدة الحويصلة الجلدية برفق (<span class="en-term">Scrape the Floor/Base of the Vesicle</span>)</strong> وفردها على شريحة زجاجية وصبغها بصبغة <span class="en-term">Giemsa / Wright Stain</span>.<br>
-            3) <strong>البصمة المجهرية الحاسمة:</strong> رؤية <strong>الخلايا العملاقة متعددة الأنوية (<span class="en-term">Multinucleated Giant Keratinocytes — Tzanck Cells</span>)</strong> مع أجسام الاحتواء داخل النواة (<span class="en-term">Cowdry Type A Intranuclear Inclusions</span>) تؤكد عدوى عائلة الهربس (<span class="en-term">VZV / HSV</span>) فوراً!
+            <strong>🔬 قانون كشط القاعدة في لطاخة تزانك <bdi dir="ltr">(&#8288;<span class="en-term">The Vesicle Base-Scraping Rule</span>&#8288;)</bdi>:</strong><br>
+            1) اختر حويصلة طازجة سليمة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Intact Fresh Vesicle</span>)</bdi> وافتح سقفها برفق بسن معقم.<br>
+            2) <strong>لا تكتفِ بمسح السائل الشفاف بالقطنة!</strong> الخلايا المصابة ثقيلة وتلتصق في القاع؛ يجب <strong>كشط قاعدة الحويصلة الجلدية برفق <bdi dir="ltr">(&#8288;<span class="en-term">Scrape the Floor/Base of the Vesicle</span>&#8288;)</bdi></strong> وفردها على شريحة زجاجية وصبغها بصبغة <span class="en-term">Giemsa / Wright Stain</span>.<br>
+            3) <strong>البصمة المجهرية الحاسمة:</strong> رؤية <strong>الخلايا العملاقة متعددة الأنوية <bdi dir="ltr">(&#8288;<span class="en-term">Multinucleated Giant Keratinocytes — Tzanck Cells</span>&#8288;)</bdi></strong> مع أجسام الاحتواء داخل النواة <bdi dir="ltr">(&#8288;<span class="en-term">Cowdry Type A Intranuclear Inclusions</span>&#8288;)</bdi> تؤكد عدوى عائلة الهربس <bdi dir="ltr" class="paren-unit">(<span class="en-term">VZV / HSV</span>)</bdi> فوراً!
           </div>
         </div>
       </article>
@@ -1851,22 +1876,22 @@
           <div class="micro-header-left">
             <input type="checkbox" class="micro-complete-cb" data-id="ms4" onchange="onCompleteChange(this, event)" />
             <span class="micro-num-badge">Micro-Section 4 • Subsection B</span>
-            <h2 class="micro-title">المؤشرات المعملية والشعاعية: معضلة (<span class="en-term">Salivary Amylase vs Pancreatic Lipase</span>)، خطوط (<span class="en-term">IgM / IgG / CSF PCR</span>)، وبوابة (<span class="en-term">Brain CT Before LP &amp; MRI</span>)</h2>
+            <h2 class="micro-title">المؤشرات المعملية والشعاعية: معضلة <bdi dir="ltr">(&#8288;<span class="en-term">Salivary Amylase vs Pancreatic Lipase</span>&#8288;)</bdi>، خطوط <bdi dir="ltr" class="paren-unit">(<span class="en-term">IgM / IgG / CSF PCR</span>)</bdi>، وبوابة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Brain CT Before LP &amp; MRI</span>)</bdi></h2>
           </div>
           <span>▼</span>
         </div>
         <div class="micro-body">
           <div class="grid-3">
             <div class="info-card" style="border-top:4px solid var(--warning);">
-              <h4 style="color:var(--warning);font-weight:900;">🧪 1. الليباز ضد الأميلاز (<span class="en-term">Lipase Over Amylase Rule</span>)</h4>
+              <h4 style="color:var(--warning);font-weight:900;">🧪 1. الليباز ضد الأميلاز <bdi dir="ltr" class="paren-unit">(<span class="en-term">Lipase Over Amylase Rule</span>)</bdi></h4>
               <p style="font-size:0.88rem;margin-top:0.35rem;">
-                • في 90% من مرضى النكاف، يرتفع الـ <span class="en-term">Total Serum Amylase</span> بسبب إفراز الغدة النكفية الملتهبة للنظير اللعابي (<span class="en-term">Salivary S-Isoenzyme</span>) حتى والبنكرياس سليم تماماً!<br>
+                • في 90% من مرضى النكاف، يرتفع الـ <span class="en-term">Total Serum Amylase</span> بسبب إفراز الغدة النكفية الملتهبة للنظير اللعابي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Salivary S-Isoenzyme</span>)</bdi> حتى والبنكرياس سليم تماماً!<br>
                 • لحسم تشخيص <span class="en-term">Mumps Pancreatitis</span>، اطلب حصرياً <strong><span class="en-term">Serum Lipase (&gt; 3&times; ULN)</span></strong> أو <span class="en-term">Pancreatic P-Amylase Isoenzyme</span>.
               </p>
             </div>
 
             <div class="info-card" style="border-top:4px solid var(--primary);">
-              <h4 style="color:var(--primary);font-weight:900;">🧬 2. السيرولوجي ضد الـ PCR (<span class="en-term">IgM Window vs CSF PCR</span>)</h4>
+              <h4 style="color:var(--primary);font-weight:900;">🧬 2. السيرولوجي ضد الـ PCR <bdi dir="ltr" class="paren-unit">(<span class="en-term">IgM Window vs CSF PCR</span>)</bdi></h4>
               <p style="font-size:0.88rem;margin-top:0.35rem;">
                 • يحتاج <span class="en-term">Viral-Specific IgM</span> من <strong>3 إلى 5 أيام</strong> للظهور بالدم (سحبه في أول 24–48 ساعة يعطي <span class="en-term">False Negative</span>!).<br>
                 • في الأزمات العصبية والتهاب السحايا/الدماغ، المعيار الذهبي الفوري هو <strong><span class="en-term">CSF Multiplex PCR</span></strong> لرصد <span class="en-term">VZV / Mumps Nucleic Acid</span> في الساعات الأولى.
@@ -1874,10 +1899,10 @@
             </div>
 
             <div class="info-card" style="border-top:4px solid var(--danger);">
-              <h4 style="color:var(--danger);font-weight:900;">🧠 3. الأشعة المقطعية قبل البزل والرنين (<span class="en-term">CT Before LP &amp; MRI</span>)</h4>
+              <h4 style="color:var(--danger);font-weight:900;">🧠 3. الأشعة المقطعية قبل البزل والرنين <bdi dir="ltr" class="paren-unit">(<span class="en-term">CT Before LP &amp; MRI</span>)</bdi></h4>
               <p style="font-size:0.88rem;margin-top:0.35rem;">
                 • <strong>قانون جنائي:</strong> في وجود تغير وعي أو تشنج، أجرِ <strong><span class="en-term">Emergency Brain CT</span></strong> قبل البزل القطني لنفي <span class="en-term">Midline Shift / Raised ICP</span> ومنع فتق جذع المخ!<br>
-                • <strong><span class="en-term">Brain MRI (T2/FLAIR)</span>:</strong> يكشف بؤر <span class="en-term">Encephalitis</span> أو وذمة المخيخ (<span class="en-term">Acute Varicella Cerebellitis</span>).
+                • <strong><span class="en-term">Brain MRI (T2/FLAIR)</span>:</strong> يكشف بؤر <span class="en-term">Encephalitis</span> أو وذمة المخيخ <bdi dir="ltr" class="paren-unit">(<span class="en-term">Acute Varicella Cerebellitis</span>)</bdi>.
               </p>
             </div>
           </div>
@@ -1892,13 +1917,13 @@
           <div class="micro-header-left">
             <input type="checkbox" class="micro-complete-cb" data-id="ms5" onchange="onCompleteChange(this, event)" />
             <span class="micro-num-badge">Micro-Section 5 • Subsection C</span>
-            <h2 class="micro-title">حوكمة الـ (<span class="generic-pill">Acyclovir 24h Window</span>)، أجسام (<span class="generic-pill">VZIG</span>) للحوامل وحديثي الولادة، وفضح جحيم متلازمة راي (<span class="en-term">Fatal Reye's Syndrome Aspirin Trap</span>)</h2>
+            <h2 class="micro-title">حوكمة الـ (<span class="generic-pill">Acyclovir 24h Window</span>)، أجسام (<span class="generic-pill">VZIG</span>) للحوامل وحديثي الولادة، وفضح جحيم متلازمة راي <bdi dir="ltr">(&#8288;<span class="en-term">Fatal Reye's Syndrome Aspirin Trap</span>&#8288;)</bdi></h2>
           </div>
           <span>▼</span>
         </div>
         <div class="micro-body">
           <div class="alert-box alert-danger">
-            <strong>☠️ وصمة العار الصيدلانية القاتلة في مصر (<span class="en-term">Aspirin &amp; Fatal Reye's Syndrome</span>):</strong> إعطاء قرص أسبرين (<span class="trade-pill">Rivo / Aspocid / Jusprin</span>) لطفل مصاب بالجديري المائي أو الإنفلونزا يضرب ميتوكوندريا الكبد (<span class="en-term">Mitochondrial Fatty Acid &beta;-Oxidation Shutdown</span>)، فيفجر <strong>تنكساً دهنياً كبدياً حاداً (<span class="en-term">Microvesicular Steatosis</span>) وقفزة في غاز الأمونيا بالدم (<span class="en-term">Hyperammonemia</span>) تخترق المخ وتسبب وذمة دماغية قاتلة خلال 48 ساعة!</strong>
+            <strong>☠️ وصمة العار الصيدلانية القاتلة في مصر <bdi dir="ltr">(&#8288;<span class="en-term">Aspirin &amp; Fatal Reye's Syndrome</span>&#8288;)</bdi>:</strong> إعطاء قرص أسبرين (<span class="trade-pill">Rivo / Aspocid / Jusprin</span>) لطفل مصاب بالجديري المائي أو الإنفلونزا يضرب ميتوكوندريا الكبد <bdi dir="ltr">(&#8288;<span class="en-term">Mitochondrial Fatty Acid &beta;-Oxidation Shutdown</span>&#8288;)</bdi>، فيفجر <strong>تنكساً دهنياً كبدياً حاداً <bdi dir="ltr" class="paren-unit">(<span class="en-term">Microvesicular Steatosis</span>)</bdi> وقفزة في غاز الأمونيا بالدم <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hyperammonemia</span>)</bdi> تخترق المخ وتسبب وذمة دماغية قاتلة خلال 48 ساعة!</strong>
           </div>
 
           <h3 class="section-h3">1. القوانين الحاكمة لعقار الأسيكلوفير (<span class="generic-pill">Acyclovir</span> — <span class="trade-pill">Zovirax / Lovir</span>)</h3>
@@ -1906,17 +1931,17 @@
             <li><strong>1. متى لا يُعطى روتينياً؟</strong> في الأطفال الأصحاء من عمر شهر إلى 12 سنة المصابين بنوبة جديري مائي بسيطة غير معقدة (لأن المرض محدود ذاتياً).</li>
             <li><strong>2. متى يصبح الأسيكلوفير الفموي (<span class="math-pill">20 mg/kg/dose PO QID &times; 5 days, Max 800 mg/dose</span>) إجبارياً؟</strong>
               - الأطفال والمراهقون بعمر <strong><span class="math-pill">&gt; 12 Years</span></strong> (للوقاية من <span class="en-term">Varicella Pneumonia</span>).<br>
-              - الأطفال المصابون بأمراض جلدية مزمنة (<span class="en-term">Moderate-to-Severe Atopic Eczema</span>) أو أمراض رئوية مزمنة.<br>
-              - الحالات الثانوية المخالطة داخل نفس المنزل (<span class="en-term">Secondary Household Contacts</span> — تكون أشد ضراوة لكبر الجرعة الفيروسية!).<br>
+              - الأطفال المصابون بأمراض جلدية مزمنة <bdi dir="ltr">(&#8288;<span class="en-term">Moderate-to-Severe Atopic Eczema</span>&#8288;)</bdi> أو أمراض رئوية مزمنة.<br>
+              - الحالات الثانوية المخالطة داخل نفس المنزل <bdi dir="ltr">(&#8288;<span class="en-term">Secondary Household Contacts</span> — تكون أشد ضراوة لكبر الجرعة الفيروسية!).<br>
               - <strong>شرط النافذة الزمنية الذهبية:</strong> يجب بدء الأسيكلوفير الفموي <strong>خلال أول <span class="math-pill">24 Hours</span> من ظهور الطفح</strong>!</li>
-            <li><strong>3. متى يُعطى الأسيكلوفير الوريدي (<span class="math-pill">IV Acyclovir 10–20 mg/kg/dose Q8H</span>) فوراً (حتى بعد 24 ساعة)؟</strong> في مرضى نقص المناعة والسرطان والكورتيزون المزمن، وفي التهاب الدماغ/المخيخ (<span class="en-term">VZV Encephalitis</span>)، والالتهاب الرئوي الفيروسي، وحديثي الولادة!</li>
+            <li><strong>3. متى يُعطى الأسيكلوفير الوريدي (<span class="math-pill">IV Acyclovir 10–20 mg/kg/dose Q8H</span>&#8288;)</bdi> فوراً (حتى بعد 24 ساعة)؟</strong> في مرضى نقص المناعة والسرطان والكورتيزون المزمن، وفي التهاب الدماغ/المخيخ <bdi dir="ltr" class="paren-unit">(<span class="en-term">VZV Encephalitis</span>)</bdi>، والالتهاب الرئوي الفيروسي، وحديثي الولادة!</li>
           </ul>
 
-          <h3 class="section-h3">2. التوظيف المنقذ للأجسام المضادة للجديري (<span class="en-term">Varicella-Zoster Immunoglobulin — VZIG within 96h</span>)</h3>
+          <h3 class="section-h3">2. التوظيف المنقذ للأجسام المضادة للجديري <bdi dir="ltr">(&#8288;<span class="en-term">Varicella-Zoster Immunoglobulin — VZIG within 96h</span>&#8288;)</bdi></h3>
           <div class="formula-box">
             يُحقن <span class="generic-pill">VZIG</span> عضلياً بجرعة <span class="math-pill">125 IU per 10 kg (Max 625 IU)</span> في أقرب وقت (بحد أقصى <span class="math-pill">96 Hours</span> — ويمتد حتى 10 أيام في بعض البروتوكولات الحديثة) للفئات الحرجة التالية بعد مخالطة مريض جديري:<br>
-            1) <strong>السيدة الحامل غير المحصنة (<span class="en-term">Non-Immune Pregnant Woman</span>):</strong> لمنع عبور الفيروس للمشيمة وحدوث متلازمة الجديري الخلقية (<span class="en-term">Congenital Varicella Syndrome</span>).<br>
-            2) <strong>الرضيع حديث الولادة في نافذة الخطر القاتلة (<span class="en-term">Perinatal Maternal Varicella: -5 Days to +2 Days</span>):</strong> إذا ظهر طفح الجديري على الأم في الفترة من <strong>5 أيام قبل الولادة إلى يومين بعد الولادة</strong> (حيث يولد الرضيع محملاً بالفيروس دون أن يكون جسم الأم قد لحق بتكوين وتمرير أجسام مضادة <span class="en-term">IgG</span> عبر المشيمة، فتصل نسبة الوفاة لـ 30% بدون <span class="generic-pill">VZIG</span>!).<br>
+            1) <strong>السيدة الحامل غير المحصنة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Non-Immune Pregnant Woman</span>)</bdi>:</strong> لمنع عبور الفيروس للمشيمة وحدوث متلازمة الجديري الخلقية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Congenital Varicella Syndrome</span>)</bdi>.<br>
+            2) <strong>الرضيع حديث الولادة في نافذة الخطر القاتلة <bdi dir="ltr">(&#8288;<span class="en-term">Perinatal Maternal Varicella: -5 Days to +2 Days</span>&#8288;)</bdi>:</strong> إذا ظهر طفح الجديري على الأم في الفترة من <strong>5 أيام قبل الولادة إلى يومين بعد الولادة</strong> (حيث يولد الرضيع محملاً بالفيروس دون أن يكون جسم الأم قد لحق بتكوين وتمرير أجسام مضادة <span class="en-term">IgG</span> عبر المشيمة، فتصل نسبة الوفاة لـ 30% بدون <span class="generic-pill">VZIG</span>!).<br>
             3) <strong>أطفال الأورام ونقص المناعة الشديد والمبتسرون (<span class="math-pill">&lt; 28 wks</span>).</strong>
           </div>
         </div>
@@ -1930,27 +1955,27 @@
           <div class="micro-header-left">
             <input type="checkbox" class="micro-complete-cb" data-id="ms6" onchange="onCompleteChange(this, event)" />
             <span class="micro-num-badge">Micro-Section 6 • Subsection C</span>
-            <h2 class="micro-title">مواجهة الغزو البكتيري الثانوي (<span class="en-term">Flucloxacillin Empty-Stomach Rule &amp; Cefradine</span>)، بروتوكولات العزل (<span class="en-term">Airborne N95 vs Droplet</span>)، ومتلازمة (<span class="en-term">Congenital Varicella</span>)</h2>
+            <h2 class="micro-title">مواجهة الغزو البكتيري الثانوي <bdi dir="ltr">(&#8288;<span class="en-term">Flucloxacillin Empty-Stomach Rule &amp; Cefradine</span>&#8288;)</bdi>، بروتوكولات العزل <bdi dir="ltr" class="paren-unit">(<span class="en-term">Airborne N95 vs Droplet</span>)</bdi>، ومتلازمة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Congenital Varicella</span>)</bdi></h2>
           </div>
           <span>▼</span>
         </div>
         <div class="micro-body">
           <div class="grid-2">
             <div class="info-card" style="border-right:5px solid var(--primary);">
-              <h4 style="color:var(--primary);font-weight:900;">💊 1. سحق الغزو البكتيري الثانوي (<span class="en-term">GAS &amp; Staph aureus Impetigo / Cellulitis</span>)</h4>
+              <h4 style="color:var(--primary);font-weight:900;">💊 1. سحق الغزو البكتيري الثانوي <bdi dir="ltr">(&#8288;<span class="en-term">GAS &amp; Staph aureus Impetigo / Cellulitis</span>&#8288;)</bdi></h4>
               <ul class="clinical-list" style="margin-top:0.35rem;font-size:0.88rem;">
                 <li><strong><span class="generic-pill">Flucloxacillin</span> (<span class="trade-pill">Flumox / Flucap</span>):</strong> بجرعة <span class="math-pill">12.5 – 25 mg/kg/dose PO Q6H</span>؛ <strong>قانون المعدة الفارغة:</strong> يُعطى قبل الأكل بساعة كاملة أو بعده بساعتين لأن الطعام يدمر امتصاصه بنسبة 50%!</li>
                 <li><strong><span class="generic-pill">Cefradine</span> (<span class="trade-pill">Velosef</span>) أو <span class="generic-pill">Cephalexin</span> (<span class="trade-pill">Keflex</span>):</strong> بجرعة <span class="math-pill">12.5 – 25 mg/kg/dose Q6–12H</span>.</li>
-                <li><strong>سقف البالغين الإجباري (<span class="en-term">Adult Dose Ceiling</span>):</strong> لا تتجاوز جرعة الطفل المحسوبة سقف البالغين (<span class="math-pill">Max 2000 mg/day</span>) أبداً!</li>
+                <li><strong>سقف البالغين الإجباري <bdi dir="ltr" class="paren-unit">(<span class="en-term">Adult Dose Ceiling</span>)</bdi>:</strong> لا تتجاوز جرعة الطفل المحسوبة سقف البالغين (<span class="math-pill">Max 2000 mg/day</span>) أبداً!</li>
               </ul>
             </div>
 
             <div class="info-card" style="border-right:5px solid var(--danger);">
-              <h4 style="color:var(--danger);font-weight:900;">🛡️ 2. عزل المستشفيات وحماية الحوامل (<span class="en-term">Airborne + Contact vs Droplet</span>)</h4>
+              <h4 style="color:var(--danger);font-weight:900;">🛡️ 2. عزل المستشفيات وحماية الحوامل <bdi dir="ltr" class="paren-unit">(<span class="en-term">Airborne + Contact vs Droplet</span>)</bdi></h4>
               <ul class="clinical-list" style="margin-top:0.35rem;font-size:0.88rem;">
                 <li><strong>عزل الجديري المائي والحصبة:</strong> <strong><span class="en-term">Combined Airborne + Contact Isolation</span></strong> (غرفة ضغط سلبي <span class="en-term">Negative Pressure Room</span> + ماسك <strong><span class="en-term">N95 Respirator</span></strong> + قفازات ومعطف عازل).</li>
                 <li><strong>عزل النكاف والحصبة الألمانية:</strong> <strong><span class="en-term">Droplet Isolation</span></strong> (غرفة منفردة + <span class="en-term">Standard Surgical Mask</span> في محيط مترين).</li>
-                <li><strong>متلازمة الجديري الخلقية (<span class="en-term">Congenital Varicella Syndrome &lt; 20 wks</span>):</strong> ندبات جلدية متعرجة (<span class="en-term">Cicatricial Skin Scars</span>) + ضمور الأطراف (<span class="en-term">Limb Hypoplasia</span>) + صغر الرأس واعتلال الشبكية!</li>
+                <li><strong>متلازمة الجديري الخلقية <bdi dir="ltr">(&#8288;<span class="en-term">Congenital Varicella Syndrome &lt; 20 wks</span>&#8288;)</bdi>:</strong> ندبات جلدية متعرجة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Cicatricial Skin Scars</span>)</bdi> + ضمور الأطراف <bdi dir="ltr" class="paren-unit">(<span class="en-term">Limb Hypoplasia</span>)</bdi> + صغر الرأس واعتلال الشبكية!</li>
               </ul>
             </div>
           </div>
@@ -1965,24 +1990,24 @@
           <div class="micro-header-left">
             <input type="checkbox" class="micro-complete-cb" data-id="ms7" onchange="onCompleteChange(this, event)" />
             <span class="micro-num-badge">Micro-Section 7 • Subsection D</span>
-            <h2 class="micro-title">البروتوكول الطبي الشرعي لروشتة العزل المنزلي (<span class="en-term">Defensive Charting</span>)، اصطياد التهاب الخصية (<span class="en-term">Mumps Orchitis</span>)، وحظر الكورتيزون</h2>
+            <h2 class="micro-title">البروتوكول الطبي الشرعي لروشتة العزل المنزلي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Defensive Charting</span>)</bdi>، اصطياد التهاب الخصية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Mumps Orchitis</span>)</bdi>، وحظر الكورتيزون</h2>
           </div>
           <span>▼</span>
         </div>
         <div class="micro-body">
           <div class="grid-2">
             <div class="alert-box alert-danger" style="margin:0;">
-              <strong>🍒 1. متلازمة الحيز الخصوي في النكاف (<span class="en-term">Mumps Orchitis &amp; Testicular Compartment Syndrome</span>):</strong>
+              <strong>🍒 1. متلازمة الحيز الخصوي في النكاف <bdi dir="ltr">(&#8288;<span class="en-term">Mumps Orchitis &amp; Testicular Compartment Syndrome</span>&#8288;)</bdi>:</strong>
               <p style="font-size:0.88rem;margin-top:0.35rem;">
-                • يصيب <span class="math-pill">20% – 30%</span> من الذكور المصابين بالنكاف بعد البلوغ؛ تتورم الخصية داخل غلاف الـ <strong><span class="en-term">Tunica Albuginea</span></strong> الليفي غير القابل للتمدد، فيرتفع الضغط داخل الخصية ويقطع التروية الدموية عن الأنابيب المنوية (<span class="en-term">Ischemic Necrosis of Seminiferous Tubules &rarr; Testicular Atrophy &amp; Sterility</span>).<br>
-                • <strong>الواجب القانوني والسريري:</strong> فحص كيس الصفن والخصيتين لكل ذكر بالغ/مراهق مصاب بالنكاف، وعند وجود التهاب: راحة تامة بالسرير + <strong>رفع وتعليق كيس الصفن (<span class="en-term">Scrotal Elevation/Support</span>)</strong> + كمادات باردة ومسكنات.
+                • يصيب <span class="math-pill">20% – 30%</span> من الذكور المصابين بالنكاف بعد البلوغ؛ تتورم الخصية داخل غلاف الـ <strong><span class="en-term">Tunica Albuginea</span></strong> الليفي غير القابل للتمدد، فيرتفع الضغط داخل الخصية ويقطع التروية الدموية عن الأنابيب المنوية <bdi dir="ltr">(&#8288;<span class="en-term">Ischemic Necrosis of Seminiferous Tubules &rarr; Testicular Atrophy &amp; Sterility</span>&#8288;)</bdi>.<br>
+                • <strong>الواجب القانوني والسريري:</strong> فحص كيس الصفن والخصيتين لكل ذكر بالغ/مراهق مصاب بالنكاف، وعند وجود التهاب: راحة تامة بالسرير + <strong>رفع وتعليق كيس الصفن <bdi dir="ltr" class="paren-unit">(<span class="en-term">Scrotal Elevation/Support</span>)</bdi></strong> + كمادات باردة ومسكنات.
               </p>
             </div>
 
             <div class="alert-box alert-warning" style="margin:0;">
-              <strong>🚫 2. الحظر المطلق للكورتيزون في الجديري النشط (<span class="en-term">Zero Steroid in Active Varicella Law</span>):</strong>
+              <strong>🚫 2. الحظر المطلق للكورتيزون في الجديري النشط <bdi dir="ltr">(&#8288;<span class="en-term">Zero Steroid in Active Varicella Law</span>&#8288;)</bdi>:</strong>
               <p style="font-size:0.88rem;margin-top:0.35rem;">
-                • إعطاء شراب أو حقن كورتيزون (<span class="trade-pill">Phenadone / Apidone / Dexaglobe</span>) لتهدئة حكة الجديري يشل المناعة الخلوية التائية (<span class="en-term">T-Cell Suppression</span>) ويفجر <strong>الجديري الحشوي المنتشر القاتل (<span class="en-term">Fatal Disseminated Visceral Varicella: Pneumonia, Hepatitis, Encephalitis &amp; DIC</span>)</strong>!<br>
+                • إعطاء شراب أو حقن كورتيزون (<span class="trade-pill">Phenadone / Apidone / Dexaglobe</span>) لتهدئة حكة الجديري يشل المناعة الخلوية التائية <bdi dir="ltr" class="paren-unit">(<span class="en-term">T-Cell Suppression</span>)</bdi> ويفجر <strong>الجديري الحشوي المنتشر القاتل <bdi dir="ltr">(&#8288;<span class="en-term">Fatal Disseminated Visceral Varicella: Pneumonia, Hepatitis, Encephalitis &amp; DIC</span>&#8288;)</bdi></strong>!<br>
                 • <strong>بديل الحكة الآمن:</strong> مضاد هيستامين فموي (<span class="trade-pill">Cetin / Histazin / Telfast</span>) + لوشن كالامين مبرد (<span class="trade-pill">Calamyl / Calamine Lotion</span>) + قص أظافر الطفل.
               </p>
             </div>
@@ -2027,12 +2052,12 @@
           <div>
             <span class="micro-num-badge" style="background:var(--primary);">🦠 حاسبة 1 • INFECTIVITY, ISOLATION &amp; SCHOOL RETURN</span>
             <h3 style="color:var(--primary);font-weight:900;margin:0.45rem 0;">
-              1. حاسبة نافذة العدوى، نوع عزل المستشفى (<span class="en-term">Airborne N95 vs Droplet</span>)، وإذن العودة للمدرسة
+              1. حاسبة نافذة العدوى، نوع عزل المستشفى <bdi dir="ltr" class="paren-unit">(<span class="en-term">Airborne N95 vs Droplet</span>)</bdi>، وإذن العودة للمدرسة
             </h3>
 
             <div class="grid-2" style="gap:0.65rem;margin-top:0.65rem;">
               <div>
-                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">المرض الفيروسي المشخص (<span class="en-term">Viral Disease</span>):</label>
+                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">المرض الفيروسي المشخص <bdi dir="ltr" class="paren-unit">(<span class="en-term">Viral Disease</span>)</bdi>:</label>
                 <select id="ec1-disease" class="calc-input" onchange="runExCalc1()">
                   <option value="varicella" selected>الجديري المائي (Varicella-Zoster — Chickenpox)</option>
                   <option value="mumps">النكاف الحاد (Mumps Parotitis)</option>
@@ -2041,7 +2066,7 @@
                 </select>
               </div>
               <div>
-                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">عدد الأيام منذ ظهور الطفح/التورم (<span class="en-term">Days Elapsed</span>):</label>
+                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">عدد الأيام منذ ظهور الطفح/التورم <bdi dir="ltr" class="paren-unit">(<span class="en-term">Days Elapsed</span>)</bdi>:</label>
                 <input type="number" id="ec1-days" class="calc-input" value="4" min="1" max="21" step="1" oninput="runExCalc1()" />
               </div>
               <div style="grid-column: 1 / -1;">
@@ -2068,22 +2093,22 @@
 
             <div class="grid-2" style="gap:0.65rem;margin-top:0.65rem;">
               <div>
-                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">وزن الطفل / المراهق (<span class="en-term">Weight kg</span>):</label>
+                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">وزن الطفل / المراهق <bdi dir="ltr" class="paren-unit">(<span class="en-term">Weight kg</span>)</bdi>:</label>
                 <input type="number" id="ec2-wt" class="calc-input" value="35" min="3" max="90" step="1" oninput="runExCalc2()" />
               </div>
               <div>
-                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">العمر بالسنوات (<span class="en-term">Age Years</span>):</label>
+                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">العمر بالسنوات <bdi dir="ltr" class="paren-unit">(<span class="en-term">Age Years</span>)</bdi>:</label>
                 <input type="number" id="ec2-age" class="calc-input" value="13" min="0.5" max="18" step="0.5" oninput="runExCalc2()" />
               </div>
               <div>
-                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">الوقت منذ ظهور أول حويصلة (<span class="en-term">Onset Window</span>):</label>
+                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">الوقت منذ ظهور أول حويصلة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Onset Window</span>)</bdi>:</label>
                 <select id="ec2-hours" class="calc-input" onchange="runExCalc2()">
                   <option value="within24" selected>خلال أول 24 ساعة من الطفح (&le; 24 Hours — Golden Window!)</option>
                   <option value="late">مر أكثر من 48–72 ساعة على ظهور الطفح (&gt; 48 Hours)</option>
                 </select>
               </div>
               <div>
-                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">الحالة المناعية والمرضية (<span class="en-term">Risk Category</span>):</label>
+                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">الحالة المناعية والمرضية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Risk Category</span>)</bdi>:</label>
                 <select id="ec2-risk" class="calc-input" onchange="runExCalc2()">
                   <option value="healthy">طفل سليم مناعياً بدون أمراض مزمنة</option>
                   <option value="high_oral" selected>مراهق &ge;12 سنة / إكزيما شديدة / مرض رئوي مزمن / عدوى منزلية ثانية</option>
@@ -2112,25 +2137,25 @@
 
             <div class="grid-2" style="gap:0.65rem;margin-top:0.65rem;">
               <div>
-                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">وزن الطفل (<span class="en-term">Weight kg</span>):</label>
+                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">وزن الطفل <bdi dir="ltr" class="paren-unit">(<span class="en-term">Weight kg</span>)</bdi>:</label>
                 <input type="number" id="ec3-wt" class="calc-input" value="16" min="3" max="80" step="1" oninput="runExCalc3()" />
               </div>
               <div>
-                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">المضاد الحيوي المختار (<span class="en-term">Antibiotic</span>):</label>
+                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">المضاد الحيوي المختار <bdi dir="ltr" class="paren-unit">(<span class="en-term">Antibiotic</span>)</bdi>:</label>
                 <select id="ec3-drug" class="calc-input" onchange="runExCalc3()">
                   <option value="fluclox" selected>Flucloxacillin (Flumox / Flucap 250mg/5mL — Q6H Empty Stomach!)</option>
                   <option value="cefradine">Cefradine (Velosef 250mg/5mL — Q6H or Q12H)</option>
                 </select>
               </div>
               <div>
-                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">شدة العدوى (<span class="en-term">Dose Tier</span>):</label>
+                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">شدة العدوى <bdi dir="ltr" class="paren-unit">(<span class="en-term">Dose Tier</span>)</bdi>:</label>
                 <select id="ec3-tier" class="calc-input" onchange="runExCalc3()">
                   <option value="12.5">بسيطة إلى متوسطة — Impetigo (12.5 mg/kg/dose Q6H)</option>
                   <option value="25" selected>شديدة — Cellulitis (25 mg/kg/dose Q6H — Max 2g/d)</option>
                 </select>
               </div>
               <div>
-                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">علامات الإنذار الجراحي بالجلد (<span class="en-term">Red Flags</span>):</label>
+                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">علامات الإنذار الجراحي بالجلد <bdi dir="ltr" class="paren-unit">(<span class="en-term">Red Flags</span>)</bdi>:</label>
                 <select id="ec3-red" class="calc-input" onchange="runExCalc3()">
                   <option value="none" selected>احمرار وقشور صفراء سطحية فقط (No Necrosis / Nikolsky -)</option>
                   <option value="nf">🚨 ألم مرعب يفوق شكل الطفح (Pain Out of Proportion) / لون بنفسجي / Crepitus</option>
@@ -2149,12 +2174,12 @@
           <div>
             <span class="micro-num-badge" style="background:#7c3aed;">🛡️ حاسبة 4 • VZIG POST-EXPOSURE &amp; PERINATAL SHIELD</span>
             <h3 style="color:var(--primary);font-weight:900;margin:0.45rem 0;">
-              4. حاسبة الأجسام المضادة (<span class="en-term">VZIG within 96h</span>) وحماية الحوامل وحديثي الولادة (<span class="math-pill">-5d to +2d Window</span>)
+              4. حاسبة الأجسام المضادة <bdi dir="ltr" class="paren-unit">(<span class="en-term">VZIG within 96h</span>)</bdi> وحماية الحوامل وحديثي الولادة (<span class="math-pill">-5d to +2d Window</span>)
             </h3>
 
             <div class="grid-2" style="gap:0.65rem;margin-top:0.65rem;">
               <div>
-                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">فئة المريض المخالط للجديري (<span class="en-term">Exposed Patient</span>):</label>
+                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">فئة المريض المخالط للجديري <bdi dir="ltr" class="paren-unit">(<span class="en-term">Exposed Patient</span>)</bdi>:</label>
                 <select id="ec4-group" class="calc-input" onchange="runExCalc4()">
                   <option value="neonate_crit" selected>1. مولود ظهر طفح أمه من 5 أيام قبل الولادة إلى يومين بعدها (-5d to +2d)</option>
                   <option value="pregnant">2. سيدة حامل غير محصنة (خطر Congenital Varicella Syndrome)</option>
@@ -2163,14 +2188,14 @@
                 </select>
               </div>
               <div>
-                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">الوقت منذ الاختلاط (<span class="en-term">Hours Since Exposure</span>):</label>
+                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">الوقت منذ الاختلاط <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hours Since Exposure</span>)</bdi>:</label>
                 <select id="ec4-time" class="calc-input" onchange="runExCalc4()">
                   <option value="within96" selected>خلال 96 ساعة من التعرض (&le; 96 Hours — Optimal Window)</option>
                   <option value="late">بين 4 إلى 10 أيام من التعرض</option>
                 </select>
               </div>
               <div style="grid-column: 1 / -1;">
-                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">وزن المريض لحساب جرعة الـ VZIG (<span class="en-term">125 IU per 10 kg, Max 625 IU</span>):</label>
+                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">وزن المريض لحساب جرعة الـ VZIG <bdi dir="ltr" class="paren-unit">(<span class="en-term">125 IU per 10 kg, Max 625 IU</span>)</bdi>:</label>
                 <input type="number" id="ec4-wt" class="calc-input" value="3.5" min="1.5" max="100" step="0.5" oninput="runExCalc4()" />
               </div>
             </div>
@@ -2190,20 +2215,20 @@
           <div>
             <span class="micro-num-badge" style="background:var(--danger);">🧪 حاسبة 5 • MUMPS LIPASE VS AMYLASE, ORCHITIS &amp; CT-BEFORE-LP RADAR</span>
             <h3 style="color:var(--primary);font-weight:900;margin:0.45rem 0;">
-              5. رادار مضاعفات النكاف والجديري: (<span class="en-term">Serum Lipase vs Salivary Amylase</span>)، التهاب الخصية، وبوابة (<span class="en-term">CT Before LP</span>)
+              5. رادار مضاعفات النكاف والجديري: <bdi dir="ltr">(&#8288;<span class="en-term">Serum Lipase vs Salivary Amylase</span>&#8288;)</bdi>، التهاب الخصية، وبوابة <bdi dir="ltr" class="paren-unit">(<span class="en-term">CT Before LP</span>)</bdi>
             </h3>
 
             <div class="grid-2" style="gap:0.65rem;margin-top:0.65rem;">
               <div>
-                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">الأميلاز الكلي بالدم (<span class="en-term">Total Amylase U/L</span>):</label>
+                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">الأميلاز الكلي بالدم <bdi dir="ltr" class="paren-unit">(<span class="en-term">Total Amylase U/L</span>)</bdi>:</label>
                 <input type="number" id="ec5-amy" class="calc-input" value="480" min="20" max="5000" step="10" oninput="runExCalc5()" />
               </div>
               <div>
-                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">الليباز النوعي بالدم (<span class="en-term">Serum Lipase U/L — ULN 60</span>):</label>
+                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">الليباز النوعي بالدم <bdi dir="ltr" class="paren-unit">(<span class="en-term">Serum Lipase U/L — ULN 60</span>)</bdi>:</label>
                 <input type="number" id="ec5-lip" class="calc-input" value="45" min="5" max="5000" step="5" oninput="runExCalc5()" />
               </div>
               <div>
-                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">العلامات العصبية والسحائية (<span class="en-term">CNS Status</span>):</label>
+                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">العلامات العصبية والسحائية <bdi dir="ltr" class="paren-unit">(<span class="en-term">CNS Status</span>)</bdi>:</label>
                 <select id="ec5-cns" class="calc-input" onchange="runExCalc5()">
                   <option value="normal">واعٍ تماماً (GCS 15) ورقبة مرنة (Supple Neck)</option>
                   <option value="mening" selected>صداع، قيء مقذوف، تصلب رقبة أو تدهور وعي (Meningoencephalitis!)</option>
@@ -2211,7 +2236,7 @@
                 </select>
               </div>
               <div>
-                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">فحص الخصية بالجس للمراهق/البالغ (<span class="en-term">Scrotal Exam</span>):</label>
+                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">فحص الخصية بالجس للمراهق/البالغ <bdi dir="ltr" class="paren-unit">(<span class="en-term">Scrotal Exam</span>)</bdi>:</label>
                 <select id="ec5-orch" class="calc-input" onchange="runExCalc5()">
                   <option value="normal">سليمة غير متورمة (Normal Scrotal Exam)</option>
                   <option value="orchitis" selected>تورم وألم حاد بالخصية (Acute Mumps Orchitis — Compartment Risk!)</option>
@@ -2234,14 +2259,14 @@
 
             <div class="grid-2" style="gap:0.65rem;margin-top:0.65rem;">
               <div>
-                <label style="font-size:0.78rem;font-weight:800;display:block;">التشخيص الفيروسي (<span class="en-term">Diagnosis</span>):</label>
+                <label style="font-size:0.78rem;font-weight:800;display:block;">التشخيص الفيروسي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Diagnosis</span>)</bdi>:</label>
                 <select id="ec6-dx" class="calc-input" onchange="runExCalc6()">
                   <option value="varicella" selected>الجديري المائي غير المعقد (Uncomplicated Varicella)</option>
                   <option value="mumps">النكاف الحاد غير المعقد (Uncomplicated Mumps Parotitis)</option>
                 </select>
               </div>
               <div>
-                <label style="font-size:0.78rem;font-weight:800;display:block;">وزن الطفل بالميزان (<span class="en-term">Scale Weight kg</span>):</label>
+                <label style="font-size:0.78rem;font-weight:800;display:block;">وزن الطفل بالميزان <bdi dir="ltr" class="paren-unit">(<span class="en-term">Scale Weight kg</span>)</bdi>:</label>
                 <input type="number" id="ec6-wt" class="calc-input" value="14.0" min="3" max="70" step="0.5" oninput="runExCalc6()" />
               </div>
             </div>
@@ -2262,10 +2287,10 @@
           <div>
             <span class="micro-num-badge">🔬 HIGH-CONTRAST EXANTHEM, TZANCK SMEAR &amp; VIROLOGY ZOOM ATLAS</span>
             <h2 style="display:inline-block;font-size:1.18rem;font-weight:900;color:var(--primary);margin-right:0.5rem;">
-              أطلس الحميات والطفح الفيروسي التفاعلي فائق الوضوح: خريطة (<span class="en-term">Varicella vs Measles vs Rubella</span>)، لطاخة (<span class="en-term">Tzanck Smear &amp; Necrotizing Mimics</span>)، متلازمة (<span class="en-term">Reye's Syndrome</span>)، ومضاعفات النكاف
+              أطلس الحميات والطفح الفيروسي التفاعلي فائق الوضوح: خريطة <bdi dir="ltr">(&#8288;<span class="en-term">Varicella vs Measles vs Rubella</span>&#8288;)</bdi>، لطاخة <bdi dir="ltr">(&#8288;<span class="en-term">Tzanck Smear &amp; Necrotizing Mimics</span>&#8288;)</bdi>، متلازمة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Reye's Syndrome</span>)</bdi>، ومضاعفات النكاف
             </h2>
             <p style="font-size:0.88rem;color:var(--text-muted);margin-top:0.2rem;">
-              اضغط على أزرار المناطق بالأسفل لعمل <strong>زووم فوري ومباشر (<span class="en-term">Instant Region Zoom</span>)</strong>، أو استخدم <strong>عجلة الماوس (<span class="en-term">Scroll Wheel</span>) للتكبير والتصغير مع السحب (<span class="en-term">Drag to Pan</span>)</strong>.
+              اضغط على أزرار المناطق بالأسفل لعمل <strong>زووم فوري ومباشر <bdi dir="ltr" class="paren-unit">(<span class="en-term">Instant Region Zoom</span>)</bdi></strong>، أو استخدم <strong>عجلة الماوس <bdi dir="ltr" class="paren-unit">(<span class="en-term">Scroll Wheel</span>)</bdi> للتكبير والتصغير مع السحب <bdi dir="ltr" class="paren-unit">(<span class="en-term">Drag to Pan</span>)</bdi></strong>.
             </p>
           </div>
           <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
@@ -2499,7 +2524,7 @@
           <div>
             <span class="micro-num-badge" style="background:var(--primary);">🧭 STEPWISE CLINICAL TREATMENT ALGORITHMS (100% PURE ENGLISH)</span>
             <h2 style="display:inline-block;font-size:1.15rem;font-weight:900;color:var(--primary);margin-right:0.5rem;">
-              خوارزميات التدخل الإكلينيكي المتدرج (<span class="en-term">Keep / Add-On / Switch / Stop</span>) — الجديري المائي، النكاف ومضاعفاته، وبروتوكول الـ VZIG والعزل
+              خوارزميات التدخل الإكلينيكي المتدرج <bdi dir="ltr" class="paren-unit">(<span class="en-term">Keep / Add-On / Switch / Stop</span>)</bdi> — الجديري المائي، النكاف ومضاعفاته، وبروتوكول الـ VZIG والعزل
             </h2>
           </div>
           <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
@@ -2616,7 +2641,7 @@
             </div>
             <div class="step-status-banner">
               <strong>🧭 Action Plan:</strong><br>
-              • <strong>If Mumps Pancreatitis (Confirmed by Serum Lipase &gt; 3&times; ULN):</strong> <span class="act-stop">STOP</span> oral feeding (<span class="en-term">NPO</span>) during severe vomiting + <span class="act-addon">ADD-ON</span> aggressive IV isotonic crystalloid resuscitation (<span class="generic-pill">Ringer's Lactate</span>) + IV antiemetics (<span class="brand-crown">👑 Zofran / Danset</span>) + IV analgesia.<br>
+              • <strong>If Mumps Pancreatitis (Confirmed by Serum Lipase &gt; 3&times; ULN):</strong> <span class="act-stop">STOP</span> oral feeding <bdi dir="ltr" class="paren-unit">(<span class="en-term">NPO</span>)</bdi> during severe vomiting + <span class="act-addon">ADD-ON</span> aggressive IV isotonic crystalloid resuscitation (<span class="generic-pill">Ringer's Lactate</span>) + IV antiemetics (<span class="brand-crown">👑 Zofran / Danset</span>) + IV analgesia.<br>
               • <strong>If Mumps Meningoencephalitis (Nuchal Rigidity, Projectile Vomiting, Altered Sensorium):</strong> Perform <strong>Emergency Brain CT FIRST</strong> to exclude midline shift/raised ICP, then perform Lumbar Puncture for <strong>CSF Multiplex PCR</strong> and admit to neuro-isolation.
             </div>
           </div>
@@ -2733,62 +2758,62 @@
 
       <div class="grid-2">
         <div class="info-card" style="border-right:5px solid var(--danger);">
-          <h4 style="color:var(--danger);font-weight:900;">1. فخ «نصف قرص ريفو» ومتلازمة راي القاتلة (<span class="en-term">Fatal Reye's Syndrome Aspirin Trap</span>)</h4>
+          <h4 style="color:var(--danger);font-weight:900;">1. فخ «نصف قرص ريفو» ومتلازمة راي القاتلة <bdi dir="ltr">(&#8288;<span class="en-term">Fatal Reye's Syndrome Aspirin Trap</span>&#8288;)</bdi></h4>
           <p>إعطاء الأسبرين (<span class="trade-pill">Rivo / Aspocid</span>) لطفل مصاب بالجديري المائي أو الإنفلونزا يضرب ميتوكوندريا الكبد ويفجر <span class="en-term">Microvesicular Hepatic Steatosis &amp; Hyperammonemic Encephalopathy</span> ليموت الطفل بغيبوبة وذمة مخية خلال 48 ساعة! وثّق حظر الأسبرين بالخط العريض في كل روشتة حميات.</p>
         </div>
 
         <div class="info-card" style="border-right:5px solid var(--danger);">
-          <h4 style="color:var(--danger);font-weight:900;">2. فخ شراب <span class="trade-pill">Phenadone / Apidone</span> لتهدئة حكة الجديري (<span class="en-term">Disseminated Varicella Trap</span>)</h4>
-          <p>وصف الكورتيزون الجهاوي لتهدئة حكة الجديري يشل المناعة التائية (<span class="en-term">T-Cell Immunity</span>) ويحول الطفح الجلدي البسيط إلى <strong><span class="en-term">Fatal Disseminated Visceral Varicella</span></strong> يلتهم الرئة والكبد والمخ! عالج الحكة بمضادات الهيستامين (<span class="trade-pill">Cetin / Fenistil</span>) ولوشن الكلاميل فقط.</p>
+          <h4 style="color:var(--danger);font-weight:900;">2. فخ شراب <span class="trade-pill">Phenadone / Apidone</span> لتهدئة حكة الجديري <bdi dir="ltr" class="paren-unit">(<span class="en-term">Disseminated Varicella Trap</span>)</bdi></h4>
+          <p>وصف الكورتيزون الجهاوي لتهدئة حكة الجديري يشل المناعة التائية <bdi dir="ltr" class="paren-unit">(<span class="en-term">T-Cell Immunity</span>)</bdi> ويحول الطفح الجلدي البسيط إلى <strong><span class="en-term">Fatal Disseminated Visceral Varicella</span></strong> يلتهم الرئة والكبد والمخ! عالج الحكة بمضادات الهيستامين (<span class="trade-pill">Cetin / Fenistil</span>) ولوشن الكلاميل فقط.</p>
         </div>
 
         <div class="info-card" style="border-right:5px solid var(--danger);">
-          <h4 style="color:var(--danger);font-weight:900;">3. فخ تفويت التهاب اللفافة الناخر فوق الجديري (<span class="en-term">Necrotizing Fasciitis "Pain Out of Proportion" Trap</span>)</h4>
-          <p>بقعة متورمة فوق طفح الجديري يصرخ منها الطفل بألم هستيري يفوق مظهرها (<span class="en-term">Pain Out of Proportion</span>) مع لون بنفسجي/رمادي؛ هذه ليست «حكة» بل بكتيريا <span class="en-term">Group A Strep</span> تأكل اللفافة والعضلات! (تجنب الـ <span class="trade-pill">Brufen</span> في الجديري وحوّل فوراً لغرفة العمليات لكشط الأنسجة الميتة).</p>
+          <h4 style="color:var(--danger);font-weight:900;">3. فخ تفويت التهاب اللفافة الناخر فوق الجديري <bdi dir="ltr">(&#8288;<span class="en-term">Necrotizing Fasciitis "Pain Out of Proportion" Trap</span>&#8288;)</bdi></h4>
+          <p>بقعة متورمة فوق طفح الجديري يصرخ منها الطفل بألم هستيري يفوق مظهرها <bdi dir="ltr" class="paren-unit">(<span class="en-term">Pain Out of Proportion</span>)</bdi> مع لون بنفسجي/رمادي؛ هذه ليست «حكة» بل بكتيريا <span class="en-term">Group A Strep</span> تأكل اللفافة والعضلات! (تجنب الـ <span class="trade-pill">Brufen</span> في الجديري وحوّل فوراً لغرفة العمليات لكشط الأنسجة الميتة).</p>
         </div>
 
         <div class="info-card" style="border-right:5px solid var(--warning);">
-          <h4 style="color:var(--warning);font-weight:900;">4. فخ الأميلاز اللعابي الكاذب في النكاف (<span class="en-term">The Lipase Over Amylase Rule</span>)</h4>
-          <p>يرتفع الـ <span class="en-term">Total Serum Amylase</span> في 90% من مرضى النكاف من الغدة النكفية اللعابية (<span class="en-term">S-Isoenzyme</span>)؛ لا تشخص التهاب بنكرياس بالأميلاز وحده، بل اطلب حصرياً <strong><span class="en-term">Serum Lipase (&gt; 3&times; ULN)</span></strong> النوعي للبنكرياس مع استبعاد الزائدة الدودية و<span class="en-term">Oophoritis</span>.</p>
+          <h4 style="color:var(--warning);font-weight:900;">4. فخ الأميلاز اللعابي الكاذب في النكاف <bdi dir="ltr" class="paren-unit">(<span class="en-term">The Lipase Over Amylase Rule</span>)</bdi></h4>
+          <p>يرتفع الـ <span class="en-term">Total Serum Amylase</span> في 90% من مرضى النكاف من الغدة النكفية اللعابية <bdi dir="ltr" class="paren-unit">(<span class="en-term">S-Isoenzyme</span>)</bdi>؛ لا تشخص التهاب بنكرياس بالأميلاز وحده، بل اطلب حصرياً <strong><span class="en-term">Serum Lipase (&gt; 3&times; ULN)</span></strong> النوعي للبنكرياس مع استبعاد الزائدة الدودية و<span class="en-term">Oophoritis</span>.</p>
         </div>
 
         <div class="info-card" style="border-right:5px solid var(--danger);">
-          <h4 style="color:var(--danger);font-weight:900;">5. فخ البزل النخاعي الفوري قبل الأشعة المقطعية (<span class="en-term">Blind LP Brain Herniation Trap</span>)</h4>
-          <p>إدخال إبرة البزل القطني (<span class="en-term">Lumbar Puncture</span>) لطفل مصاب بتدهور وعي أو تشنج دون عمل <strong><span class="en-term">Emergency Brain CT</span></strong> أولاً لنفي ارتفاع ضغط الجمجمة (<span class="en-term">Midline Shift / Mass Effect</span>) يسبب فتق جذع المخ الفوري والوفاة على سرير الفحص!</p>
+          <h4 style="color:var(--danger);font-weight:900;">5. فخ البزل النخاعي الفوري قبل الأشعة المقطعية <bdi dir="ltr">(&#8288;<span class="en-term">Blind LP Brain Herniation Trap</span>&#8288;)</bdi></h4>
+          <p>إدخال إبرة البزل القطني <bdi dir="ltr" class="paren-unit">(<span class="en-term">Lumbar Puncture</span>)</bdi> لطفل مصاب بتدهور وعي أو تشنج دون عمل <strong><span class="en-term">Emergency Brain CT</span></strong> أولاً لنفي ارتفاع ضغط الجمجمة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Midline Shift / Mass Effect</span>)</bdi> يسبب فتق جذع المخ الفوري والوفاة على سرير الفحص!</p>
         </div>
 
         <div class="info-card" style="border-right:5px solid var(--danger);">
-          <h4 style="color:var(--danger);font-weight:900;">6. فخ الخجل من فحص الخصية في النكاف والعقم الدائم (<span class="en-term">Mumps Orchitis Sterility Trap</span>)</h4>
+          <h4 style="color:var(--danger);font-weight:900;">6. فخ الخجل من فحص الخصية في النكاف والعقم الدائم <bdi dir="ltr" class="paren-unit">(<span class="en-term">Mumps Orchitis Sterility Trap</span>)</bdi></h4>
           <p>صرف مراهق أو شاب مصاب بالنكاف دون فحص كيس الصفن يفوّت <span class="en-term">Mumps Orchitis</span>؛ التورم داخل الـ <span class="en-term">Tunica Albuginea</span> الصلب يصنع <span class="en-term">Testicular Compartment Syndrome</span> ويميت الأنابيب المنوية بالإسكيميا! افحص الخصية وألزم برفع الصفن والكمادات الباردة.</p>
         </div>
 
         <div class="info-card" style="border-right:5px solid var(--warning);">
-          <h4 style="color:var(--warning);font-weight:900;">7. فخ كتابة شهادة العودة للمدرسة قبل تقشر آخر حويصلة (<span class="en-term">First Dry Crust School Law</span>)</h4>
-          <p>طالما توجد حويصلة مائية واحدة رطبة في جسد طفل الجديري، فهو معدي بنسبة 90%! لا يُسمح بإنهاء العزل أو كتابة شهادة المدرسة إلا بعد تحول <strong>جميع الآفات بنسبة 100% إلى قشور جافة صلبة (<span class="en-term">All Lesions Crusted</span>)</strong>.</p>
+          <h4 style="color:var(--warning);font-weight:900;">7. فخ كتابة شهادة العودة للمدرسة قبل تقشر آخر حويصلة <bdi dir="ltr" class="paren-unit">(<span class="en-term">First Dry Crust School Law</span>)</bdi></h4>
+          <p>طالما توجد حويصلة مائية واحدة رطبة في جسد طفل الجديري، فهو معدي بنسبة 90%! لا يُسمح بإنهاء العزل أو كتابة شهادة المدرسة إلا بعد تحول <strong>جميع الآفات بنسبة 100% إلى قشور جافة صلبة <bdi dir="ltr" class="paren-unit">(<span class="en-term">All Lesions Crusted</span>)</bdi></strong>.</p>
         </div>
 
         <div class="info-card" style="border-right:5px solid var(--primary);">
-          <h4 style="color:var(--primary);font-weight:900;">8. قانون فحص فروة الرأس لتأكيد الجديري المائي (<span class="en-term">The Scalp Involvement Holy Grail</span>)</h4>
-          <p>خلل أصابعك في شعر رأس الطفل دائماً؛ فيروس الجديري المائي يصنع حويصلات مميزة داخل فروة الرأس (<span class="en-term">Scalp Vesicles</span>) بينما لا يفعل ذلك طفح الحصبة الألمانية أو الحساسية الحشرية.</p>
+          <h4 style="color:var(--primary);font-weight:900;">8. قانون فحص فروة الرأس لتأكيد الجديري المائي <bdi dir="ltr">(&#8288;<span class="en-term">The Scalp Involvement Holy Grail</span>&#8288;)</bdi></h4>
+          <p>خلل أصابعك في شعر رأس الطفل دائماً؛ فيروس الجديري المائي يصنع حويصلات مميزة داخل فروة الرأس <bdi dir="ltr" class="paren-unit">(<span class="en-term">Scalp Vesicles</span>)</bdi> بينما لا يفعل ذلك طفح الحصبة الألمانية أو الحساسية الحشرية.</p>
         </div>
 
         <div class="info-card" style="border-right:5px solid var(--warning);">
-          <h4 style="color:var(--warning);font-weight:900;">9. فخ مسح السائل فقط في لطاخة تزانك (<span class="en-term">Tzanck Base-Scraping Law</span>)</h4>
-          <p>السائل الشفاف للحويصلة لا يحتوي على الخلايا العملاقة؛ لصيد الـ <span class="en-term">Multinucleated Giant Cells</span> تحت المجهر، يجب كشط <strong>قاعدة الحويصلة الجلدية (<span class="en-term">Scrape the Vesicle Base</span>)</strong> برفق وفردها على الشريحة.</p>
+          <h4 style="color:var(--warning);font-weight:900;">9. فخ مسح السائل فقط في لطاخة تزانك <bdi dir="ltr" class="paren-unit">(<span class="en-term">Tzanck Base-Scraping Law</span>)</bdi></h4>
+          <p>السائل الشفاف للحويصلة لا يحتوي على الخلايا العملاقة؛ لصيد الـ <span class="en-term">Multinucleated Giant Cells</span> تحت المجهر، يجب كشط <strong>قاعدة الحويصلة الجلدية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Scrape the Vesicle Base</span>)</bdi></strong> برفق وفردها على الشريحة.</p>
         </div>
 
         <div class="info-card" style="border-right:5px solid var(--danger);">
-          <h4 style="color:var(--danger);font-weight:900;">10. فخ ترك طفل الجديري في صالة الانتظار بجانب الحوامل (<span class="en-term">Congenital Varicella Syndrome Trap</span>)</h4>
-          <p>الجديري المائي ينتقل بالهواء (<span class="en-term">Airborne</span>)؛ جلوس الطفل في الاستقبال العام ينقل الفيروس للحامل غير المحصنة ويدمر جنينها بـ <span class="en-term">Limb Hypoplasia &amp; Cicatricial Scars</span>! اعزل الطفل فوراً وأعطِ الحامل المخالطة <span class="generic-pill">VZIG</span> خلال 96 ساعة.</p>
+          <h4 style="color:var(--danger);font-weight:900;">10. فخ ترك طفل الجديري في صالة الانتظار بجانب الحوامل <bdi dir="ltr">(&#8288;<span class="en-term">Congenital Varicella Syndrome Trap</span>&#8288;)</bdi></h4>
+          <p>الجديري المائي ينتقل بالهواء <bdi dir="ltr" class="paren-unit">(<span class="en-term">Airborne</span>)</bdi>؛ جلوس الطفل في الاستقبال العام ينقل الفيروس للحامل غير المحصنة ويدمر جنينها بـ <span class="en-term">Limb Hypoplasia &amp; Cicatricial Scars</span>! اعزل الطفل فوراً وأعطِ الحامل المخالطة <span class="generic-pill">VZIG</span> خلال 96 ساعة.</p>
         </div>
 
         <div class="info-card" style="border-right:5px solid var(--success);">
-          <h4 style="color:var(--success);font-weight:900;">11. قانون المعدة الفارغة لشراب الفلوموكس (<span class="en-term">Empty-Stomach Flucloxacillin Contract</span>)</h4>
+          <h4 style="color:var(--success);font-weight:900;">11. قانون المعدة الفارغة لشراب الفلوموكس <bdi dir="ltr">(&#8288;<span class="en-term">Empty-Stomach Flucloxacillin Contract</span>&#8288;)</bdi></h4>
           <p>الطعام يقلل امتصاص <span class="generic-pill">Flucloxacillin</span> بنسبة 50%؛ ألزم الأم بإعطائه بالسرنجة كل 6 ساعات <strong>قبل الأكل بساعة كاملة أو بعده بساعتين</strong> لسحق الـ <span class="en-term">Staph &amp; Strep</span>.</p>
         </div>
 
         <div class="info-card" style="border-right:5px solid var(--primary);">
-          <h4 style="color:var(--primary);font-weight:900;">12. قانون نافذة الـ 24 ساعة للأسيكلوفير الفموي (<span class="en-term">The 24-Hour Acyclovir Trigger</span>)</h4>
+          <h4 style="color:var(--primary);font-weight:900;">12. قانون نافذة الـ 24 ساعة للأسيكلوفير الفموي <bdi dir="ltr" class="paren-unit">(<span class="en-term">The 24-Hour Acyclovir Trigger</span>)</bdi></h4>
           <p>الأسيكلوفير الفموي في المراهقين (&gt;12 سنة) يحقق فائدته القصوى إذا بدأ <strong>خلال أول 24 ساعة من ظهور الطفح</strong>؛ بعد 72 ساعة في المريض السليم مناعياً يكون التكاثر الجلدي قد اكتمل.</p>
         </div>
       </div>
@@ -2823,46 +2848,46 @@
          ===================================================================== -->
     <section id="tab-7" class="tab-panel">
       <div class="info-card" style="margin-bottom:1.1rem;">
-        <h2 style="color:var(--primary);font-weight:900;margin-bottom:0.65rem;">⚡ 1. جدول المراجعة السريعة الشامل: المقارنة الرباعية لأمراض الطفح والغدد الفيروسية للأطفال (<span class="en-term">Varicella vs Measles vs Rubella vs Mumps</span>)</h2>
+        <h2 style="color:var(--primary);font-weight:900;margin-bottom:0.65rem;">⚡ 1. جدول المراجعة السريعة الشامل: المقارنة الرباعية لأمراض الطفح والغدد الفيروسية للأطفال <bdi dir="ltr">(&#8288;<span class="en-term">Varicella vs Measles vs Rubella vs Mumps</span>&#8288;)</bdi></h2>
         <div class="table-wrap">
           <table class="clinical-table">
             <thead>
               <tr>
                 <th>وجه المقارنة</th>
-                <th>الجديري المائي (<span class="en-term">Varicella — VZV</span>)</th>
-                <th>الحصبة (<span class="en-term">Measles — Rubeola</span>)</th>
-                <th>الحصبة الألمانية (<span class="en-term">Rubella</span>)</th>
-                <th>النكاف (<span class="en-term">Mumps</span>)</th>
+                <th>الجديري المائي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Varicella — VZV</span>)</bdi></th>
+                <th>الحصبة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Measles — Rubeola</span>)</bdi></th>
+                <th>الحصبة الألمانية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Rubella</span>)</bdi></th>
+                <th>النكاف <bdi dir="ltr" class="paren-unit">(<span class="en-term">Mumps</span>)</bdi></th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>فترة الحضانة ونافذة العدوى</strong></td>
-                <td>حضانة <span class="math-pill">10–21d</span> | معدي من <span class="math-pill">-48h</span> حتى <strong>تقشر جميع البثور 100%</strong></td>
-                <td>حضانة <span class="math-pill">8–12d</span> | معدي من <span class="math-pill">-4d</span> إلى <span class="math-pill">+4d</span> من الطفح</td>
-                <td>حضانة <span class="math-pill">14–21d</span> | معدي من <span class="math-pill">-7d</span> إلى <span class="math-pill">+7d</span> من الطفح</td>
-                <td>حضانة <span class="math-pill">16–18d</span> | معدي من <span class="math-pill">-2d</span> إلى <span class="math-pill">+5d</span> من تورم النكفية</td>
+                <td data-label="وجه المقارنة"><strong>فترة الحضانة ونافذة العدوى</strong></td>
+                <td data-label="الجديري المائي ( Varicella — VZV )">حضانة <span class="math-pill">10–21d</span> | معدي من <span class="math-pill">-48h</span> حتى <strong>تقشر جميع البثور 100%</strong></td>
+                <td data-label="الحصبة ( Measles — Rubeola )">حضانة <span class="math-pill">8–12d</span> | معدي من <span class="math-pill">-4d</span> إلى <span class="math-pill">+4d</span> من الطفح</td>
+                <td data-label="الحصبة الألمانية ( Rubella )">حضانة <span class="math-pill">14–21d</span> | معدي من <span class="math-pill">-7d</span> إلى <span class="math-pill">+7d</span> من الطفح</td>
+                <td data-label="النكاف ( Mumps )">حضانة <span class="math-pill">16–18d</span> | معدي من <span class="math-pill">-2d</span> إلى <span class="math-pill">+5d</span> من تورم النكفية</td>
               </tr>
               <tr>
-                <td><strong>نوع العزل في المستشفى</strong></td>
-                <td><strong><span class="en-term">Airborne (N95 + Neg Pressure) + Contact</span></strong></td>
-                <td><strong><span class="en-term">Airborne Isolation (N95)</span></strong></td>
-                <td><span class="en-term">Droplet Isolation (Surgical Mask)</span></td>
-                <td><span class="en-term">Droplet Isolation (Surgical Mask)</span></td>
+                <td data-label="وجه المقارنة"><strong>نوع العزل في المستشفى</strong></td>
+                <td data-label="الجديري المائي ( Varicella — VZV )"><strong><span class="en-term">Airborne (N95 + Neg Pressure) + Contact</span></strong></td>
+                <td data-label="الحصبة ( Measles — Rubeola )"><strong><span class="en-term">Airborne Isolation (N95)</span></strong></td>
+                <td data-label="الحصبة الألمانية ( Rubella )"><span class="en-term">Droplet Isolation (Surgical Mask)</span></td>
+                <td data-label="النكاف ( Mumps )"><span class="en-term">Droplet Isolation (Surgical Mask)</span></td>
               </tr>
               <tr>
-                <td><strong>العلامة السريرية الدامغة</strong></td>
-                <td>حويصلات <span class="en-term">Dewdrops</span> متعددة الأطوار بالجذع وفروة الرأس</td>
-                <td>بقع <span class="en-term">Koplik</span> + الثلاثية (<span class="en-term">3 Cs</span>) + طفح ملتحم يبدأ خلف الأذن</td>
-                <td>طفح وردي منفصل يختفي في 3 أيام + عقد خلف الأذن</td>
-                <td>تورم النكفية يرفع شحمة الأذن للأعلى والخارج + ألم مع الليمون</td>
+                <td data-label="وجه المقارنة"><strong>العلامة السريرية الدامغة</strong></td>
+                <td data-label="الجديري المائي ( Varicella — VZV )">حويصلات <span class="en-term">Dewdrops</span> متعددة الأطوار بالجذع وفروة الرأس</td>
+                <td data-label="الحصبة ( Measles — Rubeola )">بقع <span class="en-term">Koplik</span> + الثلاثية <bdi dir="ltr" class="paren-unit">(<span class="en-term">3 Cs</span>)</bdi> + طفح ملتحم يبدأ خلف الأذن</td>
+                <td data-label="الحصبة الألمانية ( Rubella )">طفح وردي منفصل يختفي في 3 أيام + عقد خلف الأذن</td>
+                <td data-label="النكاف ( Mumps )">تورم النكفية يرفع شحمة الأذن للأعلى والخارج + ألم مع الليمون</td>
               </tr>
               <tr>
-                <td><strong>أخطر المضاعفات والمحظورات</strong></td>
-                <td><span class="en-term">Cerebellitis, Necrotizing Fasciitis</span>، وحظر الأسبرين (<span class="en-term">Reye's</span>) والكورتيزون</td>
-                <td><span class="en-term">Pneumonia, Otitis, Encephalitis, SSPE</span> (يُعطى فيتامين A)</td>
-                <td>تشوهات الجنين (<span class="en-term">Congenital Rubella Triad: Cataract, PDA, Deafness</span>)</td>
-                <td><span class="en-term">Meningoencephalitis, Orchitis (Sterility), Pancreatitis (Lipase!)</span></td>
+                <td data-label="وجه المقارنة"><strong>أخطر المضاعفات والمحظورات</strong></td>
+                <td data-label="الجديري المائي ( Varicella — VZV )"><span class="en-term">Cerebellitis, Necrotizing Fasciitis</span>، وحظر الأسبرين <bdi dir="ltr" class="paren-unit">(<span class="en-term">Reye's</span>)</bdi> والكورتيزون</td>
+                <td data-label="الحصبة ( Measles — Rubeola )"><span class="en-term">Pneumonia, Otitis, Encephalitis, SSPE</span> (يُعطى فيتامين A)</td>
+                <td data-label="الحصبة الألمانية ( Rubella )">تشوهات الجنين <bdi dir="ltr">(&#8288;<span class="en-term">Congenital Rubella Triad: Cataract, PDA, Deafness</span>&#8288;)</bdi></td>
+                <td data-label="النكاف ( Mumps )"><span class="en-term">Meningoencephalitis, Orchitis (Sterility), Pancreatitis (Lipase!)</span></td>
               </tr>
             </tbody>
           </table>
@@ -2874,8 +2899,8 @@
         <h2 style="color:var(--success);font-weight:900;margin-bottom:0.6rem;">✅ قائمة التحقق السريرية الذهبية لحميات وطوارئ الأطفال (10-Point Pediatric Infectious Mastery Checklist)</h2>
         <ul class="clinical-list">
           <li><strong>1. عزل فوري بالترياج:</strong> لا تترك طفل طفح حويصلي في صالة الانتظار العامة أبداً؛ الجديري يحتاج <span class="en-term">Airborne (N95) + Contact</span> والنكاف يحتاج <span class="en-term">Droplet</span>.</li>
-          <li><strong>2. قاعدة القشرة الجافة للمدرسة:</strong> لا تكتب إذن عودة للمدرسة لطفل جديري إلا بعد تحول 100% من الحويصلات إلى قشور جافة صلبة (<span class="en-term">Dry Crusts</span>).</li>
-          <li><strong>3. فحص الرقبة قبل الخروج:</strong> افحص مرونة الرقبة (<span class="en-term">Supple Neck, Negative Kernig/Brudzinski</span>) لكل طفل نكاف أو جديري يشكو من صداع أو قيء.</li>
+          <li><strong>2. قاعدة القشرة الجافة للمدرسة:</strong> لا تكتب إذن عودة للمدرسة لطفل جديري إلا بعد تحول 100% من الحويصلات إلى قشور جافة صلبة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Dry Crusts</span>)</bdi>.</li>
+          <li><strong>3. فحص الرقبة قبل الخروج:</strong> افحص مرونة الرقبة <bdi dir="ltr">(&#8288;<span class="en-term">Supple Neck, Negative Kernig/Brudzinski</span>&#8288;)</bdi> لكل طفل نكاف أو جديري يشكو من صداع أو قيء.</li>
           <li><strong>4. قانون <span class="en-term">Brain CT Before LP</span>:</strong> في أي تغير وعي أو تشنج، أجرِ أشعة مقطعية على المخ أولاً قبل البزل القطني لمنع فتق جذع المخ.</li>
           <li><strong>5. قانون الليباز فوق الأميلاز:</strong> في ألم بطن النكاف، اطلب <span class="en-term">Serum Lipase</span> النوعي للبنكرياس لأن الأميلاز يرتفع روتينياً من الغدة النكفية.</li>
           <li><strong>6. فحص الخصية الإجباري في المراهقين:</strong> افحص كيس الصفن في كل مراهق مصاب بالنكاف وعالج الـ <span class="en-term">Orchitis</span> برفع الصفن والكمادات الباردة لمنع العقم.</li>
@@ -3126,8 +3151,8 @@
         `;
         detailBox.className = 'alert-box ' + (canReturn ? 'alert-success' : 'alert-danger');
         detailBox.innerHTML = canReturn
-          ? `✅ <strong>جميع الحويصلات جفت وتحولت لقشور صلبة (<span class="en-term">100% Crusted Lesions</span>):</strong> الفيروس لم يعد ينضح، ويُسمح بكتابة شهادة العودة للمدرسة وإنهاء العزل المنزلي.`
-          : `🚫 <strong>الطفل ما زال معدياً بشراسة (<span class="en-term">Contagious Active Vesicles</span>)!</strong> حتى لو مر ${days} أيام وانخفضت الحرارة، طالما توجد حويصلة مائية واحدة رطبة يُحظر كتابة إذن العودة للمدرسة، ويُلزم في المستشفى بغرفة ضغط سلبي (<span class="en-term">Negative Pressure Room + N95 Respirator + Contact Gown/Gloves</span>) وإبعاده فوراً عن الحوامل!`;
+          ? `✅ <strong>جميع الحويصلات جفت وتحولت لقشور صلبة <bdi dir="ltr" class="paren-unit">(<span class="en-term">100% Crusted Lesions</span>)</bdi>:</strong> الفيروس لم يعد ينضح، ويُسمح بكتابة شهادة العودة للمدرسة وإنهاء العزل المنزلي.`
+          : `🚫 <strong>الطفل ما زال معدياً بشراسة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Contagious Active Vesicles</span>)</bdi>!</strong> حتى لو مر ${days} أيام وانخفضت الحرارة، طالما توجد حويصلة مائية واحدة رطبة يُحظر كتابة إذن العودة للمدرسة، ويُلزم في المستشفى بغرفة ضغط سلبي <bdi dir="ltr">(&#8288;<span class="en-term">Negative Pressure Room + N95 Respirator + Contact Gown/Gloves</span>&#8288;)</bdi> وإبعاده فوراً عن الحوامل!`;
       } else if (dis === 'mumps') {
         const canReturn = days > 5;
         kpiBox.innerHTML = `
@@ -3139,7 +3164,7 @@
         detailBox.className = 'alert-box ' + (canReturn ? 'alert-success' : 'alert-warning');
         detailBox.innerHTML = canReturn
           ? `✅ مر أكثر من 5 أيام على بداية تورم الغدة النكفية؛ انتهت فترة نقل الرذاذ الفيروسي ويُسمح بالعودة للمدرسة (بشرط غياب المضاعفات).`
-          : `⚠️ <strong>الطفل في اليوم ${days} من تورم الغدة النكفية:</strong> يجب استمرار العزل المنزلي/القطيري (<span class="en-term">Droplet Isolation with Surgical Mask</span>) حتى إتمام <strong>5 أيام كاملة</strong> من بداية التورم.`;
+          : `⚠️ <strong>الطفل في اليوم ${days} من تورم الغدة النكفية:</strong> يجب استمرار العزل المنزلي/القطيري <bdi dir="ltr">(&#8288;<span class="en-term">Droplet Isolation with Surgical Mask</span>&#8288;)</bdi> حتى إتمام <strong>5 أيام كاملة</strong> من بداية التورم.`;
       } else if (dis === 'measles') {
         const canReturn = days > 4;
         kpiBox.innerHTML = `
@@ -3149,7 +3174,7 @@
           <div class="calc-kpi-box"><span class="calc-kpi-val">${canReturn ? '✅ بعد اليوم 4' : '🚫 معدي بالهواء!'}</span><span class="calc-kpi-lbl">حالة العدوى</span></div>
         `;
         detailBox.className = 'alert-box alert-danger';
-        detailBox.innerHTML = `🦠 <strong>الحصبة النمطية (<span class="en-term">Measles</span>):</strong> تتطلب عزلاً هوائياً صارماً (<span class="en-term">Airborne Isolation + N95</span>) حتى 4 أيام بعد ظهور الطفح، مع إعطاء جرعتين من فيتامين أ (<span class="math-pill">200,000 IU</span> للأطفال &ge; سنة) لمنع العمى والالتهاب الرئوي.`;
+        detailBox.innerHTML = `🦠 <strong>الحصبة النمطية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Measles</span>)</bdi>:</strong> تتطلب عزلاً هوائياً صارماً <bdi dir="ltr" class="paren-unit">(<span class="en-term">Airborne Isolation + N95</span>)</bdi> حتى 4 أيام بعد ظهور الطفح، مع إعطاء جرعتين من فيتامين أ (<span class="math-pill">200,000 IU</span> للأطفال &ge; سنة) لمنع العمى والالتهاب الرئوي.`;
       } else {
         const canReturn = days > 7;
         kpiBox.innerHTML = `
@@ -3158,7 +3183,7 @@
           <div class="calc-kpi-box"><span class="calc-kpi-val">${canReturn ? '✅ مسموح' : '🚫 عزل 7 أيام'}</span><span class="calc-kpi-lbl">حالة العزل</span></div>
         `;
         detailBox.className = 'alert-box alert-warning';
-        detailBox.innerHTML = `⚠️ <strong>الحصبة الألمانية (<span class="en-term">Rubella</span>):</strong> عزل قطيري لمدة 7 أيام بعد ظهور الطفح، مع عزل صارم عن أي سيدة حامل (خطر <span class="en-term">Congenital Rubella Syndrome</span>)!`;
+        detailBox.innerHTML = `⚠️ <strong>الحصبة الألمانية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Rubella</span>)</bdi>:</strong> عزل قطيري لمدة 7 أيام بعد ظهور الطفح، مع عزل صارم عن أي سيدة حامل (خطر <span class="en-term">Congenital Rubella Syndrome</span>)!`;
       }
     }
 
@@ -3192,8 +3217,8 @@
         `;
         detailBox.className = 'alert-box alert-danger';
         detailBox.innerHTML =
-          `🚨 <strong>حالة حرجة تستوجب حجز المستشفى والأسيكلوفير الوريدي الفوري (<span class="en-term">IV Acyclovir Mandatory</span> — حتى لو مر أكثر من 24 ساعة!):</strong><br>` +
-          `• <strong>الجرعة الوريدية:</strong> <strong><span class="math-pill">${ivMg10} mg إلى ${ivMg20} mg IV كل 8 ساعات</span></strong> (10–20 mg/kg/dose) بالتنقيط الوريدي البطيء على مدار ساعة كاملة مع إرواء وريدي جيد لحماية الكلى من ترسب البلورات (<span class="en-term">Crystalline Nephropathy</span>).`;
+          `🚨 <strong>حالة حرجة تستوجب حجز المستشفى والأسيكلوفير الوريدي الفوري <bdi dir="ltr">(&#8288;<span class="en-term">IV Acyclovir Mandatory</span> — حتى لو مر أكثر من 24 ساعة!):</strong><br>` +
+          `• <strong>الجرعة الوريدية:</strong> <strong><span class="math-pill">${ivMg10} mg إلى ${ivMg20} mg IV كل 8 ساعات</span></strong> (10–20 mg/kg/dose) بالتنقيط الوريدي البطيء على مدار ساعة كاملة مع إرواء وريدي جيد لحماية الكلى من ترسب البلورات (<span class="en-term">Crystalline Nephropathy</span>&#8288;)</bdi>.`;
       } else if (hours === 'late') {
         kpiBox.innerHTML = `
           <div class="calc-kpi-box"><span class="calc-kpi-val" style="color:var(--warning);">فاتت النافذة!</span><span class="calc-kpi-lbl">نافذة الـ 24 ساعة (&gt;48h)</span></div>
@@ -3219,7 +3244,7 @@
         `;
         detailBox.className = 'alert-box alert-success';
         detailBox.innerHTML =
-          `✅ <strong>استحقاق مؤكد للأسيكلوفير الفموي (<span class="en-term">20 mg/kg/dose PO QID &times; 5 Days</span>):</strong><br>` +
+          `✅ <strong>استحقاق مؤكد للأسيكلوفير الفموي <bdi dir="ltr" class="paren-unit">(<span class="en-term">20 mg/kg/dose PO QID &times; 5 Days</span>)</bdi>:</strong><br>` +
           `• الحساب الخام = <span class="math-pill">${rawOralMg} mg</span> ➔ <strong>الجرعة المعتمدة بعد تطبيق سقف البالغين (Max 800 mg/dose) = <span class="math-pill">${cappedOralMg} mg أربع مرات يومياً لمدة 5 أيام</span></strong>:<br>` +
           `  - من شراب <span class="trade-pill">Zovirax 200mg/5mL</span>: <strong><span class="math-pill">${ml200} سم بالسرنجة 4 مرات يومياً</span></strong>.<br>` +
           `  - من شراب <span class="trade-pill">Lovir 400mg/5mL</span>: <strong><span class="math-pill">${ml400} سم بالسرنجة 4 مرات يومياً</span></strong> (أو قرص <span class="trade-pill">Lovir / Zovirax 800mg</span> 4 مرات يومياً للمراهقين).`;
@@ -3253,8 +3278,8 @@
         `;
         detailBox.className = 'alert-box alert-danger';
         detailBox.innerHTML =
-          `🚨 <strong>طوارئ جراحية قصوى: التهاب اللفافة الناخر (<span class="en-term">Group A Strep Necrotizing Fasciitis</span>)!</strong><br>` +
-          `وجود ألم مرعب يفوق شكل الطفح (<span class="en-term">Pain Out of Proportion</span>) مع تغير لون الجلد للبنفسجي/الرمادي يمنع صرف الطفل للمنزل قطعياً! استدعِ جراح الأطفال فوراً لغرفة العمليات لكشط الأنسجة الميتة (<span class="en-term">Surgical Debridement</span>) وابدأ <span class="generic-pill">IV Vancomycin + IV Clindamycin</span> فوراً!`;
+          `🚨 <strong>طوارئ جراحية قصوى: التهاب اللفافة الناخر <bdi dir="ltr">(&#8288;<span class="en-term">Group A Strep Necrotizing Fasciitis</span>&#8288;)</bdi>!</strong><br>` +
+          `وجود ألم مرعب يفوق شكل الطفح <bdi dir="ltr" class="paren-unit">(<span class="en-term">Pain Out of Proportion</span>)</bdi> مع تغير لون الجلد للبنفسجي/الرمادي يمنع صرف الطفل للمنزل قطعياً! استدعِ جراح الأطفال فوراً لغرفة العمليات لكشط الأنسجة الميتة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Surgical Debridement</span>)</bdi> وابدأ <span class="generic-pill">IV Vancomycin + IV Clindamycin</span> فوراً!`;
       } else if (red === 'ssss') {
         kpiBox.innerHTML = `
           <div class="calc-kpi-box"><span class="calc-kpi-val" style="color:var(--danger);">🚨 BURN ICU!</span><span class="calc-kpi-lbl">Nikolsky (+) SSSS</span></div>
@@ -3262,8 +3287,8 @@
         `;
         detailBox.className = 'alert-box alert-danger';
         detailBox.innerHTML =
-          `🚨 <strong>طوارئ متلازمة الجلد المسموط العنقودية (<span class="en-term">Staphylococcal Scalded Skin Syndrome — SSSS</span>)!</strong><br>` +
-          `إيجابية علامة نيكولسكي (<span class="en-term">Positive Nikolsky Sign</span>) تعني ذوبان طبقة الـ Desmosomes بالسموم البكتيرية؛ احجز الطفل فوراً في الرعاية/وحدة الحروق لتعويض السوائل وإعطاء <span class="generic-pill">IV Flucloxacillin / Vancomycin</span>!`;
+          `🚨 <strong>طوارئ متلازمة الجلد المسموط العنقودية <bdi dir="ltr">(&#8288;<span class="en-term">Staphylococcal Scalded Skin Syndrome — SSSS</span>&#8288;)</bdi>!</strong><br>` +
+          `إيجابية علامة نيكولسكي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Positive Nikolsky Sign</span>)</bdi> تعني ذوبان طبقة الـ Desmosomes بالسموم البكتيرية؛ احجز الطفل فوراً في الرعاية/وحدة الحروق لتعويض السوائل وإعطاء <span class="generic-pill">IV Flucloxacillin / Vancomycin</span>!`;
       } else {
         kpiBox.innerHTML = `
           <div class="calc-kpi-box"><span class="calc-kpi-val">${cappedSingleMg} mg Q6H</span><span class="calc-kpi-lbl">جرعة المرة الواحدة</span></div>
@@ -3273,7 +3298,7 @@
         `;
         detailBox.className = 'alert-box alert-success';
         detailBox.innerHTML =
-          `✅ <strong>خطة علاج العدوى البكتيرية الثانوية (<span class="en-term">Secondary Impetigo / Cellulitis</span>):</strong><br>` +
+          `✅ <strong>خطة علاج العدوى البكتيرية الثانوية <bdi dir="ltr">(&#8288;<span class="en-term">Secondary Impetigo / Cellulitis</span>&#8288;)</bdi>:</strong><br>` +
           `• المستحضر: ${drug === 'fluclox' ? '<span class="trade-pill">Flumox / Flucap Suspension 250mg/5mL (Flucloxacillin)</span>' : '<span class="trade-pill">Velosef Suspension 250mg/5mL (Cefradine)</span>'} — يُسحب <strong><span class="math-pill">${ml250} سم بالسرنجة المدرجة كل 6 ساعات</span></strong> ${wasCapped ? `(تم تطبيق سقف البالغين الأقصى <strong>2000 mg/day</strong> بدلاً من ${rawDailyMg} mg لحماية الكلى!)` : ''}.<br>` +
           (drug === 'fluclox'
             ? `⚠️ <strong>عقد المعدة الفارغة الإجباري للفلوكلوكساسيلين:</strong> يجب إعطاء الجرعة والطفل صائم <strong>قبل الأكل بساعة كاملة أو بعد الأكل بساعتين</strong> لأن الطعام يدمر امتصاص الدواء بنسبة 50%!`
@@ -3301,7 +3326,7 @@
           <div class="calc-kpi-box"><span class="calc-kpi-val">No VZIG Needed</span><span class="calc-kpi-lbl">انتقلت Maternal IgG للمولود</span></div>
         `;
         detailBox.className = 'alert-box alert-success';
-        detailBox.innerHTML = `✅ عندما يظهر طفح الجديري على الأم قبل الولادة بأكثر من 5 إلى 7 أيام، يكون جسم الأم قد كوّن أجساماً مضادة (<span class="en-term">Maternal IgG</span>) وعبرت المشيمة لحماية المولود، فلا يحتاج الرضيع لـ VZIG.`;
+        detailBox.innerHTML = `✅ عندما يظهر طفح الجديري على الأم قبل الولادة بأكثر من 5 إلى 7 أيام، يكون جسم الأم قد كوّن أجساماً مضادة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Maternal IgG</span>)</bdi> وعبرت المشيمة لحماية المولود، فلا يحتاج الرضيع لـ VZIG.`;
       } else {
         kpiBox.innerHTML = `
           <div class="calc-kpi-box"><span class="calc-kpi-val" style="color:var(--danger);">🚨 VZIG فوري!</span><span class="calc-kpi-lbl">استحقاق طارئ للـ VZIG</span></div>
@@ -3311,12 +3336,12 @@
         detailBox.className = 'alert-box alert-danger';
         if (grp === 'neonate_crit') {
           detailBox.innerHTML =
-            `🚨 <strong>نافذة الخطر القاتلة للمولود (<span class="en-term">Maternal Varicella -5 Days to +2 Days Around Delivery</span>):</strong><br>` +
+            `🚨 <strong>نافذة الخطر القاتلة للمولود <bdi dir="ltr">(&#8288;<span class="en-term">Maternal Varicella -5 Days to +2 Days Around Delivery</span>&#8288;)</bdi>:</strong><br>` +
             `المولود استقبل الفيروس عبر المشيمة دون أن تلحق الأم بتكوين وتمرير أجسام مضادة لحمايته (نسبة الوفاة بالجديري الحشوي تصل لـ 30%!). <strong>القرار الفوري:</strong> حقن المولود بـ <strong><span class="math-pill">125 IU IM من VZIG</span></strong> فوراً بعد الولادة (أو <span class="generic-pill">IVIG 400 mg/kg</span> / <span class="generic-pill">IV Acyclovir</span> إذا لم يتوفر الـ VZIG)!`;
         } else if (grp === 'pregnant') {
           detailBox.innerHTML =
-            `🚨 <strong>حماية السيدة الحامل غير المحصنة وجنينها (<span class="en-term">Preventing Congenital Varicella Syndrome</span>):</strong><br>` +
-            `العدوى في أول 20 أسبوعاً من الحمل تسبب تشوهات الجنين القاتلة (<span class="en-term">Cicatricial Skin Scars, Limb Hypoplasia, Chorioretinitis &amp; Microcephaly</span>). <strong>القرار الفوري:</strong> إعطاء <strong><span class="math-pill">${units} IU IM من VZIG (Max 625 IU)</span></strong> خلال 96 ساعة من الاختلاط!`;
+            `🚨 <strong>حماية السيدة الحامل غير المحصنة وجنينها <bdi dir="ltr">(&#8288;<span class="en-term">Preventing Congenital Varicella Syndrome</span>&#8288;)</bdi>:</strong><br>` +
+            `العدوى في أول 20 أسبوعاً من الحمل تسبب تشوهات الجنين القاتلة <bdi dir="ltr">(&#8288;<span class="en-term">Cicatricial Skin Scars, Limb Hypoplasia, Chorioretinitis &amp; Microcephaly</span>&#8288;)</bdi>. <strong>القرار الفوري:</strong> إعطاء <strong><span class="math-pill">${units} IU IM من VZIG (Max 625 IU)</span></strong> خلال 96 ساعة من الاختلاط!`;
         } else {
           detailBox.innerHTML =
             `🚨 <strong>طفل نقص مناعة مخالط للجديري:</strong> يُحقن بـ <strong><span class="math-pill">${units} IU IM من VZIG</span></strong> (125 IU لكل 10 كجم، بحد أقصى 625 IU) خلال 96 ساعة لمنع الجديري الحشوي المنتشر.`;
@@ -3344,19 +3369,19 @@
 
       let html = '';
       if (truePancreatitis) {
-        html += `• <strong>قرار البنكرياس (<span class="en-term">Serum Lipase = ${lip} U/L &ge; 3&times; ULN</span>):</strong> تأكد رسمياً تشخيص <strong>التهاب البنكرياس الحاد النكافي (<span class="en-term">Mumps Pancreatitis</span>)</strong>! احجز الطفل فوراً، امنع الفم (<span class="en-term">Strict NPO</span>)، وابدأ المحاليل الوريدية.<br>`;
+        html += `• <strong>قرار البنكرياس <bdi dir="ltr">(&#8288;<span class="en-term">Serum Lipase = ${lip} U/L &ge; 3&times; ULN</span>&#8288;)</bdi>:</strong> تأكد رسمياً تشخيص <strong>التهاب البنكرياس الحاد النكافي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Mumps Pancreatitis</span>)</bdi></strong>! احجز الطفل فوراً، امنع الفم <bdi dir="ltr" class="paren-unit">(<span class="en-term">Strict NPO</span>)</bdi>، وابدأ المحاليل الوريدية.<br>`;
       } else {
-        html += `• <strong>فك شفرة الأميلاز (<span class="en-term">Amylase = ${amy} vs Normal Lipase = ${lip}</span>):</strong> ارتفاع الأميلاز هنا نابع من الغدة النكفية اللعابية (<span class="en-term">Salivary S-Isoenzyme</span>) بينما البنكرياس سليم لأن الـ <strong>Serum Lipase طبيعي</strong>! (إذا استمر ألم البطن استبعد الزائدة الدودية أو <span class="en-term">Oophoritis</span> بالسونار).<br>`;
+        html += `• <strong>فك شفرة الأميلاز <bdi dir="ltr">(&#8288;<span class="en-term">Amylase = ${amy} vs Normal Lipase = ${lip}</span>&#8288;)</bdi>:</strong> ارتفاع الأميلاز هنا نابع من الغدة النكفية اللعابية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Salivary S-Isoenzyme</span>)</bdi> بينما البنكرياس سليم لأن الـ <strong>Serum Lipase طبيعي</strong>! (إذا استمر ألم البطن استبعد الزائدة الدودية أو <span class="en-term">Oophoritis</span> بالسونار).<br>`;
       }
 
       if (cns === 'mening') {
-        html += `• <strong>بوابة الأعصاب الإجبارية (<span class="en-term">CT Before LP Law</span>):</strong> وجود علامات سحائية أو تغير وعي <strong>يحظر إجراء البزل النخاعي الفوري قبل عمل <span class="en-term">Emergency Brain CT</span></strong> لنفي ارتفاع ضغط الجمجمة ومنع فتق جذع المخ القاتل! بعد نفي الـ Mass Effect يُسحب <span class="en-term">CSF Multiplex PCR</span>.<br>`;
+        html += `• <strong>بوابة الأعصاب الإجبارية <bdi dir="ltr" class="paren-unit">(<span class="en-term">CT Before LP Law</span>)</bdi>:</strong> وجود علامات سحائية أو تغير وعي <strong>يحظر إجراء البزل النخاعي الفوري قبل عمل <span class="en-term">Emergency Brain CT</span></strong> لنفي ارتفاع ضغط الجمجمة ومنع فتق جذع المخ القاتل! بعد نفي الـ Mass Effect يُسحب <span class="en-term">CSF Multiplex PCR</span>.<br>`;
       } else if (cns === 'ataxia') {
-        html += `• <strong>التهاب المخيخ الحاد (<span class="en-term">Acute Cerebellitis</span>):</strong> اطلب <span class="en-term">Brain MRI (T2/FLAIR)</span> لرصد وذمة المخيخ واحجز الطفل للمراقبة العصبية.<br>`;
+        html += `• <strong>التهاب المخيخ الحاد <bdi dir="ltr" class="paren-unit">(<span class="en-term">Acute Cerebellitis</span>)</bdi>:</strong> اطلب <span class="en-term">Brain MRI (T2/FLAIR)</span> لرصد وذمة المخيخ واحجز الطفل للمراقبة العصبية.<br>`;
       }
 
       if (orch === 'orchitis') {
-        html += `• <strong>إنقاذ الخصية من العقم (<span class="en-term">Mumps Orchitis Compartment Relief</span>):</strong> التورم داخل غلاف الـ <span class="en-term">Tunica Albuginea</span> يخنق الأنابيب المنوية؛ ألزم بالراحة التامة في السرير + <strong>رفع وتعليق كيس الصفن (<span class="en-term">Scrotal Elevation</span>)</strong> + كمادات باردة ومسكنات (بعد نفي التواء الخصية بالدوبلر).`;
+        html += `• <strong>إنقاذ الخصية من العقم <bdi dir="ltr">(&#8288;<span class="en-term">Mumps Orchitis Compartment Relief</span>&#8288;)</bdi>:</strong> التورم داخل غلاف الـ <span class="en-term">Tunica Albuginea</span> يخنق الأنابيب المنوية؛ ألزم بالراحة التامة في السرير + <strong>رفع وتعليق كيس الصفن <bdi dir="ltr" class="paren-unit">(<span class="en-term">Scrotal Elevation</span>)</bdi></strong> + كمادات باردة ومسكنات (بعد نفي التواء الخصية بالدوبلر).`;
       }
 
       detailBox.className = 'alert-box ' + ((truePancreatitis || cns !== 'normal' || orch === 'orchitis') ? 'alert-danger' : 'alert-success');

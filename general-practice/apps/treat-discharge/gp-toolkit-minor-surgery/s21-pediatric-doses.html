@@ -1456,7 +1456,32 @@
     .scroll-top-fab:hover {
       background: var(--primary-dark);
     }
-  </style>
+  
+    /* brackets stay glued to the Latin term; the term itself may still wrap if it is very long */
+    bdi[dir="ltr"]{unicode-bidi:isolate}
+
+    .paren-unit{display:inline-block;max-width:100%;unicode-bidi:isolate}
+
+    /* fix (measured 390/320): .micro-header-left could not shrink -> text clipped inside .micro-card */
+    .micro-header{flex-wrap:wrap}
+    .micro-header-left{min-width:0;max-width:100%;overflow-wrap:anywhere;flex-wrap:wrap}
+    .micro-header-left > *{min-width:0;max-width:100%}
+
+    .paren-unit .en-term{padding-inline:0;padding-left:0;padding-right:0;margin:0}
+
+    /* fix (measured <480): tables scrolled inside their card; stack each row with its column label instead */
+    @media (max-width: 480px) {
+      .table-responsive{overflow-x:visible}
+      table.clinical-table{display:block;width:100%}
+      table.clinical-table thead{display:none}
+      table.clinical-table tbody,table.clinical-table tr{display:block;width:100%}
+      table.clinical-table tr{border:1px solid var(--border);border-radius:10px;margin-bottom:0.6rem;padding:0.35rem 0.5rem;background:var(--bg-surface)}
+      table.clinical-table td{display:flex;flex-wrap:wrap;gap:0.35rem;border:0;border-bottom:1px dashed var(--border);padding:0.35rem 0;width:100%}
+      table.clinical-table td:last-child{border-bottom:0}
+      table.clinical-table td::before{content:attr(data-label);font-weight:800;color:var(--text-muted);flex:0 0 auto;max-width:100%}
+      table.clinical-table td:not([data-label])::before{content:none}
+    }
+</style>
 </head>
 <body>
 
@@ -1540,7 +1565,7 @@
     <div class="progress-card">
       <div style="display:flex;align-items:center;gap:0.75rem;">
         <span class="micro-num-badge" id="progress-count-badge">0 / 7 محطات</span>
-        <strong style="font-size:0.95rem;">معدل استيعاب المنهج الإكلينيكي (<span class="en-term">Pediatric Dosing &amp; PALS Mastery</span>):</strong>
+        <strong style="font-size:0.95rem;">معدل استيعاب المنهج الإكلينيكي <bdi dir="ltr">(&#8288;<span class="en-term">Pediatric Dosing &amp; PALS Mastery</span>&#8288;)</bdi>:</strong>
       </div>
       <div class="progress-bar-wrap">
         <div class="progress-bar-fill" id="progress-bar-fill"></div>
@@ -1582,10 +1607,10 @@
         <div class="level1-header">
           <div>
             <div class="level1-title">
-              ⚡ المستوى الأول الموسع (Master One-Page Cheat Sheet): الورقة الشاملة لحساب جرعات الأطفال، التدقيق مع (<span class="en-term">EgyDose</span>)، وطوارئ (<span class="en-term">PALS</span>)
+              ⚡ المستوى الأول الموسع (Master One-Page Cheat Sheet): الورقة الشاملة لحساب جرعات الأطفال، التدقيق مع <bdi dir="ltr" class="paren-unit">(<span class="en-term">EgyDose</span>)</bdi>، وطوارئ <bdi dir="ltr" class="paren-unit">(<span class="en-term">PALS</span>)</bdi>
             </div>
             <p style="font-size:0.88rem; color:var(--text-muted); margin-top:0.25rem;">
-              خلاصة جيب طوارئ وعيادة الأطفال (<span class="en-term">AAP / BNFC / PALS Bedside Sheet</span>): تغطي معادلات الوزن الثلاثية، قانون التحويل الحجمي بالسرنجة (<span class="math-pill">mL = [mg &times; 5] &divide; Conc</span>)، فخ نقط وشراب الباراسيتامول (<span class="math-pill">100mg/1mL vs 120mg/5mL</span>)، معادلة (<span class="en-term">Schwartz eGFR &amp; TDM</span>)، قانون (<span class="trade-pill">Augmentin ES 14:1 — 90 mg/kg/d</span>)، وجرعات اللحظة الصفرية (<span class="en-term">Epinephrine 1:10,000 • Atropine Min 0.1mg • Rectal Diazepam</span>).
+              خلاصة جيب طوارئ وعيادة الأطفال <bdi dir="ltr">(&#8288;<span class="en-term">AAP / BNFC / PALS Bedside Sheet</span>&#8288;)</bdi>: تغطي معادلات الوزن الثلاثية، قانون التحويل الحجمي بالسرنجة (<span class="math-pill">mL = [mg &times; 5] &divide; Conc</span>)، فخ نقط وشراب الباراسيتامول (<span class="math-pill">100mg/1mL vs 120mg/5mL</span>)، معادلة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Schwartz eGFR &amp; TDM</span>)</bdi>، قانون (<span class="trade-pill">Augmentin ES 14:1 — 90 mg/kg/d</span>)، وجرعات اللحظة الصفرية <bdi dir="ltr">(&#8288;<span class="en-term">Epinephrine 1:10,000 • Atropine Min 0.1mg • Rectal Diazepam</span>&#8288;)</bdi>.
             </p>
           </div>
           <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
@@ -1598,9 +1623,9 @@
         <div class="level1-grid-6">
           <!-- Card 1: Pharmacokinetics & Advanced Weight Formulas -->
           <div class="level1-card" style="border-top:4px solid var(--primary);">
-            <h3 style="color:var(--primary);">⚖️ 1. حركية دواء الرضيع ومعادلات الوزن بالترياج (<span class="en-term">Weight Formulas</span>)</h3>
+            <h3 style="color:var(--primary);">⚖️ 1. حركية دواء الرضيع ومعادلات الوزن بالترياج <bdi dir="ltr" class="paren-unit">(<span class="en-term">Weight Formulas</span>)</bdi></h3>
             <div class="formula-box">
-              • <strong>فيزيولوجيا الرضيع (<span class="en-term">Neonatal PK</span>):</strong> ماء الجسم الكلي <span class="math-pill">TBW = 75–80%</span> (يرفع حجم توزيع الأدوية المائية <span class="en-term">High Vd</span> فيتطلب <span class="en-term">Higher mg/kg Loading Dose</span>)، بينما الـ <span class="en-term">GFR (30–40%)</span> وإنزيم الكبد <span class="en-term">UGT</span> غير ناضجين (فيتطلب <strong>توسيع الفاصل الزمني <span class="math-pill">Q12H/Q24H</span></strong> لمنع التراكم و<span class="en-term">Grey Baby Syndrome</span>).<br>
+              • <strong>فيزيولوجيا الرضيع <bdi dir="ltr" class="paren-unit">(<span class="en-term">Neonatal PK</span>)</bdi>:</strong> ماء الجسم الكلي <span class="math-pill">TBW = 75–80%</span> (يرفع حجم توزيع الأدوية المائية <span class="en-term">High Vd</span> فيتطلب <span class="en-term">Higher mg/kg Loading Dose</span>)، بينما الـ <span class="en-term">GFR (30–40%)</span> وإنزيم الكبد <span class="en-term">UGT</span> غير ناضجين (فيتطلب <strong>توسيع الفاصل الزمني <span class="math-pill">Q12H/Q24H</span></strong> لمنع التراكم و<span class="en-term">Grey Baby Syndrome</span>).<br>
               • <strong>معادلات الوزن الثلاثية عند تعذر الميزان بالترياج:</strong><br>
               1) <strong>الرضع (<span class="math-pill">1 – 12 شهراً</span>):</strong> <span class="math-pill">Weight (kg) = (Age in Months + 9) &divide; 2</span>.<br>
               2) <strong>الأطفال الصغار (<span class="math-pill">1 – 5 سنوات</span>):</strong> <span class="math-pill">Weight (kg) = (Age in Years &times; 2) + 8</span>.<br>
@@ -1610,48 +1635,48 @@
 
           <!-- Card 2: Volumetric Syringe Math & EgyDose Double-Check -->
           <div class="level1-card" style="border-top:4px solid var(--accent);">
-            <h3 style="color:var(--accent);">📱 2. التحويل الحجمي بالسرنجة وحوكمة (<span class="en-term">EgyDose Double-Check</span>)</h3>
+            <h3 style="color:var(--accent);">📱 2. التحويل الحجمي بالسرنجة وحوكمة <bdi dir="ltr" class="paren-unit">(<span class="en-term">EgyDose Double-Check</span>)</bdi></h3>
             <div class="formula-box">
-              • <strong>المعادلة الحجمية الذهبية للشراب (<span class="en-term">Concentration-to-Volume Formula</span>):</strong><br>
+              • <strong>المعادلة الحجمية الذهبية للشراب <bdi dir="ltr">(&#8288;<span class="en-term">Concentration-to-Volume Formula</span>&#8288;)</bdi>:</strong><br>
               - <span class="math-pill">Total Daily Dose (mg) = Weight (kg) &times; Target (mg/kg/day)</span>.<br>
               - <span class="math-pill">Single Dose Volume (mL) = [Single Dose (mg) &times; 5 mL] &divide; Bottle Strength (mg per 5 mL)</span>.<br>
               • <strong>عقد التدقيق المتبادل مع تطبيق <span class="en-term">EgyDose</span>:</strong> إياك والاعتماد الأعمى على التطبيق دون مراجعة عقلية! خطأ إدخال علامة عشرية (كتابة <span class="math-pill">15 kg</span> بدلاً من <span class="math-pill">1.5 kg</span> لمبتسر) يخرج جرعة قاتلة <span class="math-pill">10x Overdose</span>!<br>
-              • <strong>قانون الميكرو-دريب (<span class="en-term">Micro-drip 60 gtt/mL</span>):</strong> <span class="math-pill">Micro-drops/min = Flow Rate (mL/hour)</span> (وفق قاعدة <span class="math-pill">4-2-1</span>).
+              • <strong>قانون الميكرو-دريب <bdi dir="ltr" class="paren-unit">(<span class="en-term">Micro-drip 60 gtt/mL</span>)</bdi>:</strong> <span class="math-pill">Micro-drops/min = Flow Rate (mL/hour)</span> (وفق قاعدة <span class="math-pill">4-2-1</span>).
             </div>
           </div>
 
           <!-- Card 3: Drops vs Syrup Paracetamol Trap & Augmentin ES 14:1 -->
           <div class="level1-card" style="border-top:4px solid var(--danger);">
-            <h3 style="color:var(--danger);">☠️ 3. فخ النقط ضد الشراب (<span class="en-term">NAPQI Trap</span>) وقانون (<span class="trade-pill">Augmentin ES 14:1</span>)</h3>
+            <h3 style="color:var(--danger);">☠️ 3. فخ النقط ضد الشراب <bdi dir="ltr" class="paren-unit">(<span class="en-term">NAPQI Trap</span>)</bdi> وقانون (<span class="trade-pill">Augmentin ES 14:1</span>)</h3>
             <div class="formula-box">
-              • <strong>التناقض التركيزي القاتل للباراسيتامول (<span class="en-term">Drops vs Syrup Trap</span>):</strong><br>
+              • <strong>التناقض التركيزي القاتل للباراسيتامول <bdi dir="ltr" class="paren-unit">(<span class="en-term">Drops vs Syrup Trap</span>)</bdi>:</strong><br>
               - <strong>الشراب (<span class="trade-pill">Cetal / Paramol Syrup</span>):</strong> <span class="math-pill">120 mg / 5 mL</span> (أي <span class="math-pill">1 mL = 24 mg</span> فقط).<br>
               - <strong>نقط الرضع (<span class="trade-pill">Cetal / Paramol Drops</span>):</strong> <span class="math-pill">100 mg / 1 mL</span> (أي <strong>أربعة أضعاف تركيز الشراب!</strong>). إعطاء الرضيع <span class="math-pill">3–4 mL</span> من النقط يحقنه بـ <span class="math-pill">300–400 mg</span> فجأة (<span class="math-pill">&gt;150 mg/kg</span>) فيستنزف <span class="en-term">Glutathione</span> ويفجر <span class="en-term">NAPQI Fulminant Hepatic Necrosis</span>!<br>
-              • <strong>قانون <span class="trade-pill">Augmentin ES 600mg/5mL</span> في التهاب الأذن (<span class="en-term">AOM</span>):</strong> لتحقيق <span class="math-pill">90 mg/kg/day</span> ضد <span class="en-term">Resistant S. pneumoniae</span> دون إسهال كيميائي من الكلافولانات، اختر تركيبة نسبة <span class="math-pill">14:1</span> (<span class="trade-pill">Augmentin ES 600</span> أو <span class="trade-pill">Megamox HS 457</span>) ولا تضاعف عيارات الـ <span class="math-pill">7:1</span> العادية!<br>
-              • <strong>حظر <span class="generic-pill">Ibuprofen</span>:</strong> ممنوع تحت عمر <span class="math-pill">6 شهور</span> وممنوع قطعياً في أي طفل جاف (<span class="en-term">Afferent Arteriolar Ischemia &rarr; AKI</span>).
+              • <strong>قانون <span class="trade-pill">Augmentin ES 600mg/5mL</span> في التهاب الأذن <bdi dir="ltr" class="paren-unit">(<span class="en-term">AOM</span>)</bdi>:</strong> لتحقيق <span class="math-pill">90 mg/kg/day</span> ضد <span class="en-term">Resistant S. pneumoniae</span> دون إسهال كيميائي من الكلافولانات، اختر تركيبة نسبة <span class="math-pill">14:1</span> (<span class="trade-pill">Augmentin ES 600</span> أو <span class="trade-pill">Megamox HS 457</span>) ولا تضاعف عيارات الـ <span class="math-pill">7:1</span> العادية!<br>
+              • <strong>حظر <span class="generic-pill">Ibuprofen</span>:</strong> ممنوع تحت عمر <span class="math-pill">6 شهور</span> وممنوع قطعياً في أي طفل جاف <bdi dir="ltr">(&#8288;<span class="en-term">Afferent Arteriolar Ischemia &rarr; AKI</span>&#8288;)</bdi>.
             </div>
           </div>
 
           <!-- Card 4: Schwartz Formula eGFR, Aminoglycoside TDM & Liver Logic -->
           <div class="level1-card" style="border-top:4px solid var(--warning);">
-            <h3 style="color:var(--warning);">🫘 4. معادلة شورتز (<span class="en-term">Schwartz eGFR</span>) ومراقبة الـ (<span class="en-term">TDM &amp; ALT/AST</span>)</h3>
+            <h3 style="color:var(--warning);">🫘 4. معادلة شورتز <bdi dir="ltr" class="paren-unit">(<span class="en-term">Schwartz eGFR</span>)</bdi> ومراقبة الـ <bdi dir="ltr" class="paren-unit">(<span class="en-term">TDM &amp; ALT/AST</span>)</bdi></h3>
             <div class="formula-box">
               • <strong>خدعة الكرياتينين في الأطفال:</strong> قلة الكتلة العضلية تجعل رقم <span class="math-pill">SCr = 0.7–0.8 mg/dL</span> في رضيع يعني فقدان 50% من وظيفة الكلى!<br>
-              • <strong>معادلة شورتز (<span class="en-term">Pediatric Schwartz Formula</span>):</strong><br>
+              • <strong>معادلة شورتز <bdi dir="ltr" class="paren-unit">(<span class="en-term">Pediatric Schwartz Formula</span>)</bdi>:</strong><br>
               <span class="math-pill">eGFR (mL/min/1.73m&sup2;) = [K &times; Height (cm)] &divide; Serum Creatinine (mg/dL)</span><br>
               حيث الثابت <span class="math-pill">K = 0.45</span> للرضع (<span class="math-pill">&lt; 1 سنة</span>)، و<span class="math-pill">K = 0.55</span> للأطفال (<span class="math-pill">1 – 12 سنة</span>)، و<span class="math-pill">K = 0.33</span> للمبتسرين.<br>
-              • <strong>مراقبة <span class="generic-pill">Gentamicin / Amikacin</span> (<span class="en-term">TDM</span>):</strong> اسحب <span class="en-term">Peak</span> بعد 30 ق من الجرعة، و<strong><span class="en-term">Trough</span> قبل الجرعة التالية بـ 30 ق</strong>؛ إذا كان <span class="math-pill">Gentamicin Trough &gt; 2 mcg/mL</span> وسّع الفاصل الزمني فوراً لمنع الصمم العصبي الدائم (<span class="en-term">Cochlear Ototoxicity</span>) وتلف الأنابيب الكلوية!<br>
+              • <strong>مراقبة <span class="generic-pill">Gentamicin / Amikacin</span> <bdi dir="ltr" class="paren-unit">(<span class="en-term">TDM</span>)</bdi>:</strong> اسحب <span class="en-term">Peak</span> بعد 30 ق من الجرعة، و<strong><span class="en-term">Trough</span> قبل الجرعة التالية بـ 30 ق</strong>؛ إذا كان <span class="math-pill">Gentamicin Trough &gt; 2 mcg/mL</span> وسّع الفاصل الزمني فوراً لمنع الصمم العصبي الدائم <bdi dir="ltr" class="paren-unit">(<span class="en-term">Cochlear Ototoxicity</span>)</bdi> وتلف الأنابيب الكلوية!<br>
               • <strong>رادار الكبد:</strong> إذا قفزت <span class="math-pill">ALT / AST &gt; 3&times; ULN</span> أوقف الأدوية الكبدية فوراً واعتمد على الكمادات الفاترة.
             </div>
           </div>
 
           <!-- Card 5: Zero-Hour PALS Resuscitation & Status Epilepticus -->
           <div class="level1-card" style="border-top:4px solid var(--danger);">
-            <h3 style="color:var(--danger);">🚑 5. إنعاش اللحظة الصفرية (<span class="en-term">PALS &amp; Broselow</span>) والصرع المتصل</h3>
+            <h3 style="color:var(--danger);">🚑 5. إنعاش اللحظة الصفرية <bdi dir="ltr" class="paren-unit">(<span class="en-term">PALS &amp; Broselow</span>)</bdi> والصرع المتصل</h3>
             <div class="formula-box">
               • <strong>حظر التطبيقات في الـ <span class="en-term">Cardiac Arrest</span>:</strong> اعتمد فوراً على ألوان شريط <span class="en-term">Broselow Tape</span> والذاكرة الحديدية:<br>
               1) <strong><span class="generic-pill">Epinephrine IV</span> في توقف القلب:</strong> خفف <span class="math-pill">1 mL (1:1,000) + 9 mL NS = 10 mL of 1:10,000 (0.1 mg/mL)</span> ➔ احقن <strong><span class="math-pill">0.1 mL/kg IV</span> (<span class="math-pill">0.01 mg/kg</span>)</strong> كل 3–5 ق (إياك وحقن 1:1,000 بالوريد ➔ نزيف مخ قاتل!).<br>
-              2) <strong><span class="generic-pill">Epinephrine IM</span> في الصدمة التحسسية (<span class="en-term">Anaphylaxis</span>):</strong> بتركيزه المركز <span class="math-pill">1:1,000</span> عضلياً بالفخذ <span class="math-pill">0.01 mg/kg (0.01 mL/kg, Max 0.3 mg)</span>.<br>
+              2) <strong><span class="generic-pill">Epinephrine IM</span> في الصدمة التحسسية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Anaphylaxis</span>)</bdi>:</strong> بتركيزه المركز <span class="math-pill">1:1,000</span> عضلياً بالفخذ <span class="math-pill">0.01 mg/kg (0.01 mL/kg, Max 0.3 mg)</span>.<br>
               3) <strong><span class="generic-pill">Atropine IV</span> في بطء النبض:</strong> <span class="math-pill">0.02 mg/kg IV</span>، <strong>بشرط ألا تقل الجرعة عن <span class="math-pill">Minimum 0.1 mg</span></strong> لمنع <span class="en-term">Paradoxical Bradycardia</span>!<br>
               4) <strong><span class="en-term">Status Epilepticus</span>:</strong> الموجة 1: <span class="generic-pill">Diazepam (Valium)</span> <span class="math-pill">0.2–0.3 mg/kg IV</span> (أو <strong>شرجياً بالسرنجة بدون سن <span class="math-pill">0.5 mg/kg Rectally</span></strong> إذا تعذرت الكانيولا!) ➔ الموجة 2: <span class="generic-pill">Phenobarbital (Somnal)</span> <span class="math-pill">20 mg/kg IV over 20 min</span>.
             </div>
@@ -1661,8 +1686,8 @@
           <div class="level1-card" style="border-top:4px solid var(--success);">
             <h3 style="color:var(--success);">⚖️ 6. الحظر الجنائي لـ (<span class="generic-pill">Ceftriaxone</span>) بحديثي الولادة وعقد السرنجة</h3>
             <div class="formula-box">
-              • <strong>حظر <span class="generic-pill">Ceftriaxone</span> (<span class="trade-pill">Cefaxone / Xone</span>) في حديثي الولادة (<span class="math-pill">Neonates &lt; 28 Days</span>):</strong> يزيح البيليروبين عن الألبومين بقوة فيخترق الـ <span class="en-term">Blood-Brain Barrier</span> ويدمر العقد القاعدية للمخ مسبباً <strong>اليرقان النووي الدماغي الدائم (<span class="en-term">Kernicterus &amp; Cerebral Palsy</span>)</strong> (كما يترسب مع الكالسيوم في الرئة والكلى)! <strong>البديل الآمن مطلقاً:</strong> <span class="generic-pill">Cefotaxime</span> (<span class="trade-pill">Claforan / Cefotax</span>) + <span class="generic-pill">Ampicillin</span>.<br>
-              • <strong>شطب «الملعقة المنزلية» من الروشتة:</strong> الملاعق المنزلية تتفاوت بنسبة <span class="math-pill">50–100%</span>؛ ألزم الأم خطياً وشفهياً بسحب الدواء بـ <strong>سرنجة بلاستيكية مدرجة منزوعة السن (<span class="en-term">Graduated Oral Syringe in mL/cc</span>)</strong>!<br>
+              • <strong>حظر <span class="generic-pill">Ceftriaxone</span> (<span class="trade-pill">Cefaxone / Xone</span>) في حديثي الولادة (<span class="math-pill">Neonates &lt; 28 Days</span>):</strong> يزيح البيليروبين عن الألبومين بقوة فيخترق الـ <span class="en-term">Blood-Brain Barrier</span> ويدمر العقد القاعدية للمخ مسبباً <strong>اليرقان النووي الدماغي الدائم <bdi dir="ltr" class="paren-unit">(<span class="en-term">Kernicterus &amp; Cerebral Palsy</span>)</bdi></strong> (كما يترسب مع الكالسيوم في الرئة والكلى)! <strong>البديل الآمن مطلقاً:</strong> <span class="generic-pill">Cefotaxime</span> (<span class="trade-pill">Claforan / Cefotax</span>) + <span class="generic-pill">Ampicillin</span>.<br>
+              • <strong>شطب «الملعقة المنزلية» من الروشتة:</strong> الملاعق المنزلية تتفاوت بنسبة <span class="math-pill">50–100%</span>؛ ألزم الأم خطياً وشفهياً بسحب الدواء بـ <strong>سرنجة بلاستيكية مدرجة منزوعة السن <bdi dir="ltr">(&#8288;<span class="en-term">Graduated Oral Syringe in mL/cc</span>&#8288;)</bdi></strong>!<br>
               • <strong>التوثيق الدفاعي الرباعي:</strong> وثّق (الوزن بالميزان + معادلة <span class="math-pill">mg/kg</span> + التحويل الحجمي والمطابقة مع <span class="en-term">EgyDose</span> + أمر السرنجة المدرجة).
             </div>
           </div>
@@ -1683,65 +1708,65 @@
           <div class="micro-header-left">
             <input type="checkbox" class="micro-complete-cb" data-id="ms1" onchange="onCompleteChange(this, event)" />
             <span class="micro-num-badge">Micro-Section 1 • Subsection A</span>
-            <h2 class="micro-title">البنية الحركية الدوائية للطفل النامي (<span class="en-term">Pediatric Pharmacokinetics: TBW, GFR &amp; UGT</span>) ومعادلات حساب الوزن بالترياج (<span class="en-term">Advanced Weight Formulas</span>)</h2>
+            <h2 class="micro-title">البنية الحركية الدوائية للطفل النامي <bdi dir="ltr">(&#8288;<span class="en-term">Pediatric Pharmacokinetics: TBW, GFR &amp; UGT</span>&#8288;)</bdi> ومعادلات حساب الوزن بالترياج <bdi dir="ltr" class="paren-unit">(<span class="en-term">Advanced Weight Formulas</span>)</bdi></h2>
           </div>
           <span>▼</span>
         </div>
         <div class="micro-body">
           <div class="alert-box alert-danger">
-            <strong>⚠️ الخطيئة السريرية الكبرى في طوارئ الأطفال بمصر:</strong> التعامل مع الرضيع على أنه «بالغ مصغر (<span class="en-term">Miniature Adult</span>)» أو كتابة جرعة بالتخمين البصري («شكله يجي 15 كيلو اديله نص أمبول»)، دون إدراك أن جسد الرضيع يمتلك مستودعاً مائياً ضخماً (<span class="math-pill">TBW 80%</span>) مع قصور فسيولوجي في الفلترة الكلوية (<span class="en-term">Immature GFR</span>) وإنزيمات الكبد (<span class="en-term">Defective UGT</span>)!
+            <strong>⚠️ الخطيئة السريرية الكبرى في طوارئ الأطفال بمصر:</strong> التعامل مع الرضيع على أنه «بالغ مصغر <bdi dir="ltr" class="paren-unit">(<span class="en-term">Miniature Adult</span>)</bdi>» أو كتابة جرعة بالتخمين البصري («شكله يجي 15 كيلو اديله نص أمبول»)، دون إدراك أن جسد الرضيع يمتلك مستودعاً مائياً ضخماً (<span class="math-pill">TBW 80%</span>) مع قصور فسيولوجي في الفلترة الكلوية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Immature GFR</span>)</bdi> وإنزيمات الكبد <bdi dir="ltr" class="paren-unit">(<span class="en-term">Defective UGT</span>)</bdi>!
           </div>
 
-          <h3 class="section-h3">1. التفكيك الباثوفسيولوجي للفروق الحركية الدوائية في الرضع والأطفال (<span class="en-term">Pharmacokinetic Architecture</span>)</h3>
+          <h3 class="section-h3">1. التفكيك الباثوفسيولوجي للفروق الحركية الدوائية في الرضع والأطفال <bdi dir="ltr" class="paren-unit">(<span class="en-term">Pharmacokinetic Architecture</span>)</bdi></h3>
           <div class="grid-2">
             <div class="info-card" style="border-top:4px solid var(--primary);">
-              <h4 style="color:var(--primary);font-weight:900;">💧 أولاً: مستودع ماء الجسم وحجم التوزيع (<span class="en-term">Total Body Water [75–80%] &amp; Volume of Distribution</span>)</h4>
+              <h4 style="color:var(--primary);font-weight:900;">💧 أولاً: مستودع ماء الجسم وحجم التوزيع <bdi dir="ltr">(&#8288;<span class="en-term">Total Body Water [75–80%] &amp; Volume of Distribution</span>&#8288;)</bdi></h4>
               <ul class="clinical-list" style="margin-top:0.35rem;font-size:0.89rem;">
                 <li><strong>فيزيولوجيا الماء والدهون:</strong> يشكل الماء <span class="math-pill">75% – 80%</span> من وزن الرضيع حديث الولادة (مقابل <span class="math-pill">60%</span> فقط في البالغين) مع قلة النسيج الدهني.</li>
-                <li><strong>أثره على الأدوية المحبة للماء (<span class="en-term">Hydrophilic Drugs: Aminoglycosides &amp; Beta-Lactams</span>):</strong> تتوزع هذه الأدوية في حيز مائي واسع جداً (<span class="en-term">High Volume of Distribution — Vd</span>)، مما يتطلب <strong>جرعة تحميل أعلى لكل كجم (<span class="en-term">Higher mg/kg Loading Dose</span>)</strong> للوصول للتركيز القاتل للبكتيريا بالدم.</li>
-                <li><strong>انخفاض ألبومين البلازما (<span class="en-term">Hypoalbuminemia &amp; High Free Drug Fraction</span>):</strong> قلة الألبومين وضعف ارتباطه في الرضع يرفع نسبة الدواء الحر النشط، ويجعل الأدوية شديدة الارتباط بالألبومين (مثل <span class="generic-pill">Ceftriaxone</span> أو <span class="generic-pill">Sulfonamides</span>) تطرد البيليروبين نحو المخ!</li>
+                <li><strong>أثره على الأدوية المحبة للماء <bdi dir="ltr">(&#8288;<span class="en-term">Hydrophilic Drugs: Aminoglycosides &amp; Beta-Lactams</span>&#8288;)</bdi>:</strong> تتوزع هذه الأدوية في حيز مائي واسع جداً <bdi dir="ltr">(&#8288;<span class="en-term">High Volume of Distribution — Vd</span>&#8288;)</bdi>، مما يتطلب <strong>جرعة تحميل أعلى لكل كجم <bdi dir="ltr" class="paren-unit">(<span class="en-term">Higher mg/kg Loading Dose</span>)</bdi></strong> للوصول للتركيز القاتل للبكتيريا بالدم.</li>
+                <li><strong>انخفاض ألبومين البلازما <bdi dir="ltr">(&#8288;<span class="en-term">Hypoalbuminemia &amp; High Free Drug Fraction</span>&#8288;)</bdi>:</strong> قلة الألبومين وضعف ارتباطه في الرضع يرفع نسبة الدواء الحر النشط، ويجعل الأدوية شديدة الارتباط بالألبومين (مثل <span class="generic-pill">Ceftriaxone</span> أو <span class="generic-pill">Sulfonamides</span>) تطرد البيليروبين نحو المخ!</li>
               </ul>
             </div>
 
             <div class="info-card" style="border-top:4px solid var(--danger);">
-              <h4 style="color:var(--danger);font-weight:900;">🫘 ثانياً: قصور التصفية الكلوية والكبدية (<span class="en-term">Immature GFR &amp; UGT — Grey Baby Syndrome</span>)</h4>
+              <h4 style="color:var(--danger);font-weight:900;">🫘 ثانياً: قصور التصفية الكلوية والكبدية <bdi dir="ltr">(&#8288;<span class="en-term">Immature GFR &amp; UGT — Grey Baby Syndrome</span>&#8288;)</bdi></h4>
               <ul class="clinical-list" style="margin-top:0.35rem;font-size:0.89rem;">
-                <li><strong>القصور الكلوي النامي (<span class="en-term">Immature Neonatal GFR</span>):</strong> يولد الرضيع بمعدل فلترة كبيبية لا يتجاوز <span class="math-pill">30% – 40%</span> من كفاءة البالغين، ولا يكتمل نضج الـ <span class="en-term">GFR</span> إلا عند عمر <span class="math-pill">12 Months</span>.</li>
-                <li><strong>نقص إنزيمات الاقتران الكبدية (<span class="en-term">Defective Phase II UGT Conjugation</span>):</strong> عجز إنزيم <span class="en-term">UDP-Glucuronosyltransferase (UGT)</span> يمنع تصريف الأدوية (وأشهر مثال تاريخي هو تراكم <span class="generic-pill">Chloramphenicol</span> المسبب لمتلازمة الطفل الرمادي القاتلة <span class="en-term">Grey Baby Syndrome</span>).</li>
-                <li><strong>القانون الصيدلاني الحاكم:</strong> تضاعف عمر النصف الحيوي (<span class="en-term">Prolonged Elimination Half-Life t&frac12;</span>) يحتم <strong>توسيع الفواصل الزمنية بين الجرعات (<span class="math-pill">Extended Intervals: Q12H / Q24H / Q36H</span>)</strong> في حديثي الولادة!</li>
+                <li><strong>القصور الكلوي النامي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Immature Neonatal GFR</span>)</bdi>:</strong> يولد الرضيع بمعدل فلترة كبيبية لا يتجاوز <span class="math-pill">30% – 40%</span> من كفاءة البالغين، ولا يكتمل نضج الـ <span class="en-term">GFR</span> إلا عند عمر <span class="math-pill">12 Months</span>.</li>
+                <li><strong>نقص إنزيمات الاقتران الكبدية <bdi dir="ltr">(&#8288;<span class="en-term">Defective Phase II UGT Conjugation</span>&#8288;)</bdi>:</strong> عجز إنزيم <span class="en-term">UDP-Glucuronosyltransferase (UGT)</span> يمنع تصريف الأدوية (وأشهر مثال تاريخي هو تراكم <span class="generic-pill">Chloramphenicol</span> المسبب لمتلازمة الطفل الرمادي القاتلة <span class="en-term">Grey Baby Syndrome</span>).</li>
+                <li><strong>القانون الصيدلاني الحاكم:</strong> تضاعف عمر النصف الحيوي <bdi dir="ltr">(&#8288;<span class="en-term">Prolonged Elimination Half-Life t&frac12;</span>&#8288;)</bdi> يحتم <strong>توسيع الفواصل الزمنية بين الجرعات (<span class="math-pill">Extended Intervals: Q12H / Q24H / Q36H</span>)</strong> في حديثي الولادة!</li>
               </ul>
             </div>
           </div>
 
-          <h3 class="section-h3">2. المعادلات الثلاثية المتقدمة لحساب الوزن السريري بالترياج عند تعذر الميزان (<span class="en-term">Advanced Triage Weight Formulas</span>)</h3>
+          <h3 class="section-h3">2. المعادلات الثلاثية المتقدمة لحساب الوزن السريري بالترياج عند تعذر الميزان <bdi dir="ltr">(&#8288;<span class="en-term">Advanced Triage Weight Formulas</span>&#8288;)</bdi></h3>
           <div class="table-wrap">
             <table class="clinical-table">
               <thead>
                 <tr>
                   <th>الفئة العمرية للطفل</th>
-                  <th>المعادلة الرياضية الحاكمة للوزن (<span class="en-term">Weight Formula in kg</span>)</th>
+                  <th>المعادلة الرياضية الحاكمة للوزن <bdi dir="ltr" class="paren-unit">(<span class="en-term">Weight Formula in kg</span>)</bdi></th>
                   <th>مثال تطبيقي مباشر بالترياج</th>
                   <th>الخصوصية الفسيولوجية والجرعية</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>1. الرضع أقل من سنة (<span class="en-term">Infants 1 – 12 Months</span>)</strong></td>
-                  <td><strong><span class="math-pill">Weight (kg) = (Age in Months + 9) &divide; 2</span></strong></td>
-                  <td>رضيع عمره <span class="math-pill">3 شهور</span>:<br><span class="math-pill">(3 + 9) &divide; 2 = 6 kg</span></td>
-                  <td><span class="math-pill">TBW = 75–80%</span>، <span class="en-term">GFR</span> غير مكتمل؛ احسب الجرعات بالنقط أو بالمليلتر الدقيق بالسرنجة ووسّع الفواصل الزمنية.</td>
+                  <td data-label="الفئة العمرية للطفل"><strong>1. الرضع أقل من سنة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Infants 1 – 12 Months</span>)</bdi></strong></td>
+                  <td data-label="المعادلة الرياضية الحاكمة للوزن ( Weight Formula in kg )"><strong><span class="math-pill">Weight (kg) = (Age in Months + 9) &divide; 2</span></strong></td>
+                  <td data-label="مثال تطبيقي مباشر بالترياج">رضيع عمره <span class="math-pill">3 شهور</span>:<br><span class="math-pill">(3 + 9) &divide; 2 = 6 kg</span></td>
+                  <td data-label="الخصوصية الفسيولوجية والجرعية"><span class="math-pill">TBW = 75–80%</span>، <span class="en-term">GFR</span> غير مكتمل؛ احسب الجرعات بالنقط أو بالمليلتر الدقيق بالسرنجة ووسّع الفواصل الزمنية.</td>
                 </tr>
                 <tr>
-                  <td><strong>2. الأطفال الصغار (<span class="en-term">Toddlers &amp; Preschool 1 – 5 Years</span>)</strong></td>
-                  <td><strong><span class="math-pill">Weight (kg) = (Age in Years &times; 2) + 8</span></strong></td>
-                  <td>طفل عمره <span class="math-pill">3 سنوات</span>:<br><span class="math-pill">(3 &times; 2) + 8 = 14 kg</span></td>
-                  <td>طور استقلاب كبدي سريع (<span class="en-term">Hyper-Metabolic State</span>)؛ التزم بحساب الـ <span class="math-pill">mg/kg/day</span> بدقة لتجنب الفشل العلاجي.</td>
+                  <td data-label="الفئة العمرية للطفل"><strong>2. الأطفال الصغار <bdi dir="ltr">(&#8288;<span class="en-term">Toddlers &amp; Preschool 1 – 5 Years</span>&#8288;)</bdi></strong></td>
+                  <td data-label="المعادلة الرياضية الحاكمة للوزن ( Weight Formula in kg )"><strong><span class="math-pill">Weight (kg) = (Age in Years &times; 2) + 8</span></strong></td>
+                  <td data-label="مثال تطبيقي مباشر بالترياج">طفل عمره <span class="math-pill">3 سنوات</span>:<br><span class="math-pill">(3 &times; 2) + 8 = 14 kg</span></td>
+                  <td data-label="الخصوصية الفسيولوجية والجرعية">طور استقلاب كبدي سريع <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hyper-Metabolic State</span>)</bdi>؛ التزم بحساب الـ <span class="math-pill">mg/kg/day</span> بدقة لتجنب الفشل العلاجي.</td>
                 </tr>
                 <tr>
-                  <td><strong>3. أطفال سن المدرسة (<span class="en-term">School-Aged 6 – 12 Years</span>)</strong></td>
-                  <td><strong><span class="math-pill">Weight (kg) = (Age in Years &times; 3) + 7</span></strong></td>
-                  <td>طفل عمره <span class="math-pill">7 سنوات</span>:<br><span class="math-pill">(7 &times; 3) + 7 = 28 kg</span></td>
-                  <td>انتبه لعدم تجاوز الجرعة القصوى للبالغين (<span class="en-term">Maximum Adult Dose Ceiling</span>) في الأطفال طوال القامة أو البدناء!</td>
+                  <td data-label="الفئة العمرية للطفل"><strong>3. أطفال سن المدرسة <bdi dir="ltr" class="paren-unit">(<span class="en-term">School-Aged 6 – 12 Years</span>)</bdi></strong></td>
+                  <td data-label="المعادلة الرياضية الحاكمة للوزن ( Weight Formula in kg )"><strong><span class="math-pill">Weight (kg) = (Age in Years &times; 3) + 7</span></strong></td>
+                  <td data-label="مثال تطبيقي مباشر بالترياج">طفل عمره <span class="math-pill">7 سنوات</span>:<br><span class="math-pill">(7 &times; 3) + 7 = 28 kg</span></td>
+                  <td data-label="الخصوصية الفسيولوجية والجرعية">انتبه لعدم تجاوز الجرعة القصوى للبالغين <bdi dir="ltr" class="paren-unit">(<span class="en-term">Maximum Adult Dose Ceiling</span>)</bdi> في الأطفال طوال القامة أو البدناء!</td>
                 </tr>
               </tbody>
             </table>
@@ -1757,29 +1782,29 @@
           <div class="micro-header-left">
             <input type="checkbox" class="micro-complete-cb" data-id="ms2" onchange="onCompleteChange(this, event)" />
             <span class="micro-num-badge">Micro-Section 2 • Subsection A</span>
-            <h2 class="micro-title">عمارة حساب الجرعات (<span class="en-term">Dose/Weight/Frequency</span>)، حوكمة تطبيق (<span class="en-term">EgyDose Logic</span>)، ومثلث الكوارث الدوائية (<span class="en-term">Paracetamol Drops, Ibuprofen AKI &amp; Steroid Drops</span>)</h2>
+            <h2 class="micro-title">عمارة حساب الجرعات <bdi dir="ltr" class="paren-unit">(<span class="en-term">Dose/Weight/Frequency</span>)</bdi>، حوكمة تطبيق <bdi dir="ltr" class="paren-unit">(<span class="en-term">EgyDose Logic</span>)</bdi>، ومثلث الكوارث الدوائية <bdi dir="ltr">(&#8288;<span class="en-term">Paracetamol Drops, Ibuprofen AKI &amp; Steroid Drops</span>&#8288;)</bdi></h2>
           </div>
           <span>▼</span>
         </div>
         <div class="micro-body">
-          <h3 class="section-h3">1. الخطوات الثلاث لتحويل الجرعة من (<span class="en-term">mg/kg</span>) إلى سنتيمترات بالسرنجة (<span class="en-term">Bedside mg-to-mL Conversion</span>)</h3>
+          <h3 class="section-h3">1. الخطوات الثلاث لتحويل الجرعة من <bdi dir="ltr" class="paren-unit">(<span class="en-term">mg/kg</span>)</bdi> إلى سنتيمترات بالسرنجة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Bedside mg-to-mL Conversion</span>)</bdi></h3>
           <div class="formula-box">
-            • <strong>الخطوة 1 — حساب الجرعة اليومية الإجمالية (<span class="en-term">Total Daily Dose in mg</span>):</strong> <span class="math-pill">Daily Dose (mg) = Weight (kg) &times; Standard Dose (mg/kg/day)</span>.<br>
-            • <strong>الخطوة 2 — تقسيم الجرعة حسب عدد المرات (<span class="en-term">Single Dose by Frequency</span>):</strong> نقسم الإجمالي على <span class="math-pill">2 (Q12H)</span> أو <span class="math-pill">3 (Q8H)</span> أو <span class="math-pill">4 (Q6H)</span>.<br>
-            • <strong>الخطوة 3 — معادلة التحويل الحجمي بالسرنجة (<span class="en-term">Dose-to-Volume Equation</span>):</strong><br>
+            • <strong>الخطوة 1 — حساب الجرعة اليومية الإجمالية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Total Daily Dose in mg</span>)</bdi>:</strong> <span class="math-pill">Daily Dose (mg) = Weight (kg) &times; Standard Dose (mg/kg/day)</span>.<br>
+            • <strong>الخطوة 2 — تقسيم الجرعة حسب عدد المرات <bdi dir="ltr" class="paren-unit">(<span class="en-term">Single Dose by Frequency</span>)</bdi>:</strong> نقسم الإجمالي على <span class="math-pill">2 (Q12H)</span> أو <span class="math-pill">3 (Q8H)</span> أو <span class="math-pill">4 (Q6H)</span>.<br>
+            • <strong>الخطوة 3 — معادلة التحويل الحجمي بالسرنجة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Dose-to-Volume Equation</span>)</bdi>:</strong><br>
             <strong><span class="math-pill">Single Dose Volume (mL / cc) = [ Required Single Dose (mg) &times; 5 mL ] &divide; Bottle Concentration (mg per 5 mL)</span></strong><br>
             <em>(مثال: طفل <span class="math-pill">10 kg</span> يحتاج <span class="math-pill">40 mg/kg/day</span> مقسمة كل 12 ساعة من شراب تركيزه <span class="math-pill">250 mg/5 mL</span> ➔ اليومي = <span class="math-pill">400 mg</span> ➔ الجرعة الواحدة = <span class="math-pill">200 mg</span> ➔ الحجم بالسرنجة = <span class="math-pill">(200 &times; 5) &divide; 250 = 4 mL</span> كل 12 ساعة).</em>
           </div>
 
-          <h3 class="section-h3">2. حوكمة تطبيق (<span class="en-term">EgyDose Application</span>) ومصيدة خطأ العلامة العشرية (<span class="en-term">10x Data-Entry Fatal Error</span>)</h3>
+          <h3 class="section-h3">2. حوكمة تطبيق <bdi dir="ltr" class="paren-unit">(<span class="en-term">EgyDose Application</span>)</bdi> ومصيدة خطأ العلامة العشرية <bdi dir="ltr" class="paren-unit">(<span class="en-term">10x Data-Entry Fatal Error</span>)</bdi></h3>
           <p style="margin-bottom:0.65rem;">
-            يختصر تطبيق <span class="en-term">EgyDose</span> الوقت في عيادات وطوارئ مصر بربط الوزن مباشرة بتركيزات العلب المصرية؛ لكن استخدامه بدون «مراجعة عقلية وفسيولوجية (<span class="en-term">Mental Plausibility Sanity Check</span>)» قد يتحول إلى كارثة: إذا أدخل الطبيب وزن رضيع مبتسر <span class="math-pill">15 kg</span> بدلاً من <span class="math-pill">1.5 kg</span> (بسبب سقوط النقطة العشرية على شاشة الهاتف)، سيخرج التطبيق جرعة <strong>أكبر بـ 10 أضعاف (<span class="en-term">10-Fold Overdose</span>)</strong>! لذا يلتزم الطبيب بعقد التدقيق المزدوج (<span class="en-term">Double-Check Contract</span>): راقب منطقية الحجم الخارج (رضيع صغير لا يبلع 5 أو 6 مل من دواء مركز أبداً!) وطابقه بمعادلة الـ <span class="math-pill">(mg &times; 5) &divide; Conc</span>.
+            يختصر تطبيق <span class="en-term">EgyDose</span> الوقت في عيادات وطوارئ مصر بربط الوزن مباشرة بتركيزات العلب المصرية؛ لكن استخدامه بدون «مراجعة عقلية وفسيولوجية <bdi dir="ltr">(&#8288;<span class="en-term">Mental Plausibility Sanity Check</span>&#8288;)</bdi>» قد يتحول إلى كارثة: إذا أدخل الطبيب وزن رضيع مبتسر <span class="math-pill">15 kg</span> بدلاً من <span class="math-pill">1.5 kg</span> (بسبب سقوط النقطة العشرية على شاشة الهاتف)، سيخرج التطبيق جرعة <strong>أكبر بـ 10 أضعاف <bdi dir="ltr" class="paren-unit">(<span class="en-term">10-Fold Overdose</span>)</bdi></strong>! لذا يلتزم الطبيب بعقد التدقيق المزدوج <bdi dir="ltr" class="paren-unit">(<span class="en-term">Double-Check Contract</span>)</bdi>: راقب منطقية الحجم الخارج (رضيع صغير لا يبلع 5 أو 6 مل من دواء مركز أبداً!) وطابقه بمعادلة الـ <span class="math-pill">(mg &times; 5) &divide; Conc</span>.
           </p>
 
-          <h3 class="section-h3">3. رادار اصطياد الكوارث الدوائية الثلاث في أطفال مصر (<span class="en-term">The 3 Lethal Pediatric Medication Traps</span>)</h3>
+          <h3 class="section-h3">3. رادار اصطياد الكوارث الدوائية الثلاث في أطفال مصر <bdi dir="ltr">(&#8288;<span class="en-term">The 3 Lethal Pediatric Medication Traps</span>&#8288;)</bdi></h3>
           <div class="grid-3">
             <div class="info-card" style="border-top:4px solid var(--danger);">
-              <h4 style="color:var(--danger);font-weight:900;">🧪 1. تسمم الكبد الصاعق بنقط الباراسيتامول (<span class="en-term">NAPQI Hepatotoxicity Trap</span>)</h4>
+              <h4 style="color:var(--danger);font-weight:900;">🧪 1. تسمم الكبد الصاعق بنقط الباراسيتامول <bdi dir="ltr" class="paren-unit">(<span class="en-term">NAPQI Hepatotoxicity Trap</span>)</bdi></h4>
               <p style="font-size:0.88rem;margin-top:0.35rem;">
                 • <strong>الفخ:</strong> كتابة «سيتال 3 سم» للرضيع، فتصرف الأم <span class="trade-pill">Cetal Drops (100mg/1mL)</span> بدلاً من <span class="trade-pill">Cetal Syrup (120mg/5mL = 24mg/1mL)</span>!<br>
                 • <strong>الكارثة:</strong> الـ <span class="math-pill">3 mL</span> من النقط تحتوي على <span class="math-pill">300 mg</span> دفعة واحدة! تستنزف مخزون الـ <span class="en-term">Hepatic Glutathione</span> فيتراكم المستقلب السام <strong><span class="en-term">NAPQI</span></strong> ويفجر <span class="en-term">Fulminant Hepatic Necrosis</span>!
@@ -1787,18 +1812,18 @@
             </div>
 
             <div class="info-card" style="border-top:4px solid var(--warning);">
-              <h4 style="color:var(--warning);font-weight:900;">🫘 2. الفشل الكلوي الحاد بالإيبوبروفين (<span class="en-term">Ibuprofen-Induced AKI Trap</span>)</h4>
+              <h4 style="color:var(--warning);font-weight:900;">🫘 2. الفشل الكلوي الحاد بالإيبوبروفين <bdi dir="ltr" class="paren-unit">(<span class="en-term">Ibuprofen-Induced AKI Trap</span>)</bdi></h4>
               <p style="font-size:0.88rem;margin-top:0.35rem;">
-                • <strong>الفخ:</strong> إعطاء <span class="trade-pill">Brufen / Megafen</span> لطفل ساخن يعاني من نزلة معوية وجفاف (<span class="en-term">Hypovolemia</span>) أو رضيع عمره <span class="math-pill">&lt; 6 شهور</span>.<br>
-                • <strong>الكارثة:</strong> تعتمد الكلية أثناء الجفاف على الـ <span class="en-term">Prostaglandins</span> لتوسيع الشرين الوارد (<span class="en-term">Afferent Arteriole</span>)؛ غلقها بالـ <span class="en-term">NSAID</span> يخنق النفرونات ويفجر <span class="en-term">Acute Tubular Necrosis (AKI)</span> وانقطاع البول!
+                • <strong>الفخ:</strong> إعطاء <span class="trade-pill">Brufen / Megafen</span> لطفل ساخن يعاني من نزلة معوية وجفاف <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hypovolemia</span>)</bdi> أو رضيع عمره <span class="math-pill">&lt; 6 شهور</span>.<br>
+                • <strong>الكارثة:</strong> تعتمد الكلية أثناء الجفاف على الـ <span class="en-term">Prostaglandins</span> لتوسيع الشرين الوارد <bdi dir="ltr" class="paren-unit">(<span class="en-term">Afferent Arteriole</span>)</bdi>؛ غلقها بالـ <span class="en-term">NSAID</span> يخنق النفرونات ويفجر <span class="en-term">Acute Tubular Necrosis (AKI)</span> وانقطاع البول!
               </p>
             </div>
 
             <div class="info-card" style="border-top:4px solid #7c3aed;">
-              <h4 style="color:#7c3aed;font-weight:900;">🛑 3. كارثة شراب ونقط الكورتيزون المتكررة (<span class="en-term">Phenadone / Apidone Trap</span>)</h4>
+              <h4 style="color:#7c3aed;font-weight:900;">🛑 3. كارثة شراب ونقط الكورتيزون المتكررة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Phenadone / Apidone Trap</span>)</bdi></h4>
               <p style="font-size:0.88rem;margin-top:0.35rem;">
                 • <strong>الفخ بمصر:</strong> استخدام <span class="trade-pill">Apidone / Phenadone / Vendexine</span> (<span class="generic-pill">Dexamethasone + Chlorpheniramine</span>) كدواء كحة روتيني أو «فاتح شهية» لأسابيع!<br>
-                • <strong>الكارثة:</strong> الديكساميثازون كورتيزون طويل المفعول يثبط المحور الكظري (<span class="en-term">HPA-Axis Suppression</span>) ويسبب <span class="en-term">Iatrogenic Cushing's Syndrome</span> وصدمة كظرية قاتلة (<span class="en-term">Addisonian Crisis</span>) عند إيقافه المفاجئ!
+                • <strong>الكارثة:</strong> الديكساميثازون كورتيزون طويل المفعول يثبط المحور الكظري <bdi dir="ltr" class="paren-unit">(<span class="en-term">HPA-Axis Suppression</span>)</bdi> ويسبب <span class="en-term">Iatrogenic Cushing's Syndrome</span> وصدمة كظرية قاتلة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Addisonian Crisis</span>)</bdi> عند إيقافه المفاجئ!
               </p>
             </div>
           </div>
@@ -1813,12 +1838,12 @@
           <div class="micro-header-left">
             <input type="checkbox" class="micro-complete-cb" data-id="ms3" onchange="onCompleteChange(this, event)" />
             <span class="micro-num-badge">Micro-Section 3 • Subsection B</span>
-            <h2 class="micro-title">التفكيك الحجمي بجانب السرير (<span class="en-term">Bedside Volumetric Decoding</span>)، قاعدة السوائل (<span class="en-term">Holliday-Segar 4-2-1</span>)، وحظر الملعقة المنزلية</h2>
+            <h2 class="micro-title">التفكيك الحجمي بجانب السرير <bdi dir="ltr" class="paren-unit">(<span class="en-term">Bedside Volumetric Decoding</span>)</bdi>، قاعدة السوائل <bdi dir="ltr" class="paren-unit">(<span class="en-term">Holliday-Segar 4-2-1</span>)</bdi>، وحظر الملعقة المنزلية</h2>
           </div>
           <span>▼</span>
         </div>
         <div class="micro-body">
-          <h3 class="section-h3">1. السيناريو التطبيقي للتدقيق المتبادل بين المعادلة اليدوية وتطبيق (<span class="en-term">EgyDose</span>)</h3>
+          <h3 class="section-h3">1. السيناريو التطبيقي للتدقيق المتبادل بين المعادلة اليدوية وتطبيق <bdi dir="ltr" class="paren-unit">(<span class="en-term">EgyDose</span>)</bdi></h3>
           <div class="alert-box alert-success">
             <strong>✅ مثال الميدان القياسي (طفل وزنه 12 كجم مصاب بالتهاب رئوي يحتاج 80 mg/kg/day من Amoxicillin 400mg/5mL مقسمة Q12H):</strong><br>
             1) <strong>الجرعة اليومية بالمليجرام:</strong> <span class="math-pill">12 kg &times; 80 mg/kg/day = 960 mg/day</span>.<br>
@@ -1827,35 +1852,35 @@
             4) <strong>المطابقة مع <span class="en-term">EgyDose</span>:</strong> عند تطابق الـ <span class="math-pill">6 mL</span> يدوياً ورقمياً، تُكتب في الروشتة مع إلزام الأم باستخدام <strong>سرنجة بلاستيكية مدرجة منزوعة السن</strong> وحظر ملاعق الشاي المنزلية تماماً!
           </div>
 
-          <h3 class="section-h3">2. قاعدة هوليداي-سيجار (<span class="en-term">Holliday-Segar 4-2-1 Rule</span>) ومنع الوذمة الدماغية (<span class="en-term">Preventing Cerebral Edema</span>)</h3>
+          <h3 class="section-h3">2. قاعدة هوليداي-سيجار <bdi dir="ltr" class="paren-unit">(<span class="en-term">Holliday-Segar 4-2-1 Rule</span>)</bdi> ومنع الوذمة الدماغية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Preventing Cerebral Edema</span>)</bdi></h3>
           <div class="table-wrap">
             <table class="clinical-table">
               <thead>
                 <tr>
                   <th>الوزن الفعلي للطفل بالاستقبال</th>
-                  <th>طريقة الحساب الفسيولوجي (<span class="en-term">4-2-1 Hourly Rule</span>)</th>
-                  <th>معدل التدفق بالساعة (<span class="en-term">= Micro-drops/min</span>)</th>
+                  <th>طريقة الحساب الفسيولوجي <bdi dir="ltr" class="paren-unit">(<span class="en-term">4-2-1 Hourly Rule</span>)</bdi></th>
+                  <th>معدل التدفق بالساعة <bdi dir="ltr" class="paren-unit">(<span class="en-term">= Micro-drops/min</span>)</bdi></th>
                   <th>الخطر الباثوفسيولوجي عند العشوائية</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>أقل من 10 كجم (<span class="math-pill">e.g., 8 kg Infant</span>)</strong></td>
-                  <td>الوزن بالكامل &times; <span class="math-pill">4 mL/kg/hr</span></td>
-                  <td><span class="math-pill">8 &times; 4 = 32 mL/hr</span> (<span class="math-pill">32 micro-drops/min</span>)</td>
-                  <td>نقص التدفق: جفاف وفشل كلوي | زيادة التدفق أو محلول بدون صوديوم: <span class="en-term">Acute Hyponatremic Cerebral Edema</span>.</td>
+                  <td data-label="الوزن الفعلي للطفل بالاستقبال"><strong>أقل من 10 كجم (<span class="math-pill">e.g., 8 kg Infant</span>)</strong></td>
+                  <td data-label="طريقة الحساب الفسيولوجي ( 4-2-1 Hourly Rule )">الوزن بالكامل &times; <span class="math-pill">4 mL/kg/hr</span></td>
+                  <td data-label="معدل التدفق بالساعة ( = Micro-drops/min )"><span class="math-pill">8 &times; 4 = 32 mL/hr</span> (<span class="math-pill">32 micro-drops/min</span>)</td>
+                  <td data-label="الخطر الباثوفسيولوجي عند العشوائية">نقص التدفق: جفاف وفشل كلوي | زيادة التدفق أو محلول بدون صوديوم: <span class="en-term">Acute Hyponatremic Cerebral Edema</span>.</td>
                 </tr>
                 <tr>
-                  <td><strong>من 11 إلى 20 كجم (<span class="math-pill">e.g., 15 kg Toddler</span>)</strong></td>
-                  <td><span class="math-pill">40 mL/hr</span> ثابتة + (<span class="math-pill">الوزن فوق 10 &times; 2 mL/hr</span>)</td>
-                  <td><span class="math-pill">40 + (5 &times; 2) = 50 mL/hr</span> (<span class="math-pill">50 micro-drops/min</span>)</td>
-                  <td>اختلال الإلكتروليتات وارتشاح رئوي إذا تُرك الخرطوم مفتوحاً بدون جهاز <span class="en-term">Micro-drip / Volutrol</span>.</td>
+                  <td data-label="الوزن الفعلي للطفل بالاستقبال"><strong>من 11 إلى 20 كجم (<span class="math-pill">e.g., 15 kg Toddler</span>)</strong></td>
+                  <td data-label="طريقة الحساب الفسيولوجي ( 4-2-1 Hourly Rule )"><span class="math-pill">40 mL/hr</span> ثابتة + (<span class="math-pill">الوزن فوق 10 &times; 2 mL/hr</span>)</td>
+                  <td data-label="معدل التدفق بالساعة ( = Micro-drops/min )"><span class="math-pill">40 + (5 &times; 2) = 50 mL/hr</span> (<span class="math-pill">50 micro-drops/min</span>)</td>
+                  <td data-label="الخطر الباثوفسيولوجي عند العشوائية">اختلال الإلكتروليتات وارتشاح رئوي إذا تُرك الخرطوم مفتوحاً بدون جهاز <span class="en-term">Micro-drip / Volutrol</span>.</td>
                 </tr>
                 <tr>
-                  <td><strong>أكثر من 20 كجم (<span class="math-pill">e.g., 25 kg Child</span>)</strong></td>
-                  <td><span class="math-pill">60 mL/hr</span> ثابتة + (<span class="math-pill">الوزن فوق 20 &times; 1 mL/hr</span>)</td>
-                  <td><span class="math-pill">60 + (5 &times; 1) = 65 mL/hr</span> (<span class="math-pill">65 micro-drops/min</span>)</td>
-                  <td>هبوط صوديوم الدم الحاد المستحث بالمحاليل منخفضة التوتر (<span class="en-term">Hospital-Acquired Hyponatremia</span>).</td>
+                  <td data-label="الوزن الفعلي للطفل بالاستقبال"><strong>أكثر من 20 كجم (<span class="math-pill">e.g., 25 kg Child</span>)</strong></td>
+                  <td data-label="طريقة الحساب الفسيولوجي ( 4-2-1 Hourly Rule )"><span class="math-pill">60 mL/hr</span> ثابتة + (<span class="math-pill">الوزن فوق 20 &times; 1 mL/hr</span>)</td>
+                  <td data-label="معدل التدفق بالساعة ( = Micro-drops/min )"><span class="math-pill">60 + (5 &times; 1) = 65 mL/hr</span> (<span class="math-pill">65 micro-drops/min</span>)</td>
+                  <td data-label="الخطر الباثوفسيولوجي عند العشوائية">هبوط صوديوم الدم الحاد المستحث بالمحاليل منخفضة التوتر <bdi dir="ltr">(&#8288;<span class="en-term">Hospital-Acquired Hyponatremia</span>&#8288;)</bdi>.</td>
                 </tr>
               </tbody>
             </table>
@@ -1871,7 +1896,7 @@
           <div class="micro-header-left">
             <input type="checkbox" class="micro-complete-cb" data-id="ms4" onchange="onCompleteChange(this, event)" />
             <span class="micro-num-badge">Micro-Section 4 • Subsection B</span>
-            <h2 class="micro-title">معادلة شورتز لتصفية الكلى (<span class="en-term">Pediatric Schwartz eGFR Formula</span>)، مراقبة الـ (<span class="en-term">Aminoglycoside TDM</span>)، ورادار إنزيمات الكبد (<span class="en-term">ALT/AST</span>)</h2>
+            <h2 class="micro-title">معادلة شورتز لتصفية الكلى <bdi dir="ltr">(&#8288;<span class="en-term">Pediatric Schwartz eGFR Formula</span>&#8288;)</bdi>، مراقبة الـ <bdi dir="ltr" class="paren-unit">(<span class="en-term">Aminoglycoside TDM</span>)</bdi>، ورادار إنزيمات الكبد <bdi dir="ltr" class="paren-unit">(<span class="en-term">ALT/AST</span>)</bdi></h2>
           </div>
           <span>▼</span>
         </div>
@@ -1880,18 +1905,18 @@
             <strong>🚨 الخدعة المخبرية الكبرى في أطفال مصر:</strong> رقم كرياتينين <span class="math-pill">Serum Creatinine = 0.8 mg/dL</span> يبدو طبيعياً لو قارنته بنطاق البالغين، لكن في طفل عمره سنتان وطوله <span class="math-pill">80 cm</span> يعني أن <span class="math-pill">eGFR = 55 mL/min/1.73m&sup2;</span> (أي أنه فقد ما يقرب من نصف وظيفة كليتيه ويدخل في <span class="en-term">CKD Stage 3</span>)!
           </div>
 
-          <h3 class="section-h3">1. الهندسة الكلوية للأطفال: معادلة شورتز (<span class="en-term">Schwartz Formula</span>) وضوابط الـ (<span class="en-term">Renal Dose Adjustment</span>)</h3>
+          <h3 class="section-h3">1. الهندسة الكلوية للأطفال: معادلة شورتز <bdi dir="ltr" class="paren-unit">(<span class="en-term">Schwartz Formula</span>)</bdi> وضوابط الـ <bdi dir="ltr" class="paren-unit">(<span class="en-term">Renal Dose Adjustment</span>)</bdi></h3>
           <div class="formula-box">
             <strong><span class="math-pill">Pediatric eGFR (mL/min/1.73m&sup2;) = [ K &times; Height / Length (cm) ] &divide; Serum Creatinine (mg/dL)</span></strong><br>
-            • <strong>قيم الثابت الفسيولوجي (<span class="en-term">Constant K</span>):</strong><br>
-            - المبتسرون (<span class="en-term">Preterm Infants</span>): <span class="math-pill">K = 0.33</span>.<br>
-            - الرضع مكتملي النمو حتى عمر سنة (<span class="en-term">Full-Term Infants &lt; 1 Year</span>): <span class="math-pill">K = 0.45</span>.<br>
-            - الأطفال من سن سنة إلى 12 سنة (<span class="en-term">Children 1 – 12 Years</span>): <span class="math-pill">K = 0.55</span>.<br>
-            - المراهقون الذكور (<span class="en-term">Adolescent Males &gt; 12 Years</span>): <span class="math-pill">K = 0.70</span>.<br>
+            • <strong>قيم الثابت الفسيولوجي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Constant K</span>)</bdi>:</strong><br>
+            - المبتسرون <bdi dir="ltr" class="paren-unit">(<span class="en-term">Preterm Infants</span>)</bdi>: <span class="math-pill">K = 0.33</span>.<br>
+            - الرضع مكتملي النمو حتى عمر سنة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Full-Term Infants &lt; 1 Year</span>)</bdi>: <span class="math-pill">K = 0.45</span>.<br>
+            - الأطفال من سن سنة إلى 12 سنة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Children 1 – 12 Years</span>)</bdi>: <span class="math-pill">K = 0.55</span>.<br>
+            - المراهقون الذكور <bdi dir="ltr" class="paren-unit">(<span class="en-term">Adolescent Males &gt; 12 Years</span>)</bdi>: <span class="math-pill">K = 0.70</span>.<br>
             • <strong>ضابط إدخال البيانات على <span class="en-term">EgyDose</span>:</strong> لا تترك خانة الـ <span class="en-term">GFR</span> على الوضع الافتراضي (<span class="math-pill">&gt;90</span>)؛ احسب <span class="en-term">Schwartz eGFR</span> بطول الطفل وكرياتينينه أولاً وأدخل الرقم الفعلي لتقليص جرعات الأدوية الكلوية (<span class="generic-pill">Amikacin, Gentamicin, Vancomycin, Acyclovir, Meropenem</span>)!
           </div>
 
-          <h3 class="section-h3">2. مراقبة تركيز الدواء بالدم (<span class="en-term">Therapeutic Drug Monitoring — TDM</span>) وحماية العصب السمعي والكبد</h3>
+          <h3 class="section-h3">2. مراقبة تركيز الدواء بالدم <bdi dir="ltr">(&#8288;<span class="en-term">Therapeutic Drug Monitoring — TDM</span>&#8288;)</bdi> وحماية العصب السمعي والكبد</h3>
           <div class="table-wrap">
             <table class="clinical-table">
               <thead>
@@ -1904,22 +1929,22 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>1. <span class="en-term">Gentamicin / Amikacin Trough Level</span> (مستوى القاع)</strong></td>
-                  <td>يُسحب قبل الجرعة التالية بـ <strong>30 دقيقة</strong>.<br>الخطر: <span class="math-pill">Gentamicin Trough &gt; 2 mcg/mL</span> (أو <span class="math-pill">Amikacin &gt; 5–10 mcg/mL</span>).</td>
-                  <td>تراكم سام داخل خلايا الأنبوب الكلوي القريب (<span class="en-term">Proximal Tubules</span>) وخلايا القوقعة السمعية (<span class="en-term">Cochlear Hair Cells</span>) يفجر <strong>صمماً عصبياً دائماً وبكماً وفشلاً كلوياً</strong>!</td>
-                  <td><strong>توسيع الفاصل الزمني فوراً (<span class="en-term">Extend Dosing Interval: Q8H &rarr; Q12H/Q24H</span>)</strong> أو استبدال المضاد؛ ويُحظر تجاوز 5 أيام بدون <span class="en-term">Trough &amp; Schwartz eGFR</span>.</td>
+                  <td data-label="الفحص المخبري المستهدف"><strong>1. <span class="en-term">Gentamicin / Amikacin Trough Level</span> (مستوى القاع)</strong></td>
+                  <td data-label="توقيت السحب والقراءة الحرجة">يُسحب قبل الجرعة التالية بـ <strong>30 دقيقة</strong>.<br>الخطر: <span class="math-pill">Gentamicin Trough &gt; 2 mcg/mL</span> (أو <span class="math-pill">Amikacin &gt; 5–10 mcg/mL</span>).</td>
+                  <td data-label="الخطر الباثوفسيولوجي الجزيئي">تراكم سام داخل خلايا الأنبوب الكلوي القريب <bdi dir="ltr" class="paren-unit">(<span class="en-term">Proximal Tubules</span>)</bdi> وخلايا القوقعة السمعية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Cochlear Hair Cells</span>)</bdi> يفجر <strong>صمماً عصبياً دائماً وبكماً وفشلاً كلوياً</strong>!</td>
+                  <td data-label="القرار الطبي الإنقاذي الفوري لقلمك"><strong>توسيع الفاصل الزمني فوراً <bdi dir="ltr">(&#8288;<span class="en-term">Extend Dosing Interval: Q8H &rarr; Q12H/Q24H</span>&#8288;)</bdi></strong> أو استبدال المضاد؛ ويُحظر تجاوز 5 أيام بدون <span class="en-term">Trough &amp; Schwartz eGFR</span>.</td>
                 </tr>
                 <tr>
-                  <td><strong>2. <span class="en-term">Gentamicin / Amikacin Peak Level</span> (مستوى القمة)</strong></td>
-                  <td>يُسحب بعد <strong>30 دقيقة</strong> من انتهاء التقطير الوريدي.</td>
-                  <td>يقيس كفاءة القتل البكتيري المعتمد على التركيز (<span class="en-term">Concentration-Dependent Bactericidal Activity</span>).</td>
-                  <td>ضبط مقدار الجرعة الواحدة (<span class="math-pill">mg/kg</span>) لتحقيق <span class="math-pill">Peak / MIC Ratio &ge; 8–10</span>.</td>
+                  <td data-label="الفحص المخبري المستهدف"><strong>2. <span class="en-term">Gentamicin / Amikacin Peak Level</span> (مستوى القمة)</strong></td>
+                  <td data-label="توقيت السحب والقراءة الحرجة">يُسحب بعد <strong>30 دقيقة</strong> من انتهاء التقطير الوريدي.</td>
+                  <td data-label="الخطر الباثوفسيولوجي الجزيئي">يقيس كفاءة القتل البكتيري المعتمد على التركيز <bdi dir="ltr">(&#8288;<span class="en-term">Concentration-Dependent Bactericidal Activity</span>&#8288;)</bdi>.</td>
+                  <td data-label="القرار الطبي الإنقاذي الفوري لقلمك">ضبط مقدار الجرعة الواحدة (<span class="math-pill">mg/kg</span>) لتحقيق <span class="math-pill">Peak / MIC Ratio &ge; 8–10</span>.</td>
                 </tr>
                 <tr>
-                  <td><strong>3. إنزيمات الكبد (<span class="en-term">ALT &amp; AST</span>)</strong></td>
-                  <td>ارتفاع يتجاوز <strong><span class="math-pill">&gt; 3&times; Upper Limit of Normal (ULN)</span></strong>.</td>
-                  <td>انحلال ونخر حاد في خلايا الكبد (<span class="en-term">Acute Hepatocellular Necrosis</span>).</td>
-                  <td><strong>الإيقاف الفوري للباراسيتامول والأدوية الكبدية (<span class="generic-pill">Fluconazole / Valproate</span>)</strong> والاعتماد على الكمادات الفاترة (<span class="en-term">Physical Cooling</span>).</td>
+                  <td data-label="الفحص المخبري المستهدف"><strong>3. إنزيمات الكبد <bdi dir="ltr" class="paren-unit">(<span class="en-term">ALT &amp; AST</span>)</bdi></strong></td>
+                  <td data-label="توقيت السحب والقراءة الحرجة">ارتفاع يتجاوز <strong><span class="math-pill">&gt; 3&times; Upper Limit of Normal (ULN)</span></strong>.</td>
+                  <td data-label="الخطر الباثوفسيولوجي الجزيئي">انحلال ونخر حاد في خلايا الكبد <bdi dir="ltr" class="paren-unit">(<span class="en-term">Acute Hepatocellular Necrosis</span>)</bdi>.</td>
+                  <td data-label="القرار الطبي الإنقاذي الفوري لقلمك"><strong>الإيقاف الفوري للباراسيتامول والأدوية الكبدية (<span class="generic-pill">Fluconazole / Valproate</span>)</strong> والاعتماد على الكمادات الفاترة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Physical Cooling</span>)</bdi>.</td>
                 </tr>
               </tbody>
             </table>
@@ -1935,15 +1960,15 @@
           <div class="micro-header-left">
             <input type="checkbox" class="micro-complete-cb" data-id="ms5" onchange="onCompleteChange(this, event)" />
             <span class="micro-num-badge">Micro-Section 5 • Subsection C</span>
-            <h2 class="micro-title">الفلسفة الصيدلانية للمضادات الحيوية وخافضات الحرارة: قانون (<span class="trade-pill">Augmentin ES 14:1 — 90 mg/kg/day</span>) وفخ (<span class="en-term">Drops vs Syrup NAPQI Catastrophe</span>)</h2>
+            <h2 class="micro-title">الفلسفة الصيدلانية للمضادات الحيوية وخافضات الحرارة: قانون (<span class="trade-pill">Augmentin ES 14:1 — 90 mg/kg/day</span>) وفخ <bdi dir="ltr">(&#8288;<span class="en-term">Drops vs Syrup NAPQI Catastrophe</span>&#8288;)</bdi></h2>
           </div>
           <span>▼</span>
         </div>
         <div class="micro-body">
-          <h3 class="section-h3">1. هندسة الجرعة العالية للأموكسيسيلين/كلافولانات (<span class="en-term">High-Dose 90 mg/kg/day &amp; The 14:1 Ratio Law</span>)</h3>
+          <h3 class="section-h3">1. هندسة الجرعة العالية للأموكسيسيلين/كلافولانات <bdi dir="ltr">(&#8288;<span class="en-term">High-Dose 90 mg/kg/day &amp; The 14:1 Ratio Law</span>&#8288;)</bdi></h3>
           <ul class="clinical-list">
-            <li><strong>لماذا نحتاج <span class="math-pill">80 – 90 mg/kg/day</span> في التهاب الأذن الوسطى الحاد (<span class="en-term">Acute Otitis Media — AOM</span>) والالتهاب الرئوي؟</strong> طورت بكتيريا المكورات الرئوية (<span class="en-term">Streptococcus pneumoniae</span>) في مصر مقاومة عبر تعديل بروتينات الـ (<span class="en-term">Altered Penicillin-Binding Proteins — PBPs</span>)، ولا يمكن كسر حاجز الـ <span class="en-term">MIC</span> في سائل الأذن الوسطى إلا برفع جرعة الـ <span class="generic-pill">Amoxicillin</span> إلى <span class="math-pill">90 mg/kg/day</span> مقسمة كل 12 ساعة.</li>
-            <li><strong>فخ الإسهال الكيميائي من الكلافولانات (<span class="en-term">Clavulanate Motility Toxicity</span>):</strong> حمض الكلافولانيك يحفز التقلصات المعوية بشدة اذا تجاوز <span class="math-pill">10 mg/kg/day</span>. إذا كتبت للطفل عيارات النسبة القديمة <span class="math-pill">7:1 أو 4:1</span> (مثل <span class="trade-pill">Augmentin 312mg</span> أو <span class="trade-pill">457mg</span> العادي) وضاعفت الحجم للوصول إلى 90 مجم/كجم، ستُسمم أمعاء الطفل بكمية مضاعفة من الكلافولانات وتفجر إسهالاً مائياً وجفافاً!</li>
+            <li><strong>لماذا نحتاج <span class="math-pill">80 – 90 mg/kg/day</span> في التهاب الأذن الوسطى الحاد <bdi dir="ltr" class="paren-unit">(<span class="en-term">Acute Otitis Media — AOM</span>)</bdi> والالتهاب الرئوي؟</strong> طورت بكتيريا المكورات الرئوية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Streptococcus pneumoniae</span>)</bdi> في مصر مقاومة عبر تعديل بروتينات الـ <bdi dir="ltr">(&#8288;<span class="en-term">Altered Penicillin-Binding Proteins — PBPs</span>&#8288;)</bdi>، ولا يمكن كسر حاجز الـ <span class="en-term">MIC</span> في سائل الأذن الوسطى إلا برفع جرعة الـ <span class="generic-pill">Amoxicillin</span> إلى <span class="math-pill">90 mg/kg/day</span> مقسمة كل 12 ساعة.</li>
+            <li><strong>فخ الإسهال الكيميائي من الكلافولانات <bdi dir="ltr" class="paren-unit">(<span class="en-term">Clavulanate Motility Toxicity</span>)</bdi>:</strong> حمض الكلافولانيك يحفز التقلصات المعوية بشدة اذا تجاوز <span class="math-pill">10 mg/kg/day</span>. إذا كتبت للطفل عيارات النسبة القديمة <span class="math-pill">7:1 أو 4:1</span> (مثل <span class="trade-pill">Augmentin 312mg</span> أو <span class="trade-pill">457mg</span> العادي) وضاعفت الحجم للوصول إلى 90 مجم/كجم، ستُسمم أمعاء الطفل بكمية مضاعفة من الكلافولانات وتفجر إسهالاً مائياً وجفافاً!</li>
             <li><strong>الحل الصيدلاني في مصر وعبر <span class="en-term">EgyDose</span>:</strong> اختر حصرياً المستحضرات المصممة بنسبة <strong><span class="math-pill">14:1</span></strong> وعلى رأسها <strong><span class="brand-crown">👑 Augmentin ES 600mg/5mL</span></strong> (يحتوي على <span class="math-pill">600 mg Amoxicillin + 42.9 mg Clavulanate</span> فقط في كل 5 مل!) بحيث تعطي الـ <span class="math-pill">90 mg/kg/day</span> كاملة بأقل جرعة كلافولانات ممكنة!</li>
           </ul>
 
@@ -1961,32 +1986,32 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong><span class="trade-pill">Cetal / Paramol Drops</span> (نقط فم للرضع)</strong></td>
-                  <td><strong><span class="math-pill">100 mg / 1 mL</span></strong><br>(نحو 3–4 مجم لكل نقطة)</td>
-                  <td><span class="math-pill">10 – 15 mg/kg/dose</span> كل 6 ساعات (Max <span class="math-pill">60–75 mg/kg/d</span>)</td>
-                  <td>اختيار تبويب <strong><span class="en-term">Oral Drops</span></strong> حصرياً لإخراج الجرعة بعدد النقط أو بأجزاء المليلتر الدقيقة.</td>
-                  <td><strong>كارثة <span class="en-term">Fulminant Hepatic Necrosis (NAPQI)</span></strong> إذا أُعطيت بحجم الشراب (<span class="math-pill">3–5 mL</span>)!</td>
+                  <td data-label="المستحضر التجاري بمصر"><strong><span class="trade-pill">Cetal / Paramol Drops</span> (نقط فم للرضع)</strong></td>
+                  <td data-label="التركيز الفعلي على العلبة"><strong><span class="math-pill">100 mg / 1 mL</span></strong><br>(نحو 3–4 مجم لكل نقطة)</td>
+                  <td data-label="الجرعة الفسيولوجية القياسية"><span class="math-pill">10 – 15 mg/kg/dose</span> كل 6 ساعات (Max <span class="math-pill">60–75 mg/kg/d</span>)</td>
+                  <td data-label="واجهة الأمان في تطبيق EgyDose">اختيار تبويب <strong><span class="en-term">Oral Drops</span></strong> حصرياً لإخراج الجرعة بعدد النقط أو بأجزاء المليلتر الدقيقة.</td>
+                  <td data-label="الخطر الباثوفسيولوجي عند الخلط أو العشوائية"><strong>كارثة <span class="en-term">Fulminant Hepatic Necrosis (NAPQI)</span></strong> إذا أُعطيت بحجم الشراب (<span class="math-pill">3–5 mL</span>)!</td>
                 </tr>
                 <tr>
-                  <td><strong><span class="trade-pill">Cetal / Paramol / Abimol Syrup</span> (شراب)</strong></td>
-                  <td><strong><span class="math-pill">120 mg / 5 mL</span></strong><br>(أو <span class="math-pill">250 mg / 5 mL Forte</span>)</td>
-                  <td><span class="math-pill">10 – 15 mg/kg/dose</span> كل 4–6 ساعات بالسرنجة</td>
-                  <td>اختيار تبويب <strong><span class="en-term">Syrup 120mg/5mL</span></strong> والتأكد من عدم خلطه بتركيز الـ 250.</td>
-                  <td>سمية كبدية تراكمية إذا تخطت الجرعة اليومية <span class="math-pill">75 mg/kg/day</span> أو أُعطي مع أدوية برد تحتوي على باراسيتامول.</td>
+                  <td data-label="المستحضر التجاري بمصر"><strong><span class="trade-pill">Cetal / Paramol / Abimol Syrup</span> (شراب)</strong></td>
+                  <td data-label="التركيز الفعلي على العلبة"><strong><span class="math-pill">120 mg / 5 mL</span></strong><br>(أو <span class="math-pill">250 mg / 5 mL Forte</span>)</td>
+                  <td data-label="الجرعة الفسيولوجية القياسية"><span class="math-pill">10 – 15 mg/kg/dose</span> كل 4–6 ساعات بالسرنجة</td>
+                  <td data-label="واجهة الأمان في تطبيق EgyDose">اختيار تبويب <strong><span class="en-term">Syrup 120mg/5mL</span></strong> والتأكد من عدم خلطه بتركيز الـ 250.</td>
+                  <td data-label="الخطر الباثوفسيولوجي عند الخلط أو العشوائية">سمية كبدية تراكمية إذا تخطت الجرعة اليومية <span class="math-pill">75 mg/kg/day</span> أو أُعطي مع أدوية برد تحتوي على باراسيتامول.</td>
                 </tr>
                 <tr>
-                  <td><strong><span class="trade-pill">Brufen / Marcofen / Contafever Syrup</span></strong></td>
-                  <td><span class="math-pill">100 mg / 5 mL</span><br>(ويوجد تركيز <span class="math-pill">200 mg / 5 mL</span>!)</td>
-                  <td><span class="math-pill">5 – 10 mg/kg/dose</span> كل 6–8 ساعات بعد الأكل</td>
-                  <td>تحديد تركيز العلبة (<span class="math-pill">100 vs 200</span>) بدقة.</td>
-                  <td><strong>محظور تحت عمر 6 شهور، ومحظور في الجفاف والنزلات المعوية (<span class="en-term">Acute Tubular Necrosis / AKI</span>)</strong> وفي الجديري المائي!</td>
+                  <td data-label="المستحضر التجاري بمصر"><strong><span class="trade-pill">Brufen / Marcofen / Contafever Syrup</span></strong></td>
+                  <td data-label="التركيز الفعلي على العلبة"><span class="math-pill">100 mg / 5 mL</span><br>(ويوجد تركيز <span class="math-pill">200 mg / 5 mL</span>!)</td>
+                  <td data-label="الجرعة الفسيولوجية القياسية"><span class="math-pill">5 – 10 mg/kg/dose</span> كل 6–8 ساعات بعد الأكل</td>
+                  <td data-label="واجهة الأمان في تطبيق EgyDose">تحديد تركيز العلبة (<span class="math-pill">100 vs 200</span>) بدقة.</td>
+                  <td data-label="الخطر الباثوفسيولوجي عند الخلط أو العشوائية"><strong>محظور تحت عمر 6 شهور، ومحظور في الجفاف والنزلات المعوية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Acute Tubular Necrosis / AKI</span>)</bdi></strong> وفي الجديري المائي!</td>
                 </tr>
                 <tr>
-                  <td><strong><span class="trade-pill">Augmentin ES 600</span> (أوجمنتين عالي القوة)</strong></td>
-                  <td><span class="math-pill">600 mg / 5 mL</span><br>(نسبة <span class="math-pill">14:1</span>)</td>
-                  <td><strong><span class="math-pill">90 mg/kg/day</span></strong> مقسمة كل 12 ساعة (0.75 مل/كجم كل 12 ساعة)</td>
-                  <td>اختيار <span class="trade-pill">Augmentin ES 600</span> لالتهاب الأذن الوسطى والالتهاب الرئوي المقاوم.</td>
-                  <td>استخدام العيارات العادية بجرعة مضاعفة يسبب إسهالاً كيميائياً عنيفاً من الكلافولانات.</td>
+                  <td data-label="المستحضر التجاري بمصر"><strong><span class="trade-pill">Augmentin ES 600</span> (أوجمنتين عالي القوة)</strong></td>
+                  <td data-label="التركيز الفعلي على العلبة"><span class="math-pill">600 mg / 5 mL</span><br>(نسبة <span class="math-pill">14:1</span>)</td>
+                  <td data-label="الجرعة الفسيولوجية القياسية"><strong><span class="math-pill">90 mg/kg/day</span></strong> مقسمة كل 12 ساعة (0.75 مل/كجم كل 12 ساعة)</td>
+                  <td data-label="واجهة الأمان في تطبيق EgyDose">اختيار <span class="trade-pill">Augmentin ES 600</span> لالتهاب الأذن الوسطى والالتهاب الرئوي المقاوم.</td>
+                  <td data-label="الخطر الباثوفسيولوجي عند الخلط أو العشوائية">استخدام العيارات العادية بجرعة مضاعفة يسبب إسهالاً كيميائياً عنيفاً من الكلافولانات.</td>
                 </tr>
               </tbody>
             </table>
@@ -2002,16 +2027,16 @@
           <div class="micro-header-left">
             <input type="checkbox" class="micro-complete-cb" data-id="ms6" onchange="onCompleteChange(this, event)" />
             <span class="micro-num-badge">Micro-Section 6 • Subsection C</span>
-            <h2 class="micro-title">إنعاش اللحظة الصفرية (<span class="en-term">Zero-Hour PALS Stewardship &amp; Broselow Tape</span>)، تخفيف الأدرينالين (<span class="math-pill">1:10,000</span>)، وبروتوكول الصرع المتصل (<span class="en-term">Status Epilepticus</span>)</h2>
+            <h2 class="micro-title">إنعاش اللحظة الصفرية <bdi dir="ltr">(&#8288;<span class="en-term">Zero-Hour PALS Stewardship &amp; Broselow Tape</span>&#8288;)</bdi>، تخفيف الأدرينالين (<span class="math-pill">1:10,000</span>)، وبروتوكول الصرع المتصل <bdi dir="ltr" class="paren-unit">(<span class="en-term">Status Epilepticus</span>)</bdi></h2>
           </div>
           <span>▼</span>
         </div>
         <div class="micro-body">
           <div class="alert-box alert-danger">
-            <strong>🚨 قانون اللحظة الصفرية في غرف الإنعاش (<span class="en-term">Zero-Hour Arrest Rule</span>):</strong> أثناء توقف قلب الطفل (<span class="en-term">Cardiac Arrest</span>) أو التشنج المستمر، <strong>يُحظر إضاعة الثواني في فتح الهاتف والبحث في التطبيقات!</strong> اعتمد فوراً على النطاق اللوني لطول الطفل في شريط <strong><span class="en-term">Broselow Pediatric Emergency Tape</span></strong> وذاكرتك الحديدية للجرعات الأربع الحاسمة!
+            <strong>🚨 قانون اللحظة الصفرية في غرف الإنعاش <bdi dir="ltr" class="paren-unit">(<span class="en-term">Zero-Hour Arrest Rule</span>)</bdi>:</strong> أثناء توقف قلب الطفل <bdi dir="ltr" class="paren-unit">(<span class="en-term">Cardiac Arrest</span>)</bdi> أو التشنج المستمر، <strong>يُحظر إضاعة الثواني في فتح الهاتف والبحث في التطبيقات!</strong> اعتمد فوراً على النطاق اللوني لطول الطفل في شريط <strong><span class="en-term">Broselow Pediatric Emergency Tape</span></strong> وذاكرتك الحديدية للجرعات الأربع الحاسمة!
           </div>
 
-          <h3 class="section-h3">1. المصفوفة الذهبية لجرعات إنعاش الأطفال والصرع المتصل بجانب السرير (<span class="en-term">PALS &amp; Status Epilepticus Matrix</span>)</h3>
+          <h3 class="section-h3">1. المصفوفة الذهبية لجرعات إنعاش الأطفال والصرع المتصل بجانب السرير <bdi dir="ltr">(&#8288;<span class="en-term">PALS &amp; Status Epilepticus Matrix</span>&#8288;)</bdi></h3>
           <div class="table-wrap">
             <table class="clinical-table">
               <thead>
@@ -2019,52 +2044,52 @@
                   <th>الدواء الحرج بالاستقبال</th>
                   <th>التركيز وطريقة التخفيف الإجبارية</th>
                   <th>الجرعة الفسيولوجية بالوزن</th>
-                  <th>الحجم الفعلي بالسرنجة (<span class="en-term">mL/kg</span>)</th>
+                  <th>الحجم الفعلي بالسرنجة <bdi dir="ltr" class="paren-unit">(<span class="en-term">mL/kg</span>)</bdi></th>
                   <th>الخط الأحمر القاتل عند الخطأ</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>1. <span class="generic-pill">Epinephrine IV / IO</span> (في توقف القلب <span class="en-term">Cardiac Arrest</span>)</strong></td>
-                  <td>اسحب <span class="math-pill">1 mL</span> من أمبول (<span class="math-pill">1:1,000 = 1mg/1mL</span>) + <span class="math-pill">9 mL Normal Saline</span> = سرنجة <span class="math-pill">10 mL</span> بتركيز <strong><span class="math-pill">1:10,000 (0.1 mg/mL)</span></strong>.</td>
-                  <td><span class="math-pill">0.01 mg / kg IV/IO</span> كل 3–5 دقائق.</td>
-                  <td><strong><span class="math-pill">0.1 mL / kg</span> من السرنجة المخففة <span class="math-pill">1:10,000</span></strong><br>(مثال: طفل <span class="math-pill">10 kg</span> يأخذ <span class="math-pill">1 mL</span>).</td>
-                  <td><strong>حقن تركيز <span class="math-pill">1:1,000</span> بالوريد يفجر ارتفاع ضغط صاعقاً ونزيفاً دماغياً قاتلاً (<span class="en-term">Intracranial Hemorrhage &amp; VF</span>)!</strong></td>
+                  <td data-label="الدواء الحرج بالاستقبال"><strong>1. <span class="generic-pill">Epinephrine IV / IO</span> (في توقف القلب <span class="en-term">Cardiac Arrest</span>)</strong></td>
+                  <td data-label="التركيز وطريقة التخفيف الإجبارية">اسحب <span class="math-pill">1 mL</span> من أمبول (<span class="math-pill">1:1,000 = 1mg/1mL</span>) + <span class="math-pill">9 mL Normal Saline</span> = سرنجة <span class="math-pill">10 mL</span> بتركيز <strong><span class="math-pill">1:10,000 (0.1 mg/mL)</span></strong>.</td>
+                  <td data-label="الجرعة الفسيولوجية بالوزن"><span class="math-pill">0.01 mg / kg IV/IO</span> كل 3–5 دقائق.</td>
+                  <td data-label="الحجم الفعلي بالسرنجة ( mL/kg )"><strong><span class="math-pill">0.1 mL / kg</span> من السرنجة المخففة <span class="math-pill">1:10,000</span></strong><br>(مثال: طفل <span class="math-pill">10 kg</span> يأخذ <span class="math-pill">1 mL</span>).</td>
+                  <td data-label="الخط الأحمر القاتل عند الخطأ"><strong>حقن تركيز <span class="math-pill">1:1,000</span> بالوريد يفجر ارتفاع ضغط صاعقاً ونزيفاً دماغياً قاتلاً <bdi dir="ltr" class="paren-unit">(<span class="en-term">Intracranial Hemorrhage &amp; VF</span>)</bdi>!</strong></td>
                 </tr>
                 <tr>
-                  <td><strong>2. <span class="generic-pill">Epinephrine IM</span> (في الصدمة التحسسية <span class="en-term">Anaphylaxis</span>)</strong></td>
-                  <td>يُستخدم <strong>بدون تخفيف (<span class="math-pill">1:1,000 = 1 mg/mL</span>)</strong> عضلياً في منتصف الفخذ الأمامي الجانبي (<span class="en-term">Anterolateral Thigh</span>).</td>
-                  <td><span class="math-pill">0.01 mg / kg IM</span> (الحد الأقصى للطفل <span class="math-pill">0.3 mg</span>).</td>
-                  <td><strong><span class="math-pill">0.01 mL / kg IM</span> من الأمبول المركز</strong><br>(مثال: طفل <span class="math-pill">10 kg</span> يأخذ <span class="math-pill">0.1 mL</span> بسرنجة الإنسولين/التيوبركلين).</td>
-                  <td>تأخير الأدرينالين العضلي أو إعطاؤه بالوريد بدون تخفيف.</td>
+                  <td data-label="الدواء الحرج بالاستقبال"><strong>2. <span class="generic-pill">Epinephrine IM</span> (في الصدمة التحسسية <span class="en-term">Anaphylaxis</span>)</strong></td>
+                  <td data-label="التركيز وطريقة التخفيف الإجبارية">يُستخدم <strong>بدون تخفيف (<span class="math-pill">1:1,000 = 1 mg/mL</span>)</strong> عضلياً في منتصف الفخذ الأمامي الجانبي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Anterolateral Thigh</span>)</bdi>.</td>
+                  <td data-label="الجرعة الفسيولوجية بالوزن"><span class="math-pill">0.01 mg / kg IM</span> (الحد الأقصى للطفل <span class="math-pill">0.3 mg</span>).</td>
+                  <td data-label="الحجم الفعلي بالسرنجة ( mL/kg )"><strong><span class="math-pill">0.01 mL / kg IM</span> من الأمبول المركز</strong><br>(مثال: طفل <span class="math-pill">10 kg</span> يأخذ <span class="math-pill">0.1 mL</span> بسرنجة الإنسولين/التيوبركلين).</td>
+                  <td data-label="الخط الأحمر القاتل عند الخطأ">تأخير الأدرينالين العضلي أو إعطاؤه بالوريد بدون تخفيف.</td>
                 </tr>
                 <tr>
-                  <td><strong>3. <span class="generic-pill">Atropine Sulfate IV</span> (في بطء النبض العصبي/الأكسجيني)</strong></td>
-                  <td>الأمبول المصري غالباً <span class="math-pill">1 mg / 1 mL</span>.</td>
-                  <td><span class="math-pill">0.02 mg / kg IV/IO</span>.<br><strong>الحد الأدنى الإجباري: <span class="math-pill">Min 0.1 mg</span>!</strong></td>
-                  <td>حسب التركيز، بشرط ألا يقل عن <span class="math-pill">0.1 mg</span> أبداً حتى في الرضيع الصغير!</td>
-                  <td><strong>إعطاء جرعة أقل من <span class="math-pill">0.1 mg</span> يحفز العصب الحائر مركزياً ويسبب <span class="en-term">Paradoxical Severe Bradycardia</span>!</strong></td>
+                  <td data-label="الدواء الحرج بالاستقبال"><strong>3. <span class="generic-pill">Atropine Sulfate IV</span> (في بطء النبض العصبي/الأكسجيني)</strong></td>
+                  <td data-label="التركيز وطريقة التخفيف الإجبارية">الأمبول المصري غالباً <span class="math-pill">1 mg / 1 mL</span>.</td>
+                  <td data-label="الجرعة الفسيولوجية بالوزن"><span class="math-pill">0.02 mg / kg IV/IO</span>.<br><strong>الحد الأدنى الإجباري: <span class="math-pill">Min 0.1 mg</span>!</strong></td>
+                  <td data-label="الحجم الفعلي بالسرنجة ( mL/kg )">حسب التركيز، بشرط ألا يقل عن <span class="math-pill">0.1 mg</span> أبداً حتى في الرضيع الصغير!</td>
+                  <td data-label="الخط الأحمر القاتل عند الخطأ"><strong>إعطاء جرعة أقل من <span class="math-pill">0.1 mg</span> يحفز العصب الحائر مركزياً ويسبب <span class="en-term">Paradoxical Severe Bradycardia</span>!</strong></td>
                 </tr>
                 <tr>
-                  <td><strong>4. <span class="generic-pill">Diazepam</span> (<span class="trade-pill">Valium / Neuril 10mg/2mL</span>) — الموجة 1 للصرع</strong></td>
-                  <td>تركيز الأمبول: <span class="math-pill">10 mg / 2 mL</span> (أي <span class="math-pill">1 mL = 5 mg</span>).</td>
-                  <td>وريدياً ببطء: <span class="math-pill">0.2 – 0.3 mg/kg IV</span>.<br><strong>شرجياً (عند تعذر الوريد): <span class="math-pill">0.5 mg/kg Rectally</span>!</strong></td>
-                  <td>وريدي: <span class="math-pill">0.04–0.06 mL/kg</span>.<br><strong>شرجي بدون سن: <span class="math-pill">0.1 mL/kg</span> من الأمبول!</strong></td>
-                  <td>إضاعة الدقائق في محاولة تركيب كانيولا والطفل يتشنج؛ ادفع الفاليوم شرجياً بسرنجة منزوعة السن خلال 60 ثانية!</td>
+                  <td data-label="الدواء الحرج بالاستقبال"><strong>4. <span class="generic-pill">Diazepam</span> (<span class="trade-pill">Valium / Neuril 10mg/2mL</span>) — الموجة 1 للصرع</strong></td>
+                  <td data-label="التركيز وطريقة التخفيف الإجبارية">تركيز الأمبول: <span class="math-pill">10 mg / 2 mL</span> (أي <span class="math-pill">1 mL = 5 mg</span>).</td>
+                  <td data-label="الجرعة الفسيولوجية بالوزن">وريدياً ببطء: <span class="math-pill">0.2 – 0.3 mg/kg IV</span>.<br><strong>شرجياً (عند تعذر الوريد): <span class="math-pill">0.5 mg/kg Rectally</span>!</strong></td>
+                  <td data-label="الحجم الفعلي بالسرنجة ( mL/kg )">وريدي: <span class="math-pill">0.04–0.06 mL/kg</span>.<br><strong>شرجي بدون سن: <span class="math-pill">0.1 mL/kg</span> من الأمبول!</strong></td>
+                  <td data-label="الخط الأحمر القاتل عند الخطأ">إضاعة الدقائق في محاولة تركيب كانيولا والطفل يتشنج؛ ادفع الفاليوم شرجياً بسرنجة منزوعة السن خلال 60 ثانية!</td>
                 </tr>
                 <tr>
-                  <td><strong>5. <span class="generic-pill">Phenobarbital</span> (<span class="trade-pill">Somnal</span>) — الموجة 2 للصرع</strong></td>
-                  <td>يُعطى بالتنقيط الوريدي البطيء على مدار <span class="math-pill">20 دقيقة</span>.</td>
-                  <td>جرعة التحميل الهجومية: <strong><span class="math-pill">20 mg / kg IV</span></strong>.</td>
-                  <td>تُحسب حسب تركيز الأمبول المتاح مع تجهيز <span class="en-term">Ambu Bag</span> بجانب السرير.</td>
-                  <td>تثبيط مركز التنفس (<span class="en-term">Respiratory Depression / Apnea</span>) إذا أُعطي بسرعة عالية.</td>
+                  <td data-label="الدواء الحرج بالاستقبال"><strong>5. <span class="generic-pill">Phenobarbital</span> (<span class="trade-pill">Somnal</span>) — الموجة 2 للصرع</strong></td>
+                  <td data-label="التركيز وطريقة التخفيف الإجبارية">يُعطى بالتنقيط الوريدي البطيء على مدار <span class="math-pill">20 دقيقة</span>.</td>
+                  <td data-label="الجرعة الفسيولوجية بالوزن">جرعة التحميل الهجومية: <strong><span class="math-pill">20 mg / kg IV</span></strong>.</td>
+                  <td data-label="الحجم الفعلي بالسرنجة ( mL/kg )">تُحسب حسب تركيز الأمبول المتاح مع تجهيز <span class="en-term">Ambu Bag</span> بجانب السرير.</td>
+                  <td data-label="الخط الأحمر القاتل عند الخطأ">تثبيط مركز التنفس <bdi dir="ltr">(&#8288;<span class="en-term">Respiratory Depression / Apnea</span>&#8288;)</bdi> إذا أُعطي بسرعة عالية.</td>
                 </tr>
                 <tr>
-                  <td><strong>6. <span class="generic-pill">Sodium Bicarbonate 8.4%</span> (في الحموضة الشديدة الموثقة)</strong></td>
-                  <td>تركيز <span class="math-pill">8.4% = 1 mEq / 1 mL</span> (يُخفف 1:1 بماء مقطر في الرضع <span class="math-pill">4.2%</span>).</td>
-                  <td><span class="math-pill">1 mEq / kg IV</span> ببطء شديد.</td>
-                  <td><span class="math-pill">1 mL / kg</span> من تركيز 8.4% (أو <span class="math-pill">2 mL/kg</span> من المخفف 4.2% للرضع).</td>
-                  <td><strong>يُحظر إعطاؤه بدون تهوية فعالة (<span class="en-term">Secured Ventilation</span>)</strong> لأنه يتحول لـ <span class="math-pill">CO2</span> يعبر المخ ويسبب <span class="en-term">Paradoxical CNS Acidosis</span>!</td>
+                  <td data-label="الدواء الحرج بالاستقبال"><strong>6. <span class="generic-pill">Sodium Bicarbonate 8.4%</span> (في الحموضة الشديدة الموثقة)</strong></td>
+                  <td data-label="التركيز وطريقة التخفيف الإجبارية">تركيز <span class="math-pill">8.4% = 1 mEq / 1 mL</span> (يُخفف 1:1 بماء مقطر في الرضع <span class="math-pill">4.2%</span>).</td>
+                  <td data-label="الجرعة الفسيولوجية بالوزن"><span class="math-pill">1 mEq / kg IV</span> ببطء شديد.</td>
+                  <td data-label="الحجم الفعلي بالسرنجة ( mL/kg )"><span class="math-pill">1 mL / kg</span> من تركيز 8.4% (أو <span class="math-pill">2 mL/kg</span> من المخفف 4.2% للرضع).</td>
+                  <td data-label="الخط الأحمر القاتل عند الخطأ"><strong>يُحظر إعطاؤه بدون تهوية فعالة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Secured Ventilation</span>)</bdi></strong> لأنه يتحول لـ <span class="math-pill">CO2</span> يعبر المخ ويسبب <span class="en-term">Paradoxical CNS Acidosis</span>!</td>
                 </tr>
               </tbody>
             </table>
@@ -2080,7 +2105,7 @@
           <div class="micro-header-left">
             <input type="checkbox" class="micro-complete-cb" data-id="ms7" onchange="onCompleteChange(this, event)" />
             <span class="micro-num-badge">Micro-Section 7 • Subsection D</span>
-            <h2 class="micro-title">البروتوكول الطبي الشرعي الدفاعي (<span class="en-term">Defensive Pediatric Charting</span>)، فخ الـ (<span class="en-term">Ceftriaxone Kernicterus</span>)، وعقد السرنجة المدرجة</h2>
+            <h2 class="micro-title">البروتوكول الطبي الشرعي الدفاعي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Defensive Pediatric Charting</span>)</bdi>، فخ الـ <bdi dir="ltr" class="paren-unit">(<span class="en-term">Ceftriaxone Kernicterus</span>)</bdi>، وعقد السرنجة المدرجة</h2>
           </div>
           <span>▼</span>
         </div>
@@ -2089,19 +2114,19 @@
             <div class="info-card" style="border-right:5px solid var(--danger);">
               <h4 style="color:var(--danger);font-weight:900;">🧠 1. الحظر المطلق للـ <span class="generic-pill">Ceftriaxone</span> في حديثي الولادة (<span class="math-pill">&lt; 28 Days</span>)</h4>
               <p style="font-size:0.88rem;margin-top:0.35rem;">
-                • <strong>الميكانيكية القاتلة:</strong> يرتبط <span class="generic-pill">Ceftriaxone</span> (<span class="trade-pill">Cefaxone / Xone / Wincef</span>) بمواقع الألبومين بقوة فائقة فيطرد البيليروبين غير المقترن (<span class="en-term">Unconjugated Free Bilirubin</span>) ليعبر حاجز المخ غير المكتمل (<span class="en-term">Immature BBB</span>) ويترسب في العقد القاعدية (<span class="en-term">Basal Ganglia</span>)، مسبباً <strong>اليرقان النووي الدماغي الدائم (<span class="en-term">Kernicterus: Cerebral Palsy, Choreoathetosis &amp; Sensorineural Deafness</span>)</strong>، فضلاً عن ترسبه كأملاح كالسيوم في الرئة والكلى!<br>
+                • <strong>الميكانيكية القاتلة:</strong> يرتبط <span class="generic-pill">Ceftriaxone</span> (<span class="trade-pill">Cefaxone / Xone / Wincef</span>) بمواقع الألبومين بقوة فائقة فيطرد البيليروبين غير المقترن <bdi dir="ltr" class="paren-unit">(<span class="en-term">Unconjugated Free Bilirubin</span>)</bdi> ليعبر حاجز المخ غير المكتمل <bdi dir="ltr" class="paren-unit">(<span class="en-term">Immature BBB</span>)</bdi> ويترسب في العقد القاعدية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Basal Ganglia</span>)</bdi>، مسبباً <strong>اليرقان النووي الدماغي الدائم <bdi dir="ltr">(&#8288;<span class="en-term">Kernicterus: Cerebral Palsy, Choreoathetosis &amp; Sensorineural Deafness</span>&#8288;)</bdi></strong>، فضلاً عن ترسبه كأملاح كالسيوم في الرئة والكلى!<br>
                 • <strong>البديل الآمن قانونياً وعلمياً في أول 28 يوماً:</strong> <strong><span class="generic-pill">Cefotaxime</span> (<span class="trade-pill">Claforan / Cefotax</span>) <span class="math-pill">50 mg/kg/dose IV Q8H–Q12H</span> + <span class="generic-pill">Ampicillin</span></strong>!
               </p>
             </div>
 
             <div class="info-card" style="border-right:5px solid var(--success);">
-              <h4 style="color:var(--success);font-weight:900;">💉 2. عقد السرنجة المدرجة وحظر الملاعق المنزلية (<span class="en-term">Syringe-Only Contract</span>)</h4>
+              <h4 style="color:var(--success);font-weight:900;">💉 2. عقد السرنجة المدرجة وحظر الملاعق المنزلية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Syringe-Only Contract</span>)</bdi></h4>
               <p style="font-size:0.88rem;margin-top:0.35rem;">
                 • الملاعق المنزلية في مصر تتراوح سعتها عشوائياً بين <span class="math-pill">2.5 mL</span> و<span class="math-pill">8.5 mL</span>!<br>
                 • <strong>الأركان الأربعة الإلزامية في كل روشتة وتذكرة أطفال:</strong><br>
                 1) تدوين <strong>الوزن الفعلي بالميزان الرقمي (<span class="math-pill">kg</span>)</strong> وعمر الطفل.<br>
                 2) تدوين <strong>المعادلة بالـ (<span class="math-pill">mg/kg/day</span>)</strong>.<br>
-                3) تدوين <strong>نوع المستحضر وتركيزه بدقة (<span class="en-term">Syrup vs Oral Drops</span>)</strong> ومطابقته مع <span class="en-term">EgyDose</span>.<br>
+                3) تدوين <strong>نوع المستحضر وتركيزه بدقة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Syrup vs Oral Drops</span>)</bdi></strong> ومطابقته مع <span class="en-term">EgyDose</span>.<br>
                 4) كتابة الحجم النهائي بـ <strong>السنتيمتر/المليلتر بالسرنجة البلاستيكية المدرجة منزوعة السن</strong>.
               </p>
             </div>
@@ -2124,7 +2149,7 @@
               استوديو حاسبات جرعات الأطفال، رادار أخطاء الـ EgyDose، معادلة شورتز الكلوية، وإنعاش PALS وبروسلو (6 حاسبات فورية)
             </h2>
             <p style="font-size:0.88rem;color:var(--text-muted);margin-top:0.25rem;">
-              صُممت هذه الحاسبات الست لتعمل كـ <strong>مدقق مزدوج فوري (<span class="en-term">Real-Time Double-Check Shield</span>)</strong> يكشف أخطاء العلامة العشرية (<span class="math-pill">10x Overdose</span>) ويحول الـ <span class="math-pill">mg/kg</span> إلى سنتيمترات بالسرنجة أو نقط فموية بدقة 100%.
+              صُممت هذه الحاسبات الست لتعمل كـ <strong>مدقق مزدوج فوري <bdi dir="ltr" class="paren-unit">(<span class="en-term">Real-Time Double-Check Shield</span>)</bdi></strong> يكشف أخطاء العلامة العشرية (<span class="math-pill">10x Overdose</span>) ويحول الـ <span class="math-pill">mg/kg</span> إلى سنتيمترات بالسرنجة أو نقط فموية بدقة 100%.
             </p>
           </div>
           <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
@@ -2146,12 +2171,12 @@
           <div>
             <span class="micro-num-badge" style="background:var(--primary);">📱 حاسبة 1 • EGYDOSE DOUBLE-CHECK &amp; SYRINGE CONVERTER</span>
             <h3 style="color:var(--primary);font-weight:900;margin:0.45rem 0;">
-              1. محاكي التدقيق المزدوج لـ (<span class="en-term">EgyDose</span>)، تحويل (<span class="en-term">mg &rarr; mL</span>)، ورادار كشف خطأ الـ (<span class="math-pill">10x Decimal Error</span>)
+              1. محاكي التدقيق المزدوج لـ <bdi dir="ltr" class="paren-unit">(<span class="en-term">EgyDose</span>)</bdi>، تحويل <bdi dir="ltr" class="paren-unit">(<span class="en-term">mg &rarr; mL</span>)</bdi>، ورادار كشف خطأ الـ (<span class="math-pill">10x Decimal Error</span>)
             </h3>
 
             <div class="grid-2" style="gap:0.65rem;margin-top:0.65rem;">
               <div>
-                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">الفئة العمرية للمريض (<span class="en-term">Age Sanity Check</span>):</label>
+                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">الفئة العمرية للمريض <bdi dir="ltr" class="paren-unit">(<span class="en-term">Age Sanity Check</span>)</bdi>:</label>
                 <select id="pc1-age-cat" class="calc-input" onchange="runPedsCalc1()">
                   <option value="neonate">حديث ولادة / مبتسر (&lt; 1 شهر: الوزن الطبيعي 1.5–4.5 كجم)</option>
                   <option value="infant">رضيع (1 – 12 شهراً: الوزن الطبيعي 4–11 كجم)</option>
@@ -2160,15 +2185,15 @@
                 </select>
               </div>
               <div>
-                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">الوزن المدخل (<span class="en-term">Entered Weight kg</span>):</label>
+                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">الوزن المدخل <bdi dir="ltr" class="paren-unit">(<span class="en-term">Entered Weight kg</span>)</bdi>:</label>
                 <input type="number" id="pc1-wt" class="calc-input" value="12" min="0.8" max="90" step="0.1" oninput="runPedsCalc1()" />
               </div>
               <div>
-                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">الجرعة المستهدفة (<span class="en-term">Target Dose mg/kg</span>):</label>
+                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">الجرعة المستهدفة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Target Dose mg/kg</span>)</bdi>:</label>
                 <input type="number" id="pc1-dose" class="calc-input" value="80" min="0.1" max="150" step="1" oninput="runPedsCalc1()" />
               </div>
               <div>
-                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">نظام حساب الجرعة والتقسيم (<span class="en-term">Regimen Basis</span>):</label>
+                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">نظام حساب الجرعة والتقسيم <bdi dir="ltr" class="paren-unit">(<span class="en-term">Regimen Basis</span>)</bdi>:</label>
                 <select id="pc1-freq" class="calc-input" onchange="runPedsCalc1()">
                   <option value="day_2" selected>mg/kg/day مقسمة كل 12 ساعة (÷ 2 — Q12H)</option>
                   <option value="day_3">mg/kg/day مقسمة كل 8 ساعات (÷ 3 — Q8H)</option>
@@ -2177,7 +2202,7 @@
                 </select>
               </div>
               <div style="grid-column: 1 / -1;">
-                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">تركيز علبة الدواء بالسوق المصري (<span class="en-term">Bottle Strength</span>):</label>
+                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">تركيز علبة الدواء بالسوق المصري <bdi dir="ltr" class="paren-unit">(<span class="en-term">Bottle Strength</span>)</bdi>:</label>
                 <select id="pc1-conc" class="calc-input" onchange="runPedsCalc1()">
                   <option value="400_5" selected>400 mg / 5 mL (مثل Amoxil Forte / Augmentin 457 Amox component)</option>
                   <option value="600_5">600 mg / 5 mL (مثل Augmentin ES 600 — تركيبة 14:1)</option>
@@ -2200,12 +2225,12 @@
           <div>
             <span class="micro-num-badge" style="background:var(--accent);">⚖️ حاسبة 2 • TRIAGE WEIGHT FORMULAS &amp; 4-2-1 MICRO-DRIP</span>
             <h3 style="color:var(--primary);font-weight:900;margin:0.45rem 0;">
-              2. حاسبة معادلات الوزن الثلاثية بالترياج + السوائل الحافظة (<span class="en-term">4-2-1 Rule</span>) وتنقيط الـ (<span class="en-term">Micro-drops/min</span>)
+              2. حاسبة معادلات الوزن الثلاثية بالترياج + السوائل الحافظة <bdi dir="ltr" class="paren-unit">(<span class="en-term">4-2-1 Rule</span>)</bdi> وتنقيط الـ <bdi dir="ltr" class="paren-unit">(<span class="en-term">Micro-drops/min</span>)</bdi>
             </h3>
 
             <div class="grid-2" style="gap:0.65rem;margin-top:0.65rem;">
               <div>
-                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">الشريحة العمرية لمعادلة الوزن (<span class="en-term">Age Bracket</span>):</label>
+                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">الشريحة العمرية لمعادلة الوزن <bdi dir="ltr" class="paren-unit">(<span class="en-term">Age Bracket</span>)</bdi>:</label>
                 <select id="pc2-bracket" class="calc-input" onchange="onPc2BracketChange()">
                   <option value="infant">رضيع (1 – 12 شهراً): (Age_m + 9) ÷ 2</option>
                   <option value="toddler" selected>طفل صغير (1 – 5 سنوات): (Age_y × 2) + 8</option>
@@ -2213,7 +2238,7 @@
                 </select>
               </div>
               <div>
-                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;" id="pc2-age-lbl">العمر بالسنوات (<span class="en-term">Age</span>):</label>
+                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;" id="pc2-age-lbl">العمر بالسنوات <bdi dir="ltr" class="paren-unit">(<span class="en-term">Age</span>)</bdi>:</label>
                 <input type="number" id="pc2-age-val" class="calc-input" value="3" min="1" max="12" step="0.5" oninput="runPedsCalc2()" />
               </div>
               <div style="grid-column: 1 / -1;">
@@ -2237,20 +2262,20 @@
           <div>
             <span class="micro-num-badge" style="background:var(--warning);">🫘 حاسبة 3 • SCHWARTZ eGFR, AMINOGLYCOSIDE TDM &amp; LIVER</span>
             <h3 style="color:var(--primary);font-weight:900;margin:0.45rem 0;">
-              3. حاسبة معادلة شورتز لتصفية الكلى (<span class="en-term">Schwartz eGFR</span>)، مراقبة (<span class="en-term">Gentamicin TDM</span>)، وإنزيمات الكبد
+              3. حاسبة معادلة شورتز لتصفية الكلى <bdi dir="ltr" class="paren-unit">(<span class="en-term">Schwartz eGFR</span>)</bdi>، مراقبة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Gentamicin TDM</span>)</bdi>، وإنزيمات الكبد
             </h3>
 
             <div class="grid-2" style="gap:0.65rem;margin-top:0.65rem;">
               <div>
-                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">طول الطفل بالسنتيمتر (<span class="en-term">Height/Length cm</span>):</label>
+                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">طول الطفل بالسنتيمتر <bdi dir="ltr" class="paren-unit">(<span class="en-term">Height/Length cm</span>)</bdi>:</label>
                 <input type="number" id="pc3-ht" class="calc-input" value="80" min="40" max="180" step="1" oninput="runPedsCalc3()" />
               </div>
               <div>
-                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">الكرياتينين بالدم (<span class="en-term">Serum Creatinine mg/dL</span>):</label>
+                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">الكرياتينين بالدم <bdi dir="ltr" class="paren-unit">(<span class="en-term">Serum Creatinine mg/dL</span>)</bdi>:</label>
                 <input type="number" id="pc3-scr" class="calc-input" value="0.8" min="0.2" max="10" step="0.1" oninput="runPedsCalc3()" />
               </div>
               <div>
-                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">الثابت العمري (<span class="en-term">Schwartz Constant K</span>):</label>
+                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">الثابت العمري <bdi dir="ltr" class="paren-unit">(<span class="en-term">Schwartz Constant K</span>)</bdi>:</label>
                 <select id="pc3-k" class="calc-input" onchange="runPedsCalc3()">
                   <option value="0.33">مبتسر (Preterm Infant: K = 0.33)</option>
                   <option value="0.45">رضيع &lt; سنة (Full-Term Infant: K = 0.45)</option>
@@ -2263,7 +2288,7 @@
                 <input type="number" id="pc3-trough" class="calc-input" value="2.6" min="0.1" max="15" step="0.1" oninput="runPedsCalc3()" />
               </div>
               <div style="grid-column: 1 / -1;">
-                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">حالة إنزيمات الكبد (<span class="en-term">ALT &amp; AST Status</span>):</label>
+                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">حالة إنزيمات الكبد <bdi dir="ltr" class="paren-unit">(<span class="en-term">ALT &amp; AST Status</span>)</bdi>:</label>
                 <select id="pc3-liver" class="calc-input" onchange="runPedsCalc3()">
                   <option value="normal" selected>طبيعية (ALT / AST &lt; 2× ULN — كبد سليم)</option>
                   <option value="elevated">مرتفعة بشدة (ALT / AST &gt; 3× ULN — اشتباه نخر خلوي كبدي!)</option>
@@ -2286,15 +2311,15 @@
 
             <div class="grid-2" style="gap:0.65rem;margin-top:0.65rem;">
               <div>
-                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">وزن الطفل (<span class="en-term">Weight kg</span>):</label>
+                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">وزن الطفل <bdi dir="ltr" class="paren-unit">(<span class="en-term">Weight kg</span>)</bdi>:</label>
                 <input type="number" id="pc4-wt" class="calc-input" value="8" min="2" max="50" step="0.5" oninput="runPedsCalc4()" />
               </div>
               <div>
-                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">عمر الطفل بالشهور (<span class="en-term">Age Months</span>):</label>
+                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">عمر الطفل بالشهور <bdi dir="ltr" class="paren-unit">(<span class="en-term">Age Months</span>)</bdi>:</label>
                 <input type="number" id="pc4-months" class="calc-input" value="7" min="0.5" max="144" step="1" oninput="runPedsCalc4()" />
               </div>
               <div>
-                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">حالة الترطيب والجفاف (<span class="en-term">Hydration</span>):</label>
+                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">حالة الترطيب والجفاف <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hydration</span>)</bdi>:</label>
                 <select id="pc4-hyd" class="calc-input" onchange="runPedsCalc4()">
                   <option value="hydrated">مرتوٍ جيداً ويبول طبيعياً (Well-Hydrated)</option>
                   <option value="dehydrated" selected>يعاني من قيء/إسهال وجفاف (Dehydrated — AKI Risk!)</option>
@@ -2327,16 +2352,16 @@
           <div>
             <span class="micro-num-badge" style="background:#7c3aed;">🚑 حاسبة 5 • PALS ZERO-HOUR, BROSELOW &amp; STATUS EPILEPTICUS</span>
             <h3 style="color:var(--primary);font-weight:900;margin:0.45rem 0;">
-              5. محاكي إنعاش اللحظة الصفرية (<span class="en-term">PALS &amp; Broselow Tape</span>): الأدرينالين (<span class="math-pill">1:10,000</span>)، الأتروبين، والفاليوم الشرجي
+              5. محاكي إنعاش اللحظة الصفرية <bdi dir="ltr" class="paren-unit">(<span class="en-term">PALS &amp; Broselow Tape</span>)</bdi>: الأدرينالين (<span class="math-pill">1:10,000</span>)، الأتروبين، والفاليوم الشرجي
             </h3>
 
             <div class="grid-2" style="gap:0.65rem;margin-top:0.65rem;">
               <div>
-                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">وزن الطفل في غرفة الصدمات (<span class="en-term">Weight kg</span>):</label>
+                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">وزن الطفل في غرفة الصدمات <bdi dir="ltr" class="paren-unit">(<span class="en-term">Weight kg</span>)</bdi>:</label>
                 <input type="number" id="pc5-wt" class="calc-input" value="10" min="2" max="50" step="0.5" oninput="runPedsCalc5()" />
               </div>
               <div>
-                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">الطوارئ الحرجة (<span class="en-term">Zero-Hour Emergency</span>):</label>
+                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">الطوارئ الحرجة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Zero-Hour Emergency</span>)</bdi>:</label>
                 <select id="pc5-scen" class="calc-input" onchange="runPedsCalc5()">
                   <option value="arrest" selected>1. توقف القلب (Cardiac Arrest — Epinephrine 1:10,000 IV + Defib)</option>
                   <option value="status">2. تشنج مستمر (Status Epilepticus — Rectal/IV Diazepam &amp; Phenobarb)</option>
@@ -2356,27 +2381,27 @@
           <div>
             <span class="micro-num-badge" style="background:var(--success);">⚖️ حاسبة 6 • MEDICO-LEGAL DEFENSIVE PEDIATRIC NOTE GENERATOR</span>
             <h3 style="color:var(--primary);font-weight:900;margin:0.45rem 0;">
-              6. مولد التوثيق الطبي الشرعي الرباعي لروشتة الأطفال وعقد التدقيق مع (<span class="en-term">EgyDose</span>)
+              6. مولد التوثيق الطبي الشرعي الرباعي لروشتة الأطفال وعقد التدقيق مع <bdi dir="ltr" class="paren-unit">(<span class="en-term">EgyDose</span>)</bdi>
             </h3>
 
             <div class="grid-2" style="gap:0.65rem;margin-top:0.65rem;">
               <div>
-                <label style="font-size:0.78rem;font-weight:800;display:block;">الوزن الفعلي على الميزان (<span class="en-term">Scale Weight kg</span>):</label>
+                <label style="font-size:0.78rem;font-weight:800;display:block;">الوزن الفعلي على الميزان <bdi dir="ltr" class="paren-unit">(<span class="en-term">Scale Weight kg</span>)</bdi>:</label>
                 <input type="number" id="pc6-wt" class="calc-input" value="10.0" min="1.5" max="60" step="0.1" oninput="runPedsCalc6()" />
               </div>
               <div>
-                <label style="font-size:0.78rem;font-weight:800;display:block;">عمر الطفل (<span class="en-term">Child Age</span>):</label>
+                <label style="font-size:0.78rem;font-weight:800;display:block;">عمر الطفل <bdi dir="ltr" class="paren-unit">(<span class="en-term">Child Age</span>)</bdi>:</label>
                 <select id="pc6-age" class="calc-input" onchange="runPedsCalc6()">
                   <option value="neonate">حديث ولادة (&lt; 28 يوماً — تحذير Ceftriaxone Kernicterus!)</option>
                   <option value="infant" selected>رضيع / طفل (&gt; شهر)</option>
                 </select>
               </div>
               <div>
-                <label style="font-size:0.78rem;font-weight:800;display:block;">اسم الدواء وتركيز العلبة (<span class="en-term">Drug &amp; Strength</span>):</label>
+                <label style="font-size:0.78rem;font-weight:800;display:block;">اسم الدواء وتركيز العلبة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Drug &amp; Strength</span>)</bdi>:</label>
                 <input type="text" id="pc6-drug" class="calc-input" value="Augmentin ES (600 mg / 5 mL)" oninput="runPedsCalc6()" />
               </div>
               <div>
-                <label style="font-size:0.78rem;font-weight:800;display:block;">الجرعة (<span class="en-term">mg/kg/day</span>) وتركيز الـ 5 مل:</label>
+                <label style="font-size:0.78rem;font-weight:800;display:block;">الجرعة <bdi dir="ltr" class="paren-unit">(<span class="en-term">mg/kg/day</span>)</bdi> وتركيز الـ 5 مل:</label>
                 <div style="display:flex;gap:0.35rem;">
                   <input type="number" id="pc6-mgkg" class="calc-input" value="90" min="1" max="150" title="mg/kg/day" oninput="runPedsCalc6()" />
                   <input type="number" id="pc6-str" class="calc-input" value="600" min="50" max="1000" title="mg per 5 mL" oninput="runPedsCalc6()" />
@@ -2400,10 +2425,10 @@
           <div>
             <span class="micro-num-badge">🔬 HIGH-CONTRAST PEDIATRIC PHARMACOLOGY, EGYDOSE &amp; PALS ZOOM ATLAS</span>
             <h2 style="display:inline-block;font-size:1.18rem;font-weight:900;color:var(--primary);margin-right:0.5rem;">
-              أطلس جرعات الأطفال التفاعلي فائق الوضوح: فخ النقط ضد الشراب (<span class="en-term">Drops vs Syrup NAPQI</span>)، هندسة (<span class="trade-pill">Augmentin ES 14:1</span>)، شريط (<span class="en-term">Broselow &amp; Epinephrine 1:10,000</span>)، وحظر (<span class="en-term">Ceftriaxone Kernicterus</span>)
+              أطلس جرعات الأطفال التفاعلي فائق الوضوح: فخ النقط ضد الشراب <bdi dir="ltr" class="paren-unit">(<span class="en-term">Drops vs Syrup NAPQI</span>)</bdi>، هندسة (<span class="trade-pill">Augmentin ES 14:1</span>)، شريط <bdi dir="ltr">(&#8288;<span class="en-term">Broselow &amp; Epinephrine 1:10,000</span>&#8288;)</bdi>، وحظر <bdi dir="ltr" class="paren-unit">(<span class="en-term">Ceftriaxone Kernicterus</span>)</bdi>
             </h2>
             <p style="font-size:0.88rem;color:var(--text-muted);margin-top:0.2rem;">
-              اضغط على أزرار المناطق بالأسفل لعمل <strong>زووم فوري ومباشر (<span class="en-term">Instant Region Zoom</span>)</strong>، أو استخدم <strong>عجلة الماوس (<span class="en-term">Scroll Wheel</span>) للتكبير والتصغير مع السحب (<span class="en-term">Drag to Pan</span>)</strong>.
+              اضغط على أزرار المناطق بالأسفل لعمل <strong>زووم فوري ومباشر <bdi dir="ltr" class="paren-unit">(<span class="en-term">Instant Region Zoom</span>)</bdi></strong>، أو استخدم <strong>عجلة الماوس <bdi dir="ltr" class="paren-unit">(<span class="en-term">Scroll Wheel</span>)</bdi> للتكبير والتصغير مع السحب <bdi dir="ltr" class="paren-unit">(<span class="en-term">Drag to Pan</span>)</bdi></strong>.
             </p>
           </div>
           <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
@@ -2613,7 +2638,7 @@
           <div>
             <span class="micro-num-badge" style="background:var(--primary);">🧭 STEPWISE CLINICAL TREATMENT ALGORITHMS (100% PURE ENGLISH)</span>
             <h2 style="display:inline-block;font-size:1.15rem;font-weight:900;color:var(--primary);margin-right:0.5rem;">
-              خوارزميات التدخل الإكلينيكي المتدرج (<span class="en-term">Keep / Add-On / Switch / Stop</span>) — خافضات الحرارة، المضادات الحيوية، وطوارئ PALS والصرع
+              خوارزميات التدخل الإكلينيكي المتدرج <bdi dir="ltr" class="paren-unit">(<span class="en-term">Keep / Add-On / Switch / Stop</span>)</bdi> — خافضات الحرارة، المضادات الحيوية، وطوارئ PALS والصرع
             </h2>
           </div>
           <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
@@ -2687,7 +2712,7 @@
         <div id="peds-algo-seizure" class="en-pane" style="display:none;">
           <div style="background:var(--bg-muted);padding:0.75rem 1rem;border-radius:10px;margin-bottom:0.9rem;border-left:5px solid var(--danger);">
             <strong>🎯 Clinical Scope (PALS / ILAE Pediatric Status Epilepticus Protocol):</strong> Minute-by-minute neuro-resuscitation of active pediatric seizure lasting &ge; 5 minutes.
-            <br><strong>🔑 Universal Bedside Rule:</strong> Check capillary blood glucose immediately (<span class="en-term">Disability Pathway</span>) — if <span class="math-pill">Glucose &lt; 45–60 mg/dL</span>, push <strong>2 mL/kg of <span class="generic-pill">Dextrose 10% (D10W)</span> IV</strong> immediately!
+            <br><strong>🔑 Universal Bedside Rule:</strong> Check capillary blood glucose immediately <bdi dir="ltr" class="paren-unit">(<span class="en-term">Disability Pathway</span>)</bdi> — if <span class="math-pill">Glucose &lt; 45–60 mg/dL</span>, push <strong>2 mL/kg of <span class="generic-pill">Dextrose 10% (D10W)</span> IV</strong> immediately!
           </div>
 
           <div class="step-line-card">
@@ -2849,62 +2874,62 @@
 
       <div class="grid-2">
         <div class="info-card" style="border-right:5px solid var(--danger);">
-          <h4 style="color:var(--danger);font-weight:900;">1. فخ «سيتال نقط بمليمترات الشراب» وإبادة الكبد (<span class="en-term">Drops vs Syrup NAPQI Catastrophe</span>)</h4>
-          <p>كتابة «سيتال 3 سم» لرضيع دون تحديد (<span class="en-term">Syrup vs Drops</span>)؛ فتصرف الأم <span class="trade-pill">Cetal Drops (100mg/1mL)</span> وتعطي 3 سم بالسرنجة (= <span class="math-pill">300 mg</span> دفعة واحدة، أي 4 أضعاف الشراب!). تستنزف الجرعة الـ <span class="en-term">Glutathione</span> ويتراكم الـ <span class="en-term">NAPQI</span> مفجراً <span class="en-term">Fulminant Hepatic Necrosis</span>! حدد دائماً «نقط» بعدد النقط و«شراب» بالمللي.</p>
+          <h4 style="color:var(--danger);font-weight:900;">1. فخ «سيتال نقط بمليمترات الشراب» وإبادة الكبد <bdi dir="ltr">(&#8288;<span class="en-term">Drops vs Syrup NAPQI Catastrophe</span>&#8288;)</bdi></h4>
+          <p>كتابة «سيتال 3 سم» لرضيع دون تحديد <bdi dir="ltr" class="paren-unit">(<span class="en-term">Syrup vs Drops</span>)</bdi>؛ فتصرف الأم <span class="trade-pill">Cetal Drops (100mg/1mL)</span> وتعطي 3 سم بالسرنجة (= <span class="math-pill">300 mg</span> دفعة واحدة، أي 4 أضعاف الشراب!). تستنزف الجرعة الـ <span class="en-term">Glutathione</span> ويتراكم الـ <span class="en-term">NAPQI</span> مفجراً <span class="en-term">Fulminant Hepatic Necrosis</span>! حدد دائماً «نقط» بعدد النقط و«شراب» بالمللي.</p>
         </div>
 
         <div class="info-card" style="border-right:5px solid var(--danger);">
-          <h4 style="color:var(--danger);font-weight:900;">2. فخ سقوط العلامة العشرية على <span class="en-term">EgyDose</span> (<span class="en-term">The 10x Data-Entry Fatal Error</span>)</h4>
+          <h4 style="color:var(--danger);font-weight:900;">2. فخ سقوط العلامة العشرية على <span class="en-term">EgyDose</span> <bdi dir="ltr">(&#8288;<span class="en-term">The 10x Data-Entry Fatal Error</span>&#8288;)</bdi></h4>
           <p>إدخال وزن رضيع مبتسر <span class="math-pill">15 kg</span> بدلاً من <span class="math-pill">1.5 kg</span> (أو <span class="math-pill">21 kg</span> بدلاً من <span class="math-pill">2.1 kg</span>) على شاشة الهاتف يخرج حجماً قاتلاً يعادل 10 أضعاف الجرعة! التطبيق مسرّع حسابي وليس بديلاً لعقلك؛ طبّق دائماً عقد الـ <span class="en-term">Double-Check</span> اليدوي قبل توقيع الروشتة.</p>
         </div>
 
         <div class="info-card" style="border-right:5px solid var(--danger);">
-          <h4 style="color:var(--danger);font-weight:900;">3. فخ حقن <span class="generic-pill">Ceftriaxone</span> لحديث الولادة واليرقان النووي (<span class="en-term">Neonatal Kernicterus Trap</span>)</h4>
-          <p>إعطاء <span class="trade-pill">Cefaxone / Xone</span> لرضيع عمره أقل من <span class="math-pill">28 يوماً</span> يطرد البيليروبين من الألبومين ليعبر حاجز المخ (<span class="en-term">BBB</span>) ويدمر العقد القاعدية مسبباً شللاً دماغياً وصمماً دائماً (<span class="en-term">Kernicterus</span>)! البديل الآمن مطلقاً في أول شهر هو <span class="generic-pill">Cefotaxime</span> (<span class="trade-pill">Claforan / Cefotax</span>).</p>
+          <h4 style="color:var(--danger);font-weight:900;">3. فخ حقن <span class="generic-pill">Ceftriaxone</span> لحديث الولادة واليرقان النووي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Neonatal Kernicterus Trap</span>)</bdi></h4>
+          <p>إعطاء <span class="trade-pill">Cefaxone / Xone</span> لرضيع عمره أقل من <span class="math-pill">28 يوماً</span> يطرد البيليروبين من الألبومين ليعبر حاجز المخ <bdi dir="ltr" class="paren-unit">(<span class="en-term">BBB</span>)</bdi> ويدمر العقد القاعدية مسبباً شللاً دماغياً وصمماً دائماً <bdi dir="ltr" class="paren-unit">(<span class="en-term">Kernicterus</span>)</bdi>! البديل الآمن مطلقاً في أول شهر هو <span class="generic-pill">Cefotaxime</span> (<span class="trade-pill">Claforan / Cefotax</span>).</p>
         </div>
 
         <div class="info-card" style="border-right:5px solid var(--danger);">
-          <h4 style="color:var(--danger);font-weight:900;">4. فخ حقن الأدرينالين المركز <span class="math-pill">1:1,000</span> بالوريد (<span class="en-term">Undiluted IV Epinephrine Brain Bleed</span>)</h4>
+          <h4 style="color:var(--danger);font-weight:900;">4. فخ حقن الأدرينالين المركز <span class="math-pill">1:1,000</span> بالوريد <bdi dir="ltr">(&#8288;<span class="en-term">Undiluted IV Epinephrine Brain Bleed</span>&#8288;)</bdi></h4>
           <p>أمبول الأدرينالين المصري تركيزه <span class="math-pill">1:1,000 (1mg/1mL)</span>؛ حقنه في الوريد بدون تخفيف يفجر نزيفاً دماغياً قاتلاً ورجفاناً بطينياً! في توقف القلب، خفف <span class="math-pill">1 mL + 9 mL NS</span> ليصبح <span class="math-pill">1:10,000</span> واحقن <strong><span class="math-pill">0.1 mL/kg IV</span></strong> فقط.</p>
         </div>
 
         <div class="info-card" style="border-right:5px solid var(--warning);">
-          <h4 style="color:var(--warning);font-weight:900;">5. فخ إعطاء <span class="trade-pill">Brufen</span> لطفل جاف أو أقل من 6 شهور (<span class="en-term">Ibuprofen AKI Trap</span>)</h4>
+          <h4 style="color:var(--warning);font-weight:900;">5. فخ إعطاء <span class="trade-pill">Brufen</span> لطفل جاف أو أقل من 6 شهور <bdi dir="ltr" class="paren-unit">(<span class="en-term">Ibuprofen AKI Trap</span>)</bdi></h4>
           <p>في النزلة المعوية والجفاف، تعيش الكلية على توسع الشرين الوارد بالـ <span class="en-term">Prostaglandins</span>؛ إعطاء الإيبوبروفين يغلق هذا الشريان ويفجر <span class="en-term">Acute Tubular Necrosis (AKI)</span> وانقطاع البول! أروِ الطفل أولاً واستخدم الباراسيتامول والكمادات.</p>
         </div>
 
         <div class="info-card" style="border-right:5px solid var(--primary);">
-          <h4 style="color:var(--primary);font-weight:900;">6. قانون <span class="trade-pill">Augmentin ES 600 (14:1)</span> في التهاب الأذن الوسطى (<span class="en-term">Clavulanate Diarrhea Trap</span>)</h4>
+          <h4 style="color:var(--primary);font-weight:900;">6. قانون <span class="trade-pill">Augmentin ES 600 (14:1)</span> في التهاب الأذن الوسطى <bdi dir="ltr" class="paren-unit">(<span class="en-term">Clavulanate Diarrhea Trap</span>)</bdi></h4>
           <p>للوصول لجرعة <span class="math-pill">90 mg/kg/day</span> في التهاب الأذن الوسطى، لا تضاعف شراب الأوجمنتين العادي (<span class="math-pill">7:1</span>) لأن الكلافولانات الزائدة تسبب إسهالاً كيميائياً عنيفاً؛ اختر دائماً <span class="trade-pill">Augmentin ES 600mg/5mL</span> المصمم بنسبة <span class="math-pill">14:1</span>.</p>
         </div>
 
         <div class="info-card" style="border-right:5px solid var(--danger);">
-          <h4 style="color:var(--danger);font-weight:900;">7. فخ الكرياتينين «الطبيعي ظاهرياً» وصمم الـ <span class="generic-pill">Amikacin / Gentamicin</span> (<span class="en-term">Ototoxicity Trap</span>)</h4>
+          <h4 style="color:var(--danger);font-weight:900;">7. فخ الكرياتينين «الطبيعي ظاهرياً» وصمم الـ <span class="generic-pill">Amikacin / Gentamicin</span> <bdi dir="ltr" class="paren-unit">(<span class="en-term">Ototoxicity Trap</span>)</bdi></h4>
           <p>كرياتينين <span class="math-pill">0.8 mg/dL</span> في طفل طوله <span class="math-pill">80 cm</span> يعني بمعادلة <span class="en-term">Schwartz</span> أن <span class="math-pill">eGFR = 55 mL/min</span>! الاستمرار على الأمينوجليكوزيدات دون حساب شورتز وقياس <span class="en-term">Trough TDM (&lt; 2 mcg/mL)</span> يدمر قوقعة الأذن ويصيب الرضيع بالصمم والبكم الدائم.</p>
         </div>
 
         <div class="info-card" style="border-right:5px solid var(--warning);">
-          <h4 style="color:var(--warning);font-weight:900;">8. فخ جرعة الأتروبين الأقل من <span class="math-pill">0.1 mg</span> (<span class="en-term">Paradoxical Bradycardia Trap</span>)</h4>
+          <h4 style="color:var(--warning);font-weight:900;">8. فخ جرعة الأتروبين الأقل من <span class="math-pill">0.1 mg</span> <bdi dir="ltr" class="paren-unit">(<span class="en-term">Paradoxical Bradycardia Trap</span>)</bdi></h4>
           <p>حساب <span class="math-pill">0.02 mg/kg</span> لطفل وزنه 3 كجم يعطي <span class="math-pill">0.06 mg</span>؛ حقن أقل من <span class="math-pill">0.1 mg</span> أتروبين يحفز نواة العصب الحائر مركزياً ويزيد بطء القلب حتى التوقف! الحد الأدنى الإجباري لجرعة الأتروبين هو <span class="math-pill">0.1 mg</span>.</p>
         </div>
 
         <div class="info-card" style="border-right:5px solid var(--success);">
-          <h4 style="color:var(--success);font-weight:900;">9. لؤلؤة الفاليوم الشرجي عند فشل الكانيولا (<span class="en-term">Instant Rectal Diazepam Rescue</span>)</h4>
+          <h4 style="color:var(--success);font-weight:900;">9. لؤلؤة الفاليوم الشرجي عند فشل الكانيولا <bdi dir="ltr">(&#8288;<span class="en-term">Instant Rectal Diazepam Rescue</span>&#8288;)</bdi></h4>
           <p>في حالة <span class="en-term">Status Epilepticus</span>، إذا فشل تركيب الكانيولا خلال دقيقتين، اخلع سن السرنجة وادفع <span class="generic-pill">Diazepam</span> بجرعة <span class="math-pill">0.5 mg/kg (0.1 mL/kg)</span> داخل المستقيم واقفل الأليتين لدقيقة؛ يمتص خلال 60 ثانية ويوقف حرق خلايا المخ!</p>
         </div>
 
         <div class="info-card" style="border-right:5px solid var(--danger);">
-          <h4 style="color:var(--danger);font-weight:900;">10. فخ التخمين البصري للوزن بالملابس الشتوية (<span class="en-term">Visual Weight Guesswork Trap</span>)</h4>
+          <h4 style="color:var(--danger);font-weight:900;">10. فخ التخمين البصري للوزن بالملابس الشتوية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Visual Weight Guesswork Trap</span>)</bdi></h4>
           <p>تقدير وزن الطفل بالعين يخطئ بنسبة تتجاوز <span class="math-pill">50%</span>؛ ضع الطفل على الميزان أولاً، وفي طوارئ الإنعاش القصوى استخدم شريط <span class="en-term">Broselow Tape</span> أو معادلات العمر الثلاثية.</p>
         </div>
 
         <div class="info-card" style="border-right:5px solid var(--warning);">
-          <h4 style="color:var(--warning);font-weight:900;">11. فخ نقط الكورتيزون <span class="trade-pill">Phenadone / Apidone</span> كفاتح شهية (<span class="en-term">Addisonian Crisis Trap</span>)</h4>
-          <p>إعطاء شراب أو نقط الديكساميثازون المتكررة للكحة أو الحساسية يثبط الغدة الكظرية (<span class="en-term">HPA-Axis Suppression</span>) ويدخل الطفل في متلازمة كوشينغ وفشل كظري حاد قاتل عند إيقافه.</p>
+          <h4 style="color:var(--warning);font-weight:900;">11. فخ نقط الكورتيزون <span class="trade-pill">Phenadone / Apidone</span> كفاتح شهية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Addisonian Crisis Trap</span>)</bdi></h4>
+          <p>إعطاء شراب أو نقط الديكساميثازون المتكررة للكحة أو الحساسية يثبط الغدة الكظرية <bdi dir="ltr" class="paren-unit">(<span class="en-term">HPA-Axis Suppression</span>)</bdi> ويدخل الطفل في متلازمة كوشينغ وفشل كظري حاد قاتل عند إيقافه.</p>
         </div>
 
         <div class="info-card" style="border-right:5px solid var(--primary);">
-          <h4 style="color:var(--primary);font-weight:900;">12. قانون السرنجة المدرجة وشطب «ملعقة الشاي» (<span class="en-term">Graduated Syringe Mandate</span>)</h4>
+          <h4 style="color:var(--primary);font-weight:900;">12. قانون السرنجة المدرجة وشطب «ملعقة الشاي» <bdi dir="ltr" class="paren-unit">(<span class="en-term">Graduated Syringe Mandate</span>)</bdi></h4>
           <p>شطب كلمة «ملعقة صغيرة/كبيرة» من جميع روشتات الأطفال، وإلزام الأم بسحب الجرعة بالمللي/السنتيمتر بواسطة سرنجة بلاستيكية منزوعة السن يضمن وصول الجرعة المحسوبة بدقة 100%.</p>
         </div>
       </div>
@@ -2939,7 +2964,7 @@
          ===================================================================== -->
     <section id="tab-7" class="tab-panel">
       <div class="info-card" style="margin-bottom:1.1rem;">
-        <h2 style="color:var(--primary);font-weight:900;margin-bottom:0.65rem;">⚡ 1. جدول المراجعة السريعة الأول: المعادلات الذهبية لحسابات الأطفال والطوارئ في صفحة واحدة (<span class="en-term">Master Pediatric Equations Table</span>)</h2>
+        <h2 style="color:var(--primary);font-weight:900;margin-bottom:0.65rem;">⚡ 1. جدول المراجعة السريعة الأول: المعادلات الذهبية لحسابات الأطفال والطوارئ في صفحة واحدة <bdi dir="ltr">(&#8288;<span class="en-term">Master Pediatric Equations Table</span>&#8288;)</bdi></h2>
         <div class="table-wrap">
           <table class="clinical-table">
             <thead>
@@ -2952,34 +2977,34 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>1. وزن الرضع (<span class="math-pill">1–12 شهراً</span>)</strong></td>
-                <td><span class="math-pill">Weight (kg) = (Age in Months + 9) &divide; 2</span></td>
-                <td>مثال: 5 شهور = <span class="math-pill">(5+9)/2 = 7 kg</span></td>
-                <td>يمنع التخمين البصري العشوائي في طوارئ الرضع.</td>
+                <td data-label="المجال السريري"><strong>1. وزن الرضع (<span class="math-pill">1–12 شهراً</span>)</strong></td>
+                <td data-label="المعادلة الرياضية الحاكمة"><span class="math-pill">Weight (kg) = (Age in Months + 9) &divide; 2</span></td>
+                <td data-label="القيم الثابتة والشروط">مثال: 5 شهور = <span class="math-pill">(5+9)/2 = 7 kg</span></td>
+                <td data-label="الخطأ القاتل الذي تمنعه المعادلة">يمنع التخمين البصري العشوائي في طوارئ الرضع.</td>
               </tr>
               <tr>
-                <td><strong>2. وزن الأطفال (<span class="math-pill">1–5 سنوات</span>) و(<span class="math-pill">6–12 سنة</span>)</strong></td>
-                <td><span class="math-pill">1–5y: (Years &times; 2) + 8</span><br><span class="math-pill">6–12y: (Years &times; 3) + 7</span></td>
-                <td>مثال: 4 سنوات = <span class="math-pill">16 kg</span> | 8 سنوات = <span class="math-pill">31 kg</span></td>
-                <td>يوفر وزناً فورياً لجرعات الإنعاش عند تعذر الميزان.</td>
+                <td data-label="المجال السريري"><strong>2. وزن الأطفال (<span class="math-pill">1–5 سنوات</span>) و(<span class="math-pill">6–12 سنة</span>)</strong></td>
+                <td data-label="المعادلة الرياضية الحاكمة"><span class="math-pill">1–5y: (Years &times; 2) + 8</span><br><span class="math-pill">6–12y: (Years &times; 3) + 7</span></td>
+                <td data-label="القيم الثابتة والشروط">مثال: 4 سنوات = <span class="math-pill">16 kg</span> | 8 سنوات = <span class="math-pill">31 kg</span></td>
+                <td data-label="الخطأ القاتل الذي تمنعه المعادلة">يوفر وزناً فورياً لجرعات الإنعاش عند تعذر الميزان.</td>
               </tr>
               <tr>
-                <td><strong>3. التحويل الحجمي للشراب (<span class="en-term">mg &rarr; mL</span>)</strong></td>
-                <td><span class="math-pill">Volume (mL) = [Single Dose (mg) &times; 5] &divide; Strength (mg/5mL)</span></td>
-                <td>يُسحب حصرياً بالسرنجة المدرجة منزوعة السن</td>
-                <td>يكشف أخطاء إدخال البيانات (<span class="math-pill">10x Error</span>) على <span class="en-term">EgyDose</span>.</td>
+                <td data-label="المجال السريري"><strong>3. التحويل الحجمي للشراب <bdi dir="ltr" class="paren-unit">(<span class="en-term">mg &rarr; mL</span>)</bdi></strong></td>
+                <td data-label="المعادلة الرياضية الحاكمة"><span class="math-pill">Volume (mL) = [Single Dose (mg) &times; 5] &divide; Strength (mg/5mL)</span></td>
+                <td data-label="القيم الثابتة والشروط">يُسحب حصرياً بالسرنجة المدرجة منزوعة السن</td>
+                <td data-label="الخطأ القاتل الذي تمنعه المعادلة">يكشف أخطاء إدخال البيانات (<span class="math-pill">10x Error</span>) على <span class="en-term">EgyDose</span>.</td>
               </tr>
               <tr>
-                <td><strong>4. السوائل الحافظة (<span class="en-term">4-2-1</span>) والميكرو-دريب</strong></td>
-                <td>أول 10 كجم (<span class="math-pill">4 mL/kg/h</span>) + ثاني 10 (<span class="math-pill">2</span>) + الباقي (<span class="math-pill">1</span>)</td>
-                <td>في جهاز الميكرو (<span class="math-pill">60 gtt/mL</span>): <span class="math-pill">Micro-drops/min = mL/hr</span></td>
-                <td>يمنع الوذمة الدماغية الحادة (<span class="en-term">Cerebral Edema</span>) والصدمة الحجمية.</td>
+                <td data-label="المجال السريري"><strong>4. السوائل الحافظة <bdi dir="ltr" class="paren-unit">(<span class="en-term">4-2-1</span>)</bdi> والميكرو-دريب</strong></td>
+                <td data-label="المعادلة الرياضية الحاكمة">أول 10 كجم (<span class="math-pill">4 mL/kg/h</span>) + ثاني 10 (<span class="math-pill">2</span>) + الباقي (<span class="math-pill">1</span>)</td>
+                <td data-label="القيم الثابتة والشروط">في جهاز الميكرو (<span class="math-pill">60 gtt/mL</span>): <span class="math-pill">Micro-drops/min = mL/hr</span></td>
+                <td data-label="الخطأ القاتل الذي تمنعه المعادلة">يمنع الوذمة الدماغية الحادة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Cerebral Edema</span>)</bdi> والصدمة الحجمية.</td>
               </tr>
               <tr>
-                <td><strong>5. تصفية الكلى للأطفال (<span class="en-term">Schwartz eGFR</span>)</strong></td>
-                <td><span class="math-pill">eGFR = [K &times; Height (cm)] &divide; Serum Creatinine</span></td>
-                <td><span class="math-pill">K = 0.45 (&lt;1y) • K = 0.55 (1–12y) • K = 0.33 (Preterm)</span></td>
-                <td>يكشف القصور الكلوي الخفي ويمنع صمم الـ <span class="generic-pill">Aminoglycosides</span>.</td>
+                <td data-label="المجال السريري"><strong>5. تصفية الكلى للأطفال <bdi dir="ltr" class="paren-unit">(<span class="en-term">Schwartz eGFR</span>)</bdi></strong></td>
+                <td data-label="المعادلة الرياضية الحاكمة"><span class="math-pill">eGFR = [K &times; Height (cm)] &divide; Serum Creatinine</span></td>
+                <td data-label="القيم الثابتة والشروط"><span class="math-pill">K = 0.45 (&lt;1y) • K = 0.55 (1–12y) • K = 0.33 (Preterm)</span></td>
+                <td data-label="الخطأ القاتل الذي تمنعه المعادلة">يكشف القصور الكلوي الخفي ويمنع صمم الـ <span class="generic-pill">Aminoglycosides</span>.</td>
               </tr>
             </tbody>
           </table>
@@ -3284,13 +3309,13 @@
       let sanityWarningMsg = '';
       if (ageCat === 'neonate' && wt > 5.5) {
         sanityError = true;
-        sanityWarningMsg = `🚨 <strong>إنذار خطأ إدخال بيانات قاتل (<span class="en-term">10x Data-Entry Fatal Error Radar</span>)!</strong> لقد اخترت «حديث ولادة (&lt; شهر)» وأدخلت وزناً <strong>${wt} كجم</strong>! هل سقطت منك العلامة العشرية وكنت تقصد <strong>${(wt / 10).toFixed(1)} كجم</strong>؟ إعطاء هذه الجرعة لرضيع يقتله بـ 10 أضعاف الجرعة!`;
+        sanityWarningMsg = `🚨 <strong>إنذار خطأ إدخال بيانات قاتل <bdi dir="ltr">(&#8288;<span class="en-term">10x Data-Entry Fatal Error Radar</span>&#8288;)</bdi>!</strong> لقد اخترت «حديث ولادة (&lt; شهر)» وأدخلت وزناً <strong>${wt} كجم</strong>! هل سقطت منك العلامة العشرية وكنت تقصد <strong>${(wt / 10).toFixed(1)} كجم</strong>؟ إعطاء هذه الجرعة لرضيع يقتله بـ 10 أضعاف الجرعة!`;
       } else if (ageCat === 'infant' && wt > 14) {
         sanityError = true;
-        sanityWarningMsg = `🚨 <strong>إنذار عدم تطابق الوزن والعمر (<span class="en-term">Weight-Age Mismatch</span>)!</strong> رضيع أقل من سنة وزنه المدخل <strong>${wt} كجم</strong>! راجع الميزان والعلامة العشرية فوراً (هل تقصد ${(wt / 10).toFixed(1)} كجم؟).`;
+        sanityWarningMsg = `🚨 <strong>إنذار عدم تطابق الوزن والعمر <bdi dir="ltr" class="paren-unit">(<span class="en-term">Weight-Age Mismatch</span>)</bdi>!</strong> رضيع أقل من سنة وزنه المدخل <strong>${wt} كجم</strong>! راجع الميزان والعلامة العشرية فوراً (هل تقصد ${(wt / 10).toFixed(1)} كجم؟).`;
       } else if (isDrops && volMl > 1.8) {
         sanityError = true;
-        sanityWarningMsg = `🚨 <strong>إنذار فخ النقط المركزة (<span class="en-term">Concentrated Oral Drops Overdose Alert</span>)!</strong> الحجم المحسوب من النقط المركزة (100mg/1mL) هو <strong>${volMl.toFixed(1)} mL (${Math.round(singleDoseMg)} mg)</strong>؛ النقط مخصصة للرضع الصغار بالنقط وليس بالمليلترات الكبيرة!`;
+        sanityWarningMsg = `🚨 <strong>إنذار فخ النقط المركزة <bdi dir="ltr">(&#8288;<span class="en-term">Concentrated Oral Drops Overdose Alert</span>&#8288;)</bdi>!</strong> الحجم المحسوب من النقط المركزة (100mg/1mL) هو <strong>${volMl.toFixed(1)} mL (${Math.round(singleDoseMg)} mg)</strong>؛ النقط مخصصة للرضع الصغار بالنقط وليس بالمليلترات الكبيرة!`;
       }
 
       const kpiBox = document.getElementById('pc1-kpi-box');
@@ -3311,7 +3336,7 @@
           : `• <strong>معادلة التحويل الحجمي بالسرنجة:</strong> <span class="math-pill">(${singleDoseMg.toFixed(0)} mg × 5 mL) ÷ ${concMg} mg = ${volMl.toFixed(1)} mL (سم بالسرنجة)</span> ${freqLabel}.`;
 
         detailBox.innerHTML =
-          (sanityError ? sanityWarningMsg + '<br>' : '✅ <strong>اجتاز فحص المنطقية العمرية والوزنية (<span class="en-term">EgyDose Double-Check Verified</span>):</strong><br>') +
+          (sanityError ? sanityWarningMsg + '<br>' : '✅ <strong>اجتاز فحص المنطقية العمرية والوزنية <bdi dir="ltr" class="paren-unit">(<span class="en-term">EgyDose Double-Check Verified</span>)</bdi>:</strong><br>') +
           mathLine + '<br>' +
           `• <strong>الأمر المكتوب للأم في الروشتة:</strong> «يُسحب <strong><span class="math-pill">${isDrops ? dropsCount + ' نقطة بالقطارة' : volMl.toFixed(1) + ' سم بالسرنجة المدرجة منزوعة السن'}</span></strong> ${freqLabel} (ممنوع استخدام ملعقة الشاي المنزلية!)».`;
       }
@@ -3323,13 +3348,13 @@
       const lbl = document.getElementById('pc2-age-lbl');
       const inp = document.getElementById('pc2-age-val');
       if (br === 'infant') {
-        if (lbl) lbl.innerHTML = 'العمر بالشهور (<span class="en-term">Age 1–12 Months</span>):';
+        if (lbl) lbl.innerHTML = 'العمر بالشهور <bdi dir="ltr" class="paren-unit">(<span class="en-term">Age 1–12 Months</span>)</bdi>:';
         if (inp) { inp.value = '6'; inp.min = '1'; inp.max = '12'; }
       } else if (br === 'toddler') {
-        if (lbl) lbl.innerHTML = 'العمر بالسنوات (<span class="en-term">Age 1–5 Years</span>):';
+        if (lbl) lbl.innerHTML = 'العمر بالسنوات <bdi dir="ltr" class="paren-unit">(<span class="en-term">Age 1–5 Years</span>)</bdi>:';
         if (inp) { inp.value = '3'; inp.min = '1'; inp.max = '5'; }
       } else {
-        if (lbl) lbl.innerHTML = 'العمر بالسنوات (<span class="en-term">Age 6–12 Years</span>):';
+        if (lbl) lbl.innerHTML = 'العمر بالسنوات <bdi dir="ltr" class="paren-unit">(<span class="en-term">Age 6–12 Years</span>)</bdi>:';
         if (inp) { inp.value = '7'; inp.min = '6'; inp.max = '12'; }
       }
       runPedsCalc2();
@@ -3373,7 +3398,7 @@
         detailBox.innerHTML =
           `• <strong>معادلة الوزن المطبقة بالترياج:</strong> <span class="math-pill">${formulaStr}</span> ${actualOverride > 0 ? `(تم اعتماد وزن الميزان الفعلي: <strong>${actualOverride} kg</strong>)` : ''}.<br>` +
           `• <strong>قاعدة هوليداي-سيجار (4-2-1 Rule):</strong> المعدل بالساعة = <strong><span class="math-pill">${hourlyMl} mL/hour</span></strong>.<br>` +
-          `• <strong>قانون جهاز الميكرو-دريب (<span class="en-term">Pediatric Micro-drip 60 drops/mL</span>):</strong> بما أن الساعة 60 دقيقة، فإن <strong><span class="math-pill">Micro-drops/min = Flow Rate (mL/hr) = ${microDropsMin} نقطة ميكرو/دقيقة</span></strong> لمنع الوذمة الدماغية (<span class="en-term">Cerebral Edema</span>)!`;
+          `• <strong>قانون جهاز الميكرو-دريب <bdi dir="ltr">(&#8288;<span class="en-term">Pediatric Micro-drip 60 drops/mL</span>&#8288;)</bdi>:</strong> بما أن الساعة 60 دقيقة، فإن <strong><span class="math-pill">Micro-drops/min = Flow Rate (mL/hr) = ${microDropsMin} نقطة ميكرو/دقيقة</span></strong> لمنع الوذمة الدماغية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Cerebral Edema</span>)</bdi>!`;
       }
     }
 
@@ -3420,9 +3445,9 @@
       if (detailBox) {
         detailBox.className = 'alert-box ' + alertCls;
         detailBox.innerHTML =
-          `• <strong>حساب معادلة شورتز (<span class="en-term">Schwartz Formula</span>):</strong> <span class="math-pill">(${k} × ${ht} cm) ÷ ${scr} mg/dL = ${egfr} mL/min/1.73m²</span> ➔ <strong>${renalStage}</strong>. (أدخل رقم <strong>${egfr}</strong> في خانة الـ Renal Adjustment بتطبيق EgyDose ولا تتركها على 90+!).<br>` +
-          `• <strong>قرار الـ TDM للأمينوجليكوزيد:</strong> ${troughHigh ? `🚨 <strong>الـ Trough (${trough} mcg/mL) يتجاوز سقف الأمان (2 mcg/mL)!</strong> وسّع الفاصل الزمني فوراً (مثلاً من Q8H/Q12H إلى Q24H/Q36H) لمنع تدمير قوقعة الأذن والإصابة بالصمم العصبي الدائم (<span class="en-term">Permanent Ototoxicity</span>)!` : `✅ قراءة الـ Trough (${trough} mcg/mL) تحت سقف الـ 2 mcg/mL.`}<br>` +
-          `• <strong>قرار الكبد (<span class="en-term">ALT/AST</span>):</strong> ${liver === 'elevated' ? '🚫 <strong>إنزيمات الكبد > 3× ULN!</strong> أوقف الباراسيتامول وكافة الأدوية الكبدية فوراً واعتمد على الكمادات الفاترة.' : '✅ إنزيمات الكبد تسمح بالجرعات القياسية المنضبطة.'}`;
+          `• <strong>حساب معادلة شورتز <bdi dir="ltr" class="paren-unit">(<span class="en-term">Schwartz Formula</span>)</bdi>:</strong> <span class="math-pill">(${k} × ${ht} cm) ÷ ${scr} mg/dL = ${egfr} mL/min/1.73m²</span> ➔ <strong>${renalStage}</strong>. (أدخل رقم <strong>${egfr}</strong> في خانة الـ Renal Adjustment بتطبيق EgyDose ولا تتركها على 90+!).<br>` +
+          `• <strong>قرار الـ TDM للأمينوجليكوزيد:</strong> ${troughHigh ? `🚨 <strong>الـ Trough (${trough} mcg/mL) يتجاوز سقف الأمان (2 mcg/mL)!</strong> وسّع الفاصل الزمني فوراً (مثلاً من Q8H/Q12H إلى Q24H/Q36H) لمنع تدمير قوقعة الأذن والإصابة بالصمم العصبي الدائم <bdi dir="ltr" class="paren-unit">(<span class="en-term">Permanent Ototoxicity</span>)</bdi>!` : `✅ قراءة الـ Trough (${trough} mcg/mL) تحت سقف الـ 2 mcg/mL.`}<br>` +
+          `• <strong>قرار الكبد <bdi dir="ltr" class="paren-unit">(<span class="en-term">ALT/AST</span>)</bdi>:</strong> ${liver === 'elevated' ? '🚫 <strong>إنزيمات الكبد > 3× ULN!</strong> أوقف الباراسيتامول وكافة الأدوية الكبدية فوراً واعتمد على الكمادات الفاترة.' : '✅ إنزيمات الكبد تسمح بالجرعات القياسية المنضبطة.'}`;
       }
     }
 
@@ -3494,7 +3519,7 @@
           detailBox.innerHTML =
             `🚫 <strong>حظر إعطاء الإيبوبروفين (<span class="trade-pill">Brufen / Megafen</span>) لهذا الطفل فوراً!</strong><br>` +
             (months < 6 ? '• <strong>السبب 1:</strong> عمر الرضيع أقل من 6 شهور (الفلترة الكلوية غير مكتملة النضج).<br>' : '') +
-            (hyd === 'dehydrated' ? '• <strong>السبب 2:</strong> الطفل يعاني من جفاف؛ غلق البروستاجلاندين بالإيبوبروفين يقبض الشرين الكلوي الوارد (<span class="en-term">Afferent Arteriolar Vasoconstriction</span>) ويفجر فشلاً كلوياً نخرياً حاداً (<span class="en-term">Acute Tubular Necrosis — AKI</span>)! استخدم الكمادات والباراسيتامول وأروِ الطفل أولاً.' : '');
+            (hyd === 'dehydrated' ? '• <strong>السبب 2:</strong> الطفل يعاني من جفاف؛ غلق البروستاجلاندين بالإيبوبروفين يقبض الشرين الكلوي الوارد <bdi dir="ltr">(&#8288;<span class="en-term">Afferent Arteriolar Vasoconstriction</span>&#8288;)</bdi> ويفجر فشلاً كلوياً نخرياً حاداً <bdi dir="ltr" class="paren-unit">(<span class="en-term">Acute Tubular Necrosis — AKI</span>)</bdi>! استخدم الكمادات والباراسيتامول وأروِ الطفل أولاً.' : '');
         } else {
           detailBox.className = 'alert-box alert-success';
           detailBox.innerHTML = `✅ الطفل عمره ≥ 6 شهور ومرتوٍ جيداً: جرعة <span class="trade-pill">Brufen Syrup (100mg/5mL)</span> هي <strong><span class="math-pill">${ml100} سم بالسرنجة كل 8 ساعات بعد الأكل</span></strong>.`;
@@ -3567,25 +3592,25 @@
       if (detailBox) {
         if (scen === 'arrest') {
           detailBox.innerHTML =
-            `🚑 <strong>بروتوكول توقف القلب (<span class="en-term">Cardiac Arrest — Weight ${wt} kg</span>):</strong><br>` +
+            `🚑 <strong>بروتوكول توقف القلب <bdi dir="ltr">(&#8288;<span class="en-term">Cardiac Arrest — Weight ${wt} kg</span>&#8288;)</bdi>:</strong><br>` +
             `• <strong>تحذير التخفيف الإجباري:</strong> اسحب <span class="math-pill">1 mL</span> من أمبول الأدرينالين (<span class="math-pill">1:1,000</span>) + <span class="math-pill">9 mL Normal Saline</span> في سرنجة 10 سم ليصبح التركيز <strong><span class="math-pill">1:10,000 (0.1 mg/mL)</span></strong>.<br>` +
             `• <strong>الجرعة الوريدية الفورية:</strong> احقن <strong><span class="math-pill">${epiIvMl} mL IV/IO</span></strong> (<span class="math-pill">${epiIvMg} mg</span>) كل 3–5 دقائق. | <strong>الصدمات الكهربائية:</strong> الأولى <span class="math-pill">${defibJ1} Joules</span> ➔ الثانية <span class="math-pill">${defibJ2} Joules</span>.`;
         } else if (scen === 'status') {
           detailBox.innerHTML =
-            `⚡ <strong>بروتوكول التشنج المستمر (<span class="en-term">Status Epilepticus — Weight ${wt} kg</span>):</strong><br>` +
+            `⚡ <strong>بروتوكول التشنج المستمر <bdi dir="ltr">(&#8288;<span class="en-term">Status Epilepticus — Weight ${wt} kg</span>&#8288;)</bdi>:</strong><br>` +
             `• <strong>الموجة 1 (أول دقيقتين — أمبول <span class="trade-pill">Valium 10mg/2mL = 5mg/mL</span>):</strong><br>` +
             `  - <strong>لو الكانيولا مفتوحة:</strong> احقن <strong><span class="math-pill">${diazIvMl} mL (${diazIvMg} mg)</span></strong> وريدياً ببطء على دقيقتين.<br>` +
             `  - <strong>لو تعذر الوريد (الإنقاذ الشرجي الفوري):</strong> اخلع سن السرنجة وادفع <strong><span class="math-pill">${diazRectalMl} mL (${diazRectalMg} mg = 0.5 mg/kg)</span> داخل المستقيم</strong> واقفل الأليتين لمدة دقيقة!<br>` +
             `• <strong>الموجة 2 (إذا استمر التشنج):</strong> تحميل <span class="generic-pill">Phenobarbital (Somnal)</span> بمقدار <strong><span class="math-pill">${phenobarbMg} mg IV</span></strong> على مدار 20 دقيقة مع جاهزية الـ Ambu Bag.`;
         } else if (scen === 'brady') {
           detailBox.innerHTML =
-            `💓 <strong>بروتوكول بطء النبض الحرج والحموضة (<span class="en-term">Bradycardia &amp; Acidosis — Weight ${wt} kg</span>):</strong><br>` +
+            `💓 <strong>بروتوكول بطء النبض الحرج والحموضة <bdi dir="ltr">(&#8288;<span class="en-term">Bradycardia &amp; Acidosis — Weight ${wt} kg</span>&#8288;)</bdi>:</strong><br>` +
             `• <strong>الأتروبين الوريدي (<span class="math-pill">0.02 mg/kg</span>):</strong> الحساب الخام = <span class="math-pill">${atroCalcMg.toFixed(2)} mg</span> ➔ <strong>الجرعة الفعلية الآمنة = <span class="math-pill">${atroFinalMg} mg IV</span></strong> ${atroCalcMg < 0.1 ? '(تم رفعها إجبارياً للحد الأدنى <strong>0.1 mg</strong> لمنع <strong>Paradoxical Bradycardia</strong>!)' : ''}.<br>` +
             `• <strong>بيكربونات الصوديوم 8.4% (<span class="math-pill">1 mEq/kg</span>):</strong> <strong><span class="math-pill">${bicarbMl} mL IV</span></strong> ببطء شديد بشرط تأمين التهوية الكاملة لطرد الـ CO2.`;
         } else {
           detailBox.innerHTML =
-            `🐝 <strong>بروتوكول الصدمة التحسسية (<span class="en-term">Anaphylaxis — Weight ${wt} kg</span>):</strong><br>` +
-            `• يُحقن الأدرينالين <strong>بدون تخفيف (<span class="math-pill">1:1,000 = 1 mg/mL</span>) عضلياً بصرامة في منتصف الفخذ الأمامي الجانبي (<span class="en-term">IM Anterolateral Thigh</span>)</strong> بجرعة <strong><span class="math-pill">${epiImMl} mL IM (${epiImMl} mg)</span></strong> (تُسحب بدقة بسرنجة 1 سم).`;
+            `🐝 <strong>بروتوكول الصدمة التحسسية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Anaphylaxis — Weight ${wt} kg</span>)</bdi>:</strong><br>` +
+            `• يُحقن الأدرينالين <strong>بدون تخفيف (<span class="math-pill">1:1,000 = 1 mg/mL</span>) عضلياً بصرامة في منتصف الفخذ الأمامي الجانبي <bdi dir="ltr" class="paren-unit">(<span class="en-term">IM Anterolateral Thigh</span>)</bdi></strong> بجرعة <strong><span class="math-pill">${epiImMl} mL IM (${epiImMl} mg)</span></strong> (تُسحب بدقة بسرنجة 1 سم).`;
         }
       }
     }

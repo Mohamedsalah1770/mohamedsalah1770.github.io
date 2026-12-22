@@ -988,6 +988,26 @@
     .brand-cluster { flex-wrap: wrap; min-width: 0; max-width: 100%; }
     .brand-badge { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
     .util-btn { max-width: 100%; white-space: normal; }
+
+    /* brackets stay glued to the Latin term; the term itself may still wrap if it is very long */
+    bdi[dir="ltr"]{unicode-bidi:isolate}
+
+    .paren-unit{display:inline-block;max-width:100%;unicode-bidi:isolate}
+
+    /* fix (measured <480): tables scrolled inside their card; stack each row with its column label instead */
+    @media (max-width: 480px) {
+      .table-responsive{overflow-x:visible}
+      table.clinical-table{display:block;width:100%}
+      table.clinical-table thead{display:none}
+      table.clinical-table tbody,table.clinical-table tr{display:block;width:100%}
+      table.clinical-table tr{border:1px solid var(--border);border-radius:10px;margin-bottom:0.6rem;padding:0.35rem 0.5rem;background:var(--bg-surface)}
+      table.clinical-table td{display:flex;flex-wrap:wrap;gap:0.35rem;border:0;border-bottom:1px dashed var(--border);padding:0.35rem 0;width:100%}
+      table.clinical-table td:last-child{border-bottom:0}
+      table.clinical-table td::before{content:attr(data-label);font-weight:800;color:var(--text-muted);flex:0 0 auto;max-width:100%}
+      table.clinical-table td:not([data-label])::before{content:none}
+    }
+
+    .paren-unit .en-term{padding-inline:0;padding-left:0;padding-right:0;margin:0}
 </style>
 </head>
 <body>
@@ -1036,7 +1056,7 @@
       </div>
       <h1 class="hero-title">Section 23: Drugs during Pregnancy &amp; Lactation | موسوعة العبور المشيمي وحوكمة الروشتة الآمنة للحوامل والمرضعات</h1>
       <p class="hero-subtitle">
-        المرجع الإكلينيكي المتكامل لتفكيك فيزياء النفاذية المشيمية (<span class="en-term">Molecular Weight &lt; 500 Da vs &gt; 1000 Da</span>)، نوافذ التشوه الهيكلي (<span class="en-term">Organogenesis Weeks 3–8</span>)، نظام الـ <span class="en-term">FDA PLLR</span> الحديث بديلاً عن حروف <span class="en-term">A, B, C, D, X</span>، معادلات انتشار لبن الأم (<span class="en-term">M/P Ratio &amp; RID &lt; 10%</span>)، قفزات الفلترة الكلوية (<span class="en-term">GFR +50% &amp; Plasma Volume +50%</span>)، ومؤشر السائل الأمينوسي (<span class="en-term">AFI &lt; 5 cm Oligohydramnios</span>).
+        المرجع الإكلينيكي المتكامل لتفكيك فيزياء النفاذية المشيمية <bdi dir="ltr">(&#8288;<span class="en-term">Molecular Weight &lt; 500 Da vs &gt; 1000 Da</span>&#8288;)</bdi>، نوافذ التشوه الهيكلي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Organogenesis Weeks 3–8</span>)</bdi>، نظام الـ <span class="en-term">FDA PLLR</span> الحديث بديلاً عن حروف <span class="en-term">A, B, C, D, X</span>، معادلات انتشار لبن الأم <bdi dir="ltr" class="paren-unit">(<span class="en-term">M/P Ratio &amp; RID &lt; 10%</span>)</bdi>، قفزات الفلترة الكلوية <bdi dir="ltr" class="paren-unit">(<span class="en-term">GFR +50% &amp; Plasma Volume +50%</span>)</bdi>، ومؤشر السائل الأمينوسي <bdi dir="ltr" class="paren-unit">(<span class="en-term">AFI &lt; 5 cm Oligohydramnios</span>)</bdi>.
       </p>
 
       <div class="kpi-grid">
@@ -1119,38 +1139,38 @@
           <h2 class="micro-title">Pathophysiological Architecture of Placental Transfer, Molecular Weight Barriers &amp; Gestational Age Vulnerability Stratification</h2>
         </div>
 
-        <h3 class="sub-heading">1. التفكيك الباثوفسيولوجي لآليات العبور المشيمي للأدوية (<span class="en-term">Placental Transfer Kinetics</span>)</h3>
+        <h3 class="sub-heading">1. التفكيك الباثوفسيولوجي لآليات العبور المشيمي للأدوية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Placental Transfer Kinetics</span>)</bdi></h3>
         <p>
-          المشيمة ليست حاجزاً مصمتاً، بل هي غشاء بيولوجي ديناميكي نصف ناضح (<span class="en-term">Dynamic Semi-Permeable Biological Membrane</span>) يعتمد عبور جزيئات الدواء من خلاله نحو الدورة الدموية للجنين على الخصائص الفيزيوكيميائية التالية:
+          المشيمة ليست حاجزاً مصمتاً، بل هي غشاء بيولوجي ديناميكي نصف ناضح <bdi dir="ltr">(&#8288;<span class="en-term">Dynamic Semi-Permeable Biological Membrane</span>&#8288;)</bdi> يعتمد عبور جزيئات الدواء من خلاله نحو الدورة الدموية للجنين على الخصائص الفيزيوكيميائية التالية:
         </p>
         <ul class="clinical-list">
           <li>
-            <strong>أولاً — حاجز الوزن الجزيئي الحاكم (<span class="en-term">Molecular Weight Barrier</span>):</strong>
-            تعبر معظم الأدوية المشيمة عبر الانتشار السلبي البسيط (<span class="en-term">Simple Passive Diffusion</span>) مخترقة طبقة الـ <span class="en-term">Placental Syncytiotrophoblast</span>:
-            <br>• <strong>الأدوية خفيفة الوزن الجزيئي (<span class="en-term">Molecular Weight &lt; 500 Da</span>):</strong> تمتلك نفاذية جبارة ومفتوحة للعبور السريع نحو دم الجنين (مثل <span class="generic-pill">Warfarin ~308 Da</span> و<span class="generic-pill">Sodium Valproate ~166 Da</span> و<span class="generic-pill">Sulfonylureas</span>).
-            <br>• <strong>الأدوية متوسطة الوزن الجزيئي (<span class="en-term">Molecular Weight 500 – 1000 Da</span>):</strong> تعبر المشيمة بصعوبة وبطء شديدين.
-            <br>• <strong>الأدوية العملاقة جزيئياً (<span class="en-term">Molecular Weight &gt; 1000 Da</span>):</strong> يستحيل فسيولوجياً وهندسياً أن تعبر المشيمة؛ ولذلك يُعد عقار الـ <span class="generic-pill">Unfractionated Heparin (~15,000 Da)</span> وعقار الـ <span class="generic-pill">Low-Molecular-Weight Heparin / Enoxaparin (~4,500 Da)</span> (<span class="brand-crown">👑 Clexane</span>) وعقار الـ <span class="generic-pill">Human Insulin (~5,808 Da)</span> آمنة تماماً للحوامل لأن أوزانها الجزيئية الضخمة تمنعها ميكانيكياً من التسلل للجنين.
+            <strong>أولاً — حاجز الوزن الجزيئي الحاكم <bdi dir="ltr" class="paren-unit">(<span class="en-term">Molecular Weight Barrier</span>)</bdi>:</strong>
+            تعبر معظم الأدوية المشيمة عبر الانتشار السلبي البسيط <bdi dir="ltr" class="paren-unit">(<span class="en-term">Simple Passive Diffusion</span>)</bdi> مخترقة طبقة الـ <span class="en-term">Placental Syncytiotrophoblast</span>:
+            <br>• <strong>الأدوية خفيفة الوزن الجزيئي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Molecular Weight &lt; 500 Da</span>)</bdi>:</strong> تمتلك نفاذية جبارة ومفتوحة للعبور السريع نحو دم الجنين (مثل <span class="generic-pill">Warfarin ~308 Da</span> و<span class="generic-pill">Sodium Valproate ~166 Da</span> و<span class="generic-pill">Sulfonylureas</span>).
+            <br>• <strong>الأدوية متوسطة الوزن الجزيئي <bdi dir="ltr">(&#8288;<span class="en-term">Molecular Weight 500 – 1000 Da</span>&#8288;)</bdi>:</strong> تعبر المشيمة بصعوبة وبطء شديدين.
+            <br>• <strong>الأدوية العملاقة جزيئياً <bdi dir="ltr" class="paren-unit">(<span class="en-term">Molecular Weight &gt; 1000 Da</span>)</bdi>:</strong> يستحيل فسيولوجياً وهندسياً أن تعبر المشيمة؛ ولذلك يُعد عقار الـ <span class="generic-pill">Unfractionated Heparin (~15,000 Da)</span> وعقار الـ <span class="generic-pill">Low-Molecular-Weight Heparin / Enoxaparin (~4,500 Da)</span> (<span class="brand-crown">👑 Clexane</span>) وعقار الـ <span class="generic-pill">Human Insulin (~5,808 Da)</span> آمنة تماماً للحوامل لأن أوزانها الجزيئية الضخمة تمنعها ميكانيكياً من التسلل للجنين.
           </li>
           <li>
-            <strong>ثانياً — الذوبان في الدهون ودرجة التأين واحتباس الأيونات (<span class="en-term">Lipophilicity, Ionization Status &amp; Ion Trapping</span>):</strong>
-            <br>• <strong>الذوبان في الدهون (<span class="en-term">Lipophilicity</span>):</strong> يتكون الغشاء المشيمي من طبقتين من الدهون الفسفورية (<span class="en-term">Phospholipid Bilayer</span>)؛ لذا فإن الأدوية عالية الذوبان في الدهون (<span class="en-term">Highly Lipophilic Drugs</span> مثل المسكنات الأفيونية <span class="en-term">Opioids</span> والمخدرات) تعبر صاعقة وفي ثوانٍ معدودة.
-            <br>• <strong>درجة التأين واحتباس الأيونات (<span class="en-term">Ionization Status &amp; Fetal Ion Trapping</span>):</strong> تعبر الجزيئات غير المتأينة (<span class="en-term">Non-ionized / Unionized Fraction</span>) أسرع بكثير. وبما أن دم الجنين أكثر حامضية طفيفاً من دم الأم (<span class="en-term">Fetal Plasma pH ~7.30 vs Maternal pH ~7.40</span>)، فإن الأدوية القلوية الضعيفة (<span class="en-term">Weak Bases</span>) تعبر المشيمة في صورتها غير المتأينة، ثم تتأين فور دخولها دم الجنين الحامضي وتُحتبس بالداخل فيما يُعرف بظاهرة الـ <span class="en-term">Ion Trapping</span>، مسببة سمية جنينية متضاعفة.
+            <strong>ثانياً — الذوبان في الدهون ودرجة التأين واحتباس الأيونات <bdi dir="ltr">(&#8288;<span class="en-term">Lipophilicity, Ionization Status &amp; Ion Trapping</span>&#8288;)</bdi>:</strong>
+            <br>• <strong>الذوبان في الدهون <bdi dir="ltr" class="paren-unit">(<span class="en-term">Lipophilicity</span>)</bdi>:</strong> يتكون الغشاء المشيمي من طبقتين من الدهون الفسفورية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Phospholipid Bilayer</span>)</bdi>؛ لذا فإن الأدوية عالية الذوبان في الدهون <bdi dir="ltr">(&#8288;<span class="en-term">Highly Lipophilic Drugs</span> مثل المسكنات الأفيونية <span class="en-term">Opioids</span> والمخدرات) تعبر صاعقة وفي ثوانٍ معدودة.
+            <br>• <strong>درجة التأين واحتباس الأيونات (<span class="en-term">Ionization Status &amp; Fetal Ion Trapping</span>&#8288;)</bdi>:</strong> تعبر الجزيئات غير المتأينة <bdi dir="ltr">(&#8288;<span class="en-term">Non-ionized / Unionized Fraction</span>&#8288;)</bdi> أسرع بكثير. وبما أن دم الجنين أكثر حامضية طفيفاً من دم الأم <bdi dir="ltr">(&#8288;<span class="en-term">Fetal Plasma pH ~7.30 vs Maternal pH ~7.40</span>&#8288;)</bdi>، فإن الأدوية القلوية الضعيفة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Weak Bases</span>)</bdi> تعبر المشيمة في صورتها غير المتأينة، ثم تتأين فور دخولها دم الجنين الحامضي وتُحتبس بالداخل فيما يُعرف بظاهرة الـ <span class="en-term">Ion Trapping</span>، مسببة سمية جنينية متضاعفة.
           </li>
         </ul>
 
-        <h3 class="sub-heading">2. تصنيف فترات الخطر الجنيني بناءً على عمر الحمل بالأسابيع (<span class="en-term">Gestational Age Vulnerability Stratification</span>)</h3>
+        <h3 class="sub-heading">2. تصنيف فترات الخطر الجنيني بناءً على عمر الحمل بالأسابيع <bdi dir="ltr">(&#8288;<span class="en-term">Gestational Age Vulnerability Stratification</span>&#8288;)</bdi></h3>
         <ul class="clinical-list">
           <li>
-            <strong>المرحلة الأولى — فترة ما قبل الانغراس (<span class="en-term">Pre-implantation Period: Conception to Week 2</span>):</strong>
-            تخضع لقاعدة "الكل أو لا شيء" (<span class="en-term">All-or-None Law</span>)؛ حيث إن التعرض لـ <span class="en-term">Potent Teratogen</span> في هذه المرحلة إما أن يقتل المضغة بالكامل ويحدث إجهاض صامت (<span class="en-term">Subclinical Spontaneous Abortion</span>)، أو تنجو الخلايا الجذعية الكلية القدرة (<span class="en-term">Totipotent Stem Cells</span>) وتعوض التالف تماماً وينمو الجنين سليماً دون تشوهات هيكلية.
+            <strong>المرحلة الأولى — فترة ما قبل الانغراس <bdi dir="ltr">(&#8288;<span class="en-term">Pre-implantation Period: Conception to Week 2</span>&#8288;)</bdi>:</strong>
+            تخضع لقاعدة "الكل أو لا شيء" <bdi dir="ltr" class="paren-unit">(<span class="en-term">All-or-None Law</span>)</bdi>؛ حيث إن التعرض لـ <span class="en-term">Potent Teratogen</span> في هذه المرحلة إما أن يقتل المضغة بالكامل ويحدث إجهاض صامت <bdi dir="ltr">(&#8288;<span class="en-term">Subclinical Spontaneous Abortion</span>&#8288;)</bdi>، أو تنجو الخلايا الجذعية الكلية القدرة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Totipotent Stem Cells</span>)</bdi> وتعوض التالف تماماً وينمو الجنين سليماً دون تشوهات هيكلية.
           </li>
           <li>
-            <strong>المرحلة الثانية — فترة تخلق الأعضاء الحرجة (<span class="en-term">Organogenesis Period: Week 3 to Week 8 Post-Conception / Weeks 5–10 LMP</span>):</strong>
-            النافذة الأشد خطورة في حياة الجنين (<span class="en-term">Absolute Peak of Structural Teratogenic Vulnerability</span>)، حيث تنقسم خلايا الأعضاء (القلب، الأنبوب العصبي، براعم الأطراف <span class="en-term">Limb Buds</span>) وتتمايز بتسارع شديد. دخول أي عقار مشوه (مثل <span class="generic-pill">Thalidomide</span>، <span class="generic-pill">Methotrexate</span>، <span class="generic-pill">Isotretinoin</span>، أو <span class="generic-pill">Sodium Valproate</span>) يضرب الانقسام الخلوي فوراً، مسبباً تشوهات هيكلية كبرى لا رجعة فيها (<span class="en-term">Major Structural Malformations</span>).
+            <strong>المرحلة الثانية — فترة تخلق الأعضاء الحرجة <bdi dir="ltr">(&#8288;<span class="en-term">Organogenesis Period: Week 3 to Week 8 Post-Conception / Weeks 5–10 LMP</span>&#8288;)</bdi>:</strong>
+            النافذة الأشد خطورة في حياة الجنين <bdi dir="ltr">(&#8288;<span class="en-term">Absolute Peak of Structural Teratogenic Vulnerability</span>&#8288;)</bdi>، حيث تنقسم خلايا الأعضاء (القلب، الأنبوب العصبي، براعم الأطراف <span class="en-term">Limb Buds</span>) وتتمايز بتسارع شديد. دخول أي عقار مشوه (مثل <span class="generic-pill">Thalidomide</span>، <span class="generic-pill">Methotrexate</span>، <span class="generic-pill">Isotretinoin</span>، أو <span class="generic-pill">Sodium Valproate</span>) يضرب الانقسام الخلوي فوراً، مسبباً تشوهات هيكلية كبرى لا رجعة فيها <bdi dir="ltr">(&#8288;<span class="en-term">Major Structural Malformations</span>&#8288;)</bdi>.
           </li>
           <li>
-            <strong>المرحلة الثالثة — الفترة الجنينية المتأخرة (<span class="en-term">Fetal Period: Week 9 until Delivery</span>):</strong>
-            تكتمل الهياكل الأساسية، ويتمثل خطر الأدوية في ضرب وظائف الأعضاء النامية وتدمير نموها النسيجي (<span class="en-term">Functional Fetopathy &amp; Intrauterine Growth Restriction — IUGR</span>) وليس تشويهاً هيكلياً؛ مثل الفشل الكلوي الجنيني (<span class="en-term">Fetal Renal Dysgenesis</span>) الناشئ عن الـ <span class="generic-pill">ACE Inhibitors</span>، أو الغلق المبتسر للشريان البوتالي (<span class="en-term">Premature Closure of Ductus Arteriosus</span>) بسبب الـ <span class="generic-pill">NSAIDs</span>، أو النزيف الداخلي من الـ <span class="generic-pill">Warfarin</span>.
+            <strong>المرحلة الثالثة — الفترة الجنينية المتأخرة <bdi dir="ltr">(&#8288;<span class="en-term">Fetal Period: Week 9 until Delivery</span>&#8288;)</bdi>:</strong>
+            تكتمل الهياكل الأساسية، ويتمثل خطر الأدوية في ضرب وظائف الأعضاء النامية وتدمير نموها النسيجي <bdi dir="ltr">(&#8288;<span class="en-term">Functional Fetopathy &amp; Intrauterine Growth Restriction — IUGR</span>&#8288;)</bdi> وليس تشويهاً هيكلياً؛ مثل الفشل الكلوي الجنيني <bdi dir="ltr" class="paren-unit">(<span class="en-term">Fetal Renal Dysgenesis</span>)</bdi> الناشئ عن الـ <span class="generic-pill">ACE Inhibitors</span>، أو الغلق المبتسر للشريان البوتالي <bdi dir="ltr">(&#8288;<span class="en-term">Premature Closure of Ductus Arteriosus</span>&#8288;)</bdi> بسبب الـ <span class="generic-pill">NSAIDs</span>، أو النزيف الداخلي من الـ <span class="generic-pill">Warfarin</span>.
           </li>
         </ul>
 
@@ -1158,44 +1178,44 @@
           <table class="clinical-table">
             <thead>
               <tr>
-                <th>عمر الحمل الحالي بالأسابيع (<span class="en-term">Gestational Window</span>)</th>
-                <th>المرحلة البيولوجية للجنين (<span class="en-term">Biological Phase</span>)</th>
-                <th>نمط السمية المتوقع نسيجياً (<span class="en-term">Expected Toxicity Pattern</span>)</th>
-                <th>القرار الإكلينيكي وحوكمة القلم الطبي (<span class="en-term">Clinical Governance</span>)</th>
+                <th>عمر الحمل الحالي بالأسابيع <bdi dir="ltr" class="paren-unit">(<span class="en-term">Gestational Window</span>)</bdi></th>
+                <th>المرحلة البيولوجية للجنين <bdi dir="ltr" class="paren-unit">(<span class="en-term">Biological Phase</span>)</bdi></th>
+                <th>نمط السمية المتوقع نسيجياً <bdi dir="ltr" class="paren-unit">(<span class="en-term">Expected Toxicity Pattern</span>)</bdi></th>
+                <th>القرار الإكلينيكي وحوكمة القلم الطبي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Clinical Governance</span>)</bdi></th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>الأسبوع 1 إلى الأسبوع 2</strong></td>
-                <td><span class="en-term">Pre-implantation Period</span></td>
-                <td><span class="en-term">All-or-None Outcome</span> (إجهاض كامل أو نجاة تامة بتعويض الخلايا الجذعية).</td>
-                <td>حذر عام، مع نفي وجود حمل بالتحليل الرقمي بالدم (<span class="en-term">Serum Quantitative Beta-HCG</span>) مسبقاً قبل أي دواء حرج.</td>
+                <td data-label="عمر الحمل الحالي بالأسابيع ( Gestational Window )"><strong>الأسبوع 1 إلى الأسبوع 2</strong></td>
+                <td data-label="المرحلة البيولوجية للجنين ( Biological Phase )"><span class="en-term">Pre-implantation Period</span></td>
+                <td data-label="نمط السمية المتوقع نسيجياً ( Expected Toxicity Pattern )"><span class="en-term">All-or-None Outcome</span> (إجهاض كامل أو نجاة تامة بتعويض الخلايا الجذعية).</td>
+                <td data-label="القرار الإكلينيكي وحوكمة القلم الطبي ( Clinical Governance )">حذر عام، مع نفي وجود حمل بالتحليل الرقمي بالدم <bdi dir="ltr" class="paren-unit">(<span class="en-term">Serum Quantitative Beta-HCG</span>)</bdi> مسبقاً قبل أي دواء حرج.</td>
               </tr>
               <tr>
-                <td><strong>الأسبوع 3 إلى الأسبوع 8</strong></td>
-                <td><span class="en-term">Organogenesis Period</span></td>
-                <td><span class="en-term">Major Structural Malformations</span> (تشوهات هيكلية جائحة بالأعضاء والأنبوب العصبي والأطراف).</td>
-                <td>الخط الأحمر المطلق للـ <span class="en-term">Teratogens</span>؛ حظر تام لكافة الأدوية غير الحيوية والتحويل الفوري للبدائل الآمنة.</td>
+                <td data-label="عمر الحمل الحالي بالأسابيع ( Gestational Window )"><strong>الأسبوع 3 إلى الأسبوع 8</strong></td>
+                <td data-label="المرحلة البيولوجية للجنين ( Biological Phase )"><span class="en-term">Organogenesis Period</span></td>
+                <td data-label="نمط السمية المتوقع نسيجياً ( Expected Toxicity Pattern )"><span class="en-term">Major Structural Malformations</span> (تشوهات هيكلية جائحة بالأعضاء والأنبوب العصبي والأطراف).</td>
+                <td data-label="القرار الإكلينيكي وحوكمة القلم الطبي ( Clinical Governance )">الخط الأحمر المطلق للـ <span class="en-term">Teratogens</span>؛ حظر تام لكافة الأدوية غير الحيوية والتحويل الفوري للبدائل الآمنة.</td>
               </tr>
               <tr>
-                <td><strong>الأسبوع 9 وحتى الولادة</strong></td>
-                <td><span class="en-term">Fetal Period</span></td>
-                <td><span class="en-term">Functional Fetopathy &amp; Growth Retardation</span> (قصور وظائف الأعضاء الكلوية والقلبية والعصبية).</td>
-                <td>ضبط الجرعات، منع الـ <span class="en-term">ACEi / ARBs</span>، وتجنب مسكنات الـ <span class="en-term">NSAIDs</span> في الثلث الأخير تماماً.</td>
+                <td data-label="عمر الحمل الحالي بالأسابيع ( Gestational Window )"><strong>الأسبوع 9 وحتى الولادة</strong></td>
+                <td data-label="المرحلة البيولوجية للجنين ( Biological Phase )"><span class="en-term">Fetal Period</span></td>
+                <td data-label="نمط السمية المتوقع نسيجياً ( Expected Toxicity Pattern )"><span class="en-term">Functional Fetopathy &amp; Growth Retardation</span> (قصور وظائف الأعضاء الكلوية والقلبية والعصبية).</td>
+                <td data-label="القرار الإكلينيكي وحوكمة القلم الطبي ( Clinical Governance )">ضبط الجرعات، منع الـ <span class="en-term">ACEi / ARBs</span>، وتجنب مسكنات الـ <span class="en-term">NSAIDs</span> في الثلث الأخير تماماً.</td>
               </tr>
             </tbody>
           </table>
         </div>
 
         <div class="trap-box">
-          <strong>⚠️ Intern Mistake — فخ صرف دواء بناءً على "التخمين البصري للبطن" أو كلام المريضة الشفهي دون اختبار حمل رقمي بالدم (<span class="en-term">Serum Beta-HCG</span>):</strong>
+          <strong>⚠️ Intern Mistake — فخ صرف دواء بناءً على "التخمين البصري للبطن" أو كلام المريضة الشفهي دون اختبار حمل رقمي بالدم <bdi dir="ltr" class="paren-unit">(<span class="en-term">Serum Beta-HCG</span>)</bdi>:</strong>
           تدخل مريضة شابة في سن الإنجاب تشكو من كحة أو ألم مفاصل والدورة متأخرة يومين، فيصرف الطبيب مضاداً أو مسكناً عشوائياً دون تحليل حمل رقمي بالدم، وتكون المضغة في ذروة الـ <span class="en-term">Organogenesis Window</span>!
           <span class="english-quote">"Never prescribe any systemically active drug to a female of childbearing age with a delayed cycle without a documented negative serum Beta-HCG test. Every uterus is gravid until proven otherwise by laboratory metrics."</span>
         </div>
 
         <div class="pearl-box">
-          <strong>💎 Clinical Supervisor Pearl — قاعدة الإنسولين ضد الأقراص الفموية (<span class="en-term">The Insulin vs Oral Sulfonylureas Molecular Rule</span>):</strong>
-          الأقراص الفموية القديمة للسكر (<span class="generic-pill">Sulfonylureas</span>) وزنها الجزيئي صغير جداً (<span class="en-term">&lt; 500 Da</span>) وتعبر المشيمة فوراً لتنبه بنكرياس الجنين وتسبب له <span class="en-term">Fetal Hyperinsulinemia, Macrosomia, &amp; Fatal Neonatal Hypoglycemia</span>. أما <span class="generic-pill">Human Insulin</span> (<span class="brand-crown">👑 Actrapid / Mixtard / Lantus</span>) فهو بروتين عملاق يزن أكثر من <span class="en-term">5,800 Da</span> ويستحيل ميكانيكياً أن يعبر جدار المشيمة، فيضبط سكر الأم ويبقى الجنين محمياً بالكامل.
+          <strong>💎 Clinical Supervisor Pearl — قاعدة الإنسولين ضد الأقراص الفموية <bdi dir="ltr">(&#8288;<span class="en-term">The Insulin vs Oral Sulfonylureas Molecular Rule</span>&#8288;)</bdi>:</strong>
+          الأقراص الفموية القديمة للسكر (<span class="generic-pill">Sulfonylureas</span>) وزنها الجزيئي صغير جداً <bdi dir="ltr" class="paren-unit">(<span class="en-term">&lt; 500 Da</span>)</bdi> وتعبر المشيمة فوراً لتنبه بنكرياس الجنين وتسبب له <span class="en-term">Fetal Hyperinsulinemia, Macrosomia, &amp; Fatal Neonatal Hypoglycemia</span>. أما <span class="generic-pill">Human Insulin</span> (<span class="brand-crown">👑 Actrapid / Mixtard / Lantus</span>) فهو بروتين عملاق يزن أكثر من <span class="en-term">5,800 Da</span> ويستحيل ميكانيكياً أن يعبر جدار المشيمة، فيضبط سكر الأم ويبقى الجنين محمياً بالكامل.
         </div>
       </article>
 
@@ -1206,40 +1226,40 @@
           <h2 class="micro-title">Clinical Presentations Framework &amp; Dangerous Medication Mimics (Teratogenic Traps)</h2>
         </div>
 
-        <h3 class="sub-heading">1. تفكيك الشكوى السريرية المركبة للأعراض الشائعة أثناء الحمل (<span class="en-term">Maternal Syndromic Presentations</span>)</h3>
+        <h3 class="sub-heading">1. تفكيك الشكوى السريرية المركبة للأعراض الشائعة أثناء الحمل <bdi dir="ltr">(&#8288;<span class="en-term">Maternal Syndromic Presentations</span>&#8288;)</bdi></h3>
         <ul class="clinical-list">
           <li>
-            <strong>أولاً — القيء المستعصي للحوامل (<span class="en-term">Hyperemesis Gravidarum</span>):</strong>
-            قيء مستمر وعنيف يتجاوز الغثيان الصباحي النمطي، يؤدي إلى جفاف حاد (<span class="en-term">Dehydration</span>)، فقدان وزن (<span class="en-term">&gt; 5% of Pre-pregnancy Weight</span>)، وظهور الكيتونات في البول (<span class="en-term">Ketonuria</span>) مع قلاء استقلابي ناقص البوتاسيوم (<span class="en-term">Hypokalemic Metabolic Alkalosis</span>).
-            <br><strong>الحوكمة الدوائية:</strong> الخط الأول الحركي والآمن دولياً هو دمج مادة الـ <span class="generic-pill">Doxylamine (Antihistamine)</span> + <span class="generic-pill">Pyridoxine (Vitamin B6)</span> (<span class="brand-crown">👑 Vomibreak / Navidoxine / Cortigen B6</span>)، مع تجنب القفز العشوائي لمضادات القيء القوية في الثلث الأول دون تعويض السوائل والفيتامين B1 (<span class="en-term">Thiamine</span>) لمنع <span class="en-term">Wernicke Encephalopathy</span>.
+            <strong>أولاً — القيء المستعصي للحوامل <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hyperemesis Gravidarum</span>)</bdi>:</strong>
+            قيء مستمر وعنيف يتجاوز الغثيان الصباحي النمطي، يؤدي إلى جفاف حاد <bdi dir="ltr" class="paren-unit">(<span class="en-term">Dehydration</span>)</bdi>، فقدان وزن <bdi dir="ltr" class="paren-unit">(<span class="en-term">&gt; 5% of Pre-pregnancy Weight</span>)</bdi>، وظهور الكيتونات في البول <bdi dir="ltr" class="paren-unit">(<span class="en-term">Ketonuria</span>)</bdi> مع قلاء استقلابي ناقص البوتاسيوم <bdi dir="ltr">(&#8288;<span class="en-term">Hypokalemic Metabolic Alkalosis</span>&#8288;)</bdi>.
+            <br><strong>الحوكمة الدوائية:</strong> الخط الأول الحركي والآمن دولياً هو دمج مادة الـ <span class="generic-pill">Doxylamine (Antihistamine)</span> + <span class="generic-pill">Pyridoxine (Vitamin B6)</span> (<span class="brand-crown">👑 Vomibreak / Navidoxine / Cortigen B6</span>)، مع تجنب القفز العشوائي لمضادات القيء القوية في الثلث الأول دون تعويض السوائل والفيتامين B1 <bdi dir="ltr" class="paren-unit">(<span class="en-term">Thiamine</span>)</bdi> لمنع <span class="en-term">Wernicke Encephalopathy</span>.
           </li>
           <li>
-            <strong>ثانياً — ارتفاع ضغط الدم الحملي وتسمم الحمل (<span class="en-term">Gestational Hypertension &amp; Pre-eclampsia</span>):</strong>
-            قراءة ضغط دم تتجاوز (<span class="en-term">Systolic &ge; 140 mmHg or Diastolic &ge; 90 mmHg</span>) بعد الأسبوع 20 من الحمل في امرأة كانت سليمة سابقاً.
+            <strong>ثانياً — ارتفاع ضغط الدم الحملي وتسمم الحمل <bdi dir="ltr">(&#8288;<span class="en-term">Gestational Hypertension &amp; Pre-eclampsia</span>&#8288;)</bdi>:</strong>
+            قراءة ضغط دم تتجاوز <bdi dir="ltr">(&#8288;<span class="en-term">Systolic &ge; 140 mmHg or Diastolic &ge; 90 mmHg</span>&#8288;)</bdi> بعد الأسبوع 20 من الحمل في امرأة كانت سليمة سابقاً.
             <br><strong>الحوكمة الدوائية:</strong> يُحظر استخدام مثبطات الـ <span class="en-term">ACEi / ARBs</span>، ويتم الاعتماد حصرياً على الأسلحة الفسيولوجية الآمنة مشيمياً: <span class="generic-pill">Methyldopa</span> (<span class="brand-crown">👑 Aldomet 250mg</span>)، أو <span class="generic-pill">Labetalol</span> (<span class="trade-pill">Trandate</span>)، أو <span class="generic-pill">Nifedipine Sustained-Release</span> (<span class="trade-pill">Epilat Retard</span>)، أو <span class="generic-pill">Hydralazine</span> في الطوارئ.
           </li>
           <li>
-            <strong>ثالثاً — الألم الحاد والعدوى البكتيرية (<span class="en-term">Acute Pain &amp; Maternal Bacterial Infections</span>):</strong>
-            كألم الأسنان، الصداع، أو التهابات المسالك البولية (<span class="en-term">UTIs / Asymptomatic Bacteriuria / Pyelonephritis</span>) التي تدفع المريضة لطلب مسكن ومضاد حيوي فوري.
+            <strong>ثالثاً — الألم الحاد والعدوى البكتيرية <bdi dir="ltr">(&#8288;<span class="en-term">Acute Pain &amp; Maternal Bacterial Infections</span>&#8288;)</bdi>:</strong>
+            كألم الأسنان، الصداع، أو التهابات المسالك البولية <bdi dir="ltr">(&#8288;<span class="en-term">UTIs / Asymptomatic Bacteriuria / Pyelonephritis</span>&#8288;)</bdi> التي تدفع المريضة لطلب مسكن ومضاد حيوي فوري.
           </li>
         </ul>
 
-        <h3 class="sub-heading">2. رادار اصطياد الكوارث الجنينية والمصايد الدوائية المتنكرة (<span class="en-term">Dangerous Medication Mimics / Teratogenic Traps</span>)</h3>
+        <h3 class="sub-heading">2. رادار اصطياد الكوارث الجنينية والمصايد الدوائية المتنكرة <bdi dir="ltr">(&#8288;<span class="en-term">Dangerous Medication Mimics / Teratogenic Traps</span>&#8288;)</bdi></h3>
         <ul class="clinical-list">
           <li>
-            <strong>المحاكي الأول — الغلق المبتسر للشريان البوتالي مستحث بالـ NSAIDs (<span class="en-term">NSAID-Induced Premature Closure of Ductus Arteriosus Trap</span>):</strong>
-            <br>• <strong>الفخ والتنكر:</strong> تدخل الحامل في الثلث الأخير (<span class="en-term">Third Trimester &gt; Week 28</span>) بألم أسنان أو صداع أو ألم ظهر؛ فيصف لها الطبيب أو الصيدلي <span class="generic-pill">Ibuprofen</span> (<span class="trade-pill">Brufen</span>) أو <span class="generic-pill">Diclofenac</span> (<span class="trade-pill">Cataflam / Voltaren / Olfen</span>).
-            <br>• <strong>الحقيقة الفسيولوجية المدمرة:</strong> يعتمد الجنين داخل الرحم على بقاء الشريان البوتالي (<span class="en-term">Ductus Arteriosus</span>) مفتوحاً لتحويل الدم بعيداً عن الرئتين غير العاملتين نحو الأبهر (<span class="en-term">Descending Aorta</span>). هذا الانفتاح محكوم ومصان فسيولوجياً بإفراز مستمر للبروستاجلاندين (<span class="en-term">Prostaglandin E2 — PGE2</span>) من المشيمة.
-            <br>• <strong>الاختناق القلبي الصامت:</strong> إعطاء الـ <span class="en-term">NSAIDs</span> في الثلث الأخير يثبط إنزيمات الـ <span class="en-term">Cyclooxygenase (COX-1 / COX-2)</span>، مما يقطع تصنيع الـ <span class="en-term">PGE2</span>، فيحدث انقباض وغلق وعائي مبتسر ومفاجئ للشريان البوتالي داخل الرحم (<span class="en-term">Premature Closure of Fetal Ductus Arteriosus</span>)، مما يفجر ارتفاعاً صاعقاً في ضغط الدم الرئوي للجنين (<span class="en-term">Persistent Pulmonary Hypertension of the Newborn — PPHN</span>) وفشلاً حاداً في البطين الأيمن (<span class="en-term">In-Utero Right-Sided Heart Failure &amp; Hydrops</span>) ينتهي بموت الجنين المفاجئ داخل الرحم، فضلاً عن نقص التروية الكلوية الجنينية (<span class="en-term">Oligohydramnios</span>).
+            <strong>المحاكي الأول — الغلق المبتسر للشريان البوتالي مستحث بالـ NSAIDs <bdi dir="ltr">(&#8288;<span class="en-term">NSAID-Induced Premature Closure of Ductus Arteriosus Trap</span>&#8288;)</bdi>:</strong>
+            <br>• <strong>الفخ والتنكر:</strong> تدخل الحامل في الثلث الأخير <bdi dir="ltr" class="paren-unit">(<span class="en-term">Third Trimester &gt; Week 28</span>)</bdi> بألم أسنان أو صداع أو ألم ظهر؛ فيصف لها الطبيب أو الصيدلي <span class="generic-pill">Ibuprofen</span> (<span class="trade-pill">Brufen</span>) أو <span class="generic-pill">Diclofenac</span> (<span class="trade-pill">Cataflam / Voltaren / Olfen</span>).
+            <br>• <strong>الحقيقة الفسيولوجية المدمرة:</strong> يعتمد الجنين داخل الرحم على بقاء الشريان البوتالي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Ductus Arteriosus</span>)</bdi> مفتوحاً لتحويل الدم بعيداً عن الرئتين غير العاملتين نحو الأبهر <bdi dir="ltr" class="paren-unit">(<span class="en-term">Descending Aorta</span>)</bdi>. هذا الانفتاح محكوم ومصان فسيولوجياً بإفراز مستمر للبروستاجلاندين <bdi dir="ltr" class="paren-unit">(<span class="en-term">Prostaglandin E2 — PGE2</span>)</bdi> من المشيمة.
+            <br>• <strong>الاختناق القلبي الصامت:</strong> إعطاء الـ <span class="en-term">NSAIDs</span> في الثلث الأخير يثبط إنزيمات الـ <span class="en-term">Cyclooxygenase (COX-1 / COX-2)</span>، مما يقطع تصنيع الـ <span class="en-term">PGE2</span>، فيحدث انقباض وغلق وعائي مبتسر ومفاجئ للشريان البوتالي داخل الرحم <bdi dir="ltr">(&#8288;<span class="en-term">Premature Closure of Fetal Ductus Arteriosus</span>&#8288;)</bdi>، مما يفجر ارتفاعاً صاعقاً في ضغط الدم الرئوي للجنين <bdi dir="ltr">(&#8288;<span class="en-term">Persistent Pulmonary Hypertension of the Newborn — PPHN</span>&#8288;)</bdi> وفشلاً حاداً في البطين الأيمن <bdi dir="ltr">(&#8288;<span class="en-term">In-Utero Right-Sided Heart Failure &amp; Hydrops</span>&#8288;)</bdi> ينتهي بموت الجنين المفاجئ داخل الرحم، فضلاً عن نقص التروية الكلوية الجنينية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Oligohydramnios</span>)</bdi>.
           </li>
           <li>
-            <strong>المحاكي الثاني — فخ متلازمة الفقمة وتشوهات الأطراف الهيكلية (<span class="en-term">Thalidomide-like Phocomelia &amp; Retinoid Embryopathy Trap</span>):</strong>
-            استخدام مركبات مشوهة في أول شهرين من الحمل (<span class="en-term">Weeks 3–8 Organogenesis</span>) مثل <span class="generic-pill">Thalidomide</span> أو مشتقات فيتامين أ الجهازية <span class="generic-pill">Isotretinoin</span> (<span class="trade-pill">Netlook / Roaccutane</span>) يضرب الأوعية الدموية والانقسام الخيطي لبراعم الأطراف (<span class="en-term">Limb Buds</span>) والعرف العصبي (<span class="en-term">Neural Crest Cells</span>)، مما يتسبب في ولادة طفل مصاب بمتلازمة الفقمة (<span class="en-term">Phocomelia — Absent Long Bones with Hands/Feet Attached Directly to Trunk</span>) وتشوهات القلب والوجه والأذن.
+            <strong>المحاكي الثاني — فخ متلازمة الفقمة وتشوهات الأطراف الهيكلية <bdi dir="ltr">(&#8288;<span class="en-term">Thalidomide-like Phocomelia &amp; Retinoid Embryopathy Trap</span>&#8288;)</bdi>:</strong>
+            استخدام مركبات مشوهة في أول شهرين من الحمل <bdi dir="ltr" class="paren-unit">(<span class="en-term">Weeks 3–8 Organogenesis</span>)</bdi> مثل <span class="generic-pill">Thalidomide</span> أو مشتقات فيتامين أ الجهازية <span class="generic-pill">Isotretinoin</span> (<span class="trade-pill">Netlook / Roaccutane</span>) يضرب الأوعية الدموية والانقسام الخيطي لبراعم الأطراف <bdi dir="ltr" class="paren-unit">(<span class="en-term">Limb Buds</span>)</bdi> والعرف العصبي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Neural Crest Cells</span>)</bdi>، مما يتسبب في ولادة طفل مصاب بمتلازمة الفقمة <bdi dir="ltr">(&#8288;<span class="en-term">Phocomelia — Absent Long Bones with Hands/Feet Attached Directly to Trunk</span>&#8288;)</bdi> وتشوهات القلب والوجه والأذن.
           </li>
           <li>
-            <strong>المحاكي الثالث — اعتلال الأجنة المستحث بمثبطات الـ ACE وفشل الكلى الجنيني (<span class="en-term">ACE Inhibitors / ARBs Fetopathy &amp; Oligohydramnios Crisis</span>):</strong>
-            <br>• <strong>الحقيقة الفسيولوجية المدمرة:</strong> يحتاج نظام الكلى الجنيني النامي إلى فعالية نظام الـ <span class="en-term">Renin-Angiotensin-Aldosterone System (RAAS)</span> للحفاظ على انقباض الشريان الصادر (<span class="en-term">Efferent Arteriolar Tone</span>) وضغط الفلترة الكبيبية الجنينية.
-            <br>• <strong>الخنق الكلوي الجنيني:</strong> إعطاء <span class="generic-pill">ACE Inhibitors</span> (مثل <span class="trade-pill">Capoten / Captopril</span> أو <span class="trade-pill">Ezapril / Enalapril</span>) أو <span class="generic-pill">ARBs</span> (مثل <span class="trade-pill">Tareg / Valsartan</span>) يشل كلى الجنين تماماً، مسبباً <span class="en-term">Fetal Renal Tubular Dysgenesis &amp; Anuria</span>، فينقطع البول الجنيني وينهار السائل الأمينوسي (<span class="en-term">Severe Oligohydramnios</span>)، مما يؤدي لانضغاط أطراف الجنين وضمور قاتل في نمو رئتيه (<span class="en-term">Pulmonary Hypoplasia &amp; Potter Sequence</span>) ونقص تكلس عظام الجمجمة (<span class="en-term">Hypocalvaria</span>).
+            <strong>المحاكي الثالث — اعتلال الأجنة المستحث بمثبطات الـ ACE وفشل الكلى الجنيني <bdi dir="ltr">(&#8288;<span class="en-term">ACE Inhibitors / ARBs Fetopathy &amp; Oligohydramnios Crisis</span>&#8288;)</bdi>:</strong>
+            <br>• <strong>الحقيقة الفسيولوجية المدمرة:</strong> يحتاج نظام الكلى الجنيني النامي إلى فعالية نظام الـ <span class="en-term">Renin-Angiotensin-Aldosterone System (RAAS)</span> للحفاظ على انقباض الشريان الصادر <bdi dir="ltr" class="paren-unit">(<span class="en-term">Efferent Arteriolar Tone</span>)</bdi> وضغط الفلترة الكبيبية الجنينية.
+            <br>• <strong>الخنق الكلوي الجنيني:</strong> إعطاء <span class="generic-pill">ACE Inhibitors</span> (مثل <span class="trade-pill">Capoten / Captopril</span> أو <span class="trade-pill">Ezapril / Enalapril</span>) أو <span class="generic-pill">ARBs</span> (مثل <span class="trade-pill">Tareg / Valsartan</span>) يشل كلى الجنين تماماً، مسبباً <span class="en-term">Fetal Renal Tubular Dysgenesis &amp; Anuria</span>، فينقطع البول الجنيني وينهار السائل الأمينوسي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Severe Oligohydramnios</span>)</bdi>، مما يؤدي لانضغاط أطراف الجنين وضمور قاتل في نمو رئتيه <bdi dir="ltr">(&#8288;<span class="en-term">Pulmonary Hypoplasia &amp; Potter Sequence</span>&#8288;)</bdi> ونقص تكلس عظام الجمجمة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hypocalvaria</span>)</bdi>.
           </li>
         </ul>
 
@@ -1256,25 +1276,25 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>Acute Pain / Headache</strong><br>(في الثلث الثالث من الحمل)</td>
-                <td><span class="en-term">NSAIDs</span><br>(مثل <span class="trade-pill">Brufen</span> / <span class="trade-pill">Cataflam</span> / <span class="trade-pill">Voltaren</span>)</td>
-                <td>تثبيط تصنيع الـ <span class="en-term">PGE2</span> الحامي لانفتاح الشريان البوتالي (<span class="en-term">Ductus Arteriosus</span>).</td>
-                <td><span class="en-term">Premature Closure of Ductus Arteriosus</span> وفشل البطين الأيمن وموت الجنين المفاجئ.</td>
-                <td><span class="generic-pill">Paracetamol (Acetaminophen)</span> (<span class="brand-crown">👑 Cetal / Panadol / Paramol</span>) بجرعات محوكمة.</td>
+                <td data-label="العرض السريري للحامل"><strong>Acute Pain / Headache</strong><br>(في الثلث الثالث من الحمل)</td>
+                <td data-label="الدواء الخاطئ والمتنكر بمصر"><span class="en-term">NSAIDs</span><br>(مثل <span class="trade-pill">Brufen</span> / <span class="trade-pill">Cataflam</span> / <span class="trade-pill">Voltaren</span>)</td>
+                <td data-label="الآلية البيولوجية الفسيولوجية للسمية الجنينية">تثبيط تصنيع الـ <span class="en-term">PGE2</span> الحامي لانفتاح الشريان البوتالي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Ductus Arteriosus</span>)</bdi>.</td>
+                <td data-label="الكارثة النسيجية الناتجة"><span class="en-term">Premature Closure of Ductus Arteriosus</span> وفشل البطين الأيمن وموت الجنين المفاجئ.</td>
+                <td data-label="البديل الإكلينيكي الفوري فائق الأمان"><span class="generic-pill">Paracetamol (Acetaminophen)</span> (<span class="brand-crown">👑 Cetal / Panadol / Paramol</span>) بجرعات محوكمة.</td>
               </tr>
               <tr>
-                <td><strong>Chronic / Gestational Hypertension</strong></td>
-                <td><span class="en-term">ACE Inhibitors / ARBs</span><br>(مثل <span class="trade-pill">Capoten</span> / <span class="trade-pill">Ezapril</span>)</td>
-                <td>شلل وعائي كيميائي لنظام الـ <span class="en-term">RAAS</span> داخل كلى الجنين النامية.</td>
-                <td><span class="en-term">Fetal Renal Dysgenesis</span> وانقطاع البول والجفاف الأمينوسي القاتل (<span class="en-term">Oligohydramnios</span>).</td>
-                <td><span class="generic-pill">Methyldopa</span> (<span class="brand-crown">👑 Aldomet</span>) أو <span class="generic-pill">Labetalol</span> (<span class="trade-pill">Trandate</span>) بصرامة.</td>
+                <td data-label="العرض السريري للحامل"><strong>Chronic / Gestational Hypertension</strong></td>
+                <td data-label="الدواء الخاطئ والمتنكر بمصر"><span class="en-term">ACE Inhibitors / ARBs</span><br>(مثل <span class="trade-pill">Capoten</span> / <span class="trade-pill">Ezapril</span>)</td>
+                <td data-label="الآلية البيولوجية الفسيولوجية للسمية الجنينية">شلل وعائي كيميائي لنظام الـ <span class="en-term">RAAS</span> داخل كلى الجنين النامية.</td>
+                <td data-label="الكارثة النسيجية الناتجة"><span class="en-term">Fetal Renal Dysgenesis</span> وانقطاع البول والجفاف الأمينوسي القاتل <bdi dir="ltr" class="paren-unit">(<span class="en-term">Oligohydramnios</span>)</bdi>.</td>
+                <td data-label="البديل الإكلينيكي الفوري فائق الأمان"><span class="generic-pill">Methyldopa</span> (<span class="brand-crown">👑 Aldomet</span>) أو <span class="generic-pill">Labetalol</span> (<span class="trade-pill">Trandate</span>) بصرامة.</td>
               </tr>
               <tr>
-                <td><strong>Severe Urinary Tract Infection (UTI)</strong></td>
-                <td><span class="en-term">Fluoroquinolones</span><br>(مثل <span class="trade-pill">Ciprofar</span> / <span class="trade-pill">Tavanic</span>)</td>
-                <td>تدمير الـ <span class="en-term">DNA Topoisomerase II</span> وتثبيط غضاريف المفاصل النامية جزيئياً.</td>
-                <td><span class="en-term">Fetal Arthropathy</span> وتشوهات واعتلال دائم في المفاصل والغضاريف.</td>
-                <td><span class="generic-pill">Cefuroxime</span> (<span class="brand-crown">👑 Zinnat</span>) أو <span class="generic-pill">Amoxicillin-Clavulanate</span> (<span class="trade-pill">Augmentin / Hibiotic</span>).</td>
+                <td data-label="العرض السريري للحامل"><strong>Severe Urinary Tract Infection (UTI)</strong></td>
+                <td data-label="الدواء الخاطئ والمتنكر بمصر"><span class="en-term">Fluoroquinolones</span><br>(مثل <span class="trade-pill">Ciprofar</span> / <span class="trade-pill">Tavanic</span>)</td>
+                <td data-label="الآلية البيولوجية الفسيولوجية للسمية الجنينية">تدمير الـ <span class="en-term">DNA Topoisomerase II</span> وتثبيط غضاريف المفاصل النامية جزيئياً.</td>
+                <td data-label="الكارثة النسيجية الناتجة"><span class="en-term">Fetal Arthropathy</span> وتشوهات واعتلال دائم في المفاصل والغضاريف.</td>
+                <td data-label="البديل الإكلينيكي الفوري فائق الأمان"><span class="generic-pill">Cefuroxime</span> (<span class="brand-crown">👑 Zinnat</span>) أو <span class="generic-pill">Amoxicillin-Clavulanate</span> (<span class="trade-pill">Augmentin / Hibiotic</span>).</td>
               </tr>
             </tbody>
           </table>
@@ -1294,17 +1314,17 @@
           <h2 class="micro-title">Systematic Bedside Safety Decoding, PLLR Labeling Systems &amp; Breast Milk Diffusion Math</h2>
         </div>
 
-        <h3 class="sub-heading">1. التخلي الكامل عن نظام الحروف القديم (<span class="en-term">A, B, C, D, X</span>) وتطبيق نظام الـ (<span class="en-term">FDA PLLR System</span>)</h3>
+        <h3 class="sub-heading">1. التخلي الكامل عن نظام الحروف القديم <bdi dir="ltr" class="paren-unit">(<span class="en-term">A, B, C, D, X</span>)</bdi> وتطبيق نظام الـ <bdi dir="ltr" class="paren-unit">(<span class="en-term">FDA PLLR System</span>)</bdi></h3>
         <p>
-          في سبتمبر 2015، ألغت هيئة الـ <span class="en-term">FDA</span> نظام الحروف التقليدي (<span class="en-term">A, B, C, D, X</span>) نهائياً لأنه كان مضللاً سريرياً ويوحي بأن أدوية <span class="en-term">Category C</span> أكثر أماناً من <span class="en-term">Category D</span> رغم أن <span class="en-term">Category C</span> كانت تفتقر لدراسات بشرية كافية. واستُبدل بنظام <span class="en-term">Pregnancy and Lactation Labeling Rule (PLLR)</span> القائم على 3 أقسام سردية ديناميكية:
+          في سبتمبر 2015، ألغت هيئة الـ <span class="en-term">FDA</span> نظام الحروف التقليدي <bdi dir="ltr" class="paren-unit">(<span class="en-term">A, B, C, D, X</span>)</bdi> نهائياً لأنه كان مضللاً سريرياً ويوحي بأن أدوية <span class="en-term">Category C</span> أكثر أماناً من <span class="en-term">Category D</span> رغم أن <span class="en-term">Category C</span> كانت تفتقر لدراسات بشرية كافية. واستُبدل بنظام <span class="en-term">Pregnancy and Lactation Labeling Rule (PLLR)</span> القائم على 3 أقسام سردية ديناميكية:
         </p>
         <ul class="clinical-list">
-          <li><strong>القسم الأول — الحمل والتوليد (<span class="en-term">Section 8.1: Pregnancy</span>):</strong> يضم <span class="en-term">Pregnancy Exposure Registry</span>، ملخص المخاطر الهيكلي والوظيفي (<span class="en-term">Risk Summary</span>)، والاعتبارات الإكلينيكية لتعديل الجرعة حسب فسيولوجيا الحمل (<span class="en-term">Dose Adjustments during Gestation</span>).</li>
-          <li><strong>القسم الثاني — الرضاعة الطبيعية (<span class="en-term">Section 8.2: Lactation</span>):</strong> يوثق مدى نفاذية الدواء في لبن الأم (<span class="en-term">Presence in Human Milk</span>)، وتأثيراته البيولوجية على الرضيع، وتأثيره على كمية إدرار اللبن (<span class="en-term">Milk Production</span>).</li>
-          <li><strong>القسم الثالث — القدرة الإنجابية للإناث والذكور (<span class="en-term">Section 8.3: Females &amp; Males of Reproductive Potential</span>):</strong> يحدد إلزامية اختبار الحمل قبل بدء الدواء (<span class="en-term">Pregnancy Testing Mandate</span>)، وسائل منع الحمل المطلوبة أثناء وبعد إيقاف الدواء (<span class="en-term">Contraception Washout Period</span>)، وتأثيره على الخصوبة والنطاف (<span class="en-term">Spermatogenesis &amp; Oogenesis</span>).</li>
+          <li><strong>القسم الأول — الحمل والتوليد <bdi dir="ltr" class="paren-unit">(<span class="en-term">Section 8.1: Pregnancy</span>)</bdi>:</strong> يضم <span class="en-term">Pregnancy Exposure Registry</span>، ملخص المخاطر الهيكلي والوظيفي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Risk Summary</span>)</bdi>، والاعتبارات الإكلينيكية لتعديل الجرعة حسب فسيولوجيا الحمل <bdi dir="ltr">(&#8288;<span class="en-term">Dose Adjustments during Gestation</span>&#8288;)</bdi>.</li>
+          <li><strong>القسم الثاني — الرضاعة الطبيعية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Section 8.2: Lactation</span>)</bdi>:</strong> يوثق مدى نفاذية الدواء في لبن الأم <bdi dir="ltr" class="paren-unit">(<span class="en-term">Presence in Human Milk</span>)</bdi>، وتأثيراته البيولوجية على الرضيع، وتأثيره على كمية إدرار اللبن <bdi dir="ltr" class="paren-unit">(<span class="en-term">Milk Production</span>)</bdi>.</li>
+          <li><strong>القسم الثالث — القدرة الإنجابية للإناث والذكور <bdi dir="ltr">(&#8288;<span class="en-term">Section 8.3: Females &amp; Males of Reproductive Potential</span>&#8288;)</bdi>:</strong> يحدد إلزامية اختبار الحمل قبل بدء الدواء <bdi dir="ltr" class="paren-unit">(<span class="en-term">Pregnancy Testing Mandate</span>)</bdi>، وسائل منع الحمل المطلوبة أثناء وبعد إيقاف الدواء <bdi dir="ltr" class="paren-unit">(<span class="en-term">Contraception Washout Period</span>)</bdi>، وتأثيره على الخصوبة والنطاف <bdi dir="ltr" class="paren-unit">(<span class="en-term">Spermatogenesis &amp; Oogenesis</span>)</bdi>.</li>
         </ul>
 
-        <h3 class="sub-heading">2. الهندسة الفيزيائية والرياضية لعبور الأدوية في لبن الأم (<span class="en-term">Breast Milk Diffusion Math: M/P Ratio &amp; RID %</span>)</h3>
+        <h3 class="sub-heading">2. الهندسة الفيزيائية والرياضية لعبور الأدوية في لبن الأم <bdi dir="ltr">(&#8288;<span class="en-term">Breast Milk Diffusion Math: M/P Ratio &amp; RID %</span>&#8288;)</bdi></h3>
         <div class="formula-box">
           1. Milk-to-Plasma Ratio (M/P Ratio) = [Drug Concentration in Breast Milk (mg/L)] ÷ [Drug Concentration in Maternal Plasma (mg/L)]<br>
           &nbsp;&nbsp;&nbsp;• M/P Ratio &lt; 1.0  ➔ Drug remains sequestered in maternal plasma (Minimal lactational transfer — High Safety).<br><br>
@@ -1326,31 +1346,31 @@
             </thead>
             <tbody>
               <tr>
-                <td><span class="en-term">PLLR Section 8.1</span></td>
-                <td>النشرة تسرد وجود مخاطر هيكلية موثقة في الـ <span class="en-term">Organogenesis</span>.</td>
-                <td>العقار يعبر حاجز الـ <span class="en-term">500 Da</span> ويقمع الانقسام الخيطي لأعضاء الجنين.</td>
-                <td>حظر مطلق وبأمر الدليل؛ والبحث عن البديل الفسيولوجي النقي فوراً.</td>
+                <td data-label="معيار الأمان المطبق حديثاً"><span class="en-term">PLLR Section 8.1</span></td>
+                <td data-label="القراءة والأرقام الحاكمة بالمعادلة">النشرة تسرد وجود مخاطر هيكلية موثقة في الـ <span class="en-term">Organogenesis</span>.</td>
+                <td data-label="الدلالة الباثوفسيولوجية الحركية">العقار يعبر حاجز الـ <span class="en-term">500 Da</span> ويقمع الانقسام الخيطي لأعضاء الجنين.</td>
+                <td data-label="التوجيه الإكلينيكي والقرار الطبي المنقذ">حظر مطلق وبأمر الدليل؛ والبحث عن البديل الفسيولوجي النقي فوراً.</td>
               </tr>
               <tr>
-                <td><span class="en-term">Relative Infant Dose (RID %)</span></td>
-                <td>الناتج منخفض جداً صراحة يقع في نطاق <span class="en-term">RID &lt; 10%</span>.</td>
-                <td>الكمية المتسربة لحليب الأم شحيحة لا تخرق النطاق السمّي للرضيع (مثل <span class="generic-pill">Amoxicillin RID ~1-2%</span>).</td>
-                <td>الاستمرار المطلق في الرضاعة الطبيعية دون خوف، وإلغاء فكرة اللبن الصناعي العشوائي.</td>
+                <td data-label="معيار الأمان المطبق حديثاً"><span class="en-term">Relative Infant Dose (RID %)</span></td>
+                <td data-label="القراءة والأرقام الحاكمة بالمعادلة">الناتج منخفض جداً صراحة يقع في نطاق <span class="en-term">RID &lt; 10%</span>.</td>
+                <td data-label="الدلالة الباثوفسيولوجية الحركية">الكمية المتسربة لحليب الأم شحيحة لا تخرق النطاق السمّي للرضيع (مثل <span class="generic-pill">Amoxicillin RID ~1-2%</span>).</td>
+                <td data-label="التوجيه الإكلينيكي والقرار الطبي المنقذ">الاستمرار المطلق في الرضاعة الطبيعية دون خوف، وإلغاء فكرة اللبن الصناعي العشوائي.</td>
               </tr>
               <tr>
-                <td><span class="en-term">Relative Infant Dose (RID %)</span></td>
-                <td>الناتج مرتفع وجائر يتجاوز حاجز <span class="en-term">RID &ge; 10%</span>.</td>
-                <td>عبور كثيف للدواء في اللبن بفعل كونه <span class="en-term">Lipophilic</span> قليل الارتباط بالألبومين (مثل <span class="generic-pill">Lithium RID 30–50%</span>).</td>
-                <td>وقف الرضاعة الطبيعية مؤقتاً أو دائماً؛ واستخدام مضخة تفريغ اللبن وإلقائه خارجاً (<span class="en-term">Pump and Dump</span>).</td>
+                <td data-label="معيار الأمان المطبق حديثاً"><span class="en-term">Relative Infant Dose (RID %)</span></td>
+                <td data-label="القراءة والأرقام الحاكمة بالمعادلة">الناتج مرتفع وجائر يتجاوز حاجز <span class="en-term">RID &ge; 10%</span>.</td>
+                <td data-label="الدلالة الباثوفسيولوجية الحركية">عبور كثيف للدواء في اللبن بفعل كونه <span class="en-term">Lipophilic</span> قليل الارتباط بالألبومين (مثل <span class="generic-pill">Lithium RID 30–50%</span>).</td>
+                <td data-label="التوجيه الإكلينيكي والقرار الطبي المنقذ">وقف الرضاعة الطبيعية مؤقتاً أو دائماً؛ واستخدام مضخة تفريغ اللبن وإلقائه خارجاً <bdi dir="ltr" class="paren-unit">(<span class="en-term">Pump and Dump</span>)</bdi>.</td>
               </tr>
             </tbody>
           </table>
         </div>
 
         <div class="pearl-box">
-          <strong>💎 Clinical Supervisor Pearl — قاعدة الشفط والتفريغ الزمني (<span class="en-term">The "Pump and Dump" Chrono-Rule</span>) ومنع الفطام العشوائي:</strong>
+          <strong>💎 Clinical Supervisor Pearl — قاعدة الشفط والتفريغ الزمني <bdi dir="ltr">(&#8288;<span class="en-term">The "Pump and Dump" Chrono-Rule</span>&#8288;)</bdi> ومنع الفطام العشوائي:</strong>
           عائلة البنسلينات والسيفالوسبورينات والباراسيتامول تمتلك <span class="en-term">RID &lt; 1%–3%</span>؛ لذلك يُحظر تماماً أمر الأم بوقف الرضاعة الطبيعية عند تناولها. أما إذا اضطررت لوصف دواء ذي خطورة نسبية قصيرة الأمد، فعلّم الأم قاعدة الـ <span class="en-term">Chrono-Feeding</span>:
-          <br><em>"يا أمي، هنرضع الطفل طبيعي أول ما تصحي، وتبلعي القرص بتاعك فوراً بعد الرضعة مباشرة؛ وتاني رضعة بعدها بـ 4 ساعات (وقت قمة تركيز الدواء في الدم <span class="en-term">Peak Maternal Plasma Level / Tmax</span>) تشفطي اللبن بشفاط الثدي وترميه في الحوض (<span class="en-term">Pump and Dump</span>)، والرضعة اللي بعدها ترجعي ترضعي طبيعي بأمان."</em>
+          <br><em>"يا أمي، هنرضع الطفل طبيعي أول ما تصحي، وتبلعي القرص بتاعك فوراً بعد الرضعة مباشرة؛ وتاني رضعة بعدها بـ 4 ساعات (وقت قمة تركيز الدواء في الدم <span class="en-term">Peak Maternal Plasma Level / Tmax</span>) تشفطي اللبن بشفاط الثدي وترميه في الحوض <bdi dir="ltr" class="paren-unit">(<span class="en-term">Pump and Dump</span>)</bdi>، والرضعة اللي بعدها ترجعي ترضعي طبيعي بأمان."</em>
         </div>
       </article>
 
@@ -1361,22 +1381,22 @@
           <h2 class="micro-title">Laboratory Correlatives, Teratogenic Biomarkers &amp; End-Organ Clearance in Pregnancy</h2>
         </div>
 
-        <h3 class="sub-heading">1. التفكيك الفسيولوجي للتغيرات الوعائية والكلوية للحامل (<span class="en-term">Maternal Hemodynamic Overhaul</span>)</h3>
+        <h3 class="sub-heading">1. التفكيك الفسيولوجي للتغيرات الوعائية والكلوية للحامل <bdi dir="ltr" class="paren-unit">(<span class="en-term">Maternal Hemodynamic Overhaul</span>)</bdi></h3>
         <ul class="clinical-list">
           <li>
-            <strong>أولاً — فخ التمدد الحجمي للبلازما (<span class="en-term">Plasma Volume Expansion Loop: +30% to +50%</span>):</strong>
-            يقفز حجم البلازما الجهازي للحامل بنسبة <span class="en-term">+30% to +50%</span>، مما يرفع حجم التوزيع الظاهري (<span class="en-term">Increased Volume of Distribution — Vd</span>) ويصنع أثر تخفيف هائل (<span class="en-term">Dilution Effect</span>) للأدوية المحبة للماء (<span class="en-term">Hydrophilic Antibiotics: Beta-Lactams, Aminoglycosides</span>)، فينخفض تركيزها في المصل تحت خط الـ <span class="en-term">Minimum Inhibitory Concentration (MIC)</span>.
+            <strong>أولاً — فخ التمدد الحجمي للبلازما <bdi dir="ltr">(&#8288;<span class="en-term">Plasma Volume Expansion Loop: +30% to +50%</span>&#8288;)</bdi>:</strong>
+            يقفز حجم البلازما الجهازي للحامل بنسبة <span class="en-term">+30% to +50%</span>، مما يرفع حجم التوزيع الظاهري <bdi dir="ltr">(&#8288;<span class="en-term">Increased Volume of Distribution — Vd</span>&#8288;)</bdi> ويصنع أثر تخفيف هائل <bdi dir="ltr" class="paren-unit">(<span class="en-term">Dilution Effect</span>)</bdi> للأدوية المحبة للماء <bdi dir="ltr">(&#8288;<span class="en-term">Hydrophilic Antibiotics: Beta-Lactams, Aminoglycosides</span>&#8288;)</bdi>، فينخفض تركيزها في المصل تحت خط الـ <span class="en-term">Minimum Inhibitory Concentration (MIC)</span>.
           </li>
           <li>
-            <strong>ثانياً — قفزات الفلترة الكلوية الجائرة (<span class="en-term">Accelerated Renal Clearance: GFR +50% Jump</span>):</strong>
-            يزداد تدفق الدم الكلوي (<span class="en-term">Renal Plasma Flow</span>) ويقفز معدل الفلترة الكبيبية (<span class="en-term">GFR Increases by +50%, often &gt; 150 mL/min</span>)، مما يقصر عمر النصف الحيوي (<span class="en-term">Shortened Elimination Half-Life — t&frac12;</span>) للأدوية التي تُطرح كلوياً.
-            <br><strong>القاعدة الإكلينيكية الحاكمة:</strong> في التهابات الحوامل الخطيرة مثل التهاب حوض الكلى الحاد (<span class="en-term">Gestational Acute Pyelonephritis</span>)، إعطاء الجرعة التقليدية (<span class="en-term">e.g., Ampicillin 500 mg Q8H</span>) يؤدي لفشل علاجي وصدمة تسممية (<span class="en-term">Maternal Septic Shock</span>)؛ بل يجب رفع الجرعة وتقريب الفواصل الزمنية (<span class="en-term">1g–2g IV Q6H or Ceftriaxone 1–2g IV</span>) للتغلب على الـ <span class="en-term">Hyper-Clearance</span>.
+            <strong>ثانياً — قفزات الفلترة الكلوية الجائرة <bdi dir="ltr">(&#8288;<span class="en-term">Accelerated Renal Clearance: GFR +50% Jump</span>&#8288;)</bdi>:</strong>
+            يزداد تدفق الدم الكلوي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Renal Plasma Flow</span>)</bdi> ويقفز معدل الفلترة الكبيبية <bdi dir="ltr">(&#8288;<span class="en-term">GFR Increases by +50%, often &gt; 150 mL/min</span>&#8288;)</bdi>، مما يقصر عمر النصف الحيوي <bdi dir="ltr">(&#8288;<span class="en-term">Shortened Elimination Half-Life — t&frac12;</span>&#8288;)</bdi> للأدوية التي تُطرح كلوياً.
+            <br><strong>القاعدة الإكلينيكية الحاكمة:</strong> في التهابات الحوامل الخطيرة مثل التهاب حوض الكلى الحاد <bdi dir="ltr">(&#8288;<span class="en-term">Gestational Acute Pyelonephritis</span>&#8288;)</bdi>، إعطاء الجرعة التقليدية <bdi dir="ltr" class="paren-unit">(<span class="en-term">e.g., Ampicillin 500 mg Q8H</span>)</bdi> يؤدي لفشل علاجي وصدمة تسممية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Maternal Septic Shock</span>)</bdi>؛ بل يجب رفع الجرعة وتقريب الفواصل الزمنية <bdi dir="ltr">(&#8288;<span class="en-term">1g–2g IV Q6H or Ceftriaxone 1–2g IV</span>&#8288;)</bdi> للتغلب على الـ <span class="en-term">Hyper-Clearance</span>.
           </li>
         </ul>
 
-        <h3 class="sub-heading">2. التوظيف المنضبط للبيوماركر الجنيني عبر السونار (<span class="en-term">Amniotic Fluid Index — AFI Logic</span>)</h3>
+        <h3 class="sub-heading">2. التوظيف المنضبط للبيوماركر الجنيني عبر السونار <bdi dir="ltr">(&#8288;<span class="en-term">Amniotic Fluid Index — AFI Logic</span>&#8288;)</bdi></h3>
         <p>
-          بدءاً من الأسبوع 16 من الحمل، يعتمد حجم السائل الأمينوسي كلياً على إدرار البول الجنيني (<span class="en-term">Fetal Urine Output</span>). إذا تناولت الأم دواءً يضرب تروية كلى الجنين (<span class="en-term">NSAIDs or ACE Inhibitors / ARBs</span>)، تصاب كلية الجنين بـ <span class="en-term">Fetal Renal Ischemia &amp; Fetal Anuria</span>. عندما ينهار قياس السونار تحت حاجز (<span class="en-term">AFI &lt; 5 cm</span> أو <span class="en-term">Single Deepest Pocket &lt; 2 cm</span>)، فهذا يعلن رسمياً حدوث <span class="en-term">Severe Oligohydramnios</span> كبيوماركر سريري مباشر لاحتراق كلى الجنين دوائياً، ويوجب الوقف الفوري للدواء المسبب وإنعاش الأم بالسوائل.
+          بدءاً من الأسبوع 16 من الحمل، يعتمد حجم السائل الأمينوسي كلياً على إدرار البول الجنيني <bdi dir="ltr" class="paren-unit">(<span class="en-term">Fetal Urine Output</span>)</bdi>. إذا تناولت الأم دواءً يضرب تروية كلى الجنين <bdi dir="ltr">(&#8288;<span class="en-term">NSAIDs or ACE Inhibitors / ARBs</span>&#8288;)</bdi>، تصاب كلية الجنين بـ <span class="en-term">Fetal Renal Ischemia &amp; Fetal Anuria</span>. عندما ينهار قياس السونار تحت حاجز <bdi dir="ltr">(&#8288;<span class="en-term">AFI &lt; 5 cm</span> أو <span class="en-term">Single Deepest Pocket &lt; 2 cm</span>&#8288;)</bdi>، فهذا يعلن رسمياً حدوث <span class="en-term">Severe Oligohydramnios</span> كبيوماركر سريري مباشر لاحتراق كلى الجنين دوائياً، ويوجب الوقف الفوري للدواء المسبب وإنعاش الأم بالسوائل.
         </p>
 
         <div class="table-wrap">
@@ -1391,22 +1411,22 @@
             </thead>
             <tbody>
               <tr>
-                <td><span class="en-term">Plasma Volume Expansion</span></td>
-                <td>يقفز صعوداً بنسبة <span class="en-term">+30% to +50% Expansion</span>.</td>
-                <td>حدوث تخفيف وعائي هائل (<span class="en-term">Dilution Effect</span>) وتمدد مستودع الـ <span class="en-term">Vd</span> للأدوية المائية.</td>
-                <td>رفع عيار جرعات المضادات الحيوية الهجومية لتجاوز معضلة الـ <span class="en-term">Sub-MIC Dilution</span>.</td>
+                <td data-label="المتغير الفسيولوجي بالتحاليل / السونار"><span class="en-term">Plasma Volume Expansion</span></td>
+                <td data-label="القيمة والأرقام الحاكمة بالحمل">يقفز صعوداً بنسبة <span class="en-term">+30% to +50% Expansion</span>.</td>
+                <td data-label="الدلالة الباثوفسيولوجية الحركية للدواء">حدوث تخفيف وعائي هائل <bdi dir="ltr" class="paren-unit">(<span class="en-term">Dilution Effect</span>)</bdi> وتمدد مستودع الـ <span class="en-term">Vd</span> للأدوية المائية.</td>
+                <td data-label="التوجيه والقرار الإكلينيكي الموجه لقلمك">رفع عيار جرعات المضادات الحيوية الهجومية لتجاوز معضلة الـ <span class="en-term">Sub-MIC Dilution</span>.</td>
               </tr>
               <tr>
-                <td><span class="en-term">Glomerular Filtration Rate (GFR)</span></td>
-                <td>يتسارع كلوياً بنسبة <span class="en-term">+50% GFR Acceleration</span>.</td>
-                <td>الكلية تطرد وتصفي البنسلينات والسيفالوسبورينات بسرعة البرق وتقصر الـ <span class="en-term">t&frac12;</span>.</td>
-                <td>تقريب الفواصل الزمنية بصرامة للجرعات (وصف المضاد <span class="en-term">Q6H</span> بدلاً من <span class="en-term">Q8H</span> النمطية).</td>
+                <td data-label="المتغير الفسيولوجي بالتحاليل / السونار"><span class="en-term">Glomerular Filtration Rate (GFR)</span></td>
+                <td data-label="القيمة والأرقام الحاكمة بالحمل">يتسارع كلوياً بنسبة <span class="en-term">+50% GFR Acceleration</span>.</td>
+                <td data-label="الدلالة الباثوفسيولوجية الحركية للدواء">الكلية تطرد وتصفي البنسلينات والسيفالوسبورينات بسرعة البرق وتقصر الـ <span class="en-term">t&frac12;</span>.</td>
+                <td data-label="التوجيه والقرار الإكلينيكي الموجه لقلمك">تقريب الفواصل الزمنية بصرامة للجرعات (وصف المضاد <span class="en-term">Q6H</span> بدلاً من <span class="en-term">Q8H</span> النمطية).</td>
               </tr>
               <tr>
-                <td><span class="en-term">Amniotic Fluid Index (AFI)</span></td>
-                <td>ينهار ويسقط بالسونار تحت حاجز <span class="en-term">AFI &lt; 5 cm</span>.</td>
-                <td>انقطاع بول الجنين تماماً نتيجة شلل كلوي إسكيمي دوائي (<span class="en-term">Drug-Induced Fetal Anuria</span>).</td>
-                <td>تشخيص <span class="en-term">Oligohydramnios</span>؛ وقف فوري لكافة المسكنات (<span class="en-term">NSAIDs</span>) وأدوية الضغط الجائرة (<span class="en-term">ACEi/ARBs</span>).</td>
+                <td data-label="المتغير الفسيولوجي بالتحاليل / السونار"><span class="en-term">Amniotic Fluid Index (AFI)</span></td>
+                <td data-label="القيمة والأرقام الحاكمة بالحمل">ينهار ويسقط بالسونار تحت حاجز <span class="en-term">AFI &lt; 5 cm</span>.</td>
+                <td data-label="الدلالة الباثوفسيولوجية الحركية للدواء">انقطاع بول الجنين تماماً نتيجة شلل كلوي إسكيمي دوائي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Drug-Induced Fetal Anuria</span>)</bdi>.</td>
+                <td data-label="التوجيه والقرار الإكلينيكي الموجه لقلمك">تشخيص <span class="en-term">Oligohydramnios</span>؛ وقف فوري لكافة المسكنات <bdi dir="ltr" class="paren-unit">(<span class="en-term">NSAIDs</span>)</bdi> وأدوية الضغط الجائرة <bdi dir="ltr" class="paren-unit">(<span class="en-term">ACEi/ARBs</span>)</bdi>.</td>
               </tr>
             </tbody>
           </table>
@@ -1425,31 +1445,31 @@
           <h2 class="micro-title">Maternal-Fetal Antimicrobial &amp; Analgesic Pharmacology &amp; The Gestational Organ Meltdown Traps</h2>
         </div>
 
-        <h3 class="sub-heading">1. حصون الأمان الفسيولوجي المطلق للحوامل (<span class="en-term">Maternal-Fetal Safety Shields</span>)</h3>
+        <h3 class="sub-heading">1. حصون الأمان الفسيولوجي المطلق للحوامل <bdi dir="ltr" class="paren-unit">(<span class="en-term">Maternal-Fetal Safety Shields</span>)</bdi></h3>
         <ul class="clinical-list">
           <li>
-            <strong>عائلة البنسلينات والسيفالوسبورينات (<span class="en-term">Beta-Lactams: Penicillins &amp; Cephalosporins</span>):</strong>
-            تشمل <span class="generic-pill">Amoxicillin / Amoxicillin-Clavulanate</span> (<span class="brand-crown">👑 Augmentin / Hibiotic / Curam</span>) و<span class="generic-pill">Cefuroxime</span> (<span class="brand-crown">👑 Zinnat</span>) و<span class="generic-pill">Ceftriaxone / Cefotaxime</span>. تستهدف حصرياً جدار الخلية البكتيرية عبر الارتباط بـ <span class="en-term">Penicillin-Binding Proteins (PBPs)</span>، وبما أن الخلايا الجنينية البشرية لا تمتلك جداراً خلوياً (<span class="en-term">No Peptidoglycan Cell Wall</span>)، فإنها آمنة هيكلياً وفسيولوجياً طوال أشهر الحمل الثلاثة.
+            <strong>عائلة البنسلينات والسيفالوسبورينات <bdi dir="ltr">(&#8288;<span class="en-term">Beta-Lactams: Penicillins &amp; Cephalosporins</span>&#8288;)</bdi>:</strong>
+            تشمل <span class="generic-pill">Amoxicillin / Amoxicillin-Clavulanate</span> (<span class="brand-crown">👑 Augmentin / Hibiotic / Curam</span>) و<span class="generic-pill">Cefuroxime</span> (<span class="brand-crown">👑 Zinnat</span>) و<span class="generic-pill">Ceftriaxone / Cefotaxime</span>. تستهدف حصرياً جدار الخلية البكتيرية عبر الارتباط بـ <span class="en-term">Penicillin-Binding Proteins (PBPs)</span>، وبما أن الخلايا الجنينية البشرية لا تمتلك جداراً خلوياً <bdi dir="ltr" class="paren-unit">(<span class="en-term">No Peptidoglycan Cell Wall</span>)</bdi>، فإنها آمنة هيكلياً وفسيولوجياً طوال أشهر الحمل الثلاثة.
           </li>
           <li>
-            <strong>مسكن الباراسيتامول (<span class="en-term">Paracetamol / Acetaminophen Shield</span>):</strong>
-            (<span class="brand-crown">👑 Cetal / Panadol / Abimol / Paramol</span>) هو الخيار القياسي الآمن كخافض للحرارة ومسكن للألم طوال الحمل؛ يعمل مركزياً دون تثبيط البروستاجلاندين المشيمي المحيطي (<span class="en-term">Spares Placental &amp; Ductal PGE2</span>).
+            <strong>مسكن الباراسيتامول <bdi dir="ltr">(&#8288;<span class="en-term">Paracetamol / Acetaminophen Shield</span>&#8288;)</bdi>:</strong>
+            (<span class="brand-crown">👑 Cetal / Panadol / Abimol / Paramol</span>) هو الخيار القياسي الآمن كخافض للحرارة ومسكن للألم طوال الحمل؛ يعمل مركزياً دون تثبيط البروستاجلاندين المشيمي المحيطي <bdi dir="ltr">(&#8288;<span class="en-term">Spares Placental &amp; Ductal PGE2</span>&#8288;)</bdi>.
           </li>
         </ul>
 
-        <h3 class="sub-heading">2. الثلاثي القاتل نسيجياً للأجنة في المضادات الحيوية (<span class="en-term">The 3 Gestational Organ Meltdown Traps</span>)</h3>
+        <h3 class="sub-heading">2. الثلاثي القاتل نسيجياً للأجنة في المضادات الحيوية <bdi dir="ltr">(&#8288;<span class="en-term">The 3 Gestational Organ Meltdown Traps</span>&#8288;)</bdi></h3>
         <ul class="clinical-list">
           <li>
-            <strong>الفخ الأول — تدمير غضاريف المفاصل بعائلة الـ (<span class="en-term">Fluoroquinolones: Ciprofloxacin / Levofloxacin</span>):</strong>
-            مثل (<span class="trade-pill">Ciprofar / Ciprobay / Tavanic</span>). تمتلك ألفة كيميائية عنيفة للغضاريف النامية (<span class="en-term">Developing Fetal Cartilage</span>)، فتثبط إنزيم <span class="en-term">DNA Topoisomerase II (DNA Gyrase)</span> داخل الخلايا الغضروفية (<span class="en-term">Chondrocytes</span>)، مما يسبب نخر الغضاريف واعتلال المفاصل الجنيني الدائم (<span class="en-term">Irreversible Fetal Arthropathy &amp; Cartilage Erosion</span>).
+            <strong>الفخ الأول — تدمير غضاريف المفاصل بعائلة الـ <bdi dir="ltr">(&#8288;<span class="en-term">Fluoroquinolones: Ciprofloxacin / Levofloxacin</span>&#8288;)</bdi>:</strong>
+            مثل (<span class="trade-pill">Ciprofar / Ciprobay / Tavanic</span>). تمتلك ألفة كيميائية عنيفة للغضاريف النامية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Developing Fetal Cartilage</span>)</bdi>، فتثبط إنزيم <span class="en-term">DNA Topoisomerase II (DNA Gyrase)</span> داخل الخلايا الغضروفية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Chondrocytes</span>)</bdi>، مما يسبب نخر الغضاريف واعتلال المفاصل الجنيني الدائم <bdi dir="ltr">(&#8288;<span class="en-term">Irreversible Fetal Arthropathy &amp; Cartilage Erosion</span>&#8288;)</bdi>.
           </li>
           <li>
-            <strong>الفخ الثاني — تشوهات الأسنان والعظام بعائلة الـ (<span class="en-term">Tetracyclines: Doxycycline</span>):</strong>
-            مثل (<span class="trade-pill">Vibramycin / Tabocin / Doxymycin</span>). تعمل كمركب خالب جبار لأيونات الكالسيوم الثنائية (<span class="en-term">Calcium Orthophosphate Chelating Agent — Ca2+</span>) فور عبورها المشيمة، فتترسب في العظام والأسنان النامية مسببة تثبيط نمو العظام الطويلة (<span class="en-term">Fibular &amp; Long Bone Growth Arrest</span>) وتلون الأسنان الدائم باللون البني/الرمادي مع تآكل المينا (<span class="en-term">Permanent Brown-Gray Tooth Discoloration &amp; Enamel Hypoplasia</span>) وسمية كبدية دهنية للأم الحامل.
+            <strong>الفخ الثاني — تشوهات الأسنان والعظام بعائلة الـ <bdi dir="ltr" class="paren-unit">(<span class="en-term">Tetracyclines: Doxycycline</span>)</bdi>:</strong>
+            مثل (<span class="trade-pill">Vibramycin / Tabocin / Doxymycin</span>). تعمل كمركب خالب جبار لأيونات الكالسيوم الثنائية <bdi dir="ltr">(&#8288;<span class="en-term">Calcium Orthophosphate Chelating Agent — Ca2+</span>&#8288;)</bdi> فور عبورها المشيمة، فتترسب في العظام والأسنان النامية مسببة تثبيط نمو العظام الطويلة <bdi dir="ltr">(&#8288;<span class="en-term">Fibular &amp; Long Bone Growth Arrest</span>&#8288;)</bdi> وتلون الأسنان الدائم باللون البني/الرمادي مع تآكل المينا <bdi dir="ltr">(&#8288;<span class="en-term">Permanent Brown-Gray Tooth Discoloration &amp; Enamel Hypoplasia</span>&#8288;)</bdi> وسمية كبدية دهنية للأم الحامل.
           </li>
           <li>
-            <strong>الفخ الثالث — اليرقان النووي الدماغي بعائلة الـ (<span class="en-term">Sulfonamides: Co-trimoxazole in 3rd Trimester</span>):</strong>
-            مثل (<span class="trade-pill">Septrin / Sutrim</span>). في الثلث الأول تعمل كمضاد للفولات (<span class="en-term">Folate Antagonist ➔ Neural Tube Defects</span>)، وفي الثلث الأخير قبل الولادة تعبر المشيمة وتنافس البيليروبين غير المباشر وتطرده من مواقع ارتباطه على الألبومين (<span class="en-term">Displaces Unconjugated Bilirubin from Fetal Albumin</span>)، فيعبر البيليروبين الحر حاجز المخ (<span class="en-term">Immature Blood-Brain Barrier</span>) ويترسب في الـ <span class="en-term">Basal Ganglia</span> مفجراً متلازمة اليرقان النووي القاتلة (<span class="en-term">Fatal Neonatal Kernicterus</span>).
+            <strong>الفخ الثالث — اليرقان النووي الدماغي بعائلة الـ <bdi dir="ltr">(&#8288;<span class="en-term">Sulfonamides: Co-trimoxazole in 3rd Trimester</span>&#8288;)</bdi>:</strong>
+            مثل (<span class="trade-pill">Septrin / Sutrim</span>). في الثلث الأول تعمل كمضاد للفولات <bdi dir="ltr">(&#8288;<span class="en-term">Folate Antagonist ➔ Neural Tube Defects</span>&#8288;)</bdi>، وفي الثلث الأخير قبل الولادة تعبر المشيمة وتنافس البيليروبين غير المباشر وتطرده من مواقع ارتباطه على الألبومين <bdi dir="ltr">(&#8288;<span class="en-term">Displaces Unconjugated Bilirubin from Fetal Albumin</span>&#8288;)</bdi>، فيعبر البيليروبين الحر حاجز المخ <bdi dir="ltr" class="paren-unit">(<span class="en-term">Immature Blood-Brain Barrier</span>)</bdi> ويترسب في الـ <span class="en-term">Basal Ganglia</span> مفجراً متلازمة اليرقان النووي القاتلة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Fatal Neonatal Kernicterus</span>)</bdi>.
           </li>
         </ul>
 
@@ -1458,35 +1478,35 @@
             <thead>
               <tr>
                 <th>المشكلة والعدوى بالحمل</th>
-                <th>الخيار الدوائي القاتل بمصر (<span class="en-term">Contraindicated Trap</span>)</th>
+                <th>الخيار الدوائي القاتل بمصر <bdi dir="ltr" class="paren-unit">(<span class="en-term">Contraindicated Trap</span>)</bdi></th>
                 <th>الآلية البيولوجية للتدمير الجنيني</th>
-                <th>البديل الإكلينيكي الحركي فائق الأمان (<span class="en-term">Safe Shield</span>)</th>
+                <th>البديل الإكلينيكي الحركي فائق الأمان <bdi dir="ltr" class="paren-unit">(<span class="en-term">Safe Shield</span>)</bdi></th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>Urinary Tract Infection (UTI)</strong></td>
-                <td><span class="en-term">Fluoroquinolones</span> (<span class="trade-pill">Ciprofar / Ciprofloxacin</span>)</td>
-                <td>تثبيط دنا الخلايا الغضروفية وإحداث نخر بالـ <span class="en-term">Chondrocytes (Fetal Arthropathy)</span>.</td>
-                <td><span class="generic-pill">Cefuroxime</span> (<span class="brand-crown">👑 Zinnat</span>) أو <span class="generic-pill">Amoxicillin-Clavulanate</span> (<span class="trade-pill">Hibiotic</span>) أو <span class="generic-pill">Fosfomycin</span> (<span class="trade-pill">Monuril 3g</span>).</td>
+                <td data-label="المشكلة والعدوى بالحمل"><strong>Urinary Tract Infection (UTI)</strong></td>
+                <td data-label="الخيار الدوائي القاتل بمصر ( Contraindicated Trap )"><span class="en-term">Fluoroquinolones</span> (<span class="trade-pill">Ciprofar / Ciprofloxacin</span>)</td>
+                <td data-label="الآلية البيولوجية للتدمير الجنيني">تثبيط دنا الخلايا الغضروفية وإحداث نخر بالـ <span class="en-term">Chondrocytes (Fetal Arthropathy)</span>.</td>
+                <td data-label="البديل الإكلينيكي الحركي فائق الأمان ( Safe Shield )"><span class="generic-pill">Cefuroxime</span> (<span class="brand-crown">👑 Zinnat</span>) أو <span class="generic-pill">Amoxicillin-Clavulanate</span> (<span class="trade-pill">Hibiotic</span>) أو <span class="generic-pill">Fosfomycin</span> (<span class="trade-pill">Monuril 3g</span>).</td>
               </tr>
               <tr>
-                <td><strong>Acne / Respiratory / Chlamydia</strong></td>
-                <td><span class="en-term">Tetracyclines</span> (<span class="trade-pill">Vibramycin / Doxycycline</span>)</td>
-                <td>خلب أيونات الكالسيوم (<span class="en-term">Ca2+ Chelation</span>) وترسيب صامد في عظام وأسنان الجنين.</td>
-                <td><span class="generic-pill">Azithromycin</span> (<span class="brand-crown">👑 Zithromax</span>) أو <span class="generic-pill">Erythromycin</span>.</td>
+                <td data-label="المشكلة والعدوى بالحمل"><strong>Acne / Respiratory / Chlamydia</strong></td>
+                <td data-label="الخيار الدوائي القاتل بمصر ( Contraindicated Trap )"><span class="en-term">Tetracyclines</span> (<span class="trade-pill">Vibramycin / Doxycycline</span>)</td>
+                <td data-label="الآلية البيولوجية للتدمير الجنيني">خلب أيونات الكالسيوم <bdi dir="ltr" class="paren-unit">(<span class="en-term">Ca2+ Chelation</span>)</bdi> وترسيب صامد في عظام وأسنان الجنين.</td>
+                <td data-label="البديل الإكلينيكي الحركي فائق الأمان ( Safe Shield )"><span class="generic-pill">Azithromycin</span> (<span class="brand-crown">👑 Zithromax</span>) أو <span class="generic-pill">Erythromycin</span>.</td>
               </tr>
               <tr>
-                <td><strong>Late-Pregnancy UTI (3rd Trimester)</strong></td>
-                <td><span class="en-term">Sulfonamides</span> (<span class="trade-pill">Septrin / Sutrim</span>)</td>
-                <td>طرد البيليروبين من الألبومين وترسيبه في النوى القاعدية للمخ (<span class="en-term">Neonatal Kernicterus</span>).</td>
-                <td><span class="generic-pill">Cephalexin</span> (<span class="trade-pill">Keflex / Ceporex</span>) أو <span class="generic-pill">Ceftriaxone IV</span>.</td>
+                <td data-label="المشكلة والعدوى بالحمل"><strong>Late-Pregnancy UTI (3rd Trimester)</strong></td>
+                <td data-label="الخيار الدوائي القاتل بمصر ( Contraindicated Trap )"><span class="en-term">Sulfonamides</span> (<span class="trade-pill">Septrin / Sutrim</span>)</td>
+                <td data-label="الآلية البيولوجية للتدمير الجنيني">طرد البيليروبين من الألبومين وترسيبه في النوى القاعدية للمخ <bdi dir="ltr" class="paren-unit">(<span class="en-term">Neonatal Kernicterus</span>)</bdi>.</td>
+                <td data-label="البديل الإكلينيكي الحركي فائق الأمان ( Safe Shield )"><span class="generic-pill">Cephalexin</span> (<span class="trade-pill">Keflex / Ceporex</span>) أو <span class="generic-pill">Ceftriaxone IV</span>.</td>
               </tr>
               <tr>
-                <td><strong>Acute Pelvic Pain / Fever</strong></td>
-                <td><span class="en-term">NSAIDs</span> (في الثلث الأخير كـ <span class="trade-pill">Cataflam</span>)</td>
-                <td>غلق الـ <span class="en-term">PGE2</span> وتفجير انسداد الشريان البوتالي لقلب الجنين.</td>
-                <td><span class="generic-pill">Paracetamol</span> (<span class="brand-crown">👑 Cetal / Panadol</span>) بجرعات موزونة بالمليجرام (أقصى حد 4g/day).</td>
+                <td data-label="المشكلة والعدوى بالحمل"><strong>Acute Pelvic Pain / Fever</strong></td>
+                <td data-label="الخيار الدوائي القاتل بمصر ( Contraindicated Trap )"><span class="en-term">NSAIDs</span> (في الثلث الأخير كـ <span class="trade-pill">Cataflam</span>)</td>
+                <td data-label="الآلية البيولوجية للتدمير الجنيني">غلق الـ <span class="en-term">PGE2</span> وتفجير انسداد الشريان البوتالي لقلب الجنين.</td>
+                <td data-label="البديل الإكلينيكي الحركي فائق الأمان ( Safe Shield )"><span class="generic-pill">Paracetamol</span> (<span class="brand-crown">👑 Cetal / Panadol</span>) بجرعات موزونة بالمليجرام (أقصى حد 4g/day).</td>
               </tr>
             </tbody>
           </table>
@@ -1500,27 +1520,27 @@
           <h2 class="micro-title">Lactation Pharmacology Stewardship, Emergency Maternal Loops &amp; Infant Clearance Integrity</h2>
         </div>
 
-        <h3 class="sub-heading">1. الفلسفة الحركية لعبور الأدوية النفسية ومضادات التشنجات عبر الثدي (<span class="en-term">Antiepileptics &amp; Psychotropics in Breast Milk</span>)</h3>
+        <h3 class="sub-heading">1. الفلسفة الحركية لعبور الأدوية النفسية ومضادات التشنجات عبر الثدي <bdi dir="ltr">(&#8288;<span class="en-term">Antiepileptics &amp; Psychotropics in Breast Milk</span>&#8288;)</bdi></h3>
         <p>
-          يمتاز لبن الأم بكونه أكثر حامضية طفيفاً من البلازما (<span class="en-term">Breast Milk pH ~7.2 vs Maternal Plasma pH ~7.4</span>) وغنياً بالدهون:
+          يمتاز لبن الأم بكونه أكثر حامضية طفيفاً من البلازما <bdi dir="ltr">(&#8288;<span class="en-term">Breast Milk pH ~7.2 vs Maternal Plasma pH ~7.4</span>&#8288;)</bdi> وغنياً بالدهون:
         </p>
         <ul class="clinical-list">
           <li>
             <strong>فخ الفينوباربيتال (<span class="generic-pill">Phenobarbital</span>):</strong>
-            يمتلك عمر نصف حيوي طويل جداً (<span class="en-term">Prolonged Half-Life 50–140 hours</span>)؛ وبسبب عدم نضج إنزيمات كبد الرضيع (<span class="en-term">Immature Neonatal Hepatic Glucuronidation &amp; CYP Enzymes</span>)، يتراكم الدواء في دم الرضيع جرعة تلو الأخرى مسبباً خمولاً عصبياً حاداً، نوماً مستمراً، وشلل منعكس المص والرضاعة (<span class="en-term">Severe Neonatal Sedation &amp; Poor Sucking Reflex</span>). البديل الآمن هو <span class="generic-pill">Levetiracetam</span> (<span class="brand-crown">👑 Keppra / Tiratam</span>) أو <span class="generic-pill">Lamotrigine</span> مع مراقبة الرضيع.
+            يمتلك عمر نصف حيوي طويل جداً <bdi dir="ltr">(&#8288;<span class="en-term">Prolonged Half-Life 50–140 hours</span>&#8288;)</bdi>؛ وبسبب عدم نضج إنزيمات كبد الرضيع <bdi dir="ltr">(&#8288;<span class="en-term">Immature Neonatal Hepatic Glucuronidation &amp; CYP Enzymes</span>&#8288;)</bdi>، يتراكم الدواء في دم الرضيع جرعة تلو الأخرى مسبباً خمولاً عصبياً حاداً، نوماً مستمراً، وشلل منعكس المص والرضاعة <bdi dir="ltr">(&#8288;<span class="en-term">Severe Neonatal Sedation &amp; Poor Sucking Reflex</span>&#8288;)</bdi>. البديل الآمن هو <span class="generic-pill">Levetiracetam</span> (<span class="brand-crown">👑 Keppra / Tiratam</span>) أو <span class="generic-pill">Lamotrigine</span> مع مراقبة الرضيع.
           </li>
           <li>
             <strong>الحظر المطلق لليثيوم أثناء الرضاعة (<span class="generic-pill">Lithium Carbonate</span> — <span class="trade-pill">Prianil CR</span>):</strong>
-            تقفز نسبة الـ <span class="en-term">Relative Infant Dose (RID %)</span> لليثيوم لتتجاوز <span class="en-term">30% to 50%</span> من جرعة الأم! يعبر بتركيزات مصلية عالية تسبب تسمماً كلوياً وعصبياً ودرقياً حاداً للرضيع (<span class="en-term">Neonatal Lithium Toxicity: Lethargy, Hypotonia, Cyanosis, T-wave Inversion, &amp; Nephrogenic Diabetes Insipidus</span>).
+            تقفز نسبة الـ <span class="en-term">Relative Infant Dose (RID %)</span> لليثيوم لتتجاوز <span class="en-term">30% to 50%</span> من جرعة الأم! يعبر بتركيزات مصلية عالية تسبب تسمماً كلوياً وعصبياً ودرقياً حاداً للرضيع <bdi dir="ltr">(&#8288;<span class="en-term">Neonatal Lithium Toxicity: Lethargy, Hypotonia, Cyanosis, T-wave Inversion, &amp; Nephrogenic Diabetes Insipidus</span>&#8288;)</bdi>.
           </li>
         </ul>
 
-        <h3 class="sub-heading">2. تفكيك اللغز الجيني الصاعق: (<span class="en-term">The CYP2D6 Ultra-Rapid Metabolizer Mother Trap — Codeine &amp; Tramadol</span>)</h3>
+        <h3 class="sub-heading">2. تفكيك اللغز الجيني الصاعق: <bdi dir="ltr">(&#8288;<span class="en-term">The CYP2D6 Ultra-Rapid Metabolizer Mother Trap — Codeine &amp; Tramadol</span>&#8288;)</bdi></h3>
         <div class="trap-box">
-          <strong>🚨 الكارثة الجينية للأمهات فائقات الأيض (<span class="en-term">CYP2D6 Gene Duplication in Egypt/North Africa: 10%–12% Prevalence</span>):</strong>
-          <br>1. <strong>المسار البيولوجي:</strong> مادة الـ <span class="generic-pill">Codeine</span> (وكذلك <span class="generic-pill">Tramadol</span>) هي دواء أولي (<span class="en-term">Prodrug</span>) يتحول داخل كبد الأم عبر إنزيم <span class="en-term">CYP2D6</span> إلى <span class="generic-pill">Morphine</span> النشط (أو <span class="en-term">O-desmethyltramadol</span>).
-          <br>2. <strong>الانفجار المورفيني في اللبن:</strong> نحو <span class="en-term">10% to 12%</span> من الأمهات في مصر وشمال إفريقيا يحملن تعدد نسخ جيني (<span class="en-term">CYP2D6 Ultra-Rapid Metabolizers</span>)؛ فعندما تبلع الأم قرص كوديين أو ترامادول بعد الولادة القيصرية، يحوله كبدها بسرعة البرق إلى كميات فلكية من المورفين النشط الذي يعبر فوراً إلى لبن الثدي بسبب ذوبانه العالي في الدهون (<span class="en-term">High Lipophilicity</span>).
-          <br>3. <strong>الموت الصامت للرضيع في مهده:</strong> يرضع الطفل جرعات سامة من المورفين تغلق مستقبلات الـ <span class="en-term">Mu-Opioid Receptors</span> في مركز التنفس بجذع المخ (<span class="en-term">Brainstem Medullary Respiratory Center</span>)، فيدخل الرضيع في ارتخاء عضلي كامل (<span class="en-term">Floppy Infant</span>)، بطء تنفس، وزرقان ينتهي بتوقف كامل للتنفس والموت المفاجئ في السرير (<span class="en-term">Fatal Opioid-Induced Neonatal Apnea</span>).
+          <strong>🚨 الكارثة الجينية للأمهات فائقات الأيض <bdi dir="ltr">(&#8288;<span class="en-term">CYP2D6 Gene Duplication in Egypt/North Africa: 10%–12% Prevalence</span>&#8288;)</bdi>:</strong>
+          <br>1. <strong>المسار البيولوجي:</strong> مادة الـ <span class="generic-pill">Codeine</span> (وكذلك <span class="generic-pill">Tramadol</span>) هي دواء أولي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Prodrug</span>)</bdi> يتحول داخل كبد الأم عبر إنزيم <span class="en-term">CYP2D6</span> إلى <span class="generic-pill">Morphine</span> النشط (أو <span class="en-term">O-desmethyltramadol</span>).
+          <br>2. <strong>الانفجار المورفيني في اللبن:</strong> نحو <span class="en-term">10% to 12%</span> من الأمهات في مصر وشمال إفريقيا يحملن تعدد نسخ جيني <bdi dir="ltr">(&#8288;<span class="en-term">CYP2D6 Ultra-Rapid Metabolizers</span>&#8288;)</bdi>؛ فعندما تبلع الأم قرص كوديين أو ترامادول بعد الولادة القيصرية، يحوله كبدها بسرعة البرق إلى كميات فلكية من المورفين النشط الذي يعبر فوراً إلى لبن الثدي بسبب ذوبانه العالي في الدهون <bdi dir="ltr" class="paren-unit">(<span class="en-term">High Lipophilicity</span>)</bdi>.
+          <br>3. <strong>الموت الصامت للرضيع في مهده:</strong> يرضع الطفل جرعات سامة من المورفين تغلق مستقبلات الـ <span class="en-term">Mu-Opioid Receptors</span> في مركز التنفس بجذع المخ <bdi dir="ltr">(&#8288;<span class="en-term">Brainstem Medullary Respiratory Center</span>&#8288;)</bdi>، فيدخل الرضيع في ارتخاء عضلي كامل <bdi dir="ltr" class="paren-unit">(<span class="en-term">Floppy Infant</span>)</bdi>، بطء تنفس، وزرقان ينتهي بتوقف كامل للتنفس والموت المفاجئ في السرير <bdi dir="ltr">(&#8288;<span class="en-term">Fatal Opioid-Induced Neonatal Apnea</span>&#8288;)</bdi>.
           <span class="english-quote">"Never prescribe Codeine or Tramadol to a lactating mother. Your absolute, unbreachable safe shield for post-operative pain control is Paracetamol alternated with short courses of Ibuprofen strictly."</span>
         </div>
 
@@ -1537,34 +1557,34 @@
             </thead>
             <tbody>
               <tr>
-                <td><span class="generic-pill">Codeine / Tramadol</span></td>
-                <td>يقفز لنسب قاتلة عند أمهات الـ <span class="en-term">CYP2D6 Ultra-Rapid Metabolizers</span>.</td>
-                <td>نفاذية مطلقة وسريعة للمورفين النشط بفعل الـ <span class="en-term">Lipophilicity</span> العالية.</td>
-                <td>شلل مستقبلات الـ <span class="en-term">Mu-Opioid</span> بمركز التنفس والموت الصامت المفاجئ للرضيع (<span class="en-term">Fatal Neonatal Apnea</span>).</td>
-                <td><strong>الحظر المطلق والقاطع</strong> للمسكنات الأفيونية (<span class="en-term">Codeine/Tramadol</span>) للمرضعات؛ البديل بعد القيصرية هو <span class="generic-pill">Paracetamol + Ibuprofen</span>.</td>
+                <td data-label="المادة الدوائية المستهدفة"><span class="generic-pill">Codeine / Tramadol</span></td>
+                <td data-label="نسبة الـ Relative Infant Dose (RID %)">يقفز لنسب قاتلة عند أمهات الـ <span class="en-term">CYP2D6 Ultra-Rapid Metabolizers</span>.</td>
+                <td data-label="سلوك العبور النسيجي في اللبن">نفاذية مطلقة وسريعة للمورفين النشط بفعل الـ <span class="en-term">Lipophilicity</span> العالية.</td>
+                <td data-label="الخطر الباثوفسيولوجي الجزيئي على الرضيع">شلل مستقبلات الـ <span class="en-term">Mu-Opioid</span> بمركز التنفس والموت الصامت المفاجئ للرضيع <bdi dir="ltr" class="paren-unit">(<span class="en-term">Fatal Neonatal Apnea</span>)</bdi>.</td>
+                <td data-label="القرار الإكلينيكي والحظر الصارم لقلمك"><strong>الحظر المطلق والقاطع</strong> للمسكنات الأفيونية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Codeine/Tramadol</span>)</bdi> للمرضعات؛ البديل بعد القيصرية هو <span class="generic-pill">Paracetamol + Ibuprofen</span>.</td>
               </tr>
               <tr>
-                <td><span class="generic-pill">Lithium Carbonate</span> (<span class="trade-pill">Prianil</span>)</td>
-                <td>مرتفعة وجائرة تتجاوز <span class="en-term">&gt; 30% to 50%</span>.</td>
-                <td>يعبر بتركيزات مصلية عالية تخرق حاجز الأمان اللبني.</td>
-                <td>تسمم وفشل كلوي ودرقي حاد للرضيع مع اختلال وعي وإلكتروليتات جهازي.</td>
-                <td><strong>ممنوع تماماً نهائياً</strong> وبأمر الدليل الدولي أثناء الرضاعة الطبيعية.</td>
+                <td data-label="المادة الدوائية المستهدفة"><span class="generic-pill">Lithium Carbonate</span> (<span class="trade-pill">Prianil</span>)</td>
+                <td data-label="نسبة الـ Relative Infant Dose (RID %)">مرتفعة وجائرة تتجاوز <span class="en-term">&gt; 30% to 50%</span>.</td>
+                <td data-label="سلوك العبور النسيجي في اللبن">يعبر بتركيزات مصلية عالية تخرق حاجز الأمان اللبني.</td>
+                <td data-label="الخطر الباثوفسيولوجي الجزيئي على الرضيع">تسمم وفشل كلوي ودرقي حاد للرضيع مع اختلال وعي وإلكتروليتات جهازي.</td>
+                <td data-label="القرار الإكلينيكي والحظر الصارم لقلمك"><strong>ممنوع تماماً نهائياً</strong> وبأمر الدليل الدولي أثناء الرضاعة الطبيعية.</td>
               </tr>
               <tr>
-                <td><span class="generic-pill">Phenobarbital</span></td>
-                <td>تراكمية زاحفة نتيجة طول عمر النصف الحركي (<span class="en-term">t&frac12; &gt; 100h</span>).</td>
-                <td>نفاذية مستمرة وثابتة لحليب الثدي طوال الـ 24 ساعة مع عجز كبد الرضيع عن تصريفه.</td>
-                <td>خمول وعصبي حاد، نوم مستمر، وشلل منعكس المص والرضاعة (<span class="en-term">Poor Sucking Reflex</span>).</td>
-                <td>يُمنع استخدامه روتينياً؛ ويستبدل بعائلات أأمن مثل <span class="generic-pill">Levetiracetam</span> (<span class="brand-crown">👑 Keppra</span>).</td>
+                <td data-label="المادة الدوائية المستهدفة"><span class="generic-pill">Phenobarbital</span></td>
+                <td data-label="نسبة الـ Relative Infant Dose (RID %)">تراكمية زاحفة نتيجة طول عمر النصف الحركي <bdi dir="ltr" class="paren-unit">(<span class="en-term">t&frac12; &gt; 100h</span>)</bdi>.</td>
+                <td data-label="سلوك العبور النسيجي في اللبن">نفاذية مستمرة وثابتة لحليب الثدي طوال الـ 24 ساعة مع عجز كبد الرضيع عن تصريفه.</td>
+                <td data-label="الخطر الباثوفسيولوجي الجزيئي على الرضيع">خمول وعصبي حاد، نوم مستمر، وشلل منعكس المص والرضاعة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Poor Sucking Reflex</span>)</bdi>.</td>
+                <td data-label="القرار الإكلينيكي والحظر الصارم لقلمك">يُمنع استخدامه روتينياً؛ ويستبدل بعائلات أأمن مثل <span class="generic-pill">Levetiracetam</span> (<span class="brand-crown">👑 Keppra</span>).</td>
               </tr>
             </tbody>
           </table>
         </div>
 
         <div class="safe-box">
-          <strong>🤱 عقد المراقبة التنفسية الإلزامي للرضيع (<span class="en-term">The Infant Respiratory Monitoring Universal Contract</span>):</strong>
+          <strong>🤱 عقد المراقبة التنفسية الإلزامي للرضيع <bdi dir="ltr">(&#8288;<span class="en-term">The Infant Respiratory Monitoring Universal Contract</span>&#8288;)</bdi>:</strong>
           عند اضطرارك لوصف أي دواء ذي تأثير عصبي مركزي للأم المرضع (حتى لو كان <span class="en-term">RID &lt; 10%</span>)، علّم الأم نصاً بالعامية المصرية:
-          <br><em>"يا أمي، إحنا كتبنا الدوا ده لحمايتك؛ بس عينك وسط راسك على الطفل الرضيع؛ لو حسيتي في أي لحظة إنه نايم بزيادة ومش عايز يصحى يرضع، أو مصّه ضعيف، أو جسمه مرخي زي العجينة (<span class="en-term">Hypotonia</span>)، أو شفايفه مزرقة ونفسه بطيء وبيسكت (<span class="en-term">Apnea / Cyanosis</span>)؛ توقفي الرضاعة فوراً وتطلعي بيه على طوارئ الأطفال."</em>
+          <br><em>"يا أمي، إحنا كتبنا الدوا ده لحمايتك؛ بس عينك وسط راسك على الطفل الرضيع؛ لو حسيتي في أي لحظة إنه نايم بزيادة ومش عايز يصحى يرضع، أو مصّه ضعيف، أو جسمه مرخي زي العجينة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hypotonia</span>)</bdi>، أو شفايفه مزرقة ونفسه بطيء وبيسكت <bdi dir="ltr" class="paren-unit">(<span class="en-term">Apnea / Cyanosis</span>)</bdi>؛ توقفي الرضاعة فوراً وتطلعي بيه على طوارئ الأطفال."</em>
         </div>
       </article>
 
@@ -1575,32 +1595,32 @@
           <h2 class="micro-title">Medico-Legal Prescribing, Defensive Charting &amp; Supervisor Pearls (Warfarin, Valproate &amp; Methotrexate Traps)</h2>
         </div>
 
-        <h3 class="sub-heading">1. بروتوكول التوثيق الطبي القانوني الصارم وموافقة الأم المستنيرة (<span class="en-term">4-Point Defensive Charting Protocol</span>)</h3>
+        <h3 class="sub-heading">1. بروتوكول التوثيق الطبي القانوني الصارم وموافقة الأم المستنيرة <bdi dir="ltr">(&#8288;<span class="en-term">4-Point Defensive Charting Protocol</span>&#8288;)</bdi></h3>
         <div class="safe-box" id="medicoLegalStaticTemplate">
           <strong>📝 صيغة التوثيق الدفاعي وموافقة الأم المستنيرة الجاهزة للتدوين في تذكرة المريضة:</strong>
           <p style="margin-top:0.5rem;">
             "الساعة (11:55 مساءً): تم فحص وتقييم المريضة الحامل سريرياً، ومراجعة تاريخها المرضي للأمراض المزمنة [الصرع / الضغط / صمام القلب]، وتوثيق البيانات الحاكمة والموافقة المستنيرة دفاعاً وحماية للجنين والأم كالآتي:
-            <br><strong>1. توثيق عمر الحمل بدقة (<span class="en-term">Gestational Age Verification</span>):</strong> تمت مراجعة السجلات الطبية وتقارير السونار الموثقة وتبين أن عمر الجنين الحالي هو [14 أسبوعاً]، وتحديد موقعه بالنسبة لنافذة تخلق الأعضاء (<span class="en-term">Organogenesis Period</span>).
-            <br><strong>2. نفي استخدام الأدوية المشوهة وحساب البدائل (<span class="en-term">Teratogen Exclusion &amp; Safe Switch</span>):</strong> تمت مراجعة تراكيب أدوية المريضة الحالية ونفي قطعي لاستخدام مواد ذات تشويه جائح (كعقار الـ <span class="en-term">Sodium Valproate</span> أو الـ <span class="en-term">Warfarin</span> أو الـ <span class="en-term">ACEi</span>). وتقرر الانتقال الصيدلاني المحوكم نحو عائلات الأمان الفسيولوجي المعتمدة لحالتها [مثل <span class="en-term">Levetiracetam</span> للصرع أو <span class="en-term">Methyldopa</span> للضغط أو <span class="en-term">LMWH / Clexane</span> للتجلط].
-            <br><strong>3. تدوين موافقة الأم المستنيرة (<span class="en-term">Informed Consent Loop</span>):</strong> تم الجلوس مع المريضة وزوجها وشرح طبيعة المرض المزمن، والموازنة البيولوجية بين مخاطر عدم السيطرة على المرض (كحدوث تشنجات عامة تؤدي لنقص أكسجين دماغ الجنين وموته الفوري <span class="en-term">Hypoxic Fetal Death</span> أو تخثر الصمام) وبين الأعراض الجانبية المحتملة للبديل الآمن. وأبدت المريضة وعائلتها تفهماً كاملاً ووقعت بالموافقة المستنيرة على الخطة العلاجية.
-            <br><strong>4. خطة التوجيه والمتابعة (<span class="en-term">Anomaly Scan &amp; Follow-Up</span>):</strong> تم تسليم المريضة روشتة واضحة بالتراكيب والمواعيد بالمليجرام، مع إلزامها بالمتابعة الدورية وعمل سونار تفصيلي للأجنة (<span class="en-term">Detailed Fetal Anomaly Scan &amp; AFI Check</span>) في المواعيد المقررة."
+            <br><strong>1. توثيق عمر الحمل بدقة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Gestational Age Verification</span>)</bdi>:</strong> تمت مراجعة السجلات الطبية وتقارير السونار الموثقة وتبين أن عمر الجنين الحالي هو [14 أسبوعاً]، وتحديد موقعه بالنسبة لنافذة تخلق الأعضاء <bdi dir="ltr" class="paren-unit">(<span class="en-term">Organogenesis Period</span>)</bdi>.
+            <br><strong>2. نفي استخدام الأدوية المشوهة وحساب البدائل <bdi dir="ltr">(&#8288;<span class="en-term">Teratogen Exclusion &amp; Safe Switch</span>&#8288;)</bdi>:</strong> تمت مراجعة تراكيب أدوية المريضة الحالية ونفي قطعي لاستخدام مواد ذات تشويه جائح (كعقار الـ <span class="en-term">Sodium Valproate</span> أو الـ <span class="en-term">Warfarin</span> أو الـ <span class="en-term">ACEi</span>). وتقرر الانتقال الصيدلاني المحوكم نحو عائلات الأمان الفسيولوجي المعتمدة لحالتها [مثل <span class="en-term">Levetiracetam</span> للصرع أو <span class="en-term">Methyldopa</span> للضغط أو <span class="en-term">LMWH / Clexane</span> للتجلط].
+            <br><strong>3. تدوين موافقة الأم المستنيرة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Informed Consent Loop</span>)</bdi>:</strong> تم الجلوس مع المريضة وزوجها وشرح طبيعة المرض المزمن، والموازنة البيولوجية بين مخاطر عدم السيطرة على المرض (كحدوث تشنجات عامة تؤدي لنقص أكسجين دماغ الجنين وموته الفوري <span class="en-term">Hypoxic Fetal Death</span> أو تخثر الصمام) وبين الأعراض الجانبية المحتملة للبديل الآمن. وأبدت المريضة وعائلتها تفهماً كاملاً ووقعت بالموافقة المستنيرة على الخطة العلاجية.
+            <br><strong>4. خطة التوجيه والمتابعة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Anomaly Scan &amp; Follow-Up</span>)</bdi>:</strong> تم تسليم المريضة روشتة واضحة بالتراكيب والمواعيد بالمليجرام، مع إلزامها بالمتابعة الدورية وعمل سونار تفصيلي للأجنة <bdi dir="ltr">(&#8288;<span class="en-term">Detailed Fetal Anomaly Scan &amp; AFI Check</span>&#8288;)</bdi> في المواعيد المقررة."
           </p>
         </div>
 
-        <h3 class="sub-heading">2. لآلئ المشرف لاصطياد مصايد الأجنة الناخرة (<span class="en-term">Fetal Warfarin Syndrome, Methotrexate &amp; Valproate Traps</span>)</h3>
+        <h3 class="sub-heading">2. لآلئ المشرف لاصطياد مصايد الأجنة الناخرة <bdi dir="ltr">(&#8288;<span class="en-term">Fetal Warfarin Syndrome, Methotrexate &amp; Valproate Traps</span>&#8288;)</bdi></h3>
         <ul class="clinical-list">
           <li>
-            <strong>أولاً — متلازمة الوارفارين الجنينية ونزيف مخ الجنين (<span class="en-term">Fetal Warfarin Syndrome — Marevan Trap</span>):</strong>
-            عقار <span class="generic-pill">Warfarin</span> (<span class="trade-pill">Marevan</span>) صغير الوزن الجزيئي (<span class="en-term">~308 Da &lt; 500 Da</span>) يعبر المشيمة بكثافة ويشل إنزيم <span class="en-term">Vitamin K Epoxide Reductase (VKORC1)</span>، فيتوقف تصنيع بروتينات العظام المعتمدة على فيتامين K مثل الـ <span class="en-term">Osteocalcin &amp; Matrix Gla Protein</span>. التعرض بين الأسبوع 6 إلى 9 يفجر <span class="en-term">Fetal Warfarin Syndrome (Warfarin Embryopathy)</span>: ضمور حاد وقصر في عظام الأنف (<span class="en-term">Nasal Hypoplasia &amp; Depressed Nasal Bridge</span>) وتكلس عشوائي مرقط في الكراديس والعمود الفقري (<span class="en-term">Stippled Epiphyses / Chondrodysplasia Punctata</span>)، وفي الثلثين الثاني والثالث يسبب نزيفاً دماغياً قاتلاً للجنين (<span class="en-term">Fetal Intracranial Hemorrhage</span>).
-            <br><strong>القرار الفوري:</strong> السحب الفوري للـ <span class="generic-pill">Warfarin</span> والتحويل لحقن <span class="generic-pill">Low-Molecular-Weight Heparin (Enoxaparin)</span> (<span class="brand-crown">👑 Clexane SC</span>) التي لا تعبر المشيمة نهائياً لكبر وزنها الجزيئي (<span class="en-term">~4,500 Da</span>).
+            <strong>أولاً — متلازمة الوارفارين الجنينية ونزيف مخ الجنين <bdi dir="ltr">(&#8288;<span class="en-term">Fetal Warfarin Syndrome — Marevan Trap</span>&#8288;)</bdi>:</strong>
+            عقار <span class="generic-pill">Warfarin</span> (<span class="trade-pill">Marevan</span>) صغير الوزن الجزيئي <bdi dir="ltr" class="paren-unit">(<span class="en-term">~308 Da &lt; 500 Da</span>)</bdi> يعبر المشيمة بكثافة ويشل إنزيم <span class="en-term">Vitamin K Epoxide Reductase (VKORC1)</span>، فيتوقف تصنيع بروتينات العظام المعتمدة على فيتامين K مثل الـ <span class="en-term">Osteocalcin &amp; Matrix Gla Protein</span>. التعرض بين الأسبوع 6 إلى 9 يفجر <span class="en-term">Fetal Warfarin Syndrome (Warfarin Embryopathy)</span>: ضمور حاد وقصر في عظام الأنف <bdi dir="ltr">(&#8288;<span class="en-term">Nasal Hypoplasia &amp; Depressed Nasal Bridge</span>&#8288;)</bdi> وتكلس عشوائي مرقط في الكراديس والعمود الفقري <bdi dir="ltr">(&#8288;<span class="en-term">Stippled Epiphyses / Chondrodysplasia Punctata</span>&#8288;)</bdi>، وفي الثلثين الثاني والثالث يسبب نزيفاً دماغياً قاتلاً للجنين <bdi dir="ltr" class="paren-unit">(<span class="en-term">Fetal Intracranial Hemorrhage</span>)</bdi>.
+            <br><strong>القرار الفوري:</strong> السحب الفوري للـ <span class="generic-pill">Warfarin</span> والتحويل لحقن <span class="generic-pill">Low-Molecular-Weight Heparin (Enoxaparin)</span> (<span class="brand-crown">👑 Clexane SC</span>) التي لا تعبر المشيمة نهائياً لكبر وزنها الجزيئي <bdi dir="ltr" class="paren-unit">(<span class="en-term">~4,500 Da</span>)</bdi>.
           </li>
           <li>
-            <strong>ثانياً — الحظر المطلق لعقار الميثوتريكسات والميزوبروستول (<span class="en-term">Methotrexate &amp; Misoprostol Teratogenic Meltdown</span>):</strong>
-            <span class="generic-pill">Methotrexate</span> مثبط انتحاري لإنزيم <span class="en-term">Dihydrofolate Reductase (DHFR)</span>، يشل بناء الـ <span class="en-term">DNA, Purines, &amp; Thymidylate</span> ويفجر <span class="en-term">Fetal Aminopterin/Methotrexate Syndrome</span> (غياب عظام الجمجمة <span class="en-term">Anencephaly / Craniofacial Dysmorphism</span> ودمج الأصابع <span class="en-term">Syndactyly</span>). كما أن استخدام <span class="generic-pill">Misoprostol</span> (<span class="trade-pill">Cytotec</span>) الفاشل للإجهاض يسبب متلازمة موبيوس (<span class="en-term">Moebius Syndrome: Cranial Nerve VI &amp; VII Palsy + Transverse Limb Defects</span>).
+            <strong>ثانياً — الحظر المطلق لعقار الميثوتريكسات والميزوبروستول <bdi dir="ltr">(&#8288;<span class="en-term">Methotrexate &amp; Misoprostol Teratogenic Meltdown</span>&#8288;)</bdi>:</strong>
+            <span class="generic-pill">Methotrexate</span> مثبط انتحاري لإنزيم <span class="en-term">Dihydrofolate Reductase (DHFR)</span>، يشل بناء الـ <span class="en-term">DNA, Purines, &amp; Thymidylate</span> ويفجر <span class="en-term">Fetal Aminopterin/Methotrexate Syndrome</span> (غياب عظام الجمجمة <span class="en-term">Anencephaly / Craniofacial Dysmorphism</span> ودمج الأصابع <span class="en-term">Syndactyly</span>). كما أن استخدام <span class="generic-pill">Misoprostol</span> (<span class="trade-pill">Cytotec</span>) الفاشل للإجهاض يسبب متلازمة موبيوس <bdi dir="ltr">(&#8288;<span class="en-term">Moebius Syndrome: Cranial Nerve VI &amp; VII Palsy + Transverse Limb Defects</span>&#8288;)</bdi>.
           </li>
           <li>
-            <strong>ثالثاً — فخ فالبروات الصوديوم وتشقق العمود الفقري (<span class="en-term">Sodium Valproate / Depakine ➔ Neural Tube Defects</span>):</strong>
-            يثبط إنزيمات الـ <span class="en-term">Histone Deacetylase (HDAC)</span> ويستنزف الفولات، مفجراً خطر تشوهات الأنبوب العصبي (<span class="en-term">Lumbosacral Meningomyelocele / Spina Bifida — 10x–20x risk</span>). يُستبدل بـ <span class="generic-pill">Levetiracetam</span> (<span class="brand-crown">👑 Keppra</span>) أو <span class="generic-pill">Lamotrigine</span> (<span class="trade-pill">Lamictal</span>) مع جرعة عالية من حمض الفوليك (<span class="generic-pill">Folic Acid 4–5 mg/day</span>).
+            <strong>ثالثاً — فخ فالبروات الصوديوم وتشقق العمود الفقري <bdi dir="ltr">(&#8288;<span class="en-term">Sodium Valproate / Depakine ➔ Neural Tube Defects</span>&#8288;)</bdi>:</strong>
+            يثبط إنزيمات الـ <span class="en-term">Histone Deacetylase (HDAC)</span> ويستنزف الفولات، مفجراً خطر تشوهات الأنبوب العصبي <bdi dir="ltr">(&#8288;<span class="en-term">Lumbosacral Meningomyelocele / Spina Bifida — 10x–20x risk</span>&#8288;)</bdi>. يُستبدل بـ <span class="generic-pill">Levetiracetam</span> (<span class="brand-crown">👑 Keppra</span>) أو <span class="generic-pill">Lamotrigine</span> (<span class="trade-pill">Lamictal</span>) مع جرعة عالية من حمض الفوليك (<span class="generic-pill">Folic Acid 4–5 mg/day</span>).
           </li>
         </ul>
 
@@ -1611,27 +1631,27 @@
                 <th>المشهد السريري بالممارسة المصرية</th>
                 <th>التفسير الباثوفسيولوجي الجزيئي الحركي</th>
                 <th>الخط الأحمر والفخ المحيط بقلمك</th>
-                <th>المسار الطبي القانوني الحامي للترخيص (<span class="en-term">Action</span>)</th>
+                <th>المسار الطبي القانوني الحامي للترخيص <bdi dir="ltr" class="paren-unit">(<span class="en-term">Action</span>)</bdi></th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td>مريضة صمام قلب أو DVT تبلع أقراص <span class="trade-pill">Marevan</span> وتكتشف أنها حامل في أسبوعها السابع بالاستقبال.</td>
-                <td>عبور الدواء للمشيمة (<span class="en-term">&lt; 500 Da</span>) وشل بروتين الـ <span class="en-term">Osteocalcin</span> وتدمير التخلق العظمي للجنين.</td>
-                <td>فخ الـ <span class="en-term">Fetal Warfarin Syndrome</span> (<span class="en-term">Nasal Hypoplasia &amp; Stippled Epiphyses</span>) والنزيف الدماغي للجنين.</td>
-                <td>السحب الفوري والآني للوارفارين؛ والتحويل لحقن <span class="brand-crown">👑 Clexane (LMWH)</span> تحت الجلد فوراً بالتنسيق مع القلب والنساء.</td>
+                <td data-label="المشهد السريري بالممارسة المصرية">مريضة صمام قلب أو DVT تبلع أقراص <span class="trade-pill">Marevan</span> وتكتشف أنها حامل في أسبوعها السابع بالاستقبال.</td>
+                <td data-label="التفسير الباثوفسيولوجي الجزيئي الحركي">عبور الدواء للمشيمة <bdi dir="ltr" class="paren-unit">(<span class="en-term">&lt; 500 Da</span>)</bdi> وشل بروتين الـ <span class="en-term">Osteocalcin</span> وتدمير التخلق العظمي للجنين.</td>
+                <td data-label="الخط الأحمر والفخ المحيط بقلمك">فخ الـ <span class="en-term">Fetal Warfarin Syndrome</span> <bdi dir="ltr">(&#8288;<span class="en-term">Nasal Hypoplasia &amp; Stippled Epiphyses</span>&#8288;)</bdi> والنزيف الدماغي للجنين.</td>
+                <td data-label="المسار الطبي القانوني الحامي للترخيص ( Action )">السحب الفوري والآني للوارفارين؛ والتحويل لحقن <span class="brand-crown">👑 Clexane (LMWH)</span> تحت الجلد فوراً بالتنسيق مع القلب والنساء.</td>
               </tr>
               <tr>
-                <td>صرف أدوية صرع قديمة (مثل <span class="generic-pill">Sodium Valproate</span> / <span class="trade-pill">Depakine</span>) لحامل في الثلث الأول.</td>
-                <td>تثبيط الـ <span class="en-term">HDAC</span> ومضادة الفولات وتثبيط غلق الأنبوب العصبي للجنين جزيئياً (اليوم 18–28).</td>
-                <td>فخ الـ <span class="en-term">Neural Tube Defects (Spina Bifida)</span> وولادة طفل بظهر مفتوح مشلول.</td>
-                <td>حظر الـ <span class="generic-pill">Valproate</span>؛ والاعتماد الآمن على <span class="generic-pill">Levetiracetam</span> (<span class="brand-crown">👑 Keppra</span>) + <span class="generic-pill">Folic Acid 5mg/day</span>.</td>
+                <td data-label="المشهد السريري بالممارسة المصرية">صرف أدوية صرع قديمة (مثل <span class="generic-pill">Sodium Valproate</span> / <span class="trade-pill">Depakine</span>) لحامل في الثلث الأول.</td>
+                <td data-label="التفسير الباثوفسيولوجي الجزيئي الحركي">تثبيط الـ <span class="en-term">HDAC</span> ومضادة الفولات وتثبيط غلق الأنبوب العصبي للجنين جزيئياً (اليوم 18–28).</td>
+                <td data-label="الخط الأحمر والفخ المحيط بقلمك">فخ الـ <span class="en-term">Neural Tube Defects (Spina Bifida)</span> وولادة طفل بظهر مفتوح مشلول.</td>
+                <td data-label="المسار الطبي القانوني الحامي للترخيص ( Action )">حظر الـ <span class="generic-pill">Valproate</span>؛ والاعتماد الآمن على <span class="generic-pill">Levetiracetam</span> (<span class="brand-crown">👑 Keppra</span>) + <span class="generic-pill">Folic Acid 5mg/day</span>.</td>
               </tr>
               <tr>
-                <td>وصف علاج روماتويد أو صدفية (<span class="generic-pill">Methotrexate</span>) دون فحص حمل رقمي بالدم في ترياج المستشفى.</td>
-                <td>شلل كلي لإنزيم الـ <span class="en-term">DHFR</span> وإيقاف تصنيع دنا الخلايا الجنينية الحية بالكامل.</td>
-                <td>فخ الـ <span class="en-term">Anencephaly / Fetal Aminopterin Syndrome</span> والإجهاضات المشوهة القاتلة للجنين.</td>
-                <td>حظر صرف الميثوتريكسات إلا بعد توثيق سلبي قطعي لاختبار الـ <span class="en-term">Serum Beta-HCG</span> بالدم في نفس اليوم وتوقيع المريضة.</td>
+                <td data-label="المشهد السريري بالممارسة المصرية">وصف علاج روماتويد أو صدفية (<span class="generic-pill">Methotrexate</span>) دون فحص حمل رقمي بالدم في ترياج المستشفى.</td>
+                <td data-label="التفسير الباثوفسيولوجي الجزيئي الحركي">شلل كلي لإنزيم الـ <span class="en-term">DHFR</span> وإيقاف تصنيع دنا الخلايا الجنينية الحية بالكامل.</td>
+                <td data-label="الخط الأحمر والفخ المحيط بقلمك">فخ الـ <span class="en-term">Anencephaly / Fetal Aminopterin Syndrome</span> والإجهاضات المشوهة القاتلة للجنين.</td>
+                <td data-label="المسار الطبي القانوني الحامي للترخيص ( Action )">حظر صرف الميثوتريكسات إلا بعد توثيق سلبي قطعي لاختبار الـ <span class="en-term">Serum Beta-HCG</span> بالدم في نفس اليوم وتوقيع المريضة.</td>
               </tr>
             </tbody>
           </table>
@@ -1649,11 +1669,11 @@
         <!-- CALCULATOR 1: BREAST MILK DIFFUSION MATH (M/P RATIO & RID %) -->
         <div class="calc-card">
           <div class="calc-title">
-            <span>🤱 1. حاسبة انتشار الدواء في لبن الأم (<span class="en-term">M/P Ratio &amp; RID % Engine</span>)</span>
+            <span>🤱 1. حاسبة انتشار الدواء في لبن الأم <bdi dir="ltr" class="paren-unit">(<span class="en-term">M/P Ratio &amp; RID % Engine</span>)</bdi></span>
             <span class="micro-badge">Section 3 Math</span>
           </div>
           <p style="font-size:0.83rem; color:var(--text-secondary);">
-            تحسب نسبة اللبن للبلازما (<span class="en-term">M/P Ratio</span>) والجرعة النسبية للرضيع (<span class="en-term">Relative Infant Dose — RID %</span>) مقارنة بعتبة الأمان (<span class="en-term">RID &lt; 10%</span>) مع جدول الـ <span class="en-term">Pump &amp; Dump</span>.
+            تحسب نسبة اللبن للبلازما <bdi dir="ltr" class="paren-unit">(<span class="en-term">M/P Ratio</span>)</bdi> والجرعة النسبية للرضيع <bdi dir="ltr" class="paren-unit">(<span class="en-term">Relative Infant Dose — RID %</span>)</bdi> مقارنة بعتبة الأمان <bdi dir="ltr" class="paren-unit">(<span class="en-term">RID &lt; 10%</span>)</bdi> مع جدول الـ <span class="en-term">Pump &amp; Dump</span>.
           </p>
 
           <div class="preset-row">
@@ -1666,26 +1686,26 @@
 
           <div class="form-row">
             <div class="form-group">
-              <label>تركيز الدواء في لبن الأم (<span class="en-term">Milk Conc mg/L</span>)</label>
+              <label>تركيز الدواء في لبن الأم <bdi dir="ltr" class="paren-unit">(<span class="en-term">Milk Conc mg/L</span>)</bdi></label>
               <input type="number" id="ridMilkConc" value="0.5" step="0.1" min="0" oninput="calcRidEngine()" />
             </div>
             <div class="form-group">
-              <label>تركيز الدواء في بلازما الأم (<span class="en-term">Plasma Conc mg/L</span>)</label>
+              <label>تركيز الدواء في بلازما الأم <bdi dir="ltr" class="paren-unit">(<span class="en-term">Plasma Conc mg/L</span>)</bdi></label>
               <input type="number" id="ridPlasmaConc" value="10" step="0.1" min="0.1" oninput="calcRidEngine()" />
             </div>
           </div>
 
           <div class="form-row">
             <div class="form-group">
-              <label>جرعة الأم اليومية الكلية (<span class="en-term">Maternal Dose mg/day</span>)</label>
+              <label>جرعة الأم اليومية الكلية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Maternal Dose mg/day</span>)</bdi></label>
               <input type="number" id="ridMatDose" value="1500" step="50" min="1" oninput="calcRidEngine()" />
             </div>
             <div class="form-group">
-              <label>وزن الأم (<span class="en-term">Maternal Weight kg</span>)</label>
+              <label>وزن الأم <bdi dir="ltr" class="paren-unit">(<span class="en-term">Maternal Weight kg</span>)</bdi></label>
               <input type="number" id="ridMatWt" value="70" step="1" min="35" oninput="calcRidEngine()" />
             </div>
             <div class="form-group">
-              <label>نصف عمر الدواء (<span class="en-term">Half-Life t&frac12; hrs</span>)</label>
+              <label>نصف عمر الدواء <bdi dir="ltr" class="paren-unit">(<span class="en-term">Half-Life t&frac12; hrs</span>)</bdi></label>
               <input type="number" id="ridHalfLife" value="1.5" step="0.5" min="0.5" oninput="calcRidEngine()" />
             </div>
           </div>
@@ -1696,11 +1716,11 @@
         <!-- CALCULATOR 2: GESTATIONAL AGE VULNERABILITY & PLACENTAL BARRIER -->
         <div class="calc-card">
           <div class="calc-title">
-            <span>🧬 2. محاكي العبور المشيمي ونافذة عمر الحمل (<span class="en-term">GA &amp; 500 Da Barrier</span>)</span>
+            <span>🧬 2. محاكي العبور المشيمي ونافذة عمر الحمل <bdi dir="ltr" class="paren-unit">(<span class="en-term">GA &amp; 500 Da Barrier</span>)</bdi></span>
             <span class="micro-badge">Section 1 Kinetics</span>
           </div>
           <p style="font-size:0.83rem; color:var(--text-secondary);">
-            يفكك خطر التشوه الهيكلي ضد الوظيفي حسب أسبوع الحمل والوزن الجزيئي للدواء (<span class="en-term">&lt; 500 Da vs &gt; 1000 Da</span>) وظاهرة الـ <span class="en-term">Ion Trapping</span>.
+            يفكك خطر التشوه الهيكلي ضد الوظيفي حسب أسبوع الحمل والوزن الجزيئي للدواء <bdi dir="ltr" class="paren-unit">(<span class="en-term">&lt; 500 Da vs &gt; 1000 Da</span>)</bdi> وظاهرة الـ <span class="en-term">Ion Trapping</span>.
           </p>
 
           <div class="preset-row">
@@ -1713,15 +1733,15 @@
 
           <div class="form-row">
             <div class="form-group">
-              <label>عمر الحمل الحالي (<span class="en-term">Gestational Age — Weeks</span>)</label>
+              <label>عمر الحمل الحالي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Gestational Age — Weeks</span>)</bdi></label>
               <input type="number" id="gaWeeks" value="6" min="1" max="42" oninput="calcGaBarrier()" />
             </div>
             <div class="form-group">
-              <label>الوزن الجزيئي للدواء (<span class="en-term">Molecular Weight Da</span>)</label>
+              <label>الوزن الجزيئي للدواء <bdi dir="ltr" class="paren-unit">(<span class="en-term">Molecular Weight Da</span>)</bdi></label>
               <input type="number" id="gaMolWt" value="308" min="50" max="30000" step="10" oninput="calcGaBarrier()" />
             </div>
             <div class="form-group">
-              <label>الذوبان الدهني والتأين (<span class="en-term">Lipophilicity / Weak Base</span>)</label>
+              <label>الذوبان الدهني والتأين <bdi dir="ltr" class="paren-unit">(<span class="en-term">Lipophilicity / Weak Base</span>)</bdi></label>
               <select id="gaLipophil" onchange="calcGaBarrier()">
                 <option value="high" selected>عالي الذوبان / قاعدي ضعيف (High Transfer + Ion Trap)</option>
                 <option value="mod">متوسط الذوبان ومتأين جزئياً (Moderate Transfer)</option>
@@ -1736,11 +1756,11 @@
         <!-- CALCULATOR 3: MATERNAL HYPER-CLEARANCE (GFR +50%) & AFI MONITOR -->
         <div class="calc-card">
           <div class="calc-title">
-            <span>💧 3. حاسبة تعديل المضادات الحيوية للحامل ومؤشر السونار (<span class="en-term">GFR +50% &amp; AFI &lt; 5 cm</span>)</span>
+            <span>💧 3. حاسبة تعديل المضادات الحيوية للحامل ومؤشر السونار <bdi dir="ltr" class="paren-unit">(<span class="en-term">GFR +50% &amp; AFI &lt; 5 cm</span>)</bdi></span>
             <span class="micro-badge">Section 4 Labs</span>
           </div>
           <p style="font-size:0.83rem; color:var(--text-secondary);">
-            تضبط جرعة وفواصل المضادات الحيوية المائية (<span class="en-term">Beta-Lactams</span>) لتفادي فشل العلاج الناتج عن قفزة الـ <span class="en-term">GFR +50%</span> والتمدد الحجمي (<span class="en-term">Vd +50%</span>)، وتفحص الـ <span class="en-term">AFI</span>.
+            تضبط جرعة وفواصل المضادات الحيوية المائية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Beta-Lactams</span>)</bdi> لتفادي فشل العلاج الناتج عن قفزة الـ <span class="en-term">GFR +50%</span> والتمدد الحجمي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Vd +50%</span>)</bdi>، وتفحص الـ <span class="en-term">AFI</span>.
           </p>
 
           <div class="form-row">
@@ -1753,7 +1773,7 @@
               </select>
             </div>
             <div class="form-group">
-              <label>قياس السائل الأمينوسي بالسونار (<span class="en-term">AFI in cm</span>)</label>
+              <label>قياس السائل الأمينوسي بالسونار <bdi dir="ltr" class="paren-unit">(<span class="en-term">AFI in cm</span>)</bdi></label>
               <input type="number" id="afiValue" value="12.0" step="0.5" min="0" max="35" oninput="calcMaternalGfrAfi()" />
             </div>
             <div class="form-group">
@@ -1772,7 +1792,7 @@
         <!-- CALCULATOR 4: EGYPTIAN MARKET TERATOGEN TRAP VS SAFE SHIELD SUBSTITUTOR -->
         <div class="calc-card">
           <div class="calc-title">
-            <span>🛡️ 4. محرك كشف الفخاخ التشوهية والبديل المصري الآمن (<span class="en-term">Teratogen vs Safe Shield</span>)</span>
+            <span>🛡️ 4. محرك كشف الفخاخ التشوهية والبديل المصري الآمن <bdi dir="ltr" class="paren-unit">(<span class="en-term">Teratogen vs Safe Shield</span>)</bdi></span>
             <span class="micro-badge">Sections 2, 5, 7</span>
           </div>
           <p style="font-size:0.83rem; color:var(--text-secondary);">
@@ -1780,7 +1800,7 @@
           </p>
 
           <div class="form-group">
-            <label>اختر السيناريو الإكلينيكي (<span class="en-term">Clinical Maternal-Fetal Scenario</span>)</label>
+            <label>اختر السيناريو الإكلينيكي <bdi dir="ltr">(&#8288;<span class="en-term">Clinical Maternal-Fetal Scenario</span>&#8288;)</bdi></label>
             <select id="trapScenarioSelect" onchange="calcTrapSubstitutor()">
               <option value="pain_t3" selected>1. ألم حاد / صداع / ألم أسنان في الثلث الثالث (Third-Trimester Pain)</option>
               <option value="htn">2. ضغط دم مزمن أو حملي (Chronic / Gestational Hypertension)</option>
@@ -1801,11 +1821,11 @@
         <!-- CALCULATOR 5: LACTATION CYP2D6 APNEA & INFANT CLEARANCE GUARD -->
         <div class="calc-card">
           <div class="calc-title">
-            <span>🧬 5. رادار سمية الرضيع وفخ الأيض الفائق (<span class="en-term">CYP2D6 &amp; Infant Apnea Guard</span>)</span>
+            <span>🧬 5. رادار سمية الرضيع وفخ الأيض الفائق <bdi dir="ltr" class="paren-unit">(<span class="en-term">CYP2D6 &amp; Infant Apnea Guard</span>)</bdi></span>
             <span class="micro-badge">Section 6 Lactation</span>
           </div>
           <p style="font-size:0.83rem; color:var(--text-secondary);">
-            يقيّم خطر توقف التنفس الوليدي الصامت (<span class="en-term">Opioid-Induced Neonatal Apnea</span>) أو التسمم التراكمي بالرضاعة ويصدر عقد مراقبة الأم.
+            يقيّم خطر توقف التنفس الوليدي الصامت <bdi dir="ltr" class="paren-unit">(<span class="en-term">Opioid-Induced Neonatal Apnea</span>)</bdi> أو التسمم التراكمي بالرضاعة ويصدر عقد مراقبة الأم.
           </p>
 
           <div class="form-row">
@@ -1843,7 +1863,7 @@
         <!-- CALCULATOR 6: MEDICO-LEGAL 4-POINT DEFENSIVE CONSENT GENERATOR -->
         <div class="calc-card">
           <div class="calc-title">
-            <span>⚖️ 6. مولّد التوثيق الطبي القانوني وموافقة الحامل (<span class="en-term">Medico-Legal Chart Builder</span>)</span>
+            <span>⚖️ 6. مولّد التوثيق الطبي القانوني وموافقة الحامل <bdi dir="ltr" class="paren-unit">(<span class="en-term">Medico-Legal Chart Builder</span>)</bdi></span>
             <span class="micro-badge">Section 7 Legal</span>
           </div>
           <p style="font-size:0.83rem; color:var(--text-secondary);">
@@ -1852,7 +1872,7 @@
 
           <div class="form-row">
             <div class="form-group">
-              <label>عمر الحمل الموثق بالسونار (<span class="en-term">Weeks</span>)</label>
+              <label>عمر الحمل الموثق بالسونار <bdi dir="ltr" class="paren-unit">(<span class="en-term">Weeks</span>)</bdi></label>
               <input type="number" id="legGaWeeks" value="14" min="1" max="41" oninput="buildMedicoLegalNote()" />
             </div>
             <div class="form-group">
@@ -1884,7 +1904,7 @@
           <h2 class="micro-title">🧭 Stepwise Clinical Treatment Algorithms (KEEP / ADD-ON / SWITCH / STOP)</h2>
         </div>
         <p style="margin-bottom:1rem; color:var(--text-secondary);">
-          جميع مسارات العلاج التدريجية مكتوبة باللغة الإنجليزية الطبية الصرفة (<span class="en-term">100% Pure Clinical English</span>) مع توضيح حالة كل دواء في كل خطوة (<span class="en-term">KEEP / ADD-ON / SWITCH / STOP</span>)، وتمييز الأسماء التجارية بالأخضر والعلمية بالبنفسجي، متبوعة بتعليمات المريضة باللغة العربية.
+          جميع مسارات العلاج التدريجية مكتوبة باللغة الإنجليزية الطبية الصرفة <bdi dir="ltr" class="paren-unit">(<span class="en-term">100% Pure Clinical English</span>)</bdi> مع توضيح حالة كل دواء في كل خطوة <bdi dir="ltr" class="paren-unit">(<span class="en-term">KEEP / ADD-ON / SWITCH / STOP</span>)</bdi>، وتمييز الأسماء التجارية بالأخضر والعلمية بالبنفسجي، متبوعة بتعليمات المريضة باللغة العربية.
         </p>
 
         <!-- ALGORITHM 1: GESTATIONAL & CHRONIC HYPERTENSION IN PREGNANCY -->
@@ -1924,7 +1944,7 @@
               • <span class="act-addon">ADD-ON</span> <span class="generic-pill">Magnesium Sulfate (MgSO4)</span> <strong>4–6 g IV loading dose over 20 min followed by 1–2 g/hr IV maintenance infusion</strong> for eclamptic seizure neuro-prophylaxis (monitor patellar reflex, respiratory rate &gt; 12/min, and urine output &gt; 30 mL/hr; antidote: <span class="generic-pill">Calcium Gluconate 10% 10 mL IV</span>).
             </div>
             <div class="ar-counsel-box">
-              <strong>🗣️ تعليمات المريضة والعائلة بالعربي:</strong> "حجزنا المريضة بالمستشفى لضبط الضغط الوريدي التدريجي وإعطاء محلول سلفات المغنيسيوم لحماية المخ من أي تشنجات (<span class="en-term">Eclampsia</span>) وتأمين وصول الدم للمشيمة."
+              <strong>🗣️ تعليمات المريضة والعائلة بالعربي:</strong> "حجزنا المريضة بالمستشفى لضبط الضغط الوريدي التدريجي وإعطاء محلول سلفات المغنيسيوم لحماية المخ من أي تشنجات <bdi dir="ltr" class="paren-unit">(<span class="en-term">Eclampsia</span>)</bdi> وتأمين وصول الدم للمشيمة."
             </div>
           </div>
         </div>
@@ -1936,8 +1956,8 @@
             <h4>STEP 1 (Immediate First-Trimester Warfarin Purge — Weeks 1 to 12 / Organogenesis Shield)</h4>
             <div class="step-status-banner">
               <strong>🧭 Status of Previous Regimen &amp; Action Plan:</strong><br>
-              • <span class="act-stop">STOP IMMEDIATELY</span> Oral <span class="generic-pill">Warfarin Sodium</span> (<span class="trade-pill">Marevan 1 mg / 3 mg / 5 mg</span>) as soon as pregnancy test (<span class="en-term">Serum Beta-HCG</span>) is positive and rigorously before <strong>Week 6</strong> to prevent <span class="en-term">Fetal Warfarin Syndrome (Nasal Hypoplasia &amp; Stippled Epiphyses)</span>.<br>
-              • <span class="act-switch">SWITCH TO</span> Therapeutic weight-adjusted <span class="generic-pill">Enoxaparin Sodium (LMWH, MW ~4,500 Da)</span> (<span class="brand-crown">👑 Clexane</span>) <strong>1 mg/kg SC every 12 hours</strong> (or <span class="generic-pill">Unfractionated Heparin SC/IV, MW ~15,000 Da</span>) — completely impermeable across the placental barrier (<span class="en-term">MW &gt; 1000 Da</span>).
+              • <span class="act-stop">STOP IMMEDIATELY</span> Oral <span class="generic-pill">Warfarin Sodium</span> (<span class="trade-pill">Marevan 1 mg / 3 mg / 5 mg</span>) as soon as pregnancy test <bdi dir="ltr" class="paren-unit">(<span class="en-term">Serum Beta-HCG</span>)</bdi> is positive and rigorously before <strong>Week 6</strong> to prevent <span class="en-term">Fetal Warfarin Syndrome (Nasal Hypoplasia &amp; Stippled Epiphyses)</span>.<br>
+              • <span class="act-switch">SWITCH TO</span> Therapeutic weight-adjusted <span class="generic-pill">Enoxaparin Sodium (LMWH, MW ~4,500 Da)</span> (<span class="brand-crown">👑 Clexane</span>) <strong>1 mg/kg SC every 12 hours</strong> (or <span class="generic-pill">Unfractionated Heparin SC/IV, MW ~15,000 Da</span>) — completely impermeable across the placental barrier <bdi dir="ltr" class="paren-unit">(<span class="en-term">MW &gt; 1000 Da</span>)</bdi>.
             </div>
             <div class="ar-counsel-box">
               <strong>🗣️ تعليمات المريضة بالعربي:</strong> "أقراص الماريفان حجمها الجزيئي صغير وبتعدي المشيمة وتأثر على عظام أنف وفقرات الجنين في أول 3 شهور؛ لذلك حولنا فوراً لحقن <span class="brand-crown">👑 Clexane</span> تحت الجلد كل 12 ساعة لأنها لا تعبر المشيمة نهائياً."
@@ -2007,7 +2027,7 @@
             <div class="step-status-banner">
               <strong>🧭 Status of Previous Regimen &amp; Action Plan:</strong><br>
               • <span class="act-stop">STOP / ABSOLUTE BAN</span> All <span class="generic-pill">Codeine</span> and <span class="generic-pill">Tramadol</span> products in breastfeeding mothers (10%–12% Egyptian <span class="en-term">CYP2D6 Ultra-Rapid Metabolizers</span> convert prodrug into fatal breast-milk <span class="en-term">Morphine</span> causing <span class="en-term">Fatal Neonatal Apnea</span>).<br>
-              • <span class="act-switch">START MULTIMODAL SAFE LACTATION ANALGESIA</span> Scheduled <span class="generic-pill">Paracetamol</span> (<span class="brand-crown">👑 Cetal / Panadol 1 g</span>) <strong>1,000 mg PO q6–8h</strong> (<span class="en-term">RID ~1.5%</span>) <span class="act-addon">ADD-ON</span> Postpartum short-course <span class="generic-pill">Ibuprofen</span> (<span class="brand-crown">👑 Brufen 400 mg</span>) <strong>400 mg PO q8h after meals</strong> (<span class="en-term">RID &lt; 0.6%</span>; completely safe <em>after</em> delivery since fetal <span class="en-term">Ductus Arteriosus</span> is now physiologically closed!).
+              • <span class="act-switch">START MULTIMODAL SAFE LACTATION ANALGESIA</span> Scheduled <span class="generic-pill">Paracetamol</span> (<span class="brand-crown">👑 Cetal / Panadol 1 g</span>) <strong>1,000 mg PO q6–8h</strong> <bdi dir="ltr" class="paren-unit">(<span class="en-term">RID ~1.5%</span>)</bdi> <span class="act-addon">ADD-ON</span> Postpartum short-course <span class="generic-pill">Ibuprofen</span> (<span class="brand-crown">👑 Brufen 400 mg</span>) <strong>400 mg PO q8h after meals</strong> <bdi dir="ltr">(&#8288;<span class="en-term">RID &lt; 0.6%</span>; completely safe <em>after</em> delivery since fetal <span class="en-term">Ductus Arteriosus</span> is now physiologically closed!).
             </div>
             <div class="ar-counsel-box">
               <strong>🗣️ تعليمات الأم المرضع بالعربي:</strong> "بعد الولادة وأثناء الرضاعة الطبيعية، الترامادول والكوديين ممنوعين تماماً لأنهم بيتحولوا لمورفين في اللبن ويوقفوا نفس الرضيع؛ مسكناتك الآمنة للرضاعة بعد القيصرية هي <span class="brand-crown">👑 Cetal</span> بالتبادل مع <span class="brand-crown">👑 Brufen</span> بعد الأكل."
@@ -2032,68 +2052,68 @@
             <thead>
               <tr>
                 <th>المجموعة العلاجية</th>
-                <th>الاسم العلمي (<span class="en-term">Purple Generic</span>)</th>
-                <th>الاسم التجاري بالسوق المصري (<span class="en-term">Green Trade + 👑 #1</span>)</th>
-                <th>حالة الأمان بالحمل والرضاعة (<span class="en-term">PLLR &amp; RID %</span>)</th>
+                <th>الاسم العلمي (<span class="en-term">Purple Generic</span>&#8288;)</bdi></th>
+                <th>الاسم التجاري بالسوق المصري <bdi dir="ltr" class="paren-unit">(<span class="en-term">Green Trade + 👑 #1</span>)</bdi></th>
+                <th>حالة الأمان بالحمل والرضاعة <bdi dir="ltr" class="paren-unit">(<span class="en-term">PLLR &amp; RID %</span>)</bdi></th>
                 <th>الجرعة الإكلينيكية والملاحظات</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>مسكن وخافض حرارة آمن</strong></td>
-                <td><span class="generic-pill">Paracetamol (Acetaminophen)</span></td>
-                <td><span class="brand-crown">👑 Cetal 500mg / 1g</span> <span class="trade-pill">Panadol</span> <span class="trade-pill">Abimol</span> <span class="trade-pill">Perfalgan IV</span></td>
-                <td>آمن في جميع شهور الحمل الثلاثة + الرضاعة (<span class="en-term">RID ~1.5% &lt; 10%</span>).</td>
-                <td>500–1000 مجم كل 6–8 ساعات (بحد أقصى 4 جرام/يوم)؛ لا يغلق الشريان البوتالي.</td>
+                <td data-label="المجموعة العلاجية"><strong>مسكن وخافض حرارة آمن</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic ⁠)"><span class="generic-pill">Paracetamol (Acetaminophen)</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Cetal 500mg / 1g</span> <span class="trade-pill">Panadol</span> <span class="trade-pill">Abimol</span> <span class="trade-pill">Perfalgan IV</span></td>
+                <td data-label="حالة الأمان بالحمل والرضاعة ( PLLR &amp; RID % )">آمن في جميع شهور الحمل الثلاثة + الرضاعة <bdi dir="ltr" class="paren-unit">(<span class="en-term">RID ~1.5% &lt; 10%</span>)</bdi>.</td>
+                <td data-label="الجرعة الإكلينيكية والملاحظات">500–1000 مجم كل 6–8 ساعات (بحد أقصى 4 جرام/يوم)؛ لا يغلق الشريان البوتالي.</td>
               </tr>
               <tr>
-                <td><strong>مضاد قيء الحمل الأول</strong></td>
-                <td><span class="generic-pill">Doxylamine + Pyridoxine (Vit B6)</span></td>
-                <td><span class="brand-crown">👑 Vomibreak</span> <span class="trade-pill">Navidoxine</span> <span class="trade-pill">Cortigen B6 Amp</span></td>
-                <td>الخط الأول المعتمد دولياً للـ <span class="en-term">NVP &amp; Hyperemesis Gravidarum</span>.</td>
-                <td>قرص إلى قرصين مساءً قبل النوم، وقد يزاد قرص صباحاً عند اللزوم.</td>
+                <td data-label="المجموعة العلاجية"><strong>مضاد قيء الحمل الأول</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic ⁠)"><span class="generic-pill">Doxylamine + Pyridoxine (Vit B6)</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Vomibreak</span> <span class="trade-pill">Navidoxine</span> <span class="trade-pill">Cortigen B6 Amp</span></td>
+                <td data-label="حالة الأمان بالحمل والرضاعة ( PLLR &amp; RID % )">الخط الأول المعتمد دولياً للـ <span class="en-term">NVP &amp; Hyperemesis Gravidarum</span>.</td>
+                <td data-label="الجرعة الإكلينيكية والملاحظات">قرص إلى قرصين مساءً قبل النوم، وقد يزاد قرص صباحاً عند اللزوم.</td>
               </tr>
               <tr>
-                <td><strong>خافض ضغط الحوامل الأول</strong></td>
-                <td><span class="generic-pill">Methyldopa</span></td>
-                <td><span class="brand-crown">👑 Aldomet 250 mg Tab</span></td>
-                <td>آمن طوال الحمل والرضاعة (<span class="en-term">RID &lt; 1%</span>).</td>
-                <td>250–500 مجم كل 8 إلى 12 ساعة (بديل فوري عند إيقاف الـ <span class="en-term">ACEi/ARBs</span>).</td>
+                <td data-label="المجموعة العلاجية"><strong>خافض ضغط الحوامل الأول</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic ⁠)"><span class="generic-pill">Methyldopa</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Aldomet 250 mg Tab</span></td>
+                <td data-label="حالة الأمان بالحمل والرضاعة ( PLLR &amp; RID % )">آمن طوال الحمل والرضاعة <bdi dir="ltr" class="paren-unit">(<span class="en-term">RID &lt; 1%</span>)</bdi>.</td>
+                <td data-label="الجرعة الإكلينيكية والملاحظات">250–500 مجم كل 8 إلى 12 ساعة (بديل فوري عند إيقاف الـ <span class="en-term">ACEi/ARBs</span>).</td>
               </tr>
               <tr>
-                <td><strong>خافض ضغط الحوامل الثاني</strong></td>
-                <td><span class="generic-pill">Labetalol</span> / <span class="generic-pill">Nifedipine SR</span></td>
-                <td><span class="brand-crown">👑 Trandate 100/200mg</span> <span class="brand-crown">👑 Epilat Retard 20mg</span> <span class="trade-pill">Adalat LA 30mg</span></td>
-                <td>آمن بالحمل والرضاعة (<span class="en-term">RID &lt; 2%</span>).</td>
-                <td>Labetalol 100–200mg BID أو Epilat Retard 20mg BID بلع بدون مضغ.</td>
+                <td data-label="المجموعة العلاجية"><strong>خافض ضغط الحوامل الثاني</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic ⁠)"><span class="generic-pill">Labetalol</span> / <span class="generic-pill">Nifedipine SR</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Trandate 100/200mg</span> <span class="brand-crown">👑 Epilat Retard 20mg</span> <span class="trade-pill">Adalat LA 30mg</span></td>
+                <td data-label="حالة الأمان بالحمل والرضاعة ( PLLR &amp; RID % )">آمن بالحمل والرضاعة <bdi dir="ltr" class="paren-unit">(<span class="en-term">RID &lt; 2%</span>)</bdi>.</td>
+                <td data-label="الجرعة الإكلينيكية والملاحظات">Labetalol 100–200mg BID أو Epilat Retard 20mg BID بلع بدون مضغ.</td>
               </tr>
               <tr>
-                <td><strong>مضاد تجلط الحوامل الآمن</strong></td>
-                <td><span class="generic-pill">Enoxaparin Sodium (LMWH)</span></td>
-                <td><span class="brand-crown">👑 Clexane 20 / 40 / 60 / 80 mg SC</span></td>
-                <td>وزن جزيئي كبير (<span class="en-term">~4,500 Da &gt; 1000 Da</span>) <strong>لا يعبر المشيمة نهائياً</strong>.</td>
-                <td>وقائي 40 مجم تحت الجلد يومياً؛ علاجي 1 مجم/كجم كل 12 ساعة (بديل الماريفان).</td>
+                <td data-label="المجموعة العلاجية"><strong>مضاد تجلط الحوامل الآمن</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic ⁠)"><span class="generic-pill">Enoxaparin Sodium (LMWH)</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Clexane 20 / 40 / 60 / 80 mg SC</span></td>
+                <td data-label="حالة الأمان بالحمل والرضاعة ( PLLR &amp; RID % )">وزن جزيئي كبير <bdi dir="ltr" class="paren-unit">(<span class="en-term">~4,500 Da &gt; 1000 Da</span>)</bdi> <strong>لا يعبر المشيمة نهائياً</strong>.</td>
+                <td data-label="الجرعة الإكلينيكية والملاحظات">وقائي 40 مجم تحت الجلد يومياً؛ علاجي 1 مجم/كجم كل 12 ساعة (بديل الماريفان).</td>
               </tr>
               <tr>
-                <td><strong>مضادات حيوية آمنة للحامل</strong></td>
-                <td><span class="generic-pill">Cefuroxime</span> / <span class="generic-pill">Amoxicillin-Clavulanate</span> / <span class="generic-pill">Ceftriaxone</span></td>
-                <td><span class="brand-crown">👑 Zinnat 500mg</span> <span class="brand-crown">👑 Augmentin / Hibiotic 1g</span> <span class="trade-pill">Rocephin / Cefaxone IV</span></td>
-                <td>تستهدف <span class="en-term">Bacterial PBPs</span> فقط؛ آمنة بالحمل والرضاعة (<span class="en-term">RID 1–2%</span>).</td>
-                <td>ترفع الجرعات وتقرب الفواصل في الالتهابات الشديدة لمواجهة <span class="en-term">GFR +50%</span>.</td>
+                <td data-label="المجموعة العلاجية"><strong>مضادات حيوية آمنة للحامل</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic ⁠)"><span class="generic-pill">Cefuroxime</span> / <span class="generic-pill">Amoxicillin-Clavulanate</span> / <span class="generic-pill">Ceftriaxone</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Zinnat 500mg</span> <span class="brand-crown">👑 Augmentin / Hibiotic 1g</span> <span class="trade-pill">Rocephin / Cefaxone IV</span></td>
+                <td data-label="حالة الأمان بالحمل والرضاعة ( PLLR &amp; RID % )">تستهدف <span class="en-term">Bacterial PBPs</span> فقط؛ آمنة بالحمل والرضاعة <bdi dir="ltr" class="paren-unit">(<span class="en-term">RID 1–2%</span>)</bdi>.</td>
+                <td data-label="الجرعة الإكلينيكية والملاحظات">ترفع الجرعات وتقرب الفواصل في الالتهابات الشديدة لمواجهة <span class="en-term">GFR +50%</span>.</td>
               </tr>
               <tr>
-                <td><strong>مضاد صرع آمن بالحمل والرضاعة</strong></td>
-                <td><span class="generic-pill">Levetiracetam</span></td>
-                <td><span class="brand-crown">👑 Keppra 500mg</span> <span class="trade-pill">Tiratam 500mg</span></td>
-                <td>بديل آمن للـ <span class="generic-pill">Valproate (Depakine)</span> و<span class="generic-pill">Phenobarbital</span>.</td>
-                <td>500–1500 مجم مرتين يومياً مع <span class="generic-pill">Folic Acid 5 mg/day</span>.</td>
+                <td data-label="المجموعة العلاجية"><strong>مضاد صرع آمن بالحمل والرضاعة</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic ⁠)"><span class="generic-pill">Levetiracetam</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Keppra 500mg</span> <span class="trade-pill">Tiratam 500mg</span></td>
+                <td data-label="حالة الأمان بالحمل والرضاعة ( PLLR &amp; RID % )">بديل آمن للـ <span class="generic-pill">Valproate (Depakine)</span> و<span class="generic-pill">Phenobarbital</span>.</td>
+                <td data-label="الجرعة الإكلينيكية والملاحظات">500–1500 مجم مرتين يومياً مع <span class="generic-pill">Folic Acid 5 mg/day</span>.</td>
               </tr>
               <tr>
-                <td><strong>إنسولين ضبط سكر الحمل</strong></td>
-                <td><span class="generic-pill">Human Insulin / Insulin Analogues</span></td>
-                <td><span class="brand-crown">👑 Actrapid / Mixtard / Insulatard</span> <span class="trade-pill">NovoRapid / Levemir</span></td>
-                <td>وزن جزيئي <span class="en-term">&gt; 5,800 Da</span>؛ <strong>مستحيل عبوره للمشيمة</strong>.</td>
-                <td>البديل الفسيولوجي الآمن بدلاً من الـ <span class="generic-pill">Sulfonylureas</span> التي تعبر المشيمة.</td>
+                <td data-label="المجموعة العلاجية"><strong>إنسولين ضبط سكر الحمل</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic ⁠)"><span class="generic-pill">Human Insulin / Insulin Analogues</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Actrapid / Mixtard / Insulatard</span> <span class="trade-pill">NovoRapid / Levemir</span></td>
+                <td data-label="حالة الأمان بالحمل والرضاعة ( PLLR &amp; RID % )">وزن جزيئي <span class="en-term">&gt; 5,800 Da</span>؛ <strong>مستحيل عبوره للمشيمة</strong>.</td>
+                <td data-label="الجرعة الإكلينيكية والملاحظات">البديل الفسيولوجي الآمن بدلاً من الـ <span class="generic-pill">Sulfonylureas</span> التي تعبر المشيمة.</td>
               </tr>
             </tbody>
           </table>
@@ -2102,7 +2122,7 @@
         <!-- LIVE SAFE PRESCRIPTION BUILDER -->
         <div class="calc-card" style="margin-top:1.2rem;">
           <div class="calc-title">
-            <span>🧾 باني الروشتة الآمنة للحوامل والمرضعات (<span class="en-term">Live Safe Prescription Generator</span>)</span>
+            <span>🧾 باني الروشتة الآمنة للحوامل والمرضعات <bdi dir="ltr">(&#8288;<span class="en-term">Live Safe Prescription Generator</span>&#8288;)</bdi></span>
             <span class="micro-badge">Egyptian Market Rx</span>
           </div>
           <div class="form-row">
@@ -2451,7 +2471,7 @@
         badgeHtml = `<span class="act-stop">RED TOXIC ZONE • RID = ${ridPercent.toFixed(2)}% (&ge; 10% Threshold)</span>`;
         decisionHtml = `
           <div style="margin-top:0.55rem; color:var(--danger-text); font-weight:700;">
-            🚨 <strong>القرار الإكلينيكي:</strong> نسبة الـ <span class="en-term">RID %</span> تتجاوز حاجز الأمان (<strong>&ge; 10%</strong>). تسرب دوائي مرتفع وسام لدم الرضيع! يجب استبدال الدواء فوراً ببديل آمن أو إيقاف الرضاعة الطبيعية وتفريغ اللبن بالمضخة (<span class="en-term">Pump &amp; Dump</span>؛ التخلص الكامل يستغرق نحو <strong>${washoutHours} ساعة</strong> = 5 فترات نصف عمر).
+            🚨 <strong>القرار الإكلينيكي:</strong> نسبة الـ <span class="en-term">RID %</span> تتجاوز حاجز الأمان (<strong>&ge; 10%</strong>). تسرب دوائي مرتفع وسام لدم الرضيع! يجب استبدال الدواء فوراً ببديل آمن أو إيقاف الرضاعة الطبيعية وتفريغ اللبن بالمضخة <bdi dir="ltr">(&#8288;<span class="en-term">Pump &amp; Dump</span>؛ التخلص الكامل يستغرق نحو <strong>${washoutHours} ساعة</strong> = 5 فترات نصف عمر).
           </div>`;
       }
 
@@ -2465,7 +2485,7 @@
         </div>
         ${decisionHtml}
         <div style="margin-top:0.55rem; font-size:0.82rem; border-top:1px dashed var(--border-strong); padding-top:0.45rem;">
-          ⏱️ <strong>قاعدة <span class="en-term">Pump &amp; Dump Chrono-Rule</span> عند الضرورة القصوى:</strong> أرضعي الطفل أولاً ⬅ ابلعي القرص فوراً بعد الرضعة ⬅ اشفطي وارمي الرضعة التالية بعد 4 ساعات (وقت الـ <span class="en-term">Peak Plasma Level</span>) ⬅ استأنفي الرضاعة بعدها.
+          ⏱️ <strong>قاعدة <span class="en-term">Pump &amp; Dump Chrono-Rule</span> عند الضرورة القصوى:</strong> أرضعي الطفل أولاً ⬅ ابلعي القرص فوراً بعد الرضعة ⬅ اشفطي وارمي الرضعة التالية بعد 4 ساعات (وقت الـ <span class="en-term">Peak Plasma Level</span>&#8288;)</bdi> ⬅ استأنفي الرضاعة بعدها.
         </div>
       `;
     }
@@ -2500,16 +2520,16 @@
       let phaseRisk = '';
       if (weeks <= 2) {
         phaseTitle = 'Pre-implantation Period (Weeks 1 – 2)';
-        phaseRisk = 'تخضع لقاعدة الكل أو لا شيء (<span class="en-term">All-or-None Law</span>): إما إجهاض مبكر صامت أو نجاة وتعويض كامل بالخلايا الجذعية.';
+        phaseRisk = 'تخضع لقاعدة الكل أو لا شيء <bdi dir="ltr" class="paren-unit">(<span class="en-term">All-or-None Law</span>)</bdi>: إما إجهاض مبكر صامت أو نجاة وتعويض كامل بالخلايا الجذعية.';
       } else if (weeks >= 3 && weeks <= 8) {
         phaseTitle = '🔥 ORGANOGENESIS PERIOD (Weeks 3 – 8 — Peak Structural Vulnerability!)';
-        phaseRisk = 'الخطر الأقصى للتشوهات الهيكلية الكبرى (<span class="en-term">Major Structural Malformations: Neural Tube, Heart, Limb Buds, Craniofacial</span>).';
+        phaseRisk = 'الخطر الأقصى للتشوهات الهيكلية الكبرى <bdi dir="ltr">(&#8288;<span class="en-term">Major Structural Malformations: Neural Tube, Heart, Limb Buds, Craniofacial</span>&#8288;)</bdi>.';
       } else if (weeks >= 9 && weeks <= 27) {
         phaseTitle = 'Early/Mid Fetal Period (Weeks 9 – 27)';
-        phaseRisk = 'خطر اعتلال وظائف الأعضاء ونمو الجنين (<span class="en-term">Functional Fetopathy, Fetal Renal Dysgenesis from ACEi, Bone/Tooth Chelation from Tetracyclines</span>).';
+        phaseRisk = 'خطر اعتلال وظائف الأعضاء ونمو الجنين <bdi dir="ltr">(&#8288;<span class="en-term">Functional Fetopathy, Fetal Renal Dysgenesis from ACEi, Bone/Tooth Chelation from Tetracyclines</span>&#8288;)</bdi>.';
       } else {
         phaseTitle = '🚨 Late Fetal / Third Trimester (Weeks 28 – 40+)';
-        phaseRisk = 'خطر الغلق المبتسر للشريان البوتالي (<span class="en-term">NSAID Premature Closure of Ductus Arteriosus</span>)، الـ <span class="en-term">Oligohydramnios</span>، والـ <span class="en-term">Kernicterus</span> من السلفا.';
+        phaseRisk = 'خطر الغلق المبتسر للشريان البوتالي <bdi dir="ltr">(&#8288;<span class="en-term">NSAID Premature Closure of Ductus Arteriosus</span>&#8288;)</bdi>، الـ <span class="en-term">Oligohydramnios</span>، والـ <span class="en-term">Kernicterus</span> من السلفا.';
       }
 
       let mwVerdict = '';
@@ -2522,7 +2542,7 @@
       }
 
       const ionNote = lipophil === 'high' && molWt < 1000
-        ? '⚠️ <strong>تنبيه <span class="en-term">Fetal Ion Trapping</span>:</strong> الدواء عالي الذوبان في الدهون/قاعدي ضعيف؛ يعبر سريعاً ويتأين داخل دم الجنين الحامضي (<span class="en-term">pH ~7.30</span>) فيُحتبس ويتراكم داخل الجنين!'
+        ? '⚠️ <strong>تنبيه <span class="en-term">Fetal Ion Trapping</span>:</strong> الدواء عالي الذوبان في الدهون/قاعدي ضعيف؛ يعبر سريعاً ويتأين داخل دم الجنين الحامضي <bdi dir="ltr" class="paren-unit">(<span class="en-term">pH ~7.30</span>)</bdi> فيُحتبس ويتراكم داخل الجنين!'
         : '✅ لا يوجد احتباس أيوني خطير أو أن الوزن الجزيئي يمنع العبور.';
 
       document.getElementById('gaResultBox').innerHTML = `
@@ -2544,7 +2564,7 @@
       let regHtml = '';
       if (inf === 'pyelo') {
         regHtml = `
-          <div><strong>🔥 بروتوكول التهاب حوض الكلى الحاد بالحمل (<span class="en-term">Acute Gestational Pyelonephritis</span>):</strong></div>
+          <div><strong>🔥 بروتوكول التهاب حوض الكلى الحاد بالحمل <bdi dir="ltr">(&#8288;<span class="en-term">Acute Gestational Pyelonephritis</span>&#8288;)</bdi>:</strong></div>
           <div>• بسبب قفزة الـ <span class="en-term">GFR +50%</span> وتمدد البلازما <span class="en-term">+50% Dilution</span>، الكبسولات الفموية العادية تفشل وتدخل الأم في <span class="en-term">Septic Shock</span>!</div>
           <div>• <strong>الجرعة الوريدية الهجومية الموصى بها:</strong> حجز بالمستشفى + <span class="generic-pill">Ceftriaxone</span> (<span class="brand-crown">👑 Rocephin / Cefaxone</span>) <strong>1–2 g IV q24h</strong> أو <span class="generic-pill">Cefotaxime</span> (<span class="trade-pill">Claforan</span>) <strong>1–2 g IV كل 6 ساعات (Q6H)</strong>.</div>
         `;
@@ -2555,7 +2575,7 @@
         `;
       } else {
         regHtml = `
-          <div><strong>🫁 بروتوكول الالتهاب الرئوي بالحمل (<span class="en-term">Gestational CAP</span>):</strong></div>
+          <div><strong>🫁 بروتوكول الالتهاب الرئوي بالحمل <bdi dir="ltr" class="paren-unit">(<span class="en-term">Gestational CAP</span>)</bdi>:</strong></div>
           <div>• <span class="generic-pill">Ceftriaxone 1–2 g IV q24h</span> (أو <span class="generic-pill">Cefotaxime 1–2 g IV Q6H</span>) + <span class="generic-pill">Azithromycin</span> (<span class="brand-crown">👑 Zithromax 500 mg</span>) مع تجنب الـ <span class="en-term">Fluoroquinolones &amp; Doxycycline</span> نهائياً.</div>
         `;
       }
@@ -2564,20 +2584,20 @@
       if (afi < 5.0) {
         afiHtml = `
           <div class="trap-box" style="margin-top:0.55rem;">
-            🚨 <strong>إنذار أحمر بالسونار (<span class="en-term">AFI = ${afi.toFixed(1)} cm &lt; 5 cm • SEVERE OLIGOHYDRAMNIOS</span>):</strong>
-            انقطاع بول الجنين (<span class="en-term">Fetal Anuria &amp; Renal Ischemia</span>)! أوقف فوراً أي <span class="en-term">NSAIDs</span> أو <span class="en-term">ACEi / ARBs</span>، وابدأ إرواء الأم بالسوائل ومراقبة الجنين الطارئة!
+            🚨 <strong>إنذار أحمر بالسونار <bdi dir="ltr">(&#8288;<span class="en-term">AFI = ${afi.toFixed(1)} cm &lt; 5 cm • SEVERE OLIGOHYDRAMNIOS</span>&#8288;)</bdi>:</strong>
+            انقطاع بول الجنين <bdi dir="ltr" class="paren-unit">(<span class="en-term">Fetal Anuria &amp; Renal Ischemia</span>)</bdi>! أوقف فوراً أي <span class="en-term">NSAIDs</span> أو <span class="en-term">ACEi / ARBs</span>، وابدأ إرواء الأم بالسوائل ومراقبة الجنين الطارئة!
           </div>`;
       } else if (afi <= 8.0 || exp !== 'none') {
         afiHtml = `
           <div class="pearl-box" style="margin-top:0.55rem;">
-            ⚠️ <strong>حذر سريري (<span class="en-term">Borderline AFI = ${afi.toFixed(1)} cm</span> أو تعرض دوائي كلوي):</strong>
+            ⚠️ <strong>حذر سريري <bdi dir="ltr">(&#8288;<span class="en-term">Borderline AFI = ${afi.toFixed(1)} cm</span> أو تعرض دوائي كلوي):</strong>
             أوقف فوراً أي تعرض للـ <span class="en-term">NSAIDs / ACEi</span> وأعد قياس الـ <span class="en-term">AFI</span> بالسونار خلال 48–72 ساعة للتأكد من سلامة إدرار بول الجنين.
           </div>`;
       } else {
         afiHtml = `
           <div class="safe-box" style="margin-top:0.55rem;">
-            ✅ <strong>مؤشر السائل الأمينوسي طبيعي (<span class="en-term">Normal AFI = ${afi.toFixed(1)} cm &ge; 5 cm</span>):</strong>
-            إدرار البول الجنيني (<span class="en-term">Fetal Urine Output</span>) وتروية الكلى الجنينية سليمان.
+            ✅ <strong>مؤشر السائل الأمينوسي طبيعي (<span class="en-term">Normal AFI = ${afi.toFixed(1)} cm &ge; 5 cm</span>&#8288;)</bdi>:</strong>
+            إدرار البول الجنيني <bdi dir="ltr" class="paren-unit">(<span class="en-term">Fetal Urine Output</span>)</bdi> وتروية الكلى الجنينية سليمان.
           </div>`;
       }
 
@@ -2662,37 +2682,37 @@
       if (signs === 'apnea') {
         statusHtml = `
           <div class="trap-box">
-            🚨 <strong>طوارئ أطفال قصوى (<span class="en-term">EMERGENCY NEONATAL CNS / RESPIRATORY DEPRESSION</span>):</strong>
-            إيقاف الرضاعة فوراً + توجه فوري لطوارئ الأطفال وتأمين مجرى الهواء (<span class="en-term">Naloxone if maternal Codeine/Tramadol exposure</span>)!
+            🚨 <strong>طوارئ أطفال قصوى <bdi dir="ltr">(&#8288;<span class="en-term">EMERGENCY NEONATAL CNS / RESPIRATORY DEPRESSION</span>&#8288;)</bdi>:</strong>
+            إيقاف الرضاعة فوراً + توجه فوري لطوارئ الأطفال وتأمين مجرى الهواء <bdi dir="ltr">(&#8288;<span class="en-term">Naloxone if maternal Codeine/Tramadol exposure</span>&#8288;)</bdi>!
           </div>`;
       } else if (drug === 'codeine') {
         statusHtml = `
           <div class="trap-box">
-            ⛔ <strong>حظر مطلق (<span class="en-term">CYP2D6 Ultra-Rapid Metabolizer Morphine Trap</span>):</strong>
+            ⛔ <strong>حظر مطلق <bdi dir="ltr">(&#8288;<span class="en-term">CYP2D6 Ultra-Rapid Metabolizer Morphine Trap</span>&#8288;)</bdi>:</strong>
             أوقف الـ <span class="generic-pill">Codeine / Tramadol</span> فوراً! نحو 10%–12% من الأمهات بمصر يحولنه إلى مورفين فلكي في اللبن يسبب <span class="en-term">Fatal Neonatal Apnea</span>. استبدله فوراً بـ <span class="brand-crown">👑 Cetal</span> + <span class="brand-crown">👑 Brufen</span>.
           </div>`;
       } else if (drug === 'lithium') {
         statusHtml = `
           <div class="trap-box">
-            ⛔ <strong>حظر مطلق بالرضاعة (<span class="en-term">Lithium RID = 30%–50% &ge; 10%</span>):</strong>
-            الليثيوم يعبر اللبن بتركيزات سامة جداً تسبب تسمماً كلوياً ودرقياً وعصبياً للرضيع (<span class="en-term">Neonatal Lithium Toxicity</span>).
+            ⛔ <strong>حظر مطلق بالرضاعة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Lithium RID = 30%–50% &ge; 10%</span>)</bdi>:</strong>
+            الليثيوم يعبر اللبن بتركيزات سامة جداً تسبب تسمماً كلوياً ودرقياً وعصبياً للرضيع <bdi dir="ltr" class="paren-unit">(<span class="en-term">Neonatal Lithium Toxicity</span>)</bdi>.
           </div>`;
       } else if (drug === 'phenobarb') {
         statusHtml = `
           <div class="pearl-box">
-            ⚠️ <strong>خطر تراكمي عالٍ (<span class="en-term">Phenobarbital Long Half-Life &gt; 100h</span>):</strong>
+            ⚠️ <strong>خطر تراكمي عالٍ <bdi dir="ltr">(&#8288;<span class="en-term">Phenobarbital Long Half-Life &gt; 100h</span>&#8288;)</bdi>:</strong>
             يتراكم في دم الرضيع (خاصة في عمر <strong>${age === 'preterm' ? 'الخدج/حديثي الولادة' : 'الرضع'}</strong>) ويسبب <span class="en-term">Poor Sucking Reflex &amp; Somnolence</span>. يفضل التحويل إلى <span class="brand-crown">👑 Keppra (Levetiracetam)</span>.
           </div>`;
       } else if (drug === 'keppra') {
         statusHtml = `
           <div class="safe-box">
-            ✅ <strong>خيار آمن ومعتمد للرضاعة (<span class="en-term">Levetiracetam / Keppra — RID &lt; 10%</span>):</strong>
+            ✅ <strong>خيار آمن ومعتمد للرضاعة <bdi dir="ltr">(&#8288;<span class="en-term">Levetiracetam / Keppra — RID &lt; 10%</span>&#8288;)</bdi>:</strong>
             استمر في الرضاعة الطبيعية مع تفعيل عقد مراقبة نشاط ومص وتنفس الرضيع.
           </div>`;
       } else {
         statusHtml = `
           <div class="safe-box">
-            ✅ <strong>الدرع الآمن تماماً للرضاعة (<span class="en-term">Paracetamol RID ~1.5% + Ibuprofen RID &lt; 0.6%</span>):</strong>
+            ✅ <strong>الدرع الآمن تماماً للرضاعة <bdi dir="ltr">(&#8288;<span class="en-term">Paracetamol RID ~1.5% + Ibuprofen RID &lt; 0.6%</span>&#8288;)</bdi>:</strong>
             أمان كامل 100% للرضاعة الطبيعية دون أي خطر لتثبيط التنفس الوليدي.
           </div>`;
       }
@@ -2769,7 +2789,7 @@
         `;
       } else if (ind === 'pyelo') {
         html = `
-          <div><strong>📋 بروتوكول حجز التهاب حوض الكلى الحاد بالحمل (<span class="en-term">Hyper-GFR Adjusted Regimen</span>):</strong></div>
+          <div><strong>📋 بروتوكول حجز التهاب حوض الكلى الحاد بالحمل <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hyper-GFR Adjusted Regimen</span>)</bdi>:</strong></div>
           <div>1. <strong>حجز بالمستشفى (Inpatient Admission)</strong> + محاليل وريدية ومراقبة الحرارة ونبض الجنين والـ <span class="en-term">AFI</span>.</div>
           <div>2. <span class="brand-crown">👑 Rocephin / Cefaxone 1g–2g IV</span> (<span class="generic-pill">Ceftriaxone</span>) كل 24 ساعة وريدياً (أو <span class="trade-pill">Claforan 1–2g IV</span> <strong>كل 6 ساعات Q6H</strong> لتعويض تسارع الـ <span class="en-term">GFR +50%</span>).</div>
           <div>3. <span class="brand-crown">👑 Perfalgan 1g IV</span> (<span class="generic-pill">Paracetamol</span>) كل 6–8 ساعات لضبط الحرارة.</div>
@@ -2783,15 +2803,15 @@
         `;
       } else if (ind === 'hg') {
         html = `
-          <div><strong>📋 روشتة غثيان وقيء الحمل (<span class="en-term">NVP / Hyperemesis Gravidarum</span>):</strong></div>
+          <div><strong>📋 روشتة غثيان وقيء الحمل <bdi dir="ltr" class="paren-unit">(<span class="en-term">NVP / Hyperemesis Gravidarum</span>)</bdi>:</strong></div>
           <div>1. <span class="brand-crown">👑 Vomibreak Tab</span> أو <span class="trade-pill">Navidoxine Tab</span> (<span class="generic-pill">Doxylamine + Pyridoxine B6</span>) ➔ قرصين مساءً قبل النوم + قرص صباحاً عند اللزوم.</div>
-          <div>2. في حالات الجفاف والقيء المستعصي: تعويض سوائل وريدية (<span class="en-term">Ringer's Lactate / Normal Saline</span>) مع إمداد <span class="generic-pill">Thiamine (Vitamin B1)</span> قبل أي محاليل سكرية.</div>
+          <div>2. في حالات الجفاف والقيء المستعصي: تعويض سوائل وريدية <bdi dir="ltr">(&#8288;<span class="en-term">Ringer's Lactate / Normal Saline</span>&#8288;)</bdi> مع إمداد <span class="generic-pill">Thiamine (Vitamin B1)</span> قبل أي محاليل سكرية.</div>
         `;
       } else {
         html = `
-          <div><strong>📋 روشتة ما بعد الولادة القيصرية للأم المرضع (<span class="en-term">Zero-Codeine / Zero-Tramadol Protocol</span>):</strong></div>
-          <div>1. <span class="brand-crown">👑 Augmentin 1g</span> أو <span class="trade-pill">Hibiotic 1g Tab</span> ➔ قرص كل 12 ساعة لمدة 5–7 أيام (<span class="en-term">RID ~1%</span> آمن تماماً للرضاعة).</div>
-          <div>2. <span class="brand-crown">👑 Cetal 1g Tab</span> (<span class="generic-pill">Paracetamol</span>) ➔ قرص كل 8 ساعات بانتظام (<span class="en-term">RID ~1.5%</span>).</div>
+          <div><strong>📋 روشتة ما بعد الولادة القيصرية للأم المرضع <bdi dir="ltr">(&#8288;<span class="en-term">Zero-Codeine / Zero-Tramadol Protocol</span>&#8288;)</bdi>:</strong></div>
+          <div>1. <span class="brand-crown">👑 Augmentin 1g</span> أو <span class="trade-pill">Hibiotic 1g Tab</span> ➔ قرص كل 12 ساعة لمدة 5–7 أيام <bdi dir="ltr">(&#8288;<span class="en-term">RID ~1%</span> آمن تماماً للرضاعة).</div>
+          <div>2. <span class="brand-crown">👑 Cetal 1g Tab</span> (<span class="generic-pill">Paracetamol</span>&#8288;)</bdi> ➔ قرص كل 8 ساعات بانتظام <bdi dir="ltr" class="paren-unit">(<span class="en-term">RID ~1.5%</span>)</bdi>.</div>
           <div>3. <span class="brand-crown">👑 Brufen 400 mg Tab</span> (<span class="generic-pill">Ibuprofen</span>) ➔ قرص كل 8 ساعات بعد الأكل (<span class="en-term">RID &lt; 0.6%</span> — آمن تماماً بعد الولادة لأن الشريان البوتالي أغلق بالفعل، ويغني تماماً عن الكوديين والترامادول القاتلين للرضيع!).</div>
         `;
       }

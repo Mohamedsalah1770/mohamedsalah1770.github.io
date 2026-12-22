@@ -1463,6 +1463,26 @@
 .micro-header-left > *{min-width:0}
 .micro-num-badge{flex-shrink:1;max-width:100%;white-space:normal;overflow-wrap:anywhere}
 .micro-title{min-width:0;overflow-wrap:anywhere}
+
+    /* brackets stay glued to the Latin term; the term itself may still wrap if it is very long */
+    bdi[dir="ltr"]{unicode-bidi:isolate}
+
+    .paren-unit{display:inline-block;max-width:100%;unicode-bidi:isolate}
+
+    .paren-unit .en-term{padding-inline:0;padding-left:0;padding-right:0;margin:0}
+
+    /* fix (measured <480): tables scrolled inside their card; stack each row with its column label instead */
+    @media (max-width: 480px) {
+      .table-responsive{overflow-x:visible}
+      table.clinical-table{display:block;width:100%}
+      table.clinical-table thead{display:none}
+      table.clinical-table tbody,table.clinical-table tr{display:block;width:100%}
+      table.clinical-table tr{border:1px solid var(--border);border-radius:10px;margin-bottom:0.6rem;padding:0.35rem 0.5rem;background:var(--bg-surface)}
+      table.clinical-table td{display:flex;flex-wrap:wrap;gap:0.35rem;border:0;border-bottom:1px dashed var(--border);padding:0.35rem 0;width:100%}
+      table.clinical-table td:last-child{border-bottom:0}
+      table.clinical-table td::before{content:attr(data-label);font-weight:800;color:var(--text-muted);flex:0 0 auto;max-width:100%}
+      table.clinical-table td:not([data-label])::before{content:none}
+    }
 </style>
 </head>
 <body>
@@ -1547,7 +1567,7 @@
     <div class="progress-card">
       <div style="display:flex;align-items:center;gap:0.75rem;">
         <span class="micro-num-badge" id="progress-count-badge">0 / 10 محطات</span>
-        <strong style="font-size:0.95rem;">معدل استيعاب المنهج الإكلينيكي (<span class="en-term">Infusion &amp; Resuscitation Mastery</span>):</strong>
+        <strong style="font-size:0.95rem;">معدل استيعاب المنهج الإكلينيكي <bdi dir="ltr">(&#8288;<span class="en-term">Infusion &amp; Resuscitation Mastery</span>&#8288;)</bdi>:</strong>
       </div>
       <div class="progress-bar-wrap">
         <div class="progress-bar-fill" id="progress-bar-fill"></div>
@@ -1589,10 +1609,10 @@
         <div class="level1-header">
           <div>
             <div class="level1-title">
-              ⚡ المستوى الأول الموسع (Master One-Page Cheat Sheet): الورقة الشاملة لحوكمة المحاليل الوريدية، الإنعاش، والأملاح الحرجة (<span class="en-term">ER &amp; ICU Fluid Stewardship</span>)
+              ⚡ المستوى الأول الموسع (Master One-Page Cheat Sheet): الورقة الشاملة لحوكمة المحاليل الوريدية، الإنعاش، والأملاح الحرجة <bdi dir="ltr" class="paren-unit">(<span class="en-term">ER &amp; ICU Fluid Stewardship</span>)</bdi>
             </div>
             <p style="font-size:0.88rem; color:var(--text-muted); margin-top:0.25rem;">
-              خلاصة جيب الاستقبال والرعاية المركزة (<span class="en-term">Marino's ICU &amp; ATLS Bedside Sheet</span>): تغطي الأوزموزية والتوتر (<span class="math-pill">Plasma 285–295 mOsm/L</span>)، حسابات الجفاف (<span class="en-term">Pediatric CDS &amp; Weight Deficit • Adult Shock Index &ge; 0.9</span>)، مرحلة الصدمة (<span class="en-term">1L Adult / 20 mL/kg Peds &amp; Permissive Hypotension</span>)، معادلة (<span class="math-pill">Holliday-Segar 4-2-1 Rule</span>)، بروتوكول الملح المركز (<span class="math-pill">3% NaCl 100 mL Bolus</span>)، وعقيدة (<span class="en-term">Auscultate Before You Hydrate</span>).
+              خلاصة جيب الاستقبال والرعاية المركزة <bdi dir="ltr">(&#8288;<span class="en-term">Marino's ICU &amp; ATLS Bedside Sheet</span>&#8288;)</bdi>: تغطي الأوزموزية والتوتر (<span class="math-pill">Plasma 285–295 mOsm/L</span>)، حسابات الجفاف <bdi dir="ltr">(&#8288;<span class="en-term">Pediatric CDS &amp; Weight Deficit • Adult Shock Index &ge; 0.9</span>&#8288;)</bdi>، مرحلة الصدمة <bdi dir="ltr">(&#8288;<span class="en-term">1L Adult / 20 mL/kg Peds &amp; Permissive Hypotension</span>&#8288;)</bdi>، معادلة (<span class="math-pill">Holliday-Segar 4-2-1 Rule</span>)، بروتوكول الملح المركز (<span class="math-pill">3% NaCl 100 mL Bolus</span>)، وعقيدة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Auscultate Before You Hydrate</span>)</bdi>.
             </p>
           </div>
           <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
@@ -1605,7 +1625,7 @@
         <div class="level1-grid-6">
           <!-- Card 1: Chemical Composition & Tonicity Matrix -->
           <div class="level1-card" style="border-top:4px solid var(--primary);">
-            <h3 style="color:var(--primary);">🧪 1. الكيمياء والأوزموزية (<span class="en-term">Plasma: 285–295 mOsm/L • Na 135–145 • Cl 98–106</span>)</h3>
+            <h3 style="color:var(--primary);">🧪 1. الكيمياء والأوزموزية <bdi dir="ltr">(&#8288;<span class="en-term">Plasma: 285–295 mOsm/L • Na 135–145 • Cl 98–106</span>&#8288;)</bdi></h3>
             <div class="formula-box">
               • <strong><span class="en-term">Isotonic Crystalloids</span> (تبقى بالـ <span class="en-term">ECF</span>: 25% داخل الوعاء و75% خلالي):</strong><br>
               - <span class="trade-pill">Normal Saline 0.9%</span>: <span class="math-pill">Na 154 • Cl 154 • 308 mOsm/L</span> (الأوحد في <span class="en-term">Traumatic Brain Injury [TBI]</span>؛ الإكثار منه يسبب <span class="en-term">Hyperchloremic Acidosis</span>).<br>
@@ -1618,31 +1638,31 @@
 
           <!-- Card 2: Dehydration & Deficit Math (Peds vs Adult) -->
           <div class="level1-card" style="border-top:4px solid var(--warning);">
-            <h3 style="color:var(--warning);">📏 2. حسابات عجز السوائل (<span class="en-term">Deficit Math</span>) ومؤشر الصدمة (<span class="en-term">Shock Index</span>)</h3>
+            <h3 style="color:var(--warning);">📏 2. حسابات عجز السوائل <bdi dir="ltr" class="paren-unit">(<span class="en-term">Deficit Math</span>)</bdi> ومؤشر الصدمة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Shock Index</span>)</bdi></h3>
             <div class="formula-box">
-              • <strong>معادلة عجز الأطفال بالوزن (<span class="en-term">Pediatric Deficit</span>):</strong> كل <span class="math-pill">1 kg</span> مفقود = <span class="math-pill">1000 mL</span> سوائل:<br>
+              • <strong>معادلة عجز الأطفال بالوزن <bdi dir="ltr" class="paren-unit">(<span class="en-term">Pediatric Deficit</span>)</bdi>:</strong> كل <span class="math-pill">1 kg</span> مفقود = <span class="math-pill">1000 mL</span> سوائل:<br>
               - <span class="math-pill">Deficit (mL) = Weight Loss % &times; Weight (kg) &times; 10</span> (بسيط <span class="math-pill">&lt;5%</span>، متوسط <span class="math-pill">5–10%</span>، شديد <span class="math-pill">&gt;10%</span>).<br>
-              - <strong>مقياس <span class="en-term">Pediatric CDS (0–8)</span>:</strong> (المظهر + العينان + اللسان + الدموع): <span class="math-pill">0</span> لا جفاف | <span class="math-pill">1–4</span> جفاف بسيط/متوسط (<span class="trade-pill">ORS</span>) | <span class="math-pill">5–8</span> جفاف شديد/صدمة (<span class="en-term">IV Bolus</span>).<br>
-              • <strong>مؤشر الصدمة بالبالغين (<span class="en-term">Shock Index = HR &divide; Systolic BP</span>):</strong> الطبيعي <span class="math-pill">0.5 – 0.7</span>؛ إذا كان <span class="math-pill">SI &ge; 0.9</span> فالمريض فقد <span class="math-pill">20–30%</span> من حجم الدم (<span class="en-term">Compensated Shock</span>).<br>
+              - <strong>مقياس <span class="en-term">Pediatric CDS (0–8)</span>:</strong> (المظهر + العينان + اللسان + الدموع): <span class="math-pill">0</span> لا جفاف | <span class="math-pill">1–4</span> جفاف بسيط/متوسط (<span class="trade-pill">ORS</span>) | <span class="math-pill">5–8</span> جفاف شديد/صدمة <bdi dir="ltr" class="paren-unit">(<span class="en-term">IV Bolus</span>)</bdi>.<br>
+              • <strong>مؤشر الصدمة بالبالغين <bdi dir="ltr">(&#8288;<span class="en-term">Shock Index = HR &divide; Systolic BP</span>&#8288;)</bdi>:</strong> الطبيعي <span class="math-pill">0.5 – 0.7</span>؛ إذا كان <span class="math-pill">SI &ge; 0.9</span> فالمريض فقد <span class="math-pill">20–30%</span> من حجم الدم <bdi dir="ltr" class="paren-unit">(<span class="en-term">Compensated Shock</span>)</bdi>.<br>
               • <strong>عجز البالغين التقريبي:</strong> بسيط (<span class="math-pill">50 mL/kg</span>) • متوسط (<span class="math-pill">80 mL/kg</span>) • شديد (<span class="math-pill">100 mL/kg</span>).
             </div>
           </div>
 
           <!-- Card 3: The Shock Phase & Permissive Hypotension -->
           <div class="level1-card" style="border-top:4px solid var(--danger);">
-            <h3 style="color:var(--danger);">🚨 3. مرحلة الصدمة (<span class="en-term">The Shock Phase</span>) والضغط المسموح به</h3>
+            <h3 style="color:var(--danger);">🚨 3. مرحلة الصدمة <bdi dir="ltr" class="paren-unit">(<span class="en-term">The Shock Phase</span>)</bdi> والضغط المسموح به</h3>
             <div class="formula-box">
               • <strong><span class="en-term">Adult Fluid Bolus</span>:</strong> <span class="math-pill">1000 mL (1 Liter)</span> محلول <span class="trade-pill">Ringer's Lactate / 0.9% NaCl</span> دافئ (<span class="math-pill">37&deg;C</span>) عبر كانيولتين واسعتين (<span class="math-pill">14G/16G</span>) خلال <span class="math-pill">10–20 دقيقة</span>.<br>
-              • <strong><span class="en-term">Pediatric Fluid Bolus</span>:</strong> <span class="math-pill">20 mL/kg</span> بالسرنجة (<span class="en-term">IV Push over 5–10 min</span>)؛ <strong>سقف الأمان:</strong> لا تتجاوز دفعتين (<span class="math-pill">Max 40 mL/kg</span>) دون استجابة ➔ انتقل فوراً لـ <span class="en-term">Packed RBCs (10 mL/kg)</span> أو <span class="generic-pill">Noradrenaline</span>!<br>
-              • <strong><span class="en-term">Permissive Hypotension</span> في النزيف النشط:</strong> استهدف <span class="math-pill">SBP 80–90 mmHg</span> (<span class="math-pill">MAP &ge; 60</span>) لمنع كسر الجلطة (<span class="en-term">Popping the Clot &amp; Dilutional Coagulopathy</span>)؛ <strong>استثناء مطلق:</strong> في إصابات الرأس (<span class="en-term">TBI</span>) يجب رفع الضغط إلى <span class="math-pill">SBP &ge; 110 mmHg</span>!
+              • <strong><span class="en-term">Pediatric Fluid Bolus</span>:</strong> <span class="math-pill">20 mL/kg</span> بالسرنجة <bdi dir="ltr" class="paren-unit">(<span class="en-term">IV Push over 5–10 min</span>)</bdi>؛ <strong>سقف الأمان:</strong> لا تتجاوز دفعتين (<span class="math-pill">Max 40 mL/kg</span>) دون استجابة ➔ انتقل فوراً لـ <span class="en-term">Packed RBCs (10 mL/kg)</span> أو <span class="generic-pill">Noradrenaline</span>!<br>
+              • <strong><span class="en-term">Permissive Hypotension</span> في النزيف النشط:</strong> استهدف <span class="math-pill">SBP 80–90 mmHg</span> (<span class="math-pill">MAP &ge; 60</span>) لمنع كسر الجلطة <bdi dir="ltr">(&#8288;<span class="en-term">Popping the Clot &amp; Dilutional Coagulopathy</span>&#8288;)</bdi>؛ <strong>استثناء مطلق:</strong> في إصابات الرأس <bdi dir="ltr" class="paren-unit">(<span class="en-term">TBI</span>)</bdi> يجب رفع الضغط إلى <span class="math-pill">SBP &ge; 110 mmHg</span>!
             </div>
           </div>
 
           <!-- Card 4: Holliday-Segar (4-2-1 Rule) & Potassium Safety -->
           <div class="level1-card" style="border-top:4px solid var(--success);">
-            <h3 style="color:var(--success);">⏱️ 4. معادلة (<span class="en-term">Holliday-Segar 4-2-1 Rule</span>) والأملاح اليومية</h3>
+            <h3 style="color:var(--success);">⏱️ 4. معادلة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Holliday-Segar 4-2-1 Rule</span>)</bdi> والأملاح اليومية</h3>
             <div class="formula-box">
-              • <strong>حساب السوائل الحافظة بالساعة (<span class="en-term">Hourly Maintenance mL/hr</span>):</strong><br>
+              • <strong>حساب السوائل الحافظة بالساعة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hourly Maintenance mL/hr</span>)</bdi>:</strong><br>
               - أول <span class="math-pill">10 kg</span>: <span class="math-pill">4 mL/kg/hr</span> | ثاني <span class="math-pill">10 kg</span> (<span class="math-pill">11–20 kg</span>): <span class="math-pill">+2 mL/kg/hr</span> | كل كجم فوق <span class="math-pill">20 kg</span>: <span class="math-pill">+1 mL/kg/hr</span>.<br>
               - مثال (<span class="math-pill">70 kg</span>): <span class="math-pill">40 + 20 + 50 = 110 mL/hr &approx; 2640 mL/day</span>.<br>
               • <strong>احتياج الأملاح اليومي:</strong> <span class="math-pill">Na+ = 1–2 mEq/kg/day</span> | <span class="math-pill">K+ = 0.5–1 mEq/kg/day</span>.<br>
@@ -1654,24 +1674,24 @@
           <div class="level1-card" style="border-top:4px solid #7c3aed;">
             <h3 style="color:#7c3aed;">🧠 5. معارك الصوديوم وبروتوكول الملح المركز (<span class="math-pill">3% NaCl</span>)</h3>
             <div class="formula-box">
-              • <strong>نقص الصوديوم العصبي الحاد (<span class="en-term">Severe Symptomatic Hyponatremia: Seizures/Coma</span>):</strong><br>
-              - <strong>البالغون (<span class="en-term">The 100 mL Rule</span>):</strong> ضخ <span class="math-pill">100 mL</span> من <span class="trade-pill">Hypertonic Saline 3%</span> وريدياً على مدار <span class="math-pill">10–15 دقيقة</span> (تُكرر بحد أقصى 3 مرات لرفع الصوديوم <span class="math-pill">4–6 mEq/L</span> وإيقاف التشنج).<br>
+              • <strong>نقص الصوديوم العصبي الحاد <bdi dir="ltr">(&#8288;<span class="en-term">Severe Symptomatic Hyponatremia: Seizures/Coma</span>&#8288;)</bdi>:</strong><br>
+              - <strong>البالغون <bdi dir="ltr" class="paren-unit">(<span class="en-term">The 100 mL Rule</span>)</bdi>:</strong> ضخ <span class="math-pill">100 mL</span> من <span class="trade-pill">Hypertonic Saline 3%</span> وريدياً على مدار <span class="math-pill">10–15 دقيقة</span> (تُكرر بحد أقصى 3 مرات لرفع الصوديوم <span class="math-pill">4–6 mEq/L</span> وإيقاف التشنج).<br>
               - <strong>الأطفال:</strong> <span class="math-pill">2 mL/kg</span> من <span class="trade-pill">3% NaCl</span> على مدار <span class="math-pill">10–15 دقيقة</span>.<br>
-              • <strong>سقف الأمان ضد تدمير جذع المخ (<span class="en-term">Central Pontine Myelinolysis — CPM / Locked-in Syndrome</span>):</strong> يُحظر رفع الصوديوم بأكثر من <strong><span class="math-pill">&le; 8 mEq/L</span> في الـ 24 ساعة</strong> (أو <span class="math-pill">&le; 18 mEq/L</span> في 48 ساعة).<br>
-              • <strong>فرط الصوديوم (<span class="en-term">Hypernatremia &gt; 145</span>):</strong> صحح الصدمة بـ <span class="trade-pill">0.9% NaCl</span> أولاً، ثم عوض عجز الماء الحر ببطء (<span class="math-pill">Max Drop &le; 0.5 mEq/L/hr</span> أو <span class="math-pill">&le; 10 mEq/L/day</span> لمنع <span class="en-term">Cerebral Edema</span>).
+              • <strong>سقف الأمان ضد تدمير جذع المخ <bdi dir="ltr">(&#8288;<span class="en-term">Central Pontine Myelinolysis — CPM / Locked-in Syndrome</span>&#8288;)</bdi>:</strong> يُحظر رفع الصوديوم بأكثر من <strong><span class="math-pill">&le; 8 mEq/L</span> في الـ 24 ساعة</strong> (أو <span class="math-pill">&le; 18 mEq/L</span> في 48 ساعة).<br>
+              • <strong>فرط الصوديوم <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hypernatremia &gt; 145</span>)</bdi>:</strong> صحح الصدمة بـ <span class="trade-pill">0.9% NaCl</span> أولاً، ثم عوض عجز الماء الحر ببطء (<span class="math-pill">Max Drop &le; 0.5 mEq/L/hr</span> أو <span class="math-pill">&le; 10 mEq/L/day</span> لمنع <span class="en-term">Cerebral Edema</span>).
             </div>
           </div>
 
           <!-- Card 6: Surveillance Loop (POCUS IVC, Urine Output & Auscultation) -->
           <div class="level1-card" style="border-top:4px solid var(--danger);">
-            <h3 style="color:var(--danger);">🩺 6. «السماعة قبل الكانيولا» ومراقبة الـ (<span class="en-term">POCUS IVC &amp; Urine Output</span>)</h3>
+            <h3 style="color:var(--danger);">🩺 6. «السماعة قبل الكانيولا» ومراقبة الـ <bdi dir="ltr" class="paren-unit">(<span class="en-term">POCUS IVC &amp; Urine Output</span>)</bdi></h3>
             <div class="formula-box">
               • <strong>عقيدة <span class="en-term">Auscultate Before You Hydrate</span> (في 30 ثانية قبل أي Bolus):</strong><br>
-              1) <strong>قاع الرئتين (<span class="en-term">Bilateral Basal Crepitations</span>):</strong> <span class="en-term">Cardiogenic Shock / Pulmonary Edema</span> ➔ المحاليل تقتله! (أعطِ <span class="trade-pill">Lasix</span> / <span class="generic-pill">Norepinephrine / Dobutamine</span>).<br>
-              2) <strong>غياب صوت الهواء في جهة + انحراف القصبة:</strong> <span class="en-term">Tension Pneumothorax</span> ➔ فرّغ الهواء بـ (<span class="en-term">Needle Decompression</span>).<br>
-              3) <strong>أصوات قلب مكتومة + احتقان أوردة الرقبة (<span class="en-term">Beck's Triad</span>):</strong> <span class="en-term">Cardiac Tamponade</span> ➔ (<span class="en-term">Pericardiocentesis</span>).<br>
+              1) <strong>قاع الرئتين <bdi dir="ltr" class="paren-unit">(<span class="en-term">Bilateral Basal Crepitations</span>)</bdi>:</strong> <span class="en-term">Cardiogenic Shock / Pulmonary Edema</span> ➔ المحاليل تقتله! (أعطِ <span class="trade-pill">Lasix</span> / <span class="generic-pill">Norepinephrine / Dobutamine</span>).<br>
+              2) <strong>غياب صوت الهواء في جهة + انحراف القصبة:</strong> <span class="en-term">Tension Pneumothorax</span> ➔ فرّغ الهواء بـ <bdi dir="ltr" class="paren-unit">(<span class="en-term">Needle Decompression</span>)</bdi>.<br>
+              3) <strong>أصوات قلب مكتومة + احتقان أوردة الرقبة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Beck's Triad</span>)</bdi>:</strong> <span class="en-term">Cardiac Tamponade</span> ➔ <bdi dir="ltr" class="paren-unit">(<span class="en-term">Pericardiocentesis</span>)</bdi>.<br>
               • <strong><span class="en-term">POCUS IVC</span>:</strong> قطر <span class="math-pill">&lt; 1.5 cm</span> ينخمص <span class="math-pill">&gt; 50%</span> بالشهيق = <span class="en-term">Hypovolemia</span> (أعطِ محاليل) | قطر <span class="math-pill">&gt; 2.5 cm</span> لا ينخمص (<span class="math-pill">&lt; 15%</span>) + <span class="en-term">Lung B-Lines</span> = <span class="en-term">Overload</span> (أوقف المحاليل فوراً!).<br>
-              • <strong>مستهدف البول (<span class="en-term">Foley UO</span>):</strong> البالغون <span class="math-pill">&ge; 0.5 mL/kg/hr</span> | الأطفال <span class="math-pill">&ge; 1–2 mL/kg/hr</span> | تقييد الفشل الكلوي (<span class="en-term">Oliguric AKI</span>) = <span class="math-pill">Yesterday's UO + 500 mL</span>.
+              • <strong>مستهدف البول <bdi dir="ltr" class="paren-unit">(<span class="en-term">Foley UO</span>)</bdi>:</strong> البالغون <span class="math-pill">&ge; 0.5 mL/kg/hr</span> | الأطفال <span class="math-pill">&ge; 1–2 mL/kg/hr</span> | تقييد الفشل الكلوي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Oliguric AKI</span>)</bdi> = <span class="math-pill">Yesterday's UO + 500 mL</span>.
             </div>
           </div>
         </div>
@@ -1691,18 +1711,18 @@
           <div class="micro-header-left">
             <input type="checkbox" class="micro-complete-cb" data-id="ms1" onchange="onCompleteChange(this, event)" />
             <span class="micro-num-badge">Micro-Section 1 • Subsection A</span>
-            <h2 class="micro-title">التركيب الكيميائي للمحاليل، إطار الأوزموزية (<span class="en-term">Osmolarity Framework</span>)، ومصفوفة التوتر (<span class="en-term">Tonicity Typology &amp; Starling's Law</span>)</h2>
+            <h2 class="micro-title">التركيب الكيميائي للمحاليل، إطار الأوزموزية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Osmolarity Framework</span>)</bdi>، ومصفوفة التوتر <bdi dir="ltr">(&#8288;<span class="en-term">Tonicity Typology &amp; Starling's Law</span>&#8288;)</bdi></h2>
           </div>
           <span>▼</span>
         </div>
         <div class="micro-body">
           <div class="alert-box alert-danger">
-            <strong>⚠️ القاعدة التأسيسية في الطوارئ والرعاية المركزة (<span class="en-term">Marino's ICU Book Principle</span>):</strong> زجاجة المحلول الوريدي ليست "مياهاً عادية"، بل هي <strong>دواء كيميائي حرج (<span class="en-term">Intravenous Pharmacological Agent</span>)</strong> يغير أوزموزية البلازما وحجم الخلايا وغازات الدم الشرياني؛ والخطأ في اختياره قد يفجر وذمة دماغية قاتلة (<span class="en-term">Fatal Cerebral Edema</span>) أو يغرق الحويصلات الرئوية (<span class="en-term">Alveolar Pulmonary Edema</span>).
+            <strong>⚠️ القاعدة التأسيسية في الطوارئ والرعاية المركزة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Marino's ICU Book Principle</span>)</bdi>:</strong> زجاجة المحلول الوريدي ليست "مياهاً عادية"، بل هي <strong>دواء كيميائي حرج <bdi dir="ltr">(&#8288;<span class="en-term">Intravenous Pharmacological Agent</span>&#8288;)</bdi></strong> يغير أوزموزية البلازما وحجم الخلايا وغازات الدم الشرياني؛ والخطأ في اختياره قد يفجر وذمة دماغية قاتلة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Fatal Cerebral Edema</span>)</bdi> أو يغرق الحويصلات الرئوية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Alveolar Pulmonary Edema</span>)</bdi>.
           </div>
 
           <h3 class="section-h3">1. التشريح الكيميائي والأيوني للمحاليل الوريدية في السوق المصري مقارنة ببلازما الدم</h3>
           <p style="margin-bottom:0.65rem;">
-            تبلغ الأوزموزية الفسيولوجية لبلازما الدم البشرية (<span class="en-term">Normal Plasma Osmolarity</span>) حوالي <span class="math-pill">285 – 295 mOsm/L</span>، بتركيز صوديوم <span class="math-pill">Na+ = 135 – 145 mEq/L</span>، وكلورايد <span class="math-pill">Cl- = 98 – 106 mEq/L</span>، وبوتاسيوم <span class="math-pill">K+ = 3.5 – 5.0 mEq/L</span>، وبيكربونات <span class="math-pill">HCO3- = 22 – 26 mEq/L</span>:
+            تبلغ الأوزموزية الفسيولوجية لبلازما الدم البشرية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Normal Plasma Osmolarity</span>)</bdi> حوالي <span class="math-pill">285 – 295 mOsm/L</span>، بتركيز صوديوم <span class="math-pill">Na+ = 135 – 145 mEq/L</span>، وكلورايد <span class="math-pill">Cl- = 98 – 106 mEq/L</span>، وبوتاسيوم <span class="math-pill">K+ = 3.5 – 5.0 mEq/L</span>، وبيكربونات <span class="math-pill">HCO3- = 22 – 26 mEq/L</span>:
           </p>
 
           <div class="table-wrap">
@@ -1710,94 +1730,94 @@
               <thead>
                 <tr>
                   <th>المحلول الوريدي المتاح بمصر</th>
-                  <th>الأوزموزية (<span class="en-term">mOsm/L</span>) والتوتر (<span class="en-term">Tonicity</span>)</th>
-                  <th>التركيب الأيوني لكل لتر (<span class="en-term">mEq/L</span>)</th>
+                  <th>الأوزموزية <bdi dir="ltr" class="paren-unit">(<span class="en-term">mOsm/L</span>)</bdi> والتوتر <bdi dir="ltr" class="paren-unit">(<span class="en-term">Tonicity</span>)</bdi></th>
+                  <th>التركيب الأيوني لكل لتر <bdi dir="ltr" class="paren-unit">(<span class="en-term">mEq/L</span>)</bdi></th>
                   <th>البصمة الفسيولوجية والسريرية بجانب السرير</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>بلازما الدم الطبيعية (<span class="en-term">Human Plasma Reference</span>)</strong></td>
-                  <td><span class="math-pill">285 – 295 mOsm/L</span><br>(المعيار الفسيولوجي)</td>
-                  <td><span class="math-pill">Na: 140</span> • <span class="math-pill">Cl: 103</span> • <span class="math-pill">K: 4</span> • <span class="math-pill">Ca: 5</span> • <span class="math-pill">HCO3: 24</span></td>
-                  <td>نقطة الاتزان الأوزموزي والكهربائي عبر الأغشية الخلوية.</td>
+                  <td data-label="المحلول الوريدي المتاح بمصر"><strong>بلازما الدم الطبيعية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Human Plasma Reference</span>)</bdi></strong></td>
+                  <td data-label="الأوزموزية ( mOsm/L ) والتوتر ( Tonicity )"><span class="math-pill">285 – 295 mOsm/L</span><br>(المعيار الفسيولوجي)</td>
+                  <td data-label="التركيب الأيوني لكل لتر ( mEq/L )"><span class="math-pill">Na: 140</span> • <span class="math-pill">Cl: 103</span> • <span class="math-pill">K: 4</span> • <span class="math-pill">Ca: 5</span> • <span class="math-pill">HCO3: 24</span></td>
+                  <td data-label="البصمة الفسيولوجية والسريرية بجانب السرير">نقطة الاتزان الأوزموزي والكهربائي عبر الأغشية الخلوية.</td>
                 </tr>
                 <tr>
-                  <td><strong>1. محلول الملح القياسي 0.9% (<span class="trade-pill">Normal Saline 0.9%</span>)</strong></td>
-                  <td><span class="math-pill">308 mOsm/L</span><br><span class="en-term">Isotonic (Slightly Hyperosmolar)</span></td>
-                  <td><span class="math-pill">Na: 154 mEq/L</span><br><span class="math-pill">Cl: 154 mEq/L</span><br>(خالي من البوتاسيوم والكالسيوم)</td>
-                  <td><strong>ليس طبيعياً (<span class="en-term">"Abnormal" Saline</span>)!</strong> الكلورايد فيه (<span class="math-pill">154</span>) أعلى بكثير من البلازما (<span class="math-pill">103</span>) فيسبب <span class="en-term">Hyperchloremic Metabolic Acidosis</span> عند الضخ الكثيف؛ لكنه <strong>المحلول الوحيد الآمن في إصابات الرأس (<span class="en-term">TBI</span>)</strong> ونقص الصوديوم/الكلورايد.</td>
+                  <td data-label="المحلول الوريدي المتاح بمصر"><strong>1. محلول الملح القياسي 0.9% (<span class="trade-pill">Normal Saline 0.9%</span>)</strong></td>
+                  <td data-label="الأوزموزية ( mOsm/L ) والتوتر ( Tonicity )"><span class="math-pill">308 mOsm/L</span><br><span class="en-term">Isotonic (Slightly Hyperosmolar)</span></td>
+                  <td data-label="التركيب الأيوني لكل لتر ( mEq/L )"><span class="math-pill">Na: 154 mEq/L</span><br><span class="math-pill">Cl: 154 mEq/L</span><br>(خالي من البوتاسيوم والكالسيوم)</td>
+                  <td data-label="البصمة الفسيولوجية والسريرية بجانب السرير"><strong>ليس طبيعياً <bdi dir="ltr" class="paren-unit">(<span class="en-term">"Abnormal" Saline</span>)</bdi>!</strong> الكلورايد فيه (<span class="math-pill">154</span>) أعلى بكثير من البلازما (<span class="math-pill">103</span>) فيسبب <span class="en-term">Hyperchloremic Metabolic Acidosis</span> عند الضخ الكثيف؛ لكنه <strong>المحلول الوحيد الآمن في إصابات الرأس <bdi dir="ltr" class="paren-unit">(<span class="en-term">TBI</span>)</bdi></strong> ونقص الصوديوم/الكلورايد.</td>
                 </tr>
                 <tr>
-                  <td><strong>2. رينجر لاكتات (<span class="trade-pill">Ringer's Lactate — RL / Hartmann's</span>)</strong></td>
-                  <td><span class="math-pill">273 mOsm/L</span><br><span class="en-term">Balanced Isotonic Crystalloid</span></td>
-                  <td><span class="math-pill">Na: 130</span> • <span class="math-pill">Cl: 109</span> • <span class="math-pill">K: 4</span> • <span class="math-pill">Ca: 3</span> • <span class="math-pill">Lactate: 28</span></td>
-                  <td><strong>المحلول البلوري المتوازن الأول عالمياً للإنعاش (<span class="en-term">First-Line Resuscitation</span>):</strong> يتحول اللاكتات في الكبد إلى بيكربونات (<span class="en-term">HCO3-</span>)؛ <strong>يُحظر في <span class="en-term">TBI</span></strong> (أوزموزيته 273 تزيد وذمة المخ) ولا يُخلط مع أكياس الدم لاحتوائه على الكالسيوم.</td>
+                  <td data-label="المحلول الوريدي المتاح بمصر"><strong>2. رينجر لاكتات (<span class="trade-pill">Ringer's Lactate — RL / Hartmann's</span>)</strong></td>
+                  <td data-label="الأوزموزية ( mOsm/L ) والتوتر ( Tonicity )"><span class="math-pill">273 mOsm/L</span><br><span class="en-term">Balanced Isotonic Crystalloid</span></td>
+                  <td data-label="التركيب الأيوني لكل لتر ( mEq/L )"><span class="math-pill">Na: 130</span> • <span class="math-pill">Cl: 109</span> • <span class="math-pill">K: 4</span> • <span class="math-pill">Ca: 3</span> • <span class="math-pill">Lactate: 28</span></td>
+                  <td data-label="البصمة الفسيولوجية والسريرية بجانب السرير"><strong>المحلول البلوري المتوازن الأول عالمياً للإنعاش <bdi dir="ltr" class="paren-unit">(<span class="en-term">First-Line Resuscitation</span>)</bdi>:</strong> يتحول اللاكتات في الكبد إلى بيكربونات <bdi dir="ltr" class="paren-unit">(<span class="en-term">HCO3-</span>)</bdi>؛ <strong>يُحظر في <span class="en-term">TBI</span></strong> (أوزموزيته 273 تزيد وذمة المخ) ولا يُخلط مع أكياس الدم لاحتوائه على الكالسيوم.</td>
                 </tr>
                 <tr>
-                  <td><strong>3. رينجر أسيتات (<span class="trade-pill">Ringer's Acetate — Egyflow / Otsuka</span>)</strong></td>
-                  <td><span class="math-pill">276 – 290 mOsm/L</span><br><span class="en-term">Balanced Isotonic Crystalloid</span></td>
-                  <td><span class="math-pill">Na: 130–140</span> • <span class="math-pill">Cl: 109</span> • <span class="math-pill">K: 4</span> • <span class="math-pill">Acetate: 27–30</span></td>
-                  <td><strong>البديل المتفوق في مرضى الكبد بمصر:</strong> تتحول الأسيتات إلى بيكربونات في <strong>العضلات والأنسجة الطرفية</strong> دون الحاجة للكبد؛ فهو المثالي في <span class="en-term">Cirrhosis / Hepatic Failure &amp; Severe Shock</span>.</td>
+                  <td data-label="المحلول الوريدي المتاح بمصر"><strong>3. رينجر أسيتات (<span class="trade-pill">Ringer's Acetate — Egyflow / Otsuka</span>)</strong></td>
+                  <td data-label="الأوزموزية ( mOsm/L ) والتوتر ( Tonicity )"><span class="math-pill">276 – 290 mOsm/L</span><br><span class="en-term">Balanced Isotonic Crystalloid</span></td>
+                  <td data-label="التركيب الأيوني لكل لتر ( mEq/L )"><span class="math-pill">Na: 130–140</span> • <span class="math-pill">Cl: 109</span> • <span class="math-pill">K: 4</span> • <span class="math-pill">Acetate: 27–30</span></td>
+                  <td data-label="البصمة الفسيولوجية والسريرية بجانب السرير"><strong>البديل المتفوق في مرضى الكبد بمصر:</strong> تتحول الأسيتات إلى بيكربونات في <strong>العضلات والأنسجة الطرفية</strong> دون الحاجة للكبد؛ فهو المثالي في <span class="en-term">Cirrhosis / Hepatic Failure &amp; Severe Shock</span>.</td>
                 </tr>
                 <tr>
-                  <td><strong>4. محلول الملح المفرط 3% (<span class="trade-pill">Hypertonic Saline 3%</span>)</strong></td>
-                  <td><span class="math-pill">1026 mOsm/L</span><br><span class="en-term">Strongly Hypertonic</span></td>
-                  <td><span class="math-pill">Na: 513 mEq/L</span><br><span class="math-pill">Cl: 513 mEq/L</span></td>
-                  <td>يسحب الماء بقوة من داخل الخلايا للأوعية الدموية (<span class="en-term">Cellular Dehydration/Shrinkage</span>)؛ مخصص حصرياً لـ <strong>تشنجات نقص الصوديوم الحاد وارتفاع ضغط الجمجمة (<span class="en-term">Raised ICP</span>)</strong>.</td>
+                  <td data-label="المحلول الوريدي المتاح بمصر"><strong>4. محلول الملح المفرط 3% (<span class="trade-pill">Hypertonic Saline 3%</span>)</strong></td>
+                  <td data-label="الأوزموزية ( mOsm/L ) والتوتر ( Tonicity )"><span class="math-pill">1026 mOsm/L</span><br><span class="en-term">Strongly Hypertonic</span></td>
+                  <td data-label="التركيب الأيوني لكل لتر ( mEq/L )"><span class="math-pill">Na: 513 mEq/L</span><br><span class="math-pill">Cl: 513 mEq/L</span></td>
+                  <td data-label="البصمة الفسيولوجية والسريرية بجانب السرير">يسحب الماء بقوة من داخل الخلايا للأوعية الدموية <bdi dir="ltr">(&#8288;<span class="en-term">Cellular Dehydration/Shrinkage</span>&#8288;)</bdi>؛ مخصص حصرياً لـ <strong>تشنجات نقص الصوديوم الحاد وارتفاع ضغط الجمجمة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Raised ICP</span>)</bdi></strong>.</td>
                 </tr>
                 <tr>
-                  <td><strong>5. جلوكوز 5% بالماء (<span class="trade-pill">Dextrose 5% in Water — D5W</span>)</strong></td>
-                  <td><span class="math-pill">252 mOsm/L</span> بالزجاجة ➔ <strong><span class="math-pill">0 mOsm/L</span> بالجسم!</strong><br><span class="en-term">Functionally Hypotonic (Free Water)</span></td>
-                  <td><span class="math-pill">50 g/L Dextrose</span> (<span class="math-pill">170 kcal/L</span>)<br><span class="math-pill">Na: 0 • Cl: 0</span></td>
-                  <td>بمجرد دخوله الدم يستهلك الأنسولين الجلوكوز خلال دقائق ويتبقى <strong>ماء مقطر حر (<span class="en-term">Pure Free Water</span>)</strong> يهرب لداخل الخلايا (<span class="math-pill">66% Intracellular</span>)! <strong>قاتل إذا أُعطي كـ Bolus في الصدمة!</strong></td>
+                  <td data-label="المحلول الوريدي المتاح بمصر"><strong>5. جلوكوز 5% بالماء (<span class="trade-pill">Dextrose 5% in Water — D5W</span>)</strong></td>
+                  <td data-label="الأوزموزية ( mOsm/L ) والتوتر ( Tonicity )"><span class="math-pill">252 mOsm/L</span> بالزجاجة ➔ <strong><span class="math-pill">0 mOsm/L</span> بالجسم!</strong><br><span class="en-term">Functionally Hypotonic (Free Water)</span></td>
+                  <td data-label="التركيب الأيوني لكل لتر ( mEq/L )"><span class="math-pill">50 g/L Dextrose</span> (<span class="math-pill">170 kcal/L</span>)<br><span class="math-pill">Na: 0 • Cl: 0</span></td>
+                  <td data-label="البصمة الفسيولوجية والسريرية بجانب السرير">بمجرد دخوله الدم يستهلك الأنسولين الجلوكوز خلال دقائق ويتبقى <strong>ماء مقطر حر <bdi dir="ltr" class="paren-unit">(<span class="en-term">Pure Free Water</span>)</bdi></strong> يهرب لداخل الخلايا (<span class="math-pill">66% Intracellular</span>)! <strong>قاتل إذا أُعطي كـ Bolus في الصدمة!</strong></td>
                 </tr>
                 <tr>
-                  <td><strong>6. جلوكوز بملح للأطفال (<span class="trade-pill">D5W + 0.45% or 0.225% NaCl</span>)</strong></td>
-                  <td><span class="math-pill">406 mOsm/L</span> (نصف الملح = <span class="math-pill">154 mOsm</span> فعلي بعد حرق السكر)</td>
-                  <td><span class="math-pill">50 g/L Dextrose</span> + <span class="math-pill">Na: 77 (0.45%) or 38.5 (0.225%)</span></td>
-                  <td>محلول السوائل الحافظة (<span class="en-term">Maintenance Fluid</span>) لتوفير السعرات ومنع الكيتونات مع الصوديوم اليومي (بعد انتهاء مرحلة الصدمة فقط).</td>
+                  <td data-label="المحلول الوريدي المتاح بمصر"><strong>6. جلوكوز بملح للأطفال (<span class="trade-pill">D5W + 0.45% or 0.225% NaCl</span>)</strong></td>
+                  <td data-label="الأوزموزية ( mOsm/L ) والتوتر ( Tonicity )"><span class="math-pill">406 mOsm/L</span> (نصف الملح = <span class="math-pill">154 mOsm</span> فعلي بعد حرق السكر)</td>
+                  <td data-label="التركيب الأيوني لكل لتر ( mEq/L )"><span class="math-pill">50 g/L Dextrose</span> + <span class="math-pill">Na: 77 (0.45%) or 38.5 (0.225%)</span></td>
+                  <td data-label="البصمة الفسيولوجية والسريرية بجانب السرير">محلول السوائل الحافظة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Maintenance Fluid</span>)</bdi> لتوفير السعرات ومنع الكيتونات مع الصوديوم اليومي (بعد انتهاء مرحلة الصدمة فقط).</td>
                 </tr>
               </tbody>
             </table>
           </div>
 
-          <h3 class="section-h3">2. مصفوفة التوتر الصحيحة (<span class="en-term">Verified Tonicity Typology Matrix</span>) وقانون الـ 25% للبلوريات</h3>
+          <h3 class="section-h3">2. مصفوفة التوتر الصحيحة <bdi dir="ltr">(&#8288;<span class="en-term">Verified Tonicity Typology Matrix</span>&#8288;)</bdi> وقانون الـ 25% للبلوريات</h3>
           <div class="grid-3">
             <div class="info-card" style="border-top:4px solid var(--primary);">
-              <h4 style="color:var(--primary);font-weight:900;">1. متساوية التوتر (<span class="en-term">Isotonic Fluids</span>)</h4>
+              <h4 style="color:var(--primary);font-weight:900;">1. متساوية التوتر <bdi dir="ltr" class="paren-unit">(<span class="en-term">Isotonic Fluids</span>)</bdi></h4>
               <p style="font-size:0.88rem;margin-top:0.35rem;">
                 • <strong>الأمثلة:</strong> <span class="trade-pill">Ringer's Lactate</span>، <span class="trade-pill">Ringer's Acetate</span>، <span class="trade-pill">Normal Saline 0.9%</span>.<br>
-                • <strong>حركة الماء:</strong> أوزموزيتها الفعالة تطابق البلازما؛ <strong>لا تعبر جدران الخلايا</strong> (لا تسبب انتفاخاً ولا انكماشاً خلوياً)، بل تستقر بالكامل في الحيز خارج الخلوي (<span class="en-term">Extracellular Fluid — ECF</span>).<br>
-                • <strong>قانون الربع والثلاثة أرباع:</strong> بعد 30–60 دقيقة من ضخ 1 لتر محلول بلوري، يبقى <strong><span class="math-pill">25% (250 mL)</span> فقط داخل الأوعية الدموية (<span class="en-term">Intravascular</span>)</strong> بينما يترشح <span class="math-pill">75% (750 mL)</span> إلى الحيز الخلالي (<span class="en-term">Interstitial Space</span>).
+                • <strong>حركة الماء:</strong> أوزموزيتها الفعالة تطابق البلازما؛ <strong>لا تعبر جدران الخلايا</strong> (لا تسبب انتفاخاً ولا انكماشاً خلوياً)، بل تستقر بالكامل في الحيز خارج الخلوي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Extracellular Fluid — ECF</span>)</bdi>.<br>
+                • <strong>قانون الربع والثلاثة أرباع:</strong> بعد 30–60 دقيقة من ضخ 1 لتر محلول بلوري، يبقى <strong><span class="math-pill">25% (250 mL)</span> فقط داخل الأوعية الدموية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Intravascular</span>)</bdi></strong> بينما يترشح <span class="math-pill">75% (750 mL)</span> إلى الحيز الخلالي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Interstitial Space</span>)</bdi>.
               </p>
             </div>
 
             <div class="info-card" style="border-top:4px solid #7c3aed;">
-              <h4 style="color:#7c3aed;font-weight:900;">2. عالية التوتر (<span class="en-term">Hypertonic Fluids</span>)</h4>
+              <h4 style="color:#7c3aed;font-weight:900;">2. عالية التوتر <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hypertonic Fluids</span>)</bdi></h4>
               <p style="font-size:0.88rem;margin-top:0.35rem;">
                 • <strong>الأمثلة:</strong> <span class="trade-pill">Hypertonic Saline 3% (1026 mOsm/L)</span>، <span class="trade-pill">Mannitol 20%</span>.<br>
-                • <strong>حركة الماء:</strong> أوزموزيتها أعلى بكثير من البلازما؛ فتعمل كمغناطيس أوزموزي <strong>يسحب الماء بعنف من داخل الخلايا إلى الأوعية الدموية (<span class="en-term">ICF &rarr; ECF Shift / Cellular Shrinkage</span>)</strong>.<br>
-                • <strong>الدواعي الحصرية:</strong> تخفيف وذمة خلايا المخ (<span class="en-term">Acute Cerebral Edema</span>) في نقص الصوديوم العصبي الحاد المصحوب بتشنجات أو ارتفاع ضغط الجمجمة (<span class="en-term">Raised ICP</span>).
+                • <strong>حركة الماء:</strong> أوزموزيتها أعلى بكثير من البلازما؛ فتعمل كمغناطيس أوزموزي <strong>يسحب الماء بعنف من داخل الخلايا إلى الأوعية الدموية <bdi dir="ltr">(&#8288;<span class="en-term">ICF &rarr; ECF Shift / Cellular Shrinkage</span>&#8288;)</bdi></strong>.<br>
+                • <strong>الدواعي الحصرية:</strong> تخفيف وذمة خلايا المخ <bdi dir="ltr" class="paren-unit">(<span class="en-term">Acute Cerebral Edema</span>)</bdi> في نقص الصوديوم العصبي الحاد المصحوب بتشنجات أو ارتفاع ضغط الجمجمة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Raised ICP</span>)</bdi>.
               </p>
             </div>
 
             <div class="info-card" style="border-top:4px solid var(--danger);">
-              <h4 style="color:var(--danger);font-weight:900;">3. منخفضة التوتر (<span class="en-term">Hypotonic Fluids</span>)</h4>
+              <h4 style="color:var(--danger);font-weight:900;">3. منخفضة التوتر <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hypotonic Fluids</span>)</bdi></h4>
               <p style="font-size:0.88rem;margin-top:0.35rem;">
                 • <strong>الأمثلة:</strong> <span class="trade-pill">Glucose 5% (D5W)</span>، <span class="trade-pill">Half-Normal Saline 0.45%</span>.<br>
-                • <strong>حركة الماء:</strong> أوزموزيتها الفعالة أقل من البلازما؛ <strong>تهرب المياه فوراً من الأوعية الدموية إلى داخل الخلايا (<span class="en-term">ECF &rarr; ICF Shift / Cellular Swelling</span>)</strong> (يبقى أقل من <span class="math-pill">8% (80 mL)</span> فقط من لتر الجلوكوز 5% داخل الأوعية!).<br>
-                • <strong>الخط الأحمر القاتل:</strong> <strong>يُحظر قطعياً استخدامها كـ Bolus في الصدمة أو النزيف</strong> لأنها لا ترفع الضغط بل تفجر وذمة دماغية قاتلة (<span class="en-term">Brain Edema &amp; Herniation</span>)!
+                • <strong>حركة الماء:</strong> أوزموزيتها الفعالة أقل من البلازما؛ <strong>تهرب المياه فوراً من الأوعية الدموية إلى داخل الخلايا <bdi dir="ltr">(&#8288;<span class="en-term">ECF &rarr; ICF Shift / Cellular Swelling</span>&#8288;)</bdi></strong> (يبقى أقل من <span class="math-pill">8% (80 mL)</span> فقط من لتر الجلوكوز 5% داخل الأوعية!).<br>
+                • <strong>الخط الأحمر القاتل:</strong> <strong>يُحظر قطعياً استخدامها كـ Bolus في الصدمة أو النزيف</strong> لأنها لا ترفع الضغط بل تفجر وذمة دماغية قاتلة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Brain Edema &amp; Herniation</span>)</bdi>!
               </p>
             </div>
           </div>
 
-          <h3 class="section-h3">3. معادلة ستيرلينج بجانب السرير (<span class="en-term">Starling's Capillary Law</span>) وكيف يغرق المريض بالمحاليل</h3>
+          <h3 class="section-h3">3. معادلة ستيرلينج بجانب السرير <bdi dir="ltr" class="paren-unit">(<span class="en-term">Starling's Capillary Law</span>)</bdi> وكيف يغرق المريض بالمحاليل</h3>
           <div class="formula-box">
             تحكم معادلة ستيرلينج حركة السوائل عبر جدار الشعيرات الدموية الرئوية والجهازية بناءً على قوتين متضادتين:<br>
-            1) <strong>الضغط الهيدروستاتيكي الشعيري (<span class="en-term">Capillary Hydrostatic Pressure — Pc</span>):</strong> قوة دفع القلب وحجم السوائل داخل الوريد التي <strong>تطرد الماء خارج الوعاء الدموي</strong> نحو الأنسجة والحويصلات الرئوية.<br>
-            2) <strong>الضغط الأوزموزي الغرواني للبلازما (<span class="en-term">Plasma Oncotic Pressure — &pi;c</span>):</strong> القوة الجاذبة لبروتينات البلازما (وعلى رأسها <strong>الألبومين <span class="en-term">Albumin</span></strong>) التي <strong>تحبس الماء داخل الأوعية الدموية</strong>.<br>
-            • <strong>آلية الغرق الرئوي بالمحاليل (<span class="en-term">Iatrogenic Pulmonary Edema</span>):</strong> الضخ العشوائي المفرط للمحاليل البلورية يرفع الضغط الهيدروستاتيكي (<span class="math-pill">&uarr;&uarr; Pc</span>) وفي نفس الوقت يخفف تركيز الألبومين بالدم (<span class="en-term">&darr;&darr; &pi;c — Dilutional Hypoalbuminemia</span>) ويدمر طبقة الـ (<span class="en-term">Endothelial Glycocalyx</span>)، فتهرب المحاليل إلى الحويصلات الهوائية وتغرق الرئة!
+            1) <strong>الضغط الهيدروستاتيكي الشعيري <bdi dir="ltr">(&#8288;<span class="en-term">Capillary Hydrostatic Pressure — Pc</span>&#8288;)</bdi>:</strong> قوة دفع القلب وحجم السوائل داخل الوريد التي <strong>تطرد الماء خارج الوعاء الدموي</strong> نحو الأنسجة والحويصلات الرئوية.<br>
+            2) <strong>الضغط الأوزموزي الغرواني للبلازما <bdi dir="ltr" class="paren-unit">(<span class="en-term">Plasma Oncotic Pressure — &pi;c</span>)</bdi>:</strong> القوة الجاذبة لبروتينات البلازما (وعلى رأسها <strong>الألبومين <span class="en-term">Albumin</span></strong>) التي <strong>تحبس الماء داخل الأوعية الدموية</strong>.<br>
+            • <strong>آلية الغرق الرئوي بالمحاليل <bdi dir="ltr" class="paren-unit">(<span class="en-term">Iatrogenic Pulmonary Edema</span>)</bdi>:</strong> الضخ العشوائي المفرط للمحاليل البلورية يرفع الضغط الهيدروستاتيكي (<span class="math-pill">&uarr;&uarr; Pc</span>) وفي نفس الوقت يخفف تركيز الألبومين بالدم <bdi dir="ltr">(&#8288;<span class="en-term">&darr;&darr; &pi;c — Dilutional Hypoalbuminemia</span>&#8288;)</bdi> ويدمر طبقة الـ <bdi dir="ltr" class="paren-unit">(<span class="en-term">Endothelial Glycocalyx</span>)</bdi>، فتهرب المحاليل إلى الحويصلات الهوائية وتغرق الرئة!
           </div>
         </div>
       </article>
@@ -1810,66 +1830,66 @@
           <div class="micro-header-left">
             <input type="checkbox" class="micro-complete-cb" data-id="ms2" onchange="onCompleteChange(this, event)" />
             <span class="micro-num-badge">Micro-Section 2 • Subsection A</span>
-            <h2 class="micro-title">خريطة الجفاف السريري، مقياس (<span class="en-term">Pediatric CDS Score</span>)، مؤشر الصدمة (<span class="en-term">Adult Shock Index</span>)، وحساب العجز بالمليلتر (<span class="en-term">Fluid Deficit Math</span>)</h2>
+            <h2 class="micro-title">خريطة الجفاف السريري، مقياس <bdi dir="ltr" class="paren-unit">(<span class="en-term">Pediatric CDS Score</span>)</bdi>، مؤشر الصدمة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Adult Shock Index</span>)</bdi>، وحساب العجز بالمليلتر <bdi dir="ltr" class="paren-unit">(<span class="en-term">Fluid Deficit Math</span>)</bdi></h2>
           </div>
           <span>▼</span>
         </div>
         <div class="micro-body">
-          <h3 class="section-h3">1. التقييم السريري لدرجات الجفاف الثلاث عند الفرز (<span class="en-term">Triage Dehydration Severity Mapping</span>)</h3>
+          <h3 class="section-h3">1. التقييم السريري لدرجات الجفاف الثلاث عند الفرز <bdi dir="ltr">(&#8288;<span class="en-term">Triage Dehydration Severity Mapping</span>&#8288;)</bdi></h3>
           <div class="table-wrap">
             <table class="clinical-table">
               <thead>
                 <tr>
                   <th>المعيار السريري</th>
-                  <th>جفاف بسيط (<span class="en-term">Mild Dehydration</span>)</th>
-                  <th>جفاف متوسط (<span class="en-term">Moderate Dehydration</span>)</th>
-                  <th>جفاف شديد وصدمة (<span class="en-term">Severe Dehydration / Shock</span>)</th>
+                  <th>جفاف بسيط <bdi dir="ltr" class="paren-unit">(<span class="en-term">Mild Dehydration</span>)</bdi></th>
+                  <th>جفاف متوسط <bdi dir="ltr" class="paren-unit">(<span class="en-term">Moderate Dehydration</span>)</bdi></th>
+                  <th>جفاف شديد وصدمة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Severe Dehydration / Shock</span>)</bdi></th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>نسبة الفقد من وزن الجسم</strong></td>
-                  <td>الأطفال: <span class="math-pill">3% – 5%</span> (<span class="math-pill">30–50 mL/kg</span>)<br>البالغون: <span class="math-pill">~3% – 5%</span> (<span class="math-pill">50 mL/kg</span>)</td>
-                  <td>الأطفال: <span class="math-pill">6% – 9%</span> (<span class="math-pill">60–90 mL/kg</span>)<br>البالغون: <span class="math-pill">~6% – 8%</span> (<span class="math-pill">80 mL/kg</span>)</td>
-                  <td>الأطفال: <span class="math-pill">&ge; 10%</span> (<span class="math-pill">100 mL/kg</span>)<br>البالغون: <span class="math-pill">&ge; 10%</span> (<span class="math-pill">100 mL/kg</span>)</td>
+                  <td data-label="المعيار السريري"><strong>نسبة الفقد من وزن الجسم</strong></td>
+                  <td data-label="جفاف بسيط ( Mild Dehydration )">الأطفال: <span class="math-pill">3% – 5%</span> (<span class="math-pill">30–50 mL/kg</span>)<br>البالغون: <span class="math-pill">~3% – 5%</span> (<span class="math-pill">50 mL/kg</span>)</td>
+                  <td data-label="جفاف متوسط ( Moderate Dehydration )">الأطفال: <span class="math-pill">6% – 9%</span> (<span class="math-pill">60–90 mL/kg</span>)<br>البالغون: <span class="math-pill">~6% – 8%</span> (<span class="math-pill">80 mL/kg</span>)</td>
+                  <td data-label="جفاف شديد وصدمة ( Severe Dehydration / Shock )">الأطفال: <span class="math-pill">&ge; 10%</span> (<span class="math-pill">100 mL/kg</span>)<br>البالغون: <span class="math-pill">&ge; 10%</span> (<span class="math-pill">100 mL/kg</span>)</td>
                 </tr>
                 <tr>
-                  <td><strong>درجة الوعي والمظهر العام</strong></td>
-                  <td>واعٍ، متفاعل، يشعر بالعطش (<span class="en-term">Alert &amp; Thirsty</span>)</td>
-                  <td>قلق، عصبي، متململ (<span class="en-term">Restless / Irritable</span>)</td>
-                  <td><strong>خمول شديد، ارتخاء، أو غيبوبة (<span class="en-term">Lethargic / Obtunded / Comatose</span>)</strong></td>
+                  <td data-label="المعيار السريري"><strong>درجة الوعي والمظهر العام</strong></td>
+                  <td data-label="جفاف بسيط ( Mild Dehydration )">واعٍ، متفاعل، يشعر بالعطش <bdi dir="ltr" class="paren-unit">(<span class="en-term">Alert &amp; Thirsty</span>)</bdi></td>
+                  <td data-label="جفاف متوسط ( Moderate Dehydration )">قلق، عصبي، متململ <bdi dir="ltr" class="paren-unit">(<span class="en-term">Restless / Irritable</span>)</bdi></td>
+                  <td data-label="جفاف شديد وصدمة ( Severe Dehydration / Shock )"><strong>خمول شديد، ارتخاء، أو غيبوبة <bdi dir="ltr">(&#8288;<span class="en-term">Lethargic / Obtunded / Comatose</span>&#8288;)</bdi></strong></td>
                 </tr>
                 <tr>
-                  <td><strong>العينان، الدموع، واليافوخ الأمامي</strong></td>
-                  <td>طبيعية، دموع موجودة</td>
-                  <td>عينان غائرتان (<span class="en-term">Sunken Eyes</span>)، دموع قليلة، يافوخ منخفض</td>
-                  <td>عينان غائرتان بشدة، غياب تام للدموع، يافوخ غائر جداً</td>
+                  <td data-label="المعيار السريري"><strong>العينان، الدموع، واليافوخ الأمامي</strong></td>
+                  <td data-label="جفاف بسيط ( Mild Dehydration )">طبيعية، دموع موجودة</td>
+                  <td data-label="جفاف متوسط ( Moderate Dehydration )">عينان غائرتان <bdi dir="ltr" class="paren-unit">(<span class="en-term">Sunken Eyes</span>)</bdi>، دموع قليلة، يافوخ منخفض</td>
+                  <td data-label="جفاف شديد وصدمة ( Severe Dehydration / Shock )">عينان غائرتان بشدة، غياب تام للدموع، يافوخ غائر جداً</td>
                 </tr>
                 <tr>
-                  <td><strong>الأغشية المخاطية ومرونة الجلد (<span class="en-term">Skin Turgor</span>)</strong></td>
-                  <td>رطبة أو جافة قليلاً، مرونة الجلد فورية</td>
-                  <td>جافة/لزجة، تراجع بطيء لثنية الجلد (<span class="math-pill">1–2 sec</span>)</td>
-                  <td>لسان جاف كالحطب (<span class="en-term">Parched</span>)، ثنية جلد خيمية (<span class="math-pill">&gt; 2 sec</span>)</td>
+                  <td data-label="المعيار السريري"><strong>الأغشية المخاطية ومرونة الجلد <bdi dir="ltr" class="paren-unit">(<span class="en-term">Skin Turgor</span>)</bdi></strong></td>
+                  <td data-label="جفاف بسيط ( Mild Dehydration )">رطبة أو جافة قليلاً، مرونة الجلد فورية</td>
+                  <td data-label="جفاف متوسط ( Moderate Dehydration )">جافة/لزجة، تراجع بطيء لثنية الجلد (<span class="math-pill">1–2 sec</span>)</td>
+                  <td data-label="جفاف شديد وصدمة ( Severe Dehydration / Shock )">لسان جاف كالحطب <bdi dir="ltr" class="paren-unit">(<span class="en-term">Parched</span>)</bdi>، ثنية جلد خيمية (<span class="math-pill">&gt; 2 sec</span>)</td>
                 </tr>
                 <tr>
-                  <td><strong>النبض، الضغط، والـ <span class="en-term">CRT</span></strong></td>
-                  <td>نبض وضغط طبيعيان، <span class="math-pill">CRT &lt; 2 sec</span></td>
-                  <td>تسرع بالنبض (<span class="en-term">Tachycardia</span>)، ضغط محتفظ به، <span class="math-pill">CRT 2–3 sec</span></td>
-                  <td><strong>نبض خيطي ضعيف (<span class="en-term">Thready Pulse</span>)، أطراف باردة مبرقشة، <span class="math-pill">CRT &gt; 3 sec</span>، وهبوط ضغط متأخر</strong></td>
+                  <td data-label="المعيار السريري"><strong>النبض، الضغط، والـ <span class="en-term">CRT</span></strong></td>
+                  <td data-label="جفاف بسيط ( Mild Dehydration )">نبض وضغط طبيعيان، <span class="math-pill">CRT &lt; 2 sec</span></td>
+                  <td data-label="جفاف متوسط ( Moderate Dehydration )">تسرع بالنبض <bdi dir="ltr" class="paren-unit">(<span class="en-term">Tachycardia</span>)</bdi>، ضغط محتفظ به، <span class="math-pill">CRT 2–3 sec</span></td>
+                  <td data-label="جفاف شديد وصدمة ( Severe Dehydration / Shock )"><strong>نبض خيطي ضعيف <bdi dir="ltr" class="paren-unit">(<span class="en-term">Thready Pulse</span>)</bdi>، أطراف باردة مبرقشة، <span class="math-pill">CRT &gt; 3 sec</span>، وهبوط ضغط متأخر</strong></td>
                 </tr>
               </tbody>
             </table>
           </div>
 
-          <h3 class="section-h3">2. مقياس الجفاف السريري للأطفال (<span class="en-term">Pediatric Clinical Dehydration Scale — CDS 0 to 8</span>) ومعادلة الوزن</h3>
+          <h3 class="section-h3">2. مقياس الجفاف السريري للأطفال <bdi dir="ltr">(&#8288;<span class="en-term">Pediatric Clinical Dehydration Scale — CDS 0 to 8</span>&#8288;)</bdi> ومعادلة الوزن</h3>
           <div class="grid-2">
             <div class="info-card" style="border-right:5px solid var(--primary);">
               <h4 style="color:var(--primary);font-weight:900;">👶 مقياس الـ <span class="en-term">CDS</span> العالمي (4 عناصر &times; 0 إلى 2 نقطة)</h4>
               <ul class="clinical-list" style="margin-top:0.35rem;font-size:0.88rem;">
-                <li><strong>1. المظهر العام (<span class="en-term">General Appearance</span>):</strong> طبيعي (<span class="math-pill">0</span>) | عطشان/متململ/عصبي (<span class="math-pill">1</span>) | خامل/نعسان/مرتخٍ (<span class="math-pill">2</span>).</li>
-                <li><strong>2. العينان (<span class="en-term">Eyes</span>):</strong> طبيعية (<span class="math-pill">0</span>) | غائرة قليلاً (<span class="math-pill">1</span>) | غائرة جداً (<span class="math-pill">2</span>).</li>
-                <li><strong>3. الأغشية المخاطية/اللسان (<span class="en-term">Mucous Membranes</span>):</strong> رطبة (<span class="math-pill">0</span>) | لزجة (<span class="math-pill">1</span>) | جافة تماماً (<span class="math-pill">2</span>).</li>
-                <li><strong>4. الدموع (<span class="en-term">Tears</span>):</strong> طبيعية (<span class="math-pill">0</span>) | قليلة (<span class="math-pill">1</span>) | غائبة تماماً (<span class="math-pill">2</span>).</li>
+                <li><strong>1. المظهر العام <bdi dir="ltr" class="paren-unit">(<span class="en-term">General Appearance</span>)</bdi>:</strong> طبيعي (<span class="math-pill">0</span>) | عطشان/متململ/عصبي (<span class="math-pill">1</span>) | خامل/نعسان/مرتخٍ (<span class="math-pill">2</span>).</li>
+                <li><strong>2. العينان <bdi dir="ltr" class="paren-unit">(<span class="en-term">Eyes</span>)</bdi>:</strong> طبيعية (<span class="math-pill">0</span>) | غائرة قليلاً (<span class="math-pill">1</span>) | غائرة جداً (<span class="math-pill">2</span>).</li>
+                <li><strong>3. الأغشية المخاطية/اللسان <bdi dir="ltr" class="paren-unit">(<span class="en-term">Mucous Membranes</span>)</bdi>:</strong> رطبة (<span class="math-pill">0</span>) | لزجة (<span class="math-pill">1</span>) | جافة تماماً (<span class="math-pill">2</span>).</li>
+                <li><strong>4. الدموع <bdi dir="ltr" class="paren-unit">(<span class="en-term">Tears</span>)</bdi>:</strong> طبيعية (<span class="math-pill">0</span>) | قليلة (<span class="math-pill">1</span>) | غائبة تماماً (<span class="math-pill">2</span>).</li>
                 <li><strong>التفسير:</strong> مجموع <span class="math-pill">0</span> = لا جفاف | مجموع <span class="math-pill">1–4</span> = جفاف بسيط/متوسط (<span class="trade-pill">ORS 50–100 mL/kg over 4h</span>) | مجموع <span class="math-pill">5–8</span> = جفاف شديد (ابدأ <span class="en-term">IV Resuscitation</span> فوراً!).</li>
               </ul>
             </div>
@@ -1881,14 +1901,14 @@
                 إذا كان وزن الطفل قبل النزلة المعوية <span class="math-pill">10 kg</span> ووزنه الحالي <span class="math-pill">9.2 kg</span>:<br>
                 1) <span class="math-pill">Weight Loss % = ((10 - 9.2) / 10) &times; 100 = 8%</span>.<br>
                 2) <span class="math-pill">Fluid Deficit (mL) = % &times; Weight (kg) &times; 10 = 8 &times; 10 &times; 10 = 800 mL</span>.<br>
-                • <strong>مؤشر الصدمة في البالغين (<span class="en-term">Adult Shock Index = HR &divide; Systolic BP</span>):</strong><br>
+                • <strong>مؤشر الصدمة في البالغين <bdi dir="ltr">(&#8288;<span class="en-term">Adult Shock Index = HR &divide; Systolic BP</span>&#8288;)</bdi>:</strong><br>
                 الطبيعي <span class="math-pill">0.5 – 0.7</span>. إذا دخل مريض بضغط ظاهري <span class="math-pill">110/70</span> ونبض <span class="math-pill">110 bpm</span> فإن <span class="math-pill">SI = 110 &divide; 110 = 1.0 (&ge; 0.9)</span>! هذا يكشف <strong><span class="en-term">Occult Compensated Shock</span> (فقدان 20–30% من حجم الدم)</strong> قبل أن ينهار الضغط!
               </p>
             </div>
           </div>
 
           <div class="alert-box alert-warning">
-            <strong>💡 لؤلؤة المشرف (<span class="en-term">Skin Turgor Pitfall &amp; Broselow Tape Rule</span>):</strong> لا تعتمد على قرصة الجلد (<span class="en-term">Skin Turgor</span>) بمفردها في المسنين أو أطفال الهزال (<span class="en-term">Marasmus</span>) لأنهم فاقدون للألياف المرنة فتتأخر ثنية الجلد حتى بدون جفاف، بينما في الرضع البدناء (<span class="en-term">Obese Hypernatremic Infants</span>) يبدو الجلد عجينياً مشدوداً رغم الجفاف الشديد! ويُحظر كتابة محاليل لطفل دون وزنه على الميزان (أو استخدام شريط <span class="en-term">Broselow Tape</span> بالطول في حالات الصدمة الحرجة).
+            <strong>💡 لؤلؤة المشرف <bdi dir="ltr">(&#8288;<span class="en-term">Skin Turgor Pitfall &amp; Broselow Tape Rule</span>&#8288;)</bdi>:</strong> لا تعتمد على قرصة الجلد <bdi dir="ltr" class="paren-unit">(<span class="en-term">Skin Turgor</span>)</bdi> بمفردها في المسنين أو أطفال الهزال <bdi dir="ltr" class="paren-unit">(<span class="en-term">Marasmus</span>)</bdi> لأنهم فاقدون للألياف المرنة فتتأخر ثنية الجلد حتى بدون جفاف، بينما في الرضع البدناء <bdi dir="ltr" class="paren-unit">(<span class="en-term">Obese Hypernatremic Infants</span>)</bdi> يبدو الجلد عجينياً مشدوداً رغم الجفاف الشديد! ويُحظر كتابة محاليل لطفل دون وزنه على الميزان (أو استخدام شريط <span class="en-term">Broselow Tape</span> بالطول في حالات الصدمة الحرجة).
           </div>
         </div>
       </article>
@@ -1901,31 +1921,31 @@
           <div class="micro-header-left">
             <input type="checkbox" class="micro-complete-cb" data-id="ms3" onchange="onCompleteChange(this, event)" />
             <span class="micro-num-badge">Micro-Section 3 • Subsection B</span>
-            <h2 class="micro-title">بروتوكول الإنعاش الحاد في مرحلة الصدمة (<span class="en-term">The Shock Phase Bolus</span>)، مصفوفة الاستجابة (<span class="en-term">ATLS Responders</span>)، ومبدأ (<span class="en-term">Permissive Hypotension</span>)</h2>
+            <h2 class="micro-title">بروتوكول الإنعاش الحاد في مرحلة الصدمة <bdi dir="ltr" class="paren-unit">(<span class="en-term">The Shock Phase Bolus</span>)</bdi>، مصفوفة الاستجابة <bdi dir="ltr" class="paren-unit">(<span class="en-term">ATLS Responders</span>)</bdi>، ومبدأ <bdi dir="ltr" class="paren-unit">(<span class="en-term">Permissive Hypotension</span>)</bdi></h2>
           </div>
           <span>▼</span>
         </div>
         <div class="micro-body">
-          <h3 class="section-h3">1. بروتوكول الدفعة الهجومية الفورية (<span class="en-term">Immediate Fluid Bolus Execution: Adult vs Pediatric</span>)</h3>
+          <h3 class="section-h3">1. بروتوكول الدفعة الهجومية الفورية <bdi dir="ltr">(&#8288;<span class="en-term">Immediate Fluid Bolus Execution: Adult vs Pediatric</span>&#8288;)</bdi></h3>
           <div class="grid-2">
             <div class="info-card" style="border-top:4px solid var(--danger);">
-              <h4 style="color:var(--danger);font-weight:900;">🧑 أولاً: بروتوكول صدمة البالغين (<span class="en-term">Adult Shock Bolus</span>)</h4>
+              <h4 style="color:var(--danger);font-weight:900;">🧑 أولاً: بروتوكول صدمة البالغين <bdi dir="ltr" class="paren-unit">(<span class="en-term">Adult Shock Bolus</span>)</bdi></h4>
               <ul class="clinical-list" style="margin-top:0.35rem;font-size:0.89rem;">
-                <li><strong>خط الوريد (<span class="en-term">Vascular Access</span>):</strong> تركيب كانيولتين واسعتين وقصيرتين (<span class="math-pill">Two Large-Bore 14G Orange or 16G Grey Cannulas</span>) في أوردة الحفرة المرفقية (<span class="en-term">Antecubital Veins</span>) تطبيقاً لقانون بوازوي (<span class="en-term">Poiseuille's Law: Flow &prop; r&#8308;/L</span>).</li>
+                <li><strong>خط الوريد <bdi dir="ltr" class="paren-unit">(<span class="en-term">Vascular Access</span>)</bdi>:</strong> تركيب كانيولتين واسعتين وقصيرتين (<span class="math-pill">Two Large-Bore 14G Orange or 16G Grey Cannulas</span>) في أوردة الحفرة المرفقية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Antecubital Veins</span>)</bdi> تطبيقاً لقانون بوازوي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Poiseuille's Law: Flow &prop; r&#8308;/L</span>)</bdi>.</li>
                 <li><strong>المحلول والجرعة:</strong> ضخ <span class="math-pill">1000 mL (1 Liter)</span> من محلول متوازن دافئ (<span class="math-pill">37&deg;C</span>) — <span class="trade-pill">Ringer's Lactate / Acetate</span> (أو <span class="trade-pill">0.9% NaCl</span> في إصابات الرأس <span class="en-term">TBI</span>) خلال <span class="math-pill">10 – 20 دقيقة</span> (مع التقييم بعد كل <span class="math-pill">500 mL</span>).</li>
               </ul>
             </div>
 
             <div class="info-card" style="border-top:4px solid var(--primary);">
-              <h4 style="color:var(--primary);font-weight:900;">👶 ثانياً: بروتوكول صدمة الأطفال (<span class="en-term">Pediatric Shock Bolus</span>)</h4>
+              <h4 style="color:var(--primary);font-weight:900;">👶 ثانياً: بروتوكول صدمة الأطفال <bdi dir="ltr" class="paren-unit">(<span class="en-term">Pediatric Shock Bolus</span>)</bdi></h4>
               <ul class="clinical-list" style="margin-top:0.35rem;font-size:0.89rem;">
                 <li><strong>الجرعة الهجومية المحسوبة بالوزن:</strong> <span class="math-pill">20 mL/kg</span> من <span class="trade-pill">Ringer's Lactate</span> أو <span class="trade-pill">Normal Saline 0.9%</span> (مثال: طفل <span class="math-pill">10 kg</span> يأخذ <span class="math-pill">200 mL</span>؛ وفي حالات الاشتباه بضعف عضلة القلب أو سوء التغذية الحاد نعطي <span class="math-pill">10 mL/kg</span> بحذر).</li>
-                <li><strong>طريقة الإعطاء وسقف الـ 2 Boluses:</strong> تُدفع بالسرنجة عبر وصلة ثلاثية (<span class="en-term">Push-Pull Technique over 5–10 min</span>). <strong>قاعدة المشرف:</strong> إذا لم يستجب الطفل بعد دفعتين (<span class="math-pill">Max 40 mL/kg</span>)، توقف عن البلوريات فوراً وابدأ <span class="en-term">Packed RBCs (10 mL/kg)</span> أو <span class="generic-pill">Epinephrine/Norepinephrine</span>!</li>
+                <li><strong>طريقة الإعطاء وسقف الـ 2 Boluses:</strong> تُدفع بالسرنجة عبر وصلة ثلاثية <bdi dir="ltr">(&#8288;<span class="en-term">Push-Pull Technique over 5–10 min</span>&#8288;)</bdi>. <strong>قاعدة المشرف:</strong> إذا لم يستجب الطفل بعد دفعتين (<span class="math-pill">Max 40 mL/kg</span>)، توقف عن البلوريات فوراً وابدأ <span class="en-term">Packed RBCs (10 mL/kg)</span> أو <span class="generic-pill">Epinephrine/Norepinephrine</span>!</li>
               </ul>
             </div>
           </div>
 
-          <h3 class="section-h3">2. مصفوفة تقييم الاستجابة بعد الدفعة الأولى (<span class="en-term">ATLS 10th Ed Hemodynamic Response Matrix</span>)</h3>
+          <h3 class="section-h3">2. مصفوفة تقييم الاستجابة بعد الدفعة الأولى <bdi dir="ltr">(&#8288;<span class="en-term">ATLS 10th Ed Hemodynamic Response Matrix</span>&#8288;)</bdi></h3>
           <div class="table-wrap">
             <table class="clinical-table">
               <thead>
@@ -1938,33 +1958,33 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>1. استجابة سريعة ومستقرة (<span class="en-term">Rapid Responders</span>)</strong></td>
-                  <td>يرتد الضغط للطبيعي، يهدأ النبض (<span class="math-pill">HR &lt; 100</span>)، <span class="math-pill">CRT &lt; 2 sec</span>، ويستعيد المريض وعيه وإخراج البول.</td>
-                  <td>فقدان بسيط إلى متوسط (<span class="math-pill">&lt; 15–20%</span> من حجم الدم)، والنزيف أو الفقد قد توقف.</td>
-                  <td>تهدئة معدل المحاليل فوراً إلى معدل السوائل الحافظة وتعويض العجز المتبقي (<span class="en-term">Maintenance + Deficit</span>) مع عمل فصيلة دم احتياطية.</td>
+                  <td data-label="فئة الاستجابة بعد الـ Bolus"><strong>1. استجابة سريعة ومستقرة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Rapid Responders</span>)</bdi></strong></td>
+                  <td data-label="العلامات السريرية بجانب السرير">يرتد الضغط للطبيعي، يهدأ النبض (<span class="math-pill">HR &lt; 100</span>)، <span class="math-pill">CRT &lt; 2 sec</span>، ويستعيد المريض وعيه وإخراج البول.</td>
+                  <td data-label="التفسير الفسيولوجي وحجم الفقد">فقدان بسيط إلى متوسط (<span class="math-pill">&lt; 15–20%</span> من حجم الدم)، والنزيف أو الفقد قد توقف.</td>
+                  <td data-label="القرار التنفيذي الفوري لقلمك">تهدئة معدل المحاليل فوراً إلى معدل السوائل الحافظة وتعويض العجز المتبقي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Maintenance + Deficit</span>)</bdi> مع عمل فصيلة دم احتياطية.</td>
                 </tr>
                 <tr>
-                  <td><strong>2. استجابة عابرة مؤقتة (<span class="en-term">Transient Responders</span>)</strong></td>
-                  <td>يتحسن الضغط والنبض مؤقتاً أثناء الضخ، ثم يعاود الهبوط والتسرع بمجرد إيقاف الـ Bolus.</td>
-                  <td>فقدان مستمر ومتوسط إلى شديد (<span class="math-pill">20% – 40%</span> من حجم الدم)؛ <strong>النزيف الداخلي ما زال نشطاً!</strong></td>
-                  <td>بدء نقل الدم الفوري (<span class="en-term">Type-Specific Packed RBCs + FFP</span>) + استدعاء الجراح فوراً لغرفة العمليات لإيقاف مصدر النزيف.</td>
+                  <td data-label="فئة الاستجابة بعد الـ Bolus"><strong>2. استجابة عابرة مؤقتة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Transient Responders</span>)</bdi></strong></td>
+                  <td data-label="العلامات السريرية بجانب السرير">يتحسن الضغط والنبض مؤقتاً أثناء الضخ، ثم يعاود الهبوط والتسرع بمجرد إيقاف الـ Bolus.</td>
+                  <td data-label="التفسير الفسيولوجي وحجم الفقد">فقدان مستمر ومتوسط إلى شديد (<span class="math-pill">20% – 40%</span> من حجم الدم)؛ <strong>النزيف الداخلي ما زال نشطاً!</strong></td>
+                  <td data-label="القرار التنفيذي الفوري لقلمك">بدء نقل الدم الفوري <bdi dir="ltr">(&#8288;<span class="en-term">Type-Specific Packed RBCs + FFP</span>&#8288;)</bdi> + استدعاء الجراح فوراً لغرفة العمليات لإيقاف مصدر النزيف.</td>
                 </tr>
                 <tr>
-                  <td><strong>3. انعدام الاستجابة (<span class="en-term">Minimal or Non-Responders</span>)</strong></td>
-                  <td>لا يوجد أي تحسن؛ الضغط منهار، الأطراف باردة، والوعي متدهور رغم ضخ المحلول.</td>
-                  <td>نزيف كارثي (<span class="math-pill">&gt; 40%</span> من الدم) <strong>أو أن التشخيص خاطئ والصدمة قلبية/انسدادية (<span class="en-term">Cardiogenic / Tamponade / Tension PTX</span>)!</strong></td>
-                  <td>تفعيل بروتوكول نقل الدم الضخم (<span class="en-term">Massive Transfusion Protocol 1:1:1 + Tranexamic Acid 1g IV</span>) + سونار <span class="en-term">FAST / RUSH</span> + غرفة العمليات فوراً.</td>
+                  <td data-label="فئة الاستجابة بعد الـ Bolus"><strong>3. انعدام الاستجابة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Minimal or Non-Responders</span>)</bdi></strong></td>
+                  <td data-label="العلامات السريرية بجانب السرير">لا يوجد أي تحسن؛ الضغط منهار، الأطراف باردة، والوعي متدهور رغم ضخ المحلول.</td>
+                  <td data-label="التفسير الفسيولوجي وحجم الفقد">نزيف كارثي (<span class="math-pill">&gt; 40%</span> من الدم) <strong>أو أن التشخيص خاطئ والصدمة قلبية/انسدادية <bdi dir="ltr">(&#8288;<span class="en-term">Cardiogenic / Tamponade / Tension PTX</span>&#8288;)</bdi>!</strong></td>
+                  <td data-label="القرار التنفيذي الفوري لقلمك">تفعيل بروتوكول نقل الدم الضخم <bdi dir="ltr">(&#8288;<span class="en-term">Massive Transfusion Protocol 1:1:1 + Tranexamic Acid 1g IV</span>&#8288;)</bdi> + سونار <span class="en-term">FAST / RUSH</span> + غرفة العمليات فوراً.</td>
                 </tr>
               </tbody>
             </table>
           </div>
 
-          <h3 class="section-h3">3. فخ الإفراط البلوري (<span class="en-term">Crystalloid Overload &amp; Lethal Triad</span>) ومبدأ (<span class="en-term">Permissive Hypotension</span>)</h3>
+          <h3 class="section-h3">3. فخ الإفراط البلوري <bdi dir="ltr">(&#8288;<span class="en-term">Crystalloid Overload &amp; Lethal Triad</span>&#8288;)</bdi> ومبدأ <bdi dir="ltr" class="paren-unit">(<span class="en-term">Permissive Hypotension</span>)</bdi></h3>
           <div class="alert-box alert-danger">
-            <strong>🩸 قانون الضغط المنخفض المسموح به في الحوادث (<span class="en-term">Damage Control Resuscitation &amp; Permissive Hypotension</span>):</strong>
-            ضخ 3 إلى 4 لترات من المحاليل لمريض حادثة ينزف داخلياً يرفع الضغط الهيدروستاتيكي فيطرد الجلطة الهشة المتكونة على الشريان المقطوع (<span class="en-term">"Popping the Clot"</span>)، ويخفف الصفائح وعوامل التجلط (<span class="en-term">Dilutional Coagulopathy</span>)، ويبرد المريض (<span class="en-term">Hypothermia</span>) ويزيد الحموضة (<span class="en-term">Acidosis</span>) — وهو <strong>ثالوث الموت (<span class="en-term">The Lethal Triad of Trauma</span>)</strong>!
+            <strong>🩸 قانون الضغط المنخفض المسموح به في الحوادث <bdi dir="ltr">(&#8288;<span class="en-term">Damage Control Resuscitation &amp; Permissive Hypotension</span>&#8288;)</bdi>:</strong>
+            ضخ 3 إلى 4 لترات من المحاليل لمريض حادثة ينزف داخلياً يرفع الضغط الهيدروستاتيكي فيطرد الجلطة الهشة المتكونة على الشريان المقطوع <bdi dir="ltr" class="paren-unit">(<span class="en-term">"Popping the Clot"</span>)</bdi>، ويخفف الصفائح وعوامل التجلط <bdi dir="ltr" class="paren-unit">(<span class="en-term">Dilutional Coagulopathy</span>)</bdi>، ويبرد المريض <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hypothermia</span>)</bdi> ويزيد الحموضة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Acidosis</span>)</bdi> — وهو <strong>ثالوث الموت <bdi dir="ltr" class="paren-unit">(<span class="en-term">The Lethal Triad of Trauma</span>)</bdi></strong>!
             <br>• <strong>القاعدة:</strong> قبل ربط الشريان جراحياً، حافظ على ضغط انقباضي <span class="math-pill">Systolic BP = 80 – 90 mmHg</span> (<span class="math-pill">MAP &ge; 60–65 mmHg</span>) فقط مع تدفئة جميع المحاليل (<span class="math-pill">37&deg;C</span>).
-            <br>• <strong>الاستثناء الصارم:</strong> إذا وُجدت إصابة دماغية مصاحبة (<span class="en-term">Traumatic Brain Injury — TBI</span>)، يُمنع الـ <span class="en-term">Permissive Hypotension</span> قطعياً، ويجب رفع الضغط الانقباضي إلى <strong><span class="math-pill">SBP &ge; 110 mmHg</span> (<span class="math-pill">MAP &ge; 80 mmHg</span>)</strong> بـ <span class="trade-pill">0.9% NaCl</span> والدم ورافعات الضغط لحماية تروية المخ (<span class="en-term">CPP = MAP - ICP</span>)!
+            <br>• <strong>الاستثناء الصارم:</strong> إذا وُجدت إصابة دماغية مصاحبة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Traumatic Brain Injury — TBI</span>)</bdi>، يُمنع الـ <span class="en-term">Permissive Hypotension</span> قطعياً، ويجب رفع الضغط الانقباضي إلى <strong><span class="math-pill">SBP &ge; 110 mmHg</span> (<span class="math-pill">MAP &ge; 80 mmHg</span>)</strong> بـ <span class="trade-pill">0.9% NaCl</span> والدم ورافعات الضغط لحماية تروية المخ <bdi dir="ltr" class="paren-unit">(<span class="en-term">CPP = MAP - ICP</span>)</bdi>!
           </div>
         </div>
       </article>
@@ -1977,56 +1997,56 @@
           <div class="micro-header-left">
             <input type="checkbox" class="micro-complete-cb" data-id="ms4" onchange="onCompleteChange(this, event)" />
             <span class="micro-num-badge">Micro-Section 4 • Subsection B</span>
-            <h2 class="micro-title">هندسة السوائل الحافظة اليومية، قاعدة (<span class="en-term">Holliday-Segar 4-2-1 Rule</span>)، وحسابات أمبول البوتاسيوم (<span class="trade-pill">KCl 15% Safety</span>)</h2>
+            <h2 class="micro-title">هندسة السوائل الحافظة اليومية، قاعدة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Holliday-Segar 4-2-1 Rule</span>)</bdi>، وحسابات أمبول البوتاسيوم (<span class="trade-pill">KCl 15% Safety</span>)</h2>
           </div>
           <span>▼</span>
         </div>
         <div class="micro-body">
-          <h3 class="section-h3">1. معادلة هوليداي-سيجار (<span class="en-term">The Holliday-Segar 4-2-1 Hourly &amp; 100-50-20 Daily Rule</span>)</h3>
+          <h3 class="section-h3">1. معادلة هوليداي-سيجار <bdi dir="ltr">(&#8288;<span class="en-term">The Holliday-Segar 4-2-1 Hourly &amp; 100-50-20 Daily Rule</span>&#8288;)</bdi></h3>
           <p style="margin-bottom:0.65rem;">
-            تُحسب السوائل الحافظة اليومية (<span class="en-term">Maintenance Fluids</span>) للمريض الممنوع من الفم (<span class="en-term">NPO</span>) بعد استقرار دورته الدموية لتعويض الفقد البولي والفقد غير المحسوس (<span class="en-term">Insensible Losses via Skin &amp; Lungs</span>):
+            تُحسب السوائل الحافظة اليومية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Maintenance Fluids</span>)</bdi> للمريض الممنوع من الفم <bdi dir="ltr" class="paren-unit">(<span class="en-term">NPO</span>)</bdi> بعد استقرار دورته الدموية لتعويض الفقد البولي والفقد غير المحسوس <bdi dir="ltr">(&#8288;<span class="en-term">Insensible Losses via Skin &amp; Lungs</span>&#8288;)</bdi>:
           </p>
           <div class="table-wrap">
             <table class="clinical-table">
               <thead>
                 <tr>
-                  <th>شريحة وزن الجسم (<span class="en-term">Body Weight Bracket</span>)</th>
-                  <th>المعدل بالساعة (<span class="en-term">Hourly 4-2-1 Rule</span>)</th>
-                  <th>المعدل اليومي (<span class="en-term">Daily 100-50-20 Rule</span>)</th>
+                  <th>شريحة وزن الجسم <bdi dir="ltr" class="paren-unit">(<span class="en-term">Body Weight Bracket</span>)</bdi></th>
+                  <th>المعدل بالساعة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hourly 4-2-1 Rule</span>)</bdi></th>
+                  <th>المعدل اليومي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Daily 100-50-20 Rule</span>)</bdi></th>
                   <th>مثال تطبيقي مباشر بجانب السرير</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>أول 10 كجم (<span class="math-pill">First 10 kg: 1 – 10 kg</span>)</strong></td>
-                  <td><strong><span class="math-pill">4 mL / kg / hour</span></strong></td>
-                  <td><span class="math-pill">100 mL / kg / day</span></td>
-                  <td>رضيع <span class="math-pill">8 kg</span>: <span class="math-pill">8 &times; 4 = 32 mL/hr</span> (<span class="math-pill">768 mL/day</span>).</td>
+                  <td data-label="شريحة وزن الجسم ( Body Weight Bracket )"><strong>أول 10 كجم (<span class="math-pill">First 10 kg: 1 – 10 kg</span>)</strong></td>
+                  <td data-label="المعدل بالساعة ( Hourly 4-2-1 Rule )"><strong><span class="math-pill">4 mL / kg / hour</span></strong></td>
+                  <td data-label="المعدل اليومي ( Daily 100-50-20 Rule )"><span class="math-pill">100 mL / kg / day</span></td>
+                  <td data-label="مثال تطبيقي مباشر بجانب السرير">رضيع <span class="math-pill">8 kg</span>: <span class="math-pill">8 &times; 4 = 32 mL/hr</span> (<span class="math-pill">768 mL/day</span>).</td>
                 </tr>
                 <tr>
-                  <td><strong>ثاني 10 كجم (<span class="math-pill">Second 10 kg: 11 – 20 kg</span>)</strong></td>
-                  <td><span class="math-pill">40 mL/h</span> + <strong><span class="math-pill">2 mL/kg/h</span> لكل كجم فوق 10</strong></td>
-                  <td><span class="math-pill">1000 mL</span> + <span class="math-pill">50 mL/kg/day</span> فوق 10</td>
-                  <td>طفل <span class="math-pill">15 kg</span>: <span class="math-pill">40 + (5 &times; 2) = 50 mL/hr</span> (<span class="math-pill">1200 mL/day</span>).</td>
+                  <td data-label="شريحة وزن الجسم ( Body Weight Bracket )"><strong>ثاني 10 كجم (<span class="math-pill">Second 10 kg: 11 – 20 kg</span>)</strong></td>
+                  <td data-label="المعدل بالساعة ( Hourly 4-2-1 Rule )"><span class="math-pill">40 mL/h</span> + <strong><span class="math-pill">2 mL/kg/h</span> لكل كجم فوق 10</strong></td>
+                  <td data-label="المعدل اليومي ( Daily 100-50-20 Rule )"><span class="math-pill">1000 mL</span> + <span class="math-pill">50 mL/kg/day</span> فوق 10</td>
+                  <td data-label="مثال تطبيقي مباشر بجانب السرير">طفل <span class="math-pill">15 kg</span>: <span class="math-pill">40 + (5 &times; 2) = 50 mL/hr</span> (<span class="math-pill">1200 mL/day</span>).</td>
                 </tr>
                 <tr>
-                  <td><strong>ما يزيد عن 20 كجم (<span class="math-pill">Each kg &gt; 20 kg</span>)</strong></td>
-                  <td><span class="math-pill">60 mL/h</span> + <strong><span class="math-pill">1 mL/kg/h</span> لكل كجم فوق 20</strong></td>
-                  <td><span class="math-pill">1500 mL</span> + <span class="math-pill">20 mL/kg/day</span> فوق 20</td>
-                  <td>بالغ <span class="math-pill">70 kg</span>: <span class="math-pill">40 + 20 + (50 &times; 1) = 110 mL/hr</span> (<span class="math-pill">2640 mL/day</span>).</td>
+                  <td data-label="شريحة وزن الجسم ( Body Weight Bracket )"><strong>ما يزيد عن 20 كجم (<span class="math-pill">Each kg &gt; 20 kg</span>)</strong></td>
+                  <td data-label="المعدل بالساعة ( Hourly 4-2-1 Rule )"><span class="math-pill">60 mL/h</span> + <strong><span class="math-pill">1 mL/kg/h</span> لكل كجم فوق 20</strong></td>
+                  <td data-label="المعدل اليومي ( Daily 100-50-20 Rule )"><span class="math-pill">1500 mL</span> + <span class="math-pill">20 mL/kg/day</span> فوق 20</td>
+                  <td data-label="مثال تطبيقي مباشر بجانب السرير">بالغ <span class="math-pill">70 kg</span>: <span class="math-pill">40 + 20 + (50 &times; 1) = 110 mL/hr</span> (<span class="math-pill">2640 mL/day</span>).</td>
                 </tr>
               </tbody>
             </table>
           </div>
 
-          <h3 class="section-h3">2. الاحتياجات اليومية من الأملاح (<span class="en-term">Daily Electrolyte Mandate</span>) وتشريح أمبول البوتاسيوم بمصر</h3>
+          <h3 class="section-h3">2. الاحتياجات اليومية من الأملاح <bdi dir="ltr" class="paren-unit">(<span class="en-term">Daily Electrolyte Mandate</span>)</bdi> وتشريح أمبول البوتاسيوم بمصر</h3>
           <div class="grid-2">
             <div class="info-card" style="border-right:5px solid var(--primary);">
               <h4 style="color:var(--primary);font-weight:900;">🧂 الاحتياج الفسيولوجي اليومي وصياغة الأوامر</h4>
               <ul class="clinical-list" style="margin-top:0.35rem;font-size:0.88rem;">
-                <li><strong>الصوديوم (<span class="en-term">Sodium — Na+</span>):</strong> <span class="math-pill">1 – 2 mEq / kg / day</span> (أو <span class="math-pill">2–3 mEq/100 mL</span>).</li>
-                <li><strong>البوتاسيوم (<span class="en-term">Potassium — K+</span>):</strong> <span class="math-pill">0.5 – 1 mEq / kg / day</span> (يُضاف فقط بعد التأكد من أن المريض يدر بولاً <span class="en-term">Confirmed Urine Output</span>!).</li>
-                <li><strong>الجلوكوز المانع للكيتونات (<span class="en-term">Protein-Sparing Dextrose</span>):</strong> <span class="math-pill">100 – 150 g/day</span> في البالغين (أو <span class="trade-pill">D5W in 0.45% / 0.9% NaCl</span> في الأطفال) لمنع <span class="en-term">Starvation Ketosis &amp; Hypoglycemia</span>.</li>
+                <li><strong>الصوديوم <bdi dir="ltr" class="paren-unit">(<span class="en-term">Sodium — Na+</span>)</bdi>:</strong> <span class="math-pill">1 – 2 mEq / kg / day</span> (أو <span class="math-pill">2–3 mEq/100 mL</span>).</li>
+                <li><strong>البوتاسيوم <bdi dir="ltr" class="paren-unit">(<span class="en-term">Potassium — K+</span>)</bdi>:</strong> <span class="math-pill">0.5 – 1 mEq / kg / day</span> (يُضاف فقط بعد التأكد من أن المريض يدر بولاً <span class="en-term">Confirmed Urine Output</span>!).</li>
+                <li><strong>الجلوكوز المانع للكيتونات <bdi dir="ltr" class="paren-unit">(<span class="en-term">Protein-Sparing Dextrose</span>)</bdi>:</strong> <span class="math-pill">100 – 150 g/day</span> في البالغين (أو <span class="trade-pill">D5W in 0.45% / 0.9% NaCl</span> في الأطفال) لمنع <span class="en-term">Starvation Ketosis &amp; Hypoglycemia</span>.</li>
               </ul>
             </div>
 
@@ -2034,7 +2054,7 @@
               <h4 style="color:var(--danger);font-weight:900;">☠️ قانون أمبول البوتاسيوم المصري (<span class="trade-pill">Potassium Chloride 15% — 10 mL Amp</span>)</h4>
               <p style="font-size:0.88rem;margin-top:0.35rem;">
                 • يحتوي أمبول <span class="trade-pill">KCl 15% (10 mL)</span> المتوفر بمستشفيات مصر على <strong><span class="math-pill">20 mEq K+</span></strong> (أي أن كل <span class="math-pill">1 mL = 2 mEq K+</span>، ونصف الأمبول <span class="math-pill">5 mL = 10 mEq K+</span>).<br>
-                • <strong>الحظر الجنائي المطلق:</strong> <strong><span class="act-stop">NEVER IV PUSH POTASSIUM!</span></strong> حقن البوتاسيوم المباشر في الوريد يرفع بوتاسيوم الشرايين التاجية لحظياً ويشل استقطاب عضلة القلب ويسبب توقف القلب الفوري في الانبساط (<span class="en-term">Refractory Diastolic Cardiac Arrest / Asystole</span>)!<br>
+                • <strong>الحظر الجنائي المطلق:</strong> <strong><span class="act-stop">NEVER IV PUSH POTASSIUM!</span></strong> حقن البوتاسيوم المباشر في الوريد يرفع بوتاسيوم الشرايين التاجية لحظياً ويشل استقطاب عضلة القلب ويسبب توقف القلب الفوري في الانبساط <bdi dir="ltr">(&#8288;<span class="en-term">Refractory Diastolic Cardiac Arrest / Asystole</span>&#8288;)</bdi>!<br>
                 • <strong>قواعد التخفيف الآمن:</strong> أقصى تركيز في وريد طرفي <span class="math-pill">&le; 40 mEq/L</span> (أي نصف أمبول <span class="math-pill">10 mEq</span> لكل زجاجة <span class="math-pill">500 mL</span>)، وأقصى سرعة تسريب في الوريد الطرفي <strong><span class="math-pill">&le; 10 mEq/hour</span></strong>!
               </p>
             </div>
@@ -2050,40 +2070,40 @@
           <div class="micro-header-left">
             <input type="checkbox" class="micro-complete-cb" data-id="ms5" onchange="onCompleteChange(this, event)" />
             <span class="micro-num-badge">Micro-Section 5 • Subsection C</span>
-            <h2 class="micro-title">معارك الصوديوم الحادة (<span class="en-term">Dysnatremia</span>)، بروتوكول الملح المفرط (<span class="math-pill">Hypertonic Saline 3% — 100 mL Rule</span>)، ومنع متلازمة (<span class="en-term">CPM / Locked-in Syndrome</span>)</h2>
+            <h2 class="micro-title">معارك الصوديوم الحادة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Dysnatremia</span>)</bdi>، بروتوكول الملح المفرط (<span class="math-pill">Hypertonic Saline 3% — 100 mL Rule</span>)، ومنع متلازمة <bdi dir="ltr" class="paren-unit">(<span class="en-term">CPM / Locked-in Syndrome</span>)</bdi></h2>
           </div>
           <span>▼</span>
         </div>
         <div class="micro-body">
-          <h3 class="section-h3">1. نقص الصوديوم الحاد المصحوب بأعراض عصبية (<span class="en-term">Severe Symptomatic Hyponatremia: Seizures &amp; Coma</span>)</h3>
+          <h3 class="section-h3">1. نقص الصوديوم الحاد المصحوب بأعراض عصبية <bdi dir="ltr">(&#8288;<span class="en-term">Severe Symptomatic Hyponatremia: Seizures &amp; Coma</span>&#8288;)</bdi></h3>
           <p style="margin-bottom:0.65rem;">
-            عندما ينخفض صوديوم البلازما (<span class="math-pill">Serum Na+ &lt; 125–120 mEq/L</span>) بشكل حاد، يندفع الماء الحر من الأوعية إلى داخل خلايا المخ مسبباً وذمة دماغية حادة (<span class="en-term">Acute Cytotoxic Brain Edema</span>) وتشنجات صرعية وفتق جذع الدماغ (<span class="en-term">Uncal/Tonsillar Brain Herniation</span>).
+            عندما ينخفض صوديوم البلازما (<span class="math-pill">Serum Na+ &lt; 125–120 mEq/L</span>) بشكل حاد، يندفع الماء الحر من الأوعية إلى داخل خلايا المخ مسبباً وذمة دماغية حادة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Acute Cytotoxic Brain Edema</span>)</bdi> وتشنجات صرعية وفتق جذع الدماغ <bdi dir="ltr">(&#8288;<span class="en-term">Uncal/Tonsillar Brain Herniation</span>&#8288;)</bdi>.
           </p>
           <div class="grid-2">
             <div class="alert-box alert-danger" style="margin:0;">
               <strong>🚀 بروتوكول الإنقاذ الفوري بالملح المفرط (<span class="trade-pill">Hypertonic Saline 3%</span> — ESICM Guideline):</strong>
               <ul class="clinical-list" style="margin-top:0.4rem;margin-bottom:0;">
                 <li><strong>الهدف الفوري في أول ساعة:</strong> رفع الصوديوم بمقدار <strong><span class="math-pill">4 – 6 mEq/L</span> فقط</strong> (كافٍ لخفض ضغط الجمجمة بنسبة 50% وإيقاف التشنجات فوراً!).</li>
-                <li><strong>جرعة البالغين (<span class="en-term">The 100 mL Bolus Rule</span>):</strong> ضخ <strong><span class="math-pill">100 mL</span> من <span class="trade-pill">Hypertonic Saline 3%</span></strong> وريدياً على مدار <span class="math-pill">10 – 15 دقيقة</span> (تُكرر بحد أقصى مرتين إضافيتين [<span class="math-pill">Max 300 mL</span>] إذا استمر التشنج).</li>
+                <li><strong>جرعة البالغين <bdi dir="ltr" class="paren-unit">(<span class="en-term">The 100 mL Bolus Rule</span>)</bdi>:</strong> ضخ <strong><span class="math-pill">100 mL</span> من <span class="trade-pill">Hypertonic Saline 3%</span></strong> وريدياً على مدار <span class="math-pill">10 – 15 دقيقة</span> (تُكرر بحد أقصى مرتين إضافيتين [<span class="math-pill">Max 300 mL</span>] إذا استمر التشنج).</li>
                 <li><strong>جرعة الأطفال:</strong> <strong><span class="math-pill">2 mL/kg</span> من <span class="trade-pill">Hypertonic Saline 3%</span></strong> على مدار <span class="math-pill">10 – 15 دقيقة</span>.</li>
               </ul>
             </div>
 
             <div class="alert-box alert-warning" style="margin:0;">
-              <strong>🛑 فخ التصحيح السريع ودمار جذع المخ (<span class="en-term">Central Pontine Myelinolysis [CPM] / ODS</span>):</strong>
+              <strong>🛑 فخ التصحيح السريع ودمار جذع المخ <bdi dir="ltr">(&#8288;<span class="en-term">Central Pontine Myelinolysis [CPM] / ODS</span>&#8288;)</bdi>:</strong>
               <ul class="clinical-list" style="margin-top:0.4rem;margin-bottom:0;">
-                <li><strong>الآلية الكارثية:</strong> في نقص الصوديوم المزمن، تطرد خلايا المخ المواد الأوزموزية العضوية؛ فإذا رفعت الصوديوم بسرعة، ينكمش جسر المخ (<span class="en-term">Pons</span>) ويتدمر غلاف المايلين، فيصاب المريض بعد 2–5 أيام بشلل رباعي كامل مع بقاء الوعي وحركة العين فقط (<strong><span class="en-term">Locked-in Syndrome</span></strong>)!</li>
+                <li><strong>الآلية الكارثية:</strong> في نقص الصوديوم المزمن، تطرد خلايا المخ المواد الأوزموزية العضوية؛ فإذا رفعت الصوديوم بسرعة، ينكمش جسر المخ <bdi dir="ltr" class="paren-unit">(<span class="en-term">Pons</span>)</bdi> ويتدمر غلاف المايلين، فيصاب المريض بعد 2–5 أيام بشلل رباعي كامل مع بقاء الوعي وحركة العين فقط (<strong><span class="en-term">Locked-in Syndrome</span></strong>)!</li>
                 <li><strong>سقف السرعة الحديدي:</strong> <strong>يُحظر رفع الصوديوم بأكثر من <span class="math-pill">&le; 8 mEq/L</span> في الـ 24 ساعة الأولى</strong> (أو <span class="math-pill">&le; 18 mEq/L</span> في 48 ساعة).</li>
               </ul>
             </div>
           </div>
 
-          <h3 class="section-h3">2. فخ نقص الصوديوم الكاذب في ارتفاع السكر (<span class="en-term">Hyperglycemic Translocational Pseudohyponatremia</span>) وإدارة فرط الصوديوم (<span class="en-term">Hypernatremia</span>)</h3>
+          <h3 class="section-h3">2. فخ نقص الصوديوم الكاذب في ارتفاع السكر <bdi dir="ltr">(&#8288;<span class="en-term">Hyperglycemic Translocational Pseudohyponatremia</span>&#8288;)</bdi> وإدارة فرط الصوديوم <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hypernatremia</span>)</bdi></h3>
           <ul class="clinical-list">
-            <li><strong>قانون تصحيح الصوديوم مع الجلوكوز (<span class="en-term">Katz / Hillier Formula</span>):</strong> كل ارتفاع في سكر الدم بمقدار <span class="math-pill">100 mg/dL</span> فوق الـ 100 يسحب الماء من الخلايا للأوعية فيخفض الصوديوم المقاس ظاهرياً بمقدار <span class="math-pill">1.6 mEq/L</span> (<span class="math-pill">Corrected Na+ = Measured Na + 1.6 &times; [(Glucose - 100) / 100]</span>). إذا كان المريض واعياً وسكره <span class="math-pill">500 mg/dL</span> وصوديومه <span class="math-pill">125 mEq/L</span>، فصوديومه الحقيقي هو <span class="math-pill">131.4 mEq/L</span> ولا يحتاج لملح 3% مطلقاً!</li>
-            <li><strong>إدارة فرط الصوديوم (<span class="en-term">Hypernatremia: Na+ &gt; 145 mEq/L</span>):</strong>
+            <li><strong>قانون تصحيح الصوديوم مع الجلوكوز <bdi dir="ltr" class="paren-unit">(<span class="en-term">Katz / Hillier Formula</span>)</bdi>:</strong> كل ارتفاع في سكر الدم بمقدار <span class="math-pill">100 mg/dL</span> فوق الـ 100 يسحب الماء من الخلايا للأوعية فيخفض الصوديوم المقاس ظاهرياً بمقدار <span class="math-pill">1.6 mEq/L</span> (<span class="math-pill">Corrected Na+ = Measured Na + 1.6 &times; [(Glucose - 100) / 100]</span>). إذا كان المريض واعياً وسكره <span class="math-pill">500 mg/dL</span> وصوديومه <span class="math-pill">125 mEq/L</span>، فصوديومه الحقيقي هو <span class="math-pill">131.4 mEq/L</span> ولا يحتاج لملح 3% مطلقاً!</li>
+            <li><strong>إدارة فرط الصوديوم <bdi dir="ltr">(&#8288;<span class="en-term">Hypernatremia: Na+ &gt; 145 mEq/L</span>&#8288;)</bdi>:</strong>
               1) إذا كان المريض في صدمة وهبوط ضغط، <strong>أنعشه أولاً بمحلول متساوي التوتر (<span class="trade-pill">0.9% NaCl</span>)</strong> لإنقاذ الدورة الدموية.<br>
-              2) بعد استقرار الضغط، احسب عجز الماء الحر (<span class="math-pill">Free Water Deficit = TBW &times; [(Current Na / 140) - 1]</span>) وعوضه بماء حر عبر الرايل (<span class="en-term">Enteral Free Water</span>) أو <span class="trade-pill">D5W / 0.45% NaCl</span> وريدياً، <strong>بسرعة خفض لا تتجاوز <span class="math-pill">&le; 0.5 mEq/L/hour</span> (<span class="math-pill">Max 10 mEq/L/24h</span>)</strong> لمنع اندفاع الماء للمخ وحدوث <span class="en-term">Rebound Cerebral Edema</span>!</li>
+              2) بعد استقرار الضغط، احسب عجز الماء الحر (<span class="math-pill">Free Water Deficit = TBW &times; [(Current Na / 140) - 1]</span>) وعوضه بماء حر عبر الرايل <bdi dir="ltr" class="paren-unit">(<span class="en-term">Enteral Free Water</span>)</bdi> أو <span class="trade-pill">D5W / 0.45% NaCl</span> وريدياً، <strong>بسرعة خفض لا تتجاوز <span class="math-pill">&le; 0.5 mEq/L/hour</span> (<span class="math-pill">Max 10 mEq/L/24h</span>)</strong> لمنع اندفاع الماء للمخ وحدوث <span class="en-term">Rebound Cerebral Edema</span>!</li>
           </ul>
         </div>
       </article>
@@ -2096,26 +2116,26 @@
           <div class="micro-header-left">
             <input type="checkbox" class="micro-complete-cb" data-id="ms6" onchange="onCompleteChange(this, event)" />
             <span class="micro-num-badge">Micro-Section 6 • Subsection C</span>
-            <h2 class="micro-title">خديعة الجلوكوز (<span class="en-term">The Glucose 5% Bolus Fallacy</span>) وفخاخ محاليل الأطفال في الاستقبال المصري (<span class="en-term">Pediatric ER Fluid Traps</span>)</h2>
+            <h2 class="micro-title">خديعة الجلوكوز <bdi dir="ltr" class="paren-unit">(<span class="en-term">The Glucose 5% Bolus Fallacy</span>)</bdi> وفخاخ محاليل الأطفال في الاستقبال المصري <bdi dir="ltr" class="paren-unit">(<span class="en-term">Pediatric ER Fluid Traps</span>)</bdi></h2>
           </div>
           <span>▼</span>
         </div>
         <div class="micro-body">
           <div class="alert-box alert-danger">
-            <strong>🚨 الكارثة الموروثة في استقبال الأطفال بمصر:</strong> إعطاء زجاجة <span class="trade-pill">Glucose 5% (D5W)</span> كجرعة هجومية سريعة (<span class="en-term">Bolus 20 mL/kg</span>) لطفل يعاني من صدمة جفاف نتيجة نزلة معوية! يحترق الجلوكوز خلال دقائق وتتحول الزجاجة إلى <strong>ماء مقطر حر خالٍ من الصوديوم</strong> يهرب من الأوعية إلى داخل خلايا مخ الطفل، فيفجر <strong>هبوط صوديوم تخفيفي صاعق (<span class="en-term">Acute Dilutional Hyponatremia</span>) ووذمة دماغية وتشنجات وموت جذع المخ!</strong>
+            <strong>🚨 الكارثة الموروثة في استقبال الأطفال بمصر:</strong> إعطاء زجاجة <span class="trade-pill">Glucose 5% (D5W)</span> كجرعة هجومية سريعة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Bolus 20 mL/kg</span>)</bdi> لطفل يعاني من صدمة جفاف نتيجة نزلة معوية! يحترق الجلوكوز خلال دقائق وتتحول الزجاجة إلى <strong>ماء مقطر حر خالٍ من الصوديوم</strong> يهرب من الأوعية إلى داخل خلايا مخ الطفل، فيفجر <strong>هبوط صوديوم تخفيفي صاعق <bdi dir="ltr" class="paren-unit">(<span class="en-term">Acute Dilutional Hyponatremia</span>)</bdi> ووذمة دماغية وتشنجات وموت جذع المخ!</strong>
           </div>
 
           <h3 class="section-h3">1. القواعد الثلاث الحاكمة للجلوكوز ومحاليل الأطفال في الطوارئ</h3>
           <div class="grid-3">
             <div class="info-card" style="border-top:4px solid var(--danger);">
-              <h4 style="color:var(--danger);font-weight:900;">1. مرحلة الصدمة (<span class="en-term">Shock Phase: Zero Glucose!</span>)</h4>
+              <h4 style="color:var(--danger);font-weight:900;">1. مرحلة الصدمة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Shock Phase: Zero Glucose!</span>)</bdi></h4>
               <p style="font-size:0.88rem;margin-top:0.35rem;">
-                في مرحلة الإنعاش الهجومي (<span class="en-term">Bolus Phase</span>)، يُمنع الجلوكوز نهائياً؛ تُعطى الدفعات بنسبة 100% من <span class="trade-pill">Ringer's Lactate</span> أو <span class="trade-pill">0.9% Normal Saline</span> بجرعة <span class="math-pill">20 mL/kg</span> حتى ترتد العلامات الحيوية والـ <span class="en-term">CRT</span>.
+                في مرحلة الإنعاش الهجومي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Bolus Phase</span>)</bdi>، يُمنع الجلوكوز نهائياً؛ تُعطى الدفعات بنسبة 100% من <span class="trade-pill">Ringer's Lactate</span> أو <span class="trade-pill">0.9% Normal Saline</span> بجرعة <span class="math-pill">20 mL/kg</span> حتى ترتد العلامات الحيوية والـ <span class="en-term">CRT</span>.
               </p>
             </div>
 
             <div class="info-card" style="border-top:4px solid var(--success);">
-              <h4 style="color:var(--success);font-weight:900;">2. مرحلة الحفاظ (<span class="en-term">Maintenance: Mandatory Glucose + Saline</span>)</h4>
+              <h4 style="color:var(--success);font-weight:900;">2. مرحلة الحفاظ <bdi dir="ltr">(&#8288;<span class="en-term">Maintenance: Mandatory Glucose + Saline</span>&#8288;)</bdi></h4>
               <p style="font-size:0.88rem;margin-top:0.35rem;">
                 بعد استقرار الصدمة، يمتلك الرضيع مخزون جليكوجين كبدي ضئيلاً؛ فتركه على محلول ملح صافٍ يدخله في <span class="en-term">Hypoglycemia &amp; Starvation Ketosis</span>. هنا نتحول لمحلول <span class="trade-pill">D5W in 0.45% or 0.9% Saline</span> بمعدل معادلة <span class="math-pill">4-2-1</span> عبر جهاز <span class="en-term">Pediatric Volutrol / Soluset</span>.
               </p>
@@ -2131,8 +2151,8 @@
 
           <h3 class="section-h3">2. حظر الخلط اليدوي العشوائي ("محلول مشكل ففتي-ففتي") والتمييز بين صدمة النزيف وصدمة الجفاف</h3>
           <ul class="clinical-list">
-            <li><strong>حظر الخلط اليدوي غير المعقم (<span class="en-term">Manual "Fifty-Fifty" Mixing Trap</span>):</strong> سحب نصف زجاجة جلوكوز وخلطها يدوياً بنصف زجاجة ملح في العنبر يكسر التعقيم الوريدي ويسبب <span class="en-term">Catheter-Related Bloodstream Infection / Septic Shock</span> وأخطاء قاتلة في تركيز الصوديوم. استخدم دائماً زجاجات <span class="trade-pill">Glucose-Saline</span> المصنعة الجاهزة.</li>
-            <li><strong>إنعاش النزيف (<span class="en-term">Hemorrhagic Shock</span>) ضد إنعاش الجفاف (<span class="en-term">Dehydration Shock</span>):</strong> في النزيف يفقد المريض دماً كاملاً (<span class="en-term">RBCs, Clotting Factors, Platelets</span>)؛ لذا فالبلوريات مجرد جسر مؤقت (<span class="math-pill">Max 1L</span>) لحين تعليق الدم، بينما في النزلات المعوية يفقد المريض ماءً وأملاحاً وبيكربونات فيُعوض بالبلوريات المتوازنة (<span class="trade-pill">Ringer's Lactate</span>) وحساب العجز على مدار 24 ساعة.</li>
+            <li><strong>حظر الخلط اليدوي غير المعقم <bdi dir="ltr">(&#8288;<span class="en-term">Manual "Fifty-Fifty" Mixing Trap</span>&#8288;)</bdi>:</strong> سحب نصف زجاجة جلوكوز وخلطها يدوياً بنصف زجاجة ملح في العنبر يكسر التعقيم الوريدي ويسبب <span class="en-term">Catheter-Related Bloodstream Infection / Septic Shock</span> وأخطاء قاتلة في تركيز الصوديوم. استخدم دائماً زجاجات <span class="trade-pill">Glucose-Saline</span> المصنعة الجاهزة.</li>
+            <li><strong>إنعاش النزيف <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hemorrhagic Shock</span>)</bdi> ضد إنعاش الجفاف <bdi dir="ltr" class="paren-unit">(<span class="en-term">Dehydration Shock</span>)</bdi>:</strong> في النزيف يفقد المريض دماً كاملاً <bdi dir="ltr">(&#8288;<span class="en-term">RBCs, Clotting Factors, Platelets</span>&#8288;)</bdi>؛ لذا فالبلوريات مجرد جسر مؤقت (<span class="math-pill">Max 1L</span>) لحين تعليق الدم، بينما في النزلات المعوية يفقد المريض ماءً وأملاحاً وبيكربونات فيُعوض بالبلوريات المتوازنة (<span class="trade-pill">Ringer's Lactate</span>) وحساب العجز على مدار 24 ساعة.</li>
           </ul>
         </div>
       </article>
@@ -2145,33 +2165,33 @@
           <div class="micro-header-left">
             <input type="checkbox" class="micro-complete-cb" data-id="ms7" onchange="onCompleteChange(this, event)" />
             <span class="micro-num-badge">Micro-Section 7 • Subsection C</span>
-            <h2 class="micro-title">معركة غازات الدم وفخ الحامضية الكلورية (<span class="en-term">Hyperchloremic Metabolic Acidosis</span>) وضبط السوائل في الفشل الكلوي والقلب (<span class="en-term">AKI / CKD / CHF Rules</span>)</h2>
+            <h2 class="micro-title">معركة غازات الدم وفخ الحامضية الكلورية <bdi dir="ltr">(&#8288;<span class="en-term">Hyperchloremic Metabolic Acidosis</span>&#8288;)</bdi> وضبط السوائل في الفشل الكلوي والقلب <bdi dir="ltr" class="paren-unit">(<span class="en-term">AKI / CKD / CHF Rules</span>)</bdi></h2>
           </div>
           <span>▼</span>
         </div>
         <div class="micro-body">
-          <h3 class="section-h3">1. فخ محلول الملح 0.9% وحموضة الدم الكلورية (<span class="en-term">Normal Saline &amp; Stewart's Strong Ion Difference [SID]</span>)</h3>
+          <h3 class="section-h3">1. فخ محلول الملح 0.9% وحموضة الدم الكلورية <bdi dir="ltr">(&#8288;<span class="en-term">Normal Saline &amp; Stewart's Strong Ion Difference [SID]</span>&#8288;)</bdi></h3>
           <ul class="clinical-list">
-            <li><strong>الآلية الكيميائية (<span class="en-term">Stewart's Acid-Base Model</span>):</strong> يحتوي <span class="trade-pill">0.9% Normal Saline</span> على <span class="math-pill">154 mEq/L</span> كلورايد (مقابل <span class="math-pill">103 mEq/L</span> بالبلازما). عند ضخ أكثر من 2 لتر منه، يقفز الكلورايد بالدم (<span class="en-term">Hyperchloremia</span>) فيضيق الفارق بين الأيونات القوية (<span class="en-term">Decreased Strong Ion Difference — SID</span>) ويجبر الكلى على طرح البيكربونات (<span class="math-pill">&darr; HCO3-</span>)، مما يفجر <strong><span class="en-term">Normal Anion Gap Hyperchloremic Metabolic Acidosis</span></strong>!</li>
-            <li><strong>انقباض شرايين الكلية (<span class="en-term">Chloride-Induced Renal Vasoconstriction</span>):</strong> الكلورايد العالي يحفز الـ (<span class="en-term">Macula Densa</span>) فيسبب انقباضاً في الشرايين الكلوية الواردة (<span class="en-term">Renal Afferent Arteriolar Vasoconstriction</span>) ويخفض الـ <span class="en-term">GFR</span> ويسرع حدوث الفشل الكلوي الحاد (<span class="en-term">AKI — SMART &amp; SALT-ED Trials</span>).</li>
+            <li><strong>الآلية الكيميائية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Stewart's Acid-Base Model</span>)</bdi>:</strong> يحتوي <span class="trade-pill">0.9% Normal Saline</span> على <span class="math-pill">154 mEq/L</span> كلورايد (مقابل <span class="math-pill">103 mEq/L</span> بالبلازما). عند ضخ أكثر من 2 لتر منه، يقفز الكلورايد بالدم <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hyperchloremia</span>)</bdi> فيضيق الفارق بين الأيونات القوية <bdi dir="ltr">(&#8288;<span class="en-term">Decreased Strong Ion Difference — SID</span>&#8288;)</bdi> ويجبر الكلى على طرح البيكربونات (<span class="math-pill">&darr; HCO3-</span>)، مما يفجر <strong><span class="en-term">Normal Anion Gap Hyperchloremic Metabolic Acidosis</span></strong>!</li>
+            <li><strong>انقباض شرايين الكلية <bdi dir="ltr">(&#8288;<span class="en-term">Chloride-Induced Renal Vasoconstriction</span>&#8288;)</bdi>:</strong> الكلورايد العالي يحفز الـ <bdi dir="ltr" class="paren-unit">(<span class="en-term">Macula Densa</span>)</bdi> فيسبب انقباضاً في الشرايين الكلوية الواردة <bdi dir="ltr">(&#8288;<span class="en-term">Renal Afferent Arteriolar Vasoconstriction</span>&#8288;)</bdi> ويخفض الـ <span class="en-term">GFR</span> ويسرع حدوث الفشل الكلوي الحاد <bdi dir="ltr" class="paren-unit">(<span class="en-term">AKI — SMART &amp; SALT-ED Trials</span>)</bdi>.</li>
             <li><strong>الحل الفسيولوجي:</strong> اعتمد على المحاليل المتوازنة (<span class="trade-pill">Ringer's Lactate / Acetate</span>) في الإنعاش العام لأن الكلورايد فيها (<span class="math-pill">109 mEq/L</span>) قريب من البلازما واللاكتات/الأسيتات تتحول إلى بيكربونات ترفع الـ <span class="math-pill">pH</span>.</li>
           </ul>
 
-          <h3 class="section-h3">2. قانون تقييد السوائل في الفشل الكلوي وفشل القلب (<span class="en-term">Oliguric AKI/CKD &amp; CHF Fluid Restriction Protocol</span>)</h3>
+          <h3 class="section-h3">2. قانون تقييد السوائل في الفشل الكلوي وفشل القلب <bdi dir="ltr">(&#8288;<span class="en-term">Oliguric AKI/CKD &amp; CHF Fluid Restriction Protocol</span>&#8288;)</bdi></h3>
           <div class="grid-2">
             <div class="alert-box alert-warning" style="margin:0;">
-              <strong>🫘 معادلة السقف اليومي في الفشل الكلوي (<span class="en-term">Oliguric AKI / Dialysis Rule</span>):</strong>
+              <strong>🫘 معادلة السقف اليومي في الفشل الكلوي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Oliguric AKI / Dialysis Rule</span>)</bdi>:</strong>
               <p style="margin-top:0.35rem;font-size:0.88rem;">
-                • في المريض المستقر المصاب بقلة أو انقطاع البول (<span class="en-term">Oliguric AKI/CKD</span>)، إجمالي السوائل المسموح بها (وريدياً + فموياً + تخفيف الأدوية) طوال 24 ساعة يساوي:<br>
+                • في المريض المستقر المصاب بقلة أو انقطاع البول <bdi dir="ltr" class="paren-unit">(<span class="en-term">Oliguric AKI/CKD</span>)</bdi>، إجمالي السوائل المسموح بها (وريدياً + فموياً + تخفيف الأدوية) طوال 24 ساعة يساوي:<br>
                 <strong><span class="math-pill">Max 24h Intake = Previous 24h Urine Output (mL) + 500 mL (Insensible Losses)</span></strong>.<br>
                 • <strong>حظر الرينجر في الفشل الكلوي المتقدم:</strong> يُمنع استخدام <span class="trade-pill">Ringer's Lactate</span> كمحلول حافظ مستمر في مرضى الفشل الكلوي أو ارتفاع البوتاسيوم لاحتوائه على <span class="math-pill">K+ = 4 mEq/L</span> قد يتراكم ويسبب <span class="en-term">Lethal Hyperkalemic Arrest</span>!
               </p>
             </div>
 
             <div class="alert-box alert-danger" style="margin:0;">
-              <strong>🫀 استثناء الصدمة الحذر في مرضى القلب والكلى (<span class="en-term">The Mini-Bolus Fluid Challenge</span>):</strong>
+              <strong>🫀 استثناء الصدمة الحذر في مرضى القلب والكلى <bdi dir="ltr">(&#8288;<span class="en-term">The Mini-Bolus Fluid Challenge</span>&#8288;)</bdi>:</strong>
               <p style="margin-top:0.35rem;font-size:0.88rem;">
-                • إذا دخل مريض تاريخه كلوي أو قلبي في <strong>صدمة جفاف حقيقية مؤكدة</strong> (رئتان صافيتان تماماً و<span class="en-term">Collapsed IVC</span>)، لا نضخ 1 لتر دفعة واحدة؛ بل نعطي <strong>دفعات مصغرة محكومة (<span class="en-term">Mini-Boluses: 250 mL over 15–20 min</span>)</strong> مع وضع السماعة على قاعدة الرئتين وفحص الـ <span class="en-term">IVC</span> بالسونار بعد كل <span class="math-pill">250 mL</span>!
+                • إذا دخل مريض تاريخه كلوي أو قلبي في <strong>صدمة جفاف حقيقية مؤكدة</strong> (رئتان صافيتان تماماً و<span class="en-term">Collapsed IVC</span>)، لا نضخ 1 لتر دفعة واحدة؛ بل نعطي <strong>دفعات مصغرة محكومة <bdi dir="ltr">(&#8288;<span class="en-term">Mini-Boluses: 250 mL over 15–20 min</span>&#8288;)</bdi></strong> مع وضع السماعة على قاعدة الرئتين وفحص الـ <span class="en-term">IVC</span> بالسونار بعد كل <span class="math-pill">250 mL</span>!
               </p>
             </div>
           </div>
@@ -2186,57 +2206,57 @@
           <div class="micro-header-left">
             <input type="checkbox" class="micro-complete-cb" data-id="ms8" onchange="onCompleteChange(this, event)" />
             <span class="micro-num-badge">Micro-Section 8 • Subsection D</span>
-            <h2 class="micro-title">حلقة المراقبة الحية (<span class="en-term">The Surveillance Loop</span>): علامات الحمل الزائد، سونار الوريد الأجوف (<span class="en-term">POCUS IVC &amp; Lung B-Lines</span>)، وإخراج البول بالساعة</h2>
+            <h2 class="micro-title">حلقة المراقبة الحية <bdi dir="ltr" class="paren-unit">(<span class="en-term">The Surveillance Loop</span>)</bdi>: علامات الحمل الزائد، سونار الوريد الأجوف <bdi dir="ltr" class="paren-unit">(<span class="en-term">POCUS IVC &amp; Lung B-Lines</span>)</bdi>، وإخراج البول بالساعة</h2>
           </div>
           <span>▼</span>
         </div>
         <div class="micro-body">
-          <h3 class="section-h3">1. المصفوفة المصححة لتقييم الوريد الأجوف السفلي ورئة المريض بالسونار (<span class="en-term">Verified POCUS IVC &amp; Lung Ultrasound Matrix</span>)</h3>
+          <h3 class="section-h3">1. المصفوفة المصححة لتقييم الوريد الأجوف السفلي ورئة المريض بالسونار <bdi dir="ltr">(&#8288;<span class="en-term">Verified POCUS IVC &amp; Lung Ultrasound Matrix</span>&#8288;)</bdi></h3>
           <p style="margin-bottom:0.65rem;">
-            يُوضع مسبار السونار في النافذة تحت الرهابة (<span class="en-term">Subxiphoid View</span>) على بعد <span class="math-pill">2 cm</span> من التقاء الوريد الأجوف السفلي بالأذين الأيمن، ويُحسب معامل الانخماص التنفسي (<span class="math-pill">IVC Collapsibility Index [CI] = [(Max Diameter - Min Diameter) / Max Diameter] &times; 100</span>):
+            يُوضع مسبار السونار في النافذة تحت الرهابة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Subxiphoid View</span>)</bdi> على بعد <span class="math-pill">2 cm</span> من التقاء الوريد الأجوف السفلي بالأذين الأيمن، ويُحسب معامل الانخماص التنفسي (<span class="math-pill">IVC Collapsibility Index [CI] = [(Max Diameter - Min Diameter) / Max Diameter] &times; 100</span>):
           </p>
           <div class="table-wrap">
             <table class="clinical-table">
               <thead>
                 <tr>
-                  <th>حالة الحجم الوعائي (<span class="en-term">Volume Status</span>)</th>
-                  <th>قطر الـ <span class="en-term">IVC</span> الأقصى (<span class="en-term">Max Diameter</span>)</th>
-                  <th>الانخماص مع الشهيق (<span class="en-term">IVC Collapsibility Index</span>)</th>
-                  <th>سونار الرئة والسماعة (<span class="en-term">Lung US &amp; Auscultation</span>)</th>
+                  <th>حالة الحجم الوعائي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Volume Status</span>)</bdi></th>
+                  <th>قطر الـ <span class="en-term">IVC</span> الأقصى <bdi dir="ltr" class="paren-unit">(<span class="en-term">Max Diameter</span>)</bdi></th>
+                  <th>الانخماص مع الشهيق <bdi dir="ltr" class="paren-unit">(<span class="en-term">IVC Collapsibility Index</span>)</bdi></th>
+                  <th>سونار الرئة والسماعة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Lung US &amp; Auscultation</span>)</bdi></th>
                   <th>القرار التنفيذي الفوري لقلمك</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>1. جفاف ونقص حجم مستجيب للمحاليل (<span class="en-term">Hypovolemia / Fluid-Responder</span>)</strong></td>
-                  <td><strong>صغير ومنخمص (<span class="math-pill">&lt; 1.5 cm</span>)</strong></td>
-                  <td><strong>ينخمص بعنف مع الشهيق (<span class="math-pill">&gt; 50% Collapse</span>)</strong></td>
-                  <td>رئة جافة (<span class="en-term">A-Lines Profile</span>)، لا توجد كراكر سمعية ولا احتقان رقبة.</td>
-                  <td><span class="trade-pill">الخط الأخضر</span>: المريض متعطش للسوائل؛ ضخ الـ <span class="en-term">Fluid Bolus</span> بأمان كامل.</td>
+                  <td data-label="حالة الحجم الوعائي ( Volume Status )"><strong>1. جفاف ونقص حجم مستجيب للمحاليل <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hypovolemia / Fluid-Responder</span>)</bdi></strong></td>
+                  <td data-label="قطر الـ IVC الأقصى ( Max Diameter )"><strong>صغير ومنخمص (<span class="math-pill">&lt; 1.5 cm</span>)</strong></td>
+                  <td data-label="الانخماص مع الشهيق ( IVC Collapsibility Index )"><strong>ينخمص بعنف مع الشهيق (<span class="math-pill">&gt; 50% Collapse</span>)</strong></td>
+                  <td data-label="سونار الرئة والسماعة ( Lung US &amp; Auscultation )">رئة جافة <bdi dir="ltr" class="paren-unit">(<span class="en-term">A-Lines Profile</span>)</bdi>، لا توجد كراكر سمعية ولا احتقان رقبة.</td>
+                  <td data-label="القرار التنفيذي الفوري لقلمك"><span class="trade-pill">الخط الأخضر</span>: المريض متعطش للسوائل؛ ضخ الـ <span class="en-term">Fluid Bolus</span> بأمان كامل.</td>
                 </tr>
                 <tr>
-                  <td><strong>2. امتلاء متوازن طبيعي (<span class="en-term">Euvolemia</span>)</strong></td>
-                  <td>متوسط (<span class="math-pill">1.5 – 2.1 cm</span>)</td>
-                  <td>انخماص فسيولوجي معتدل (<span class="math-pill">20% – 50%</span>)</td>
-                  <td>رئة صافية، ضغط ونبض وبول في النطاق الطبيعي.</td>
-                  <td><span class="math-pill">حالة استقرار</span>: أوقف الـ Boluses واكتفِ بالسوائل الحافظة (<span class="en-term">Maintenance Rate</span>).</td>
+                  <td data-label="حالة الحجم الوعائي ( Volume Status )"><strong>2. امتلاء متوازن طبيعي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Euvolemia</span>)</bdi></strong></td>
+                  <td data-label="قطر الـ IVC الأقصى ( Max Diameter )">متوسط (<span class="math-pill">1.5 – 2.1 cm</span>)</td>
+                  <td data-label="الانخماص مع الشهيق ( IVC Collapsibility Index )">انخماص فسيولوجي معتدل (<span class="math-pill">20% – 50%</span>)</td>
+                  <td data-label="سونار الرئة والسماعة ( Lung US &amp; Auscultation )">رئة صافية، ضغط ونبض وبول في النطاق الطبيعي.</td>
+                  <td data-label="القرار التنفيذي الفوري لقلمك"><span class="math-pill">حالة استقرار</span>: أوقف الـ Boluses واكتفِ بالسوائل الحافظة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Maintenance Rate</span>)</bdi>.</td>
                 </tr>
                 <tr>
-                  <td><strong>3. حمل مائي زائد أو صدمة قلبية/انسدادية (<span class="en-term">Fluid Overload / Cardiogenic / Obstructive</span>)</strong></td>
-                  <td><strong>متسع وممتلئ بشدة (<span class="math-pill">&gt; 2.1 – 2.5 cm</span>)</strong></td>
-                  <td><strong>ثابت ولا ينخمص بالشهيق (<span class="math-pill">&lt; 15% – 20% Collapse</span>)</strong></td>
-                  <td>ظهور <span class="math-pill">&ge; 3 B-Lines</span> بالسونار (صواريخ الرئة) + <span class="en-term">Basal Crackles &amp; JVD</span>.</td>
-                  <td><span class="act-stop">الخط الأحمر القاتل</span>: <strong>أغلق المحاليل فوراً!</strong> أعطِ <span class="trade-pill">Lasix IV</span> أو رافعات الضغط/مقويات القلب.</td>
+                  <td data-label="حالة الحجم الوعائي ( Volume Status )"><strong>3. حمل مائي زائد أو صدمة قلبية/انسدادية <bdi dir="ltr">(&#8288;<span class="en-term">Fluid Overload / Cardiogenic / Obstructive</span>&#8288;)</bdi></strong></td>
+                  <td data-label="قطر الـ IVC الأقصى ( Max Diameter )"><strong>متسع وممتلئ بشدة (<span class="math-pill">&gt; 2.1 – 2.5 cm</span>)</strong></td>
+                  <td data-label="الانخماص مع الشهيق ( IVC Collapsibility Index )"><strong>ثابت ولا ينخمص بالشهيق (<span class="math-pill">&lt; 15% – 20% Collapse</span>)</strong></td>
+                  <td data-label="سونار الرئة والسماعة ( Lung US &amp; Auscultation )">ظهور <span class="math-pill">&ge; 3 B-Lines</span> بالسونار (صواريخ الرئة) + <span class="en-term">Basal Crackles &amp; JVD</span>.</td>
+                  <td data-label="القرار التنفيذي الفوري لقلمك"><span class="act-stop">الخط الأحمر القاتل</span>: <strong>أغلق المحاليل فوراً!</strong> أعطِ <span class="trade-pill">Lasix IV</span> أو رافعات الضغط/مقويات القلب.</td>
                 </tr>
               </tbody>
             </table>
           </div>
 
-          <h3 class="section-h3">2. مرآة التروية العضوية: مراقبة البول بالساعة (<span class="en-term">Hourly Foley Urine Output Benchmarks</span>)</h3>
+          <h3 class="section-h3">2. مرآة التروية العضوية: مراقبة البول بالساعة <bdi dir="ltr">(&#8288;<span class="en-term">Hourly Foley Urine Output Benchmarks</span>&#8288;)</bdi></h3>
           <div class="formula-box">
-            • <strong>في البالغين (<span class="en-term">Adult Target</span>):</strong> يجب ألا يقل إخراج البول في القسطرة المدرجة عن <strong><span class="math-pill">&ge; 0.5 mL / kg / hour</span></strong> (مثال: مريض <span class="math-pill">70 kg</span> يجب أن يخرج <span class="math-pill">&ge; 35 mL/hour</span>).<br>
-            • <strong>في الأطفال والرضع (<span class="en-term">Pediatric Target</span>):</strong> يجب ألا يقل إخراج البول عن <strong><span class="math-pill">&ge; 1.0 – 2.0 mL / kg / hour</span></strong>.<br>
-            • <strong>تحذير المشرف:</strong> عودة ضغط الدم إلى <span class="math-pill">120/80 mmHg</span> بمفرده لا تعني انتهاء الصدمة إذا كان المريض لا يزال متسرع النبض ومنقطع البول (<span class="en-term">Occult Renal Hypoperfusion</span>)! الاستقرار الحقيقي يتطلب تحقق <strong>الثالوث الآمن: (ضغط مستقر + نبض هادئ وCRT &lt; 2s + إخراج بول بالساعة في المستهدف)</strong>.
+            • <strong>في البالغين <bdi dir="ltr" class="paren-unit">(<span class="en-term">Adult Target</span>)</bdi>:</strong> يجب ألا يقل إخراج البول في القسطرة المدرجة عن <strong><span class="math-pill">&ge; 0.5 mL / kg / hour</span></strong> (مثال: مريض <span class="math-pill">70 kg</span> يجب أن يخرج <span class="math-pill">&ge; 35 mL/hour</span>).<br>
+            • <strong>في الأطفال والرضع <bdi dir="ltr" class="paren-unit">(<span class="en-term">Pediatric Target</span>)</bdi>:</strong> يجب ألا يقل إخراج البول عن <strong><span class="math-pill">&ge; 1.0 – 2.0 mL / kg / hour</span></strong>.<br>
+            • <strong>تحذير المشرف:</strong> عودة ضغط الدم إلى <span class="math-pill">120/80 mmHg</span> بمفرده لا تعني انتهاء الصدمة إذا كان المريض لا يزال متسرع النبض ومنقطع البول <bdi dir="ltr" class="paren-unit">(<span class="en-term">Occult Renal Hypoperfusion</span>)</bdi>! الاستقرار الحقيقي يتطلب تحقق <strong>الثالوث الآمن: (ضغط مستقر + نبض هادئ وCRT &lt; 2s + إخراج بول بالساعة في المستهدف)</strong>.
           </div>
         </div>
       </article>
@@ -2249,20 +2269,20 @@
           <div class="micro-header-left">
             <input type="checkbox" class="micro-complete-cb" data-id="ms9" onchange="onCompleteChange(this, event)" />
             <span class="micro-num-badge">Micro-Section 9 • Subsection D</span>
-            <h2 class="micro-title">محاكيات الجفاف القاتلة (<span class="en-term">Cardiogenic &amp; Obstructive Shock Mimics</span>) وعقيدة «السماعة قبل الكانيولا» (<span class="en-term">Auscultate Before You Hydrate</span>)</h2>
+            <h2 class="micro-title">محاكيات الجفاف القاتلة <bdi dir="ltr">(&#8288;<span class="en-term">Cardiogenic &amp; Obstructive Shock Mimics</span>&#8288;)</bdi> وعقيدة «السماعة قبل الكانيولا» <bdi dir="ltr" class="paren-unit">(<span class="en-term">Auscultate Before You Hydrate</span>)</bdi></h2>
           </div>
           <span>▼</span>
         </div>
         <div class="micro-body">
           <div class="alert-box alert-danger">
-            <strong>🩺 العقيدة الذهبية في غرف الطوارئ (<span class="en-term">"Auscultate Before You Hydrate"</span>):</strong> يُحظر فتح خط محاليل هجومي لأي مريض يعاني من هبوط ضغط ونهجان قبل وضع سماعتك في 3 نقاط استراتيجية خلال 30 ثانية (قاعدة الرئتين من الخلف، قمة الصدر من الأمام على الجانبين، وأصوات القلب مع النظر لأوردة الرقبة)!
+            <strong>🩺 العقيدة الذهبية في غرف الطوارئ <bdi dir="ltr">(&#8288;<span class="en-term">"Auscultate Before You Hydrate"</span>&#8288;)</bdi>:</strong> يُحظر فتح خط محاليل هجومي لأي مريض يعاني من هبوط ضغط ونهجان قبل وضع سماعتك في 3 نقاط استراتيجية خلال 30 ثانية (قاعدة الرئتين من الخلف، قمة الصدر من الأمام على الجانبين، وأصوات القلب مع النظر لأوردة الرقبة)!
           </div>
 
           <div class="table-wrap">
             <table class="clinical-table">
               <thead>
                 <tr>
-                  <th>نوع الصدمة المتنكرة (<span class="en-term">Shock Mimic</span>)</th>
+                  <th>نوع الصدمة المتنكرة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Shock Mimic</span>)</bdi></th>
                   <th>الآلية الميكانيكية والباثوفسيولوجية</th>
                   <th>علامة الـ 30 ثانية بالسماعة والرقبة</th>
                   <th>لماذا تقتله المحاليل؟ وما هو الإنقاذ الفوري؟</th>
@@ -2270,28 +2290,28 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>1. الصدمة القلبية (<span class="en-term">Cardiogenic Shock / Acute MI</span>)</strong></td>
-                  <td>فشل مضخة البطين الأيسر (<span class="en-term">Pump Failure</span>) مع احتقان دموي خلفي بالرئتين.</td>
-                  <td><strong>كراكر رئوية ثنائية القاعدة (<span class="en-term">Bilateral Basal Crackles</span>) + احتقان أوردة الرقبة (<span class="en-term">JVD</span>)</strong>.</td>
-                  <td>المحاليل ترفع الـ <span class="en-term">Preload</span> وتغرق الرئة فوراً! <strong>الإنقاذ:</strong> إيقاف المحاليل + <span class="generic-pill">Norepinephrine / Dobutamine</span> + قسطرة قلبية. (انتبه لـ <span class="en-term">Inferior MI</span> المتنكرة كقيء ومغص!).</td>
+                  <td data-label="نوع الصدمة المتنكرة ( Shock Mimic )"><strong>1. الصدمة القلبية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Cardiogenic Shock / Acute MI</span>)</bdi></strong></td>
+                  <td data-label="الآلية الميكانيكية والباثوفسيولوجية">فشل مضخة البطين الأيسر <bdi dir="ltr" class="paren-unit">(<span class="en-term">Pump Failure</span>)</bdi> مع احتقان دموي خلفي بالرئتين.</td>
+                  <td data-label="علامة الـ 30 ثانية بالسماعة والرقبة"><strong>كراكر رئوية ثنائية القاعدة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Bilateral Basal Crackles</span>)</bdi> + احتقان أوردة الرقبة <bdi dir="ltr" class="paren-unit">(<span class="en-term">JVD</span>)</bdi></strong>.</td>
+                  <td data-label="لماذا تقتله المحاليل؟ وما هو الإنقاذ الفوري؟">المحاليل ترفع الـ <span class="en-term">Preload</span> وتغرق الرئة فوراً! <strong>الإنقاذ:</strong> إيقاف المحاليل + <span class="generic-pill">Norepinephrine / Dobutamine</span> + قسطرة قلبية. (انتبه لـ <span class="en-term">Inferior MI</span> المتنكرة كقيء ومغص!).</td>
                 </tr>
                 <tr>
-                  <td><strong>2. استرواح الصدر الضاغط (<span class="en-term">Tension Pneumothorax</span>)</strong></td>
-                  <td>هواء محبوس بضغط عالٍ يزيح المنصف ويعصر الوريد الأجوف (<span class="en-term">IVC/SVC Kinking</span>).</td>
-                  <td><strong>غياب تام لصوت التنفس في جهة + رنين طبلي (<span class="en-term">Hyperresonance</span>) + انحراف القصبة + <span class="en-term">JVD</span></strong>.</td>
-                  <td>المحاليل لا تفتح وريداً معصوراً ميكانيكياً! <strong>الإنقاذ:</strong> تفريغ فوري بالإبرة (<span class="en-term">Immediate Needle Decompression — 2nd ICS MCL or 5th ICS MAL</span>) ثم أنبوبة صدرية.</td>
+                  <td data-label="نوع الصدمة المتنكرة ( Shock Mimic )"><strong>2. استرواح الصدر الضاغط <bdi dir="ltr" class="paren-unit">(<span class="en-term">Tension Pneumothorax</span>)</bdi></strong></td>
+                  <td data-label="الآلية الميكانيكية والباثوفسيولوجية">هواء محبوس بضغط عالٍ يزيح المنصف ويعصر الوريد الأجوف <bdi dir="ltr" class="paren-unit">(<span class="en-term">IVC/SVC Kinking</span>)</bdi>.</td>
+                  <td data-label="علامة الـ 30 ثانية بالسماعة والرقبة"><strong>غياب تام لصوت التنفس في جهة + رنين طبلي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hyperresonance</span>)</bdi> + انحراف القصبة + <span class="en-term">JVD</span></strong>.</td>
+                  <td data-label="لماذا تقتله المحاليل؟ وما هو الإنقاذ الفوري؟">المحاليل لا تفتح وريداً معصوراً ميكانيكياً! <strong>الإنقاذ:</strong> تفريغ فوري بالإبرة <bdi dir="ltr">(&#8288;<span class="en-term">Immediate Needle Decompression — 2nd ICS MCL or 5th ICS MAL</span>&#8288;)</bdi> ثم أنبوبة صدرية.</td>
                 </tr>
                 <tr>
-                  <td><strong>3. الاندحاس القلبي (<span class="en-term">Cardiac Tamponade</span>)</strong></td>
-                  <td>تجمع سائل/دم بغشاء التامور يضغط على حجرات القلب ويمنع امتلاءها الانبساطي.</td>
-                  <td><strong>ثالوث بيك (<span class="en-term">Beck's Triad</span>): هبوط ضغط + احتقان أوردة الرقبة (<span class="en-term">JVD</span>) + أصوات قلب بعيدة ومكتومة (<span class="en-term">Muffled Heart Sounds</span>)</strong> مع رئة صافية!</td>
-                  <td>الحل الوحيد هو بزل التامور الفوري بالسرنجة تحت السونار (<span class="en-term">Emergency Pericardiocentesis / Pericardial Window</span>).</td>
+                  <td data-label="نوع الصدمة المتنكرة ( Shock Mimic )"><strong>3. الاندحاس القلبي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Cardiac Tamponade</span>)</bdi></strong></td>
+                  <td data-label="الآلية الميكانيكية والباثوفسيولوجية">تجمع سائل/دم بغشاء التامور يضغط على حجرات القلب ويمنع امتلاءها الانبساطي.</td>
+                  <td data-label="علامة الـ 30 ثانية بالسماعة والرقبة"><strong>ثالوث بيك <bdi dir="ltr" class="paren-unit">(<span class="en-term">Beck's Triad</span>)</bdi>: هبوط ضغط + احتقان أوردة الرقبة <bdi dir="ltr" class="paren-unit">(<span class="en-term">JVD</span>)</bdi> + أصوات قلب بعيدة ومكتومة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Muffled Heart Sounds</span>)</bdi></strong> مع رئة صافية!</td>
+                  <td data-label="لماذا تقتله المحاليل؟ وما هو الإنقاذ الفوري؟">الحل الوحيد هو بزل التامور الفوري بالسرنجة تحت السونار <bdi dir="ltr">(&#8288;<span class="en-term">Emergency Pericardiocentesis / Pericardial Window</span>&#8288;)</bdi>.</td>
                 </tr>
                 <tr>
-                  <td><strong>4. الجلطة الرئوية الضخمة (<span class="en-term">Massive Pulmonary Embolism</span>)</strong></td>
-                  <td>انسداد الشريان الرئوي الرئيسي وتمدد البطين الأيمن الذي يسحق البطين الأيسر.</td>
-                  <td>رئة صافية + <span class="en-term">Severe Hypoxia &amp; JVD</span> + بالسونار (<span class="en-term">RUSH Exam</span>): تمدد حاد بالبطين الأيمن (<span class="en-term">RV Strain / D-Sign</span>).</td>
-                  <td>ضخ المحاليل يمدد البطين الأيمن أكثر فيغلق البطين الأيسر تماماً! <strong>الإنقاذ:</strong> <span class="generic-pill">Thrombolysis (rtPA / Streptokinase)</span> + <span class="generic-pill">Norepinephrine</span>.</td>
+                  <td data-label="نوع الصدمة المتنكرة ( Shock Mimic )"><strong>4. الجلطة الرئوية الضخمة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Massive Pulmonary Embolism</span>)</bdi></strong></td>
+                  <td data-label="الآلية الميكانيكية والباثوفسيولوجية">انسداد الشريان الرئوي الرئيسي وتمدد البطين الأيمن الذي يسحق البطين الأيسر.</td>
+                  <td data-label="علامة الـ 30 ثانية بالسماعة والرقبة">رئة صافية + <span class="en-term">Severe Hypoxia &amp; JVD</span> + بالسونار <bdi dir="ltr" class="paren-unit">(<span class="en-term">RUSH Exam</span>)</bdi>: تمدد حاد بالبطين الأيمن <bdi dir="ltr" class="paren-unit">(<span class="en-term">RV Strain / D-Sign</span>)</bdi>.</td>
+                  <td data-label="لماذا تقتله المحاليل؟ وما هو الإنقاذ الفوري؟">ضخ المحاليل يمدد البطين الأيمن أكثر فيغلق البطين الأيسر تماماً! <strong>الإنقاذ:</strong> <span class="generic-pill">Thrombolysis (rtPA / Streptokinase)</span> + <span class="generic-pill">Norepinephrine</span>.</td>
                 </tr>
               </tbody>
             </table>
@@ -2307,28 +2327,28 @@
           <div class="micro-header-left">
             <input type="checkbox" class="micro-complete-cb" data-id="ms10" onchange="onCompleteChange(this, event)" />
             <span class="micro-num-badge">Micro-Section 10 • Subsection D</span>
-            <h2 class="micro-title">البروتوكول الطبي الشرعي الدفاعي لأوامر المحاليل (<span class="en-term">5-Element Fluid Order, I&amp;O Chart &amp; Post-Bolus Safety Note</span>)</h2>
+            <h2 class="micro-title">البروتوكول الطبي الشرعي الدفاعي لأوامر المحاليل <bdi dir="ltr">(&#8288;<span class="en-term">5-Element Fluid Order, I&amp;O Chart &amp; Post-Bolus Safety Note</span>&#8288;)</bdi></h2>
           </div>
           <span>▼</span>
         </div>
         <div class="micro-body">
-          <h3 class="section-h3">1. الصياغة الخماسية الإلزامية لأمر المحاليل الوريدية في التذكرة المصرية (<span class="en-term">The 5-Part Medico-Legal Fluid Order</span>)</h3>
+          <h3 class="section-h3">1. الصياغة الخماسية الإلزامية لأمر المحاليل الوريدية في التذكرة المصرية <bdi dir="ltr">(&#8288;<span class="en-term">The 5-Part Medico-Legal Fluid Order</span>&#8288;)</bdi></h3>
           <p style="margin-bottom:0.65rem;">
             يُحظر كتابة عبارات مبهمة مثل «تعليق محلول ملح» أو إصدار أوامر شفهية عبر الهاتف؛ يجب أن يتضمن كل أمر محاليل 5 أركان مكتوبة وموقعة بخط يدك:
           </p>
           <ul class="clinical-list">
             <li><strong>1. الاسم الكيميائي الدقيق والتركيز:</strong> (مثال: <span class="en-term">Ringer's Lactate Solution</span> أو <span class="en-term">0.9% Sodium Chloride</span> أو <span class="en-term">D5W in 0.45% NaCl + 10 mEq KCl</span>).</li>
-            <li><strong>2. الحجم المحدد بالمليلتر (<span class="en-term">Exact Volume in mL</span>):</strong> (مثال: <span class="math-pill">500 mL</span> أو <span class="math-pill">200 mL</span>).</li>
-            <li><strong>3. معدل التدفق والزمن (<span class="en-term">Infusion Rate &amp; Duration</span>):</strong> (مثال: يُضخ خلال <span class="math-pill">15 دقيقة</span>، أو بمعدل <span class="math-pill">80 mL/hour [27 drops/min]</span>).</li>
-            <li><strong>4. المستهدف الفسيولوجي السريري (<span class="en-term">Clinical Endpoint</span>):</strong> (مثال: للوصول بـ <span class="math-pill">MAP &ge; 65 mmHg</span> وإخراج بول <span class="math-pill">&ge; 35 mL/hour</span>).</li>
-            <li><strong>5. شروط الإيقاف والأمان الرئوي (<span class="en-term">Safety Hold Parameters</span>):</strong> (مثال: بشرط فحص قاعدة الرئتين قبل وبعد الضخ والتوقف الفوري إذا ظهرت كراكر سمعية أو <span class="en-term">JVD</span>).</li>
+            <li><strong>2. الحجم المحدد بالمليلتر <bdi dir="ltr" class="paren-unit">(<span class="en-term">Exact Volume in mL</span>)</bdi>:</strong> (مثال: <span class="math-pill">500 mL</span> أو <span class="math-pill">200 mL</span>).</li>
+            <li><strong>3. معدل التدفق والزمن <bdi dir="ltr" class="paren-unit">(<span class="en-term">Infusion Rate &amp; Duration</span>)</bdi>:</strong> (مثال: يُضخ خلال <span class="math-pill">15 دقيقة</span>، أو بمعدل <span class="math-pill">80 mL/hour [27 drops/min]</span>).</li>
+            <li><strong>4. المستهدف الفسيولوجي السريري <bdi dir="ltr" class="paren-unit">(<span class="en-term">Clinical Endpoint</span>)</bdi>:</strong> (مثال: للوصول بـ <span class="math-pill">MAP &ge; 65 mmHg</span> وإخراج بول <span class="math-pill">&ge; 35 mL/hour</span>).</li>
+            <li><strong>5. شروط الإيقاف والأمان الرئوي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Safety Hold Parameters</span>)</bdi>:</strong> (مثال: بشرط فحص قاعدة الرئتين قبل وبعد الضخ والتوقف الفوري إذا ظهرت كراكر سمعية أو <span class="en-term">JVD</span>).</li>
           </ul>
 
-          <h3 class="section-h3">2. خريطة المدخلات والمخرجات (<span class="en-term">Intake &amp; Output [I&amp;O] Balance Sheet</span>) وإقرار رفض تقييد السوائل</h3>
+          <h3 class="section-h3">2. خريطة المدخلات والمخرجات <bdi dir="ltr">(&#8288;<span class="en-term">Intake &amp; Output [I&amp;O] Balance Sheet</span>&#8288;)</bdi> وإقرار رفض تقييد السوائل</h3>
           <div class="formula-box">
             • <strong>معادلة الإغلاق كل 12 و24 ساعة:</strong> <span class="math-pill">Net Fluid Balance (mL) = Total Intake (IV Fluids + IV Meds/Dilutions + Blood + Oral/Ryle) - Total Output (Foley Urine + Vomitus/Ryle + Diarrhea/Drains + Insensible Losses)</span>.<br>
             • <strong>توثيق فحص الأمان بعد كل Bolus:</strong> دوّن دائماً: <em>«بعد انتهاء الدفعة الهجومية، الصدر صافٍ بالجانبين (Chest Clear Bilaterally, No Basal Crepitations)، لا يوجد احتقان بأوردة الرقبة (No JVD)، النبض تراجع إلى ...، وإخراج البول بالساعة ... مل»</em>.<br>
-            • <strong>توثيق التقييد المائي (<span class="en-term">Fluid Restriction Contract</span>):</strong> في مرضى الكلى والقلب، دوّن تنبيه المريض وأهله خطياً بعدم تجاوز السقف المسموح به يومياً لمنع الارتشاح الرئوي.
+            • <strong>توثيق التقييد المائي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Fluid Restriction Contract</span>)</bdi>:</strong> في مرضى الكلى والقلب، دوّن تنبيه المريض وأهله خطياً بعدم تجاوز السقف المسموح به يومياً لمنع الارتشاح الرئوي.
           </div>
         </div>
       </article>
@@ -2348,7 +2368,7 @@
               استوديو الحاسبات السريرية الشامل للمحاليل، الجفاف، الصدمة، الصوديوم، وتقييد الكلى (حساب فوري بالدقيقة والمليلتر)
             </h2>
             <p style="font-size:0.88rem;color:var(--text-muted);margin-top:0.25rem;">
-              جميع الحاسبات الـ 6 تعمل لحظياً (<span class="en-term">Real-Time Bedside Computation</span>) وتحول المعادلات الفسيولوجية مباشرة إلى <strong>أوامر تمريضية جاهزة بتركيزات زجاجات وأمبولات المستشفيات المصرية</strong>.
+              جميع الحاسبات الـ 6 تعمل لحظياً <bdi dir="ltr" class="paren-unit">(<span class="en-term">Real-Time Bedside Computation</span>)</bdi> وتحول المعادلات الفسيولوجية مباشرة إلى <strong>أوامر تمريضية جاهزة بتركيزات زجاجات وأمبولات المستشفيات المصرية</strong>.
             </p>
           </div>
           <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
@@ -2370,23 +2390,23 @@
           <div>
             <span class="micro-num-badge" style="background:var(--primary);">⏱️ حاسبة 1 • HOLLIDAY-SEGAR (4-2-1) &amp; DRIP RATE</span>
             <h3 style="color:var(--primary);font-weight:900;margin:0.45rem 0;">
-              1. حاسبة السوائل الحافظة (<span class="en-term">4-2-1 Rule</span>)، الأملاح اليومية (<span class="en-term">Na+ &amp; KCl 15%</span>)، ومعدل التنقيط (<span class="en-term">Drops/min</span>)
+              1. حاسبة السوائل الحافظة <bdi dir="ltr" class="paren-unit">(<span class="en-term">4-2-1 Rule</span>)</bdi>، الأملاح اليومية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Na+ &amp; KCl 15%</span>)</bdi>، ومعدل التنقيط <bdi dir="ltr" class="paren-unit">(<span class="en-term">Drops/min</span>)</bdi>
             </h3>
 
             <div class="grid-2" style="gap:0.65rem;margin-top:0.65rem;">
               <div>
-                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">وزن المريض (<span class="en-term">Weight kg</span>):</label>
+                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">وزن المريض <bdi dir="ltr" class="paren-unit">(<span class="en-term">Weight kg</span>)</bdi>:</label>
                 <input type="number" id="c1-weight" class="calc-input" value="15" min="2" max="160" step="0.5" oninput="runCalc1Maintenance()" />
               </div>
               <div>
-                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">الفئة العمرية (<span class="en-term">Category</span>):</label>
+                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">الفئة العمرية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Category</span>)</bdi>:</label>
                 <select id="c1-cat" class="calc-input" onchange="runCalc1Maintenance()">
                   <option value="peds" selected>طفل / رضيع (Pediatric — D5W in Saline + Volutrol)</option>
                   <option value="adult">بالغ صائم NPO (Adult — Alternating D5W &amp; 0.9% NaCl)</option>
                 </select>
               </div>
               <div>
-                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">نوع جهاز المحاليل (<span class="en-term">IV Giving Set</span>):</label>
+                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">نوع جهاز المحاليل <bdi dir="ltr" class="paren-unit">(<span class="en-term">IV Giving Set</span>)</bdi>:</label>
                 <select id="c1-drip" class="calc-input" onchange="runCalc1Maintenance()">
                   <option value="60" selected>Pediatric Volutrol / Microdrip (60 gtt/mL)</option>
                   <option value="20">Standard Adult IV Set (20 gtt/mL)</option>
@@ -2394,7 +2414,7 @@
                 </select>
               </div>
               <div>
-                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">درجة الحرارة (<span class="en-term">+12% per 1°C &gt; 37°C</span>):</label>
+                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">درجة الحرارة <bdi dir="ltr" class="paren-unit">(<span class="en-term">+12% per 1°C &gt; 37°C</span>)</bdi>:</label>
                 <select id="c1-temp" class="calc-input" onchange="runCalc1Maintenance()">
                   <option value="0" selected>37.0°C (طبيعية — بدون زيادة)</option>
                   <option value="1">38.0°C (+12% فقد حراري)</option>
@@ -2414,12 +2434,12 @@
           <div>
             <span class="micro-num-badge" style="background:var(--warning);">👶 حاسبة 2 • PEDIATRIC CDS SCORE, DEFICIT &amp; BOLUS</span>
             <h3 style="color:var(--primary);font-weight:900;margin:0.45rem 0;">
-              2. حاسبة جفاف الأطفال: مقياس (<span class="en-term">CDS 0–8</span>) + عجز الوزن (<span class="en-term">Deficit mL</span>) + الـ (<span class="en-term">Shock Bolus</span>) وخطة الـ 24 ساعة
+              2. حاسبة جفاف الأطفال: مقياس <bdi dir="ltr" class="paren-unit">(<span class="en-term">CDS 0–8</span>)</bdi> + عجز الوزن <bdi dir="ltr" class="paren-unit">(<span class="en-term">Deficit mL</span>)</bdi> + الـ <bdi dir="ltr" class="paren-unit">(<span class="en-term">Shock Bolus</span>)</bdi> وخطة الـ 24 ساعة
             </h3>
 
             <div class="grid-2" style="gap:0.55rem;margin-top:0.55rem;">
               <div>
-                <label style="font-size:0.78rem;font-weight:800;display:block;">1. المظهر العام (<span class="en-term">Appearance</span>):</label>
+                <label style="font-size:0.78rem;font-weight:800;display:block;">1. المظهر العام <bdi dir="ltr" class="paren-unit">(<span class="en-term">Appearance</span>)</bdi>:</label>
                 <select id="c2-cds-app" class="calc-input" onchange="runCalc2Peds()">
                   <option value="0">0 — طبيعي متفاعل (Normal)</option>
                   <option value="1" selected>1 — عطشان / قلق / عصبي (Restless/Irritable)</option>
@@ -2427,7 +2447,7 @@
                 </select>
               </div>
               <div>
-                <label style="font-size:0.78rem;font-weight:800;display:block;">2. العينان (<span class="en-term">Eyes</span>):</label>
+                <label style="font-size:0.78rem;font-weight:800;display:block;">2. العينان <bdi dir="ltr" class="paren-unit">(<span class="en-term">Eyes</span>)</bdi>:</label>
                 <select id="c2-cds-eyes" class="calc-input" onchange="runCalc2Peds()">
                   <option value="0">0 — طبيعية (Normal)</option>
                   <option value="1" selected>1 — غائرة قليلاً (Slightly Sunken)</option>
@@ -2435,7 +2455,7 @@
                 </select>
               </div>
               <div>
-                <label style="font-size:0.78rem;font-weight:800;display:block;">3. اللسان والمخاطية (<span class="en-term">Mucosa</span>):</label>
+                <label style="font-size:0.78rem;font-weight:800;display:block;">3. اللسان والمخاطية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Mucosa</span>)</bdi>:</label>
                 <select id="c2-cds-muc" class="calc-input" onchange="runCalc2Peds()">
                   <option value="0">0 — رطبة (Moist)</option>
                   <option value="1">1 — لزجة / شبه جافة (Sticky)</option>
@@ -2443,7 +2463,7 @@
                 </select>
               </div>
               <div>
-                <label style="font-size:0.78rem;font-weight:800;display:block;">4. الدموع (<span class="en-term">Tears</span>):</label>
+                <label style="font-size:0.78rem;font-weight:800;display:block;">4. الدموع <bdi dir="ltr" class="paren-unit">(<span class="en-term">Tears</span>)</bdi>:</label>
                 <select id="c2-cds-tears" class="calc-input" onchange="runCalc2Peds()">
                   <option value="0">0 — دموع طبيعية (Present)</option>
                   <option value="1" selected>1 — دموع قليلة (Decreased)</option>
@@ -2475,28 +2495,28 @@
           <div>
             <span class="micro-num-badge" style="background:var(--danger);">🚨 حاسبة 3 • ADULT SHOCK INDEX, MAP &amp; DEFICIT</span>
             <h3 style="color:var(--primary);font-weight:900;margin:0.45rem 0;">
-              3. حاسبة مؤشر الصدمة للبالغين (<span class="en-term">Shock Index = HR / SBP</span>)، متوسط الضغط (<span class="en-term">MAP</span>)، وعجز السوائل
+              3. حاسبة مؤشر الصدمة للبالغين <bdi dir="ltr" class="paren-unit">(<span class="en-term">Shock Index = HR / SBP</span>)</bdi>، متوسط الضغط <bdi dir="ltr" class="paren-unit">(<span class="en-term">MAP</span>)</bdi>، وعجز السوائل
             </h3>
 
             <div class="grid-2" style="gap:0.65rem;margin-top:0.65rem;">
               <div>
-                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">معدل النبض (<span class="en-term">Heart Rate bpm</span>):</label>
+                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">معدل النبض <bdi dir="ltr" class="paren-unit">(<span class="en-term">Heart Rate bpm</span>)</bdi>:</label>
                 <input type="number" id="c3-hr" class="calc-input" value="112" min="30" max="220" step="1" oninput="runCalc3Shock()" />
               </div>
               <div>
-                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">الضغط الانقباضي (<span class="en-term">Systolic BP mmHg</span>):</label>
+                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">الضغط الانقباضي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Systolic BP mmHg</span>)</bdi>:</label>
                 <input type="number" id="c3-sbp" class="calc-input" value="105" min="40" max="250" step="1" oninput="runCalc3Shock()" />
               </div>
               <div>
-                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">الضغط الانبساطي (<span class="en-term">Diastolic BP mmHg</span>):</label>
+                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">الضغط الانبساطي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Diastolic BP mmHg</span>)</bdi>:</label>
                 <input type="number" id="c3-dbp" class="calc-input" value="65" min="20" max="150" step="1" oninput="runCalc3Shock()" />
               </div>
               <div>
-                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">وزن البالغ (<span class="en-term">Adult Weight kg</span>):</label>
+                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">وزن البالغ <bdi dir="ltr" class="paren-unit">(<span class="en-term">Adult Weight kg</span>)</bdi>:</label>
                 <input type="number" id="c3-wt" class="calc-input" value="70" min="35" max="160" step="1" oninput="runCalc3Shock()" />
               </div>
               <div>
-                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">درجة الجفاف السريرية (<span class="en-term">Dehydration Grade</span>):</label>
+                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">درجة الجفاف السريرية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Dehydration Grade</span>)</bdi>:</label>
                 <select id="c3-grade" class="calc-input" onchange="runCalc3Shock()">
                   <option value="50">بسيط — Mild (5% = 50 mL/kg)</option>
                   <option value="80" selected>متوسط — Moderate (8% = 80 mL/kg)</option>
@@ -2504,7 +2524,7 @@
                 </select>
               </div>
               <div>
-                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">حالة الحادثة وإصابة الرأس (<span class="en-term">Trauma / TBI</span>):</label>
+                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">حالة الحادثة وإصابة الرأس <bdi dir="ltr" class="paren-unit">(<span class="en-term">Trauma / TBI</span>)</bdi>:</label>
                 <select id="c3-tbi" class="calc-input" onchange="runCalc3Shock()">
                   <option value="dehydration" selected>جفاف باطني بدون نزيف أو إصابة رأس</option>
                   <option value="bleeding">نزيف حوادث نشط بدون إصابة رأس (Permissive Hypotension)</option>
@@ -2523,24 +2543,24 @@
           <div>
             <span class="micro-num-badge" style="background:#7c3aed;">🧠 حاسبة 4 • DYSNATREMIA, 3% NaCl &amp; FREE WATER DEFICIT</span>
             <h3 style="color:var(--primary);font-weight:900;margin:0.45rem 0;">
-              4. حاسبة معارك الصوديوم: جرعة (<span class="math-pill">3% NaCl</span>)، معادلة (<span class="en-term">Adrogué-Madias</span>)، تصحيح السكر، وعجز الماء الحر
+              4. حاسبة معارك الصوديوم: جرعة (<span class="math-pill">3% NaCl</span>)، معادلة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Adrogué-Madias</span>)</bdi>، تصحيح السكر، وعجز الماء الحر
             </h3>
 
             <div class="grid-2" style="gap:0.65rem;margin-top:0.65rem;">
               <div>
-                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">صوديوم المعمل الحالي (<span class="en-term">Measured Na+ mEq/L</span>):</label>
+                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">صوديوم المعمل الحالي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Measured Na+ mEq/L</span>)</bdi>:</label>
                 <input type="number" id="c4-na" class="calc-input" value="116" min="95" max="185" step="1" oninput="runCalc4Sodium()" />
               </div>
               <div>
-                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">سكر الدم الحالي (<span class="en-term">Blood Glucose mg/dL</span>):</label>
+                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">سكر الدم الحالي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Blood Glucose mg/dL</span>)</bdi>:</label>
                 <input type="number" id="c4-glu" class="calc-input" value="110" min="40" max="1200" step="10" oninput="runCalc4Sodium()" />
               </div>
               <div>
-                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">وزن المريض (<span class="en-term">Weight kg</span>):</label>
+                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">وزن المريض <bdi dir="ltr" class="paren-unit">(<span class="en-term">Weight kg</span>)</bdi>:</label>
                 <input type="number" id="c4-wt" class="calc-input" value="70" min="3" max="150" step="1" oninput="runCalc4Sodium()" />
               </div>
               <div>
-                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">معامل الماء الكلي (<span class="en-term">TBW Factor &amp; Age</span>):</label>
+                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">معامل الماء الكلي <bdi dir="ltr" class="paren-unit">(<span class="en-term">TBW Factor &amp; Age</span>)</bdi>:</label>
                 <select id="c4-tbw" class="calc-input" onchange="runCalc4Sodium()">
                   <option value="0.6_adult" selected>بالغ ذكر (TBW = 0.6 × Wt)</option>
                   <option value="0.5_adult">بالغة أنثى / مسن (TBW = 0.5 × Wt)</option>
@@ -2548,7 +2568,7 @@
                 </select>
               </div>
               <div style="grid-column: 1 / -1;">
-                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">المحلول المختار لحساب أثر اللتر الواحد بمعادلة (<span class="en-term">Adrogué-Madias &Delta;Na per 1L</span>):</label>
+                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">المحلول المختار لحساب أثر اللتر الواحد بمعادلة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Adrogué-Madias &Delta;Na per 1L</span>)</bdi>:</label>
                 <select id="c4-fluid" class="calc-input" onchange="runCalc4Sodium()">
                   <option value="513" selected>Hypertonic Saline 3% (513 mEq/L Na+)</option>
                   <option value="154">Normal Saline 0.9% (154 mEq/L Na+)</option>
@@ -2574,35 +2594,35 @@
           <div>
             <span class="micro-num-badge" style="background:var(--success);">🫘🩺 حاسبة 5 • RENAL FLUID CAP, FOLEY UO &amp; POCUS IVC</span>
             <h3 style="color:var(--primary);font-weight:900;margin:0.45rem 0;">
-              5. حاسبة تقييد السوائل في الفشل الكلوي (<span class="en-term">Oliguric AKI Cap</span>)، كفاءة البول بالساعة، ومؤشر انخماص الـ (<span class="en-term">POCUS IVC</span>)
+              5. حاسبة تقييد السوائل في الفشل الكلوي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Oliguric AKI Cap</span>)</bdi>، كفاءة البول بالساعة، ومؤشر انخماص الـ <bdi dir="ltr" class="paren-unit">(<span class="en-term">POCUS IVC</span>)</bdi>
             </h3>
 
             <div class="grid-2" style="gap:0.65rem;margin-top:0.65rem;">
               <div>
-                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">بول الـ 24 ساعة السابقة (<span class="en-term">24h Urine mL</span>):</label>
+                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">بول الـ 24 ساعة السابقة <bdi dir="ltr" class="paren-unit">(<span class="en-term">24h Urine mL</span>)</bdi>:</label>
                 <input type="number" id="c5-u24" class="calc-input" value="250" min="0" max="4000" step="50" oninput="runCalc5Surveillance()" />
               </div>
               <div>
-                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">بول الساعة الأخيرة بالقسطرة (<span class="en-term">Last 1h Foley mL</span>):</label>
+                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">بول الساعة الأخيرة بالقسطرة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Last 1h Foley mL</span>)</bdi>:</label>
                 <input type="number" id="c5-u1h" class="calc-input" value="40" min="0" max="500" step="5" oninput="runCalc5Surveillance()" />
               </div>
               <div>
-                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">وزن المريض (<span class="en-term">Weight kg</span>):</label>
+                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">وزن المريض <bdi dir="ltr" class="paren-unit">(<span class="en-term">Weight kg</span>)</bdi>:</label>
                 <input type="number" id="c5-wt" class="calc-input" value="70" min="3" max="150" step="1" oninput="runCalc5Surveillance()" />
               </div>
               <div>
-                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">الفئة لمستهدف البول (<span class="en-term">UO Target</span>):</label>
+                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">الفئة لمستهدف البول <bdi dir="ltr" class="paren-unit">(<span class="en-term">UO Target</span>)</bdi>:</label>
                 <select id="c5-cat" class="calc-input" onchange="runCalc5Surveillance()">
                   <option value="adult" selected>بالغ (المستهدف ≥ 0.5 mL/kg/hr)</option>
                   <option value="peds">طفل / رضيع (المستهدف ≥ 1.0 mL/kg/hr)</option>
                 </select>
               </div>
               <div>
-                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">أكبر قطر للـ IVC بالزفير (<span class="en-term">IVC Max cm</span>):</label>
+                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">أكبر قطر للـ IVC بالزفير <bdi dir="ltr" class="paren-unit">(<span class="en-term">IVC Max cm</span>)</bdi>:</label>
                 <input type="number" id="c5-ivc-max" class="calc-input" value="1.2" min="0.3" max="3.5" step="0.1" oninput="runCalc5Surveillance()" />
               </div>
               <div>
-                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">أصغر قطر للـ IVC بالشهيق (<span class="en-term">IVC Min cm</span>):</label>
+                <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:0.2rem;">أصغر قطر للـ IVC بالشهيق <bdi dir="ltr" class="paren-unit">(<span class="en-term">IVC Min cm</span>)</bdi>:</label>
                 <input type="number" id="c5-ivc-min" class="calc-input" value="0.4" min="0.1" max="3.5" step="0.1" oninput="runCalc5Surveillance()" />
               </div>
             </div>
@@ -2617,32 +2637,32 @@
           <div>
             <span class="micro-num-badge" style="background:var(--primary);">⚖️ حاسبة 6 • MEDICO-LEGAL INTAKE &amp; OUTPUT (I&amp;O) BALANCE</span>
             <h3 style="color:var(--primary);font-weight:900;margin:0.45rem 0;">
-              6. حاسبة ومولد جدول المدخلات والمخرجات القانوني (<span class="en-term">24h Intake &amp; Output Fluid Balance Sheet</span>)
+              6. حاسبة ومولد جدول المدخلات والمخرجات القانوني <bdi dir="ltr">(&#8288;<span class="en-term">24h Intake &amp; Output Fluid Balance Sheet</span>&#8288;)</bdi>
             </h3>
 
             <div class="grid-2" style="gap:0.65rem;margin-top:0.65rem;">
               <div>
-                <label style="font-size:0.78rem;font-weight:800;display:block;color:var(--success);">➕ إجمالي المحاليل الوريدية (<span class="en-term">IV Fluids mL</span>):</label>
+                <label style="font-size:0.78rem;font-weight:800;display:block;color:var(--success);">➕ إجمالي المحاليل الوريدية <bdi dir="ltr" class="paren-unit">(<span class="en-term">IV Fluids mL</span>)</bdi>:</label>
                 <input type="number" id="c6-in-iv" class="calc-input" value="2000" min="0" max="15000" step="50" oninput="runCalc6IOBalance()" />
               </div>
               <div>
-                <label style="font-size:0.78rem;font-weight:800;display:block;color:var(--success);">➕ محاليل حل الأدوية والمضادات (<span class="en-term">IV Meds mL</span>):</label>
+                <label style="font-size:0.78rem;font-weight:800;display:block;color:var(--success);">➕ محاليل حل الأدوية والمضادات <bdi dir="ltr" class="paren-unit">(<span class="en-term">IV Meds mL</span>)</bdi>:</label>
                 <input type="number" id="c6-in-meds" class="calc-input" value="300" min="0" max="5000" step="50" oninput="runCalc6IOBalance()" />
               </div>
               <div>
-                <label style="font-size:0.78rem;font-weight:800;display:block;color:var(--success);">➕ الشرب الفموي / تغذية الرايل (<span class="en-term">Oral/Ryle mL</span>):</label>
+                <label style="font-size:0.78rem;font-weight:800;display:block;color:var(--success);">➕ الشرب الفموي / تغذية الرايل <bdi dir="ltr" class="paren-unit">(<span class="en-term">Oral/Ryle mL</span>)</bdi>:</label>
                 <input type="number" id="c6-in-po" class="calc-input" value="200" min="0" max="5000" step="50" oninput="runCalc6IOBalance()" />
               </div>
               <div>
-                <label style="font-size:0.78rem;font-weight:800;display:block;color:var(--danger);">➖ إجمالي بول القسطرة (<span class="en-term">Urine Output mL</span>):</label>
+                <label style="font-size:0.78rem;font-weight:800;display:block;color:var(--danger);">➖ إجمالي بول القسطرة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Urine Output mL</span>)</bdi>:</label>
                 <input type="number" id="c6-out-uo" class="calc-input" value="1450" min="0" max="15000" step="50" oninput="runCalc6IOBalance()" />
               </div>
               <div>
-                <label style="font-size:0.78rem;font-weight:800;display:block;color:var(--danger);">➖ القيء / الرايل / الإسهال / الدرنقة (<span class="en-term">GI/Drains mL</span>):</label>
+                <label style="font-size:0.78rem;font-weight:800;display:block;color:var(--danger);">➖ القيء / الرايل / الإسهال / الدرنقة <bdi dir="ltr" class="paren-unit">(<span class="en-term">GI/Drains mL</span>)</bdi>:</label>
                 <input type="number" id="c6-out-gi" class="calc-input" value="350" min="0" max="10000" step="50" oninput="runCalc6IOBalance()" />
               </div>
               <div>
-                <label style="font-size:0.78rem;font-weight:800;display:block;color:var(--danger);">➖ الفقد غير المحسوس (<span class="en-term">Insensible Losses mL</span>):</label>
+                <label style="font-size:0.78rem;font-weight:800;display:block;color:var(--danger);">➖ الفقد غير المحسوس <bdi dir="ltr" class="paren-unit">(<span class="en-term">Insensible Losses mL</span>)</bdi>:</label>
                 <input type="number" id="c6-out-ins" class="calc-input" value="500" min="0" max="3000" step="50" oninput="runCalc6IOBalance()" />
               </div>
             </div>
@@ -2664,10 +2684,10 @@
           <div>
             <span class="micro-num-badge">🔬 HIGH-CONTRAST FLUIDS, OSMOLARITY &amp; POCUS IVC ZOOM ATLAS</span>
             <h2 style="display:inline-block;font-size:1.18rem;font-weight:900;color:var(--primary);margin-right:0.5rem;">
-              أطلس المحاليل التفاعلي فائق الوضوح: مصفوفة التوتر المصححة (<span class="en-term">Isotonic vs Hypertonic 3% vs Hypotonic</span>)، قانون ستيرلينج، سونار الـ (<span class="en-term">POCUS IVC</span>)، وعقيدة السماعة
+              أطلس المحاليل التفاعلي فائق الوضوح: مصفوفة التوتر المصححة <bdi dir="ltr">(&#8288;<span class="en-term">Isotonic vs Hypertonic 3% vs Hypotonic</span>&#8288;)</bdi>، قانون ستيرلينج، سونار الـ <bdi dir="ltr" class="paren-unit">(<span class="en-term">POCUS IVC</span>)</bdi>، وعقيدة السماعة
             </h2>
             <p style="font-size:0.88rem;color:var(--text-muted);margin-top:0.2rem;">
-              اضغط على أزرار المناطق بالأسفل لعمل <strong>زووم فوري ومباشر (<span class="en-term">Instant Region Zoom</span>)</strong>، أو استخدم <strong>عجلة الماوس (<span class="en-term">Scroll Wheel</span>) للتكبير والتصغير مع السحب (<span class="en-term">Drag to Pan</span>)</strong>.
+              اضغط على أزرار المناطق بالأسفل لعمل <strong>زووم فوري ومباشر <bdi dir="ltr" class="paren-unit">(<span class="en-term">Instant Region Zoom</span>)</bdi></strong>، أو استخدم <strong>عجلة الماوس <bdi dir="ltr" class="paren-unit">(<span class="en-term">Scroll Wheel</span>)</bdi> للتكبير والتصغير مع السحب <bdi dir="ltr" class="paren-unit">(<span class="en-term">Drag to Pan</span>)</bdi></strong>.
             </p>
           </div>
           <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
@@ -2906,7 +2926,7 @@
           <div>
             <span class="micro-num-badge" style="background:var(--primary);">🧭 STEPWISE CLINICAL TREATMENT ALGORITHMS (100% PURE ENGLISH)</span>
             <h2 style="display:inline-block;font-size:1.15rem;font-weight:900;color:var(--primary);margin-right:0.5rem;">
-              خوارزميات التدخل الإكلينيكي المتدرج (<span class="en-term">Keep / Add-On / Switch / Stop</span>) — إنعاش الصدمة، تعويض الجفاف، ومعارك الصوديوم
+              خوارزميات التدخل الإكلينيكي المتدرج <bdi dir="ltr" class="paren-unit">(<span class="en-term">Keep / Add-On / Switch / Stop</span>)</bdi> — إنعاش الصدمة، تعويض الجفاف، ومعارك الصوديوم
             </h2>
           </div>
           <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
@@ -2920,7 +2940,7 @@
         <div id="iv-algo-shock" class="en-pane">
           <div style="background:var(--bg-muted);padding:0.75rem 1rem;border-radius:10px;margin-bottom:0.9rem;border-left:5px solid var(--danger);">
             <strong>🎯 Clinical Scope (ATLS 10th Ed / Surviving Sepsis / Marino's ICU Book):</strong> Stepwise hemodynamic resuscitation for Adult and Pediatric Hypovolemic or Hemorrhagic Shock in the Emergency Resuscitation Bay.
-            <br><strong>🔑 Universal Pre-Cannulation Rule ("Auscultate Before You Hydrate"):</strong> Auscultate posterior lung bases, bilateral apices, and heart sounds + inspect neck veins (<span class="en-term">JVD</span>) BEFORE running any rapid fluid bolus to exclude <span class="en-term">Cardiogenic Shock</span>, <span class="en-term">Tension Pneumothorax</span>, and <span class="en-term">Cardiac Tamponade</span>!
+            <br><strong>🔑 Universal Pre-Cannulation Rule ("Auscultate Before You Hydrate"):</strong> Auscultate posterior lung bases, bilateral apices, and heart sounds + inspect neck veins <bdi dir="ltr" class="paren-unit">(<span class="en-term">JVD</span>)</bdi> BEFORE running any rapid fluid bolus to exclude <span class="en-term">Cardiogenic Shock</span>, <span class="en-term">Tension Pneumothorax</span>, and <span class="en-term">Cardiac Tamponade</span>!
           </div>
 
           <!-- LINE 1 -->
@@ -2999,7 +3019,7 @@
             <div class="step-status-banner">
               <strong>🧭 Action Plan:</strong><br>
               • <span class="act-stop">DO NOT</span> use sugary sodas, undiluted apple juice, or plain water alone (worsens osmotic diarrhea and hyponatremia).<br>
-              • <span class="act-addon">INITIATE</span> Low-Osmolarity WHO Oral Rehydration Solution (<span class="en-term">ORS — 245 mOsm/L</span>):
+              • <span class="act-addon">INITIATE</span> Low-Osmolarity WHO Oral Rehydration Solution <bdi dir="ltr" class="paren-unit">(<span class="en-term">ORS — 245 mOsm/L</span>)</bdi>:
             </div>
             <ul class="clinical-list" style="padding-left:1.2rem;padding-right:0;">
               <li><strong>4-Hour Oral Deficit Replacement:</strong> Administer <span class="generic-pill">WHO Low-Osmolarity ORS</span> (<span class="brand-crown">👑 Hydrosafe / Lohydran / Rehydran-N Sachet</span> dissolved in 200 mL clean water) at <strong>50–100 mL/kg over 4 hours</strong> in small frequent sips (5 mL via syringe/spoon every 2 minutes), plus <strong>10 mL/kg ORS after each loose watery stool</strong>.</li>
@@ -3166,62 +3186,62 @@
 
       <div class="grid-2">
         <div class="info-card" style="border-right:5px solid var(--danger);">
-          <h4 style="color:var(--danger);font-weight:900;">1. فخ «زجاجة جلوكوز 5% Bolus» لطفل مصدوم (<span class="en-term">Fatal Pediatric D5W Bolus Trap</span>)</h4>
+          <h4 style="color:var(--danger);font-weight:900;">1. فخ «زجاجة جلوكوز 5% Bolus» لطفل مصدوم <bdi dir="ltr">(&#8288;<span class="en-term">Fatal Pediatric D5W Bolus Trap</span>&#8288;)</bdi></h4>
           <p>ضخ <span class="trade-pill">Glucose 5% (D5W)</span> بجرعة <span class="math-pill">20 mL/kg</span> لطفل في صدمة جفاف جريمة فسيولوجية؛ يحترق السكر في دقائق ويتحول المحلول إلى <strong>ماء مقطر حر</strong> يهرب من الأوعية لداخل خلايا المخ، فيفجر <span class="en-term">Acute Dilutional Hyponatremia &amp; Cerebral Edema</span> وتشنجات وموت جذع الدماغ! الصدمة تُنعش حصرياً بـ <span class="trade-pill">Ringer's Lactate / 0.9% NaCl</span>.</p>
         </div>
 
         <div class="info-card" style="border-right:5px solid var(--danger);">
-          <h4 style="color:var(--danger);font-weight:900;">2. فخ حقن البوتاسيوم الوريدي المباشر (<span class="en-term">Never IV Push Potassium Law</span>)</h4>
-          <p>أمبول <span class="trade-pill">Potassium Chloride 15% (10 mL = 20 mEq K+)</span> دواء قاتل إذا حُقن مباشرة بالسرنجة في الكانيولا؛ يوقف عضلة القلب فوراً في وضع الانبساط (<span class="en-term">Immediate Asystole / Cardiac Arrest</span>)! يُخفف إجبارياً داخل زجاجة المحلول (<span class="math-pill">Max 40 mEq/L</span> في وريد طرفي) وبسرعة لا تتجاوز <span class="math-pill">10 mEq/hr</span> وبعد التأكد من إدرار البول.</p>
+          <h4 style="color:var(--danger);font-weight:900;">2. فخ حقن البوتاسيوم الوريدي المباشر <bdi dir="ltr" class="paren-unit">(<span class="en-term">Never IV Push Potassium Law</span>)</bdi></h4>
+          <p>أمبول <span class="trade-pill">Potassium Chloride 15% (10 mL = 20 mEq K+)</span> دواء قاتل إذا حُقن مباشرة بالسرنجة في الكانيولا؛ يوقف عضلة القلب فوراً في وضع الانبساط <bdi dir="ltr">(&#8288;<span class="en-term">Immediate Asystole / Cardiac Arrest</span>&#8288;)</bdi>! يُخفف إجبارياً داخل زجاجة المحلول (<span class="math-pill">Max 40 mEq/L</span> في وريد طرفي) وبسرعة لا تتجاوز <span class="math-pill">10 mEq/hr</span> وبعد التأكد من إدرار البول.</p>
         </div>
 
         <div class="info-card" style="border-right:5px solid var(--danger);">
-          <h4 style="color:var(--danger);font-weight:900;">3. فخ التصحيح السريع للصوديوم ومتلازمة الرجل المسجون (<span class="en-term">CPM / Locked-in Syndrome Trap</span>)</h4>
-          <p>رفع صوديوم الدم بأكثر من <span class="math-pill">&gt; 8 mEq/L</span> في 24 ساعة يسحب الماء بعنف من جسر الدماغ (<span class="en-term">Pons</span>) ويدمر المايلين (<span class="en-term">Central Pontine Myelinolysis</span>)، فيدخل المريض بعد 48–72 ساعة في شلل رباعي كامل غير مرتجع (<span class="en-term">Locked-in Syndrome</span>)! أوقف <span class="trade-pill">3% NaCl</span> فور توقف التشنج وارتفاع الصوديوم بـ <span class="math-pill">4–6 mEq/L</span>.</p>
+          <h4 style="color:var(--danger);font-weight:900;">3. فخ التصحيح السريع للصوديوم ومتلازمة الرجل المسجون <bdi dir="ltr" class="paren-unit">(<span class="en-term">CPM / Locked-in Syndrome Trap</span>)</bdi></h4>
+          <p>رفع صوديوم الدم بأكثر من <span class="math-pill">&gt; 8 mEq/L</span> في 24 ساعة يسحب الماء بعنف من جسر الدماغ <bdi dir="ltr" class="paren-unit">(<span class="en-term">Pons</span>)</bdi> ويدمر المايلين <bdi dir="ltr" class="paren-unit">(<span class="en-term">Central Pontine Myelinolysis</span>)</bdi>، فيدخل المريض بعد 48–72 ساعة في شلل رباعي كامل غير مرتجع <bdi dir="ltr" class="paren-unit">(<span class="en-term">Locked-in Syndrome</span>)</bdi>! أوقف <span class="trade-pill">3% NaCl</span> فور توقف التشنج وارتفاع الصوديوم بـ <span class="math-pill">4–6 mEq/L</span>.</p>
         </div>
 
         <div class="info-card" style="border-right:5px solid var(--warning);">
-          <h4 style="color:var(--warning);font-weight:900;">4. فخ إعطاء <span class="trade-pill">Ringer's Lactate</span> لمريض إصابة الرأس (<span class="en-term">TBI Hypo-Osmolar Trap</span>)</h4>
-          <p>أوزموزية <span class="trade-pill">Ringer's Lactate</span> هي <span class="math-pill">273 mOsm/L</span> (أقل من البلازما <span class="math-pill">290</span>)؛ إعطاؤه لمريض حادث سيارة مصاب بنزيف أو كدمة بالمخ (<span class="en-term">Traumatic Brain Injury</span>) يدفع الماء لخلايا المخ ويرفع ضغط الجمجمة (<span class="en-term">ICP</span>). المحلول الوحيد الآمن في إصابات الرأس هو <span class="trade-pill">0.9% Normal Saline (308 mOsm/L)</span> مع رفع الضغط الانقباضي <span class="math-pill">&ge; 110 mmHg</span>.</p>
+          <h4 style="color:var(--warning);font-weight:900;">4. فخ إعطاء <span class="trade-pill">Ringer's Lactate</span> لمريض إصابة الرأس <bdi dir="ltr" class="paren-unit">(<span class="en-term">TBI Hypo-Osmolar Trap</span>)</bdi></h4>
+          <p>أوزموزية <span class="trade-pill">Ringer's Lactate</span> هي <span class="math-pill">273 mOsm/L</span> (أقل من البلازما <span class="math-pill">290</span>)؛ إعطاؤه لمريض حادث سيارة مصاب بنزيف أو كدمة بالمخ <bdi dir="ltr" class="paren-unit">(<span class="en-term">Traumatic Brain Injury</span>)</bdi> يدفع الماء لخلايا المخ ويرفع ضغط الجمجمة <bdi dir="ltr" class="paren-unit">(<span class="en-term">ICP</span>)</bdi>. المحلول الوحيد الآمن في إصابات الرأس هو <span class="trade-pill">0.9% Normal Saline (308 mOsm/L)</span> مع رفع الضغط الانقباضي <span class="math-pill">&ge; 110 mmHg</span>.</p>
         </div>
 
         <div class="info-card" style="border-right:5px solid var(--danger);">
-          <h4 style="color:var(--danger);font-weight:900;">5. فخ إغراق مريض الجلطة السفلية أو هبوط القلب بالمحاليل (<span class="en-term">Inferior MI &amp; Cardiogenic Shock Trap</span>)</h4>
+          <h4 style="color:var(--danger);font-weight:900;">5. فخ إغراق مريض الجلطة السفلية أو هبوط القلب بالمحاليل <bdi dir="ltr">(&#8288;<span class="en-term">Inferior MI &amp; Cardiogenic Shock Trap</span>&#8288;)</bdi></h4>
           <p>مريض مسن يدخل بقيء وعرق بارد وهبوط ضغط؛ تظنه نزلة معوية وتعلق له محلول ملح بينما هو يعاني من <span class="en-term">Inferior Wall STEMI / Cardiogenic Shock</span>! طبّق عقيدة <strong>«السماعة قبل الكانيولا»</strong> واعمل <span class="en-term">12-Lead ECG</span> لكل مريض فوق الأربعين يشكو من قيء وهبوط ضغط.</p>
         </div>
 
         <div class="info-card" style="border-right:5px solid var(--warning);">
-          <h4 style="color:var(--warning);font-weight:900;">6. فخ الـ 3 دفعات بلورية في صدمة الأطفال (<span class="en-term">The 3-Bolus Pediatric Overload Trap</span>)</h4>
+          <h4 style="color:var(--warning);font-weight:900;">6. فخ الـ 3 دفعات بلورية في صدمة الأطفال <bdi dir="ltr">(&#8288;<span class="en-term">The 3-Bolus Pediatric Overload Trap</span>&#8288;)</bdi></h4>
           <p>إعطاء 3 دفعات متتالية (<span class="math-pill">60 mL/kg</span>) من المحاليل البلورية لطفل لا يستجيب يغرقه في <span class="en-term">Pulmonary Edema &amp; Heart Failure</span>! إذا لم يستجب الطفل بعد دفعتين (<span class="math-pill">40 mL/kg</span>)، توقف عن المحاليل وابدأ <span class="en-term">Packed RBCs (10 mL/kg)</span> أو رافعات الضغط فوراً.</p>
         </div>
 
         <div class="info-card" style="border-right:5px solid var(--danger);">
-          <h4 style="color:var(--danger);font-weight:900;">7. فخ كسر الجلطة بالمحاليل في نزيف الحوادث (<span class="en-term">"Popping the Clot" Trap</span>)</h4>
+          <h4 style="color:var(--danger);font-weight:900;">7. فخ كسر الجلطة بالمحاليل في نزيف الحوادث <bdi dir="ltr" class="paren-unit">(<span class="en-term">"Popping the Clot" Trap</span>)</bdi></h4>
           <p>ضخ لترات من المحاليل لرفع ضغط مريض ينزف داخلياً إلى <span class="math-pill">120/80</span> قبل دخول العمليات يطرد الجلطة المتكونة ويخفف عوامل التجلط! التزم بمبدأ <strong><span class="en-term">Permissive Hypotension (SBP 80–90 mmHg)</span></strong> ومحاليل دافئة (<span class="math-pill">37&deg;C</span>) حتى يُغلق النزيف جراحياً (إلا في وجود <span class="en-term">TBI</span>).</p>
         </div>
 
         <div class="info-card" style="border-right:5px solid var(--warning);">
-          <h4 style="color:var(--warning);font-weight:900;">8. فخ الحامضية الكلورية من محلول الملح 0.9% (<span class="en-term">Hyperchloremic Acidosis Trap</span>)</h4>
+          <h4 style="color:var(--warning);font-weight:900;">8. فخ الحامضية الكلورية من محلول الملح 0.9% <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hyperchloremic Acidosis Trap</span>)</bdi></h4>
           <p>ضخ كميات كبيرة من <span class="trade-pill">0.9% NaCl</span> (<span class="math-pill">Cl- = 154 mEq/L</span>) يسبب <span class="en-term">Hyperchloremic Metabolic Acidosis</span> وانقباض الشريان الكلوي الوارد؛ لا تخلط بين هذه الحموضة الدوائية وبين حموضة اللاكتات، واستبدل الملح بـ <span class="trade-pill">Ringer's Lactate / Acetate</span>.</p>
         </div>
 
         <div class="info-card" style="border-right:5px solid var(--danger);">
-          <h4 style="color:var(--danger);font-weight:900;">9. فخ حقن <span class="trade-pill">Hypertonic Saline 3%</span> في وريد ظهر اليد الصغير (<span class="en-term">Phlebitis &amp; Necrosis Trap</span>)</h4>
-          <p>أوزموزية الملح 3% تبلغ <span class="math-pill">1026 mOsm/L</span>؛ ضخه في كانيولا زرقاء صغيرة بظهر اليد يفجر التهاباً خثرياً وتنخراً نسيجياً (<span class="en-term">Extravasation Tissue Necrosis</span>)! يُعطى عبر <span class="en-term">Central Line</span> أو في أوسع كانيولا بالحفرة المرفقية (<span class="en-term">Antecubital Vein</span>) في الطوارئ القصوى.</p>
+          <h4 style="color:var(--danger);font-weight:900;">9. فخ حقن <span class="trade-pill">Hypertonic Saline 3%</span> في وريد ظهر اليد الصغير <bdi dir="ltr" class="paren-unit">(<span class="en-term">Phlebitis &amp; Necrosis Trap</span>)</bdi></h4>
+          <p>أوزموزية الملح 3% تبلغ <span class="math-pill">1026 mOsm/L</span>؛ ضخه في كانيولا زرقاء صغيرة بظهر اليد يفجر التهاباً خثرياً وتنخراً نسيجياً <bdi dir="ltr" class="paren-unit">(<span class="en-term">Extravasation Tissue Necrosis</span>)</bdi>! يُعطى عبر <span class="en-term">Central Line</span> أو في أوسع كانيولا بالحفرة المرفقية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Antecubital Vein</span>)</bdi> في الطوارئ القصوى.</p>
         </div>
 
         <div class="info-card" style="border-right:5px solid var(--primary);">
-          <h4 style="color:var(--primary);font-weight:900;">10. فخ نقص الصوديوم الكاذب مع السكر العالي (<span class="en-term">Hyperglycemic Pseudohyponatremia</span>)</h4>
+          <h4 style="color:var(--primary);font-weight:900;">10. فخ نقص الصوديوم الكاذب مع السكر العالي <bdi dir="ltr">(&#8288;<span class="en-term">Hyperglycemic Pseudohyponatremia</span>&#8288;)</bdi></h4>
           <p>إذا جاء تحليل الصوديوم <span class="math-pill">123 mEq/L</span> والمريض واعٍ تماماً، قس السكر فوراً! كل <span class="math-pill">100 mg/dL</span> زيادة في السكر تخفض الصوديوم ظاهرياً بمقدار <span class="math-pill">1.6 mEq/L</span>؛ علاجها الأنسولين ومحلول الملح المتوازن وليس الملح المركز 3%.</p>
         </div>
 
         <div class="info-card" style="border-right:5px solid var(--warning);">
-          <h4 style="color:var(--warning);font-weight:900;">11. فخ قرصة الجلد (<span class="en-term">Skin Turgor</span>) في المسنين والهزال (<span class="en-term">Marasmus</span>)</h4>
-          <p>فقدان الدهون والألياف المرنة تحت الجلد في كبار السن وأطفال الـ <span class="en-term">Marasmus</span> يجعل ثنية الجلد تتأخر حتى بدون جفاف؛ اعتمد دائماً على العلامات المركزية (<span class="en-term">Mental Status, Shock Index, CRT &amp; Urine Output</span>).</p>
+          <h4 style="color:var(--warning);font-weight:900;">11. فخ قرصة الجلد <bdi dir="ltr" class="paren-unit">(<span class="en-term">Skin Turgor</span>)</bdi> في المسنين والهزال <bdi dir="ltr" class="paren-unit">(<span class="en-term">Marasmus</span>)</bdi></h4>
+          <p>فقدان الدهون والألياف المرنة تحت الجلد في كبار السن وأطفال الـ <span class="en-term">Marasmus</span> يجعل ثنية الجلد تتأخر حتى بدون جفاف؛ اعتمد دائماً على العلامات المركزية <bdi dir="ltr">(&#8288;<span class="en-term">Mental Status, Shock Index, CRT &amp; Urine Output</span>&#8288;)</bdi>.</p>
         </div>
 
         <div class="info-card" style="border-right:5px solid var(--success);">
-          <h4 style="color:var(--success);font-weight:900;">12. فخ الأوامر الشفهية للمحاليل دون توثيق (<span class="en-term">Verbal Fluid Order Liability Trap</span>)</h4>
+          <h4 style="color:var(--success);font-weight:900;">12. فخ الأوامر الشفهية للمحاليل دون توثيق <bdi dir="ltr">(&#8288;<span class="en-term">Verbal Fluid Order Liability Trap</span>&#8288;)</bdi></h4>
           <p>إصدار أمر هاتفي للتمريض بتعليق زجاجة إضافية دون فحص الرئة وتدوين الأمر الخماسي وجدول الـ <span class="en-term">Intake &amp; Output</span> يضع الطبيب تحت المساءلة الجنائية المباشرة إذا أصيب المريض بارتشاح رئوي.</p>
         </div>
       </div>
@@ -3256,46 +3276,46 @@
          ===================================================================== -->
     <section id="tab-7" class="tab-panel">
       <div class="info-card" style="margin-bottom:1.1rem;">
-        <h2 style="color:var(--primary);font-weight:900;margin-bottom:0.65rem;">⚡ 1. جدول المراجعة السريعة الأول: المقارنة الشاملة لأنواع الصدمات الأربع واستجابتها للمحاليل (<span class="en-term">Shock Classification &amp; Fluid Response Matrix</span>)</h2>
+        <h2 style="color:var(--primary);font-weight:900;margin-bottom:0.65rem;">⚡ 1. جدول المراجعة السريعة الأول: المقارنة الشاملة لأنواع الصدمات الأربع واستجابتها للمحاليل <bdi dir="ltr">(&#8288;<span class="en-term">Shock Classification &amp; Fluid Response Matrix</span>&#8288;)</bdi></h2>
         <div class="table-wrap">
           <table class="clinical-table">
             <thead>
               <tr>
                 <th>وجه المقارنة</th>
-                <th>صدمة نقص الحجم (<span class="en-term">Hypovolemic Shock</span>)</th>
-                <th>الصدمة القلبية (<span class="en-term">Cardiogenic Shock</span>)</th>
-                <th>الصدمة الانسدادية (<span class="en-term">Obstructive Shock</span>)</th>
-                <th>الصدمة التوزيعية/الإنتانية (<span class="en-term">Distributive / Septic</span>)</th>
+                <th>صدمة نقص الحجم <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hypovolemic Shock</span>)</bdi></th>
+                <th>الصدمة القلبية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Cardiogenic Shock</span>)</bdi></th>
+                <th>الصدمة الانسدادية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Obstructive Shock</span>)</bdi></th>
+                <th>الصدمة التوزيعية/الإنتانية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Distributive / Septic</span>)</bdi></th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>السبب النموذجي</strong></td>
-                <td>نزيف حوادث، إسهال/قيء حاد، حروق، أو <span class="en-term">DKA/HHS</span></td>
-                <td>جلطة قلبية حادة (<span class="en-term">Massive MI</span>)، التهاب عضلة القلب</td>
-                <td><span class="en-term">Tension Pneumothorax • Cardiac Tamponade • Massive PE</span></td>
-                <td>تسمم دموي (<span class="en-term">Sepsis</span>)، صدمة تحسسية (<span class="en-term">Anaphylaxis</span>)</td>
+                <td data-label="وجه المقارنة"><strong>السبب النموذجي</strong></td>
+                <td data-label="صدمة نقص الحجم ( Hypovolemic Shock )">نزيف حوادث، إسهال/قيء حاد، حروق، أو <span class="en-term">DKA/HHS</span></td>
+                <td data-label="الصدمة القلبية ( Cardiogenic Shock )">جلطة قلبية حادة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Massive MI</span>)</bdi>، التهاب عضلة القلب</td>
+                <td data-label="الصدمة الانسدادية ( Obstructive Shock )"><span class="en-term">Tension Pneumothorax • Cardiac Tamponade • Massive PE</span></td>
+                <td data-label="الصدمة التوزيعية/الإنتانية ( Distributive / Septic )">تسمم دموي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Sepsis</span>)</bdi>، صدمة تحسسية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Anaphylaxis</span>)</bdi></td>
               </tr>
               <tr>
-                <td><strong>أوردة الرقبة (<span class="en-term">JVD</span>) وسونار الـ <span class="en-term">IVC</span></strong></td>
-                <td>أوردة رقبة مسطحة | <strong><span class="math-pill">IVC &lt; 1.5 cm</span> ينخمص <span class="math-pill">&gt; 50%</span></strong></td>
-                <td>احتقان شديد بالرقبة | <strong><span class="math-pill">IVC &gt; 2.5 cm</span> متصلب (<span class="math-pill">&lt; 15%</span>)</strong></td>
-                <td>احتقان شديد بالرقبة | <strong><span class="math-pill">IVC &gt; 2.5 cm</span> لا ينخمص</strong></td>
-                <td>غالباً <span class="en-term">IVC</span> منخمص في البداية بسبب توسع الأوعية</td>
+                <td data-label="وجه المقارنة"><strong>أوردة الرقبة <bdi dir="ltr" class="paren-unit">(<span class="en-term">JVD</span>)</bdi> وسونار الـ <span class="en-term">IVC</span></strong></td>
+                <td data-label="صدمة نقص الحجم ( Hypovolemic Shock )">أوردة رقبة مسطحة | <strong><span class="math-pill">IVC &lt; 1.5 cm</span> ينخمص <span class="math-pill">&gt; 50%</span></strong></td>
+                <td data-label="الصدمة القلبية ( Cardiogenic Shock )">احتقان شديد بالرقبة | <strong><span class="math-pill">IVC &gt; 2.5 cm</span> متصلب (<span class="math-pill">&lt; 15%</span>)</strong></td>
+                <td data-label="الصدمة الانسدادية ( Obstructive Shock )">احتقان شديد بالرقبة | <strong><span class="math-pill">IVC &gt; 2.5 cm</span> لا ينخمص</strong></td>
+                <td data-label="الصدمة التوزيعية/الإنتانية ( Distributive / Septic )">غالباً <span class="en-term">IVC</span> منخمص في البداية بسبب توسع الأوعية</td>
               </tr>
               <tr>
-                <td><strong>فحص الرئة بالسماعة والسونار</strong></td>
-                <td>رئة صافية وجافة (<span class="en-term">Clear Lungs • A-Lines</span>)</td>
-                <td><strong>كراكر ثنائية القاعدة (<span class="en-term">Basal Crackles • &ge;3 B-Lines</span>)</strong></td>
-                <td>غياب نفس بجهة (<span class="en-term">PTX</span>) أو أصوات قلب مكتومة (<span class="en-term">Tamponade</span>)</td>
-                <td>صافية أو بؤرة التهاب رئوي</td>
+                <td data-label="وجه المقارنة"><strong>فحص الرئة بالسماعة والسونار</strong></td>
+                <td data-label="صدمة نقص الحجم ( Hypovolemic Shock )">رئة صافية وجافة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Clear Lungs • A-Lines</span>)</bdi></td>
+                <td data-label="الصدمة القلبية ( Cardiogenic Shock )"><strong>كراكر ثنائية القاعدة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Basal Crackles • &ge;3 B-Lines</span>)</bdi></strong></td>
+                <td data-label="الصدمة الانسدادية ( Obstructive Shock )">غياب نفس بجهة <bdi dir="ltr" class="paren-unit">(<span class="en-term">PTX</span>)</bdi> أو أصوات قلب مكتومة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Tamponade</span>)</bdi></td>
+                <td data-label="الصدمة التوزيعية/الإنتانية ( Distributive / Septic )">صافية أو بؤرة التهاب رئوي</td>
               </tr>
               <tr>
-                <td><strong>القرار تجاه المحاليل الوريدية</strong></td>
-                <td><strong>حجر الأساس الأول (<span class="en-term">Bolus RL / NS + Blood</span>)</strong></td>
-                <td><strong>محرمة كـ Bolus! (<span class="en-term">Norepi / Dobutamine / Lasix</span>)</strong></td>
-                <td><strong>إزالة الانسداد ميكانيكياً فوراً (<span class="en-term">Needle / Pericardiocentesis</span>)</strong></td>
-                <td><span class="math-pill">30 mL/kg</span> متوازن متبوعاً مبكراً بـ <span class="generic-pill">Norepinephrine</span></td>
+                <td data-label="وجه المقارنة"><strong>القرار تجاه المحاليل الوريدية</strong></td>
+                <td data-label="صدمة نقص الحجم ( Hypovolemic Shock )"><strong>حجر الأساس الأول <bdi dir="ltr" class="paren-unit">(<span class="en-term">Bolus RL / NS + Blood</span>)</bdi></strong></td>
+                <td data-label="الصدمة القلبية ( Cardiogenic Shock )"><strong>محرمة كـ Bolus! <bdi dir="ltr" class="paren-unit">(<span class="en-term">Norepi / Dobutamine / Lasix</span>)</bdi></strong></td>
+                <td data-label="الصدمة الانسدادية ( Obstructive Shock )"><strong>إزالة الانسداد ميكانيكياً فوراً <bdi dir="ltr" class="paren-unit">(<span class="en-term">Needle / Pericardiocentesis</span>)</bdi></strong></td>
+                <td data-label="الصدمة التوزيعية/الإنتانية ( Distributive / Septic )"><span class="math-pill">30 mL/kg</span> متوازن متبوعاً مبكراً بـ <span class="generic-pill">Norepinephrine</span></td>
               </tr>
             </tbody>
           </table>
@@ -3308,13 +3328,13 @@
         <ul class="clinical-list">
           <li><strong>1. عقيدة السماعة قبل الكانيولا:</strong> اسمع قاع الرئتين، قمة الصدر، والقلب وانظر لأوردة الرقبة في 30 ثانية قبل أي <span class="en-term">Fluid Bolus</span>.</li>
           <li><strong>2. حظر الجلوكوز 5% في الصدمة:</strong> الجلوكوز 5% يتحول لماء مقطر يهرب للخلايا ويسبب وذمة دماغية؛ الإنعاش حصرياً بـ <span class="trade-pill">Ringer's Lactate / Acetate</span> أو <span class="trade-pill">0.9% NaCl</span>.</li>
-          <li><strong>3. استثناء إصابات الرأس (<span class="en-term">TBI</span>):</strong> في حوادث المخ، يُمنع الرينجر لاكتات (<span class="math-pill">273 mOsm/L</span>) ويُستخدم حصرياً <span class="trade-pill">0.9% Normal Saline (308 mOsm/L)</span> مع رفع الضغط الانقباضي <span class="math-pill">&ge; 110 mmHg</span>.</li>
-          <li><strong>4. قانون الضغط المنخفض المسموح به (<span class="en-term">Permissive Hypotension</span>):</strong> في النزيف النشط غير المصحوب بإصابة رأس، استهدف <span class="math-pill">SBP 80–90 mmHg</span> بمحاليل دافئة (<span class="math-pill">37&deg;C</span>) لمنع كسر الجلطة (<span class="en-term">Popping the Clot</span>).</li>
+          <li><strong>3. استثناء إصابات الرأس <bdi dir="ltr" class="paren-unit">(<span class="en-term">TBI</span>)</bdi>:</strong> في حوادث المخ، يُمنع الرينجر لاكتات (<span class="math-pill">273 mOsm/L</span>) ويُستخدم حصرياً <span class="trade-pill">0.9% Normal Saline (308 mOsm/L)</span> مع رفع الضغط الانقباضي <span class="math-pill">&ge; 110 mmHg</span>.</li>
+          <li><strong>4. قانون الضغط المنخفض المسموح به <bdi dir="ltr" class="paren-unit">(<span class="en-term">Permissive Hypotension</span>)</bdi>:</strong> في النزيف النشط غير المصحوب بإصابة رأس، استهدف <span class="math-pill">SBP 80–90 mmHg</span> بمحاليل دافئة (<span class="math-pill">37&deg;C</span>) لمنع كسر الجلطة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Popping the Clot</span>)</bdi>.</li>
           <li><strong>5. سقف الدفعتين في صدمة الأطفال:</strong> كل دفعة <span class="math-pill">20 mL/kg</span>؛ لا تتجاوز دفعتين (<span class="math-pill">40 mL/kg</span>) دون استجابة وانتقل فوراً للدم (<span class="math-pill">10 mL/kg PRBCs</span>) أو رافعات الضغط.</li>
           <li><strong>6. معادلة <span class="math-pill">4-2-1</span> وحظر البوتاسيوم المباشر:</strong> احسب السوائل الحافظة بدقة، ولتكن عقيدتك <span class="act-stop">NEVER IV PUSH KCl</span> (أمبول البوتاسيوم <span class="math-pill">10 mL = 20 mEq</span> يُخفف دائماً داخل الزجاجة بعد التأكد من البول).</li>
           <li><strong>7. قانون الـ <span class="math-pill">100 mL 3% NaCl</span> وسقف الـ <span class="math-pill">8 mEq/L</span>:</strong> في تشنجات نقص الصوديوم، أعطِ <span class="math-pill">100 mL</span> ملح 3% للبالغ (<span class="math-pill">2 mL/kg</span> للطفل) على 10–15 دقيقة، ولا ترفع الصوديوم بأكثر من <span class="math-pill">8 mEq/L/24h</span> لمنع <span class="en-term">CPM / Locked-in Syndrome</span>.</li>
           <li><strong>8. فخ الحامضية الكلورية:</strong> الإكثار من <span class="trade-pill">0.9% NaCl</span> (<span class="math-pill">Cl- 154</span>) يسبب <span class="en-term">Hyperchloremic Acidosis</span> وانقباض شرايين الكلية؛ فضّل <span class="trade-pill">Ringer's Lactate / Acetate</span>.</li>
-          <li><strong>9. سقف الفشل الكلوي (<span class="en-term">Oliguric AKI Cap</span>):</strong> إجمالي سوائل الـ 24 ساعة = <span class="math-pill">Yesterday's Urine Output + 500 mL</span>، مع منع <span class="trade-pill">Ringer's Lactate</span> لتفادي تراكم البوتاسيوم.</li>
+          <li><strong>9. سقف الفشل الكلوي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Oliguric AKI Cap</span>)</bdi>:</strong> إجمالي سوائل الـ 24 ساعة = <span class="math-pill">Yesterday's Urine Output + 500 mL</span>، مع منع <span class="trade-pill">Ringer's Lactate</span> لتفادي تراكم البوتاسيوم.</li>
           <li><strong>10. التوثيق الدفاعي الخماسي:</strong> دوّن النوع، الكمية، المعدل، المستهدف، وفحص الصدر قبل وبعد الضخ مع جدول الـ <span class="en-term">Intake &amp; Output</span>.</li>
         </ul>
       </div>
@@ -3646,7 +3666,7 @@
       if (detailBox) {
         detailBox.className = 'alert-box ' + alertCls;
         detailBox.innerHTML =
-          `• <strong>تصنيف مقياس الجفاف (<span class="en-term">CDS</span>):</strong> <span class="math-pill">${cdsLabel}</span> | <strong>نسبة فقد الوزن:</strong> <span class="math-pill">((${oldWt} - ${curWt}) / ${oldWt}) × 100 = ${lossPct.toFixed(1)}%</span> ➔ <strong>العجز المائي الصافي:</strong> <span class="math-pill">${deficitMl} mL</span>.<br>` +
+          `• <strong>تصنيف مقياس الجفاف <bdi dir="ltr" class="paren-unit">(<span class="en-term">CDS</span>)</bdi>:</strong> <span class="math-pill">${cdsLabel}</span> | <strong>نسبة فقد الوزن:</strong> <span class="math-pill">((${oldWt} - ${curWt}) / ${oldWt}) × 100 = ${lossPct.toFixed(1)}%</span> ➔ <strong>العجز المائي الصافي:</strong> <span class="math-pill">${deficitMl} mL</span>.<br>` +
           `• <strong>المرحلة 1 (إذا كان الطفل في صدمة أو CDS ≥ 5):</strong> ضخ <strong><span class="math-pill">${bolus20} mL</span></strong> من <span class="trade-pill">Ringer's Lactate / 0.9% NaCl</span> بالسرنجة خلال 5–10 دقائق (<strong>ممنوع الجلوكوز 5% في الـ Bolus!</strong>، وأقصى سقف دفعتين = <span class="math-pill">${bolus20 * 2} mL</span>).<br>` +
           `• <strong>المرحلة 2 (خطة الـ 24 ساعة بعد استقرار الصدمة):</strong> السوائل الحافظة (<span class="math-pill">${maint24h} mL</span>) + العجز (<span class="math-pill">${deficitMl} mL</span>) = <strong><span class="math-pill">${total24h} mL/day</span> بمعدل <span class="math-pill">${combinedHourly} mL/hour</span></strong> من <span class="trade-pill">D5W in 0.45% Saline + KCl</span>.`;
       }
@@ -3686,7 +3706,7 @@
       if (tbiMode === 'tbi') {
         protocolMsg = '🧠 <strong>استثناء إصابة الرأس والمخ (TBI Protocol):</strong> يُمنع الـ Permissive Hypotension ويُمنع الرينجر لاكتات! استخدم <strong><span class="trade-pill">Normal Saline 0.9% (308 mOsm/L)</span> فقط</strong> + الدم ورافعات الضغط لرفع الضغط الانقباضي إجبارياً إلى <strong><span class="math-pill">SBP ≥ 110 mmHg (MAP ≥ 80 mmHg)</span></strong> لحماية تروية المخ!';
       } else if (tbiMode === 'bleeding') {
-        protocolMsg = '🩸 <strong>بروتوكول نزيف الحوادث النشط (Permissive Hypotension):</strong> لا تفرط في المحاليل البلورية حتى لا تكسر الجلطة (<span class="en-term">Popping the Clot</span>)! استهدف ضغطاً انقباضياً <strong><span class="math-pill">SBP 80–90 mmHg (MAP 60–65 mmHg)</span></strong> فقط مع بدء <strong>نقل الدم الفوري (PRBCs + FFP) + <span class="trade-pill">Kapron 1g IV</span></strong> ودخول العمليات.';
+        protocolMsg = '🩸 <strong>بروتوكول نزيف الحوادث النشط (Permissive Hypotension):</strong> لا تفرط في المحاليل البلورية حتى لا تكسر الجلطة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Popping the Clot</span>)</bdi>! استهدف ضغطاً انقباضياً <strong><span class="math-pill">SBP 80–90 mmHg (MAP 60–65 mmHg)</span></strong> فقط مع بدء <strong>نقل الدم الفوري (PRBCs + FFP) + <span class="trade-pill">Kapron 1g IV</span></strong> ودخول العمليات.';
       } else {
         protocolMsg = `💧 <strong>بروتوكول صدمة الجفاف الباطني:</strong> بعد فحص الرئة بالسماعة، ابدأ بـ <strong><span class="math-pill">1000 mL (1L)</span> <span class="trade-pill">Ringer's Lactate</span> دافئ خلال 15–20 دقيقة</strong>، ثم عوّض العجز المقدر (<span class="math-pill">${adultDeficit} mL</span>) مع السوائل الحافظة (<span class="math-pill">${adultMaint} mL</span>).`;
       }
@@ -3705,7 +3725,7 @@
       if (detailBox) {
         detailBox.className = 'alert-box ' + alertCls;
         detailBox.innerHTML =
-          `• <strong>قراءة مؤشر الصدمة (<span class="en-term">Shock Index</span>):</strong> <span class="math-pill">${hr} ÷ ${sbp} = ${si}</span> ➔ <strong>${siStatus}</strong>.<br>` +
+          `• <strong>قراءة مؤشر الصدمة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Shock Index</span>)</bdi>:</strong> <span class="math-pill">${hr} ÷ ${sbp} = ${si}</span> ➔ <strong>${siStatus}</strong>.<br>` +
           protocolMsg;
       }
     }
@@ -3760,8 +3780,8 @@
           const rate48h = Math.round(fwdMl / 48);
           detailBox.className = 'alert-box alert-danger';
           detailBox.innerHTML =
-            `• <strong>تشخيص فرط الصوديوم (<span class="en-term">Hypernatremia: Na+ = ${na} mEq/L</span>):</strong> إذا كان المريض في صدمة وهبوط ضغط، أنعشه أولاً بـ <span class="trade-pill">0.9% Normal Saline</span> حتى يستقر الضغط!<br>` +
-            `• <strong>عجز الماء الحر الصافي (<span class="en-term">Free Water Deficit</span>):</strong> <span class="math-pill">TBW (${tbw.toFixed(1)} L) × [(${na}/140) - 1] = ${fwdMl} mL</span>.<br>` +
+            `• <strong>تشخيص فرط الصوديوم <bdi dir="ltr">(&#8288;<span class="en-term">Hypernatremia: Na+ = ${na} mEq/L</span>&#8288;)</bdi>:</strong> إذا كان المريض في صدمة وهبوط ضغط، أنعشه أولاً بـ <span class="trade-pill">0.9% Normal Saline</span> حتى يستقر الضغط!<br>` +
+            `• <strong>عجز الماء الحر الصافي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Free Water Deficit</span>)</bdi>:</strong> <span class="math-pill">TBW (${tbw.toFixed(1)} L) × [(${na}/140) - 1] = ${fwdMl} mL</span>.<br>` +
             `• <strong>خطة التعويض الآمن:</strong> يُعوض بماء حر عبر الرايل أو <span class="trade-pill">D5W</span> بمعدل <span class="math-pill">~${rate48h} mL/hr</span> على مدار 48 ساعة بحيث <strong>لا ينخفض الصوديوم بأسرع من 0.5 mEq/L/hr (Max 10 mEq/L/24h)</strong> لمنع <span class="en-term">Cerebral Edema</span>!`;
         } else {
           detailBox.className = 'alert-box alert-success';
@@ -3813,7 +3833,7 @@
       if (detailBox) {
         detailBox.className = 'alert-box ' + alertCls;
         detailBox.innerHTML =
-          `• <strong>قانون تقييد السوائل في الفشل الكلوي (<span class="en-term">Oliguric AKI/CKD Rule</span>):</strong> بول أمس (<span class="math-pill">${u24} mL</span>) + الفقد غير المحسوس (<span class="math-pill">500 mL</span>) = <strong>أقصى مسموح به يومياً <span class="math-pill">${akiCap24h} mL/24h</span></strong> (ويُمنع <span class="trade-pill">Ringer's Lactate</span> لتفادي تراكم البوتاسيوم!).<br>` +
+          `• <strong>قانون تقييد السوائل في الفشل الكلوي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Oliguric AKI/CKD Rule</span>)</bdi>:</strong> بول أمس (<span class="math-pill">${u24} mL</span>) + الفقد غير المحسوس (<span class="math-pill">500 mL</span>) = <strong>أقصى مسموح به يومياً <span class="math-pill">${akiCap24h} mL/24h</span></strong> (ويُمنع <span class="trade-pill">Ringer's Lactate</span> لتفادي تراكم البوتاسيوم!).<br>` +
           `• <strong>تقييم بول الساعة الأخيرة:</strong> <span class="math-pill">${u1h} mL/hr (${uoMlKgHr} mL/kg/hr)</span> — المستهدف الآمن لهذا الوزن هو <strong><span class="math-pill">≥ ${targetMlHr} mL/hr</span></strong>.<br>` +
           `• <strong>قرار سونار الـ POCUS IVC:</strong> ${ivcVerdict}`;
       }
@@ -3845,10 +3865,10 @@
       let balanceVerdict = '';
       let alertCls = 'alert-success';
       if (netBalance > 1000) {
-        balanceVerdict = '⚠️ <strong>فائض سوائل إيجابي مرتفع (+' + netBalance + ' mL):</strong> افحص قاعدة الرئتين بالسماعة وأوردة الرقبة فوراً لتفادي الارتشاح الرئوي (<span class="en-term">Fluid Overload</span>)!';
+        balanceVerdict = '⚠️ <strong>فائض سوائل إيجابي مرتفع (+' + netBalance + ' mL):</strong> افحص قاعدة الرئتين بالسماعة وأوردة الرقبة فوراً لتفادي الارتشاح الرئوي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Fluid Overload</span>)</bdi>!';
         alertCls = 'alert-danger';
       } else if (netBalance < -800) {
-        balanceVerdict = '⚠️ <strong>عجز سوائل سلبي واضح (' + netBalance + ' mL):</strong> المريض يفقد أكثر مما يأخذ؛ راجع خطة تعويض العجز والمفقودات المستمرة (<span class="en-term">Ongoing Losses</span>).';
+        balanceVerdict = '⚠️ <strong>عجز سوائل سلبي واضح (' + netBalance + ' mL):</strong> المريض يفقد أكثر مما يأخذ؛ راجع خطة تعويض العجز والمفقودات المستمرة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Ongoing Losses</span>)</bdi>.';
         alertCls = 'alert-warning';
       } else {
         balanceVerdict = '✅ <strong>ميزان سوائل متوازن فسيولوجياً (' + signStr + ' mL)</strong>.';
