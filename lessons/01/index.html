@@ -11809,41 +11809,7 @@ html body header.app-header .nav-bar>.nav-tab.active *,html body .filter-pill.ac
  },true);
 })();
 </script>
-<script id="contrast-fix-20261222">
-(function(){
- if(window.__cfix) return; window.__cfix=1;
- function parse(c){var m=c.match(/[\d.]+/g);if(!m)return null;return {r:+m[0],g:+m[1],b:+m[2],a:m.length>3?+m[3]:1};}
- function over(fg,bg){return {r:fg.r*fg.a+bg.r*(1-fg.a),g:fg.g*fg.a+bg.g*(1-fg.a),b:fg.b*fg.a+bg.b*(1-fg.a),a:1};}
- function lum(c){function f(x){x/=255;return x<=0.03928?x/12.92:Math.pow((x+0.055)/1.055,2.4);}return 0.2126*f(c.r)+0.7152*f(c.g)+0.0722*f(c.b);}
- function ratio(a,b){var l1=lum(a),l2=lum(b);var hi=Math.max(l1,l2),lo=Math.min(l1,l2);return (hi+0.05)/(lo+0.05);}
- function gradAvg(bi){var m=bi.match(/rgba?\([^)]+\)/g);if(!m)return null;var r=0,g=0,b=0;for(var i=0;i<m.length;i++){var c=parse(m[i]);if(!c)continue;r+=c.r;g+=c.g;b+=c.b;}return {r:r/m.length,g:g/m.length,b:b/m.length,a:1};}
- function effBg(el){var stack=[];var p=el;while(p&&p!==document.documentElement){var cs2=getComputedStyle(p);var c=parse(cs2.backgroundColor);if(c&&c.a>0)stack.push(c);else if(cs2.backgroundImage&&cs2.backgroundImage!=='none'){var ga=gradAvg(cs2.backgroundImage);if(ga)stack.push(ga);}p=p.parentElement;}
-  var base=parse(getComputedStyle(document.body).backgroundColor)||{r:255,g:255,b:255,a:1};
-  if(base.a===0)base={r:255,g:255,b:255,a:1};
-  var out=base;for(var i=stack.length-1;i>=0;i--)out=over(stack[i],out);return out;}
- function tune(fg,bg){var t,c;
-  for(t=0.95;t>=0.1;t-=0.05){c={r:Math.round(fg.r*t),g:Math.round(fg.g*t),b:Math.round(fg.b*t),a:1};if(ratio(c,bg)>=4.5)return c;}
-  for(t=0.1;t<=1.001;t+=0.05){c={r:Math.round(fg.r+(255-fg.r)*t),g:Math.round(fg.g+(255-fg.g)*t),b:Math.round(fg.b+(255-fg.b)*t),a:1};if(ratio(c,bg)>=4.5)return c;}
-  return null;}
- function fix(el){var cs=getComputedStyle(el);var fg=parse(cs.color);if(!fg)return;var bg=effBg(el);
-  if(ratio(fg,bg)>=4.5)return;
-  var c=tune(fg,bg);
-  if(!c){window.__cfixLeft=(window.__cfixLeft||[]);if(window.__cfixLeft.length<5)window.__cfixLeft.push({cls:(el.className||el.tagName).toString().slice(0,40),txt:(el.textContent||'').trim().slice(0,30),fg:cs.color,bg:'rgb('+Math.round(bg.r)+','+Math.round(bg.g)+','+Math.round(bg.b)+')'});return;}
-  el.style.setProperty('color','rgb('+c.r+','+c.g+','+c.b+')','important');
-  el.setAttribute('data-cfix','1');}
- function run(){var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null,false),n,arr=[];
-  while((n=w.nextNode())){if(!n.nodeValue||!n.nodeValue.trim())continue;var p=n.parentElement;if(!p)continue;if(arr.indexOf(p)>-1)continue;arr.push(p);}
-  for(var i=0;i<arr.length;i++){var e=arr[i];if((e.className||'').toString().indexOf('muted')>-1)continue;if(e.getAttribute('data-cfix'))continue;fix(e);}}
- function reset(){var els=document.querySelectorAll('[data-cfix]');for(var i=0;i<els.length;i++){els[i].style.removeProperty('color');els[i].removeAttribute('data-cfix');}}
- function rerun(){reset();run();}
- run();setTimeout(run,1500);setTimeout(run,3000);
- var mo=new MutationObserver(function(){clearTimeout(window.__cfT);window.__cfT=setTimeout(run,400);});
- try{mo.observe(document.body,{childList:true,subtree:true});}catch(e){}
- var mo2=new MutationObserver(function(){clearTimeout(window.__cfT2);window.__cfT2=setTimeout(rerun,250);});
- try{mo2.observe(document.documentElement,{attributes:true,attributeFilter:['data-mode','data-theme','class','data-font']});}catch(e){}
- document.addEventListener('click',function(){setTimeout(rerun,350);},true);
-})();
-</script>
+<!-- contrast-fix runtime script removed: static CSS fixes applied -->
 
 <style id="l01-fixes-f">
 header.app-header,.app-header{padding-block-start:44px !important}
