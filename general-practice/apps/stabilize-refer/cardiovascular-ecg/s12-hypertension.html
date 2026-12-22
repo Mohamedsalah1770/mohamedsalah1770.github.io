@@ -308,7 +308,7 @@
 
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(215px, 100%), 1fr));
       gap: 0.7rem;
     }
 
@@ -655,7 +655,7 @@
        ========================================================================== */
     .er-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(440px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr));
       gap: 1.2rem;
     }
 
@@ -693,7 +693,7 @@
     /* STANDALONE DRUG MONOGRAPH CARDS (1 DRUG = 1 RICH DETAILED CARD) */
     .drug-monograph-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr));
       gap: 1.25rem;
     }
 
@@ -855,7 +855,7 @@
        ========================================================================== */
     .form-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(185px, 100%), 1fr));
       gap: 0.7rem;
       margin-bottom: 0.75rem;
     }
@@ -886,7 +886,7 @@
 
     .comorb-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
       gap: 0.5rem;
       margin: 0.6rem 0 0.9rem;
     }
@@ -970,7 +970,50 @@
     .scroll-top-fab.visible {
       display: inline-flex;
     }
-  </style>
+  
+    /* fix (measured <480): tables scrolled inside their card; stack each row with its column label instead */
+    @media (max-width: 480px) {
+      .table-responsive{overflow-x:visible}
+      table.clinical-table{display:block;width:100%}
+      table.clinical-table thead{display:none}
+      table.clinical-table tbody,table.clinical-table tr{display:block;width:100%}
+      table.clinical-table tr{border:1px solid var(--border);border-radius:10px;margin-bottom:0.6rem;padding:0.35rem 0.5rem;background:var(--bg-surface)}
+      table.clinical-table td{display:flex;flex-wrap:wrap;gap:0.35rem;border:0;border-bottom:1px dashed var(--border);padding:0.35rem 0;width:100%}
+      table.clinical-table td:last-child{border-bottom:0}
+      table.clinical-table td::before{content:attr(data-label);font-weight:800;color:var(--text-muted);flex:0 0 auto;max-width:100%}
+      table.clinical-table td:not([data-label])::before{content:none}
+    }
+
+    /* fix (measured 320/390): brand badge could not shrink inside the utility bar -> page-wide horizontal scroll */
+    .brand-badge{white-space:normal;overflow-wrap:anywhere;max-width:100%}
+    .brand-cluster{flex-wrap:wrap;min-width:0;max-width:100%}
+    .utility-inner{min-width:0;max-width:100%}
+    .util-btn{max-width:100%;white-space:normal}
+    .originator-pill{white-space:normal;max-width:100%}
+
+    /* fix (measured 320/390): .sub-heading could not wrap -> clipped text and page-wide overflow */
+    .sub-heading{white-space:normal;overflow-wrap:anywhere;max-width:100%;min-width:0}
+    .micro-card{min-width:0}
+    .micro-body{min-width:0}
+
+    /* fix (measured 320): tracker/utility inner rows could not shrink */
+    .study-tracker-inner,.utility-inner,.domain-grid{min-width:0;max-width:100%}
+    .study-tracker-inner{flex-wrap:wrap}
+    .study-tracker-bar{min-width:0;max-width:100%}
+
+    /* fix (measured 320): grid/flex children kept their min-content width and pushed the page */
+    .domain-grid > *,.study-tracker-inner > *,.tracker-stats > *,.case-header > *{min-width:0;max-width:100%}
+    .domain-box,.tracker-stats,.case-card,.case-header,.examiner-script-box,.viva-box{min-width:0;max-width:100%;overflow-wrap:anywhere}
+    .tracker-stats{flex-wrap:wrap}
+
+    /* fix (measured 320): utility bar children kept min-content width */
+    .utility-inner{flex-wrap:wrap;min-width:0;max-width:100%}
+    .utility-inner > *{min-width:0;max-width:100%}
+    .brand-cluster{min-width:0;max-width:100%;flex-wrap:wrap}
+    .brand-title{min-width:0;max-width:100%;overflow-wrap:anywhere}
+    .util-label,.util-btn{max-width:100%;white-space:normal;min-width:0}
+    .top-utility-bar{min-width:0;max-width:100%}
+</style>
 </head>
 <body>
 
@@ -1116,28 +1159,28 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>التعريف وتضرر الأعضاء (<span class="en-term">Acute TOD</span>)</strong></td>
-                <td><span class="en-term">BP &ge; 180/120 mmHg</span> (أو <span class="en-term">&ge; 160/110</span> في الحامل) <strong>مصحوب بتدمير حاد في عضو حيوي</strong> (المخ، القلب، الأورطي، الرئة، الكلى، الشبكية، أو تسمم حمل).</td>
-                <td><span class="en-term">BP &ge; 180/120 mmHg</span> <strong>بدون أي تضرر حاد في الأعضاء</strong> (المريض واعٍ تماماً، قد يشكو من صداع بسيط أو زغللة عابرة أو اكتُشف بالصدفة).</td>
-                <td><span class="en-term">BP &ge; 180/110 mmHg</span> ناتج عن <strong>فورة أدرينالين (<span class="en-term">Sympathetic Surge</span>)</strong> بسبب ألم شديد (مغص كلوي/جراحي)، احتباس بول، أو نوبة هلع (<span class="en-term">Panic Attack</span>).</td>
+                <td data-label="وجه المقارنة الحاسم للـ GP"><strong>التعريف وتضرر الأعضاء (<span class="en-term">Acute TOD</span>)</strong></td>
+                <td data-label="🚨 1. طوارئ الضغط الكارثية ( Hypertensive Emergency )"><span class="en-term">BP &ge; 180/120 mmHg</span> (أو <span class="en-term">&ge; 160/110</span> في الحامل) <strong>مصحوب بتدمير حاد في عضو حيوي</strong> (المخ، القلب، الأورطي، الرئة، الكلى، الشبكية، أو تسمم حمل).</td>
+                <td data-label="⚠️ 2. الارتفاع الحرج غير المصحوب بتضرر عضوي ( Hypertensive Urgency )"><span class="en-term">BP &ge; 180/120 mmHg</span> <strong>بدون أي تضرر حاد في الأعضاء</strong> (المريض واعٍ تماماً، قد يشكو من صداع بسيط أو زغللة عابرة أو اكتُشف بالصدفة).</td>
+                <td data-label="🎭 3. الضغط التفاعلي الكاذب ( Reactive HTN / Pseudocrisis )"><span class="en-term">BP &ge; 180/110 mmHg</span> ناتج عن <strong>فورة أدرينالين (<span class="en-term">Sympathetic Surge</span>)</strong> بسبب ألم شديد (مغص كلوي/جراحي)، احتباس بول، أو نوبة هلع (<span class="en-term">Panic Attack</span>).</td>
               </tr>
               <tr>
-                <td><strong>مكان المريض (<span class="en-term">Disposition</span>)</strong></td>
-                <td><strong>غرفة الإنعاش (<span class="en-term">Resuscitation Room</span>) ⬅ تحويل فوري للعناية المركزة (<span class="en-term">ICU / CCU</span>).</strong></td>
-                <td><strong>سرير استقبال هادئ</strong> لمدة 30–60 دقيقة، ثم خروج للمنزل مع متابعة بالعيادة خلال <strong>24–72 ساعة</strong>.</td>
-                <td><strong>علاج السبب الأصلي بالاستقبال</strong> وإعادة القياس بعد 30 دقيقة (يعود للطبيعي تلقائياً).</td>
+                <td data-label="وجه المقارنة الحاسم للـ GP"><strong>مكان المريض (<span class="en-term">Disposition</span>)</strong></td>
+                <td data-label="🚨 1. طوارئ الضغط الكارثية ( Hypertensive Emergency )"><strong>غرفة الإنعاش (<span class="en-term">Resuscitation Room</span>) ⬅ تحويل فوري للعناية المركزة (<span class="en-term">ICU / CCU</span>).</strong></td>
+                <td data-label="⚠️ 2. الارتفاع الحرج غير المصحوب بتضرر عضوي ( Hypertensive Urgency )"><strong>سرير استقبال هادئ</strong> لمدة 30–60 دقيقة، ثم خروج للمنزل مع متابعة بالعيادة خلال <strong>24–72 ساعة</strong>.</td>
+                <td data-label="🎭 3. الضغط التفاعلي الكاذب ( Reactive HTN / Pseudocrisis )"><strong>علاج السبب الأصلي بالاستقبال</strong> وإعادة القياس بعد 30 دقيقة (يعود للطبيعي تلقائياً).</td>
               </tr>
               <tr>
-                <td><strong>طريقة خفض الضغط والخط الزمني</strong></td>
-                <td><strong>أدوية وريدية بالتنقيط المحسوب (<span class="en-term">Titratable IV Infusion</span>):</strong> خفض الـ <span class="en-term">MAP</span> بنسبة <strong>&le; 20%–25% في أول ساعة</strong>، ثم إلى <strong>160/100–110 خلال 2–6 ساعات</strong> (مع استثناء الأورطي والجلطة المخية).</td>
-                <td><strong>أدوية فموية للبلع (<span class="en-term">Oral Swallowed Therapy</span>):</strong> خفض تدريجي بطيء على مدار <strong>24 إلى 48 ساعة</strong> ليصل تحت <span class="en-term">160/100 mmHg</span>.</td>
-                <td><strong>ممنوع إعطاء دواء ضغط!</strong> ركّب قسطرة بولية (<span class="en-term">Foley Catheter</span>) لاحتباس البول، أو أعطِ مسكناً للمغص الكلوي، أو طمئن مريض الهلع.</td>
+                <td data-label="وجه المقارنة الحاسم للـ GP"><strong>طريقة خفض الضغط والخط الزمني</strong></td>
+                <td data-label="🚨 1. طوارئ الضغط الكارثية ( Hypertensive Emergency )"><strong>أدوية وريدية بالتنقيط المحسوب (<span class="en-term">Titratable IV Infusion</span>):</strong> خفض الـ <span class="en-term">MAP</span> بنسبة <strong>&le; 20%–25% في أول ساعة</strong>، ثم إلى <strong>160/100–110 خلال 2–6 ساعات</strong> (مع استثناء الأورطي والجلطة المخية).</td>
+                <td data-label="⚠️ 2. الارتفاع الحرج غير المصحوب بتضرر عضوي ( Hypertensive Urgency )"><strong>أدوية فموية للبلع (<span class="en-term">Oral Swallowed Therapy</span>):</strong> خفض تدريجي بطيء على مدار <strong>24 إلى 48 ساعة</strong> ليصل تحت <span class="en-term">160/100 mmHg</span>.</td>
+                <td data-label="🎭 3. الضغط التفاعلي الكاذب ( Reactive HTN / Pseudocrisis )"><strong>ممنوع إعطاء دواء ضغط!</strong> ركّب قسطرة بولية (<span class="en-term">Foley Catheter</span>) لاحتباس البول، أو أعطِ مسكناً للمغص الكلوي، أو طمئن مريض الهلع.</td>
               </tr>
               <tr>
-                <td><strong>الخطأ القاتل الذي يدمر المريض</strong></td>
-                <td>تأخير العلاج الوريدي، أو خفض الضغط أكثر من 25%–30% فيحدث <span class="en-term">Watershed Stroke / Myocardial Infarction / AKI</span>.</td>
-                <td>ثقب كبسولة <span class="trade-pill">Epilat</span> تحت اللسان أو إعطاء <span class="trade-pill">Lasix IV</span> روتيني فينزل الضغط فجأة لـ 120/80 ويخرج المريض بشلل نصفي (<span class="en-term">Ischemic Stroke</span>)!</td>
-                <td>إعطاء كابوتين أو دواء ضغط لمريض عنده احتباس بول أو مغص كلوي؛ بمجرد تفريغ البول أو زوال الألم يسقط في <span class="en-term">Severe Hypotension</span>!</td>
+                <td data-label="وجه المقارنة الحاسم للـ GP"><strong>الخطأ القاتل الذي يدمر المريض</strong></td>
+                <td data-label="🚨 1. طوارئ الضغط الكارثية ( Hypertensive Emergency )">تأخير العلاج الوريدي، أو خفض الضغط أكثر من 25%–30% فيحدث <span class="en-term">Watershed Stroke / Myocardial Infarction / AKI</span>.</td>
+                <td data-label="⚠️ 2. الارتفاع الحرج غير المصحوب بتضرر عضوي ( Hypertensive Urgency )">ثقب كبسولة <span class="trade-pill">Epilat</span> تحت اللسان أو إعطاء <span class="trade-pill">Lasix IV</span> روتيني فينزل الضغط فجأة لـ 120/80 ويخرج المريض بشلل نصفي (<span class="en-term">Ischemic Stroke</span>)!</td>
+                <td data-label="🎭 3. الضغط التفاعلي الكاذب ( Reactive HTN / Pseudocrisis )">إعطاء كابوتين أو دواء ضغط لمريض عنده احتباس بول أو مغص كلوي؛ بمجرد تفريغ البول أو زوال الألم يسقط في <span class="en-term">Severe Hypotension</span>!</td>
               </tr>
             </tbody>
           </table>
@@ -1176,27 +1219,27 @@
             </thead>
             <tbody>
               <tr>
-                <td>
+                <td data-label="الدواء الوريدي والمنتج المصري والسعر">
                   <span class="generic-pill">Nitroglycerin (GTN)</span><br>
                   <span class="brand-crown">👑 GLYCERYL TRINITRATE 50mg/10mL Amp (Pfizer) - 113.5 EGP</span>
                 </td>
-                <td>
+                <td data-label="🏆 متى يكون هو رقم #1؟ (أفضليته الإكلينيكية)">
                   <strong>#1 في حالات القلب والرئة:</strong><br>
                   1. <span class="en-term">Acute Cardiogenic Pulmonary Edema</span> (مع <span class="trade-pill">Lasix IV</span>).<br>
                   2. <span class="en-term">Acute Coronary Syndrome (STEMI / NSTEMI / Unstable Angina)</span>.<br>
                   <strong>لماذا؟</strong> موسع قوي للأوردة (<span class="en-term">Venodilator ➔ ↓ Preload &amp; Pulmonary Congestion</span>) ويوسع الشرايين التاجية (<span class="en-term">Epicardial Coronary Arteries</span>) دون أن يسرق الدم من عضلة القلب!
                 </td>
-                <td>
+                <td data-label="🧪 طريقة التحضير والتخفيف في المحلول / سرنجة الكهرباء">
                   • <strong>في زجاجة 500 مل محلول ملح أو جلوكوز 5%:</strong> ضع أمبول كامل (<span class="en-term">50 mg / 10 mL</span>) ⬅ يصبح التركيز <strong>100 mcg/mL</strong>.<br>
                   • <strong>في سرنجة الكهرباء (50 مل):</strong> خفف الأمبول (<span class="en-term">50 mg / 10 mL</span>) بـ 40 مل محلول ليصبح الإجمالي 50 مل ⬅ التركيز <strong>1000 mcg/mL (1 mg/mL)</strong>.
                 </td>
-                <td>
+                <td data-label="💉 الجرعة الدقيقة ومعدل التدرج والحد الأقصى">
                   • <strong>البداية:</strong> <span class="en-term">5 – 10 mcg/min</span> (يعادل <strong>3 – 6 mL/hr</strong> من زجاجة الـ 500 مل، أو <strong>0.3 – 0.6 mL/hr</strong> بسرنجة الكهرباء).<br>
                   • <strong>التدرج:</strong> ارفع بمقدار <span class="en-term">5 – 10 mcg/min</span> كل <strong>3 إلى 5 دقائق</strong> حتى يتحسن النهجان/ألم الصدر ويصل الضغط للهدف.<br>
                   • <strong>الحد الأقصى:</strong> <span class="en-term">200 mcg/min</span>.<br>
                   • <strong>السرعة:</strong> يبدأ خلال 1–2 دقيقة وينتهي خلال 5–10 دقائق.
                 </td>
-                <td>
+                <td data-label="⛔ متى يُمنع تماماً؟ (خطوط حمراء قاتلة)">
                   1. تناول مقويات جنسية (<span class="generic-pill">Sildenafil / Viagra</span> خلال 24 ساعة أو <span class="generic-pill">Tadalafil / Cialis</span> خلال 48 ساعة) ⬅ هبوط مميت!<br>
                   2. جلطة البطين الأيمن (<span class="en-term">Right Ventricular MI</span> — يعتمد على الـ Preload).<br>
                   3. ارتفاع ضغط المخ ونزيف المخ (<span class="en-term">Increases ICP</span>).<br>
@@ -1204,13 +1247,13 @@
                 </td>
               </tr>
               <tr>
-                <td>
+                <td data-label="الدواء الوريدي والمنتج المصري والسعر">
                   <span class="generic-pill">Labetalol HCl IV</span><br>
                   <span class="brand-crown">👑 LABIPRESS 5mg/mL Vial 20mL (Debeiky) - 42.25 EGP</span><br>
                   <span class="trade-pill">ROTALABTAL 5mg/mL Vial 20mL - 63 EGP</span><br>
                   (الفيال 20 مل يحتوي على <strong>100 mg</strong>)
                 </td>
-                <td>
+                <td data-label="🏆 متى يكون هو رقم #1؟ (أفضليته الإكلينيكية)">
                   <strong>#1 في طوارئ المخ، الأورطي، والحمل:</strong><br>
                   1. <span class="en-term">Acute Aortic Dissection</span>.<br>
                   2. <span class="en-term">Severe Pre-eclampsia &amp; Eclampsia</span>.<br>
@@ -1218,17 +1261,17 @@
                   4. <span class="en-term">Hypertensive Encephalopathy</span>.<br>
                   <strong>لماذا؟</strong> يقفل <span class="en-term">&alpha;1 + &beta;1/&beta;2</span> معاً فيخفض المقاومة الوعائية والضغط بسلاسة <strong>دون أن يرفع ضغط المخ (<span class="en-term">Preserves Cerebral Blood Flow</span>) ودون أن يسبب تسارع نبض انعكاسي (<span class="en-term">No Reflex Tachycardia</span>)</strong>!
                 </td>
-                <td>
+                <td data-label="🧪 طريقة التحضير والتخفيف في المحلول / سرنجة الكهرباء">
                   • <strong>للبولص الوريدي (<span class="en-term">IV Bolus</span>):</strong> يُسحب مباشرة من الفيال بدون تخفيف (<span class="en-term">5 mg/mL</span>؛ أي أن كل <strong>4 مل = 20 مجم</strong>).<br>
                   • <strong>للتنقيط المستمر (<span class="en-term">Continuous Infusion</span>):</strong> ضع فيالين (<span class="en-term">200 mg = 40 mL</span>) على 160 مل محلول ملح ليصبح الحجم 200 مل ⬅ التركيز <strong>1 mg/mL</strong>.
                 </td>
-                <td>
+                <td data-label="💉 الجرعة الدقيقة ومعدل التدرج والحد الأقصى">
                   • <strong>طريقة البولص المتدرج:</strong> ابدأ بـ <strong>20 mg IV (4 مل)</strong> ببطء على مدار دقيقتين؛ قِس الضغط بعد 10 دقائق، إذا لم يصل للهدف أعطِ <strong>40 mg (8 مل)</strong> ثم <strong>80 mg (16 مل)</strong> كل 10 دقائق.<br>
                   • <strong>أو بالتنقيط المستمر:</strong> <span class="en-term">0.5 – 2 mg/min</span> (يعادل <strong>30 – 120 mL/hr</strong> من محلول الـ 1 mg/mL).<br>
                   • <strong>السقف الأقصى الكلي:</strong> <strong>300 mg</strong>.<br>
                   • <strong>السرعة:</strong> يبدأ خلال 2–5 دقائق ويمتد 2–4 ساعات.
                 </td>
-                <td>
+                <td data-label="⛔ متى يُمنع تماماً؟ (خطوط حمراء قاتلة)">
                   1. حساسية الصدر والربو الشعبي (<span class="en-term">Bronchial Asthma / Severe COPD</span> — يسبب Bronchospasm).<br>
                   2. بطء النبض (<span class="en-term">Bradycardia &lt; 60 bpm</span>) أو <span class="en-term">2nd/3rd Degree Heart Block</span>.<br>
                   3. الارتشاح الرئوي الحاد وفشل البطين الأيسر الحاد (<span class="en-term">Acute Pulmonary Edema / Decompensated HF</span>).<br>
@@ -1236,25 +1279,25 @@
                 </td>
               </tr>
               <tr>
-                <td>
+                <td data-label="الدواء الوريدي والمنتج المصري والسعر">
                   <span class="generic-pill">Sodium Nitroprusside</span><br>
                   <span class="brand-crown">👑 NITRIATE 50mg Vial (SERB) - 30 EGP</span><br>
                   <span class="trade-pill">NIPRUSS 60mg 5 Amp - 138.5 EGP</span>
                 </td>
-                <td>
+                <td data-label="🏆 متى يكون هو رقم #1؟ (أفضليته الإكلينيكية)">
                   <strong>#1 في الطوارئ المقاومة أو كخط ثانٍ بعد البيتا-بلوكر في انشقاق الأورطي أو ارتجاع الأورطي الحاد:</strong><br>
                   يوسع الشرايين والأوردة معاً بقوة فورية فائقة (<span class="en-term">Balanced Arterial &amp; Venous Dilator</span>)، ويبدأ وينتهي مفعوله خلال <strong>ثوانٍ (1–2 دقيقة)</strong> بمجرد قفل المحلول.
                 </td>
-                <td>
+                <td data-label="🧪 طريقة التحضير والتخفيف في المحلول / سرنجة الكهرباء">
                   • يُحل الفيال (<span class="en-term">50 mg</span>) في <strong>250 مل جلوكوز 5% حصرياً (D5W)</strong> ⬅ يصبح التركيز <strong>200 mcg/mL</strong> (أو في 500 مل = 100 mcg/mL).<br>
                   • <strong>شرط إلزامي:</strong> <strong>لف الزجاجة وجهاز الوريد بورق فويل معتم (<span class="en-term">Aluminum Foil Light Shield</span>)</strong> لأن الضوء يكسره إلى سيانيد سام!
                 </td>
-                <td>
+                <td data-label="💉 الجرعة الدقيقة ومعدل التدرج والحد الأقصى">
                   • <strong>البداية:</strong> <span class="en-term">0.3 – 0.5 mcg/kg/min</span> (لوزن 70 كجم يعادل ~<strong>6 – 10 mL/hr</strong> من محلول 200 mcg/mL).<br>
                   • <strong>التدرج:</strong> ارفع تدريجياً كل 3–5 دقائق.<br>
                   • <strong>الحد الأقصى:</strong> <span class="en-term">8 – 10 mcg/kg/min</span> (لمدة لا تتجاوز 10 دقائق بأعلى جرعة لتفادي تسمم السيانيد).
                 </td>
-                <td>
+                <td data-label="⛔ متى يُمنع تماماً؟ (خطوط حمراء قاتلة)">
                   1. <strong>ممنوع في جلطات القلب (<span class="en-term">ACS / MI</span>):</strong> يسبب متلازمة سرقة الدم التاجي (<span class="en-term">Coronary Steal Syndrome</span>) فيزيد مساحة الجلطة!<br>
                   2. <strong>ممنوع في نزيف/جلطة المخ وارتفاع ضغط المخ (<span class="en-term">Raised ICP</span>).</strong><br>
                   3. <strong>ممنوع في الحمل (<span class="en-term">Fetal Cyanide Toxicity</span>) والفشل الكلوي/الكبدي.</strong><br>
@@ -1262,62 +1305,62 @@
                 </td>
               </tr>
               <tr>
-                <td>
+                <td data-label="الدواء الوريدي والمنتج المصري والسعر">
                   <span class="generic-pill">Esmolol HCl IV</span><br>
                   <span class="brand-crown">👑 BREVIBLOC Premixed 10mg/mL (250mL Bag) - 1133.5 EGP</span>
                 </td>
-                <td>
+                <td data-label="🏆 متى يكون هو رقم #1؟ (أفضليته الإكلينيكية)">
                   <strong>#1 لضبط النبض والقص الشرياني في انشقاق الأورطي (<span class="en-term">Acute Aortic Dissection</span>) أو ارتفاع الضغط أثناء وبعد الجراحة:</strong><br>
                   بيتا-1 بلوكر فائق قصر المفعول (<span class="en-term">Ultra-Short-Acting &beta;1-Selective, t&frac12; = 9 minutes</span>)؛ ينتهي مفعوله خلال 10–20 دقيقة إذا حدث بطء نبض!
                 </td>
-                <td>
+                <td data-label="🧪 طريقة التحضير والتخفيف في المحلول / سرنجة الكهرباء">
                   • كيس جاهز مسبق التخفيف بتركيز <strong>10 mg/mL (10,000 mcg/mL)</strong>.
                 </td>
-                <td>
+                <td data-label="💉 الجرعة الدقيقة ومعدل التدرج والحد الأقصى">
                   • <strong>جرعة التحميل (<span class="en-term">Loading Bolus</span>):</strong> <span class="en-term">500 mcg/kg (0.5 mg/kg)</span> على مدار دقيقة واحدة (لوزن 70 كجم = 35 مجم = 3.5 مل).<br>
                   • <strong>التنقيط المستمر:</strong> <span class="en-term">50 mcg/kg/min</span> وتزاد كل 4 دقائق حتى <span class="en-term">200 – 300 mcg/kg/min</span> حتى يصبح النبض <strong>HR &lt; 60 bpm</strong>.
                 </td>
-                <td>
+                <td data-label="⛔ متى يُمنع تماماً؟ (خطوط حمراء قاتلة)">
                   بطء القلب (<span class="en-term">HR &lt; 60 bpm</span>)، سدة القلب (<span class="en-term">Heart Block</span>)، الصدمة القلبية، الارتشاح الرئوي الحاد، أو وجود دواء <span class="generic-pill">Verapamil / Diltiazem</span> وريدي.
                 </td>
               </tr>
               <tr>
-                <td>
+                <td data-label="الدواء الوريدي والمنتج المصري والسعر">
                   <span class="generic-pill">Hydralazine IV</span><br>
                   <span class="trade-pill">Hydralazine 20mg Amp</span> / فموي <span class="brand-crown">👑 ARDIOLAZIN 25/50/100mg - 13–34.75 EGP</span>
                 </td>
-                <td>
+                <td data-label="🏆 متى يكون هو رقم #1؟ (أفضليته الإكلينيكية)">
                   <strong>يُستخدم في طوارئ تسمم الحمل (<span class="en-term">Severe Pre-eclampsia / Eclampsia</span>) عند عدم توفر الـ Labetalol أو وجود ربو شعبي لدى الحامل.</strong><br>
                   لا يُفضل في باقي طوارئ الباطنة لأن مفعوله غير متوقع ويسبب <span class="en-term">Reflex Tachycardia</span> عنيفة.
                 </td>
-                <td>
+                <td data-label="🧪 طريقة التحضير والتخفيف في المحلول / سرنجة الكهرباء">
                   • يُخفف الأمبول (20 مجم) في 20 مل محلول ملح ⬅ التركيز <strong>1 mg/mL</strong>.
                 </td>
-                <td>
+                <td data-label="💉 الجرعة الدقيقة ومعدل التدرج والحد الأقصى">
                   • <strong>الجرعة الوريدية للحامل:</strong> <strong>5 mg IV</strong> ببطء على مدار دقيقتين؛ انتظر <strong>20 دقيقة كاملة</strong> (لأن ذروة عمله متأخرة 15–30 دقيقة!)، وإذا ظل الضغط &ge; 160/110 أعطِ <strong>5 – 10 mg IV</strong> كل 20–30 دقيقة (بحد أقصى 20–30 مجم).
                 </td>
-                <td>
+                <td data-label="⛔ متى يُمنع تماماً؟ (خطوط حمراء قاتلة)">
                   <strong>ممنوع قطعيًا في انشقاق الأورطي (<span class="en-term">Aortic Dissection</span>) وفي الذبحة الصدرية وجلطة القلب (<span class="en-term">ACS / MI</span>)</strong> لأنه يثير العصب السمبثاوي ويفجر <span class="en-term">Severe Reflex Tachycardia</span> تمزق الأورطي وتوسع جلطة القلب!
                 </td>
               </tr>
               <tr>
-                <td>
+                <td data-label="الدواء الوريدي والمنتج المصري والسعر">
                   <span class="generic-pill">Furosemide IV (Loop Diuretic)</span><br>
                   <span class="brand-crown">👑 FUROSEMIDE-ALEX 40mg/4mL 5 Amp - 50 EGP</span><br>
                   <span class="trade-pill">LASIPHAR 40mg/4mL 3 Amp - 6.5 EGP</span>
                 </td>
-                <td>
+                <td data-label="🏆 متى يكون هو رقم #1؟ (أفضليته الإكلينيكية)">
                   <strong>يُستخدم فقط عند وجود احتقان مائي فعلي:</strong><br>
                   1. <span class="en-term">Acute Cardiogenic Pulmonary Edema</span>.<br>
                   2. <span class="en-term">Acute Heart Failure / Renal Fluid Overload</span>.
                 </td>
-                <td>
+                <td data-label="🧪 طريقة التحضير والتخفيف في المحلول / سرنجة الكهرباء">
                   • يُعطى وريدياً ببطء (<span class="en-term">Slow IV Push over 2–5 min</span>).
                 </td>
-                <td>
+                <td data-label="💉 الجرعة الدقيقة ومعدل التدرج والحد الأقصى">
                   • <strong>40 – 80 mg IV</strong> (أمبول إلى أمبولين وريد ببطء؛ أو ضعف الجرعة الفموية المعتادة للمريض إذا كان يتناول لازيكس مسبقاً).
                 </td>
-                <td>
+                <td data-label="⛔ متى يُمنع تماماً؟ (خطوط حمراء قاتلة)">
                   <strong>⚠️ تحذير المشرف:</strong> <strong>ممنوع إعطاء اللازيكس روتينياً لكل مريض ضغط عالي بالاستقبال!</strong> معظم مرضى طوارئ الضغط يعانون من جفاف داخل الأوعية (<span class="en-term">Pressure Natriuresis Volume Depletion</span>)، وإعطاؤهم لازيكس بدون ارتشاح رئوي ينشط الـ <span class="en-term">RAAS</span> ويزيد لزوجة الدم ويسبب جلطة مخية وفشلاً كلوياً!
                 </td>
               </tr>
@@ -1762,24 +1805,24 @@
             </thead>
             <tbody>
               <tr>
-                <td><span class="en-term">Serum Creatinine, eGFR &amp; Electrolytes (Na+, K+)</span></td>
-                <td>تقييم وظائف الكلى الأساسية واستبعاد ارتفاع البوتاسيوم أو نقص الصوديوم، واكتشاف الألدوستيرونية الأولية (<span class="en-term">Spontaneous Hypokalemia = Conn's Syndrome</span>).</td>
-                <td>يُعاد فحص <span class="en-term">Creatinine &amp; K+</span> بعد <strong>10–14 يوماً</strong> من بدء أو زيادة جرعة أي <span class="en-term">ACEi / ARB / Spironolactone</span> (ارتفاع الكرياتينين حتى &le; 30% مقبول؛ أما &gt; 30% فيعني ضيق الشريان الكلوي الثنائي!).</td>
+                <td data-label="الفحص المعملي / الإشعاعي"><span class="en-term">Serum Creatinine, eGFR &amp; Electrolytes (Na+, K+)</span></td>
+                <td data-label="لماذا نطلبه إكلينيكياً؟ ( Clinical Purpose )">تقييم وظائف الكلى الأساسية واستبعاد ارتفاع البوتاسيوم أو نقص الصوديوم، واكتشاف الألدوستيرونية الأولية (<span class="en-term">Spontaneous Hypokalemia = Conn's Syndrome</span>).</td>
+                <td data-label="تأثير النتيجة على اختيار الدواء في الروشتة">يُعاد فحص <span class="en-term">Creatinine &amp; K+</span> بعد <strong>10–14 يوماً</strong> من بدء أو زيادة جرعة أي <span class="en-term">ACEi / ARB / Spironolactone</span> (ارتفاع الكرياتينين حتى &le; 30% مقبول؛ أما &gt; 30% فيعني ضيق الشريان الكلوي الثنائي!).</td>
               </tr>
               <tr>
-                <td><span class="en-term">Urine Analysis &amp; Urine Albumin-to-Creatinine Ratio (uACR)</span></td>
-                <td>الكشف المبكر عن اعتلال الكلى السكري أو الضغظي (<span class="en-term">Microalbuminuria 30–300 mg/g</span>).</td>
-                <td>وجود زلال بالبول يجعل عائلة الـ <span class="en-term">ACEi (Coversyl/Tritace)</span> أو الـ <span class="en-term">ARBs (Micardis/Tareg/Atacand)</span> إلزامية كخط أول لحماية نفرونات الكلى!</td>
+                <td data-label="الفحص المعملي / الإشعاعي"><span class="en-term">Urine Analysis &amp; Urine Albumin-to-Creatinine Ratio (uACR)</span></td>
+                <td data-label="لماذا نطلبه إكلينيكياً؟ ( Clinical Purpose )">الكشف المبكر عن اعتلال الكلى السكري أو الضغظي (<span class="en-term">Microalbuminuria 30–300 mg/g</span>).</td>
+                <td data-label="تأثير النتيجة على اختيار الدواء في الروشتة">وجود زلال بالبول يجعل عائلة الـ <span class="en-term">ACEi (Coversyl/Tritace)</span> أو الـ <span class="en-term">ARBs (Micardis/Tareg/Atacand)</span> إلزامية كخط أول لحماية نفرونات الكلى!</td>
               </tr>
               <tr>
-                <td><span class="en-term">Fasting Blood Glucose, HbA1c, Lipid Profile &amp; Serum Uric Acid</span></td>
-                <td>حساب الخطر القلبي الوعائي الكلي واكتشاف السكر الخفي أو النقرس.</td>
-                <td>إذا كان اليوريك أسيد مرتفعاً: تجنب <span class="generic-pill">HCTZ</span> ويفضل <span class="generic-pill">Losartan (Cozaar)</span> أو <span class="generic-pill">Amlodipine</span>. وإذا كان مريض سكر: يفضل <span class="generic-pill">ACEi/ARB + CCB/Indapamide</span>.</td>
+                <td data-label="الفحص المعملي / الإشعاعي"><span class="en-term">Fasting Blood Glucose, HbA1c, Lipid Profile &amp; Serum Uric Acid</span></td>
+                <td data-label="لماذا نطلبه إكلينيكياً؟ ( Clinical Purpose )">حساب الخطر القلبي الوعائي الكلي واكتشاف السكر الخفي أو النقرس.</td>
+                <td data-label="تأثير النتيجة على اختيار الدواء في الروشتة">إذا كان اليوريك أسيد مرتفعاً: تجنب <span class="generic-pill">HCTZ</span> ويفضل <span class="generic-pill">Losartan (Cozaar)</span> أو <span class="generic-pill">Amlodipine</span>. وإذا كان مريض سكر: يفضل <span class="generic-pill">ACEi/ARB + CCB/Indapamide</span>.</td>
               </tr>
               <tr>
-                <td><span class="en-term">12-Lead ECG &amp; Echocardiography</span></td>
-                <td>البحث عن تضخم البطين الأيسر (<span class="en-term">LVH</span>)، قصور الشرايين التاجية، الذبذبة الأذينية (<span class="en-term">AF</span>)، أو كفاءة عضلة القلب (<span class="en-term">EF%</span>).</td>
-                <td>وجود <span class="en-term">LVH</span> يستجيب بقوة للـ <span class="en-term">ACEi/ARBs + Indapamide/CCB</span>؛ ووجود <span class="en-term">HFrEF / CAD</span> يوجب إضافة <span class="generic-pill">Bisoprolol / Carvedilol / Nebivolol</span>.</td>
+                <td data-label="الفحص المعملي / الإشعاعي"><span class="en-term">12-Lead ECG &amp; Echocardiography</span></td>
+                <td data-label="لماذا نطلبه إكلينيكياً؟ ( Clinical Purpose )">البحث عن تضخم البطين الأيسر (<span class="en-term">LVH</span>)، قصور الشرايين التاجية، الذبذبة الأذينية (<span class="en-term">AF</span>)، أو كفاءة عضلة القلب (<span class="en-term">EF%</span>).</td>
+                <td data-label="تأثير النتيجة على اختيار الدواء في الروشتة">وجود <span class="en-term">LVH</span> يستجيب بقوة للـ <span class="en-term">ACEi/ARBs + Indapamide/CCB</span>؛ ووجود <span class="en-term">HFrEF / CAD</span> يوجب إضافة <span class="generic-pill">Bisoprolol / Carvedilol / Nebivolol</span>.</td>
               </tr>
             </tbody>
           </table>
@@ -1797,31 +1840,31 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>1. تورم القدمين والكاحلين مع <span class="generic-pill">Amlodipine</span> (<span class="trade-pill">Norvasc / Alkapress 10mg</span>)</strong></td>
-                <td>تمدد الشريان قبل الشعيري (<span class="en-term">Pre-capillary Arteriolar Dilation</span>) دون الوريد بعد الشعيري فيرتفع الضغط الهيدروستاتيكي الشعيري وتترشح السوائل للقدمين (<strong>ليس احتباس ملح ولا يعالج باللازيكس!</strong>).</td>
-                <td>
+                <td data-label="المشكلة التي يشكو منها المريض في العيادة"><strong>1. تورم القدمين والكاحلين مع <span class="generic-pill">Amlodipine</span> (<span class="trade-pill">Norvasc / Alkapress 10mg</span>)</strong></td>
+                <td data-label="السبب الباثوفسيولوجي الدقيق">تمدد الشريان قبل الشعيري (<span class="en-term">Pre-capillary Arteriolar Dilation</span>) دون الوريد بعد الشعيري فيرتفع الضغط الهيدروستاتيكي الشعيري وتترشح السوائل للقدمين (<strong>ليس احتباس ملح ولا يعالج باللازيكس!</strong>).</td>
+                <td data-label="الحل الاحترافي الفوري للطبيب ( Exact Clinical Fix )">
                   • <strong>الحل رقم 1:</strong> أضف <span class="en-term">ACEi</span> أو <span class="en-term">ARB</span> (يوسع الوريد بعد الشعيري فيقلل التورم بنسبة 60%!) مع خفض الأملوديبين من 10 مجم لـ 5 مجم.<br>
                   • <strong>الحل رقم 2:</strong> شَفّت الأملوديبين إلى الجيل الثالث <span class="generic-pill">Lercanidipine 10–20mg</span> (<span class="brand-crown">👑 Lercapress</span>) الذي يسبب تورماً أقل بنسبة 70%!
                 </td>
               </tr>
               <tr>
-                <td><strong>2. كحة ناشفة مستمرة تزيد بالليل وتوقظ المريض من النوم مع <span class="en-term">ACEi</span> (<span class="trade-pill">Coversyl / Tritace / Zestril / Capoten</span>)</strong></td>
-                <td>تثبيط إنزيم الـ <span class="en-term">ACE</span> يمنع تكسير مادة الـ <span class="en-term">Bradykinin &amp; Substance P</span> فتتراكم في الشعب الهوائية وتهيج مستقبلات السعال.</td>
-                <td>
+                <td data-label="المشكلة التي يشكو منها المريض في العيادة"><strong>2. كحة ناشفة مستمرة تزيد بالليل وتوقظ المريض من النوم مع <span class="en-term">ACEi</span> (<span class="trade-pill">Coversyl / Tritace / Zestril / Capoten</span>)</strong></td>
+                <td data-label="السبب الباثوفسيولوجي الدقيق">تثبيط إنزيم الـ <span class="en-term">ACE</span> يمنع تكسير مادة الـ <span class="en-term">Bradykinin &amp; Substance P</span> فتتراكم في الشعب الهوائية وتهيج مستقبلات السعال.</td>
+                <td data-label="الحل الاحترافي الفوري للطبيب ( Exact Clinical Fix )">
                   • <strong>الحل الفوري:</strong> أوقف الـ <span class="en-term">ACEi</span> وشَفّت فوراً إلى عائلة الـ <span class="en-term">ARBs</span> مثل <span class="generic-pill">Telmisartan</span> (<span class="brand-crown">👑 Micardis / Chartoreg</span>) أو <span class="generic-pill">Valsartan</span> (<span class="brand-crown">👑 Tareg / Alkapress</span>) أو <span class="generic-pill">Candesartan</span> (<span class="trade-pill">Albustix / Atacand</span>). تختفي الكحة خلال 1–4 أسابيع.
                 </td>
               </tr>
               <tr>
-                <td><strong>3. الضغط مضبوط طوال النهار لكنه يرتفع صباحاً فور الاستيقاظ (<span class="en-term">Early Morning BP Surge</span>)</strong></td>
-                <td>استخدام دواء قصير المفعول لا يغطي الـ 24 ساعة كاملة، أو أخذ جميع الأدوية صباحاً فقط.</td>
-                <td>
+                <td data-label="المشكلة التي يشكو منها المريض في العيادة"><strong>3. الضغط مضبوط طوال النهار لكنه يرتفع صباحاً فور الاستيقاظ (<span class="en-term">Early Morning BP Surge</span>)</strong></td>
+                <td data-label="السبب الباثوفسيولوجي الدقيق">استخدام دواء قصير المفعول لا يغطي الـ 24 ساعة كاملة، أو أخذ جميع الأدوية صباحاً فقط.</td>
+                <td data-label="الحل الاحترافي الفوري للطبيب ( Exact Clinical Fix )">
                   • <strong>الحل الفوري:</strong> اعتمد أدوية ذات عمر نصف طويل جداً تغطي الـ 24 ساعة مثل <span class="generic-pill">Telmisartan (t&frac12; 24h)</span> + <span class="generic-pill">Amlodipine (t&frac12; 40h)</span> + <span class="generic-pill">Indapamide SR / Perindopril</span>، أو انقل قرص الـ <span class="en-term">CCB / ARB</span> ليؤخذ مساءً.
                 </td>
               </tr>
               <tr>
-                <td><strong>4. الضغط فجأة خرج عن السيطرة بعد أن كان مضبوطاً لسنوات!</strong></td>
-                <td>أشهر سبب في مصر (وخاصة مع الأمهات وكبار السن) هو <strong>مسكنات العظام والخشونة (<span class="en-term">NSAIDs: Voltaren, Cataflam, Brufen, Ketofan</span>)</strong> أو قطرات الأنف المزيلة للاحتقان أو الكورتيزون أو العرقسوس أو المخللات!</td>
-                <td>
+                <td data-label="المشكلة التي يشكو منها المريض في العيادة"><strong>4. الضغط فجأة خرج عن السيطرة بعد أن كان مضبوطاً لسنوات!</strong></td>
+                <td data-label="السبب الباثوفسيولوجي الدقيق">أشهر سبب في مصر (وخاصة مع الأمهات وكبار السن) هو <strong>مسكنات العظام والخشونة (<span class="en-term">NSAIDs: Voltaren, Cataflam, Brufen, Ketofan</span>)</strong> أو قطرات الأنف المزيلة للاحتقان أو الكورتيزون أو العرقسوس أو المخللات!</td>
+                <td data-label="الحل الاحترافي الفوري للطبيب ( Exact Clinical Fix )">
                   • <strong>الحل الفوري:</strong> اسأل عن مسكنات الركبة والظهر فوراً! الـ <span class="en-term">NSAIDs</span> تحبس الصوديوم والماء وتقبض الشريان الكلوي الوارد وتبطل مفعول الـ <span class="en-term">ACEi/ARBs/Diuretics</span>. أوقف المسكن واستبدله بـ <span class="generic-pill">Paracetamol</span> أو دهان موضعي.
                 </td>
               </tr>
@@ -2836,7 +2879,7 @@
 
       document.getElementById('erDripResultBox').innerHTML = `
         <div class="safe-box" style="margin-top:0; margin-bottom:0.75rem;">${targetSummary}</div>
-        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:0.75rem;">
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(260px, 100%), 1fr)); gap:0.75rem;">
           <div style="background:var(--bg-card); padding:0.75rem; border-radius:10px; border:1px solid var(--border-strong);">
             <strong>1. <span class="generic-pill">IV Nitroglycerin</span> (أمبول 50mg/10mL على 500 مل = 100 mcg/mL):</strong><br>
             • البداية (<strong>10 mcg/min</strong>) = <strong>6 mL/hr</strong> (أو 0.6 mL/hr بسرنجة 50 مل المركزة).<br>

@@ -324,7 +324,7 @@
 
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
       gap: 0.75rem;
     }
 
@@ -715,7 +715,7 @@
        ========================================================================== */
     .calc-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(410px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(410px, 100%), 1fr));
       gap: 1.25rem;
     }
 
@@ -749,7 +749,7 @@
 
     .form-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
       gap: 0.65rem;
     }
 
@@ -905,7 +905,7 @@
        ========================================================================== */
     .atlas-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(480px, 100%), 1fr));
       gap: 1.25rem;
     }
 
@@ -1003,7 +1003,50 @@
     .btn-action:hover {
       background: var(--primary-hover);
     }
-  </style>
+  
+    /* fix (measured <480): tables scrolled inside their card; stack each row with its column label instead */
+    @media (max-width: 480px) {
+      .table-responsive{overflow-x:visible}
+      table.clinical-table{display:block;width:100%}
+      table.clinical-table thead{display:none}
+      table.clinical-table tbody,table.clinical-table tr{display:block;width:100%}
+      table.clinical-table tr{border:1px solid var(--border);border-radius:10px;margin-bottom:0.6rem;padding:0.35rem 0.5rem;background:var(--bg-surface)}
+      table.clinical-table td{display:flex;flex-wrap:wrap;gap:0.35rem;border:0;border-bottom:1px dashed var(--border);padding:0.35rem 0;width:100%}
+      table.clinical-table td:last-child{border-bottom:0}
+      table.clinical-table td::before{content:attr(data-label);font-weight:800;color:var(--text-muted);flex:0 0 auto;max-width:100%}
+      table.clinical-table td:not([data-label])::before{content:none}
+    }
+
+    /* fix (measured 320/390): brand badge could not shrink inside the utility bar -> page-wide horizontal scroll */
+    .brand-badge{white-space:normal;overflow-wrap:anywhere;max-width:100%}
+    .brand-cluster{flex-wrap:wrap;min-width:0;max-width:100%}
+    .utility-inner{min-width:0;max-width:100%}
+    .util-btn{max-width:100%;white-space:normal}
+    .originator-pill{white-space:normal;max-width:100%}
+
+    /* fix (measured 320/390): .sub-heading could not wrap -> clipped text and page-wide overflow */
+    .sub-heading{white-space:normal;overflow-wrap:anywhere;max-width:100%;min-width:0}
+    .micro-card{min-width:0}
+    .micro-body{min-width:0}
+
+    /* fix (measured 320): tracker/utility inner rows could not shrink */
+    .study-tracker-inner,.utility-inner,.domain-grid{min-width:0;max-width:100%}
+    .study-tracker-inner{flex-wrap:wrap}
+    .study-tracker-bar{min-width:0;max-width:100%}
+
+    /* fix (measured 320): grid/flex children kept their min-content width and pushed the page */
+    .domain-grid > *,.study-tracker-inner > *,.tracker-stats > *,.case-header > *{min-width:0;max-width:100%}
+    .domain-box,.tracker-stats,.case-card,.case-header,.examiner-script-box,.viva-box{min-width:0;max-width:100%;overflow-wrap:anywhere}
+    .tracker-stats{flex-wrap:wrap}
+
+    /* fix (measured 320): utility bar children kept min-content width */
+    .utility-inner{flex-wrap:wrap;min-width:0;max-width:100%}
+    .utility-inner > *{min-width:0;max-width:100%}
+    .brand-cluster{min-width:0;max-width:100%;flex-wrap:wrap}
+    .brand-title{min-width:0;max-width:100%;overflow-wrap:anywhere}
+    .util-label,.util-btn{max-width:100%;white-space:normal;min-width:0}
+    .top-utility-bar{min-width:0;max-width:100%}
+</style>
 </head>
 <body>
 
@@ -1244,22 +1287,22 @@
             </thead>
             <tbody>
               <tr>
-                <td><span class="en-term">Hyperacute T-Waves</span></td>
-                <td>انسداد خاطف باكر جداً لم يكمل 100% من زمن التموت.</td>
-                <td>تكدس البوتاسيوم الخلوي الحاد تحت جدار الخيط الكهربائي.</td>
-                <td>إعلان حالة جلطة حادة مبكرة؛ تفعيل بروتوكول الـ <span class="en-term">Loading</span> الدوائي والتحضير للقسطرة.</td>
+                <td data-label="اللوحة الكهربائية بورقة الـ ECG"><span class="en-term">Hyperacute T-Waves</span></td>
+                <td data-label="الآلية والمسار الوعائي للشرايين">انسداد خاطف باكر جداً لم يكمل 100% من زمن التموت.</td>
+                <td data-label="الدلالة الباثوفسيولوجية الحركية للنسيج">تكدس البوتاسيوم الخلوي الحاد تحت جدار الخيط الكهربائي.</td>
+                <td data-label="القرار الإكلينيكي والإنقاذي الفوري بالترياج">إعلان حالة جلطة حادة مبكرة؛ تفعيل بروتوكول الـ <span class="en-term">Loading</span> الدوائي والتحضير للقسطرة.</td>
               </tr>
               <tr>
-                <td><span class="en-term">De Winter's Sign (V1 to V6 Leads)</span></td>
-                <td>انسداد كلي وجذري للشريان الأمامي النازل الأيسر <span class="en-term">Proximal LAD</span>.</td>
-                <td>تموت وشيك جائح للجدار الأمامي بأكمله يهدد بتوقف القلب.</td>
-                <td>تشخيص <span class="en-term">STEMI-Equivalent</span>؛ الاتصال الفوري بكشك القسطرة (<span class="en-term">Cath-Lab Activation</span>).</td>
+                <td data-label="اللوحة الكهربائية بورقة الـ ECG"><span class="en-term">De Winter's Sign (V1 to V6 Leads)</span></td>
+                <td data-label="الآلية والمسار الوعائي للشرايين">انسداد كلي وجذري للشريان الأمامي النازل الأيسر <span class="en-term">Proximal LAD</span>.</td>
+                <td data-label="الدلالة الباثوفسيولوجية الحركية للنسيج">تموت وشيك جائح للجدار الأمامي بأكمله يهدد بتوقف القلب.</td>
+                <td data-label="القرار الإكلينيكي والإنقاذي الفوري بالترياج">تشخيص <span class="en-term">STEMI-Equivalent</span>؛ الاتصال الفوري بكشك القسطرة (<span class="en-term">Cath-Lab Activation</span>).</td>
               </tr>
               <tr>
-                <td><span class="en-term">ST-Elevation (Classic)</span><br>(خيطين متتاليين على الأقل)</td>
-                <td>الانسداد التام والمستقر 100% للوعاء التاجي التخثري.</td>
-                <td>احتشاء وتموت كامل الجدار النسيجي للبطين بالكامل (<span class="en-term">Transmural Infarction</span>).</td>
-                <td>إرواء فوري بالـ <span class="en-term">Primary PCI</span> خلال 90 دقيقة أو ضخ مذيب الجلطة (<span class="generic-pill">Streptokinase</span>) إن لم تتوفر قسطرة.</td>
+                <td data-label="اللوحة الكهربائية بورقة الـ ECG"><span class="en-term">ST-Elevation (Classic)</span><br>(خيطين متتاليين على الأقل)</td>
+                <td data-label="الآلية والمسار الوعائي للشرايين">الانسداد التام والمستقر 100% للوعاء التاجي التخثري.</td>
+                <td data-label="الدلالة الباثوفسيولوجية الحركية للنسيج">احتشاء وتموت كامل الجدار النسيجي للبطين بالكامل (<span class="en-term">Transmural Infarction</span>).</td>
+                <td data-label="القرار الإكلينيكي والإنقاذي الفوري بالترياج">إرواء فوري بالـ <span class="en-term">Primary PCI</span> خلال 90 دقيقة أو ضخ مذيب الجلطة (<span class="generic-pill">Streptokinase</span>) إن لم تتوفر قسطرة.</td>
               </tr>
             </tbody>
           </table>
@@ -1377,28 +1420,28 @@
             </thead>
             <tbody>
               <tr>
-                <td><span class="en-term">Diffuse Concave ST-Elevation</span></td>
-                <td>التهاب غشاء القلب الحاد الخارجي <span class="en-term">Acute Pericarditis</span>.</td>
-                <td><span class="en-term">PR-Segment Depression</span> شامل مع تحسن الألم عند الانحناء للأمام.</td>
-                <td>الحظر المطلق للـ <span class="generic-pill">Streptokinase</span> والعلاجات المسيلة؛ والبدء بالـ <span class="generic-pill">NSAIDs + Colchicine</span>.</td>
+                <td data-label="اللوحة الكهربائية بورقة الـ ECG"><span class="en-term">Diffuse Concave ST-Elevation</span></td>
+                <td data-label="البصمة والمحاكي النسيجي المتنكر">التهاب غشاء القلب الحاد الخارجي <span class="en-term">Acute Pericarditis</span>.</td>
+                <td data-label="العلامة الكهربائية الفارقة بجانب السرير"><span class="en-term">PR-Segment Depression</span> شامل مع تحسن الألم عند الانحناء للأمام.</td>
+                <td data-label="المسار الطبي والقرار الإنقاذي الحاسم">الحظر المطلق للـ <span class="generic-pill">Streptokinase</span> والعلاجات المسيلة؛ والبدء بالـ <span class="generic-pill">NSAIDs + Colchicine</span>.</td>
               </tr>
               <tr>
-                <td><span class="en-term">S1Q3T3 Pattern + Tachycardia</span></td>
-                <td>جلطة الشريان الرئوي الحادة الجارفة <span class="en-term">Pulmonary Embolism</span>.</td>
-                <td>موجة S في خيط I، وموجة Q وانقلاب T في خيط III معاً بالمسطرة.</td>
-                <td>طلب أشعة مقطعية بالصبغة على الرئة (<span class="en-term">CTPA</span>)؛ وبدء بروتوكول التسييل بالهيبارين (<span class="brand-crown">👑 Clexane / UFH</span>).</td>
+                <td data-label="اللوحة الكهربائية بورقة الـ ECG"><span class="en-term">S1Q3T3 Pattern + Tachycardia</span></td>
+                <td data-label="البصمة والمحاكي النسيجي المتنكر">جلطة الشريان الرئوي الحادة الجارفة <span class="en-term">Pulmonary Embolism</span>.</td>
+                <td data-label="العلامة الكهربائية الفارقة بجانب السرير">موجة S في خيط I، وموجة Q وانقلاب T في خيط III معاً بالمسطرة.</td>
+                <td data-label="المسار الطبي والقرار الإنقاذي الحاسم">طلب أشعة مقطعية بالصبغة على الرئة (<span class="en-term">CTPA</span>)؛ وبدء بروتوكول التسييل بالهيبارين (<span class="brand-crown">👑 Clexane / UFH</span>).</td>
               </tr>
               <tr>
-                <td><span class="en-term">Coved ST-Elevation in V1–V2</span></td>
-                <td>متلازمة بروجادا الجينية لقنوات الصوديوم <span class="en-term">Brugada Syndrome (SCN5A)</span>.</td>
-                <td>صعود يشبه الزحليقة المستمرة (<span class="en-term">Coved &ge; 2mm</span>) في V1–V2 في شاب يمر بنوبات إغماء.</td>
-                <td>الحجز الفوري وإحالة المريض لكهرباء القلب؛ لتركيب جهاز الصاعق الحامي (<span class="en-term">ICD</span>).</td>
+                <td data-label="اللوحة الكهربائية بورقة الـ ECG"><span class="en-term">Coved ST-Elevation in V1–V2</span></td>
+                <td data-label="البصمة والمحاكي النسيجي المتنكر">متلازمة بروجادا الجينية لقنوات الصوديوم <span class="en-term">Brugada Syndrome (SCN5A)</span>.</td>
+                <td data-label="العلامة الكهربائية الفارقة بجانب السرير">صعود يشبه الزحليقة المستمرة (<span class="en-term">Coved &ge; 2mm</span>) في V1–V2 في شاب يمر بنوبات إغماء.</td>
+                <td data-label="المسار الطبي والقرار الإنقاذي الحاسم">الحجز الفوري وإحالة المريض لكهرباء القلب؛ لتركيب جهاز الصاعق الحامي (<span class="en-term">ICD</span>).</td>
               </tr>
               <tr>
-                <td><span class="en-term">Epsilon Wave in V1–V3</span></td>
-                <td>اعتلال البطين الأيمن المولد للاضطرابات <span class="en-term">ARVD / ARVC Crisis</span>.</td>
-                <td>موجة منشقة صغيرة بنهاية الـ QRS قبل الـ T في خيوط الصدر اليمنى.</td>
-                <td>منع المريض من ممارسة أي مجهود بدني أو رياضي؛ وإحالة فورية لتركيب <span class="en-term">ICD</span>.</td>
+                <td data-label="اللوحة الكهربائية بورقة الـ ECG"><span class="en-term">Epsilon Wave in V1–V3</span></td>
+                <td data-label="البصمة والمحاكي النسيجي المتنكر">اعتلال البطين الأيمن المولد للاضطرابات <span class="en-term">ARVD / ARVC Crisis</span>.</td>
+                <td data-label="العلامة الكهربائية الفارقة بجانب السرير">موجة منشقة صغيرة بنهاية الـ QRS قبل الـ T في خيوط الصدر اليمنى.</td>
+                <td data-label="المسار الطبي والقرار الإنقاذي الحاسم">منع المريض من ممارسة أي مجهود بدني أو رياضي؛ وإحالة فورية لتركيب <span class="en-term">ICD</span>.</td>
               </tr>
             </tbody>
           </table>
@@ -1520,28 +1563,28 @@
             </thead>
             <tbody>
               <tr>
-                <td><span class="en-term">Regular HR Calculation</span></td>
-                <td>300 مقسومة على عدد المربعات الكبيرة بين موجات الـ R (أو 1500 ÷ المربعات الصغيرة).</td>
-                <td>دقة متناهية لحساب التسرع والتباطؤ الجيبي النمطي.</td>
-                <td>تحديد عيار أدوية حصر بيتا أو الأتروبين بناءً على سرعة النبض الفعلي.</td>
+                <td data-label="المتغير الكهربائي المستهدف"><span class="en-term">Regular HR Calculation</span></td>
+                <td data-label="طريقة الحساب الفسيولوجي بالشبكة">300 مقسومة على عدد المربعات الكبيرة بين موجات الـ R (أو 1500 ÷ المربعات الصغيرة).</td>
+                <td data-label="الدلالة السريرية والباثولوجية بالرقم">دقة متناهية لحساب التسرع والتباطؤ الجيبي النمطي.</td>
+                <td data-label="القرار والمسار الإكلينيكي لقلمك">تحديد عيار أدوية حصر بيتا أو الأتروبين بناءً على سرعة النبض الفعلي.</td>
               </tr>
               <tr>
-                <td><span class="en-term">Irregular HR Calculation</span></td>
-                <td>عدد مركبات الـ QRS في 30 مربعاً كبيراً (6 ثوانٍ) مضروباً في 10.</td>
-                <td>الحساب الرياضي الفسيولوجي الوحيد المعتمد لحالات الـ <span class="en-term">Atrial Fibrillation</span>.</td>
-                <td>حوكمة سرعة النبض والوقاية من الفشل الهيدروليكي لعضلة القلب بالـ <span class="en-term">AFib</span>.</td>
+                <td data-label="المتغير الكهربائي المستهدف"><span class="en-term">Irregular HR Calculation</span></td>
+                <td data-label="طريقة الحساب الفسيولوجي بالشبكة">عدد مركبات الـ QRS في 30 مربعاً كبيراً (6 ثوانٍ) مضروباً في 10.</td>
+                <td data-label="الدلالة السريرية والباثولوجية بالرقم">الحساب الرياضي الفسيولوجي الوحيد المعتمد لحالات الـ <span class="en-term">Atrial Fibrillation</span>.</td>
+                <td data-label="القرار والمسار الإكلينيكي لقلمك">حوكمة سرعة النبض والوقاية من الفشل الهيدروليكي لعضلة القلب بالـ <span class="en-term">AFib</span>.</td>
               </tr>
               <tr>
-                <td><span class="en-term">Left Axis Deviation (LAD)</span></td>
-                <td><span class="en-term">Lead I (+) Positive</span> مع <span class="en-term">Lead aVF (-) Negative</span>.</td>
-                <td>تضخم جدار البطين الأيسر الشرس (<span class="en-term">LVH</span>) أو حصار الغصن الأمامي (<span class="en-term">LAFB</span>).</td>
-                <td>السعي الاستخباراتي لنفي تضخم القلب بالضغط غير المنضبط أو جلطة سفلية قديمة.</td>
+                <td data-label="المتغير الكهربائي المستهدف"><span class="en-term">Left Axis Deviation (LAD)</span></td>
+                <td data-label="طريقة الحساب الفسيولوجي بالشبكة"><span class="en-term">Lead I (+) Positive</span> مع <span class="en-term">Lead aVF (-) Negative</span>.</td>
+                <td data-label="الدلالة السريرية والباثولوجية بالرقم">تضخم جدار البطين الأيسر الشرس (<span class="en-term">LVH</span>) أو حصار الغصن الأمامي (<span class="en-term">LAFB</span>).</td>
+                <td data-label="القرار والمسار الإكلينيكي لقلمك">السعي الاستخباراتي لنفي تضخم القلب بالضغط غير المنضبط أو جلطة سفلية قديمة.</td>
               </tr>
               <tr>
-                <td><span class="en-term">Right Axis Deviation (RAD)</span></td>
-                <td><span class="en-term">Lead I (-) Negative</span> مع <span class="en-term">Lead aVF (+) Positive</span>.</td>
-                <td>ضغط ميكانيكي حاد على الجانب الأيمن (<span class="en-term">RV Strain</span>) أو تضخم البطين الأيمن (<span class="en-term">RVH</span>).</td>
-                <td>الاستنفار الفوري لنفي جلطة الرئة الجارفة بالـ <span class="en-term">S1Q3T3</span> وتسرع النبض.</td>
+                <td data-label="المتغير الكهربائي المستهدف"><span class="en-term">Right Axis Deviation (RAD)</span></td>
+                <td data-label="طريقة الحساب الفسيولوجي بالشبكة"><span class="en-term">Lead I (-) Negative</span> مع <span class="en-term">Lead aVF (+) Positive</span>.</td>
+                <td data-label="الدلالة السريرية والباثولوجية بالرقم">ضغط ميكانيكي حاد على الجانب الأيمن (<span class="en-term">RV Strain</span>) أو تضخم البطين الأيمن (<span class="en-term">RVH</span>).</td>
+                <td data-label="القرار والمسار الإكلينيكي لقلمك">الاستنفار الفوري لنفي جلطة الرئة الجارفة بالـ <span class="en-term">S1Q3T3</span> وتسرع النبض.</td>
               </tr>
             </tbody>
           </table>
@@ -1663,32 +1706,32 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>Anterior &amp; Septal Wall</strong></td>
-                <td><span class="en-term">V1, V2, V3, V4</span></td>
-                <td><span class="en-term">LAD (Left Anterior Descending)</span></td>
-                <td>هبوط ST مقلوب في خيوط الجدار السفلي (<span class="en-term">II, III, aVF</span>).</td>
-                <td>إعلان حالة STEMI أمامية حادة؛ تحضير القسطرة الفورية فوراً لمنع انهيار المضخة.</td>
+                <td data-label="جدار البطين الأيسر المحتضر"><strong>Anterior &amp; Septal Wall</strong></td>
+                <td data-label="الكاميرات الكهربائية ( Leads )"><span class="en-term">V1, V2, V3, V4</span></td>
+                <td data-label="الشريان التاجي المغلق باثولوجياً"><span class="en-term">LAD (Left Anterior Descending)</span></td>
+                <td data-label="بصمة التغيرات المتبادلة المقلوبة ( Reciprocals )">هبوط ST مقلوب في خيوط الجدار السفلي (<span class="en-term">II, III, aVF</span>).</td>
+                <td data-label="قرار الاستجابة والحوكمة الجزيئية">إعلان حالة STEMI أمامية حادة؛ تحضير القسطرة الفورية فوراً لمنع انهيار المضخة.</td>
               </tr>
               <tr>
-                <td><strong>Inferior Wall</strong></td>
-                <td><span class="en-term">II, III, aVF</span></td>
-                <td><span class="en-term">RCA (Right Coronary Artery)</span></td>
-                <td>هبوط ST مقلوب في خيوط الجدار الجانبي (<span class="en-term">I, aVL</span>) بصرامة.</td>
-                <td>إعلان حالة STEMI سفلية؛ فحص <span class="en-term">V3R–V4R</span>، حظر النيتروجلسرين لو <span class="en-term">III &gt; II</span>، وضخ السوائل بحذر.</td>
+                <td data-label="جدار البطين الأيسر المحتضر"><strong>Inferior Wall</strong></td>
+                <td data-label="الكاميرات الكهربائية ( Leads )"><span class="en-term">II, III, aVF</span></td>
+                <td data-label="الشريان التاجي المغلق باثولوجياً"><span class="en-term">RCA (Right Coronary Artery)</span></td>
+                <td data-label="بصمة التغيرات المتبادلة المقلوبة ( Reciprocals )">هبوط ST مقلوب في خيوط الجدار الجانبي (<span class="en-term">I, aVL</span>) بصرامة.</td>
+                <td data-label="قرار الاستجابة والحوكمة الجزيئية">إعلان حالة STEMI سفلية؛ فحص <span class="en-term">V3R–V4R</span>، حظر النيتروجلسرين لو <span class="en-term">III &gt; II</span>، وضخ السوائل بحذر.</td>
               </tr>
               <tr>
-                <td><strong>High &amp; Low Lateral Wall</strong></td>
-                <td><span class="en-term">I, aVL, V5, V6</span></td>
-                <td><span class="en-term">LCx (Left Circumflex Artery)</span></td>
-                <td>هبوط ST مقلوب في خيوط الجدار السفلي (<span class="en-term">II, III, aVF</span>).</td>
-                <td>مطابقة خريطة الألم وتفعيل بروتوكول التسييل والإرواء الشرياني الفوري.</td>
+                <td data-label="جدار البطين الأيسر المحتضر"><strong>High &amp; Low Lateral Wall</strong></td>
+                <td data-label="الكاميرات الكهربائية ( Leads )"><span class="en-term">I, aVL, V5, V6</span></td>
+                <td data-label="الشريان التاجي المغلق باثولوجياً"><span class="en-term">LCx (Left Circumflex Artery)</span></td>
+                <td data-label="بصمة التغيرات المتبادلة المقلوبة ( Reciprocals )">هبوط ST مقلوب في خيوط الجدار السفلي (<span class="en-term">II, III, aVF</span>).</td>
+                <td data-label="قرار الاستجابة والحوكمة الجزيئية">مطابقة خريطة الألم وتفعيل بروتوكول التسييل والإرواء الشرياني الفوري.</td>
               </tr>
               <tr>
-                <td><strong>Non-ST Elevation (NSTEMI)</strong></td>
-                <td><span class="en-term">ST Depression / T Inversion</span></td>
-                <td>تضيق حرج أو انسداد تاجي جزئي مستمر النفاذية.</td>
-                <td>لا توجد تغيرات مقلوبة كلاسيكية؛ الحسم بالـ <span class="en-term">Delta Troponin</span>.</td>
-                <td>السحب المتتابع <span class="en-term">0/3-Hour hs-cTn</span>؛ وحجز المريض فوراً بالـ CCU لو ثبت صعود المنحنى.</td>
+                <td data-label="جدار البطين الأيسر المحتضر"><strong>Non-ST Elevation (NSTEMI)</strong></td>
+                <td data-label="الكاميرات الكهربائية ( Leads )"><span class="en-term">ST Depression / T Inversion</span></td>
+                <td data-label="الشريان التاجي المغلق باثولوجياً">تضيق حرج أو انسداد تاجي جزئي مستمر النفاذية.</td>
+                <td data-label="بصمة التغيرات المتبادلة المقلوبة ( Reciprocals )">لا توجد تغيرات مقلوبة كلاسيكية؛ الحسم بالـ <span class="en-term">Delta Troponin</span>.</td>
+                <td data-label="قرار الاستجابة والحوكمة الجزيئية">السحب المتتابع <span class="en-term">0/3-Hour hs-cTn</span>؛ وحجز المريض فوراً بالـ CCU لو ثبت صعود المنحنى.</td>
               </tr>
             </tbody>
           </table>
@@ -1744,28 +1787,28 @@
             </thead>
             <tbody>
               <tr>
-                <td><span class="generic-pill">Aspirin 75mg / 81mg</span> (<span class="brand-crown">👑 Aspocid / Jusprin</span>)</td>
-                <td>4 أقراص <strong>مَضغاً بصرامة تحت الأسنان</strong> فوراً (<span class="en-term">300–325 mg Chewed</span>).</td>
-                <td>تثبيط غير مرتجع لإنزيم <span class="en-term">COX-1</span> ومنع تكون <span class="en-term">Thromboxane A2</span>.</td>
-                <td>تفويت الامتصاص السريع (تأخر 45 دقيقة) إذا بلعها المريض كاملة بالماء دون مضغ.</td>
+                <td data-label="الدواء والعقار المتاح بمصر"><span class="generic-pill">Aspirin 75mg / 81mg</span> (<span class="brand-crown">👑 Aspocid / Jusprin</span>)</td>
+                <td data-label="بروتوكول الجرعة والتحميل الهجومي ( Loading )">4 أقراص <strong>مَضغاً بصرامة تحت الأسنان</strong> فوراً (<span class="en-term">300–325 mg Chewed</span>).</td>
+                <td data-label="المسار الجزيئي الفسيولوجي للعمل">تثبيط غير مرتجع لإنزيم <span class="en-term">COX-1</span> ومنع تكون <span class="en-term">Thromboxane A2</span>.</td>
+                <td data-label="الخطر الباثوفسيولوجي والفخ عند العشوائية">تفويت الامتصاص السريع (تأخر 45 دقيقة) إذا بلعها المريض كاملة بالماء دون مضغ.</td>
               </tr>
               <tr>
-                <td><span class="generic-pill">Clopidogrel 75mg</span> (<span class="brand-crown">👑 Plavix / Clopex</span>)</td>
-                <td>4 إلى 8 أقراص فموية بحسب المسار (<span class="en-term">300 to 600 mg</span>).</td>
-                <td>غلق مستقبلات <span class="en-term">ADP P2Y12</span> لمنع تلاحم الصفائح.</td>
-                <td>بطء التنشيط الكبدي عبر <span class="en-term">CYP2C19</span> مقارنة بالـ Ticagrelor.</td>
+                <td data-label="الدواء والعقار المتاح بمصر"><span class="generic-pill">Clopidogrel 75mg</span> (<span class="brand-crown">👑 Plavix / Clopex</span>)</td>
+                <td data-label="بروتوكول الجرعة والتحميل الهجومي ( Loading )">4 إلى 8 أقراص فموية بحسب المسار (<span class="en-term">300 to 600 mg</span>).</td>
+                <td data-label="المسار الجزيئي الفسيولوجي للعمل">غلق مستقبلات <span class="en-term">ADP P2Y12</span> لمنع تلاحم الصفائح.</td>
+                <td data-label="الخطر الباثوفسيولوجي والفخ عند العشوائية">بطء التنشيط الكبدي عبر <span class="en-term">CYP2C19</span> مقارنة بالـ Ticagrelor.</td>
               </tr>
               <tr>
-                <td><span class="generic-pill">Ticagrelor 90mg</span> (<span class="brand-crown">👑 Brilinta</span>)</td>
-                <td>قرصان معاً فموياً في أول ثانية (<span class="en-term">180 mg Loading</span>).</td>
-                <td>تثبيط مباشر وعكسي لمستقبل <span class="en-term">P2Y12</span> دون تنشيط كبدي.</td>
-                <td>نوبات ضيق تنفس عابرة (<span class="en-term">Adenosine-mediated Dyspnea</span>)؛ لا يُعطى مع مذيب الجلطة مباشرة.</td>
+                <td data-label="الدواء والعقار المتاح بمصر"><span class="generic-pill">Ticagrelor 90mg</span> (<span class="brand-crown">👑 Brilinta</span>)</td>
+                <td data-label="بروتوكول الجرعة والتحميل الهجومي ( Loading )">قرصان معاً فموياً في أول ثانية (<span class="en-term">180 mg Loading</span>).</td>
+                <td data-label="المسار الجزيئي الفسيولوجي للعمل">تثبيط مباشر وعكسي لمستقبل <span class="en-term">P2Y12</span> دون تنشيط كبدي.</td>
+                <td data-label="الخطر الباثوفسيولوجي والفخ عند العشوائية">نوبات ضيق تنفس عابرة (<span class="en-term">Adenosine-mediated Dyspnea</span>)؛ لا يُعطى مع مذيب الجلطة مباشرة.</td>
               </tr>
               <tr>
-                <td><span class="generic-pill">Streptokinase Vial</span> (<span class="trade-pill">Sedonase / Streptase</span>)</td>
-                <td><span class="en-term">1.5 Million Units IV Infusion over 30–60 minutes</span>.</td>
-                <td>تحويل جهازي غير نوعي للـ <span class="en-term">Plasminogen ➔ Plasmin</span> لسحق خيوط الفيبرين.</td>
-                <td>انفجار النزيف الدماغي القاتل (<span class="en-term">Fatal ICH</span>) عند خرق قائمة الموانع المطلقة أو إعطائه في <span class="en-term">Pericarditis / Dissection</span>.</td>
+                <td data-label="الدواء والعقار المتاح بمصر"><span class="generic-pill">Streptokinase Vial</span> (<span class="trade-pill">Sedonase / Streptase</span>)</td>
+                <td data-label="بروتوكول الجرعة والتحميل الهجومي ( Loading )"><span class="en-term">1.5 Million Units IV Infusion over 30–60 minutes</span>.</td>
+                <td data-label="المسار الجزيئي الفسيولوجي للعمل">تحويل جهازي غير نوعي للـ <span class="en-term">Plasminogen ➔ Plasmin</span> لسحق خيوط الفيبرين.</td>
+                <td data-label="الخطر الباثوفسيولوجي والفخ عند العشوائية">انفجار النزيف الدماغي القاتل (<span class="en-term">Fatal ICH</span>) عند خرق قائمة الموانع المطلقة أو إعطائه في <span class="en-term">Pericarditis / Dissection</span>.</td>
               </tr>
             </tbody>
           </table>
@@ -1874,28 +1917,28 @@
             </thead>
             <tbody>
               <tr>
-                <td><span class="en-term">VF / Pulseless VT</span><br>(عيان ميت غائب النبض)</td>
-                <td><span class="en-term">Unsynchronized Defibrillation (200J Biphasic)</span></td>
-                <td><span class="generic-pill">Amiodarone 300 mg IV Push</span> (بعد الصعقة 3 ثم 150 مجم بعد 5) + <span class="generic-pill">Adrenaline 1 mg q3–5m</span>.</td>
-                <td>صعق خاطف جبار يبيد الفوضى الكهربائية للبطينات لإتاحة الفرصة لإعادة التشغيل الجيبي.</td>
+                <td data-label="اللوحة الكهربائية الحادة بالاستقبال"><span class="en-term">VF / Pulseless VT</span><br>(عيان ميت غائب النبض)</td>
+                <td data-label="نمط وعمارة الصعق المطلوبة بصرامة"><span class="en-term">Unsynchronized Defibrillation (200J Biphasic)</span></td>
+                <td data-label="الأسلحة الصيدلانية المواكبة للـ ACLS"><span class="generic-pill">Amiodarone 300 mg IV Push</span> (بعد الصعقة 3 ثم 150 مجم بعد 5) + <span class="generic-pill">Adrenaline 1 mg q3–5m</span>.</td>
+                <td data-label="الأثر الباثوفسيولوجي والحركي للإنقاذ">صعق خاطف جبار يبيد الفوضى الكهربائية للبطينات لإتاحة الفرصة لإعادة التشغيل الجيبي.</td>
               </tr>
               <tr>
-                <td><span class="en-term">Unstable Monomorphic VT / SVT / AFib</span><br>(نبض سريع وضغط منهار)</td>
-                <td><span class="en-term">Synchronized Cardioversion (SYNC Button ON!)</span></td>
-                <td>التهدئة السريعة (<span class="en-term">Procedural Sedation</span>) إن سمح الوعي قبل كبس الشحنة المتزامنة.</td>
-                <td>تفريغ شحنة منضبطة تقع بصرامة فوق الـ <span class="en-term">R-Wave</span> وتتحاشى الـ <span class="en-term">T-Wave</span> لمنع الـ <span class="en-term">R-on-T VF</span>.</td>
+                <td data-label="اللوحة الكهربائية الحادة بالاستقبال"><span class="en-term">Unstable Monomorphic VT / SVT / AFib</span><br>(نبض سريع وضغط منهار)</td>
+                <td data-label="نمط وعمارة الصعق المطلوبة بصرامة"><span class="en-term">Synchronized Cardioversion (SYNC Button ON!)</span></td>
+                <td data-label="الأسلحة الصيدلانية المواكبة للـ ACLS">التهدئة السريعة (<span class="en-term">Procedural Sedation</span>) إن سمح الوعي قبل كبس الشحنة المتزامنة.</td>
+                <td data-label="الأثر الباثوفسيولوجي والحركي للإنقاذ">تفريغ شحنة منضبطة تقع بصرامة فوق الـ <span class="en-term">R-Wave</span> وتتحاشى الـ <span class="en-term">T-Wave</span> لمنع الـ <span class="en-term">R-on-T VF</span>.</td>
               </tr>
               <tr>
-                <td><span class="en-term">Stable Paroxysmal SVT</span><br>(نبض منتظم &gt; 160، ضغط مستقر)</td>
-                <td>الحظر المطلق للصعق الكهربائي؛ المريض مستقر وعائياً.</td>
-                <td><span class="generic-pill">Adenosine 6 mg IV Rapid Push</span> متبوعاً فوراً بـ 20 مل محلول ملح عبر <span class="en-term">Two-Way Stopcock</span>.</td>
-                <td>إحداث حصار ووقف خاطف في الـ <span class="en-term">AV Node</span> لكسر حلقة الـ <span class="en-term">AVNRT Re-entry</span> وإعادة النظم الجيبي.</td>
+                <td data-label="اللوحة الكهربائية الحادة بالاستقبال"><span class="en-term">Stable Paroxysmal SVT</span><br>(نبض منتظم &gt; 160، ضغط مستقر)</td>
+                <td data-label="نمط وعمارة الصعق المطلوبة بصرامة">الحظر المطلق للصعق الكهربائي؛ المريض مستقر وعائياً.</td>
+                <td data-label="الأسلحة الصيدلانية المواكبة للـ ACLS"><span class="generic-pill">Adenosine 6 mg IV Rapid Push</span> متبوعاً فوراً بـ 20 مل محلول ملح عبر <span class="en-term">Two-Way Stopcock</span>.</td>
+                <td data-label="الأثر الباثوفسيولوجي والحركي للإنقاذ">إحداث حصار ووقف خاطف في الـ <span class="en-term">AV Node</span> لكسر حلقة الـ <span class="en-term">AVNRT Re-entry</span> وإعادة النظم الجيبي.</td>
               </tr>
               <tr>
-                <td><span class="en-term">Hyperkalemia with Sine-Wave</span></td>
-                <td>الحظر المطلق للصعق الكهربائي كعلاج أول؛ الكهرباء مشلولة كيميائياً.</td>
-                <td><span class="generic-pill">Calcium Gluconate 10% IV</span> فوراً، يليه <span class="generic-pill">Insulin-Dextrose Infusion</span> + <span class="generic-pill">Salbutamol</span>.</td>
-                <td>تثبيت فوري لجهد غشاء خلايا القلب كيميائياً لمنع الـ <span class="en-term">Asystole</span>، يليه سحب البوتاسيوم داخل الخلايا.</td>
+                <td data-label="اللوحة الكهربائية الحادة بالاستقبال"><span class="en-term">Hyperkalemia with Sine-Wave</span></td>
+                <td data-label="نمط وعمارة الصعق المطلوبة بصرامة">الحظر المطلق للصعق الكهربائي كعلاج أول؛ الكهرباء مشلولة كيميائياً.</td>
+                <td data-label="الأسلحة الصيدلانية المواكبة للـ ACLS"><span class="generic-pill">Calcium Gluconate 10% IV</span> فوراً، يليه <span class="generic-pill">Insulin-Dextrose Infusion</span> + <span class="generic-pill">Salbutamol</span>.</td>
+                <td data-label="الأثر الباثوفسيولوجي والحركي للإنقاذ">تثبيت فوري لجهد غشاء خلايا القلب كيميائياً لمنع الـ <span class="en-term">Asystole</span>، يليه سحب البوتاسيوم داخل الخلايا.</td>
               </tr>
             </tbody>
           </table>
@@ -2018,22 +2061,22 @@
             </thead>
             <tbody>
               <tr>
-                <td><span class="en-term">ST-Depression in V1, V2, V3</span><br>(مع موجة R عالية متناسقة)</td>
-                <td>انسداد كلي 100% في الشريان التاجي الخلفي صانعاً احتشاء الجدار الخلفي.</td>
-                <td>فخ الـ <span class="en-term">Posterior STEMI</span> المخادع وتفويت فرصة الإنقاذ بالقسطرة.</td>
-                <td>رسم خيوط الـ <span class="en-term">V7, V8, V9</span> فوراً في ظهر العيان وحجزه كحالة STEMI صريحة.</td>
+                <td data-label="اللوحة الكهربائية الحادة بالاستقبال"><span class="en-term">ST-Depression in V1, V2, V3</span><br>(مع موجة R عالية متناسقة)</td>
+                <td data-label="الكارثة البيولوجية المتنكرة نسيجياً">انسداد كلي 100% في الشريان التاجي الخلفي صانعاً احتشاء الجدار الخلفي.</td>
+                <td data-label="الخط الأحمر والفخ المحيط بقلمك">فخ الـ <span class="en-term">Posterior STEMI</span> المخادع وتفويت فرصة الإنقاذ بالقسطرة.</td>
+                <td data-label="المسار الطبي القانوني الحامي للترخيص ( Action )">رسم خيوط الـ <span class="en-term">V7, V8, V9</span> فوراً في ظهر العيان وحجزه كحالة STEMI صريحة.</td>
               </tr>
               <tr>
-                <td><span class="en-term">Wide Complex Tachycardia</span><br>(<span class="en-term">QRS &gt; 3 small boxes / &gt; 0.12s</span>)</td>
-                <td>تسارع بطيني جائر (<span class="en-term">Ventricular Tachycardia — VT</span>) في &gt; 80% من الحالات.</td>
-                <td>فخ حقن الـ <span class="generic-pill">Verapamil / Isoptin</span> الوريدي الكارثي المفجر للـ <span class="en-term">VF</span> والموت.</td>
-                <td>الحظر المطلق للـ <span class="en-term">CCBs</span>؛ واستعمال <span class="generic-pill">Amiodarone</span> لو مستقر أو الصعق بالـ <span class="en-term">SYNC</span> لو انهار.</td>
+                <td data-label="اللوحة الكهربائية الحادة بالاستقبال"><span class="en-term">Wide Complex Tachycardia</span><br>(<span class="en-term">QRS &gt; 3 small boxes / &gt; 0.12s</span>)</td>
+                <td data-label="الكارثة البيولوجية المتنكرة نسيجياً">تسارع بطيني جائر (<span class="en-term">Ventricular Tachycardia — VT</span>) في &gt; 80% من الحالات.</td>
+                <td data-label="الخط الأحمر والفخ المحيط بقلمك">فخ حقن الـ <span class="generic-pill">Verapamil / Isoptin</span> الوريدي الكارثي المفجر للـ <span class="en-term">VF</span> والموت.</td>
+                <td data-label="المسار الطبي القانوني الحامي للترخيص ( Action )">الحظر المطلق للـ <span class="en-term">CCBs</span>؛ واستعمال <span class="generic-pill">Amiodarone</span> لو مستقر أو الصعق بالـ <span class="en-term">SYNC</span> لو انهار.</td>
               </tr>
               <tr>
-                <td><span class="en-term">Long QT Interval</span><br>(<span class="en-term">QTc &gt; 500 ms</span> بالشاشة)</td>
-                <td>عدم استقرار غشائي حاد في طور إعادة الاستقطاب لقنوات البوتاسيوم.</td>
-                <td>فخ حقن الأدوية التي تطيل الـ QT تفجيراً لكابوس الـ <span class="en-term">Torsades de Pointes</span> القاتل.</td>
-                <td>الإيقاف الفوري لكافة الأدوية المطيلة للـ QT، وحقن <span class="generic-pill">Magnesium Sulfate 2g IV</span>.</td>
+                <td data-label="اللوحة الكهربائية الحادة بالاستقبال"><span class="en-term">Long QT Interval</span><br>(<span class="en-term">QTc &gt; 500 ms</span> بالشاشة)</td>
+                <td data-label="الكارثة البيولوجية المتنكرة نسيجياً">عدم استقرار غشائي حاد في طور إعادة الاستقطاب لقنوات البوتاسيوم.</td>
+                <td data-label="الخط الأحمر والفخ المحيط بقلمك">فخ حقن الأدوية التي تطيل الـ QT تفجيراً لكابوس الـ <span class="en-term">Torsades de Pointes</span> القاتل.</td>
+                <td data-label="المسار الطبي القانوني الحامي للترخيص ( Action )">الإيقاف الفوري لكافة الأدوية المطيلة للـ QT، وحقن <span class="generic-pill">Magnesium Sulfate 2g IV</span>.</td>
               </tr>
             </tbody>
           </table>
@@ -2337,60 +2380,60 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>مضاد صفيحات أول (COX-1)</strong></td>
-                <td><span class="generic-pill">Aspirin (Acetylsalicylic Acid)</span></td>
-                <td><span class="brand-crown">👑 Aspocid 75 mg</span> <span class="trade-pill">Jusprin 81 mg</span> <span class="trade-pill">Ezacard 75 mg</span></td>
-                <td>4 أقراص (300–325 مجم) <strong>مَضغاً تحت الأسنان فوراً</strong>.</td>
-                <td>لا يُبلع بالماء كاملاً في الطوارئ حتى لا يتأخر امتصاصه 45 دقيقة.</td>
+                <td data-label="الفئة العلاجية"><strong>مضاد صفيحات أول (COX-1)</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Aspirin (Acetylsalicylic Acid)</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Aspocid 75 mg</span> <span class="trade-pill">Jusprin 81 mg</span> <span class="trade-pill">Ezacard 75 mg</span></td>
+                <td data-label="الجرعة الهجومية / بروتوكول الطوارئ">4 أقراص (300–325 مجم) <strong>مَضغاً تحت الأسنان فوراً</strong>.</td>
+                <td data-label="التحذير الإكلينيكي القاتل ( Black-Box Guard )">لا يُبلع بالماء كاملاً في الطوارئ حتى لا يتأخر امتصاصه 45 دقيقة.</td>
               </tr>
               <tr>
-                <td><strong>مضاد صفيحات ثانٍ (P2Y12)</strong></td>
-                <td><span class="generic-pill">Ticagrelor</span> / <span class="generic-pill">Clopidogrel</span></td>
-                <td><span class="brand-crown">👑 Brilinta 90 mg</span> <span class="brand-crown">👑 Plavix 75 mg</span> <span class="trade-pill">Clopex 75 mg</span></td>
-                <td>Brilinta قرصين (180 مجم)؛ أو Plavix 4–8 أقراص (300–600 مجم).</td>
-                <td>يُمنع في حال وجود نزيف نشط أو اشتباه تسلخ الأورطي.</td>
+                <td data-label="الفئة العلاجية"><strong>مضاد صفيحات ثانٍ (P2Y12)</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Ticagrelor</span> / <span class="generic-pill">Clopidogrel</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Brilinta 90 mg</span> <span class="brand-crown">👑 Plavix 75 mg</span> <span class="trade-pill">Clopex 75 mg</span></td>
+                <td data-label="الجرعة الهجومية / بروتوكول الطوارئ">Brilinta قرصين (180 مجم)؛ أو Plavix 4–8 أقراص (300–600 مجم).</td>
+                <td data-label="التحذير الإكلينيكي القاتل ( Black-Box Guard )">يُمنع في حال وجود نزيف نشط أو اشتباه تسلخ الأورطي.</td>
               </tr>
               <tr>
-                <td><strong>مذيب الجلطة الوريدي</strong></td>
-                <td><span class="generic-pill">Streptokinase</span> / <span class="generic-pill">Alteplase (tPA)</span></td>
-                <td><span class="brand-crown">👑 Sedonase 1.5M IU</span> <span class="trade-pill">Streptase</span> <span class="brand-crown">👑 Actilyse 50 mg</span></td>
-                <td>1.5 مليون وحدة وريدياً على مدار 30–60 دقيقة (<span class="en-term">Door-to-Needle &lt; 30m</span>).</td>
-                <td><strong>يُحظر مطلقاً</strong> في <span class="en-term">Prior ICH, Recent Stroke, Pericarditis, or Aortic Dissection</span>.</td>
+                <td data-label="الفئة العلاجية"><strong>مذيب الجلطة الوريدي</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Streptokinase</span> / <span class="generic-pill">Alteplase (tPA)</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Sedonase 1.5M IU</span> <span class="trade-pill">Streptase</span> <span class="brand-crown">👑 Actilyse 50 mg</span></td>
+                <td data-label="الجرعة الهجومية / بروتوكول الطوارئ">1.5 مليون وحدة وريدياً على مدار 30–60 دقيقة (<span class="en-term">Door-to-Needle &lt; 30m</span>).</td>
+                <td data-label="التحذير الإكلينيكي القاتل ( Black-Box Guard )"><strong>يُحظر مطلقاً</strong> في <span class="en-term">Prior ICH, Recent Stroke, Pericarditis, or Aortic Dissection</span>.</td>
               </tr>
               <tr>
-                <td><strong>موسع تاجي وتقليل الحمل القبلي</strong></td>
-                <td><span class="generic-pill">Nitroglycerin / ISDN</span></td>
-                <td><span class="brand-crown">👑 Dinitra 5 mg SL</span> <span class="trade-pill">Nitromak</span> <span class="trade-pill">Tridil IV</span></td>
-                <td>قرص تحت اللسان كل 5 دقائق بحد أقصى 3 جرعات.</td>
-                <td><strong>ممنوع قطعياً</strong> في جلطة البطين الأيمن (<span class="en-term">Lead III &gt; II / V4R</span>) أو لو <span class="en-term">SBP &lt; 90</span>.</td>
+                <td data-label="الفئة العلاجية"><strong>موسع تاجي وتقليل الحمل القبلي</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Nitroglycerin / ISDN</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Dinitra 5 mg SL</span> <span class="trade-pill">Nitromak</span> <span class="trade-pill">Tridil IV</span></td>
+                <td data-label="الجرعة الهجومية / بروتوكول الطوارئ">قرص تحت اللسان كل 5 دقائق بحد أقصى 3 جرعات.</td>
+                <td data-label="التحذير الإكلينيكي القاتل ( Black-Box Guard )"><strong>ممنوع قطعياً</strong> في جلطة البطين الأيمن (<span class="en-term">Lead III &gt; II / V4R</span>) أو لو <span class="en-term">SBP &lt; 90</span>.</td>
               </tr>
               <tr>
-                <td><strong>منظم كهرباء الفئة الثالثة</strong></td>
-                <td><span class="generic-pill">Amiodarone HCl</span></td>
-                <td><span class="brand-crown">👑 Cordarone 150 mg/3mL Amp</span> <span class="trade-pill">Amiorone</span></td>
-                <td>في توقف القلب (VF/pVT): 300 مجم دفع وريدي؛ وفي المريض الواعي: 150 مجم على 10 دقائق.</td>
-                <td>الحقن السريع في المريض الواعي يفجر هبوط ضغط حاد؛ يراقب الـ <span class="en-term">QTc</span>.</td>
+                <td data-label="الفئة العلاجية"><strong>منظم كهرباء الفئة الثالثة</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Amiodarone HCl</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Cordarone 150 mg/3mL Amp</span> <span class="trade-pill">Amiorone</span></td>
+                <td data-label="الجرعة الهجومية / بروتوكول الطوارئ">في توقف القلب (VF/pVT): 300 مجم دفع وريدي؛ وفي المريض الواعي: 150 مجم على 10 دقائق.</td>
+                <td data-label="التحذير الإكلينيكي القاتل ( Black-Box Guard )">الحقن السريع في المريض الواعي يفجر هبوط ضغط حاد؛ يراقب الـ <span class="en-term">QTc</span>.</td>
               </tr>
               <tr>
-                <td><strong>كاسر حلقة الـ SVT</strong></td>
-                <td><span class="generic-pill">Adenosine</span></td>
-                <td><span class="brand-crown">👑 Adenocor 6 mg/2mL Amp</span></td>
-                <td>6 مجم دفع وريدي صاروخي متبوعاً فوراً بـ 20 مل محلول ملح عبر <span class="en-term">Two-Way Stopcock</span>.</td>
-                <td>نصف عمره &lt; 10 ثوانٍ (يموت لو حُقن ببطء)؛ يُمنع في الربو النشط والـ <span class="en-term">AFib + WPW</span>.</td>
+                <td data-label="الفئة العلاجية"><strong>كاسر حلقة الـ SVT</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Adenosine</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Adenocor 6 mg/2mL Amp</span></td>
+                <td data-label="الجرعة الهجومية / بروتوكول الطوارئ">6 مجم دفع وريدي صاروخي متبوعاً فوراً بـ 20 مل محلول ملح عبر <span class="en-term">Two-Way Stopcock</span>.</td>
+                <td data-label="التحذير الإكلينيكي القاتل ( Black-Box Guard )">نصف عمره &lt; 10 ثوانٍ (يموت لو حُقن ببطء)؛ يُمنع في الربو النشط والـ <span class="en-term">AFib + WPW</span>.</td>
               </tr>
               <tr>
-                <td><strong>علاج التباطؤ العرضي</strong></td>
-                <td><span class="generic-pill">Atropine Sulfate</span></td>
-                <td><span class="brand-crown">👑 Atropine 1 mg Amp</span></td>
-                <td>1 مجم دفع وريدي كل 3–5 دقائق (أقصى حد 3 مجم).</td>
-                <td>جرعة أقل من 0.5 مجم تسبب تباطؤاً عكسياً خطيراً (<span class="en-term">Paradoxical Bradycardia</span>).</td>
+                <td data-label="الفئة العلاجية"><strong>علاج التباطؤ العرضي</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Atropine Sulfate</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Atropine 1 mg Amp</span></td>
+                <td data-label="الجرعة الهجومية / بروتوكول الطوارئ">1 مجم دفع وريدي كل 3–5 دقائق (أقصى حد 3 مجم).</td>
+                <td data-label="التحذير الإكلينيكي القاتل ( Black-Box Guard )">جرعة أقل من 0.5 مجم تسبب تباطؤاً عكسياً خطيراً (<span class="en-term">Paradoxical Bradycardia</span>).</td>
               </tr>
               <tr>
-                <td><strong>درع غشاء القلب في Hyperkalemia</strong></td>
-                <td><span class="generic-pill">Calcium Gluconate 10%</span></td>
-                <td><span class="brand-crown">👑 Calcium Gluconate 10% (10 mL Amp)</span></td>
-                <td>أمبول 10 مل وريدياً ببطء على 5–10 دقائق، يليه 10 وحدات <span class="brand-crown">👑 Actrapid</span> + 50 مل جلوكوز 25%.</td>
-                <td>يثبت غشاء القلب كهربائياً خلال دقيقتين ولكنه لا يخفض رقم البوتاسيوم بدون الإنسولين.</td>
+                <td data-label="الفئة العلاجية"><strong>درع غشاء القلب في Hyperkalemia</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Calcium Gluconate 10%</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Calcium Gluconate 10% (10 mL Amp)</span></td>
+                <td data-label="الجرعة الهجومية / بروتوكول الطوارئ">أمبول 10 مل وريدياً ببطء على 5–10 دقائق، يليه 10 وحدات <span class="brand-crown">👑 Actrapid</span> + 50 مل جلوكوز 25%.</td>
+                <td data-label="التحذير الإكلينيكي القاتل ( Black-Box Guard )">يثبت غشاء القلب كهربائياً خلال دقيقتين ولكنه لا يخفض رقم البوتاسيوم بدون الإنسولين.</td>
               </tr>
             </tbody>
           </table>
