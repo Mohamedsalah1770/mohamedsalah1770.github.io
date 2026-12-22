@@ -3135,6 +3135,37 @@ th,td{overflow-wrap:break-word}
 @font-face{font-family:'Cairo';font-style:normal;font-weight:400 900;font-display:swap;src:url(/fonts/cairo-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
 @font-face{font-family:'Cairo';font-style:normal;font-weight:400 900;font-display:swap;src:url(/fonts/cairo-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
 </style>
+
+<style id="aa-fix">
+/* ===== aa-fix 2026-12-23: contrast + clipping ===== */
+:root{--on-primary:#ffffff}
+html[data-mode="dark"]{--on-primary:#04120c}
+/* text on var(--primary) */
+html body .chip-btn.active,html body .subtab.active,html body .subtab-btn.active,
+html body .filter-pill.active,html body .nav-tab.active,
+html body header.app-header .util-btn.active,html body #tbx-big,
+html body #fcSrsStart,html body #fcSrsDueN{color:var(--on-primary)!important}
+/* accent text on tinted light surfaces */
+html body .dx-btn:not(.ghost),html body .dxw-crit-h,html body .dxw-card h3,
+html body .dx-title,html body .dx-sec-h,html body .dx-vtitle,
+html body table.dxw-table th{color:var(--dx-acc)}
+html[data-mode="light"] body .dx-btn:not(.ghost),html[data-mode="light"] body .dxw-crit-h,
+html[data-mode="light"] body .dxw-card h3,html[data-mode="light"] body .dx-title,
+html[data-mode="light"] body .dx-sec-h,html[data-mode="light"] body .dx-vtitle,
+html[data-mode="light"] body table.dxw-table th{color:#7a3b06;color:color-mix(in srgb,var(--dx-acc) 62%,#000)}
+/* primary used as TEXT on dark elevated surfaces: lighten it in dark mode */
+html[data-mode="dark"] body #progress-count-badge,html[data-mode="dark"] body .micro-code,
+html[data-mode="dark"] body .ex-car,html[data-mode="dark"] body .ex-chip-btn span,
+html[data-mode="dark"] body .tag-term{color:#fda4af;color:color-mix(in srgb,var(--primary) 55%,#fff)}
+/* roadmap numbers sit on an elevated surface here, not on --primary */
+html body .roadmap-num{color:#0b2415}
+html[data-mode="dark"] body .roadmap-num{color:#fda4af}
+html[data-mode="light"] body .tag.tag-blue{color:#7a4a05}
+html[data-mode="dark"] body .tag.tag-teal,html[data-mode="dark"] body .fc-obj-banner,html[data-mode="dark"] body #tbx-chips .tbx-chip.on{color:#fda4af!important}
+html[data-theme="maudsley"][data-mode="light"]{--text-muted:#5f5038}
+/* SVG figure captions were clipped at the left edge */
+#tab-figs .fg-crit{font-size:11px}
+</style>
 </head>
 <body>
 <a id="home-back" href="/" aria-label="رجوع للصفحة الرئيسية" style="position:fixed;top:10px;inset-inline-start:12px;z-index:9999;display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:999px;background:rgba(13,23,39,.92);color:#e8eff9;border:1px solid #24405f;font:600 14px/1.2 Cairo,system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.35)">→ رجوع للرئيسية</a>
