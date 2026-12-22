@@ -319,7 +319,7 @@
 
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(215px, 100%), 1fr));
       gap: 0.75rem;
     }
 
@@ -685,7 +685,7 @@
        ========================================================================== */
     .calc-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(410px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(410px, 100%), 1fr));
       gap: 1.25rem;
     }
 
@@ -719,7 +719,7 @@
 
     .form-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(155px, 100%), 1fr));
       gap: 0.65rem;
     }
 
@@ -875,7 +875,7 @@
        ========================================================================== */
     .atlas-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(480px, 100%), 1fr));
       gap: 1.25rem;
     }
 
@@ -976,8 +976,64 @@
     .btn-action:hover {
       background: var(--primary-hover);
     }
-  </style>
-</head>
+  
+    /* fix (measured <480): tables scrolled inside their card; stack each row with its column label instead */
+    @media (max-width: 480px) {
+      .table-responsive{overflow-x:visible}
+      table.clinical-table{display:block;width:100%}
+      table.clinical-table thead{display:none}
+      table.clinical-table tbody,table.clinical-table tr{display:block;width:100%}
+      table.clinical-table tr{border:1px solid var(--border);border-radius:10px;margin-bottom:0.6rem;padding:0.35rem 0.5rem;background:var(--bg-surface)}
+      table.clinical-table td{display:flex;flex-wrap:wrap;gap:0.35rem;border:0;border-bottom:1px dashed var(--border);padding:0.35rem 0;width:100%}
+      table.clinical-table td:last-child{border-bottom:0}
+      table.clinical-table td::before{content:attr(data-label);font-weight:800;color:var(--text-muted);flex:0 0 auto;max-width:100%}
+      table.clinical-table td:not([data-label])::before{content:none}
+    }
+
+    /* fix (measured 320/390): brand badge could not shrink inside the utility bar -> page-wide horizontal scroll */
+    .brand-badge{white-space:normal;overflow-wrap:anywhere;max-width:100%}
+    .brand-cluster{flex-wrap:wrap;min-width:0;max-width:100%}
+    .utility-inner{min-width:0;max-width:100%}
+    .util-btn{max-width:100%;white-space:normal}
+    .originator-pill{white-space:normal;max-width:100%}
+
+    /* fix (measured 320/390): .sub-heading could not wrap -> clipped text and page-wide overflow */
+    .sub-heading{white-space:normal;overflow-wrap:anywhere;max-width:100%;min-width:0}
+    .micro-card{min-width:0}
+    .micro-body{min-width:0}
+
+    /* fix (measured 320): tracker/utility inner rows could not shrink */
+    .study-tracker-inner,.utility-inner,.domain-grid{min-width:0;max-width:100%}
+    .study-tracker-inner{flex-wrap:wrap}
+    .study-tracker-bar{min-width:0;max-width:100%}
+
+    /* fix (measured 320): grid/flex children kept their min-content width and pushed the page */
+    .domain-grid > *,.study-tracker-inner > *,.tracker-stats > *,.case-header > *{min-width:0;max-width:100%}
+    .domain-box,.tracker-stats,.case-card,.case-header,.examiner-script-box,.viva-box{min-width:0;max-width:100%;overflow-wrap:anywhere}
+    .tracker-stats{flex-wrap:wrap}
+
+    /* fix (measured 320): utility bar children kept min-content width */
+    .utility-inner{flex-wrap:wrap;min-width:0;max-width:100%}
+    .utility-inner > *{min-width:0;max-width:100%}
+    .brand-cluster{min-width:0;max-width:100%;flex-wrap:wrap}
+    .brand-title{min-width:0;max-width:100%;overflow-wrap:anywhere}
+    .util-label,.util-btn{max-width:100%;white-space:normal;min-width:0}
+    .top-utility-bar{min-width:0;max-width:100%}
+</style>
+<style id="gp-mobile-fix">
+/* measured 320: utility bar children kept their min-content width and widened the page */
+.utility-inner{flex-wrap:wrap!important;min-width:0!important;max-width:100%!important}
+.utility-inner>*{min-width:0!important;max-width:100%!important}
+.brand-cluster{flex-wrap:wrap!important;min-width:0!important;max-width:100%!important}
+.brand-badge{white-space:normal!important;overflow-wrap:anywhere!important;max-width:100%!important}
+.brand-title{min-width:0!important;max-width:100%!important;overflow-wrap:anywhere!important}
+.util-label,.util-btn{max-width:100%!important;white-space:normal!important;min-width:0!important}
+</style>
+<style>.theme-pills{flex-wrap:wrap!important;min-width:0!important;max-width:100%!important}
+.theme-pills>*{min-width:0!important;max-width:100%!important}
+.controls-cluster{flex-wrap:wrap!important;min-width:0!important;max-width:100%!important}
+.search-box{min-width:0!important;max-width:100%!important}
+</style></head>
 <body>
 
   <!-- ==========================================================================
@@ -1133,19 +1189,19 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>الفئة الأولى (<span class="en-term">Category I</span>)</strong></td>
-                <td>ملامسة الحيوان أو إطعامه، أو لعق الحيوان لجلد سليم تماماً (<span class="en-term">Touching/feeding animals, licks on intact skin — No open wounds</span>).</td>
-                <td><span class="act-keep">NO PEP REQUIRED</span> لا يوجد خطر. غسل الجلد بالماء والصابون فقط، ولا يُعطى لقاح (<span class="en-term">Vaccine</span>) ولا مصل (<span class="en-term">RIG</span>).</td>
+                <td data-label="فئة التعرض ( WHO Category )"><strong>الفئة الأولى (<span class="en-term">Category I</span>)</strong></td>
+                <td data-label="الوصف السريري للاعتداء ( Clinical Exposure Description )">ملامسة الحيوان أو إطعامه، أو لعق الحيوان لجلد سليم تماماً (<span class="en-term">Touching/feeding animals, licks on intact skin — No open wounds</span>).</td>
+                <td data-label="الإجراء الفوري الحتمي في الاستقبال ( Mandatory ER Action Plan )"><span class="act-keep">NO PEP REQUIRED</span> لا يوجد خطر. غسل الجلد بالماء والصابون فقط، ولا يُعطى لقاح (<span class="en-term">Vaccine</span>) ولا مصل (<span class="en-term">RIG</span>).</td>
               </tr>
               <tr>
-                <td><strong>الفئة الثانية (<span class="en-term">Category II</span>)</strong></td>
-                <td>قضم الجلد المكشوف (<span class="en-term">Nibbling of uncovered skin</span>)، أو حدوث خدوش أو سحجات بسيطة (<span class="en-term">Minor scratches or abrasions</span>) بدون نزول دم صريح (<span class="en-term">Without bleeding</span>).</td>
-                <td><span class="act-switch">WASH + VACCINE</span> خطر متوسط. غسل الجرح فوراً لمدة 15 دقيقة + بدء جدول لقاح داء الكلب (<span class="generic-pill">Rabies Vaccine: Verorab / Rabipur</span>) فوراً. لا يحتاج مصل (إلا في استثناء الوجه والأطراف العصبية).</td>
+                <td data-label="فئة التعرض ( WHO Category )"><strong>الفئة الثانية (<span class="en-term">Category II</span>)</strong></td>
+                <td data-label="الوصف السريري للاعتداء ( Clinical Exposure Description )">قضم الجلد المكشوف (<span class="en-term">Nibbling of uncovered skin</span>)، أو حدوث خدوش أو سحجات بسيطة (<span class="en-term">Minor scratches or abrasions</span>) بدون نزول دم صريح (<span class="en-term">Without bleeding</span>).</td>
+                <td data-label="الإجراء الفوري الحتمي في الاستقبال ( Mandatory ER Action Plan )"><span class="act-switch">WASH + VACCINE</span> خطر متوسط. غسل الجرح فوراً لمدة 15 دقيقة + بدء جدول لقاح داء الكلب (<span class="generic-pill">Rabies Vaccine: Verorab / Rabipur</span>) فوراً. لا يحتاج مصل (إلا في استثناء الوجه والأطراف العصبية).</td>
               </tr>
               <tr>
-                <td><strong>الفئة الثالثة (<span class="en-term">Category III</span>)</strong></td>
-                <td>عضة واحدة أو عضات متعددة مخترقة للأدمة وصاحبها نزول دم صريح (<span class="en-term">Single or multiple transdermal bites/scratches with bleeding</span>)، أو لعق الحيوان لجلد مجروح أو غشاء مخاطي (<span class="en-term">Mucous membrane contamination</span>)، أو أي احتكاك بخفاش (<span class="en-term">Bat exposure</span>).</td>
-                <td><span class="act-stop">WASH + VACCINE + RIG INFILTRATION</span> خطر أقصى. غسل الجرح 15 دقيقة + إعطاء اللقاح (<span class="en-term">Vaccine</span>) + حقن وغمر مصل السعار (<span class="generic-pill">Rabies Immunoglobulin — RIG</span>) داخل الجرح وحوله.</td>
+                <td data-label="فئة التعرض ( WHO Category )"><strong>الفئة الثالثة (<span class="en-term">Category III</span>)</strong></td>
+                <td data-label="الوصف السريري للاعتداء ( Clinical Exposure Description )">عضة واحدة أو عضات متعددة مخترقة للأدمة وصاحبها نزول دم صريح (<span class="en-term">Single or multiple transdermal bites/scratches with bleeding</span>)، أو لعق الحيوان لجلد مجروح أو غشاء مخاطي (<span class="en-term">Mucous membrane contamination</span>)، أو أي احتكاك بخفاش (<span class="en-term">Bat exposure</span>).</td>
+                <td data-label="الإجراء الفوري الحتمي في الاستقبال ( Mandatory ER Action Plan )"><span class="act-stop">WASH + VACCINE + RIG INFILTRATION</span> خطر أقصى. غسل الجرح 15 دقيقة + إعطاء اللقاح (<span class="en-term">Vaccine</span>) + حقن وغمر مصل السعار (<span class="generic-pill">Rabies Immunoglobulin — RIG</span>) داخل الجرح وحوله.</td>
               </tr>
             </tbody>
           </table>
@@ -1769,53 +1825,53 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>مصل العقرب الوريدي</strong></td>
-                <td><span class="generic-pill">Polyvalent Anti-Scorpion Venom Serum</span></td>
-                <td><span class="brand-crown">👑 VACSERA Anti-Scorpion Serum Amp</span></td>
-                <td>بالغين: 2–4 أمبول؛ أطفال: 3–5 أمبول في 50–100 سم ملح وريدياً على 20–30 دقيقة.</td>
-                <td>يُكرر 2 أمبول كل 30 دقيقة حتى اختفاء العاصفة العصبية (بدون اختبار حساسية!).</td>
+                <td data-label="الفئة العلاجية"><strong>مصل العقرب الوريدي</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Polyvalent Anti-Scorpion Venom Serum</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 VACSERA Anti-Scorpion Serum Amp</span></td>
+                <td data-label="الجرعة وطريقة الإعطاء الصارمة">بالغين: 2–4 أمبول؛ أطفال: 3–5 أمبول في 50–100 سم ملح وريدياً على 20–30 دقيقة.</td>
+                <td data-label="الملاحظات الإكلينيكية الحاكمة">يُكرر 2 أمبول كل 30 دقيقة حتى اختفاء العاصفة العصبية (بدون اختبار حساسية!).</td>
               </tr>
               <tr>
-                <td><strong>لقاح داء الكلب النشط</strong></td>
-                <td><span class="generic-pill">Inactivated Rabies Vaccine</span></td>
-                <td><span class="brand-crown">👑 Verorab 0.5 mL</span> <span class="trade-pill">Rabipur</span></td>
-                <td>0.5 مل عضلياً في <span class="en-term">Deltoid</span> (أو الفخذ للأطفال) في الأيام 0، 3، 7، 14 (+28 لنقص المناعة).</td>
-                <td><strong>ممنوع الحقن في الإلية (<span class="en-term">Gluteal</span>)!</strong> آمن 100% في الحوامل والمرضعات.</td>
+                <td data-label="الفئة العلاجية"><strong>لقاح داء الكلب النشط</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Inactivated Rabies Vaccine</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Verorab 0.5 mL</span> <span class="trade-pill">Rabipur</span></td>
+                <td data-label="الجرعة وطريقة الإعطاء الصارمة">0.5 مل عضلياً في <span class="en-term">Deltoid</span> (أو الفخذ للأطفال) في الأيام 0، 3، 7، 14 (+28 لنقص المناعة).</td>
+                <td data-label="الملاحظات الإكلينيكية الحاكمة"><strong>ممنوع الحقن في الإلية (<span class="en-term">Gluteal</span>)!</strong> آمن 100% في الحوامل والمرضعات.</td>
               </tr>
               <tr>
-                <td><strong>مصل السعار الموضعي (RIG)</strong></td>
-                <td><span class="generic-pill">Human / Equine Rabies Immunoglobulin</span></td>
-                <td><span class="brand-crown">👑 HRIG (Berirab / KamRAB)</span> <span class="trade-pill">ERIG (Favirab / Equirab)</span></td>
-                <td><span class="en-term">HRIG: 20 IU/kg</span> | <span class="en-term">ERIG: 40 IU/kg</span> يُغمر داخل وحول الجرح (<span class="en-term">Wound Infiltration</span>).</td>
-                <td>إلزامي في <span class="en-term">Category III</span> وعضات الوجه/الرقبة/الأصابع؛ يُحظر حقنه في الإلية منفرداً!</td>
+                <td data-label="الفئة العلاجية"><strong>مصل السعار الموضعي (RIG)</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Human / Equine Rabies Immunoglobulin</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 HRIG (Berirab / KamRAB)</span> <span class="trade-pill">ERIG (Favirab / Equirab)</span></td>
+                <td data-label="الجرعة وطريقة الإعطاء الصارمة"><span class="en-term">HRIG: 20 IU/kg</span> | <span class="en-term">ERIG: 40 IU/kg</span> يُغمر داخل وحول الجرح (<span class="en-term">Wound Infiltration</span>).</td>
+                <td data-label="الملاحظات الإكلينيكية الحاكمة">إلزامي في <span class="en-term">Category III</span> وعضات الوجه/الرقبة/الأصابع؛ يُحظر حقنه في الإلية منفرداً!</td>
               </tr>
               <tr>
-                <td><strong>تحصين التيتانوس</strong></td>
-                <td><span class="generic-pill">Tetanus Toxoid ± HTIG</span></td>
-                <td><span class="brand-crown">👑 Tetanus Toxoid VACSERA</span> <span class="trade-pill">Tetagam-P (HTIG 250 IU)</span></td>
-                <td>Toxoid 0.5 mL IM + HTIG 250 IU IM في الذراع المقابلة للجروح الملوثة غير المحصنة.</td>
-                <td>آمن تماماً في الحمل ويحمي الجنين من <span class="en-term">Neonatal Tetanus</span>.</td>
+                <td data-label="الفئة العلاجية"><strong>تحصين التيتانوس</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Tetanus Toxoid ± HTIG</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Tetanus Toxoid VACSERA</span> <span class="trade-pill">Tetagam-P (HTIG 250 IU)</span></td>
+                <td data-label="الجرعة وطريقة الإعطاء الصارمة">Toxoid 0.5 mL IM + HTIG 250 IU IM في الذراع المقابلة للجروح الملوثة غير المحصنة.</td>
+                <td data-label="الملاحظات الإكلينيكية الحاكمة">آمن تماماً في الحمل ويحمي الجنين من <span class="en-term">Neonatal Tetanus</span>.</td>
               </tr>
               <tr>
-                <td><strong>مضاد بكتيريا عضات الحيوانات</strong></td>
-                <td><span class="generic-pill">Amoxicillin-Clavulanate</span></td>
-                <td><span class="brand-crown">👑 Augmentin 1g</span> <span class="trade-pill">Hibiotic 1g</span> <span class="trade-pill">E-Moxclav 1g</span></td>
-                <td>بالغين: 1 جرام كل 12 ساعة لمدة 5–7 أيام؛ أطفال: 45 مجم/كجم/يوم مقسمة كل 12 ساعة.</td>
-                <td>الخيار الأول الحتمي للقضاء على <span class="en-term">Pasteurella multocida &amp; Eikenella corrodens</span>.</td>
+                <td data-label="الفئة العلاجية"><strong>مضاد بكتيريا عضات الحيوانات</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Amoxicillin-Clavulanate</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Augmentin 1g</span> <span class="trade-pill">Hibiotic 1g</span> <span class="trade-pill">E-Moxclav 1g</span></td>
+                <td data-label="الجرعة وطريقة الإعطاء الصارمة">بالغين: 1 جرام كل 12 ساعة لمدة 5–7 أيام؛ أطفال: 45 مجم/كجم/يوم مقسمة كل 12 ساعة.</td>
+                <td data-label="الملاحظات الإكلينيكية الحاكمة">الخيار الأول الحتمي للقضاء على <span class="en-term">Pasteurella multocida &amp; Eikenella corrodens</span>.</td>
               </tr>
               <tr>
-                <td><strong>الحصار الموضعي لألم العقرب</strong></td>
-                <td><span class="generic-pill">Plain Lidocaine HCl 1% or 2%</span></td>
-                <td><span class="brand-crown">👑 Xylocaine / Lidocaine Plain (No Adrenaline)</span></td>
-                <td>حصار دائري (<span class="en-term">Ring Block</span>) حول اللدغة (بحد أقصى 4.5 مجم/كجم بدون أدرينالين).</td>
-                <td>بديل آمن وفوري للأفيونات الممنوعة؛ <strong>إياك واستخدام ليدوكايين بالأدرينالين في الأصابع!</strong></td>
+                <td data-label="الفئة العلاجية"><strong>الحصار الموضعي لألم العقرب</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Plain Lidocaine HCl 1% or 2%</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Xylocaine / Lidocaine Plain (No Adrenaline)</span></td>
+                <td data-label="الجرعة وطريقة الإعطاء الصارمة">حصار دائري (<span class="en-term">Ring Block</span>) حول اللدغة (بحد أقصى 4.5 مجم/كجم بدون أدرينالين).</td>
+                <td data-label="الملاحظات الإكلينيكية الحاكمة">بديل آمن وفوري للأفيونات الممنوعة؛ <strong>إياك واستخدام ليدوكايين بالأدرينالين في الأصابع!</strong></td>
               </tr>
               <tr>
-                <td><strong>أدوية طوارئ الحساسية والوذمة</strong></td>
-                <td><span class="generic-pill">Epinephrine 1:1000</span> / <span class="generic-pill">Furosemide</span> / <span class="generic-pill">Dobutamine</span></td>
-                <td><span class="brand-crown">👑 Adrenaline 1mg/1ml</span> <span class="brand-crown">👑 Lasix 20mg</span> <span class="trade-pill">Dobutrex</span></td>
-                <td>الأدرينالين 0.5 ملجم عضلياً بالفخذ في الحساسية؛ اللازيكس 1 مجم/كجم وريدياً في الوذمة الرئوية.</td>
-                <td>تُجهز بجانب سرير المريض أثناء تنقيط مصل العقرب.</td>
+                <td data-label="الفئة العلاجية"><strong>أدوية طوارئ الحساسية والوذمة</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Epinephrine 1:1000</span> / <span class="generic-pill">Furosemide</span> / <span class="generic-pill">Dobutamine</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Adrenaline 1mg/1ml</span> <span class="brand-crown">👑 Lasix 20mg</span> <span class="trade-pill">Dobutrex</span></td>
+                <td data-label="الجرعة وطريقة الإعطاء الصارمة">الأدرينالين 0.5 ملجم عضلياً بالفخذ في الحساسية؛ اللازيكس 1 مجم/كجم وريدياً في الوذمة الرئوية.</td>
+                <td data-label="الملاحظات الإكلينيكية الحاكمة">تُجهز بجانب سرير المريض أثناء تنقيط مصل العقرب.</td>
               </tr>
             </tbody>
           </table>

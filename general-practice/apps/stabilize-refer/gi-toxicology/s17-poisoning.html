@@ -319,7 +319,7 @@
 
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
       gap: 0.75rem;
     }
 
@@ -685,7 +685,7 @@
        ========================================================================== */
     .calc-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(410px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(410px, 100%), 1fr));
       gap: 1.25rem;
     }
 
@@ -719,7 +719,7 @@
 
     .form-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
       gap: 0.65rem;
     }
 
@@ -875,7 +875,7 @@
        ========================================================================== */
     .atlas-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(480px, 100%), 1fr));
       gap: 1.25rem;
     }
 
@@ -976,7 +976,50 @@
     .btn-action:hover {
       background: var(--primary-hover);
     }
-  </style>
+  
+    /* fix (measured <480): tables scrolled inside their card; stack each row with its column label instead */
+    @media (max-width: 480px) {
+      .table-responsive{overflow-x:visible}
+      table.clinical-table{display:block;width:100%}
+      table.clinical-table thead{display:none}
+      table.clinical-table tbody,table.clinical-table tr{display:block;width:100%}
+      table.clinical-table tr{border:1px solid var(--border);border-radius:10px;margin-bottom:0.6rem;padding:0.35rem 0.5rem;background:var(--bg-surface)}
+      table.clinical-table td{display:flex;flex-wrap:wrap;gap:0.35rem;border:0;border-bottom:1px dashed var(--border);padding:0.35rem 0;width:100%}
+      table.clinical-table td:last-child{border-bottom:0}
+      table.clinical-table td::before{content:attr(data-label);font-weight:800;color:var(--text-muted);flex:0 0 auto;max-width:100%}
+      table.clinical-table td:not([data-label])::before{content:none}
+    }
+
+    /* fix (measured 320/390): brand badge could not shrink inside the utility bar -> page-wide horizontal scroll */
+    .brand-badge{white-space:normal;overflow-wrap:anywhere;max-width:100%}
+    .brand-cluster{flex-wrap:wrap;min-width:0;max-width:100%}
+    .utility-inner{min-width:0;max-width:100%}
+    .util-btn{max-width:100%;white-space:normal}
+    .originator-pill{white-space:normal;max-width:100%}
+
+    /* fix (measured 320/390): .sub-heading could not wrap -> clipped text and page-wide overflow */
+    .sub-heading{white-space:normal;overflow-wrap:anywhere;max-width:100%;min-width:0}
+    .micro-card{min-width:0}
+    .micro-body{min-width:0}
+
+    /* fix (measured 320): tracker/utility inner rows could not shrink */
+    .study-tracker-inner,.utility-inner,.domain-grid{min-width:0;max-width:100%}
+    .study-tracker-inner{flex-wrap:wrap}
+    .study-tracker-bar{min-width:0;max-width:100%}
+
+    /* fix (measured 320): grid/flex children kept their min-content width and pushed the page */
+    .domain-grid > *,.study-tracker-inner > *,.tracker-stats > *,.case-header > *{min-width:0;max-width:100%}
+    .domain-box,.tracker-stats,.case-card,.case-header,.examiner-script-box,.viva-box{min-width:0;max-width:100%;overflow-wrap:anywhere}
+    .tracker-stats{flex-wrap:wrap}
+
+    /* fix (measured 320): utility bar children kept min-content width */
+    .utility-inner{flex-wrap:wrap;min-width:0;max-width:100%}
+    .utility-inner > *{min-width:0;max-width:100%}
+    .brand-cluster{min-width:0;max-width:100%;flex-wrap:wrap}
+    .brand-title{min-width:0;max-width:100%;overflow-wrap:anywhere}
+    .util-label,.util-btn{max-width:100%;white-space:normal;min-width:0}
+    .top-utility-bar{min-width:0;max-width:100%}
+</style>
 </head>
 <body>
 
@@ -1138,22 +1181,22 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>المتلازمة الكولينيرجية</strong><br><span class="en-term">Cholinergic Toxidrome</span></td>
-                <td>المبيدات الحشرية الفسفورية والكاربامات (<span class="en-term">Organophosphates &amp; Carbamates</span>).</td>
-                <td><span class="en-term">Bradycardia</span>، هبوط الضغط، وزيادة معدل التنفس مع غرق الصدر.</td>
-                <td>ضيق حدقة دبوسي (<span class="en-term">Pinpoint Miosis</span>)، عرق غزير (<span class="en-term">Diaphoresis</span>)، سيلان لعاب وإفرازات شعبية غارقة (<span class="en-term">Bronchorrhea / Bronchospasm — DUMBELS</span>).</td>
+                <td data-label="المتلازمة السمّية ( Toxidrome )"><strong>المتلازمة الكولينيرجية</strong><br><span class="en-term">Cholinergic Toxidrome</span></td>
+                <td data-label="أشهر السموم المسببة بمصر">المبيدات الحشرية الفسفورية والكاربامات (<span class="en-term">Organophosphates &amp; Carbamates</span>).</td>
+                <td data-label="العلامات الحيوية ( Vital Signs )"><span class="en-term">Bradycardia</span>، هبوط الضغط، وزيادة معدل التنفس مع غرق الصدر.</td>
+                <td data-label="بؤبؤ العين والجلد والفحص الباصم">ضيق حدقة دبوسي (<span class="en-term">Pinpoint Miosis</span>)، عرق غزير (<span class="en-term">Diaphoresis</span>)، سيلان لعاب وإفرازات شعبية غارقة (<span class="en-term">Bronchorrhea / Bronchospasm — DUMBELS</span>).</td>
               </tr>
               <tr>
-                <td><strong>متلازمة مضادات الكولين</strong><br><span class="en-term">Anticholinergic Toxidrome</span></td>
-                <td>مضادات الاكتئاب ثلاثية الحلقات (<span class="en-term">TCAs: Tryptizol</span>)، مضادات الهيستامين، الأتروبين، الداتورة.</td>
-                <td><span class="en-term">Tachycardia</span>، ارتفاع ضغط الدم، وارتفاع الحرارة (<span class="en-term">Hyperthermia</span>).</td>
-                <td>اتساع هائل بحدقة العين (<span class="en-term">Mydriasis</span>)، جلد جاف وساخن ومحمر، احتباس بول حاد (<span class="en-term">Urinary Retention</span>)، شلل أمعاء، وهذيان (<span class="en-term">Delirium</span>).</td>
+                <td data-label="المتلازمة السمّية ( Toxidrome )"><strong>متلازمة مضادات الكولين</strong><br><span class="en-term">Anticholinergic Toxidrome</span></td>
+                <td data-label="أشهر السموم المسببة بمصر">مضادات الاكتئاب ثلاثية الحلقات (<span class="en-term">TCAs: Tryptizol</span>)، مضادات الهيستامين، الأتروبين، الداتورة.</td>
+                <td data-label="العلامات الحيوية ( Vital Signs )"><span class="en-term">Tachycardia</span>، ارتفاع ضغط الدم، وارتفاع الحرارة (<span class="en-term">Hyperthermia</span>).</td>
+                <td data-label="بؤبؤ العين والجلد والفحص الباصم">اتساع هائل بحدقة العين (<span class="en-term">Mydriasis</span>)، جلد جاف وساخن ومحمر، احتباس بول حاد (<span class="en-term">Urinary Retention</span>)، شلل أمعاء، وهذيان (<span class="en-term">Delirium</span>).</td>
               </tr>
               <tr>
-                <td><strong>المتلازمة الأفيونية</strong><br><span class="en-term">Opioid Toxidrome</span></td>
-                <td>المورفين، الهيروين، الفنتانيل، <span class="generic-pill">Tramadol</span>، <span class="generic-pill">Codeine</span>.</td>
-                <td><span class="en-term">Severe Bradypnea (&lt; 10/min)</span>، بطء النبض، وهبوط الضغط والحرارة.</td>
-                <td>بؤبؤ عين دبوسي (<span class="en-term">Pinpoint Pupils</span>)، جلد بارد ورطب، وغيبوبة كاملة (<span class="en-term">Coma</span>) تستجيب للـ <span class="generic-pill">Naloxone</span>.</td>
+                <td data-label="المتلازمة السمّية ( Toxidrome )"><strong>المتلازمة الأفيونية</strong><br><span class="en-term">Opioid Toxidrome</span></td>
+                <td data-label="أشهر السموم المسببة بمصر">المورفين، الهيروين، الفنتانيل، <span class="generic-pill">Tramadol</span>، <span class="generic-pill">Codeine</span>.</td>
+                <td data-label="العلامات الحيوية ( Vital Signs )"><span class="en-term">Severe Bradypnea (&lt; 10/min)</span>، بطء النبض، وهبوط الضغط والحرارة.</td>
+                <td data-label="بؤبؤ العين والجلد والفحص الباصم">بؤبؤ عين دبوسي (<span class="en-term">Pinpoint Pupils</span>)، جلد بارد ورطب، وغيبوبة كاملة (<span class="en-term">Coma</span>) تستجيب للـ <span class="generic-pill">Naloxone</span>.</td>
               </tr>
             </tbody>
           </table>
@@ -1211,22 +1254,22 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>نزيف جذع المخ (الجسر)</strong><br><span class="en-term">Pontine Hemorrhage / Acute Stroke</span></td>
-                <td>غيبوبة تامة + <strong>بؤبؤ عين دبوسي (<span class="en-term">Pinpoint Pupils</span>)</strong> + بطء تنفس، فيُشخص خطأً كجرعة أفيونات زائدة (<span class="en-term">Opioid Overdose</span>).</td>
-                <td>عدم استجابة للنالكسون (<span class="generic-pill">Naloxone</span>) + <strong>ارتفاع شديد في ضغط الدم</strong> + علامات عصبية بؤرية أو <span class="en-term">Positive Bilateral Babinski Sign</span>.</td>
-                <td>أشعة مقطعية عاجلة بدون صبغة على المخ (<span class="en-term">Emergency Non-Contrast CT Brain</span>).</td>
+                <td data-label="المحاكي الطبي الخطر ( Dangerous Mimic )"><strong>نزيف جذع المخ (الجسر)</strong><br><span class="en-term">Pontine Hemorrhage / Acute Stroke</span></td>
+                <td data-label="كيف يتنكر في صورة تسمم حاد؟">غيبوبة تامة + <strong>بؤبؤ عين دبوسي (<span class="en-term">Pinpoint Pupils</span>)</strong> + بطء تنفس، فيُشخص خطأً كجرعة أفيونات زائدة (<span class="en-term">Opioid Overdose</span>).</td>
+                <td data-label="مفتاح الفرز التشخيصي الحاسم ( Decisive Differentiation )">عدم استجابة للنالكسون (<span class="generic-pill">Naloxone</span>) + <strong>ارتفاع شديد في ضغط الدم</strong> + علامات عصبية بؤرية أو <span class="en-term">Positive Bilateral Babinski Sign</span>.</td>
+                <td data-label="القرار المنقذ للحياة فوراً">أشعة مقطعية عاجلة بدون صبغة على المخ (<span class="en-term">Emergency Non-Contrast CT Brain</span>).</td>
               </tr>
               <tr>
-                <td><strong>غيبوبة السكر الكيتونية</strong><br><span class="en-term">Diabetic Ketoacidosis (DKA)</span></td>
-                <td>تدهور وعي + تنفس سريع وعميق (<span class="en-term">Kussmaul Breathing</span>) + ألم بطن وقيء ورائحة أسيتون، فيُظن تسمماً بحمض أو كحول.</td>
-                <td>تحليل السكر العشوائي الفوري (<span class="en-term">POC RBS &gt; 250 mg/dL</span>) + <span class="en-term">High Anion Gap Metabolic Acidosis (HAGMA)</span> + كيتونات البول/الدم.</td>
-                <td>بروتوكول محاليل وإنسولين وبوتاسيوم الـ <span class="en-term">DKA</span> فوراً (وليس غسيل معدة!).</td>
+                <td data-label="المحاكي الطبي الخطر ( Dangerous Mimic )"><strong>غيبوبة السكر الكيتونية</strong><br><span class="en-term">Diabetic Ketoacidosis (DKA)</span></td>
+                <td data-label="كيف يتنكر في صورة تسمم حاد؟">تدهور وعي + تنفس سريع وعميق (<span class="en-term">Kussmaul Breathing</span>) + ألم بطن وقيء ورائحة أسيتون، فيُظن تسمماً بحمض أو كحول.</td>
+                <td data-label="مفتاح الفرز التشخيصي الحاسم ( Decisive Differentiation )">تحليل السكر العشوائي الفوري (<span class="en-term">POC RBS &gt; 250 mg/dL</span>) + <span class="en-term">High Anion Gap Metabolic Acidosis (HAGMA)</span> + كيتونات البول/الدم.</td>
+                <td data-label="القرار المنقذ للحياة فوراً">بروتوكول محاليل وإنسولين وبوتاسيوم الـ <span class="en-term">DKA</span> فوراً (وليس غسيل معدة!).</td>
               </tr>
               <tr>
-                <td><strong>الإنتان والصدمة التسممية</strong><br><span class="en-term">Septic Shock</span></td>
-                <td>هبوط ضغط حاد + تسارع نبض + اضطراب وعي وحرارة في مسن، فيُظن جرعة زائدة من أدوية الضغط أو المهدئات.</td>
-                <td>تاريخ سخونة أو عدوى صدر/بول + فحص الصدر بالسماعة + ارتفاع كرات الدم البيضاء واللاكتات (<span class="en-term">Leukocytosis &amp; Lactate</span>).</td>
-                <td>حزمة الإنتان (<span class="en-term">Sepsis Bundle: IV Fluids, Broad-Spectrum Antibiotics, Norepinephrine</span>).</td>
+                <td data-label="المحاكي الطبي الخطر ( Dangerous Mimic )"><strong>الإنتان والصدمة التسممية</strong><br><span class="en-term">Septic Shock</span></td>
+                <td data-label="كيف يتنكر في صورة تسمم حاد؟">هبوط ضغط حاد + تسارع نبض + اضطراب وعي وحرارة في مسن، فيُظن جرعة زائدة من أدوية الضغط أو المهدئات.</td>
+                <td data-label="مفتاح الفرز التشخيصي الحاسم ( Decisive Differentiation )">تاريخ سخونة أو عدوى صدر/بول + فحص الصدر بالسماعة + ارتفاع كرات الدم البيضاء واللاكتات (<span class="en-term">Leukocytosis &amp; Lactate</span>).</td>
+                <td data-label="القرار المنقذ للحياة فوراً">حزمة الإنتان (<span class="en-term">Sepsis Bundle: IV Fluids, Broad-Spectrum Antibiotics, Norepinephrine</span>).</td>
               </tr>
             </tbody>
           </table>
@@ -1351,28 +1394,28 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>المبيدات الفسفورية العضوية</strong><br><span class="en-term">Organophosphates (OP)</span></td>
-                <td>1. <span class="generic-pill">Atropine Sulfate IV</span><br>2. <span class="generic-pill">Pralidoxime (PAM) / Toxogonin</span></td>
-                <td>• <strong>Atropine:</strong> ابدأ بـ <strong>2 إلى 5 مجم وريدياً</strong>، وضاعف الجرعة كل 3–5 دقائق بلا سقف أقصى.<br>• <strong>Pralidoxime:</strong> <strong>1–2 g IV</strong> على مدار 30 دقيقة ثم <strong>500 mg/hr IV infusion</strong>.</td>
-                <td><strong>هدف الأتروبين (<span class="en-term">Atropinization Target</span>):</strong> جفاف الرئة تماماً بالسماعة (<span class="en-term">Clear Chest / Dry Lungs</span>) + <span class="en-term">HR &gt; 80 bpm</span> + <span class="en-term">SBP &gt; 90 mmHg</span> (وليس اتساع الحدقة!).</td>
+                <td data-label="السم المستهدف"><strong>المبيدات الفسفورية العضوية</strong><br><span class="en-term">Organophosphates (OP)</span></td>
+                <td data-label="الترياق النوعي ( Specific Antidote )">1. <span class="generic-pill">Atropine Sulfate IV</span><br>2. <span class="generic-pill">Pralidoxime (PAM) / Toxogonin</span></td>
+                <td data-label="الجرعة الإكلينيكية وطريقة الإعطاء">• <strong>Atropine:</strong> ابدأ بـ <strong>2 إلى 5 مجم وريدياً</strong>، وضاعف الجرعة كل 3–5 دقائق بلا سقف أقصى.<br>• <strong>Pralidoxime:</strong> <strong>1–2 g IV</strong> على مدار 30 دقيقة ثم <strong>500 mg/hr IV infusion</strong>.</td>
+                <td data-label="هدف الإنعاش والملاحظات الحاسمة ( Clinical Endpoint )"><strong>هدف الأتروبين (<span class="en-term">Atropinization Target</span>):</strong> جفاف الرئة تماماً بالسماعة (<span class="en-term">Clear Chest / Dry Lungs</span>) + <span class="en-term">HR &gt; 80 bpm</span> + <span class="en-term">SBP &gt; 90 mmHg</span> (وليس اتساع الحدقة!).</td>
               </tr>
               <tr>
-                <td><strong>جرعة الباراسيتامول الزائدة</strong><br><span class="en-term">Paracetamol Overdose</span></td>
-                <td><span class="generic-pill">N-Acetylcysteine (NAC)</span><br>(<span class="brand-crown">👑 Acetylcysteine / Parvolex / Hidonac IV</span>)</td>
-                <td><strong>بروتوكول الـ 3 أكياس الوريدي (21 ساعة):</strong><br>• <strong>Bag 1 (1 hr):</strong> 150 mg/kg في 200 ml D5W.<br>• <strong>Bag 2 (4 hrs):</strong> 50 mg/kg في 500 ml D5W.<br>• <strong>Bag 3 (16 hrs):</strong> 100 mg/kg في 1000 ml D5W.</td>
-                <td>يجدد مخازن الـ <span class="en-term">Glutathione</span> ويكسح الـ <span class="en-term">NAPQI</span>. كفاءته 100% إذا بدأ خلال <strong>أول 8 ساعات</strong> (ابدأ فوراً دون انتظار المعمل إذا مر &gt; 8 ساعات!).</td>
+                <td data-label="السم المستهدف"><strong>جرعة الباراسيتامول الزائدة</strong><br><span class="en-term">Paracetamol Overdose</span></td>
+                <td data-label="الترياق النوعي ( Specific Antidote )"><span class="generic-pill">N-Acetylcysteine (NAC)</span><br>(<span class="brand-crown">👑 Acetylcysteine / Parvolex / Hidonac IV</span>)</td>
+                <td data-label="الجرعة الإكلينيكية وطريقة الإعطاء"><strong>بروتوكول الـ 3 أكياس الوريدي (21 ساعة):</strong><br>• <strong>Bag 1 (1 hr):</strong> 150 mg/kg في 200 ml D5W.<br>• <strong>Bag 2 (4 hrs):</strong> 50 mg/kg في 500 ml D5W.<br>• <strong>Bag 3 (16 hrs):</strong> 100 mg/kg في 1000 ml D5W.</td>
+                <td data-label="هدف الإنعاش والملاحظات الحاسمة ( Clinical Endpoint )">يجدد مخازن الـ <span class="en-term">Glutathione</span> ويكسح الـ <span class="en-term">NAPQI</span>. كفاءته 100% إذا بدأ خلال <strong>أول 8 ساعات</strong> (ابدأ فوراً دون انتظار المعمل إذا مر &gt; 8 ساعات!).</td>
               </tr>
               <tr>
-                <td><strong>مضادات الاكتئاب ثلاثية الحلقات</strong><br><span class="en-term">TCAs (Tryptizol / Tofranil)</span></td>
-                <td><span class="generic-pill">Sodium Bicarbonate 8.4% IV</span></td>
-                <td><strong>1–2 mEq/kg IV bolus</strong> (1–2 أمبولات 50 مل دفعة وريدية) وتكرر كل 3–5 دقائق ثم تنقيط وريدي.</td>
-                <td>تضييق الـ <span class="en-term">QRS &lt; 100 ms</span> ورفع <span class="en-term">Arterial pH to 7.45–7.55</span>. التشنجات تعالج بـ <span class="generic-pill">Benzodiazepines</span> (يُمنع الفينيتوين!).</td>
+                <td data-label="السم المستهدف"><strong>مضادات الاكتئاب ثلاثية الحلقات</strong><br><span class="en-term">TCAs (Tryptizol / Tofranil)</span></td>
+                <td data-label="الترياق النوعي ( Specific Antidote )"><span class="generic-pill">Sodium Bicarbonate 8.4% IV</span></td>
+                <td data-label="الجرعة الإكلينيكية وطريقة الإعطاء"><strong>1–2 mEq/kg IV bolus</strong> (1–2 أمبولات 50 مل دفعة وريدية) وتكرر كل 3–5 دقائق ثم تنقيط وريدي.</td>
+                <td data-label="هدف الإنعاش والملاحظات الحاسمة ( Clinical Endpoint )">تضييق الـ <span class="en-term">QRS &lt; 100 ms</span> ورفع <span class="en-term">Arterial pH to 7.45–7.55</span>. التشنجات تعالج بـ <span class="generic-pill">Benzodiazepines</span> (يُمنع الفينيتوين!).</td>
               </tr>
               <tr>
-                <td><strong>الأفيونات والترامادول</strong><br><span class="en-term">Opioids / Tramadol</span></td>
-                <td><span class="generic-pill">Naloxone HCl</span> (<span class="brand-crown">👑 Narcan 0.4 mg Amp</span>)</td>
-                <td><strong>0.04 to 0.4 mg IV</strong> تدريجياً (حتى 2 مجم إذا كان هناك توقف تنفس كامل) وتكرر كل 2–3 دقائق.</td>
-                <td>الهدف هو استعادة التنفس التلقائي (<span class="en-term">RR &gt; 12/min</span>) وليس إيقاظ المدمن بعنف لتجنب <span class="en-term">Acute Opioid Withdrawal</span>.</td>
+                <td data-label="السم المستهدف"><strong>الأفيونات والترامادول</strong><br><span class="en-term">Opioids / Tramadol</span></td>
+                <td data-label="الترياق النوعي ( Specific Antidote )"><span class="generic-pill">Naloxone HCl</span> (<span class="brand-crown">👑 Narcan 0.4 mg Amp</span>)</td>
+                <td data-label="الجرعة الإكلينيكية وطريقة الإعطاء"><strong>0.04 to 0.4 mg IV</strong> تدريجياً (حتى 2 مجم إذا كان هناك توقف تنفس كامل) وتكرر كل 2–3 دقائق.</td>
+                <td data-label="هدف الإنعاش والملاحظات الحاسمة ( Clinical Endpoint )">الهدف هو استعادة التنفس التلقائي (<span class="en-term">RR &gt; 12/min</span>) وليس إيقاظ المدمن بعنف لتجنب <span class="en-term">Acute Opioid Withdrawal</span>.</td>
               </tr>
             </tbody>
           </table>
@@ -1850,52 +1893,52 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>ترياق المبيدات الفسفورية (الموسكاريني)</strong></td>
-                <td><span class="generic-pill">Atropine Sulfate</span></td>
-                <td><span class="brand-crown">👑 Atropine Sulfate 1 mg/mL Amp</span></td>
-                <td><strong>الكبار:</strong> 2–5 مجم وريدياً وتضاعف كل 3–5 دقائق حتى جفاف الصدر.<br><strong>الأطفال:</strong> 0.05 مجم/كجم (حد أدنى 0.1 مجم).</td>
+                <td data-label="الفئة السمّية / الهدف"><strong>ترياق المبيدات الفسفورية (الموسكاريني)</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Atropine Sulfate</span></td>
+                <td data-label="الاسم التجاري بالمستشفيات والسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Atropine Sulfate 1 mg/mL Amp</span></td>
+                <td data-label="الجرعة الإكلينيكية المعتمدة (Adult &amp; Pediatric)"><strong>الكبار:</strong> 2–5 مجم وريدياً وتضاعف كل 3–5 دقائق حتى جفاف الصدر.<br><strong>الأطفال:</strong> 0.05 مجم/كجم (حد أدنى 0.1 مجم).</td>
               </tr>
               <tr>
-                <td><strong>ترياق المبيدات الفسفورية (الأوكسيمات)</strong></td>
-                <td><span class="generic-pill">Pralidoxime (PAM) / Obidoxime</span></td>
-                <td><span class="brand-crown">👑 Contrathion Vial</span> <span class="trade-pill">Toxogonin Amp</span></td>
-                <td><strong>الكبار:</strong> 1–2 جرام وريدياً على مدار 30 دقيقة ثم 500 مجم/ساعة.<br><strong>الأطفال:</strong> 25–50 مجم/كجم على مدار 30 دقيقة.</td>
+                <td data-label="الفئة السمّية / الهدف"><strong>ترياق المبيدات الفسفورية (الأوكسيمات)</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Pralidoxime (PAM) / Obidoxime</span></td>
+                <td data-label="الاسم التجاري بالمستشفيات والسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Contrathion Vial</span> <span class="trade-pill">Toxogonin Amp</span></td>
+                <td data-label="الجرعة الإكلينيكية المعتمدة (Adult &amp; Pediatric)"><strong>الكبار:</strong> 1–2 جرام وريدياً على مدار 30 دقيقة ثم 500 مجم/ساعة.<br><strong>الأطفال:</strong> 25–50 مجم/كجم على مدار 30 دقيقة.</td>
               </tr>
               <tr>
-                <td><strong>ترياق الباراسيتامول (NAPQI Scavenger)</strong></td>
-                <td><span class="generic-pill">N-Acetylcysteine (NAC)</span></td>
-                <td><span class="brand-crown">👑 Hidonac / Parvolex IV</span> <span class="trade-pill">Acetylcysteine 600mg Sachets</span></td>
-                <td><strong>بروتوكول الـ 3 أكياس (21 ساعة):</strong> 150 مجم/كجم (ساعة) ⬅ 50 مجم/كجم (4 ساعات) ⬅ 100 مجم/كجم (16 ساعة).</td>
+                <td data-label="الفئة السمّية / الهدف"><strong>ترياق الباراسيتامول (NAPQI Scavenger)</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">N-Acetylcysteine (NAC)</span></td>
+                <td data-label="الاسم التجاري بالمستشفيات والسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Hidonac / Parvolex IV</span> <span class="trade-pill">Acetylcysteine 600mg Sachets</span></td>
+                <td data-label="الجرعة الإكلينيكية المعتمدة (Adult &amp; Pediatric)"><strong>بروتوكول الـ 3 أكياس (21 ساعة):</strong> 150 مجم/كجم (ساعة) ⬅ 50 مجم/كجم (4 ساعات) ⬅ 100 مجم/كجم (16 ساعة).</td>
               </tr>
               <tr>
-                <td><strong>ترياق سمية قلب الـ TCA والأسبرين</strong></td>
-                <td><span class="generic-pill">Sodium Bicarbonate 8.4%</span></td>
-                <td><span class="brand-crown">👑 Sodium Bicarbonate 8.4% (50 mL = 50 mEq)</span></td>
-                <td><strong>1–2 mEq/kg IV bolus</strong> حتى يضيق الـ <span class="en-term">QRS &lt; 100 ms</span> ويرتفع <span class="en-term">pH 7.45–7.55</span>.</td>
+                <td data-label="الفئة السمّية / الهدف"><strong>ترياق سمية قلب الـ TCA والأسبرين</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Sodium Bicarbonate 8.4%</span></td>
+                <td data-label="الاسم التجاري بالمستشفيات والسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Sodium Bicarbonate 8.4% (50 mL = 50 mEq)</span></td>
+                <td data-label="الجرعة الإكلينيكية المعتمدة (Adult &amp; Pediatric)"><strong>1–2 mEq/kg IV bolus</strong> حتى يضيق الـ <span class="en-term">QRS &lt; 100 ms</span> ويرتفع <span class="en-term">pH 7.45–7.55</span>.</td>
               </tr>
               <tr>
-                <td><strong>ترياق الأفيونات والترامادول</strong></td>
-                <td><span class="generic-pill">Naloxone HCl</span></td>
-                <td><span class="brand-crown">👑 Narcan / Naloxone 0.4 mg/mL Amp</span></td>
-                <td>0.04 إلى 0.4 مجم وريدياً بالتدريج (حتى 2 مجم) لاستعادة التنفس (<span class="en-term">RR &gt; 12/min</span>).</td>
+                <td data-label="الفئة السمّية / الهدف"><strong>ترياق الأفيونات والترامادول</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Naloxone HCl</span></td>
+                <td data-label="الاسم التجاري بالمستشفيات والسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Narcan / Naloxone 0.4 mg/mL Amp</span></td>
+                <td data-label="الجرعة الإكلينيكية المعتمدة (Adult &amp; Pediatric)">0.04 إلى 0.4 مجم وريدياً بالتدريج (حتى 2 مجم) لاستعادة التنفس (<span class="en-term">RR &gt; 12/min</span>).</td>
               </tr>
               <tr>
-                <td><strong>ترياق البنزوديازيبينات (بحذر شديد)</strong></td>
-                <td><span class="generic-pill">Flumazenil</span></td>
-                <td><span class="brand-crown">👑 Anexate 0.5 mg/5 mL Amp</span></td>
-                <td>0.2 مجم وريدياً (ممنوع تماماً في حالة وجود TCA أو صرع لتجنب <span class="en-term">Refractory Status Epilepticus</span>!).</td>
+                <td data-label="الفئة السمّية / الهدف"><strong>ترياق البنزوديازيبينات (بحذر شديد)</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Flumazenil</span></td>
+                <td data-label="الاسم التجاري بالمستشفيات والسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Anexate 0.5 mg/5 mL Amp</span></td>
+                <td data-label="الجرعة الإكلينيكية المعتمدة (Adult &amp; Pediatric)">0.2 مجم وريدياً (ممنوع تماماً في حالة وجود TCA أو صرع لتجنب <span class="en-term">Refractory Status Epilepticus</span>!).</td>
               </tr>
               <tr>
-                <td><strong>تدعيم الكبد بعد الخروج</strong></td>
-                <td><span class="generic-pill">Silymarin</span></td>
-                <td><span class="brand-crown">👑 Legalon 140 mg Cap</span> <span class="trade-pill">Silymarin Sachets</span> <span class="trade-pill">Hepamarin Cap</span></td>
-                <td>كبسولة أو كيس على نصف كوب ماء 3 مرات يومياً لمدة أسبوعين.</td>
+                <td data-label="الفئة السمّية / الهدف"><strong>تدعيم الكبد بعد الخروج</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Silymarin</span></td>
+                <td data-label="الاسم التجاري بالمستشفيات والسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Legalon 140 mg Cap</span> <span class="trade-pill">Silymarin Sachets</span> <span class="trade-pill">Hepamarin Cap</span></td>
+                <td data-label="الجرعة الإكلينيكية المعتمدة (Adult &amp; Pediatric)">كبسولة أو كيس على نصف كوب ماء 3 مرات يومياً لمدة أسبوعين.</td>
               </tr>
               <tr>
-                <td><strong>حماية الغشاء المخاطي للمعدة</strong></td>
-                <td><span class="generic-pill">Pantoprazole / Omeprazole</span></td>
-                <td><span class="brand-crown">👑 Controloc 40 mg</span> <span class="trade-pill">Panzol 40 mg</span> <span class="trade-pill">Omez 20 mg</span></td>
-                <td>قرص على الريق قبل الإفطار بـ 30 دقيقة لمدة 10–14 يوماً.</td>
+                <td data-label="الفئة السمّية / الهدف"><strong>حماية الغشاء المخاطي للمعدة</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Pantoprazole / Omeprazole</span></td>
+                <td data-label="الاسم التجاري بالمستشفيات والسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Controloc 40 mg</span> <span class="trade-pill">Panzol 40 mg</span> <span class="trade-pill">Omez 20 mg</span></td>
+                <td data-label="الجرعة الإكلينيكية المعتمدة (Adult &amp; Pediatric)">قرص على الريق قبل الإفطار بـ 30 دقيقة لمدة 10–14 يوماً.</td>
               </tr>
             </tbody>
           </table>
