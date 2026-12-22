@@ -9830,6 +9830,11 @@ cards.forEach(function(c){ var row=document.createElement('div'); row.className=
 #clearfilter[data-on="1"]{display:inline-block}
 #showmore{display:block;width:100%;margin:10px 0 4px;padding:10px;border-radius:10px;border:1px solid #1f6f8b;background:#123a4d;color:#d7f3ee;font:800 .8rem/1.2 system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;cursor:pointer;direction:rtl}
 .card.cfmore{display:none!important}
+
+/* fix (reported 390/320): .dose{overflow:hidden} cut .bcc text that could not wrap; make labels wrap instead of clipping */
+.bcc{max-width:100%;min-width:0}
+.bcc .bcl{max-width:100%;overflow-wrap:anywhere;word-break:break-word}
+.bcc .bcv{max-width:100%}
 </style>
 <script id="clearfilter-js">
 (function(){
