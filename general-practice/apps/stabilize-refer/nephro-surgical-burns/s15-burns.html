@@ -325,7 +325,7 @@
 
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
       gap: 0.75rem;
     }
 
@@ -691,7 +691,7 @@
        ========================================================================== */
     .calc-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(410px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(410px, 100%), 1fr));
       gap: 1.25rem;
     }
 
@@ -725,7 +725,7 @@
 
     .form-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
       gap: 0.65rem;
     }
 
@@ -882,7 +882,7 @@
        ========================================================================== */
     .atlas-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(480px, 100%), 1fr));
       gap: 1.25rem;
     }
 
@@ -983,7 +983,50 @@
     .btn-action:hover {
       background: var(--primary-hover);
     }
-  </style>
+  
+    /* fix (measured <480): tables scrolled inside their card; stack each row with its column label instead */
+    @media (max-width: 480px) {
+      .table-responsive{overflow-x:visible}
+      table.clinical-table{display:block;width:100%}
+      table.clinical-table thead{display:none}
+      table.clinical-table tbody,table.clinical-table tr{display:block;width:100%}
+      table.clinical-table tr{border:1px solid var(--border);border-radius:10px;margin-bottom:0.6rem;padding:0.35rem 0.5rem;background:var(--bg-surface)}
+      table.clinical-table td{display:flex;flex-wrap:wrap;gap:0.35rem;border:0;border-bottom:1px dashed var(--border);padding:0.35rem 0;width:100%}
+      table.clinical-table td:last-child{border-bottom:0}
+      table.clinical-table td::before{content:attr(data-label);font-weight:800;color:var(--text-muted);flex:0 0 auto;max-width:100%}
+      table.clinical-table td:not([data-label])::before{content:none}
+    }
+
+    /* fix (measured 320/390): brand badge could not shrink inside the utility bar -> page-wide horizontal scroll */
+    .brand-badge{white-space:normal;overflow-wrap:anywhere;max-width:100%}
+    .brand-cluster{flex-wrap:wrap;min-width:0;max-width:100%}
+    .utility-inner{min-width:0;max-width:100%}
+    .util-btn{max-width:100%;white-space:normal}
+    .originator-pill{white-space:normal;max-width:100%}
+
+    /* fix (measured 320/390): .sub-heading could not wrap -> clipped text and page-wide overflow */
+    .sub-heading{white-space:normal;overflow-wrap:anywhere;max-width:100%;min-width:0}
+    .micro-card{min-width:0}
+    .micro-body{min-width:0}
+
+    /* fix (measured 320): tracker/utility inner rows could not shrink */
+    .study-tracker-inner,.utility-inner,.domain-grid{min-width:0;max-width:100%}
+    .study-tracker-inner{flex-wrap:wrap}
+    .study-tracker-bar{min-width:0;max-width:100%}
+
+    /* fix (measured 320): grid/flex children kept their min-content width and pushed the page */
+    .domain-grid > *,.study-tracker-inner > *,.tracker-stats > *,.case-header > *{min-width:0;max-width:100%}
+    .domain-box,.tracker-stats,.case-card,.case-header,.examiner-script-box,.viva-box{min-width:0;max-width:100%;overflow-wrap:anywhere}
+    .tracker-stats{flex-wrap:wrap}
+
+    /* fix (measured 320): utility bar children kept min-content width */
+    .utility-inner{flex-wrap:wrap;min-width:0;max-width:100%}
+    .utility-inner > *{min-width:0;max-width:100%}
+    .brand-cluster{min-width:0;max-width:100%;flex-wrap:wrap}
+    .brand-title{min-width:0;max-width:100%;overflow-wrap:anywhere}
+    .util-label,.util-btn{max-width:100%;white-space:normal;min-width:0}
+    .top-utility-bar{min-width:0;max-width:100%}
+</style>
 </head>
 <body>
 
@@ -1151,40 +1194,40 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>الرأس والرقبة بالكامل (<span class="en-term">Head &amp; Neck</span>)</strong></td>
-                <td><strong>9%</strong> (4.5% أمام + 4.5% خلف)</td>
-                <td><strong>18%</strong> (ضعف مساحة رأس البالغ!)</td>
-                <td>رأس الرضيع والطفل ضخمة جداً مقارنة بجسده؛ تجاهل ذلك يظلمه في حساب المحاليل.</td>
+                <td data-label="المنطقة التشريحية ( Anatomical Region )"><strong>الرأس والرقبة بالكامل (<span class="en-term">Head &amp; Neck</span>)</strong></td>
+                <td data-label="البالغين ( Adult Rule of Nines )"><strong>9%</strong> (4.5% أمام + 4.5% خلف)</td>
+                <td data-label="الأطفال والرضع ( Pediatric Modified Lund-Browder )"><strong>18%</strong> (ضعف مساحة رأس البالغ!)</td>
+                <td data-label="التفسير التشريحي والفسيولوجي">رأس الرضيع والطفل ضخمة جداً مقارنة بجسده؛ تجاهل ذلك يظلمه في حساب المحاليل.</td>
               </tr>
               <tr>
-                <td><strong>الطرف العلوي الواحد (<span class="en-term">Each Upper Limb</span>)</strong></td>
-                <td><strong>9%</strong> لكل ذراع (4.5% أمام + 4.5% خلف)</td>
-                <td><strong>9%</strong> لكل ذراع</td>
-                <td>إجمالي الذراعين = 18% في كل من البالغ والطفل.</td>
+                <td data-label="المنطقة التشريحية ( Anatomical Region )"><strong>الطرف العلوي الواحد (<span class="en-term">Each Upper Limb</span>)</strong></td>
+                <td data-label="البالغين ( Adult Rule of Nines )"><strong>9%</strong> لكل ذراع (4.5% أمام + 4.5% خلف)</td>
+                <td data-label="الأطفال والرضع ( Pediatric Modified Lund-Browder )"><strong>9%</strong> لكل ذراع</td>
+                <td data-label="التفسير التشريحي والفسيولوجي">إجمالي الذراعين = 18% في كل من البالغ والطفل.</td>
               </tr>
               <tr>
-                <td><strong>الجذع الأمامي (<span class="en-term">Anterior Trunk: Chest + Abdomen</span>)</strong></td>
-                <td><strong>18%</strong> (9% للصدر + 9% للبطن)</td>
-                <td><strong>18%</strong></td>
-                <td>يشمل الصدر والبطن من الأمام.</td>
+                <td data-label="المنطقة التشريحية ( Anatomical Region )"><strong>الجذع الأمامي (<span class="en-term">Anterior Trunk: Chest + Abdomen</span>)</strong></td>
+                <td data-label="البالغين ( Adult Rule of Nines )"><strong>18%</strong> (9% للصدر + 9% للبطن)</td>
+                <td data-label="الأطفال والرضع ( Pediatric Modified Lund-Browder )"><strong>18%</strong></td>
+                <td data-label="التفسير التشريحي والفسيولوجي">يشمل الصدر والبطن من الأمام.</td>
               </tr>
               <tr>
-                <td><strong>الجذع الخلفي (<span class="en-term">Posterior Trunk: Upper/Lower Back &amp; Buttocks</span>)</strong></td>
-                <td><strong>18%</strong> (9% ظهر علوي + 9% سفلي ومقعدة)</td>
-                <td><strong>18%</strong></td>
-                <td>يشمل الظهر بالكامل والأليتين.</td>
+                <td data-label="المنطقة التشريحية ( Anatomical Region )"><strong>الجذع الخلفي (<span class="en-term">Posterior Trunk: Upper/Lower Back &amp; Buttocks</span>)</strong></td>
+                <td data-label="البالغين ( Adult Rule of Nines )"><strong>18%</strong> (9% ظهر علوي + 9% سفلي ومقعدة)</td>
+                <td data-label="الأطفال والرضع ( Pediatric Modified Lund-Browder )"><strong>18%</strong></td>
+                <td data-label="التفسير التشريحي والفسيولوجي">يشمل الظهر بالكامل والأليتين.</td>
               </tr>
               <tr>
-                <td><strong>الطرف السفلي الواحد (<span class="en-term">Each Lower Limb</span>)</strong></td>
-                <td><strong>18%</strong> لكل رجل (9% أمام + 9% خلف)</td>
-                <td><strong>14%</strong> لكل رجل (أقصر من البالغ)</td>
-                <td>إجمالي الرجلين = 36% في البالغ مقابل 28% في الطفل/الرضيع.</td>
+                <td data-label="المنطقة التشريحية ( Anatomical Region )"><strong>الطرف السفلي الواحد (<span class="en-term">Each Lower Limb</span>)</strong></td>
+                <td data-label="البالغين ( Adult Rule of Nines )"><strong>18%</strong> لكل رجل (9% أمام + 9% خلف)</td>
+                <td data-label="الأطفال والرضع ( Pediatric Modified Lund-Browder )"><strong>14%</strong> لكل رجل (أقصر من البالغ)</td>
+                <td data-label="التفسير التشريحي والفسيولوجي">إجمالي الرجلين = 36% في البالغ مقابل 28% في الطفل/الرضيع.</td>
               </tr>
               <tr>
-                <td><strong>العجان والأعضاء التناسلية (<span class="en-term">Perineum &amp; Genitalia</span>)</strong></td>
-                <td><strong>1%</strong></td>
-                <td><strong>1%</strong></td>
-                <td>حرق العجان يُعد معيار إحالة فوري لمركز الحروق (<span class="en-term">ABA Referral</span>).</td>
+                <td data-label="المنطقة التشريحية ( Anatomical Region )"><strong>العجان والأعضاء التناسلية (<span class="en-term">Perineum &amp; Genitalia</span>)</strong></td>
+                <td data-label="البالغين ( Adult Rule of Nines )"><strong>1%</strong></td>
+                <td data-label="الأطفال والرضع ( Pediatric Modified Lund-Browder )"><strong>1%</strong></td>
+                <td data-label="التفسير التشريحي والفسيولوجي">حرق العجان يُعد معيار إحالة فوري لمركز الحروق (<span class="en-term">ABA Referral</span>).</td>
               </tr>
             </tbody>
           </table>
@@ -1225,28 +1268,28 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>First-Degree (Superficial)</strong></td>
-                <td>البشرة فقط (<span class="en-term">Epidermis Only</span>).</td>
-                <td>احمرار شديد (<span class="en-term">Erythema</span>)، جفاف، <strong>بدون أي فقاقيع (<span class="en-term">No Blisters</span>)</strong>.</td>
-                <td>مؤلم جداً (<span class="en-term">Severe Pain</span>)؛ يلتئم خلال 3–5 أيام بدون ندبات (لا يحسب في TBSA%).</td>
+                <td data-label="درجة الحرق ( Burn Degree )"><strong>First-Degree (Superficial)</strong></td>
+                <td data-label="الطبقات المصابة ( Anatomical Depth )">البشرة فقط (<span class="en-term">Epidermis Only</span>).</td>
+                <td data-label="المظهر الإكلينيكي والفقاقيع ( Morphology &amp; Blisters )">احمرار شديد (<span class="en-term">Erythema</span>)، جفاف، <strong>بدون أي فقاقيع (<span class="en-term">No Blisters</span>)</strong>.</td>
+                <td data-label="مستوى الألم والالتئام ( Pain Paradox &amp; Healing )">مؤلم جداً (<span class="en-term">Severe Pain</span>)؛ يلتئم خلال 3–5 أيام بدون ندبات (لا يحسب في TBSA%).</td>
               </tr>
               <tr>
-                <td><strong>Second-Degree Superficial Partial</strong></td>
-                <td>البشرة + الأدمة السطحية (<span class="en-term">Papillary Dermis</span>).</td>
-                <td>فقاقيع ضخمة مليئة بالبلازما (<span class="en-term">Intact/Ruptured Blisters</span>)، قاعدة وردية رطبة تبيض بالضغط (<span class="en-term">Blanches with Pressure</span>).</td>
-                <td>مؤلم بشكل جنوني (<span class="en-term">Excruciatingly Painful</span>)؛ يلتئم خلال 10–14 يوماً.</td>
+                <td data-label="درجة الحرق ( Burn Degree )"><strong>Second-Degree Superficial Partial</strong></td>
+                <td data-label="الطبقات المصابة ( Anatomical Depth )">البشرة + الأدمة السطحية (<span class="en-term">Papillary Dermis</span>).</td>
+                <td data-label="المظهر الإكلينيكي والفقاقيع ( Morphology &amp; Blisters )">فقاقيع ضخمة مليئة بالبلازما (<span class="en-term">Intact/Ruptured Blisters</span>)، قاعدة وردية رطبة تبيض بالضغط (<span class="en-term">Blanches with Pressure</span>).</td>
+                <td data-label="مستوى الألم والالتئام ( Pain Paradox &amp; Healing )">مؤلم بشكل جنوني (<span class="en-term">Excruciatingly Painful</span>)؛ يلتئم خلال 10–14 يوماً.</td>
               </tr>
               <tr>
-                <td><strong>Second-Degree Deep Partial</strong></td>
-                <td>الأدمة العميقة (<span class="en-term">Reticular Dermis</span>).</td>
-                <td>جلد أبيض شمعي أو مبقع (<span class="en-term">Mottled Waxy White</span>)، فقاقيع متمزقة، بطيء أو عديم الابيضاض بالضغط (<span class="en-term">Poor Capillary Refill</span>).</td>
-                <td>الألم يقل نسبياً لتضرر النهايات العصبية (يستغرق &gt; 3 أسابيع وقد يحتاج ترقيعاً).</td>
+                <td data-label="درجة الحرق ( Burn Degree )"><strong>Second-Degree Deep Partial</strong></td>
+                <td data-label="الطبقات المصابة ( Anatomical Depth )">الأدمة العميقة (<span class="en-term">Reticular Dermis</span>).</td>
+                <td data-label="المظهر الإكلينيكي والفقاقيع ( Morphology &amp; Blisters )">جلد أبيض شمعي أو مبقع (<span class="en-term">Mottled Waxy White</span>)، فقاقيع متمزقة، بطيء أو عديم الابيضاض بالضغط (<span class="en-term">Poor Capillary Refill</span>).</td>
+                <td data-label="مستوى الألم والالتئام ( Pain Paradox &amp; Healing )">الألم يقل نسبياً لتضرر النهايات العصبية (يستغرق &gt; 3 أسابيع وقد يحتاج ترقيعاً).</td>
               </tr>
               <tr>
-                <td><strong>Third-Degree (Full-Thickness)</strong></td>
-                <td>تدمير البشرة والأدمة بالكامل والوصول للدهون (<span class="en-term">Subcutaneous Fat / Muscle</span>).</td>
-                <td>جلد متفحم جاف صلب كالمطاط (<span class="en-term">Leathery Charred Eschar</span>)، أبيض متفحم أو أسود، بدون فقاقيع.</td>
-                <td><strong>مفاجأة الألم (<span class="en-term">The Pain Paradox</span>):</strong> غير مؤلم تماماً للوخز (<span class="en-term">Painless to Pinprick</span>) لتفحم الأعصاب! يحتاج ترقيعاً جلدياً (<span class="en-term">Skin Graft</span>).</td>
+                <td data-label="درجة الحرق ( Burn Degree )"><strong>Third-Degree (Full-Thickness)</strong></td>
+                <td data-label="الطبقات المصابة ( Anatomical Depth )">تدمير البشرة والأدمة بالكامل والوصول للدهون (<span class="en-term">Subcutaneous Fat / Muscle</span>).</td>
+                <td data-label="المظهر الإكلينيكي والفقاقيع ( Morphology &amp; Blisters )">جلد متفحم جاف صلب كالمطاط (<span class="en-term">Leathery Charred Eschar</span>)، أبيض متفحم أو أسود، بدون فقاقيع.</td>
+                <td data-label="مستوى الألم والالتئام ( Pain Paradox &amp; Healing )"><strong>مفاجأة الألم (<span class="en-term">The Pain Paradox</span>):</strong> غير مؤلم تماماً للوخز (<span class="en-term">Painless to Pinprick</span>) لتفحم الأعصاب! يحتاج ترقيعاً جلدياً (<span class="en-term">Skin Graft</span>).</td>
               </tr>
             </tbody>
           </table>
@@ -1265,22 +1308,22 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>Stevens-Johnson Syndrome / Toxic Epidermal Necrolysis (<span class="en-term">SJS / TEN</span>)</strong></td>
-                <td>تفاعل مناعي دوائي قاتل (<span class="en-term">CD8+ T-cell Mediated Keratinocyte Apoptosis</span>) بعد أدوية الصرع أو السلفا أو الألوبورينول.</td>
-                <td><strong>إصابة الأغشية المخاطية إلزامية (<span class="en-term">Severe Mucosal Involvement</span>):</strong> تقرحات نازفة بالفم والشفايف والملتحمة والأعضاء التناسلية + <span class="en-term">Positive Nikolsky Sign</span> + تاريخ دواء جديد.</td>
-                <td>حجز رعاية مركزة/حروق فوراً + إيقاف الدواء المسبب + محاليل إنعاش دقيقة + <span class="generic-pill">IVIG / Cyclosporine / Systemic Steroids</span>.</td>
+                <td data-label="المحاكي القاتل ( Dangerous Mimic )"><strong>Stevens-Johnson Syndrome / Toxic Epidermal Necrolysis (<span class="en-term">SJS / TEN</span>)</strong></td>
+                <td data-label="الآلية الفسيولوجية المرضية">تفاعل مناعي دوائي قاتل (<span class="en-term">CD8+ T-cell Mediated Keratinocyte Apoptosis</span>) بعد أدوية الصرع أو السلفا أو الألوبورينول.</td>
+                <td data-label="البصمة الإكلينيكية المفرقة في الاستقبال"><strong>إصابة الأغشية المخاطية إلزامية (<span class="en-term">Severe Mucosal Involvement</span>):</strong> تقرحات نازفة بالفم والشفايف والملتحمة والأعضاء التناسلية + <span class="en-term">Positive Nikolsky Sign</span> + تاريخ دواء جديد.</td>
+                <td data-label="القرار الإكلينيكي الفوري المنقذ للحياة">حجز رعاية مركزة/حروق فوراً + إيقاف الدواء المسبب + محاليل إنعاش دقيقة + <span class="generic-pill">IVIG / Cyclosporine / Systemic Steroids</span>.</td>
               </tr>
               <tr>
-                <td><strong>Staphylococcal Scalded Skin Syndrome (<span class="en-term">SSSS</span>)</strong></td>
-                <td>بكتيريا <span class="en-term">Staphylococcus aureus</span> تفرز سموماً مقشرة (<span class="en-term">Exfoliative Toxins A &amp; B</span>) تكسر رابط <span class="en-term">Desmoglein-1</span> في البشرة السطحية.</td>
-                <td>رضيع/طفل يسخن فجأة + احمرار وتشقق حول الفم والعينين + انسلاخ سلوفاني سطحي (<span class="en-term">Positive Nikolsky Sign</span>) مع <strong>سلامة الأغشية المخاطية تماماً (<span class="en-term">Spared Oral Mucosa!</span>)</strong>.</td>
-                <td>مضادات حيوية وريدية مكثفة مضادة للاستاف (<span class="generic-pill">Flucloxacillin / Oxacillin IV</span> أو <span class="generic-pill">Vancomycin</span>) + تعويض السوائل.</td>
+                <td data-label="المحاكي القاتل ( Dangerous Mimic )"><strong>Staphylococcal Scalded Skin Syndrome (<span class="en-term">SSSS</span>)</strong></td>
+                <td data-label="الآلية الفسيولوجية المرضية">بكتيريا <span class="en-term">Staphylococcus aureus</span> تفرز سموماً مقشرة (<span class="en-term">Exfoliative Toxins A &amp; B</span>) تكسر رابط <span class="en-term">Desmoglein-1</span> في البشرة السطحية.</td>
+                <td data-label="البصمة الإكلينيكية المفرقة في الاستقبال">رضيع/طفل يسخن فجأة + احمرار وتشقق حول الفم والعينين + انسلاخ سلوفاني سطحي (<span class="en-term">Positive Nikolsky Sign</span>) مع <strong>سلامة الأغشية المخاطية تماماً (<span class="en-term">Spared Oral Mucosa!</span>)</strong>.</td>
+                <td data-label="القرار الإكلينيكي الفوري المنقذ للحياة">مضادات حيوية وريدية مكثفة مضادة للاستاف (<span class="generic-pill">Flucloxacillin / Oxacillin IV</span> أو <span class="generic-pill">Vancomycin</span>) + تعويض السوائل.</td>
               </tr>
               <tr>
-                <td><strong>Necrotizing Fasciitis (<span class="en-term">Bullous Necrotizing Infection</span>)</strong></td>
-                <td>عدوى بكتيرية شرسة تنهش الـ <span class="en-term">Deep Fascia &amp; Subcutaneous Tissue</span> وتخثر الأوعية الثاقبة.</td>
-                <td><strong>ألم مرعب يفوق شكل الجلد (<span class="en-term">Pain Out of Proportion</span>)</strong> + فقاقيع نزفية زرقاء/سوداء (<span class="en-term">Hemorrhagic/Violaceous Bullae</span>) + طقطقة غاز تحت الجلد (<span class="en-term">Subcutaneous Crepitus</span>) + <span class="en-term">Septic Shock</span>.</td>
-                <td><strong>طوارئ جراحية بالدقائق:</strong> دخول فوري لغرفة العمليات لعمل <span class="en-term">Aggressive Surgical Debridement &amp; Fasciotomy</span> + مضادات حيوية ثلاثية وريدية.</td>
+                <td data-label="المحاكي القاتل ( Dangerous Mimic )"><strong>Necrotizing Fasciitis (<span class="en-term">Bullous Necrotizing Infection</span>)</strong></td>
+                <td data-label="الآلية الفسيولوجية المرضية">عدوى بكتيرية شرسة تنهش الـ <span class="en-term">Deep Fascia &amp; Subcutaneous Tissue</span> وتخثر الأوعية الثاقبة.</td>
+                <td data-label="البصمة الإكلينيكية المفرقة في الاستقبال"><strong>ألم مرعب يفوق شكل الجلد (<span class="en-term">Pain Out of Proportion</span>)</strong> + فقاقيع نزفية زرقاء/سوداء (<span class="en-term">Hemorrhagic/Violaceous Bullae</span>) + طقطقة غاز تحت الجلد (<span class="en-term">Subcutaneous Crepitus</span>) + <span class="en-term">Septic Shock</span>.</td>
+                <td data-label="القرار الإكلينيكي الفوري المنقذ للحياة"><strong>طوارئ جراحية بالدقائق:</strong> دخول فوري لغرفة العمليات لعمل <span class="en-term">Aggressive Surgical Debridement &amp; Fasciotomy</span> + مضادات حيوية ثلاثية وريدية.</td>
               </tr>
             </tbody>
           </table>
@@ -1404,22 +1447,22 @@
             </thead>
             <tbody>
               <tr>
-                <td><span class="brand-crown">👑 MEBO Ointment</span><br><span class="trade-pill">Avomeb</span> <span class="trade-pill">Healosol</span></td>
-                <td><span class="generic-pill">Beta-Sitosterol 0.25%</span> في قاعدة زيت السمسم وشمع العسل؛ يحقق بيئة الالتئام الرطبة (<span class="en-term">Moist Exposed Burn Ointment</span>) ويسرع الـ <span class="en-term">Epithelialization</span> ويخفف الألم.</td>
-                <td>الخيار الأول لحروق <strong>الدرجة الأولى والدرجة الثانية السطحية</strong>، و<strong>الخيار الإلزامي لحروق الوجه والرقبة</strong> لمنع التصبغ والندبات.</td>
-                <td>لا يمتلك القوة القاتلة الكافية لبكتيريا <span class="en-term">Pseudomonas</span> في الحروق العميقة المتفحمة من الدرجة الثالثة.</td>
+                <td data-label="المستحضر الموضعي بالسوق المصري"><span class="brand-crown">👑 MEBO Ointment</span><br><span class="trade-pill">Avomeb</span> <span class="trade-pill">Healosol</span></td>
+                <td data-label="المادة الفعالة وآلية العمل الفسيولوجية"><span class="generic-pill">Beta-Sitosterol 0.25%</span> في قاعدة زيت السمسم وشمع العسل؛ يحقق بيئة الالتئام الرطبة (<span class="en-term">Moist Exposed Burn Ointment</span>) ويسرع الـ <span class="en-term">Epithelialization</span> ويخفف الألم.</td>
+                <td data-label="دواعي الاستخدام التكتيكية المثلى">الخيار الأول لحروق <strong>الدرجة الأولى والدرجة الثانية السطحية</strong>، و<strong>الخيار الإلزامي لحروق الوجه والرقبة</strong> لمنع التصبغ والندبات.</td>
+                <td data-label="الموانع والتحذيرات الصارمة (2026)">لا يمتلك القوة القاتلة الكافية لبكتيريا <span class="en-term">Pseudomonas</span> في الحروق العميقة المتفحمة من الدرجة الثالثة.</td>
               </tr>
               <tr>
-                <td><span class="brand-crown">👑 Dermazin Cream</span><br><span class="trade-pill">Silvadiazine</span> <span class="trade-pill">Flammazine</span></td>
-                <td><span class="generic-pill">Silver Sulfadiazine 1%</span>؛ أيونات الفضة تخترق جدار البكتيريا وتقضي على <span class="en-term">Pseudomonas aeruginosa</span> والبكتيريا سالبة وموجبة الجرام.</td>
-                <td>الخيار المثالي لحروق <strong>الدرجة الثانية العميقة والدرجة الثالثة</strong> في الجذع والأطراف المعرضة للعدوى.</td>
-                <td>1. <strong>ممنوع تماماً على الوجه</strong> (يسبب تصبغاً رمادياً/أسود دائماً <span class="en-term">Argyria</span>).<br>2. ممنوع في حساسية السلفا ومرضى أنيميا الفول (<span class="en-term">G6PD</span>) والحوامل بالثلث الأخير.<br>3. لا يوضع قبل تقييم الجراح لأنه يصنع طبقة بيضاء كاذبة (<span class="en-term">Pseudoeschar</span>).</td>
+                <td data-label="المستحضر الموضعي بالسوق المصري"><span class="brand-crown">👑 Dermazin Cream</span><br><span class="trade-pill">Silvadiazine</span> <span class="trade-pill">Flammazine</span></td>
+                <td data-label="المادة الفعالة وآلية العمل الفسيولوجية"><span class="generic-pill">Silver Sulfadiazine 1%</span>؛ أيونات الفضة تخترق جدار البكتيريا وتقضي على <span class="en-term">Pseudomonas aeruginosa</span> والبكتيريا سالبة وموجبة الجرام.</td>
+                <td data-label="دواعي الاستخدام التكتيكية المثلى">الخيار المثالي لحروق <strong>الدرجة الثانية العميقة والدرجة الثالثة</strong> في الجذع والأطراف المعرضة للعدوى.</td>
+                <td data-label="الموانع والتحذيرات الصارمة (2026)">1. <strong>ممنوع تماماً على الوجه</strong> (يسبب تصبغاً رمادياً/أسود دائماً <span class="en-term">Argyria</span>).<br>2. ممنوع في حساسية السلفا ومرضى أنيميا الفول (<span class="en-term">G6PD</span>) والحوامل بالثلث الأخير.<br>3. لا يوضع قبل تقييم الجراح لأنه يصنع طبقة بيضاء كاذبة (<span class="en-term">Pseudoeschar</span>).</td>
               </tr>
               <tr>
-                <td><span class="trade-pill">Prontosan Solution / Gel</span> &amp; <span class="generic-pill">Warm Normal Saline 0.9%</span></td>
-                <td>غسيل وتطهير لطيف غير سام للخلايا (<span class="en-term">Non-cytotoxic Wound Irrigation &amp; Biofilm Disruption</span>).</td>
-                <td>تنظيف الحرق قبل وضع الكريم والغيار.</td>
-                <td><strong>ممنوع استخدام الكحول أو الصبغة أو البيتادين الخام أو ماء الأكسجين</strong> داخل الحرق المفتوح لأنها مواد كاوية تقتل خلايا الـ <span class="en-term">Keratinocytes &amp; Fibroblasts</span>.</td>
+                <td data-label="المستحضر الموضعي بالسوق المصري"><span class="trade-pill">Prontosan Solution / Gel</span> &amp; <span class="generic-pill">Warm Normal Saline 0.9%</span></td>
+                <td data-label="المادة الفعالة وآلية العمل الفسيولوجية">غسيل وتطهير لطيف غير سام للخلايا (<span class="en-term">Non-cytotoxic Wound Irrigation &amp; Biofilm Disruption</span>).</td>
+                <td data-label="دواعي الاستخدام التكتيكية المثلى">تنظيف الحرق قبل وضع الكريم والغيار.</td>
+                <td data-label="الموانع والتحذيرات الصارمة (2026)"><strong>ممنوع استخدام الكحول أو الصبغة أو البيتادين الخام أو ماء الأكسجين</strong> داخل الحرق المفتوح لأنها مواد كاوية تقتل خلايا الـ <span class="en-term">Keratinocytes &amp; Fibroblasts</span>.</td>
               </tr>
             </tbody>
           </table>
@@ -1899,46 +1942,46 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>مرهم الالتئام الرطب والتجميلي</strong></td>
-                <td><span class="generic-pill">Beta-Sitosterol 0.25%</span></td>
-                <td><span class="brand-crown">👑 MEBO Ointment</span> <span class="trade-pill">Avomeb</span> <span class="trade-pill">Healosol Spray/Cream</span></td>
-                <td>الدرجة الأولى والثانية السطحية، و<strong>الخيار الإلزامي للوجه والرقبة</strong> (3–4 مرات يومياً أو تحت شاش فازلين).</td>
-                <td>يحفظ بيئة رطبة ويمنع التشوه؛ لا يكفي وحده في الحروق العميقة المتفحمة الملوثة بالـ <span class="en-term">Pseudomonas</span>.</td>
+                <td data-label="الفئة العلاجية"><strong>مرهم الالتئام الرطب والتجميلي</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Beta-Sitosterol 0.25%</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 MEBO Ointment</span> <span class="trade-pill">Avomeb</span> <span class="trade-pill">Healosol Spray/Cream</span></td>
+                <td data-label="الدور الإكلينيكي والجرعة">الدرجة الأولى والثانية السطحية، و<strong>الخيار الإلزامي للوجه والرقبة</strong> (3–4 مرات يومياً أو تحت شاش فازلين).</td>
+                <td data-label="تحذيرات المشرف الصارمة">يحفظ بيئة رطبة ويمنع التشوه؛ لا يكفي وحده في الحروق العميقة المتفحمة الملوثة بالـ <span class="en-term">Pseudomonas</span>.</td>
               </tr>
               <tr>
-                <td><strong>كريم مضاد البكتيريا للحروق العميقة</strong></td>
-                <td><span class="generic-pill">Silver Sulfadiazine 1%</span></td>
-                <td><span class="brand-crown">👑 Dermazin Cream</span> <span class="trade-pill">Silvadiazine</span> <span class="trade-pill">Flammazine</span></td>
-                <td>حروق الدرجة الثانية العميقة والثالثة بالجذع والأطراف (يقضي على <span class="en-term">Pseudomonas aeruginosa</span>).</td>
-                <td><strong>ممنوع نهائياً على الوجه</strong> (تصبغ رمادي/أسود دائم <span class="en-term">Argyria</span>) وممنوع في حساسية السلفا و<span class="en-term">G6PD</span>.</td>
+                <td data-label="الفئة العلاجية"><strong>كريم مضاد البكتيريا للحروق العميقة</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Silver Sulfadiazine 1%</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Dermazin Cream</span> <span class="trade-pill">Silvadiazine</span> <span class="trade-pill">Flammazine</span></td>
+                <td data-label="الدور الإكلينيكي والجرعة">حروق الدرجة الثانية العميقة والثالثة بالجذع والأطراف (يقضي على <span class="en-term">Pseudomonas aeruginosa</span>).</td>
+                <td data-label="تحذيرات المشرف الصارمة"><strong>ممنوع نهائياً على الوجه</strong> (تصبغ رمادي/أسود دائم <span class="en-term">Argyria</span>) وممنوع في حساسية السلفا و<span class="en-term">G6PD</span>.</td>
               </tr>
               <tr>
-                <td><strong>غسول الجروح والشاش العازل</strong></td>
-                <td><span class="generic-pill">Polyhexanide + Betaine</span> / <span class="generic-pill">Paraffin Tulle Gras</span></td>
-                <td><span class="brand-crown">👑 Prontosan Solution</span> <span class="brand-crown">👑 Jelonet / Grassolind</span></td>
-                <td>غسيل غير سام للخلايا + طبقة شاش فازلين عازلة تمنع التصاق القطن باللحم المفتوح.</td>
-                <td>يُمنع وضع الشاش القطني الناشف مباشرة على الحرق أو استخدام الكحول والبيتادين الخام.</td>
+                <td data-label="الفئة العلاجية"><strong>غسول الجروح والشاش العازل</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Polyhexanide + Betaine</span> / <span class="generic-pill">Paraffin Tulle Gras</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Prontosan Solution</span> <span class="brand-crown">👑 Jelonet / Grassolind</span></td>
+                <td data-label="الدور الإكلينيكي والجرعة">غسيل غير سام للخلايا + طبقة شاش فازلين عازلة تمنع التصاق القطن باللحم المفتوح.</td>
+                <td data-label="تحذيرات المشرف الصارمة">يُمنع وضع الشاش القطني الناشف مباشرة على الحرق أو استخدام الكحول والبيتادين الخام.</td>
               </tr>
               <tr>
-                <td><strong>محاليل الإنعاش الوريدي</strong></td>
-                <td><span class="generic-pill">Lactated Ringer's</span> / <span class="generic-pill">D5% 0.45% NS</span> / <span class="generic-pill">NaHCO3 8.4%</span> / <span class="generic-pill">Mannitol 20%</span></td>
-                <td><span class="brand-crown">👑 Ringer's Lactate 500mL</span> <span class="trade-pill">Sodium Bicarbonate 8.4% Amp</span> <span class="trade-pill">Mannitol 20%</span></td>
-                <td>باركلاند (2 مل حراري / 4 مل كهربائي) + صيانة الأطفال (D5 1/2 NS) + قلونة بول الميوجلوبين.</td>
-                <td>تجنب الملح العادي 0.9% بكميات ضخمة (يسبب <span class="en-term">Hyperchloremic Acidosis</span>).</td>
+                <td data-label="الفئة العلاجية"><strong>محاليل الإنعاش الوريدي</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Lactated Ringer's</span> / <span class="generic-pill">D5% 0.45% NS</span> / <span class="generic-pill">NaHCO3 8.4%</span> / <span class="generic-pill">Mannitol 20%</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Ringer's Lactate 500mL</span> <span class="trade-pill">Sodium Bicarbonate 8.4% Amp</span> <span class="trade-pill">Mannitol 20%</span></td>
+                <td data-label="الدور الإكلينيكي والجرعة">باركلاند (2 مل حراري / 4 مل كهربائي) + صيانة الأطفال (D5 1/2 NS) + قلونة بول الميوجلوبين.</td>
+                <td data-label="تحذيرات المشرف الصارمة">تجنب الملح العادي 0.9% بكميات ضخمة (يسبب <span class="en-term">Hyperchloremic Acidosis</span>).</td>
               </tr>
               <tr>
-                <td><strong>الوقاية من التيتانوس</strong></td>
-                <td><span class="generic-pill">Tetanus Toxoid</span> + <span class="generic-pill">Human Tetanus IG</span></td>
-                <td><span class="brand-crown">👑 Tetanus Toxoid 0.5 mL IM</span> <span class="trade-pill">Tetagam / HTIG 250 IU IM</span></td>
-                <td>تطعيم التيتانوس في العضل؛ ويضاف <span class="en-term">HTIG 250 IU</span> في الذراع الأخرى لغير المطعمين.</td>
-                <td>إلزامي طبياً وقانونياً في جميع حروق الدرجة الثانية والثالثة.</td>
+                <td data-label="الفئة العلاجية"><strong>الوقاية من التيتانوس</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Tetanus Toxoid</span> + <span class="generic-pill">Human Tetanus IG</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Tetanus Toxoid 0.5 mL IM</span> <span class="trade-pill">Tetagam / HTIG 250 IU IM</span></td>
+                <td data-label="الدور الإكلينيكي والجرعة">تطعيم التيتانوس في العضل؛ ويضاف <span class="en-term">HTIG 250 IU</span> في الذراع الأخرى لغير المطعمين.</td>
+                <td data-label="تحذيرات المشرف الصارمة">إلزامي طبياً وقانونياً في جميع حروق الدرجة الثانية والثالثة.</td>
               </tr>
               <tr>
-                <td><strong>أدوية روشتة الخروج المنزلية</strong></td>
-                <td><span class="generic-pill">Ibuprofen</span> / <span class="generic-pill">Amoxicillin-Clavulanate</span> / <span class="generic-pill">Chymotrypsin</span> / <span class="generic-pill">Levocetirizine</span></td>
-                <td><span class="brand-crown">👑 Brufen 400mg</span> <span class="brand-crown">👑 Augmentin 1g</span> <span class="brand-crown">👑 Alphintern</span> <span class="trade-pill">Allerfet 5mg</span> <span class="trade-pill">Calamine Lotion</span></td>
-                <td>تسكين الألم + منع العدوى + سحب التورم + تهدئة حكة الالتئام في الأسبوع الثاني.</td>
-                <td>الألفينترن يؤخذ قبل الأكل بساعة كاملة على معدة فارغة.</td>
+                <td data-label="الفئة العلاجية"><strong>أدوية روشتة الخروج المنزلية</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Ibuprofen</span> / <span class="generic-pill">Amoxicillin-Clavulanate</span> / <span class="generic-pill">Chymotrypsin</span> / <span class="generic-pill">Levocetirizine</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Brufen 400mg</span> <span class="brand-crown">👑 Augmentin 1g</span> <span class="brand-crown">👑 Alphintern</span> <span class="trade-pill">Allerfet 5mg</span> <span class="trade-pill">Calamine Lotion</span></td>
+                <td data-label="الدور الإكلينيكي والجرعة">تسكين الألم + منع العدوى + سحب التورم + تهدئة حكة الالتئام في الأسبوع الثاني.</td>
+                <td data-label="تحذيرات المشرف الصارمة">الألفينترن يؤخذ قبل الأكل بساعة كاملة على معدة فارغة.</td>
               </tr>
             </tbody>
           </table>
@@ -2299,7 +2342,7 @@
 
       document.getElementById('parklandResultBox').innerHTML = `
         <div><strong>المعادلة المطبقة:</strong> <span class="en-term">${factor} mL × ${wt} kg × ${tbsa}% TBSA</span> = <span class="act-keep" style="font-size:0.95rem;">${total24.toFixed(0)} mL Ringer's Lactate / 24h</span></div>
-        <div style="margin-top:0.55rem; display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:0.55rem;">
+        <div style="margin-top:0.55rem; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(200px, 100%), 1fr)); gap:0.55rem;">
           <div style="background:var(--bg-card); padding:0.6rem; border-radius:8px; border:1px solid var(--border-strong);">
             🔥 <strong>النصف الأول (أول 8 ساعات من الحادث):</strong><br>
             الكمية: <strong>${halfVol.toFixed(0)} mL</strong><br>
