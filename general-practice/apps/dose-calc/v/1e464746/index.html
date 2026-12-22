@@ -577,7 +577,7 @@ details.ind.dim summary .why{color:#9aa8b8;font-weight:400;font-size:12.5px}
 <body>
 <script>window.arNum=function(n){return String(n);};</script>
 <div class="top"><div class="wrap">
-  <div class="toprow"><div class="logo">Dose<span>Calc</span></div><span class="vchip">v1.89</span><div class="spacer"></div><button class="iconbtn" id="aboutbtn">About</button></div>
+  <div class="toprow"><div class="logo">Dose<span>Calc</span></div><span class="vchip">v1.90</span><div class="spacer"></div><button class="iconbtn" id="aboutbtn">About</button></div>
   <div class="banner">⚠️<div><b>Under review</b> — check a trusted source before any prescription. Renal and hepatic doses appear only when the source is recorded.</div></div>
 </div></div>
 <div class="wrap">
@@ -1010,7 +1010,25 @@ window.__DOSE_DATA__ = {"dupmap":{"527":113,"1289":113,"207":204,"1164":308,"116
         res.hepaticAdjusted = true;
       }
     }
+    res._rule = rule;
     return res;
+  }
+
+  // The per-unit strength that dose arithmetic may use: the rule's own explicit field
+  // (formStrength, in mg per unit of the active the band is based on) when it declares one,
+  // otherwise the strength parsed at build time for a single-strength product.
+  // A multi-component composition ("65 mg / 250 mg / 250 mg") is never trusted for a
+  // range check: comparing one component's number against a band about another component
+  // is what printed the false "outside the per-dose range" warning. Without an explicit
+  // formStrength such a product gets no warning at all - silence, not a guess.
+  function strengthOf(product, rule) {
+    if (rule && typeof rule.formStrength === 'number' && rule.formStrength > 0) return rule.formStrength;
+    return (product && typeof product[7] === 'number' && product[7] > 0) ? product[7] : null;
+  }
+
+  function multiStrength(product) {
+    var nums = String((product && product[4]) || '').match(/\d+(?:[.,]\d+)?/g) || [];
+    return nums.length > 1;
   }
 
   function amounts(product, res) {
@@ -1030,9 +1048,10 @@ window.__DOSE_DATA__ = {"dupmap":{"527":113,"1289":113,"207":204,"1164":308,"116
       a.kind = 'liquid'; a.ml = (res.doseLo * factor) / product[8]; a.mlHi = (res.doseHi * factor) / product[8]; return a;
     }
     // a solid unit is a solid unit on any route: suppositories carry their mg the same way tablets do
-    if ((product[6] === 'oral_solid' || product[6] === 'rectal' || product[6] === 'vaginal') && product[7]) {
+    var _strength = strengthOf(product, res && res._rule);
+    if ((product[6] === 'oral_solid' || product[6] === 'rectal' || product[6] === 'vaginal') && _strength) {
       a.unitLabel = /capsule/i.test(product[5]) ? 'capsule' : (/suppositor/i.test(product[5]) ? 'suppository' : (/sachet/i.test(product[5]) ? 'sachet' : 'tablet'));
-      var s = product[7];
+      var s = _strength;
       var lo = res.doseLo * factor, hi = res.doseHi * factor;
       // the product's own strength sits inside the source's per-dose range: one unit is the natural answer,
       // the range itself stays in the note. Outside the range: no arithmetic that invents a fraction.
@@ -1054,6 +1073,9 @@ window.__DOSE_DATA__ = {"dupmap":{"527":113,"1289":113,"207":204,"1164":308,"116
       var qLo = quarter(nLo), qHi = quarter(nHi);
       if (qLo != null && qHi != null && (qLo !== 1 || qHi !== 1)) {
         a.kind = 'solid'; a.units = qLo; a.unitsHi = qHi; return a;
+      }
+      if (multiStrength(product) && !(res && res._rule && typeof res._rule.formStrength === 'number')) {
+        a.kind = 'none'; return a;
       }
       a.kind = 'protocol'; a.strength = s; a.lo = lo; a.hi = hi;
       return a;
@@ -1302,7 +1324,7 @@ DC.init(window.__DOSE_DATA__);
    exists in the file is added, and a bundled rule missing from the file is kept (not resurrected,
    not deleted). */
 (function () {
-  var BUILT = 'v1.89';
+  var BUILT = 'v1.90';
   function verNum(v) {
     var m = String(v || '').match(/(\d+)\.(\d+)/);
     return m ? (parseInt(m[1], 10) * 1000 + parseInt(m[2], 10)) : -1;
@@ -3207,7 +3229,7 @@ DC.init(window.__DOSE_DATA__);
     });
     var nInd = DATA.rules.reduce(function (a, r) { return a + ((r.indications || []).length); }, 0);
     var nCase = (window.__CASES__ && window.__CASES__.cases) ? window.__CASES__.cases.length : 0;
-    $('#about').innerHTML = '<b>DoseCalc v1.89</b> · built <bdi>2026-12-22</bdi> · <bdi>' + arNum(nCase) + '</bdi> clinical cases · <bdi>' + arNum(DATA.products.length) +
+    $('#about').innerHTML = '<b>DoseCalc v1.90</b> · built <bdi>2026-12-22</bdi> · <bdi>' + arNum(nCase) + '</bdi> clinical cases · <bdi>' + arNum(DATA.products.length) +
       '</bdi> Egyptian products · <bdi>' + arNum(ruleCount()) + '</bdi> molecules with a sourced dose · <bdi>' + arNum(nInd) +
       '</bdi> dosing regimens.<div id="rulesrc" class="srcnote" style="margin-top:6px">' + (window.__RULES_NOTE || 'Rule set: checking the <bdi>rules.json</bdi> file next to the page…') + '</div>Cases are based on NICE CKS and NICE guidance; doses come from BNF/BNFc in the rule for each molecule. Renal and hepatic doses appear only when the source is recorded. Every number carries its source; nothing is invented.';
 
