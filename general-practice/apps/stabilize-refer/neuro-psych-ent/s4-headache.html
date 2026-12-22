@@ -325,7 +325,7 @@
 
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
       gap: 0.75rem;
     }
 
@@ -691,7 +691,7 @@
        ========================================================================== */
     .calc-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(410px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(410px, 100%), 1fr));
       gap: 1.25rem;
     }
 
@@ -725,7 +725,7 @@
 
     .form-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(155px, 100%), 1fr));
       gap: 0.65rem;
     }
 
@@ -881,7 +881,7 @@
        ========================================================================== */
     .atlas-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(480px, 100%), 1fr));
       gap: 1.25rem;
     }
 
@@ -982,7 +982,50 @@
     .btn-action:hover {
       background: var(--primary-hover);
     }
-  </style>
+  
+    /* fix (measured <480): tables scrolled inside their card; stack each row with its column label instead */
+    @media (max-width: 480px) {
+      .table-responsive{overflow-x:visible}
+      table.clinical-table{display:block;width:100%}
+      table.clinical-table thead{display:none}
+      table.clinical-table tbody,table.clinical-table tr{display:block;width:100%}
+      table.clinical-table tr{border:1px solid var(--border);border-radius:10px;margin-bottom:0.6rem;padding:0.35rem 0.5rem;background:var(--bg-surface)}
+      table.clinical-table td{display:flex;flex-wrap:wrap;gap:0.35rem;border:0;border-bottom:1px dashed var(--border);padding:0.35rem 0;width:100%}
+      table.clinical-table td:last-child{border-bottom:0}
+      table.clinical-table td::before{content:attr(data-label);font-weight:800;color:var(--text-muted);flex:0 0 auto;max-width:100%}
+      table.clinical-table td:not([data-label])::before{content:none}
+    }
+
+    /* fix (measured 320/390): brand badge could not shrink inside the utility bar -> page-wide horizontal scroll */
+    .brand-badge{white-space:normal;overflow-wrap:anywhere;max-width:100%}
+    .brand-cluster{flex-wrap:wrap;min-width:0;max-width:100%}
+    .utility-inner{min-width:0;max-width:100%}
+    .util-btn{max-width:100%;white-space:normal}
+    .originator-pill{white-space:normal;max-width:100%}
+
+    /* fix (measured 320/390): .sub-heading could not wrap -> clipped text and page-wide overflow */
+    .sub-heading{white-space:normal;overflow-wrap:anywhere;max-width:100%;min-width:0}
+    .micro-card{min-width:0}
+    .micro-body{min-width:0}
+
+    /* fix (measured 320): tracker/utility inner rows could not shrink */
+    .study-tracker-inner,.utility-inner,.domain-grid{min-width:0;max-width:100%}
+    .study-tracker-inner{flex-wrap:wrap}
+    .study-tracker-bar{min-width:0;max-width:100%}
+
+    /* fix (measured 320): grid/flex children kept their min-content width and pushed the page */
+    .domain-grid > *,.study-tracker-inner > *,.tracker-stats > *,.case-header > *{min-width:0;max-width:100%}
+    .domain-box,.tracker-stats,.case-card,.case-header,.examiner-script-box,.viva-box{min-width:0;max-width:100%;overflow-wrap:anywhere}
+    .tracker-stats{flex-wrap:wrap}
+
+    /* fix (measured 320): utility bar children kept min-content width */
+    .utility-inner{flex-wrap:wrap;min-width:0;max-width:100%}
+    .utility-inner > *{min-width:0;max-width:100%}
+    .brand-cluster{min-width:0;max-width:100%;flex-wrap:wrap}
+    .brand-title{min-width:0;max-width:100%;overflow-wrap:anywhere}
+    .util-label,.util-btn{max-width:100%;white-space:normal;min-width:0}
+    .top-utility-bar{min-width:0;max-width:100%}
+</style>
 </head>
 <body>
 
@@ -1196,34 +1239,34 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>طبيعة الألم (<span class="en-term">Character</span>)</strong></td>
-                <td>نابض / خافق (<span class="en-term">Pulsating / Throbbing</span>).</td>
-                <td>عاصر / ضاغط كحزام حول الرأس (<span class="en-term">Pressing / Band-like Tightness</span>).</td>
-                <td>طاعن / حارق / ثاقب شديد للغاية (<span class="en-term">Excruciating / Stabbing / Boring</span>).</td>
+                <td data-label="الخاصية السريرية ( Clinical Feature )"><strong>طبيعة الألم (<span class="en-term">Character</span>)</strong></td>
+                <td data-label="الشقيقة ( Migraine Headache )">نابض / خافق (<span class="en-term">Pulsating / Throbbing</span>).</td>
+                <td data-label="الصداع التوتري ( Tension-Type Headache )">عاصر / ضاغط كحزام حول الرأس (<span class="en-term">Pressing / Band-like Tightness</span>).</td>
+                <td data-label="الصداع العنقودي ( Cluster Headache — TAC )">طاعن / حارق / ثاقب شديد للغاية (<span class="en-term">Excruciating / Stabbing / Boring</span>).</td>
               </tr>
               <tr>
-                <td><strong>الموقع (<span class="en-term">Location</span>)</strong></td>
-                <td>أحادي الجانب (<span class="en-term">Unilateral 60–70%</span>)، وقد يصبح ثنائياً خاصة في الأطفال.</td>
-                <td>ثنائي الجانب (<span class="en-term">Bilateral Bitemporal / Occipital</span>).</td>
-                <td>حول أو خلف عين واحدة دائماً (<span class="en-term">Strictly Unilateral Orbital / Supraorbital / Temporal</span>).</td>
+                <td data-label="الخاصية السريرية ( Clinical Feature )"><strong>الموقع (<span class="en-term">Location</span>)</strong></td>
+                <td data-label="الشقيقة ( Migraine Headache )">أحادي الجانب (<span class="en-term">Unilateral 60–70%</span>)، وقد يصبح ثنائياً خاصة في الأطفال.</td>
+                <td data-label="الصداع التوتري ( Tension-Type Headache )">ثنائي الجانب (<span class="en-term">Bilateral Bitemporal / Occipital</span>).</td>
+                <td data-label="الصداع العنقودي ( Cluster Headache — TAC )">حول أو خلف عين واحدة دائماً (<span class="en-term">Strictly Unilateral Orbital / Supraorbital / Temporal</span>).</td>
               </tr>
               <tr>
-                <td><strong>الأعراض المصاحبة (<span class="en-term">Associated Sx</span>)</strong></td>
-                <td>غثيان، قيء، حساسية للضوء والصوت (<span class="en-term">Nausea, Photophobia, Phonophobia ± Aura</span>).</td>
-                <td>شد وألم عضلي حول الجمجمة والرقبة (<span class="en-term">Pericranial Muscle Tenderness</span>)، بدون قيء.</td>
-                <td>أعراض لاإرادية بنفس جهة الألم (<span class="en-term">Ipsilateral Cranial Autonomic Symptoms</span>): تدميع العين (<span class="en-term">Lacrimation</span>)، احتقان الملتحمة، انسداد/سيلان الأنف (<span class="en-term">Nasal Congestion/Rhinorrhea</span>)، متلازمة هورنر الجزئية (<span class="en-term">Ptosis &amp; Miosis</span>).</td>
+                <td data-label="الخاصية السريرية ( Clinical Feature )"><strong>الأعراض المصاحبة (<span class="en-term">Associated Sx</span>)</strong></td>
+                <td data-label="الشقيقة ( Migraine Headache )">غثيان، قيء، حساسية للضوء والصوت (<span class="en-term">Nausea, Photophobia, Phonophobia ± Aura</span>).</td>
+                <td data-label="الصداع التوتري ( Tension-Type Headache )">شد وألم عضلي حول الجمجمة والرقبة (<span class="en-term">Pericranial Muscle Tenderness</span>)، بدون قيء.</td>
+                <td data-label="الصداع العنقودي ( Cluster Headache — TAC )">أعراض لاإرادية بنفس جهة الألم (<span class="en-term">Ipsilateral Cranial Autonomic Symptoms</span>): تدميع العين (<span class="en-term">Lacrimation</span>)، احتقان الملتحمة، انسداد/سيلان الأنف (<span class="en-term">Nasal Congestion/Rhinorrhea</span>)، متلازمة هورنر الجزئية (<span class="en-term">Ptosis &amp; Miosis</span>).</td>
               </tr>
               <tr>
-                <td><strong>التأثير بالحركة (<span class="en-term">Effect of Activity</span>)</strong></td>
-                <td>يزداد سوءاً مع الحركة أو المجهود؛ المريض يفضل الاستلقاء في غرفة مظلمة هادئة.</td>
-                <td>لا يتأثر بالمجهود البدني العادي.</td>
-                <td>المريض لا يستطيع الاستلقاء، يتحرك بهياج مستمر (<span class="en-term">Pacing, Rocking, Restless &amp; Agitated</span>).</td>
+                <td data-label="الخاصية السريرية ( Clinical Feature )"><strong>التأثير بالحركة (<span class="en-term">Effect of Activity</span>)</strong></td>
+                <td data-label="الشقيقة ( Migraine Headache )">يزداد سوءاً مع الحركة أو المجهود؛ المريض يفضل الاستلقاء في غرفة مظلمة هادئة.</td>
+                <td data-label="الصداع التوتري ( Tension-Type Headache )">لا يتأثر بالمجهود البدني العادي.</td>
+                <td data-label="الصداع العنقودي ( Cluster Headache — TAC )">المريض لا يستطيع الاستلقاء، يتحرك بهياج مستمر (<span class="en-term">Pacing, Rocking, Restless &amp; Agitated</span>).</td>
               </tr>
               <tr>
-                <td><strong>المدة والنمط (<span class="en-term">Duration &amp; Pattern</span>)</strong></td>
-                <td>نوبات تستمر من <span class="en-term">4 to 72 hours</span> (في الأطفال 1–72 ساعة).</td>
-                <td>يمتد من 30 دقيقة إلى عدة أيام، ويزداد نهاية اليوم مع الـ <span class="en-term">Stress</span>.</td>
-                <td>نوبات قصيرة من <span class="en-term">15 to 180 minutes</span>، تتكرر عدة مرات يومياً (غالباً في نفس الساعة ليلاً) في مواسم محددة (<span class="en-term">Clusters</span>).</td>
+                <td data-label="الخاصية السريرية ( Clinical Feature )"><strong>المدة والنمط (<span class="en-term">Duration &amp; Pattern</span>)</strong></td>
+                <td data-label="الشقيقة ( Migraine Headache )">نوبات تستمر من <span class="en-term">4 to 72 hours</span> (في الأطفال 1–72 ساعة).</td>
+                <td data-label="الصداع التوتري ( Tension-Type Headache )">يمتد من 30 دقيقة إلى عدة أيام، ويزداد نهاية اليوم مع الـ <span class="en-term">Stress</span>.</td>
+                <td data-label="الصداع العنقودي ( Cluster Headache — TAC )">نوبات قصيرة من <span class="en-term">15 to 180 minutes</span>، تتكرر عدة مرات يومياً (غالباً في نفس الساعة ليلاً) في مواسم محددة (<span class="en-term">Clusters</span>).</td>
               </tr>
             </tbody>
           </table>
@@ -1790,53 +1833,53 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>مسكن فوار سريع الامتصاص</strong></td>
-                <td><span class="generic-pill">Diclofenac Potassium</span> / <span class="generic-pill">Ketoprofen</span></td>
-                <td><span class="brand-crown">👑 Catafast 50mg Sachet</span> <span class="trade-pill">Cataflam 50mg</span> <span class="trade-pill">Ketofan 50mg Cap</span></td>
-                <td>كيس فوار أو كبسولة في بداية النوبة (بحد أقصى يومين أسبوعياً).</td>
-                <td>يُمنع في الجفاف الحاد (<span class="en-term">AKI</span>)، قرحة المعدة، والثلث الثالث من الحمل.</td>
+                <td data-label="المجموعة العلاجية"><strong>مسكن فوار سريع الامتصاص</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Diclofenac Potassium</span> / <span class="generic-pill">Ketoprofen</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Catafast 50mg Sachet</span> <span class="trade-pill">Cataflam 50mg</span> <span class="trade-pill">Ketofan 50mg Cap</span></td>
+                <td data-label="الدور الإكلينيكي والجرعة">كيس فوار أو كبسولة في بداية النوبة (بحد أقصى يومين أسبوعياً).</td>
+                <td data-label="المحاذير القاتلة ( Red-Line Warnings )">يُمنع في الجفاف الحاد (<span class="en-term">AKI</span>)، قرحة المعدة، والثلث الثالث من الحمل.</td>
               </tr>
               <tr>
-                <td><strong>منظم حركة المعدة ومضاد القيء</strong></td>
-                <td><span class="generic-pill">Domperidone</span> / <span class="generic-pill">Metoclopramide</span></td>
-                <td><span class="brand-crown">👑 Motilium 10mg Tab</span> <span class="brand-crown">👑 Primperan 10mg Tab/Amp</span></td>
-                <td>قرص قبل المسكن بـ 15 دقيقة لكسر الـ <span class="en-term">Gastric Stasis</span> أو أمبول وريدي بالطوارئ.</td>
-                <td>الحذر من أعراض الـ <span class="en-term">Extrapyramidal Symptoms (EPS)</span> مع الجرعات العالية من البريمبران.</td>
+                <td data-label="المجموعة العلاجية"><strong>منظم حركة المعدة ومضاد القيء</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Domperidone</span> / <span class="generic-pill">Metoclopramide</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Motilium 10mg Tab</span> <span class="brand-crown">👑 Primperan 10mg Tab/Amp</span></td>
+                <td data-label="الدور الإكلينيكي والجرعة">قرص قبل المسكن بـ 15 دقيقة لكسر الـ <span class="en-term">Gastric Stasis</span> أو أمبول وريدي بالطوارئ.</td>
+                <td data-label="المحاذير القاتلة ( Red-Line Warnings )">الحذر من أعراض الـ <span class="en-term">Extrapyramidal Symptoms (EPS)</span> مع الجرعات العالية من البريمبران.</td>
               </tr>
               <tr>
-                <td><strong>مضادات الشقيقة النوعية (<span class="en-term">Triptans</span>)</strong></td>
-                <td><span class="generic-pill">Sumatriptan</span> / <span class="generic-pill">Zolmitriptan</span> / <span class="generic-pill">Eletriptan</span></td>
-                <td><span class="brand-crown">👑 Imigran 50mg</span> <span class="trade-pill">Sumamigren 50mg</span> <span class="trade-pill">Zomig 2.5mg</span> <span class="trade-pill">Relpax 40mg</span></td>
-                <td>قرص واحد في بداية النوبة (يفضل دمجه مع <span class="trade-pill">Cataflam</span> أو <span class="trade-pill">Synflex</span>).</td>
-                <td><strong>ممنوع في IHD، الجلطة، الضغط غير المنضبط، والحمل؛ وفصل 24 ساعة عن Amigrane!</strong></td>
+                <td data-label="المجموعة العلاجية"><strong>مضادات الشقيقة النوعية (<span class="en-term">Triptans</span>)</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Sumatriptan</span> / <span class="generic-pill">Zolmitriptan</span> / <span class="generic-pill">Eletriptan</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Imigran 50mg</span> <span class="trade-pill">Sumamigren 50mg</span> <span class="trade-pill">Zomig 2.5mg</span> <span class="trade-pill">Relpax 40mg</span></td>
+                <td data-label="الدور الإكلينيكي والجرعة">قرص واحد في بداية النوبة (يفضل دمجه مع <span class="trade-pill">Cataflam</span> أو <span class="trade-pill">Synflex</span>).</td>
+                <td data-label="المحاذير القاتلة ( Red-Line Warnings )"><strong>ممنوع في IHD، الجلطة، الضغط غير المنضبط، والحمل؛ وفصل 24 ساعة عن Amigrane!</strong></td>
               </tr>
               <tr>
-                <td><strong>قرص مدمج (تريبتان + مسكن)</strong></td>
-                <td><span class="generic-pill">Sumatriptan 50mg + Naproxen 500mg</span></td>
-                <td><span class="brand-crown">👑 Migracitav Tab</span></td>
-                <td>قرص واحد يجمع العائلتين معاً عند بداية نوبة الشقيقة الشديدة.</td>
-                <td>نفس موانع الـ <span class="en-term">Triptans</span> + الـ <span class="en-term">NSAIDs</span>؛ لا يتجاوز يومين أسبوعياً لمنع الـ <span class="en-term">MOH</span>.</td>
+                <td data-label="المجموعة العلاجية"><strong>قرص مدمج (تريبتان + مسكن)</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Sumatriptan 50mg + Naproxen 500mg</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Migracitav Tab</span></td>
+                <td data-label="الدور الإكلينيكي والجرعة">قرص واحد يجمع العائلتين معاً عند بداية نوبة الشقيقة الشديدة.</td>
+                <td data-label="المحاذير القاتلة ( Red-Line Warnings )">نفس موانع الـ <span class="en-term">Triptans</span> + الـ <span class="en-term">NSAIDs</span>؛ لا يتجاوز يومين أسبوعياً لمنع الـ <span class="en-term">MOH</span>.</td>
               </tr>
               <tr>
-                <td><strong>مركبات الإرجوتامين والكافيين</strong></td>
-                <td><span class="generic-pill">Ergotamine + Caffeine + Analgesic</span></td>
-                <td><span class="trade-pill">Amigrane Tab</span> <span class="trade-pill">No-Migrain Tab</span></td>
-                <td>قرص عند بداية النوبة (بحد أقصى قرصين في النوبة ولا يتجاوز يومين/أسبوع).</td>
-                <td><strong>Category X في الحمل</strong>؛ ممنوع في القلب والضغط؛ وفصل 24 ساعة كاملة عن أي <span class="en-term">Triptan</span>.</td>
+                <td data-label="المجموعة العلاجية"><strong>مركبات الإرجوتامين والكافيين</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Ergotamine + Caffeine + Analgesic</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="trade-pill">Amigrane Tab</span> <span class="trade-pill">No-Migrain Tab</span></td>
+                <td data-label="الدور الإكلينيكي والجرعة">قرص عند بداية النوبة (بحد أقصى قرصين في النوبة ولا يتجاوز يومين/أسبوع).</td>
+                <td data-label="المحاذير القاتلة ( Red-Line Warnings )"><strong>Category X في الحمل</strong>؛ ممنوع في القلب والضغط؛ وفصل 24 ساعة كاملة عن أي <span class="en-term">Triptan</span>.</td>
               </tr>
               <tr>
-                <td><strong>كوكتيل إنقاذ الطوارئ الوريدي</strong></td>
-                <td><span class="generic-pill">Ketorolac 30mg</span> + <span class="generic-pill">Dexamethasone 8mg</span></td>
-                <td><span class="brand-crown">👑 Ketolac 30mg Amp</span> + <span class="brand-crown">👑 Dexaglobe 8mg Amp</span></td>
-                <td>أمبول كيتولاك + بريمبران + ديكساميثازون بعد تعويض السوائل بمحلول ملح.</td>
-                <td>يُحظر إعطاء الكيتولاك قبل استبعاد نزيف المخ (<span class="en-term">SAH</span>) وقبل إرواء المريض الجاف.</td>
+                <td data-label="المجموعة العلاجية"><strong>كوكتيل إنقاذ الطوارئ الوريدي</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Ketorolac 30mg</span> + <span class="generic-pill">Dexamethasone 8mg</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Ketolac 30mg Amp</span> + <span class="brand-crown">👑 Dexaglobe 8mg Amp</span></td>
+                <td data-label="الدور الإكلينيكي والجرعة">أمبول كيتولاك + بريمبران + ديكساميثازون بعد تعويض السوائل بمحلول ملح.</td>
+                <td data-label="المحاذير القاتلة ( Red-Line Warnings )">يُحظر إعطاء الكيتولاك قبل استبعاد نزيف المخ (<span class="en-term">SAH</span>) وقبل إرواء المريض الجاف.</td>
               </tr>
               <tr>
-                <td><strong>أدوية طوارئ المخ (Meningitis / GCA / ICP)</strong></td>
-                <td><span class="generic-pill">Ceftriaxone</span> / <span class="generic-pill">Methylprednisolone</span> / <span class="generic-pill">Mannitol 20%</span></td>
-                <td><span class="brand-crown">👑 Rocephin / Triaxone 2g IV</span> <span class="brand-crown">👑 Solu-Medrol 1g</span> <span class="trade-pill">Solupred 20mg</span></td>
-                <td>2 جرام سفترياكسون للحمى الشوكية؛ كورتيزون فوري للـ <span class="en-term">GCA</span>؛ مانيتول 1 جم/كجم للـ <span class="en-term">ICP</span>.</td>
-                <td>تأكد من عدم وجود <span class="en-term">Hypovolemia</span> وركّب قسطرة بولية قبل إعطاء الـ <span class="generic-pill">Mannitol</span>.</td>
+                <td data-label="المجموعة العلاجية"><strong>أدوية طوارئ المخ (Meningitis / GCA / ICP)</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Ceftriaxone</span> / <span class="generic-pill">Methylprednisolone</span> / <span class="generic-pill">Mannitol 20%</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Rocephin / Triaxone 2g IV</span> <span class="brand-crown">👑 Solu-Medrol 1g</span> <span class="trade-pill">Solupred 20mg</span></td>
+                <td data-label="الدور الإكلينيكي والجرعة">2 جرام سفترياكسون للحمى الشوكية؛ كورتيزون فوري للـ <span class="en-term">GCA</span>؛ مانيتول 1 جم/كجم للـ <span class="en-term">ICP</span>.</td>
+                <td data-label="المحاذير القاتلة ( Red-Line Warnings )">تأكد من عدم وجود <span class="en-term">Hypovolemia</span> وركّب قسطرة بولية قبل إعطاء الـ <span class="generic-pill">Mannitol</span>.</td>
               </tr>
             </tbody>
           </table>

@@ -324,7 +324,7 @@
 
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
       gap: 0.75rem;
     }
 
@@ -690,7 +690,7 @@
        ========================================================================== */
     .calc-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(410px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(410px, 100%), 1fr));
       gap: 1.25rem;
     }
 
@@ -724,7 +724,7 @@
 
     .form-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
       gap: 0.65rem;
     }
 
@@ -786,7 +786,7 @@
 
     .dsm-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(185px, 100%), 1fr));
       gap: 0.38rem;
       max-height: 210px;
       overflow-y: auto;
@@ -901,7 +901,7 @@
        ========================================================================== */
     .atlas-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(480px, 100%), 1fr));
       gap: 1.25rem;
     }
 
@@ -1002,7 +1002,50 @@
     .btn-action:hover {
       background: var(--primary-hover);
     }
-  </style>
+  
+    /* fix (measured <480): tables scrolled inside their card; stack each row with its column label instead */
+    @media (max-width: 480px) {
+      .table-responsive{overflow-x:visible}
+      table.clinical-table{display:block;width:100%}
+      table.clinical-table thead{display:none}
+      table.clinical-table tbody,table.clinical-table tr{display:block;width:100%}
+      table.clinical-table tr{border:1px solid var(--border);border-radius:10px;margin-bottom:0.6rem;padding:0.35rem 0.5rem;background:var(--bg-surface)}
+      table.clinical-table td{display:flex;flex-wrap:wrap;gap:0.35rem;border:0;border-bottom:1px dashed var(--border);padding:0.35rem 0;width:100%}
+      table.clinical-table td:last-child{border-bottom:0}
+      table.clinical-table td::before{content:attr(data-label);font-weight:800;color:var(--text-muted);flex:0 0 auto;max-width:100%}
+      table.clinical-table td:not([data-label])::before{content:none}
+    }
+
+    /* fix (measured 320/390): brand badge could not shrink inside the utility bar -> page-wide horizontal scroll */
+    .brand-badge{white-space:normal;overflow-wrap:anywhere;max-width:100%}
+    .brand-cluster{flex-wrap:wrap;min-width:0;max-width:100%}
+    .utility-inner{min-width:0;max-width:100%}
+    .util-btn{max-width:100%;white-space:normal}
+    .originator-pill{white-space:normal;max-width:100%}
+
+    /* fix (measured 320/390): .sub-heading could not wrap -> clipped text and page-wide overflow */
+    .sub-heading{white-space:normal;overflow-wrap:anywhere;max-width:100%;min-width:0}
+    .micro-card{min-width:0}
+    .micro-body{min-width:0}
+
+    /* fix (measured 320): tracker/utility inner rows could not shrink */
+    .study-tracker-inner,.utility-inner,.domain-grid{min-width:0;max-width:100%}
+    .study-tracker-inner{flex-wrap:wrap}
+    .study-tracker-bar{min-width:0;max-width:100%}
+
+    /* fix (measured 320): grid/flex children kept their min-content width and pushed the page */
+    .domain-grid > *,.study-tracker-inner > *,.tracker-stats > *,.case-header > *{min-width:0;max-width:100%}
+    .domain-box,.tracker-stats,.case-card,.case-header,.examiner-script-box,.viva-box{min-width:0;max-width:100%;overflow-wrap:anywhere}
+    .tracker-stats{flex-wrap:wrap}
+
+    /* fix (measured 320): utility bar children kept min-content width */
+    .utility-inner{flex-wrap:wrap;min-width:0;max-width:100%}
+    .utility-inner > *{min-width:0;max-width:100%}
+    .brand-cluster{min-width:0;max-width:100%;flex-wrap:wrap}
+    .brand-title{min-width:0;max-width:100%;overflow-wrap:anywhere}
+    .util-label,.util-btn{max-width:100%;white-space:normal;min-width:0}
+    .top-utility-bar{min-width:0;max-width:100%}
+</style>
 </head>
 <body>
 
@@ -1184,25 +1227,25 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>Benign Hyperventilation Syndrome</strong><br>(نوبة الذعر وفرط التنفس النقي)</td>
-                <td>استنفار سمبثاوي مؤقت من اللوزة الدماغية مع طرد الـ <span class="en-term">PaCO2</span> وهبوط الكالسيوم الأيوني.</td>
-                <td>لهث سريع، تشنج كف الأصابع واليدين بالـ <span class="en-term">Carpopedal Spasm</span>، وأطراف دافئة.</td>
-                <td><span class="en-term">SI &lt; 0.8</span> متزامن بصرامة مع تشبع أكسجين مثالي <span class="en-term">SpO2 = 99–100%</span>.</td>
-                <td>الخط الأصفر الحذر؛ التهدئة السلوكية، منع كيس الورق الخانق، ورسم قلب لاستبعاد الشرايين التاجية.</td>
+                <td data-label="الفئة الهيموديناميكية بالترياج بمصر"><strong>Benign Hyperventilation Syndrome</strong><br>(نوبة الذعر وفرط التنفس النقي)</td>
+                <td data-label="الفيزياء الباثوفسيولوجية الجزيئية">استنفار سمبثاوي مؤقت من اللوزة الدماغية مع طرد الـ <span class="en-term">PaCO2</span> وهبوط الكالسيوم الأيوني.</td>
+                <td data-label="البصمة السريرية الحاكمة بجانب السرير">لهث سريع، تشنج كف الأصابع واليدين بالـ <span class="en-term">Carpopedal Spasm</span>، وأطراف دافئة.</td>
+                <td data-label="مؤشر القياس الحاسم ( SI &amp; SpO2 )"><span class="en-term">SI &lt; 0.8</span> متزامن بصرامة مع تشبع أكسجين مثالي <span class="en-term">SpO2 = 99–100%</span>.</td>
+                <td data-label="القرار الإكلينيكي وحوكمة المسار بالطوارئ">الخط الأصفر الحذر؛ التهدئة السلوكية، منع كيس الورق الخانق، ورسم قلب لاستبعاد الشرايين التاجية.</td>
               </tr>
               <tr>
-                <td><strong>Obstructive Pulmonary Crash</strong><br>(كابوس الجلطة الرئوية الجارفة <span class="en-term">Massive PE</span>)</td>
-                <td>انسداد ميكانيكي حاد بمجرى الشريان الرئوي الأكبر يمنع تبادل الغازات وضخ البطين الأيمن.</td>
-                <td>لهث سريع، ألم شديد ومفاجئ بالصدر، احتقان أوردة الرقبة، وأطراف مثلجة زرقاء شاحبة.</td>
-                <td><span class="en-term">Shock Index &ge; 1.0</span> متزامن مع سقوط الأكسجين <span class="en-term">SpO2 &lt; 92–94%</span>.</td>
-                <td>الخط الأحمر الصاعق؛ غرفة الصدمات فوراً، أكسجين عالي التدفق، <span class="en-term">POCUS</span>، وبروتوكول الإذابة <span class="en-term">Thrombolysis / Anticoagulation</span>.</td>
+                <td data-label="الفئة الهيموديناميكية بالترياج بمصر"><strong>Obstructive Pulmonary Crash</strong><br>(كابوس الجلطة الرئوية الجارفة <span class="en-term">Massive PE</span>)</td>
+                <td data-label="الفيزياء الباثوفسيولوجية الجزيئية">انسداد ميكانيكي حاد بمجرى الشريان الرئوي الأكبر يمنع تبادل الغازات وضخ البطين الأيمن.</td>
+                <td data-label="البصمة السريرية الحاكمة بجانب السرير">لهث سريع، ألم شديد ومفاجئ بالصدر، احتقان أوردة الرقبة، وأطراف مثلجة زرقاء شاحبة.</td>
+                <td data-label="مؤشر القياس الحاسم ( SI &amp; SpO2 )"><span class="en-term">Shock Index &ge; 1.0</span> متزامن مع سقوط الأكسجين <span class="en-term">SpO2 &lt; 92–94%</span>.</td>
+                <td data-label="القرار الإكلينيكي وحوكمة المسار بالطوارئ">الخط الأحمر الصاعق؛ غرفة الصدمات فوراً، أكسجين عالي التدفق، <span class="en-term">POCUS</span>، وبروتوكول الإذابة <span class="en-term">Thrombolysis / Anticoagulation</span>.</td>
               </tr>
               <tr>
-                <td><strong>Compensated Metabolic Emergency</strong><br>(فرط تنفس معاوض لحموضة الدم <span class="en-term">DKA</span>)</td>
-                <td>محاولة الرئة لطرد الـ <span class="en-term">CO2</span> لتعويض حموضة الدم الأيضية الكارثية بالـ <span class="en-term">DKA</span> أو التسمم بالساليسيلات.</td>
-                <td>لهث عميق جداً ومتلاحق الوتيرة (<span class="en-term">Kussmaul Breathing</span>)، رائحة الأسيتون بالفم، وجفاف الجلد.</td>
-                <td>مؤشر صدمة متغير مع سكر دم عشوائي متفجر يتجاوز <span class="en-term">RBS &gt; 250–300 mg/dL</span>.</td>
-                <td>الخط الأحمر الباطني؛ حظر المهدئات تماماً، غرس الكانيولات الكبرى، وبدء بروتوكول السوائل والإنسولين للـ <span class="en-term">DKA</span>.</td>
+                <td data-label="الفئة الهيموديناميكية بالترياج بمصر"><strong>Compensated Metabolic Emergency</strong><br>(فرط تنفس معاوض لحموضة الدم <span class="en-term">DKA</span>)</td>
+                <td data-label="الفيزياء الباثوفسيولوجية الجزيئية">محاولة الرئة لطرد الـ <span class="en-term">CO2</span> لتعويض حموضة الدم الأيضية الكارثية بالـ <span class="en-term">DKA</span> أو التسمم بالساليسيلات.</td>
+                <td data-label="البصمة السريرية الحاكمة بجانب السرير">لهث عميق جداً ومتلاحق الوتيرة (<span class="en-term">Kussmaul Breathing</span>)، رائحة الأسيتون بالفم، وجفاف الجلد.</td>
+                <td data-label="مؤشر القياس الحاسم ( SI &amp; SpO2 )">مؤشر صدمة متغير مع سكر دم عشوائي متفجر يتجاوز <span class="en-term">RBS &gt; 250–300 mg/dL</span>.</td>
+                <td data-label="القرار الإكلينيكي وحوكمة المسار بالطوارئ">الخط الأحمر الباطني؛ حظر المهدئات تماماً، غرس الكانيولات الكبرى، وبدء بروتوكول السوائل والإنسولين للـ <span class="en-term">DKA</span>.</td>
               </tr>
             </tbody>
           </table>
@@ -1249,34 +1292,34 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>Massive / Submassive Pulmonary Embolism (PE)</strong></td>
-                <td>يسبب ضيق تنفس مفاجئ، خفقان، وإحساس بالموت الوشيك (<span class="en-term">Angor Animi</span>).</td>
-                <td><span class="en-term">SpO2 &lt; 94%</span>، <span class="en-term">Shock Index &ge; 1.0</span>، حبوب منع حمل / جراحة حديثة / تورم ساق (<span class="en-term">Wells Score</span>).</td>
-                <td><span class="en-term">Pulse Oximetry, ABG, ECG (Sinus Tachycardia / S1Q3T3), POCUS DVT/RV, D-Dimer / CTPA</span>.</td>
+                <td data-label="القاتل العضوي المتنكر كـ &quot;نوبة ذعر&quot;"><strong>Massive / Submassive Pulmonary Embolism (PE)</strong></td>
+                <td data-label="آلية الخداع السريري والتشابه">يسبب ضيق تنفس مفاجئ، خفقان، وإحساس بالموت الوشيك (<span class="en-term">Angor Animi</span>).</td>
+                <td data-label="العلامة الفارقة بجانب السرير ( Red Flag Clues )"><span class="en-term">SpO2 &lt; 94%</span>، <span class="en-term">Shock Index &ge; 1.0</span>، حبوب منع حمل / جراحة حديثة / تورم ساق (<span class="en-term">Wells Score</span>).</td>
+                <td data-label="أداة الحسم الإلزامية في أول 10 دقائق"><span class="en-term">Pulse Oximetry, ABG, ECG (Sinus Tachycardia / S1Q3T3), POCUS DVT/RV, D-Dimer / CTPA</span>.</td>
               </tr>
               <tr>
-                <td><strong>Acute Myocardial Infarction (ACS / STEMI)</strong></td>
-                <td>ثقل بالصدر، عرق بارد، غثيان، وذعر حاد (خاصة في النساء ومرضى السكر).</td>
-                <td>ألم يمتد للذراع الأيسر أو الفك، عوامل خطورة وعائية، أو تغيرات مقاطع <span class="en-term">ST-T</span>.</td>
-                <td><span class="en-term">12-Lead ECG within 10 min + High-Sensitivity Cardiac Troponin</span>.</td>
+                <td data-label="القاتل العضوي المتنكر كـ &quot;نوبة ذعر&quot;"><strong>Acute Myocardial Infarction (ACS / STEMI)</strong></td>
+                <td data-label="آلية الخداع السريري والتشابه">ثقل بالصدر، عرق بارد، غثيان، وذعر حاد (خاصة في النساء ومرضى السكر).</td>
+                <td data-label="العلامة الفارقة بجانب السرير ( Red Flag Clues )">ألم يمتد للذراع الأيسر أو الفك، عوامل خطورة وعائية، أو تغيرات مقاطع <span class="en-term">ST-T</span>.</td>
+                <td data-label="أداة الحسم الإلزامية في أول 10 دقائق"><span class="en-term">12-Lead ECG within 10 min + High-Sensitivity Cardiac Troponin</span>.</td>
               </tr>
               <tr>
-                <td><strong>Spontaneous / Tension Pneumothorax</strong></td>
-                <td>ألم صدري مفاجئ ونهجان حاد في شاب طويل ونحيف أو مدخن.</td>
-                <td>غياب أصوات التنفس في جهة واحدة، رنين طبلي (<span class="en-term">Hyperresonance</span>)، وانحراف القصبة الهوائية.</td>
-                <td><span class="en-term">Bedside POCUS (Absent Lung Sliding + Barcode Sign + Lung Point)</span>.</td>
+                <td data-label="القاتل العضوي المتنكر كـ &quot;نوبة ذعر&quot;"><strong>Spontaneous / Tension Pneumothorax</strong></td>
+                <td data-label="آلية الخداع السريري والتشابه">ألم صدري مفاجئ ونهجان حاد في شاب طويل ونحيف أو مدخن.</td>
+                <td data-label="العلامة الفارقة بجانب السرير ( Red Flag Clues )">غياب أصوات التنفس في جهة واحدة، رنين طبلي (<span class="en-term">Hyperresonance</span>)، وانحراف القصبة الهوائية.</td>
+                <td data-label="أداة الحسم الإلزامية في أول 10 دقائق"><span class="en-term">Bedside POCUS (Absent Lung Sliding + Barcode Sign + Lung Point)</span>.</td>
               </tr>
               <tr>
-                <td><strong>Acute Severe Asthma / Dynamic Bronchospasm</strong></td>
-                <td>ضيق صدر خانق، سرعة تنفس، وتوتر شديد.</td>
-                <td>تطاول الزفير مع تزييق بالصدر (<span class="en-term">Expiratory Wheezes</span>) أو <span class="en-term">Silent Chest</span> وهبوط <span class="en-term">SpO2</span>.</td>
-                <td>سماعة الطبيب + <span class="en-term">Peak Expiratory Flow / SpO2</span> (حظر تام لحاصرات بيتا <span class="trade-pill">Inderal</span>!).</td>
+                <td data-label="القاتل العضوي المتنكر كـ &quot;نوبة ذعر&quot;"><strong>Acute Severe Asthma / Dynamic Bronchospasm</strong></td>
+                <td data-label="آلية الخداع السريري والتشابه">ضيق صدر خانق، سرعة تنفس، وتوتر شديد.</td>
+                <td data-label="العلامة الفارقة بجانب السرير ( Red Flag Clues )">تطاول الزفير مع تزييق بالصدر (<span class="en-term">Expiratory Wheezes</span>) أو <span class="en-term">Silent Chest</span> وهبوط <span class="en-term">SpO2</span>.</td>
+                <td data-label="أداة الحسم الإلزامية في أول 10 دقائق">سماعة الطبيب + <span class="en-term">Peak Expiratory Flow / SpO2</span> (حظر تام لحاصرات بيتا <span class="trade-pill">Inderal</span>!).</td>
               </tr>
               <tr>
-                <td><strong>Paroxysmal Supraventricular Tachycardia (SVT)</strong></td>
-                <td>خفقان مفاجئ، ضيق نفس، ودوخة يشبه نوبة الهلع تماماً.</td>
-                <td>نبض منتظم يتجاوز <span class="en-term">160–220 bpm</span> يبدأ وينتهي فجأة مع غياب موجات P الطبيعية.</td>
-                <td><span class="en-term">12-Lead ECG</span> (في الذعر النقي لا يتجاوز الـ <span class="en-term">Sinus Tachycardia</span> عادة 110–140 bpm مع موجات P طبيعية).</td>
+                <td data-label="القاتل العضوي المتنكر كـ &quot;نوبة ذعر&quot;"><strong>Paroxysmal Supraventricular Tachycardia (SVT)</strong></td>
+                <td data-label="آلية الخداع السريري والتشابه">خفقان مفاجئ، ضيق نفس، ودوخة يشبه نوبة الهلع تماماً.</td>
+                <td data-label="العلامة الفارقة بجانب السرير ( Red Flag Clues )">نبض منتظم يتجاوز <span class="en-term">160–220 bpm</span> يبدأ وينتهي فجأة مع غياب موجات P الطبيعية.</td>
+                <td data-label="أداة الحسم الإلزامية في أول 10 دقائق"><span class="en-term">12-Lead ECG</span> (في الذعر النقي لا يتجاوز الـ <span class="en-term">Sinus Tachycardia</span> عادة 110–140 bpm مع موجات P طبيعية).</td>
               </tr>
             </tbody>
           </table>
@@ -1317,32 +1360,32 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>ABG Profile (Type 1)</strong></td>
-                <td><span class="en-term">pH &gt; 7.45</span> مرتفع قلوياً، <span class="en-term">PaCO2 &lt; 30 mmHg</span> منخفض، <span class="en-term">HCO3 = 22–24 mEq/L</span> طبيعي.</td>
-                <td>قلوية تنفسية حادة نقية غير معاوضة بفعل طرد الغاز باللهث.</td>
-                <td><span class="en-term">Acute Respiratory Alkalosis</span> (متلازمة فرط التنفس النفسي النقي).</td>
-                <td>الخط الآمن؛ التهدئة السلوكية، التنفس البطني البطيء، حظر كيس الورق، والتحضير للـ <span class="en-term">Anxiolytics</span> بحذر.</td>
+                <td data-label="المؤشر المعملي والأيوني المستهدف"><strong>ABG Profile (Type 1)</strong></td>
+                <td data-label="القراءة الرقمية الحركية بالتقرير الشرياني"><span class="en-term">pH &gt; 7.45</span> مرتفع قلوياً، <span class="en-term">PaCO2 &lt; 30 mmHg</span> منخفض، <span class="en-term">HCO3 = 22–24 mEq/L</span> طبيعي.</td>
+                <td data-label="الدلالة الباثوفسيولوجية الخلوية بالجسد">قلوية تنفسية حادة نقية غير معاوضة بفعل طرد الغاز باللهث.</td>
+                <td data-label="الهوية التشخيصية الحاكمة"><span class="en-term">Acute Respiratory Alkalosis</span> (متلازمة فرط التنفس النفسي النقي).</td>
+                <td data-label="القرار الإكلينيكي وحوكمة مسار قلمك فوراً">الخط الآمن؛ التهدئة السلوكية، التنفس البطني البطيء، حظر كيس الورق، والتحضير للـ <span class="en-term">Anxiolytics</span> بحذر.</td>
               </tr>
               <tr>
-                <td><strong>ABG Profile (Type 2)</strong></td>
-                <td><span class="en-term">pH &lt; 7.35</span> منخفض حامضياً، <span class="en-term">HCO3 &lt; 12 mEq/L</span> منهار، <span class="en-term">PaCO2 &lt; 28 mmHg</span> منخفض تعويضاً.</td>
-                <td>حموضة أيضية جائرة معاوضة بجرار ميكانيكي تنفسي (<span class="en-term">Kussmaul</span>).</td>
-                <td><span class="en-term">Compensated Metabolic Acidosis</span> (غيبوبة <span class="en-term">DKA</span> أو تسمم حاد).</td>
-                <td><strong>الاستنفار الباطني الصاعق:</strong> حظر المهدئات تماماً (تقتل المريض!)، وفتح خطوط السوائل والإنسولين لعلاج الـ <span class="en-term">DKA</span>.</td>
+                <td data-label="المؤشر المعملي والأيوني المستهدف"><strong>ABG Profile (Type 2)</strong></td>
+                <td data-label="القراءة الرقمية الحركية بالتقرير الشرياني"><span class="en-term">pH &lt; 7.35</span> منخفض حامضياً، <span class="en-term">HCO3 &lt; 12 mEq/L</span> منهار، <span class="en-term">PaCO2 &lt; 28 mmHg</span> منخفض تعويضاً.</td>
+                <td data-label="الدلالة الباثوفسيولوجية الخلوية بالجسد">حموضة أيضية جائرة معاوضة بجرار ميكانيكي تنفسي (<span class="en-term">Kussmaul</span>).</td>
+                <td data-label="الهوية التشخيصية الحاكمة"><span class="en-term">Compensated Metabolic Acidosis</span> (غيبوبة <span class="en-term">DKA</span> أو تسمم حاد).</td>
+                <td data-label="القرار الإكلينيكي وحوكمة مسار قلمك فوراً"><strong>الاستنفار الباطني الصاعق:</strong> حظر المهدئات تماماً (تقتل المريض!)، وفتح خطوط السوائل والإنسولين لعلاج الـ <span class="en-term">DKA</span>.</td>
               </tr>
               <tr>
-                <td><strong>Cardiac Troponin &amp; D-Dimer</strong></td>
-                <td>صعود فوق النطاق الحرج للمعمل (مع معايير <span class="en-term">Wells / Geneva</span>).</td>
-                <td>نخر بعضلة القلب أو خثرة في الشريان الرئوي.</td>
-                <td><span class="en-term">Acute MI / Pulmonary Embolism</span>.</td>
-                <td>تفعيل بروتوكول القسطرة (<span class="en-term">Primary PCI</span>) أو مضادات التجلط والـ <span class="en-term">CTPA</span> فوراً.</td>
+                <td data-label="المؤشر المعملي والأيوني المستهدف"><strong>Cardiac Troponin &amp; D-Dimer</strong></td>
+                <td data-label="القراءة الرقمية الحركية بالتقرير الشرياني">صعود فوق النطاق الحرج للمعمل (مع معايير <span class="en-term">Wells / Geneva</span>).</td>
+                <td data-label="الدلالة الباثوفسيولوجية الخلوية بالجسد">نخر بعضلة القلب أو خثرة في الشريان الرئوي.</td>
+                <td data-label="الهوية التشخيصية الحاكمة"><span class="en-term">Acute MI / Pulmonary Embolism</span>.</td>
+                <td data-label="القرار الإكلينيكي وحوكمة مسار قلمك فوراً">تفعيل بروتوكول القسطرة (<span class="en-term">Primary PCI</span>) أو مضادات التجلط والـ <span class="en-term">CTPA</span> فوراً.</td>
               </tr>
               <tr>
-                <td><strong>Ionized Calcium Level</strong></td>
-                <td>انخفاض حاد تحت عتبة <span class="en-term">&lt; 1.1 mmol/L</span> الفسيولوجية (رغم ثبات الكالسيوم الكلي).</td>
-                <td>احتجاز الكالسيوم الحر فوق الألبومين، وتفجر فرط استثارة الأعصاب الطرفية.</td>
-                <td><span class="en-term">Functional Ionized Hypocalcemia</span>.</td>
-                <td>التهدئة وضبط معدل التنفس يعيد الكالسيوم لمساره؛ وفي التشنج المؤلم الشديد يحقن أمبول <span class="generic-pill">Calcium Gluconate 10%</span> ببطء وريدياً.</td>
+                <td data-label="المؤشر المعملي والأيوني المستهدف"><strong>Ionized Calcium Level</strong></td>
+                <td data-label="القراءة الرقمية الحركية بالتقرير الشرياني">انخفاض حاد تحت عتبة <span class="en-term">&lt; 1.1 mmol/L</span> الفسيولوجية (رغم ثبات الكالسيوم الكلي).</td>
+                <td data-label="الدلالة الباثوفسيولوجية الخلوية بالجسد">احتجاز الكالسيوم الحر فوق الألبومين، وتفجر فرط استثارة الأعصاب الطرفية.</td>
+                <td data-label="الهوية التشخيصية الحاكمة"><span class="en-term">Functional Ionized Hypocalcemia</span>.</td>
+                <td data-label="القرار الإكلينيكي وحوكمة مسار قلمك فوراً">التهدئة وضبط معدل التنفس يعيد الكالسيوم لمساره؛ وفي التشنج المؤلم الشديد يحقن أمبول <span class="generic-pill">Calcium Gluconate 10%</span> ببطء وريدياً.</td>
               </tr>
             </tbody>
           </table>
@@ -1402,32 +1445,32 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>علامة تروسو العصبية (<span class="en-term">Trousseau's Test</span>)</strong></td>
-                <td>إيجابية (<span class="en-term">Carpopedal Spasm</span>) بسبب القلوية التنفسية الحادة.</td>
-                <td>سلبية غالباً؛ المريض يعاني من نقص أكسجين وصدمة انسدادية.</td>
-                <td>سلبية؛ المريض يصارع ميكانيكياً بجدار صدره.</td>
-                <td>تهدئة التنفس، أو حقن أمبول <span class="generic-pill">Calcium Gluconate 10%</span> ببطء شديد لو استمر التشنج المؤلم.</td>
+                <td data-label="معيار الفحص بجانب السرير"><strong>علامة تروسو العصبية (<span class="en-term">Trousseau's Test</span>)</strong></td>
+                <td data-label="المشهد في نوبة الذعر النقية ( Pure Panic )">إيجابية (<span class="en-term">Carpopedal Spasm</span>) بسبب القلوية التنفسية الحادة.</td>
+                <td data-label="المشهد في الجلطة الرئوية ( Massive PE )">سلبية غالباً؛ المريض يعاني من نقص أكسجين وصدمة انسدادية.</td>
+                <td data-label="المشهد في الاسترواح الصدري ( Pneumothorax )">سلبية؛ المريض يصارع ميكانيكياً بجدار صدره.</td>
+                <td data-label="القرار الإكلينيكي والإنقاذي لقلمك فوراً">تهدئة التنفس، أو حقن أمبول <span class="generic-pill">Calcium Gluconate 10%</span> ببطء شديد لو استمر التشنج المؤلم.</td>
               </tr>
               <tr>
-                <td><strong>زحلقة الرئة بالسونار (<span class="en-term">Lung Sliding</span>)</strong></td>
-                <td>موجودة ونشطة (<span class="en-term">Seashore Sign</span>) بالجانبين.</td>
-                <td>موجودة وسليمة بالجانبين.</td>
-                <td>منعدمة ومتجمدة (<span class="en-term">Absent Sliding + Barcode Sign</span>).</td>
-                <td>في غياب الزحلقة: استنفار جراحي فوري وغرس إبرة تفريغ الصدر (<span class="en-term">14G Needle Decompression</span>).</td>
+                <td data-label="معيار الفحص بجانب السرير"><strong>زحلقة الرئة بالسونار (<span class="en-term">Lung Sliding</span>)</strong></td>
+                <td data-label="المشهد في نوبة الذعر النقية ( Pure Panic )">موجودة ونشطة (<span class="en-term">Seashore Sign</span>) بالجانبين.</td>
+                <td data-label="المشهد في الجلطة الرئوية ( Massive PE )">موجودة وسليمة بالجانبين.</td>
+                <td data-label="المشهد في الاسترواح الصدري ( Pneumothorax )">منعدمة ومتجمدة (<span class="en-term">Absent Sliding + Barcode Sign</span>).</td>
+                <td data-label="القرار الإكلينيكي والإنقاذي لقلمك فوراً">في غياب الزحلقة: استنفار جراحي فوري وغرس إبرة تفريغ الصدر (<span class="en-term">14G Needle Decompression</span>).</td>
               </tr>
               <tr>
-                <td><strong>خطوط الرئة بالسونار (<span class="en-term">A-Lines vs B-Lines</span>)</strong></td>
-                <td>ظهور خطوط الـ <span class="en-term">A-Lines</span> الأفقية الجافة الطبيعية.</td>
-                <td>ظهور خطوط الـ <span class="en-term">A-Lines</span> الجافة (فخ يخدع الطبيب غير اليقظ!).</td>
-                <td>غياب العلامات الطبيعية مع ظهور <span class="en-term">Lung Point</span>.</td>
-                <td>وجود <span class="en-term">A-Lines</span> مع نقص أكسجين يحتم النزول فوراً بالبروب لفحص أوردة الساق والبطين الأيمن!</td>
+                <td data-label="معيار الفحص بجانب السرير"><strong>خطوط الرئة بالسونار (<span class="en-term">A-Lines vs B-Lines</span>)</strong></td>
+                <td data-label="المشهد في نوبة الذعر النقية ( Pure Panic )">ظهور خطوط الـ <span class="en-term">A-Lines</span> الأفقية الجافة الطبيعية.</td>
+                <td data-label="المشهد في الجلطة الرئوية ( Massive PE )">ظهور خطوط الـ <span class="en-term">A-Lines</span> الجافة (فخ يخدع الطبيب غير اليقظ!).</td>
+                <td data-label="المشهد في الاسترواح الصدري ( Pneumothorax )">غياب العلامات الطبيعية مع ظهور <span class="en-term">Lung Point</span>.</td>
+                <td data-label="القرار الإكلينيكي والإنقاذي لقلمك فوراً">وجود <span class="en-term">A-Lines</span> مع نقص أكسجين يحتم النزول فوراً بالبروب لفحص أوردة الساق والبطين الأيمن!</td>
               </tr>
               <tr>
-                <td><strong>ضغط أوردة الساق (<span class="en-term">DVT Compression</span>)</strong></td>
-                <td>انخماص كامل ومرن لكافة الأوردة (<span class="en-term">Normal Collapse</span>).</td>
-                <td>انسداد وصمود للوريد يرفض الانخماص (<span class="en-term">Non-Compressible DVT</span>).</td>
-                <td>انخماص طبيعي للأوردة العميقة.</td>
-                <td>رصد <span class="en-term">DVT</span> مع لهث وهبوط <span class="en-term">SpO2</span> يعني بدء مضادات التجلط الوريدية (<span class="generic-pill">UFH / Thrombolysis</span>) فوراً.</td>
+                <td data-label="معيار الفحص بجانب السرير"><strong>ضغط أوردة الساق (<span class="en-term">DVT Compression</span>)</strong></td>
+                <td data-label="المشهد في نوبة الذعر النقية ( Pure Panic )">انخماص كامل ومرن لكافة الأوردة (<span class="en-term">Normal Collapse</span>).</td>
+                <td data-label="المشهد في الجلطة الرئوية ( Massive PE )">انسداد وصمود للوريد يرفض الانخماص (<span class="en-term">Non-Compressible DVT</span>).</td>
+                <td data-label="المشهد في الاسترواح الصدري ( Pneumothorax )">انخماص طبيعي للأوردة العميقة.</td>
+                <td data-label="القرار الإكلينيكي والإنقاذي لقلمك فوراً">رصد <span class="en-term">DVT</span> مع لهث وهبوط <span class="en-term">SpO2</span> يعني بدء مضادات التجلط الوريدية (<span class="generic-pill">UFH / Thrombolysis</span>) فوراً.</td>
               </tr>
             </tbody>
           </table>
@@ -1505,18 +1548,18 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>The Foundation Line</strong><br>(البناء الوقائي المستدام)</td>
-                <td><span class="generic-pill">Escitalopram / Sertraline</span><br>(<span class="brand-crown">👑 Cipralex / Lustral</span> بجرعات ميكروسكوبية بدئية).</td>
-                <td>كبح ناقل الـ <span class="en-term">SERT</span> لرفع السيروتونين ببطء وعمل <span class="en-term">5-HT2C Down-regulation</span>.</td>
-                <td>مستمر لـ <strong>6 أشهر إلى سنة</strong> كحد أدنى بعد الاستقرار الكامل.</td>
-                <td><strong>فخ الـ <span class="en-term">Paradoxical Agitation</span>:</strong> تفجير نوبة ذعر وهياج صاعق لو بدأت بالجرعة الكاملة من اليوم الأول.</td>
+                <td data-label="المرحلة العلاجية والدوائية"><strong>The Foundation Line</strong><br>(البناء الوقائي المستدام)</td>
+                <td data-label="الصنف الجزيئي المختار بمصر"><span class="generic-pill">Escitalopram / Sertraline</span><br>(<span class="brand-crown">👑 Cipralex / Lustral</span> بجرعات ميكروسكوبية بدئية).</td>
+                <td data-label="دور وهندسة الجزيء بمشبك الخلايا">كبح ناقل الـ <span class="en-term">SERT</span> لرفع السيروتونين ببطء وعمل <span class="en-term">5-HT2C Down-regulation</span>.</td>
+                <td data-label="النطاق الزمني الحركي الصارم">مستمر لـ <strong>6 أشهر إلى سنة</strong> كحد أدنى بعد الاستقرار الكامل.</td>
+                <td data-label="كابوس الاختراق وفخ السمية لقلمك ( The Trap )"><strong>فخ الـ <span class="en-term">Paradoxical Agitation</span>:</strong> تفجير نوبة ذعر وهياج صاعق لو بدأت بالجرعة الكاملة من اليوم الأول.</td>
               </tr>
               <tr>
-                <td><strong>The Temporary Bridge</strong><br>(درع التغطية الحمائي الفوري)</td>
-                <td><span class="generic-pill">Alprazolam / Clonazepam</span><br>(<span class="trade-pill">Xanax / Restolam / Amotril</span>).</td>
-                <td>فتح قنوات الكلورايد عبر <span class="en-term">GABA-A</span> لتهدئة الأدرينالين واللوزة فوراً ريثما يعمل الـ <span class="en-term">SSRI</span>.</td>
-                <td>محصور بصرامة بين <strong>أول 2 إلى 4 أسابيع فقط</strong> ثم سحب تدريجي (<span class="en-term">-0.25mg / week</span>).</td>
-                <td><strong>فخ الـ <span class="en-term">Dependence &amp; Rebound Panic</span>:</strong> خطر الاعتماد والانسحاب العاصف لو استمر فوق شهرين أو أوقف فجأة.</td>
+                <td data-label="المرحلة العلاجية والدوائية"><strong>The Temporary Bridge</strong><br>(درع التغطية الحمائي الفوري)</td>
+                <td data-label="الصنف الجزيئي المختار بمصر"><span class="generic-pill">Alprazolam / Clonazepam</span><br>(<span class="trade-pill">Xanax / Restolam / Amotril</span>).</td>
+                <td data-label="دور وهندسة الجزيء بمشبك الخلايا">فتح قنوات الكلورايد عبر <span class="en-term">GABA-A</span> لتهدئة الأدرينالين واللوزة فوراً ريثما يعمل الـ <span class="en-term">SSRI</span>.</td>
+                <td data-label="النطاق الزمني الحركي الصارم">محصور بصرامة بين <strong>أول 2 إلى 4 أسابيع فقط</strong> ثم سحب تدريجي (<span class="en-term">-0.25mg / week</span>).</td>
+                <td data-label="كابوس الاختراق وفخ السمية لقلمك ( The Trap )"><strong>فخ الـ <span class="en-term">Dependence &amp; Rebound Panic</span>:</strong> خطر الاعتماد والانسحاب العاصف لو استمر فوق شهرين أو أوقف فجأة.</td>
               </tr>
             </tbody>
           </table>
@@ -1556,22 +1599,22 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>Young Female + Hysterical Crying + Tachypnea</strong></td>
-                <td>انسداد ميكانيكي حاد في الشرايين الرئوية يطلق منعكس رعب حشوي بالدماغ (خاصة مع حبوب منع الحمل).</td>
-                <td>فخ تفويت الـ <span class="en-term">Atypical Pulmonary Embolism</span> المتنكرة في زي بكاء وهستيريا زعل بمصر.</td>
-                <td>الحظر المطلق للشطب السريع؛ قياس الـ <span class="en-term">SpO2</span> وحساب الـ <span class="en-term">Shock Index</span> وسحب <span class="en-term">ABG / D-Dimer</span> فوراً.</td>
+                <td data-label="المشهد الإكلينيكي والحركي بالاستقبال"><strong>Young Female + Hysterical Crying + Tachypnea</strong></td>
+                <td data-label="الباثوفسيولوجيا والخطر البيولوجي الكامن">انسداد ميكانيكي حاد في الشرايين الرئوية يطلق منعكس رعب حشوي بالدماغ (خاصة مع حبوب منع الحمل).</td>
+                <td data-label="الخط الأحمر والخرق المحيط بقلمك ( The Trap )">فخ تفويت الـ <span class="en-term">Atypical Pulmonary Embolism</span> المتنكرة في زي بكاء وهستيريا زعل بمصر.</td>
+                <td data-label="المسار الطبي والقرار الإنقاذي الفوري">الحظر المطلق للشطب السريع؛ قياس الـ <span class="en-term">SpO2</span> وحساب الـ <span class="en-term">Shock Index</span> وسحب <span class="en-term">ABG / D-Dimer</span> فوراً.</td>
               </tr>
               <tr>
-                <td><strong>Acute Hyperventilation + Dropped SpO2</strong></td>
-                <td>مجاعة خلوية حقيقية ونقص أكسجين حاد يدفع الرئة للهث الإنقاذي لجمع الهواء.</td>
-                <td><strong>فخ كيس الورق الخانق (<span class="en-term">Paper Bag Rebreathing</span>):</strong> يخنق المريض ويقتله برفع الـ <span class="en-term">CO2</span> فوق نقص الأكسجين (<span class="en-term">Asystole</span>).</td>
-                <td><strong>الحظر المطلق والقاطع لكيس الورق؛</strong> ضخ الأكسجين الحجمي العالي فوراً وعلاج السبب الميكانيكي.</td>
+                <td data-label="المشهد الإكلينيكي والحركي بالاستقبال"><strong>Acute Hyperventilation + Dropped SpO2</strong></td>
+                <td data-label="الباثوفسيولوجيا والخطر البيولوجي الكامن">مجاعة خلوية حقيقية ونقص أكسجين حاد يدفع الرئة للهث الإنقاذي لجمع الهواء.</td>
+                <td data-label="الخط الأحمر والخرق المحيط بقلمك ( The Trap )"><strong>فخ كيس الورق الخانق (<span class="en-term">Paper Bag Rebreathing</span>):</strong> يخنق المريض ويقتله برفع الـ <span class="en-term">CO2</span> فوق نقص الأكسجين (<span class="en-term">Asystole</span>).</td>
+                <td data-label="المسار الطبي والقرار الإنقاذي الفوري"><strong>الحظر المطلق والقاطع لكيس الورق؛</strong> ضخ الأكسجين الحجمي العالي فوراً وعلاج السبب الميكانيكي.</td>
               </tr>
               <tr>
-                <td><strong>Chest Tightness + Severe Paresthesia</strong></td>
-                <td>قلوية تنفسية حادة تحتجز الكالسيوم الأيوني فوق الألبومين، أو متلازمة تاجية حادة متخفية.</td>
-                <td>فخ وسم المريض بالتمارض دون نفي الجلطة التاجية برسم القلب والتروبونين المعملي.</td>
-                <td>تمرير ورقة رسم القلب (<span class="en-term">12-Lead ECG</span>) خلال أول 10 دقائق، وسحب عينة <span class="en-term">hs-Troponin</span>.</td>
+                <td data-label="المشهد الإكلينيكي والحركي بالاستقبال"><strong>Chest Tightness + Severe Paresthesia</strong></td>
+                <td data-label="الباثوفسيولوجيا والخطر البيولوجي الكامن">قلوية تنفسية حادة تحتجز الكالسيوم الأيوني فوق الألبومين، أو متلازمة تاجية حادة متخفية.</td>
+                <td data-label="الخط الأحمر والخرق المحيط بقلمك ( The Trap )">فخ وسم المريض بالتمارض دون نفي الجلطة التاجية برسم القلب والتروبونين المعملي.</td>
+                <td data-label="المسار الطبي والقرار الإنقاذي الفوري">تمرير ورقة رسم القلب (<span class="en-term">12-Lead ECG</span>) خلال أول 10 دقائق، وسحب عينة <span class="en-term">hs-Troponin</span>.</td>
               </tr>
             </tbody>
           </table>
@@ -1924,60 +1967,60 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>SSRI — الخط الوقائي الأول</strong></td>
-                <td><span class="generic-pill">Escitalopram Oxalate</span></td>
-                <td><span class="brand-crown">👑 Cipralex 10 mg</span> <span class="trade-pill">Escita 10 mg</span> <span class="trade-pill">Ciprapro 10 mg</span></td>
-                <td><strong>Start Low:</strong> 2.5–5 مجم صباحاً لمدة 7–10 أيام، ثم يرفع إلى 10 مجم يومياً لمدة 6–12 شهراً.</td>
-                <td>البدء بـ 10–20 مجم من أول يوم يفجر <span class="en-term">5-HT2C Paradoxical Agitation</span>؛ راقب الـ <span class="en-term">QTc</span>.</td>
+                <td data-label="المجموعة الدوائية"><strong>SSRI — الخط الوقائي الأول</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Escitalopram Oxalate</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Cipralex 10 mg</span> <span class="trade-pill">Escita 10 mg</span> <span class="trade-pill">Ciprapro 10 mg</span></td>
+                <td data-label="الجرعة والحركية الإكلينيكية"><strong>Start Low:</strong> 2.5–5 مجم صباحاً لمدة 7–10 أيام، ثم يرفع إلى 10 مجم يومياً لمدة 6–12 شهراً.</td>
+                <td data-label="التحذيرات والفخاخ الحاكمة ( Red Flags )">البدء بـ 10–20 مجم من أول يوم يفجر <span class="en-term">5-HT2C Paradoxical Agitation</span>؛ راقب الـ <span class="en-term">QTc</span>.</td>
               </tr>
               <tr>
-                <td><strong>SSRI — الخط الوقائي البديل</strong></td>
-                <td><span class="generic-pill">Sertraline HCl</span></td>
-                <td><span class="brand-crown">👑 Lustral 50 mg</span> <span class="trade-pill">Moodapex 50 mg</span> <span class="trade-pill">Sirto 50 mg</span></td>
-                <td><strong>Start Low:</strong> 25 مجم (نصف قرص) يومياً لمدة أسبوع، ثم 50–100 مجم يومياً.</td>
-                <td>آمن قلبياً؛ يلتزم بقاعدة التحميل التدريجي مع درع مهدئ أول 2–3 أسابيع.</td>
+                <td data-label="المجموعة الدوائية"><strong>SSRI — الخط الوقائي البديل</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Sertraline HCl</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Lustral 50 mg</span> <span class="trade-pill">Moodapex 50 mg</span> <span class="trade-pill">Sirto 50 mg</span></td>
+                <td data-label="الجرعة والحركية الإكلينيكية"><strong>Start Low:</strong> 25 مجم (نصف قرص) يومياً لمدة أسبوع، ثم 50–100 مجم يومياً.</td>
+                <td data-label="التحذيرات والفخاخ الحاكمة ( Red Flags )">آمن قلبياً؛ يلتزم بقاعدة التحميل التدريجي مع درع مهدئ أول 2–3 أسابيع.</td>
               </tr>
               <tr>
-                <td><strong>SSRI / SNRI إضافي</strong></td>
-                <td><span class="generic-pill">Paroxetine</span> / <span class="generic-pill">Venlafaxine XR</span></td>
-                <td><span class="brand-crown">👑 Seroxat CR 12.5/25 mg</span> <span class="trade-pill">Efexor XR 37.5/75 mg</span></td>
-                <td>Seroxat CR يبدأ بـ 12.5 مجم يومياً؛ Efexor XR يبدأ بـ 37.5 مجم يومياً.</td>
-                <td>ممنوع الإيقاف المفاجئ لتجنب متلازمة الانسحاب (<span class="en-term">Discontinuation Syndrome</span>).</td>
+                <td data-label="المجموعة الدوائية"><strong>SSRI / SNRI إضافي</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Paroxetine</span> / <span class="generic-pill">Venlafaxine XR</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Seroxat CR 12.5/25 mg</span> <span class="trade-pill">Efexor XR 37.5/75 mg</span></td>
+                <td data-label="الجرعة والحركية الإكلينيكية">Seroxat CR يبدأ بـ 12.5 مجم يومياً؛ Efexor XR يبدأ بـ 37.5 مجم يومياً.</td>
+                <td data-label="التحذيرات والفخاخ الحاكمة ( Red Flags )">ممنوع الإيقاف المفاجئ لتجنب متلازمة الانسحاب (<span class="en-term">Discontinuation Syndrome</span>).</td>
               </tr>
               <tr>
-                <td><strong>درع GABA-A سريع المفعول</strong></td>
-                <td><span class="generic-pill">Alprazolam</span></td>
-                <td><span class="brand-crown">👑 Xanax 0.25 / 0.5 mg</span> <span class="trade-pill">Restolam</span> <span class="trade-pill">Zolam</span></td>
-                <td>0.25–0.5 مجم عند النوبة أو مرتين يومياً لمدة <strong>2 إلى 4 أسابيع كحد أقصى</strong>.</td>
-                <td>جدول؛ يسحب تدريجياً بمعدل <span class="en-term">-0.25 mg every 5–7 days</span> لمنع الإدمان والـ <span class="en-term">Rebound Panic</span>.</td>
+                <td data-label="المجموعة الدوائية"><strong>درع GABA-A سريع المفعول</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Alprazolam</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Xanax 0.25 / 0.5 mg</span> <span class="trade-pill">Restolam</span> <span class="trade-pill">Zolam</span></td>
+                <td data-label="الجرعة والحركية الإكلينيكية">0.25–0.5 مجم عند النوبة أو مرتين يومياً لمدة <strong>2 إلى 4 أسابيع كحد أقصى</strong>.</td>
+                <td data-label="التحذيرات والفخاخ الحاكمة ( Red Flags )">جدول؛ يسحب تدريجياً بمعدل <span class="en-term">-0.25 mg every 5–7 days</span> لمنع الإدمان والـ <span class="en-term">Rebound Panic</span>.</td>
               </tr>
               <tr>
-                <td><strong>درع GABA-A متوسط المفعول</strong></td>
-                <td><span class="generic-pill">Clonazepam</span></td>
-                <td><span class="brand-crown">👑 Amotril 0.5 mg</span> <span class="trade-pill">Klozopam 0.5 / 2 mg</span> <span class="trade-pill">Rivotril</span></td>
-                <td>0.25–0.5 مجم مساءً أو مرتين يومياً لأول 2–4 أسابيع ثم سحب تدريجي.</td>
-                <td>عمر نصف أطول من الألبرازولام مما يجعل سحبه التدريجي أكثر سلاسة وأقل ارتداداً.</td>
+                <td data-label="المجموعة الدوائية"><strong>درع GABA-A متوسط المفعول</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Clonazepam</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Amotril 0.5 mg</span> <span class="trade-pill">Klozopam 0.5 / 2 mg</span> <span class="trade-pill">Rivotril</span></td>
+                <td data-label="الجرعة والحركية الإكلينيكية">0.25–0.5 مجم مساءً أو مرتين يومياً لأول 2–4 أسابيع ثم سحب تدريجي.</td>
+                <td data-label="التحذيرات والفخاخ الحاكمة ( Red Flags )">عمر نصف أطول من الألبرازولام مما يجعل سحبه التدريجي أكثر سلاسة وأقل ارتداداً.</td>
               </tr>
               <tr>
-                <td><strong>أمبول طوارئ (بحذر شديد)</strong></td>
-                <td><span class="generic-pill">Diazepam</span> / <span class="generic-pill">Midazolam</span></td>
-                <td><span class="trade-pill">Neuril 10mg/2ml Amp</span> <span class="trade-pill">Valium</span> <span class="trade-pill">Dormicum</span></td>
-                <td>الفموي أفضل دائماً؛ الوريدي يعطى ببطء شديد (2 مجم/دقيقة) فقط بعد نفي الـ <span class="en-term">DKA / Hypoxia</span>.</td>
-                <td><strong>الحقن الوريدي السريع يسبب توقف التنفس (<span class="en-term">Respiratory Arrest</span>)!</strong> الترياق: <span class="trade-pill">Anexate (Flumazenil)</span>.</td>
+                <td data-label="المجموعة الدوائية"><strong>أمبول طوارئ (بحذر شديد)</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Diazepam</span> / <span class="generic-pill">Midazolam</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="trade-pill">Neuril 10mg/2ml Amp</span> <span class="trade-pill">Valium</span> <span class="trade-pill">Dormicum</span></td>
+                <td data-label="الجرعة والحركية الإكلينيكية">الفموي أفضل دائماً؛ الوريدي يعطى ببطء شديد (2 مجم/دقيقة) فقط بعد نفي الـ <span class="en-term">DKA / Hypoxia</span>.</td>
+                <td data-label="التحذيرات والفخاخ الحاكمة ( Red Flags )"><strong>الحقن الوريدي السريع يسبب توقف التنفس (<span class="en-term">Respiratory Arrest</span>)!</strong> الترياق: <span class="trade-pill">Anexate (Flumazenil)</span>.</td>
               </tr>
               <tr>
-                <td><strong>علاج التشنج العضلي (Tetany)</strong></td>
-                <td><span class="generic-pill">Calcium Gluconate 10%</span></td>
-                <td><span class="brand-crown">👑 Calcium Gluconate 10% Amp (10 mL)</span></td>
-                <td>أمبول 10 مل مخفف على 50–100 مل محلول وريدي على مدار 10–15 دقيقة ببطء.</td>
-                <td>يعطى فقط في الـ <span class="en-term">Refractory Painful Carpopedal Spasm</span> مع نقص الكالسيوم الأيوني.</td>
+                <td data-label="المجموعة الدوائية"><strong>علاج التشنج العضلي (Tetany)</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Calcium Gluconate 10%</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Calcium Gluconate 10% Amp (10 mL)</span></td>
+                <td data-label="الجرعة والحركية الإكلينيكية">أمبول 10 مل مخفف على 50–100 مل محلول وريدي على مدار 10–15 دقيقة ببطء.</td>
+                <td data-label="التحذيرات والفخاخ الحاكمة ( Red Flags )">يعطى فقط في الـ <span class="en-term">Refractory Painful Carpopedal Spasm</span> مع نقص الكالسيوم الأيوني.</td>
               </tr>
               <tr>
-                <td><strong>مهدئ خفقان سمبثاوي (لغير الربو)</strong></td>
-                <td><span class="generic-pill">Propranolol</span> / <span class="generic-pill">Bisoprolol</span></td>
-                <td><span class="trade-pill">Inderal 10 mg</span> <span class="brand-crown">👑 Concor 2.5 mg (Cardioselective)</span></td>
-                <td>Inderal 10mg عند اللزوم للرعشة والخفقان في غير مرضى الصدر.</td>
-                <td><strong>حظر مطلق لـ <span class="trade-pill">Inderal</span> في مرضى الربو الشعبي (<span class="en-term">Fatal Bronchospasm</span>)!</strong></td>
+                <td data-label="المجموعة الدوائية"><strong>مهدئ خفقان سمبثاوي (لغير الربو)</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Propranolol</span> / <span class="generic-pill">Bisoprolol</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="trade-pill">Inderal 10 mg</span> <span class="brand-crown">👑 Concor 2.5 mg (Cardioselective)</span></td>
+                <td data-label="الجرعة والحركية الإكلينيكية">Inderal 10mg عند اللزوم للرعشة والخفقان في غير مرضى الصدر.</td>
+                <td data-label="التحذيرات والفخاخ الحاكمة ( Red Flags )"><strong>حظر مطلق لـ <span class="trade-pill">Inderal</span> في مرضى الربو الشعبي (<span class="en-term">Fatal Bronchospasm</span>)!</strong></td>
               </tr>
             </tbody>
           </table>

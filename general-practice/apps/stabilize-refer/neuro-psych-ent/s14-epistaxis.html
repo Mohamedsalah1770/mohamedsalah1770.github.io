@@ -324,7 +324,7 @@
 
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
       gap: 0.75rem;
     }
 
@@ -690,7 +690,7 @@
        ========================================================================== */
     .calc-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(410px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(410px, 100%), 1fr));
       gap: 1.25rem;
     }
 
@@ -724,7 +724,7 @@
 
     .form-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(155px, 100%), 1fr));
       gap: 0.65rem;
     }
 
@@ -881,7 +881,7 @@
        ========================================================================== */
     .atlas-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(480px, 100%), 1fr));
       gap: 1.25rem;
     }
 
@@ -995,7 +995,50 @@
       border: 2px solid var(--primary);
       color: var(--primary);
     }
-  </style>
+  
+    /* fix (measured <480): tables scrolled inside their card; stack each row with its column label instead */
+    @media (max-width: 480px) {
+      .table-responsive{overflow-x:visible}
+      table.clinical-table{display:block;width:100%}
+      table.clinical-table thead{display:none}
+      table.clinical-table tbody,table.clinical-table tr{display:block;width:100%}
+      table.clinical-table tr{border:1px solid var(--border);border-radius:10px;margin-bottom:0.6rem;padding:0.35rem 0.5rem;background:var(--bg-surface)}
+      table.clinical-table td{display:flex;flex-wrap:wrap;gap:0.35rem;border:0;border-bottom:1px dashed var(--border);padding:0.35rem 0;width:100%}
+      table.clinical-table td:last-child{border-bottom:0}
+      table.clinical-table td::before{content:attr(data-label);font-weight:800;color:var(--text-muted);flex:0 0 auto;max-width:100%}
+      table.clinical-table td:not([data-label])::before{content:none}
+    }
+
+    /* fix (measured 320/390): brand badge could not shrink inside the utility bar -> page-wide horizontal scroll */
+    .brand-badge{white-space:normal;overflow-wrap:anywhere;max-width:100%}
+    .brand-cluster{flex-wrap:wrap;min-width:0;max-width:100%}
+    .utility-inner{min-width:0;max-width:100%}
+    .util-btn{max-width:100%;white-space:normal}
+    .originator-pill{white-space:normal;max-width:100%}
+
+    /* fix (measured 320/390): .sub-heading could not wrap -> clipped text and page-wide overflow */
+    .sub-heading{white-space:normal;overflow-wrap:anywhere;max-width:100%;min-width:0}
+    .micro-card{min-width:0}
+    .micro-body{min-width:0}
+
+    /* fix (measured 320): tracker/utility inner rows could not shrink */
+    .study-tracker-inner,.utility-inner,.domain-grid{min-width:0;max-width:100%}
+    .study-tracker-inner{flex-wrap:wrap}
+    .study-tracker-bar{min-width:0;max-width:100%}
+
+    /* fix (measured 320): grid/flex children kept their min-content width and pushed the page */
+    .domain-grid > *,.study-tracker-inner > *,.tracker-stats > *,.case-header > *{min-width:0;max-width:100%}
+    .domain-box,.tracker-stats,.case-card,.case-header,.examiner-script-box,.viva-box{min-width:0;max-width:100%;overflow-wrap:anywhere}
+    .tracker-stats{flex-wrap:wrap}
+
+    /* fix (measured 320): utility bar children kept min-content width */
+    .utility-inner{flex-wrap:wrap;min-width:0;max-width:100%}
+    .utility-inner > *{min-width:0;max-width:100%}
+    .brand-cluster{min-width:0;max-width:100%;flex-wrap:wrap}
+    .brand-title{min-width:0;max-width:100%;overflow-wrap:anywhere}
+    .util-label,.util-btn{max-width:100%;white-space:normal;min-width:0}
+    .top-utility-bar{min-width:0;max-width:100%}
+</style>
 </head>
 <body>
 
@@ -1151,19 +1194,19 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>المنشأ الوعائي (<span class="en-term">Vascular Origin</span>)</strong></td>
-                <td>ضفيرة كيسلباخ (<span class="en-term">Kiesselbach's Plexus / Little's Area</span>) في الجزء الأمامي السفلي للحاجز الأنفي (<span class="en-term">Anteroinferior Nasal Septum</span>)، حيث تلتقي فروع <span class="en-term">Internal &amp; External Carotid Arteries</span>.</td>
-                <td>ضفيرة وودروف (<span class="en-term">Woodruff's Plexus</span>) في الجزء الخلفي للتجويف الأنفي قرب الصماخ السفلي/المتوسط، من الشريان الوتدي الحنكي (<span class="en-term">Sphenopalatine Artery — SPA</span>) وفروع <span class="en-term">Maxillary Artery</span>.</td>
+                <td data-label="وجه المقارنة التشريحي والسريري"><strong>المنشأ الوعائي (<span class="en-term">Vascular Origin</span>)</strong></td>
+                <td data-label="النزيف الأنفي الأمامي ( Anterior Epistaxis — 90% )">ضفيرة كيسلباخ (<span class="en-term">Kiesselbach's Plexus / Little's Area</span>) في الجزء الأمامي السفلي للحاجز الأنفي (<span class="en-term">Anteroinferior Nasal Septum</span>)، حيث تلتقي فروع <span class="en-term">Internal &amp; External Carotid Arteries</span>.</td>
+                <td data-label="النزيف الأنفي الخلفي الكارثي ( Posterior Epistaxis — 10% )">ضفيرة وودروف (<span class="en-term">Woodruff's Plexus</span>) في الجزء الخلفي للتجويف الأنفي قرب الصماخ السفلي/المتوسط، من الشريان الوتدي الحنكي (<span class="en-term">Sphenopalatine Artery — SPA</span>) وفروع <span class="en-term">Maxillary Artery</span>.</td>
               </tr>
               <tr>
-                <td><strong>النمط السريري واتجاه الدم</strong></td>
-                <td>غالباً أحادي الجانب (<span class="en-term">Unilateral</span>)، يتدفق للخارج من فتحة الأنف (<span class="en-term">Anterior Nares</span>)، والبلعوم الخلفي نظيف تماماً.</td>
-                <td>غزير جداً (<span class="en-term">Massive &amp; Profuse</span>)، غالباً ثنائي الجانب (<span class="en-term">Bilateral</span>)، العلامة الفارقة هي جريان شلال دموي على جدار البلعوم الخلفي (<span class="en-term">Posterior Pharyngeal Wall</span>) يبتلعه المريض باستمرار.</td>
+                <td data-label="وجه المقارنة التشريحي والسريري"><strong>النمط السريري واتجاه الدم</strong></td>
+                <td data-label="النزيف الأنفي الأمامي ( Anterior Epistaxis — 90% )">غالباً أحادي الجانب (<span class="en-term">Unilateral</span>)، يتدفق للخارج من فتحة الأنف (<span class="en-term">Anterior Nares</span>)، والبلعوم الخلفي نظيف تماماً.</td>
+                <td data-label="النزيف الأنفي الخلفي الكارثي ( Posterior Epistaxis — 10% )">غزير جداً (<span class="en-term">Massive &amp; Profuse</span>)، غالباً ثنائي الجانب (<span class="en-term">Bilateral</span>)، العلامة الفارقة هي جريان شلال دموي على جدار البلعوم الخلفي (<span class="en-term">Posterior Pharyngeal Wall</span>) يبتلعه المريض باستمرار.</td>
               </tr>
               <tr>
-                <td><strong>الاستجابة للضغط الخارجي والخطورة</strong></td>
-                <td>خطورة منخفضة؛ يستجيب بفعالية عالية (&gt;80%) لمناورة تروتر (<span class="en-term">Trotter's Pinching</span>) أو الكي الموضعي.</td>
-                <td><strong>خطورة عالية ومهددة للحياة!</strong> لا يستجيب للضغط الخارجي على الغضروف، ويؤدي سريعاً لاختناق مجرى الهواء (<span class="en-term">Airway Compromise</span>) أو <span class="en-term">Hypovolemic Shock</span>؛ يحتاج حجزاً وحشواً خلفياً (<span class="en-term">Foley Catheter / Epistat</span>).</td>
+                <td data-label="وجه المقارنة التشريحي والسريري"><strong>الاستجابة للضغط الخارجي والخطورة</strong></td>
+                <td data-label="النزيف الأنفي الأمامي ( Anterior Epistaxis — 90% )">خطورة منخفضة؛ يستجيب بفعالية عالية (&gt;80%) لمناورة تروتر (<span class="en-term">Trotter's Pinching</span>) أو الكي الموضعي.</td>
+                <td data-label="النزيف الأنفي الخلفي الكارثي ( Posterior Epistaxis — 10% )"><strong>خطورة عالية ومهددة للحياة!</strong> لا يستجيب للضغط الخارجي على الغضروف، ويؤدي سريعاً لاختناق مجرى الهواء (<span class="en-term">Airway Compromise</span>) أو <span class="en-term">Hypovolemic Shock</span>؛ يحتاج حجزاً وحشواً خلفياً (<span class="en-term">Foley Catheter / Epistat</span>).</td>
               </tr>
             </tbody>
           </table>
@@ -1260,24 +1303,24 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>صورة الدم الكاملة (<span class="en-term">CBC: Hb &amp; Platelets</span>)</strong></td>
-                <td>• الهيموجلوبين قد يكون مضللاً (طبيعياً) في أول ساعة قبل حدوث <span class="en-term">Hemodilution</span>.<br>• نقص الصفائح الحاد (<span class="en-term">Thrombocytopenia &lt; 50,000 /µL</span> أو <span class="en-term">&lt; 20,000 /µL in ITP</span>).</td>
-                <td>• نقل <span class="en-term">Packed RBCs</span> إذا كان <span class="en-term">Hb &lt; 7 g/dL</span> (أو <span class="en-term">&lt; 8–9 g/dL</span> في مرضى شرايين القلب التاجية أو الصدمة النشطة).<br>• نقل صفائح دموية (<span class="en-term">Platelet Transfusion</span>) إذا كانت الصفائح <span class="en-term">&lt; 50,000 /µL</span> مع نزيف نشط.</td>
+                <td data-label="الفحص المعملي العاجل ( STAT Lab )"><strong>صورة الدم الكاملة (<span class="en-term">CBC: Hb &amp; Platelets</span>)</strong></td>
+                <td data-label="القراءة الحرجة ودلالتها الباثوفسيولوجية">• الهيموجلوبين قد يكون مضللاً (طبيعياً) في أول ساعة قبل حدوث <span class="en-term">Hemodilution</span>.<br>• نقص الصفائح الحاد (<span class="en-term">Thrombocytopenia &lt; 50,000 /µL</span> أو <span class="en-term">&lt; 20,000 /µL in ITP</span>).</td>
+                <td data-label="القرار العلاجي ونقل المشتقات في الطوارئ">• نقل <span class="en-term">Packed RBCs</span> إذا كان <span class="en-term">Hb &lt; 7 g/dL</span> (أو <span class="en-term">&lt; 8–9 g/dL</span> في مرضى شرايين القلب التاجية أو الصدمة النشطة).<br>• نقل صفائح دموية (<span class="en-term">Platelet Transfusion</span>) إذا كانت الصفائح <span class="en-term">&lt; 50,000 /µL</span> مع نزيف نشط.</td>
               </tr>
               <tr>
-                <td><strong>ملف السيولة (<span class="en-term">PT / INR &amp; aPTT</span>)</strong></td>
-                <td>• ارتفاع <span class="en-term">INR &gt; 1.5</span> (أو <span class="en-term">Supratherapeutic INR &gt; 5.0</span> في مرضى <span class="trade-pill">Marevan</span> أو الفشل الكبدي).<br>• تطاول <span class="en-term">aPTT</span> في الهيموفيليا أو الهيبارين.<br>• <strong>انتبه:</strong> أدوية الـ <span class="en-term">DOACs (Xarelto / Eliquis)</span> تعطي <span class="en-term">INR ~1.0</span> خادعاً!</td>
-                <td>• في سمية الماريفان مع نزيف غزير: إيقاف الماريفان + <span class="generic-pill">Vitamin K1 (Konakion) 5–10 mg IV slow infusion over 30 min</span> + <span class="en-term">FFP (10–15 mL/kg)</span> أو <span class="en-term">4-Factor PCC</span>.</td>
+                <td data-label="الفحص المعملي العاجل ( STAT Lab )"><strong>ملف السيولة (<span class="en-term">PT / INR &amp; aPTT</span>)</strong></td>
+                <td data-label="القراءة الحرجة ودلالتها الباثوفسيولوجية">• ارتفاع <span class="en-term">INR &gt; 1.5</span> (أو <span class="en-term">Supratherapeutic INR &gt; 5.0</span> في مرضى <span class="trade-pill">Marevan</span> أو الفشل الكبدي).<br>• تطاول <span class="en-term">aPTT</span> في الهيموفيليا أو الهيبارين.<br>• <strong>انتبه:</strong> أدوية الـ <span class="en-term">DOACs (Xarelto / Eliquis)</span> تعطي <span class="en-term">INR ~1.0</span> خادعاً!</td>
+                <td data-label="القرار العلاجي ونقل المشتقات في الطوارئ">• في سمية الماريفان مع نزيف غزير: إيقاف الماريفان + <span class="generic-pill">Vitamin K1 (Konakion) 5–10 mg IV slow infusion over 30 min</span> + <span class="en-term">FFP (10–15 mL/kg)</span> أو <span class="en-term">4-Factor PCC</span>.</td>
               </tr>
               <tr>
-                <td><strong>الفصيلة والتوافق (<span class="en-term">Blood Group &amp; Cross-Match</span>)</strong></td>
-                <td>إلزامي في أي مريض <span class="en-term">Shock Index &ge; 0.8</span> أو نزيف خلفي غزير.</td>
-                <td>حجز 2 إلى 4 وحدات <span class="en-term">Packed RBCs</span> جاهزة للنقل الفوري.</td>
+                <td data-label="الفحص المعملي العاجل ( STAT Lab )"><strong>الفصيلة والتوافق (<span class="en-term">Blood Group &amp; Cross-Match</span>)</strong></td>
+                <td data-label="القراءة الحرجة ودلالتها الباثوفسيولوجية">إلزامي في أي مريض <span class="en-term">Shock Index &ge; 0.8</span> أو نزيف خلفي غزير.</td>
+                <td data-label="القرار العلاجي ونقل المشتقات في الطوارئ">حجز 2 إلى 4 وحدات <span class="en-term">Packed RBCs</span> جاهزة للنقل الفوري.</td>
               </tr>
               <tr>
-                <td><strong>وظائف الكلى والكبد (<span class="en-term">Urea/Cr &amp; LFTs</span>)</strong></td>
-                <td>ارتفاع البولينا الشديد يسبب <span class="en-term">Uremic Platelet Dysfunction</span> حتى لو عدد الصفائح طبيعياً.</td>
-                <td>في نزيف الفشل الكلوي الحاد: جلسة غسيل كلوي عاجلة (<span class="en-term">Urgent Hemodialysis</span>) ± <span class="generic-pill">Desmopressin (DDAVP 0.3 mcg/kg)</span>.</td>
+                <td data-label="الفحص المعملي العاجل ( STAT Lab )"><strong>وظائف الكلى والكبد (<span class="en-term">Urea/Cr &amp; LFTs</span>)</strong></td>
+                <td data-label="القراءة الحرجة ودلالتها الباثوفسيولوجية">ارتفاع البولينا الشديد يسبب <span class="en-term">Uremic Platelet Dysfunction</span> حتى لو عدد الصفائح طبيعياً.</td>
+                <td data-label="القرار العلاجي ونقل المشتقات في الطوارئ">في نزيف الفشل الكلوي الحاد: جلسة غسيل كلوي عاجلة (<span class="en-term">Urgent Hemodialysis</span>) ± <span class="generic-pill">Desmopressin (DDAVP 0.3 mcg/kg)</span>.</td>
               </tr>
             </tbody>
           </table>
@@ -1372,22 +1415,22 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>Vitamin K Antagonists (VKAs)</strong></td>
-                <td><span class="generic-pill">Warfarin Sodium</span> (<span class="brand-crown">👑 Marevan 1 / 3 / 5 mg</span>)</td>
-                <td>يرتفع الـ <span class="en-term">INR</span> بوضوح ويكشف درجة التسمم (<span class="en-term">Supratherapeutic INR &gt; 5.0</span>).</td>
-                <td>• إيقاف الماريفان + حشو ميكانيكي محكم مبلل بـ <span class="brand-crown">👑 Kapron</span>.<br>• إذا كان <span class="en-term">INR &gt; 5</span> مع نزيف غزير: إعطاء <span class="generic-pill">Vitamin K1 (Konakion) 5–10 mg IV slow over 30 min</span>.<br>• في النزيف المهدد للحياة: نقل <span class="en-term">FFP</span> أو <span class="en-term">4-Factor PCC</span> بالتنسيق مع القلب.</td>
+                <td data-label="عائلة مضاد التجلط بالسوق المصري"><strong>Vitamin K Antagonists (VKAs)</strong></td>
+                <td data-label="الأدوية التجارية الشائعة"><span class="generic-pill">Warfarin Sodium</span> (<span class="brand-crown">👑 Marevan 1 / 3 / 5 mg</span>)</td>
+                <td data-label="سلوك تحليل الـ PT / INR">يرتفع الـ <span class="en-term">INR</span> بوضوح ويكشف درجة التسمم (<span class="en-term">Supratherapeutic INR &gt; 5.0</span>).</td>
+                <td data-label="بروتوكول الطوارئ وعكس السيولة ( ER Reversal &amp; Hemostasis )">• إيقاف الماريفان + حشو ميكانيكي محكم مبلل بـ <span class="brand-crown">👑 Kapron</span>.<br>• إذا كان <span class="en-term">INR &gt; 5</span> مع نزيف غزير: إعطاء <span class="generic-pill">Vitamin K1 (Konakion) 5–10 mg IV slow over 30 min</span>.<br>• في النزيف المهدد للحياة: نقل <span class="en-term">FFP</span> أو <span class="en-term">4-Factor PCC</span> بالتنسيق مع القلب.</td>
               </tr>
               <tr>
-                <td><strong>Direct Oral Anticoagulants (<span class="en-term">DOACs / NOACs</span>)</strong></td>
-                <td><span class="generic-pill">Rivaroxaban</span> (<span class="brand-crown">👑 Xarelto</span>)<br><span class="generic-pill">Apixaban</span> (<span class="brand-crown">👑 Eliquis</span>)</td>
-                <td>🚨 <strong>فخ قاتل:</strong> لا ترفع الـ <span class="en-term">INR</span> التقليدي! قد تجد <span class="en-term">INR = 1.0 (Normal)</span> بينما المريض ينزف كالشلال لأنها تغلق <span class="en-term">Factor Xa</span> مباشرة!</td>
-                <td>• الاعتماد الصارم على التاريخ الدوائي الشفهي وتوقيت آخر قرص.<br>• إيقاف الدواء فوراً + حشو ميكانيكي ضاغط مكثف (<span class="en-term">Merocel / Posterior Pack</span>) مشبع بـ <span class="generic-pill">Tranexamic Acid (Kapron)</span>.<br>• في النزيف الكارثي غير المستجيب: نقل <span class="en-term">4-Factor PCC (25–50 IU/kg)</span>.</td>
+                <td data-label="عائلة مضاد التجلط بالسوق المصري"><strong>Direct Oral Anticoagulants (<span class="en-term">DOACs / NOACs</span>)</strong></td>
+                <td data-label="الأدوية التجارية الشائعة"><span class="generic-pill">Rivaroxaban</span> (<span class="brand-crown">👑 Xarelto</span>)<br><span class="generic-pill">Apixaban</span> (<span class="brand-crown">👑 Eliquis</span>)</td>
+                <td data-label="سلوك تحليل الـ PT / INR">🚨 <strong>فخ قاتل:</strong> لا ترفع الـ <span class="en-term">INR</span> التقليدي! قد تجد <span class="en-term">INR = 1.0 (Normal)</span> بينما المريض ينزف كالشلال لأنها تغلق <span class="en-term">Factor Xa</span> مباشرة!</td>
+                <td data-label="بروتوكول الطوارئ وعكس السيولة ( ER Reversal &amp; Hemostasis )">• الاعتماد الصارم على التاريخ الدوائي الشفهي وتوقيت آخر قرص.<br>• إيقاف الدواء فوراً + حشو ميكانيكي ضاغط مكثف (<span class="en-term">Merocel / Posterior Pack</span>) مشبع بـ <span class="generic-pill">Tranexamic Acid (Kapron)</span>.<br>• في النزيف الكارثي غير المستجيب: نقل <span class="en-term">4-Factor PCC (25–50 IU/kg)</span>.</td>
               </tr>
               <tr>
-                <td><strong>Antiplatelets (<span class="en-term">COX-1 / P2Y12</span>)</strong></td>
-                <td><span class="generic-pill">Aspirin</span> (<span class="trade-pill">Jusprin / Aspocid</span>) + <span class="generic-pill">Clopidogrel</span> (<span class="brand-crown">👑 Plavix / Clopex</span>)</td>
-                <td><span class="en-term">PT / INR &amp; Platelet Count</span> طبيعيان، لكن وظيفة التصاق الصفائح معطلة طوال عمر الصفيحة (7–10 أيام).</td>
-                <td>• السيطرة الموضعية بالحشو الأمامي/الخلفي + <span class="brand-crown">👑 Kapron Topical/IV</span>.<br>• لا توقف الـ <span class="trade-pill">Plavix</span> عشوائياً في مريض مركب دعامة قلبية حديثة (<span class="en-term">Recent Coronary Stent</span>) دون استشارة القلب فوراً!</td>
+                <td data-label="عائلة مضاد التجلط بالسوق المصري"><strong>Antiplatelets (<span class="en-term">COX-1 / P2Y12</span>)</strong></td>
+                <td data-label="الأدوية التجارية الشائعة"><span class="generic-pill">Aspirin</span> (<span class="trade-pill">Jusprin / Aspocid</span>) + <span class="generic-pill">Clopidogrel</span> (<span class="brand-crown">👑 Plavix / Clopex</span>)</td>
+                <td data-label="سلوك تحليل الـ PT / INR"><span class="en-term">PT / INR &amp; Platelet Count</span> طبيعيان، لكن وظيفة التصاق الصفائح معطلة طوال عمر الصفيحة (7–10 أيام).</td>
+                <td data-label="بروتوكول الطوارئ وعكس السيولة ( ER Reversal &amp; Hemostasis )">• السيطرة الموضعية بالحشو الأمامي/الخلفي + <span class="brand-crown">👑 Kapron Topical/IV</span>.<br>• لا توقف الـ <span class="trade-pill">Plavix</span> عشوائياً في مريض مركب دعامة قلبية حديثة (<span class="en-term">Recent Coronary Stent</span>) دون استشارة القلب فوراً!</td>
               </tr>
             </tbody>
           </table>
@@ -1811,53 +1854,53 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>قابضات أوعية موضعية (بالغين)</strong></td>
-                <td><span class="generic-pill">Oxymetazoline 0.05%</span> / <span class="generic-pill">Xylometazoline 0.1%</span></td>
-                <td><span class="brand-crown">👑 Afrin 0.05%</span> <span class="brand-crown">👑 Otrivin Adult 0.1%</span> <span class="trade-pill">Oxymet</span></td>
-                <td>انقباض وعائي قوي (<span class="en-term">Alpha-Adrenergic Vasoconstriction</span>) لشبكة كيسلباخ.</td>
-                <td>يغمر بها فتيل قطني داخل الفتحة النازفة مع الضغط لمدة 10 دقائق (لا تكرر أكثر من 3–5 أيام لمنع <span class="en-term">Rhinitis Medicamentosa</span>).</td>
+                <td data-label="المجموعة الإكلينيكية"><strong>قابضات أوعية موضعية (بالغين)</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Oxymetazoline 0.05%</span> / <span class="generic-pill">Xylometazoline 0.1%</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Afrin 0.05%</span> <span class="brand-crown">👑 Otrivin Adult 0.1%</span> <span class="trade-pill">Oxymet</span></td>
+                <td data-label="الدور الفسيولوجي في نزيف الأنف">انقباض وعائي قوي (<span class="en-term">Alpha-Adrenergic Vasoconstriction</span>) لشبكة كيسلباخ.</td>
+                <td data-label="الجرعة والمحاذير الإكلينيكية">يغمر بها فتيل قطني داخل الفتحة النازفة مع الضغط لمدة 10 دقائق (لا تكرر أكثر من 3–5 أيام لمنع <span class="en-term">Rhinitis Medicamentosa</span>).</td>
               </tr>
               <tr>
-                <td><strong>قابضات أوعية موضعية (أطفال)</strong></td>
-                <td><span class="generic-pill">Oxymetazoline 0.025%</span> / <span class="generic-pill">Xylometazoline 0.05%</span></td>
-                <td><span class="brand-crown">👑 Otrivin Pediatric 0.05% / Baby</span> <span class="trade-pill">Nazfrin Pediatric</span></td>
-                <td>انقباض وعائي لطيف وآمن للغشاء المخاطي للأطفال.</td>
-                <td>فتيل قطني صغير مبلل بالقطرة مع ضغط لطيف لمدة 5–10 دقائق.</td>
+                <td data-label="المجموعة الإكلينيكية"><strong>قابضات أوعية موضعية (أطفال)</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Oxymetazoline 0.025%</span> / <span class="generic-pill">Xylometazoline 0.05%</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Otrivin Pediatric 0.05% / Baby</span> <span class="trade-pill">Nazfrin Pediatric</span></td>
+                <td data-label="الدور الفسيولوجي في نزيف الأنف">انقباض وعائي لطيف وآمن للغشاء المخاطي للأطفال.</td>
+                <td data-label="الجرعة والمحاذير الإكلينيكية">فتيل قطني صغير مبلل بالقطرة مع ضغط لطيف لمدة 5–10 دقائق.</td>
               </tr>
               <tr>
-                <td><strong>مضاد انحلال الفيبرين ومثبت الجلطة</strong></td>
-                <td><span class="generic-pill">Tranexamic Acid</span></td>
-                <td><span class="brand-crown">👑 Kapron 500mg Amp / 500mg Tab</span> <span class="trade-pill">Savibleed</span> <span class="trade-pill">Trexamin</span></td>
-                <td>يمنع تحول البلازمينوجين إلى بلازمين (<span class="en-term">Antifibrinolytic</span>) فيثبت جلطة الفيبرين.</td>
-                <td>موضعياً على فتيل قطني (أمبول 500mg/5ml)، أو فموياً قرص كل 8 ساعات لمدة 3 أيام (يمنع في الجلطات النشطة).</td>
+                <td data-label="المجموعة الإكلينيكية"><strong>مضاد انحلال الفيبرين ومثبت الجلطة</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Tranexamic Acid</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Kapron 500mg Amp / 500mg Tab</span> <span class="trade-pill">Savibleed</span> <span class="trade-pill">Trexamin</span></td>
+                <td data-label="الدور الفسيولوجي في نزيف الأنف">يمنع تحول البلازمينوجين إلى بلازمين (<span class="en-term">Antifibrinolytic</span>) فيثبت جلطة الفيبرين.</td>
+                <td data-label="الجرعة والمحاذير الإكلينيكية">موضعياً على فتيل قطني (أمبول 500mg/5ml)، أو فموياً قرص كل 8 ساعات لمدة 3 أيام (يمنع في الجلطات النشطة).</td>
               </tr>
               <tr>
-                <td><strong>مقوي الشعيرات والتصاق الصفائح</strong></td>
-                <td><span class="generic-pill">Etamsylate</span></td>
-                <td><span class="brand-crown">👑 Dicynone 500mg Tab / 250mg Amp</span> <span class="trade-pill">Haemostop</span></td>
-                <td>يعزز التصاق الصفائح الدموية ويقلل نفاذية الشعيرات (<span class="en-term">Capillary Integrity</span>).</td>
-                <td>قرص 500 مجم كل 8 ساعات لمدة 3 أيام كعامل مساعد.</td>
+                <td data-label="المجموعة الإكلينيكية"><strong>مقوي الشعيرات والتصاق الصفائح</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Etamsylate</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Dicynone 500mg Tab / 250mg Amp</span> <span class="trade-pill">Haemostop</span></td>
+                <td data-label="الدور الفسيولوجي في نزيف الأنف">يعزز التصاق الصفائح الدموية ويقلل نفاذية الشعيرات (<span class="en-term">Capillary Integrity</span>).</td>
+                <td data-label="الجرعة والمحاذير الإكلينيكية">قرص 500 مجم كل 8 ساعات لمدة 3 أيام كعامل مساعد.</td>
               </tr>
               <tr>
-                <td><strong>مضاد حيوي إلزامي مع الحشو الأنفي</strong></td>
-                <td><span class="generic-pill">Amoxicillin + Clavulanic Acid</span></td>
-                <td><span class="brand-crown">👑 Augmentin 1g</span> <span class="brand-crown">👑 Hibiotic 1g</span> <span class="trade-pill">Curam 1g</span> <span class="trade-pill">Megamox</span></td>
-                <td>يغطي المكورات العنقودية (<span class="en-term">Staph. aureus</span>) لمنع متلازمة الصدمة التسممية (<span class="en-term">TSS</span>).</td>
-                <td>قرص 1 جرام كل 12 ساعة لمدة 5 أيام (إلزامي لأي مريض يخرج بحشو ميروسيل أو شاش).</td>
+                <td data-label="المجموعة الإكلينيكية"><strong>مضاد حيوي إلزامي مع الحشو الأنفي</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Amoxicillin + Clavulanic Acid</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Augmentin 1g</span> <span class="brand-crown">👑 Hibiotic 1g</span> <span class="trade-pill">Curam 1g</span> <span class="trade-pill">Megamox</span></td>
+                <td data-label="الدور الفسيولوجي في نزيف الأنف">يغطي المكورات العنقودية (<span class="en-term">Staph. aureus</span>) لمنع متلازمة الصدمة التسممية (<span class="en-term">TSS</span>).</td>
+                <td data-label="الجرعة والمحاذير الإكلينيكية">قرص 1 جرام كل 12 ساعة لمدة 5 أيام (إلزامي لأي مريض يخرج بحشو ميروسيل أو شاش).</td>
               </tr>
               <tr>
-                <td><strong>مراهم وبخاخات ترطيب ومنع القشور</strong></td>
-                <td><span class="generic-pill">Fusidic Acid Ointment</span> + <span class="generic-pill">Isotonic Sea Water</span></td>
-                <td><span class="brand-crown">👑 Fucidin Ointment</span> <span class="brand-crown">👑 Physiomer / Sinomarin Spray</span> <span class="trade-pill">Terramycin Oint</span></td>
-                <td>ترطيب الغشاء المخاطي وكسر حلقة الجفاف والحكة والنزيف (<span class="en-term">Bleed-Scratch Cycle</span>).</td>
-                <td>بخة محلول ملحي 3 مرات يومياً + دهان مرهم الفوسيدين بمقدمة الحاجز الأنفي مرتين يومياً لمدة أسبوعين.</td>
+                <td data-label="المجموعة الإكلينيكية"><strong>مراهم وبخاخات ترطيب ومنع القشور</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Fusidic Acid Ointment</span> + <span class="generic-pill">Isotonic Sea Water</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Fucidin Ointment</span> <span class="brand-crown">👑 Physiomer / Sinomarin Spray</span> <span class="trade-pill">Terramycin Oint</span></td>
+                <td data-label="الدور الفسيولوجي في نزيف الأنف">ترطيب الغشاء المخاطي وكسر حلقة الجفاف والحكة والنزيف (<span class="en-term">Bleed-Scratch Cycle</span>).</td>
+                <td data-label="الجرعة والمحاذير الإكلينيكية">بخة محلول ملحي 3 مرات يومياً + دهان مرهم الفوسيدين بمقدمة الحاجز الأنفي مرتين يومياً لمدة أسبوعين.</td>
               </tr>
               <tr>
-                <td><strong>ترياق عكس سيولة الماريفان</strong></td>
-                <td><span class="generic-pill">Phytomenadione (Vitamin K1)</span></td>
-                <td><span class="brand-crown">👑 Konakion 10mg Amp</span> <span class="trade-pill">Amri-K</span></td>
-                <td>إعادة تصنيع عوامل التجلط <span class="en-term">II, VII, IX, X</span> في الكبد لعكس <span class="trade-pill">Marevan</span>.</td>
-                <td>5–10 مجم وريدياً ببطء شديد في محلول ملح على مدار 30 دقيقة (عندما يكون <span class="en-term">INR &gt; 5</span> مع نزيف غزير).</td>
+                <td data-label="المجموعة الإكلينيكية"><strong>ترياق عكس سيولة الماريفان</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Phytomenadione (Vitamin K1)</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Konakion 10mg Amp</span> <span class="trade-pill">Amri-K</span></td>
+                <td data-label="الدور الفسيولوجي في نزيف الأنف">إعادة تصنيع عوامل التجلط <span class="en-term">II, VII, IX, X</span> في الكبد لعكس <span class="trade-pill">Marevan</span>.</td>
+                <td data-label="الجرعة والمحاذير الإكلينيكية">5–10 مجم وريدياً ببطء شديد في محلول ملح على مدار 30 دقيقة (عندما يكون <span class="en-term">INR &gt; 5</span> مع نزيف غزير).</td>
               </tr>
             </tbody>
           </table>

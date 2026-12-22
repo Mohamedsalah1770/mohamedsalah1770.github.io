@@ -174,7 +174,9 @@
       display: flex;
       align-items: center;
       gap: 0.75rem;
-    }
+      flex-wrap: wrap;
+      min-width: 0;
+      max-width: 100%; }
 
     .brand-badge {
       background: linear-gradient(135deg, var(--hero-grad-1), var(--hero-grad-2));
@@ -185,7 +187,9 @@
       border-radius: 10px;
       letter-spacing: 0.4px;
       white-space: nowrap;
-    }
+      max-width: 100%;
+      white-space: normal;
+      overflow-wrap: anywhere; }
 
     .brand-title {
       font-weight: 800;
@@ -972,7 +976,35 @@
     .btn-action:hover {
       background: var(--primary-hover);
     }
-  </style>
+  
+    /* brackets stay glued to the Latin term; the term itself may still wrap if it is very long */
+    bdi[dir="ltr"]{unicode-bidi:isolate}
+
+    .paren-unit{display:inline-block;max-width:100%;unicode-bidi:isolate}
+
+    .paren-unit .en-term{padding-inline:0;padding-left:0;padding-right:0;margin:0}
+
+    /* fix (measured <480): tables scrolled inside their card; stack each row with its column label instead */
+    @media (max-width: 480px) {
+      .table-responsive{overflow-x:visible}
+      table.clinical-table{display:block;width:100%}
+      table.clinical-table thead{display:none}
+      table.clinical-table tbody,table.clinical-table tr{display:block;width:100%}
+      table.clinical-table tr{border:1px solid var(--border);border-radius:10px;margin-bottom:0.6rem;padding:0.35rem 0.5rem;background:var(--bg-surface)}
+      table.clinical-table td{display:flex;flex-wrap:wrap;gap:0.35rem;border:0;border-bottom:1px dashed var(--border);padding:0.35rem 0;width:100%}
+      table.clinical-table td:last-child{border-bottom:0}
+      table.clinical-table td::before{content:attr(data-label);font-weight:800;color:var(--text-muted);flex:0 0 auto;max-width:100%}
+      table.clinical-table td:not([data-label])::before{content:none}
+    }
+
+    /* fix (measured 320/390): brand badge / sub-heading / utility bar shrink fixes */
+    .brand-badge{white-space:normal;overflow-wrap:anywhere;max-width:100%}
+    .brand-cluster{flex-wrap:wrap;min-width:0;max-width:100%}
+    .utility-inner{flex-wrap:wrap;min-width:0;max-width:100%}
+    .utility-inner > *{min-width:0;max-width:100%}
+    .util-btn,.util-label{max-width:100%;white-space:normal}
+    .sub-heading{white-space:normal;overflow-wrap:anywhere;max-width:100%;min-width:0}
+</style>
 </head>
 <body>
 
@@ -1020,7 +1052,7 @@
       </div>
       <h1 class="hero-title">Chapter 13: Convulsions &amp; Status Epilepticus | موسوعة العاصفة الكهربائية، سلالم الإنعاش الدوائي، وفخاخ الطوارئ بمصر</h1>
       <p class="hero-subtitle">
-        الدليل الإكلينيكي الميداني الشامل لتفكيك مبدأ <span class="en-term">Time-Is-Brain (5-Minute &amp; No-Recovery Rules)</span>، التفرقة الحاسمة بين التشنج الحقيقي والمحاكيات القاتلة (<span class="en-term">Severe Hypoglycemia &lt; 40 mg/dL, Convulsive Cardiogenic Syncope, &amp; PNES Eye/Drop-Arm/Lateral-Tongue Rules</span>)، بروتوكول السلالم الدوائية بالدقيقة (<span class="en-term">Valium / Dormicum ➔ Keppra IV / Epanutin Saline Rules ➔ ICU Anesthesia</span>)، التشنج الحراري للأطفال (<span class="en-term">Rectal Diazepam 0.5 mg/kg</span>)، وفخ تسمم الحمل (<span class="en-term">Eclampsia MgSO4 &amp; Calcium Gluconate Antidote</span>).
+        الدليل الإكلينيكي الميداني الشامل لتفكيك مبدأ <span class="en-term">Time-Is-Brain (5-Minute &amp; No-Recovery Rules)</span>، التفرقة الحاسمة بين التشنج الحقيقي والمحاكيات القاتلة <bdi dir="ltr">(&#8288;<span class="en-term">Severe Hypoglycemia &lt; 40 mg/dL, Convulsive Cardiogenic Syncope, &amp; PNES Eye/Drop-Arm/Lateral-Tongue Rules</span>&#8288;)</bdi>، بروتوكول السلالم الدوائية بالدقيقة <bdi dir="ltr">(&#8288;<span class="en-term">Valium / Dormicum ➔ Keppra IV / Epanutin Saline Rules ➔ ICU Anesthesia</span>&#8288;)</bdi>، التشنج الحراري للأطفال <bdi dir="ltr" class="paren-unit">(<span class="en-term">Rectal Diazepam 0.5 mg/kg</span>)</bdi>، وفخ تسمم الحمل <bdi dir="ltr">(&#8288;<span class="en-term">Eclampsia MgSO4 &amp; Calcium Gluconate Antidote</span>&#8288;)</bdi>.
       </p>
 
       <div class="kpi-grid">
@@ -1104,21 +1136,21 @@
           <h2 class="micro-title">Title, Triage, and The Time-Is-Brain Concept (Acute Seizure Activity vs. Status Epilepticus)</h2>
         </div>
 
-        <h3 class="sub-heading">1. عقلية الفرز الطارئ ومبدأ (<span class="en-term">Time-Is-Brain &amp; Red Category Triage</span>)</h3>
+        <h3 class="sub-heading">1. عقلية الفرز الطارئ ومبدأ <bdi dir="ltr">(&#8288;<span class="en-term">Time-Is-Brain &amp; Red Category Triage</span>&#8288;)</bdi></h3>
         <ul class="clinical-list">
           <li>
-            <strong>التصنيف الإكلينيكي (<span class="en-term">Triage Category: RED — Immediate Resuscitation Room</span>):</strong>
-            مريض التشنجات يُصنف فوراً كطوارئ من الدرجة القصوى، ومكانه الوحيد هو غرفة الإنعاش (<span class="en-term">Resuscitation Bay</span>) المجهزة بأجهزة الشفط (<span class="en-term">Suction</span>)، الأكسجين عالي التدفق (<span class="en-term">High-Flow O2</span>)، الـ <span class="en-term">Ambu-Bag</span>، وأدوية الطوارئ الوريدية.
+            <strong>التصنيف الإكلينيكي <bdi dir="ltr">(&#8288;<span class="en-term">Triage Category: RED — Immediate Resuscitation Room</span>&#8288;)</bdi>:</strong>
+            مريض التشنجات يُصنف فوراً كطوارئ من الدرجة القصوى، ومكانه الوحيد هو غرفة الإنعاش <bdi dir="ltr" class="paren-unit">(<span class="en-term">Resuscitation Bay</span>)</bdi> المجهزة بأجهزة الشفط <bdi dir="ltr" class="paren-unit">(<span class="en-term">Suction</span>)</bdi>، الأكسجين عالي التدفق <bdi dir="ltr" class="paren-unit">(<span class="en-term">High-Flow O2</span>)</bdi>، الـ <span class="en-term">Ambu-Bag</span>، وأدوية الطوارئ الوريدية.
           </li>
           <li>
-            <strong>الفسيولوجيا المرضية لاحتراق المخ (<span class="en-term">Why Time Is Brain?</span>):</strong>
-            كما يوضح <span class="en-term">Pocket Medicine</span>، يؤدي النشاط الكهربائي المستمر إلى استهلاك مفرط للأكسجين والجلوكوز الدماغي (<span class="en-term">Cerebral Hypermetabolism</span>)، ومع انقطاع النفس الانسدادي/المركزي المصاحب للنوبة يدخل الدماغ في نقص أكسجة حاد (<span class="en-term">Severe Cerebral Hypoxia</span>)، تراكم حمض اللاكتيك (<span class="en-term">Profound Lactic Acidosis</span>)، وتسمم استثاري بالجلوتامات (<span class="en-term">Glutamate Excitotoxicity</span>) ينتهي بموت الخلايا العصبية الدائم (<span class="en-term">Irreversible Neuronal Necrosis</span>) وتراجع استجابة مستقبلات <span class="en-term">GABA-A Receptors</span> للمهدئات مع كل دقيقة تأخير!
+            <strong>الفسيولوجيا المرضية لاحتراق المخ <bdi dir="ltr" class="paren-unit">(<span class="en-term">Why Time Is Brain?</span>)</bdi>:</strong>
+            كما يوضح <span class="en-term">Pocket Medicine</span>، يؤدي النشاط الكهربائي المستمر إلى استهلاك مفرط للأكسجين والجلوكوز الدماغي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Cerebral Hypermetabolism</span>)</bdi>، ومع انقطاع النفس الانسدادي/المركزي المصاحب للنوبة يدخل الدماغ في نقص أكسجة حاد <bdi dir="ltr" class="paren-unit">(<span class="en-term">Severe Cerebral Hypoxia</span>)</bdi>، تراكم حمض اللاكتيك <bdi dir="ltr" class="paren-unit">(<span class="en-term">Profound Lactic Acidosis</span>)</bdi>، وتسمم استثاري بالجلوتامات <bdi dir="ltr" class="paren-unit">(<span class="en-term">Glutamate Excitotoxicity</span>)</bdi> ينتهي بموت الخلايا العصبية الدائم <bdi dir="ltr">(&#8288;<span class="en-term">Irreversible Neuronal Necrosis</span>&#8288;)</bdi> وتراجع استجابة مستقبلات <span class="en-term">GABA-A Receptors</span> للمهدئات مع كل دقيقة تأخير!
           </li>
         </ul>
 
-        <h3 class="sub-heading">2. تفكيك القاعدة الذهبية: متى نعلن حالة الـ (<span class="en-term">Status Epilepticus</span>)؟</h3>
+        <h3 class="sub-heading">2. تفكيك القاعدة الذهبية: متى نعلن حالة الـ <bdi dir="ltr" class="paren-unit">(<span class="en-term">Status Epilepticus</span>)</bdi>؟</h3>
         <p>
-          ألغى <span class="en-term">Oxford Handbook of Emergency Medicine</span> والجمعية الدولية ضد الصرع (<span class="en-term">ILAE</span>) التعريف القديم (30 دقيقة)، ووضعا <strong>الشرطين الذهبيين لإعلان حالة الـ <span class="en-term">Status Epilepticus</span> فوراً</strong>:
+          ألغى <span class="en-term">Oxford Handbook of Emergency Medicine</span> والجمعية الدولية ضد الصرع <bdi dir="ltr" class="paren-unit">(<span class="en-term">ILAE</span>)</bdi> التعريف القديم (30 دقيقة)، ووضعا <strong>الشرطين الذهبيين لإعلان حالة الـ <span class="en-term">Status Epilepticus</span> فوراً</strong>:
         </p>
         <div class="formula-box">
           1. THE 5-MINUTE RULE (Continuous Seizure &ge; 5 Minutes):<br>
@@ -1129,10 +1161,10 @@
         </div>
 
         <div class="pearl-box">
-          <strong>💎 لآلئ المشرف في كشك الفرز (<span class="en-term">Supervisor Triage Pearls</span>):</strong>
-          <br>• <strong>الساعة هي أهم أداة طبية (<span class="en-term">Start the Stopwatch</span>):</strong> بمجرد دخول المريض وهو يتشنج، انظر في ساعتك فوراً أو اطلب من التمريض بدء حساب الوقت؛ لأن الدقيقة أثناء التشنج تبدو كأنها ساعة.
-          <br>• <strong>فخ التاريخ المرضي المضلل (<span class="en-term">Known Epilepsy Tunnel-Vision Trap</span>):</strong> عندما يصرخ الأهل "عنده صرع ونسي الدواء"، إياك أن تتجاهل الـ <span class="en-term">ABCs</span> والسكر العشوائي! قد يكون مريض الصرع في غيبوبة نقص سكر (<span class="en-term">Hypoglycemia</span>) أو تعرض لنزيف بالمخ إثر سقوطه.
-          <br>• <strong>الأولوية قبل السرنجة (<span class="en-term">Airway First</span>):</strong> ضع المريض في الوضعية الجانبية اليسرى (<span class="en-term">Left Lateral Recovery Position</span>) وشغّل الشفاط (<span class="en-term">Suction</span>) قبل سحب أمبول الفاليوم لمنع <span class="en-term">Aspiration Pneumonia &amp; Tongue Fallback</span>.
+          <strong>💎 لآلئ المشرف في كشك الفرز <bdi dir="ltr" class="paren-unit">(<span class="en-term">Supervisor Triage Pearls</span>)</bdi>:</strong>
+          <br>• <strong>الساعة هي أهم أداة طبية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Start the Stopwatch</span>)</bdi>:</strong> بمجرد دخول المريض وهو يتشنج، انظر في ساعتك فوراً أو اطلب من التمريض بدء حساب الوقت؛ لأن الدقيقة أثناء التشنج تبدو كأنها ساعة.
+          <br>• <strong>فخ التاريخ المرضي المضلل <bdi dir="ltr">(&#8288;<span class="en-term">Known Epilepsy Tunnel-Vision Trap</span>&#8288;)</bdi>:</strong> عندما يصرخ الأهل "عنده صرع ونسي الدواء"، إياك أن تتجاهل الـ <span class="en-term">ABCs</span> والسكر العشوائي! قد يكون مريض الصرع في غيبوبة نقص سكر <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hypoglycemia</span>)</bdi> أو تعرض لنزيف بالمخ إثر سقوطه.
+          <br>• <strong>الأولوية قبل السرنجة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Airway First</span>)</bdi>:</strong> ضع المريض في الوضعية الجانبية اليسرى <bdi dir="ltr">(&#8288;<span class="en-term">Left Lateral Recovery Position</span>&#8288;)</bdi> وشغّل الشفاط <bdi dir="ltr" class="paren-unit">(<span class="en-term">Suction</span>)</bdi> قبل سحب أمبول الفاليوم لمنع <span class="en-term">Aspiration Pneumonia &amp; Tongue Fallback</span>.
         </div>
       </article>
 
@@ -1143,68 +1175,68 @@
           <h2 class="micro-title">Clinical Presentations Framework &amp; Dangerous Mimics (Hypoglycemia, Convulsive Syncope, &amp; PNES)</h2>
         </div>
 
-        <h3 class="sub-heading">1. تفكيك الأعراض الكلاسيكية للتشنج الحقيقي (<span class="en-term">True Generalized Tonic-Clonic Seizure — GTCS</span>)</h3>
+        <h3 class="sub-heading">1. تفكيك الأعراض الكلاسيكية للتشنج الحقيقي <bdi dir="ltr">(&#8288;<span class="en-term">True Generalized Tonic-Clonic Seizure — GTCS</span>&#8288;)</bdi></h3>
         <ul class="clinical-list">
-          <li><strong>المرحلة التصلبية (<span class="en-term">Tonic Phase — 10 to 30 sec</span>):</strong> فقدان مفاجئ للوعي، تيبس وتصلب معمم بجميع العضلات، صرخة صرعية مميزة (<span class="en-term">Ictal / Epileptic Cry</span>) نتيجة تشنج عضلات الحنجرة واندفاع الهواء قسرياً، مع انقطاع نفس مؤقت وزرقة بالوجه والشفاه (<span class="en-term">Central Cyanosis</span>).</li>
-          <li><strong>المرحلة الارتعاشية (<span class="en-term">Clonic Phase — 30 to 90 sec</span>):</strong> انتفاضات عضلية إيقاعية متماثلة ومتزامنة في الأطراف الأربعة (<span class="en-term">Rhythmic &amp; Symmetrical Jerking</span>).</li>
-          <li><strong>العلامات اللاإرادية والفموية المميزة (<span class="en-term">Autonomic &amp; Oral Stigmata</span>):</strong> خروج رغوة ولعاب كثيف من الفم (<span class="en-term">Frothing at the Mouth</span>)، عدم التحكم في البول أو البراز (<span class="en-term">Sphincter Incontinence</span>)، و<strong>عض الحافة الجانبية للسان (<span class="en-term">Lateral Tongue Border Bite</span>)</strong>.</li>
-          <li><strong>حالة ما بعد النوبة (<span class="en-term">Post-Ictal Confusion / Exhaustion — 15 to 30+ min</span>):</strong> العلامة الأهم التي تميز التشنج الحقيقي؛ يدخل المخ في إنهاك كيميائي تام (<span class="en-term">Post-Ictal Depression</span>) فلا يفيق المريض فوراً، بل يمر بفترة تشوش ذهني، نوم عميق، ووجع عضلي.</li>
+          <li><strong>المرحلة التصلبية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Tonic Phase — 10 to 30 sec</span>)</bdi>:</strong> فقدان مفاجئ للوعي، تيبس وتصلب معمم بجميع العضلات، صرخة صرعية مميزة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Ictal / Epileptic Cry</span>)</bdi> نتيجة تشنج عضلات الحنجرة واندفاع الهواء قسرياً، مع انقطاع نفس مؤقت وزرقة بالوجه والشفاه <bdi dir="ltr" class="paren-unit">(<span class="en-term">Central Cyanosis</span>)</bdi>.</li>
+          <li><strong>المرحلة الارتعاشية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Clonic Phase — 30 to 90 sec</span>)</bdi>:</strong> انتفاضات عضلية إيقاعية متماثلة ومتزامنة في الأطراف الأربعة <bdi dir="ltr">(&#8288;<span class="en-term">Rhythmic &amp; Symmetrical Jerking</span>&#8288;)</bdi>.</li>
+          <li><strong>العلامات اللاإرادية والفموية المميزة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Autonomic &amp; Oral Stigmata</span>)</bdi>:</strong> خروج رغوة ولعاب كثيف من الفم <bdi dir="ltr" class="paren-unit">(<span class="en-term">Frothing at the Mouth</span>)</bdi>، عدم التحكم في البول أو البراز <bdi dir="ltr" class="paren-unit">(<span class="en-term">Sphincter Incontinence</span>)</bdi>، و<strong>عض الحافة الجانبية للسان <bdi dir="ltr" class="paren-unit">(<span class="en-term">Lateral Tongue Border Bite</span>)</bdi></strong>.</li>
+          <li><strong>حالة ما بعد النوبة <bdi dir="ltr">(&#8288;<span class="en-term">Post-Ictal Confusion / Exhaustion — 15 to 30+ min</span>&#8288;)</bdi>:</strong> العلامة الأهم التي تميز التشنج الحقيقي؛ يدخل المخ في إنهاك كيميائي تام <bdi dir="ltr" class="paren-unit">(<span class="en-term">Post-Ictal Depression</span>)</bdi> فلا يفيق المريض فوراً، بل يمر بفترة تشوش ذهني، نوم عميق، ووجع عضلي.</li>
         </ul>
 
-        <h3 class="sub-heading">2. الفرز التشخيصي لاستبعاد المحاكيات الخطرة (<span class="en-term">The 3 Dangerous Seizure Mimics</span>)</h3>
+        <h3 class="sub-heading">2. الفرز التشخيصي لاستبعاد المحاكيات الخطرة <bdi dir="ltr">(&#8288;<span class="en-term">The 3 Dangerous Seizure Mimics</span>&#8288;)</bdi></h3>
         <div class="table-wrap">
           <table class="clinical-table">
             <thead>
               <tr>
                 <th>وجه المقارنة السريري</th>
-                <th>التشنج الصرعي الحقيقي (<span class="en-term">True GTCS</span>)</th>
-                <th>نقص السكر الحاد (<span class="en-term">Severe Hypoglycemia &lt; 40 mg/dL</span>)</th>
-                <th>الإغماء القلبي التشنجي (<span class="en-term">Cardiogenic Convulsive Syncope</span>)</th>
-                <th>التشنج النفسي الكاذب (<span class="en-term">Pseudoseizures / PNES</span>)</th>
+                <th>التشنج الصرعي الحقيقي <bdi dir="ltr" class="paren-unit">(<span class="en-term">True GTCS</span>)</bdi></th>
+                <th>نقص السكر الحاد <bdi dir="ltr">(&#8288;<span class="en-term">Severe Hypoglycemia &lt; 40 mg/dL</span>&#8288;)</bdi></th>
+                <th>الإغماء القلبي التشنجي <bdi dir="ltr">(&#8288;<span class="en-term">Cardiogenic Convulsive Syncope</span>&#8288;)</bdi></th>
+                <th>التشنج النفسي الكاذب <bdi dir="ltr" class="paren-unit">(<span class="en-term">Pseudoseizures / PNES</span>)</bdi></th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>الآلية الباثوفسيولوجية</strong></td>
-                <td>تفريغ كهربائي قشري متزامن مفرط (<span class="en-term">Hypersynchronous Cortical Discharge</span>).</td>
-                <td>حرمان الخلايا العصبية من الجلوكوز (<span class="en-term">Neuroglycopenia</span>) ➔ انهيار مضخة <span class="en-term">Na+/K+ ATPase</span>.</td>
-                <td>اضطراب نظم قاتل (<span class="en-term">VT / VF / Complete Heart Block</span>) يقطع الدم عن المخ لثوانٍ.</td>
-                <td>اضطراب تحولي لاواعي (<span class="en-term">Conversion Disorder</span>) بدون أي نشاط كهربائي صرعي.</td>
+                <td data-label="وجه المقارنة السريري"><strong>الآلية الباثوفسيولوجية</strong></td>
+                <td data-label="التشنج الصرعي الحقيقي ( True GTCS )">تفريغ كهربائي قشري متزامن مفرط <bdi dir="ltr">(&#8288;<span class="en-term">Hypersynchronous Cortical Discharge</span>&#8288;)</bdi>.</td>
+                <td data-label="نقص السكر الحاد (⁠ Severe Hypoglycemia &lt; 40 mg/dL ⁠)">حرمان الخلايا العصبية من الجلوكوز <bdi dir="ltr" class="paren-unit">(<span class="en-term">Neuroglycopenia</span>)</bdi> ➔ انهيار مضخة <span class="en-term">Na+/K+ ATPase</span>.</td>
+                <td data-label="الإغماء القلبي التشنجي (⁠ Cardiogenic Convulsive Syncope ⁠)">اضطراب نظم قاتل <bdi dir="ltr">(&#8288;<span class="en-term">VT / VF / Complete Heart Block</span>&#8288;)</bdi> يقطع الدم عن المخ لثوانٍ.</td>
+                <td data-label="التشنج النفسي الكاذب ( Pseudoseizures / PNES )">اضطراب تحولي لاواعي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Conversion Disorder</span>)</bdi> بدون أي نشاط كهربائي صرعي.</td>
               </tr>
               <tr>
-                <td><strong>حركة الأطراف والرأس</strong></td>
-                <td>تصلب يتبعه ارتعاش إيقاعي متماثل (<span class="en-term">Symmetrical Tonic-Clonic</span>).</td>
-                <td>رعشة، عرق بارد غزير، ثم تشنج معمم أو بؤري وغيبوبة.</td>
-                <td>سقوط مفاجئ مع بضع انتفاضات عضلية قصيرة (<span class="en-term">Brief Myoclonic Jerks &lt; 15s</span>).</td>
-                <td>حركات غير متماثلة (<span class="en-term">Asymmetrical</span>)، دفع الحوض للأمام (<span class="en-term">Pelvic Thrusting</span>)، وهز الرأس يميناً ويساراً (<span class="en-term">Side-to-Side Head Shaking</span>).</td>
+                <td data-label="وجه المقارنة السريري"><strong>حركة الأطراف والرأس</strong></td>
+                <td data-label="التشنج الصرعي الحقيقي ( True GTCS )">تصلب يتبعه ارتعاش إيقاعي متماثل <bdi dir="ltr" class="paren-unit">(<span class="en-term">Symmetrical Tonic-Clonic</span>)</bdi>.</td>
+                <td data-label="نقص السكر الحاد (⁠ Severe Hypoglycemia &lt; 40 mg/dL ⁠)">رعشة، عرق بارد غزير، ثم تشنج معمم أو بؤري وغيبوبة.</td>
+                <td data-label="الإغماء القلبي التشنجي (⁠ Cardiogenic Convulsive Syncope ⁠)">سقوط مفاجئ مع بضع انتفاضات عضلية قصيرة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Brief Myoclonic Jerks &lt; 15s</span>)</bdi>.</td>
+                <td data-label="التشنج النفسي الكاذب ( Pseudoseizures / PNES )">حركات غير متماثلة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Asymmetrical</span>)</bdi>، دفع الحوض للأمام <bdi dir="ltr" class="paren-unit">(<span class="en-term">Pelvic Thrusting</span>)</bdi>، وهز الرأس يميناً ويساراً <bdi dir="ltr" class="paren-unit">(<span class="en-term">Side-to-Side Head Shaking</span>)</bdi>.</td>
               </tr>
               <tr>
-                <td><strong>حالة العينين (<span class="en-term">The Eye Test</span>)</strong></td>
-                <td>مفتوحتان أو شاخصتان للأعلى/الجانب (<span class="en-term">Eyes Open / Deviated</span>).</td>
-                <td>مفتوحتان أو نصف مغلقتين مع حدقات متسعة (<span class="en-term">Sympathetic Surge</span>).</td>
-                <td>انقلاب عابر للعينين للأعلى أثناء الهبوط الوعائي.</td>
-                <td><strong>مغلقتان بقوة (<span class="en-term">Tightly Closed Eyes</span>) مع مقاومة عنيفة عند محاولة فتح الجفن!</strong></td>
+                <td data-label="وجه المقارنة السريري"><strong>حالة العينين <bdi dir="ltr" class="paren-unit">(<span class="en-term">The Eye Test</span>)</bdi></strong></td>
+                <td data-label="التشنج الصرعي الحقيقي ( True GTCS )">مفتوحتان أو شاخصتان للأعلى/الجانب <bdi dir="ltr" class="paren-unit">(<span class="en-term">Eyes Open / Deviated</span>)</bdi>.</td>
+                <td data-label="نقص السكر الحاد (⁠ Severe Hypoglycemia &lt; 40 mg/dL ⁠)">مفتوحتان أو نصف مغلقتين مع حدقات متسعة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Sympathetic Surge</span>)</bdi>.</td>
+                <td data-label="الإغماء القلبي التشنجي (⁠ Cardiogenic Convulsive Syncope ⁠)">انقلاب عابر للعينين للأعلى أثناء الهبوط الوعائي.</td>
+                <td data-label="التشنج النفسي الكاذب ( Pseudoseizures / PNES )"><strong>مغلقتان بقوة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Tightly Closed Eyes</span>)</bdi> مع مقاومة عنيفة عند محاولة فتح الجفن!</strong></td>
               </tr>
               <tr>
-                <td><strong>قاعدة عض اللسان (<span class="en-term">Tongue Bite</span>)</strong></td>
-                <td><strong>الحافة الجانبية للسان (<span class="en-term">Lateral Border of Tongue</span>)</strong> (نوعية عالية جداً).</td>
-                <td>قد يحدث عض جانبي إذا دخل في نوبة تشنجية كاملة.</td>
-                <td>نادراً، أو في <strong>طرف اللسان الأمامي (<span class="en-term">Tip of Tongue</span>)</strong> إثر السقوط.</td>
-                <td>لا يوجد، أو عض سطحي في <strong>طرف اللسان الأمامي (<span class="en-term">Tip of Tongue</span>)</strong> أو الشفاه.</td>
+                <td data-label="وجه المقارنة السريري"><strong>قاعدة عض اللسان <bdi dir="ltr" class="paren-unit">(<span class="en-term">Tongue Bite</span>)</bdi></strong></td>
+                <td data-label="التشنج الصرعي الحقيقي ( True GTCS )"><strong>الحافة الجانبية للسان <bdi dir="ltr" class="paren-unit">(<span class="en-term">Lateral Border of Tongue</span>)</bdi></strong> (نوعية عالية جداً).</td>
+                <td data-label="نقص السكر الحاد (⁠ Severe Hypoglycemia &lt; 40 mg/dL ⁠)">قد يحدث عض جانبي إذا دخل في نوبة تشنجية كاملة.</td>
+                <td data-label="الإغماء القلبي التشنجي (⁠ Cardiogenic Convulsive Syncope ⁠)">نادراً، أو في <strong>طرف اللسان الأمامي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Tip of Tongue</span>)</bdi></strong> إثر السقوط.</td>
+                <td data-label="التشنج النفسي الكاذب ( Pseudoseizures / PNES )">لا يوجد، أو عض سطحي في <strong>طرف اللسان الأمامي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Tip of Tongue</span>)</bdi></strong> أو الشفاه.</td>
               </tr>
               <tr>
-                <td><strong>ما بعد النوبة (<span class="en-term">Post-Ictal State</span>)</strong></td>
-                <td><strong>تشوش ذهني ونوم عميق لـ 15–30 دقيقة</strong>.</td>
-                <td>لا يفيق إلا بحقن الجلوكوز الوريدي فوراً!</td>
-                <td><strong>إفاقة فورية كاملة (<span class="en-term">Rapid Complete Recovery</span>)</strong> بمجرد الاستلقاء أفقياً.</td>
-                <td>بكاء عاطفي، أو إفاقة سريعة، و<strong>إيجابية اختبار سقوط اليد (<span class="en-term">Drop Arm Avoids Face</span>)</strong>.</td>
+                <td data-label="وجه المقارنة السريري"><strong>ما بعد النوبة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Post-Ictal State</span>)</bdi></strong></td>
+                <td data-label="التشنج الصرعي الحقيقي ( True GTCS )"><strong>تشوش ذهني ونوم عميق لـ 15–30 دقيقة</strong>.</td>
+                <td data-label="نقص السكر الحاد (⁠ Severe Hypoglycemia &lt; 40 mg/dL ⁠)">لا يفيق إلا بحقن الجلوكوز الوريدي فوراً!</td>
+                <td data-label="الإغماء القلبي التشنجي (⁠ Cardiogenic Convulsive Syncope ⁠)"><strong>إفاقة فورية كاملة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Rapid Complete Recovery</span>)</bdi></strong> بمجرد الاستلقاء أفقياً.</td>
+                <td data-label="التشنج النفسي الكاذب ( Pseudoseizures / PNES )">بكاء عاطفي، أو إفاقة سريعة، و<strong>إيجابية اختبار سقوط اليد <bdi dir="ltr" class="paren-unit">(<span class="en-term">Drop Arm Avoids Face</span>)</bdi></strong>.</td>
               </tr>
               <tr>
-                <td><strong>القرار الفوري بالاستقبال</strong></td>
-                <td>تأمين مجرى الهواء + <span class="en-term">IV Benzodiazepines</span> إذا تخطت 5 دقائق.</td>
-                <td>سحب <span class="en-term">RBS</span> في أول 10 ثوانٍ + إعطاء <strong><span class="en-term">IV Dextrose 25%</span> فوراً</strong>!</td>
-                <td><strong>رسم قلب فوري (<span class="en-term">Immediate 12-Lead ECG</span>)</strong> ومونيتور (تجنب أدوية الصرع).</td>
-                <td>طمأنة وتهدئة بدون إعطاء جرعات مهدئات وريدية عالية أو تنبيب خاطئ.</td>
+                <td data-label="وجه المقارنة السريري"><strong>القرار الفوري بالاستقبال</strong></td>
+                <td data-label="التشنج الصرعي الحقيقي ( True GTCS )">تأمين مجرى الهواء + <span class="en-term">IV Benzodiazepines</span> إذا تخطت 5 دقائق.</td>
+                <td data-label="نقص السكر الحاد (⁠ Severe Hypoglycemia &lt; 40 mg/dL ⁠)">سحب <span class="en-term">RBS</span> في أول 10 ثوانٍ + إعطاء <strong><span class="en-term">IV Dextrose 25%</span> فوراً</strong>!</td>
+                <td data-label="الإغماء القلبي التشنجي (⁠ Cardiogenic Convulsive Syncope ⁠)"><strong>رسم قلب فوري <bdi dir="ltr" class="paren-unit">(<span class="en-term">Immediate 12-Lead ECG</span>)</bdi></strong> ومونيتور (تجنب أدوية الصرع).</td>
+                <td data-label="التشنج النفسي الكاذب ( Pseudoseizures / PNES )">طمأنة وتهدئة بدون إعطاء جرعات مهدئات وريدية عالية أو تنبيب خاطئ.</td>
               </tr>
             </tbody>
           </table>
@@ -1220,24 +1252,24 @@
 
         <ul class="clinical-list">
           <li>
-            <strong>1. الكارثة الزمنية — كسر حاجز الـ 5 دقائق (<span class="en-term">Duration &gt; 5 Minutes or GCS &lt; 15 Between Attacks</span>):</strong>
-            استمرار التشنج يدمر حاجز الدم في المخ (<span class="en-term">Blood-Brain Barrier Breakdown</span>) ويحدث ارتشاحاً دماغياً (<span class="en-term">Cerebral Edema</span>) وارتفاعاً قاتلاً في ضغط الجمجمة (<span class="en-term">Increased Intracranial Pressure — ICP</span>)، مما يستوجب تفعيل كود الطوارئ واستدعاء الرعاية المركزة والتخدير (<span class="en-term">ICU &amp; Anesthesia Consult</span>).
+            <strong>1. الكارثة الزمنية — كسر حاجز الـ 5 دقائق <bdi dir="ltr">(&#8288;<span class="en-term">Duration &gt; 5 Minutes or GCS &lt; 15 Between Attacks</span>&#8288;)</bdi>:</strong>
+            استمرار التشنج يدمر حاجز الدم في المخ <bdi dir="ltr" class="paren-unit">(<span class="en-term">Blood-Brain Barrier Breakdown</span>)</bdi> ويحدث ارتشاحاً دماغياً <bdi dir="ltr" class="paren-unit">(<span class="en-term">Cerebral Edema</span>)</bdi> وارتفاعاً قاتلاً في ضغط الجمجمة <bdi dir="ltr">(&#8288;<span class="en-term">Increased Intracranial Pressure — ICP</span>&#8288;)</bdi>، مما يستوجب تفعيل كود الطوارئ واستدعاء الرعاية المركزة والتخدير <bdi dir="ltr" class="paren-unit">(<span class="en-term">ICU &amp; Anesthesia Consult</span>)</bdi>.
           </li>
           <li>
-            <strong>2. الكارثة الحرارية — المخ يغلي (<span class="en-term">Hyperpyrexia &gt; 40°C &amp; CNS Infections — The Double Hit</span>):</strong>
-            الانقباض العضلي العنيف يرفع حرارة الجسم الداخلية ويتلف بروتينات الدماغ (<span class="en-term">Thermal Neuronal Denaturation &amp; Rhabdomyolysis</span>). في البالغين، أي تشنج مصحوب بحمى هو <strong>التهاب سحائي بكتيري أو التهاب دماغي فيروسي (<span class="en-term">Acute Meningitis / HSV Encephalitis</span>) حتى يثبت العكس</strong>؛ ويستلزم إعطاء مضاد حيوي وفيروسي وريدي عاجل (<span class="generic-pill">Ceftriaxone 2g IV</span> + <span class="generic-pill">Acyclovir 10 mg/kg IV</span>) وعمل أشعة مقطعية ثم بذل نخاعي (<span class="en-term">Lumbar Puncture</span>).
+            <strong>2. الكارثة الحرارية — المخ يغلي <bdi dir="ltr">(&#8288;<span class="en-term">Hyperpyrexia &gt; 40°C &amp; CNS Infections — The Double Hit</span>&#8288;)</bdi>:</strong>
+            الانقباض العضلي العنيف يرفع حرارة الجسم الداخلية ويتلف بروتينات الدماغ <bdi dir="ltr">(&#8288;<span class="en-term">Thermal Neuronal Denaturation &amp; Rhabdomyolysis</span>&#8288;)</bdi>. في البالغين، أي تشنج مصحوب بحمى هو <strong>التهاب سحائي بكتيري أو التهاب دماغي فيروسي <bdi dir="ltr">(&#8288;<span class="en-term">Acute Meningitis / HSV Encephalitis</span>&#8288;)</bdi> حتى يثبت العكس</strong>؛ ويستلزم إعطاء مضاد حيوي وفيروسي وريدي عاجل (<span class="generic-pill">Ceftriaxone 2g IV</span> + <span class="generic-pill">Acyclovir 10 mg/kg IV</span>) وعمل أشعة مقطعية ثم بذل نخاعي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Lumbar Puncture</span>)</bdi>.
           </li>
           <li>
-            <strong>3. الكارثة الهيكلية — إصابات الرأس (<span class="en-term">Post-Traumatic Seizure &amp; Intracranial Hematoma</span>):</strong>
-            التشنج بعد سقوط أو حادث سير هو عرض لنزيف يضغط على القشرة المخية (<span class="en-term">Epidural / Subdural / Intracerebral Hematoma</span>). يُحذر من إعطاء مهدئ وتنويم المريض في الاستقبال؛ بل يجب نقله فوراً بعد التأمين المبدئي إلى <strong>الأشعة المقطعية العاجلة (<span class="en-term">STAT Non-Contrast Brain CT</span>)</strong> للتدخل الجراحي العصبي.
+            <strong>3. الكارثة الهيكلية — إصابات الرأس <bdi dir="ltr">(&#8288;<span class="en-term">Post-Traumatic Seizure &amp; Intracranial Hematoma</span>&#8288;)</bdi>:</strong>
+            التشنج بعد سقوط أو حادث سير هو عرض لنزيف يضغط على القشرة المخية <bdi dir="ltr">(&#8288;<span class="en-term">Epidural / Subdural / Intracerebral Hematoma</span>&#8288;)</bdi>. يُحذر من إعطاء مهدئ وتنويم المريض في الاستقبال؛ بل يجب نقله فوراً بعد التأمين المبدئي إلى <strong>الأشعة المقطعية العاجلة <bdi dir="ltr" class="paren-unit">(<span class="en-term">STAT Non-Contrast Brain CT</span>)</bdi></strong> للتدخل الجراحي العصبي.
           </li>
           <li>
-            <strong>4. فخ شلل طود (<span class="en-term">Todd's Post-Ictal Paralysis</span>):</strong>
-            ضعف أو شلل نصفي مؤقت (<span class="en-term">Transient Unilateral Hemiparesis</span>) يعقب توقف النوبة (يمتد لساعات حتى 36 ساعة)، وهو علامة بؤرية قاطعة تدل على أن التشنج انطلق من بؤرة هيكلية في المخ (<span class="en-term">Focal Structural Brain Lesion: Tumor, Stroke, Abscess</span>) وتوجب عمل <span class="en-term">Brain CT / MRI</span>.
+            <strong>4. فخ شلل طود <bdi dir="ltr" class="paren-unit">(<span class="en-term">Todd's Post-Ictal Paralysis</span>)</bdi>:</strong>
+            ضعف أو شلل نصفي مؤقت <bdi dir="ltr">(&#8288;<span class="en-term">Transient Unilateral Hemiparesis</span>&#8288;)</bdi> يعقب توقف النوبة (يمتد لساعات حتى 36 ساعة)، وهو علامة بؤرية قاطعة تدل على أن التشنج انطلق من بؤرة هيكلية في المخ <bdi dir="ltr">(&#8288;<span class="en-term">Focal Structural Brain Lesion: Tumor, Stroke, Abscess</span>&#8288;)</bdi> وتوجب عمل <span class="en-term">Brain CT / MRI</span>.
           </li>
           <li>
-            <strong>5. رعب انحراف العين القسري (<span class="en-term">Forced Conjugate Gaze Deviation</span>):</strong>
-            انحراف العينين بقوة وثبات نحو جهة واحدة أثناء التشنج أو بعده يدل على آفة هيكلية كبرى في الفص المخي (<span class="en-term">Irritative Seizure Focus pushes eyes AWAY from lesion; Destructive Stroke Lesion pulls eyes TOWARD lesion</span>).
+            <strong>5. رعب انحراف العين القسري <bdi dir="ltr">(&#8288;<span class="en-term">Forced Conjugate Gaze Deviation</span>&#8288;)</bdi>:</strong>
+            انحراف العينين بقوة وثبات نحو جهة واحدة أثناء التشنج أو بعده يدل على آفة هيكلية كبرى في الفص المخي <bdi dir="ltr">(&#8288;<span class="en-term">Irritative Seizure Focus pushes eyes AWAY from lesion; Destructive Stroke Lesion pulls eyes TOWARD lesion</span>&#8288;)</bdi>.
           </li>
         </ul>
       </article>
@@ -1250,43 +1282,43 @@
         </div>
 
         <p>
-          خريطة الفحوصات الفورية أثناء وما بعد النوبة (<span class="en-term">Post-Seizure Diagnostic Matrix</span>) مصممة لاصطياد الأسباب القابلة للعكس فوراً (<span class="en-term">Reversible Metabolic &amp; Structural Causes</span>):
+          خريطة الفحوصات الفورية أثناء وما بعد النوبة <bdi dir="ltr">(&#8288;<span class="en-term">Post-Seizure Diagnostic Matrix</span>&#8288;)</bdi> مصممة لاصطياد الأسباب القابلة للعكس فوراً <bdi dir="ltr">(&#8288;<span class="en-term">Reversible Metabolic &amp; Structural Causes</span>&#8288;)</bdi>:
         </p>
 
         <div class="table-wrap">
           <table class="clinical-table">
             <thead>
               <tr>
-                <th>الفحص الإلزامي (<span class="en-term">Investigation</span>)</th>
-                <th>التوقيت في الاستقبال (<span class="en-term">Timing</span>)</th>
-                <th>الهدف التشخيصي والعتبة الحرجة (<span class="en-term">Critical Cutoff</span>)</th>
-                <th>التدخل العلاجي المنقذ الفوري (<span class="en-term">Action Plan</span>)</th>
+                <th>الفحص الإلزامي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Investigation</span>)</bdi></th>
+                <th>التوقيت في الاستقبال <bdi dir="ltr" class="paren-unit">(<span class="en-term">Timing</span>)</bdi></th>
+                <th>الهدف التشخيصي والعتبة الحرجة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Critical Cutoff</span>)</bdi></th>
+                <th>التدخل العلاجي المنقذ الفوري <bdi dir="ltr" class="paren-unit">(<span class="en-term">Action Plan</span>)</bdi></th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>1. السكر العشوائي الفوري (<span class="en-term">Immediate Bedside RBS</span>)</strong></td>
-                <td>خلال أول <strong>10 ثوانٍ</strong> من دخول المريض.</td>
-                <td>استبعاد نقص السكر العصبي (<span class="en-term">Hypoglycemia &lt; 60 mg/dL, severe &lt; 40 mg/dL</span>).</td>
-                <td>إعطاء <strong><span class="en-term">IV Dextrose 25% (100 mL)</span> أو <span class="en-term">D50W (50 mL)</span></strong> وريدياً فوراً (+ <span class="generic-pill">Thiamine 100 mg IV</span>).</td>
+                <td data-label="الفحص الإلزامي ( Investigation )"><strong>1. السكر العشوائي الفوري <bdi dir="ltr" class="paren-unit">(<span class="en-term">Immediate Bedside RBS</span>)</bdi></strong></td>
+                <td data-label="التوقيت في الاستقبال ( Timing )">خلال أول <strong>10 ثوانٍ</strong> من دخول المريض.</td>
+                <td data-label="الهدف التشخيصي والعتبة الحرجة ( Critical Cutoff )">استبعاد نقص السكر العصبي <bdi dir="ltr">(&#8288;<span class="en-term">Hypoglycemia &lt; 60 mg/dL, severe &lt; 40 mg/dL</span>&#8288;)</bdi>.</td>
+                <td data-label="التدخل العلاجي المنقذ الفوري ( Action Plan )">إعطاء <strong><span class="en-term">IV Dextrose 25% (100 mL)</span> أو <span class="en-term">D50W (50 mL)</span></strong> وريدياً فوراً (+ <span class="generic-pill">Thiamine 100 mg IV</span>).</td>
               </tr>
               <tr>
-                <td><strong>2. صيد الأملاح (<span class="en-term">Serum Na+, Ionized Ca2+, Mg2+</span>)</strong></td>
-                <td>مع أول سحبة دم طارئة عند تركيب الكانيولا.</td>
-                <td>نقص الصوديوم الحاد (<span class="en-term">Na+ &lt; 120 mEq/L</span>)، نقص الكالسيوم المتأين (<span class="en-term">Hypocalcemia</span>)، أو نقص المغنيسيوم.</td>
-                <td>في تشنج نقص الصوديوم الحاد: <strong><span class="en-term">Hypertonic Saline 3% (100–150 mL IV over 10–20 min)</span></strong>؛ وفي نقص الكالسيوم: <span class="generic-pill">Calcium Gluconate 10% 10 mL IV</span>.</td>
+                <td data-label="الفحص الإلزامي ( Investigation )"><strong>2. صيد الأملاح <bdi dir="ltr" class="paren-unit">(<span class="en-term">Serum Na+, Ionized Ca2+, Mg2+</span>)</bdi></strong></td>
+                <td data-label="التوقيت في الاستقبال ( Timing )">مع أول سحبة دم طارئة عند تركيب الكانيولا.</td>
+                <td data-label="الهدف التشخيصي والعتبة الحرجة ( Critical Cutoff )">نقص الصوديوم الحاد <bdi dir="ltr" class="paren-unit">(<span class="en-term">Na+ &lt; 120 mEq/L</span>)</bdi>، نقص الكالسيوم المتأين <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hypocalcemia</span>)</bdi>، أو نقص المغنيسيوم.</td>
+                <td data-label="التدخل العلاجي المنقذ الفوري ( Action Plan )">في تشنج نقص الصوديوم الحاد: <strong><span class="en-term">Hypertonic Saline 3% (100–150 mL IV over 10–20 min)</span></strong>؛ وفي نقص الكالسيوم: <span class="generic-pill">Calcium Gluconate 10% 10 mL IV</span>.</td>
               </tr>
               <tr>
-                <td><strong>3. رسم القلب وغازات الدم (<span class="en-term">12-Lead ECG &amp; ABG / Lactate</span>)</strong></td>
-                <td>فور استقرار الحركات التشنجية.</td>
-                <td>استبعاد <span class="en-term">Long QT / Brugada / Heart Block / TCA or Tramadol Cardiotoxicity</span> وتقييم الـ <span class="en-term">Lactic Acidosis</span>.</td>
-                <td>علاج اضطراب النظم القلبي، وتصحيح الأكسجة والتميه الوريدي لمنع الفشل الكلوي من الـ <span class="en-term">Rhabdomyolysis</span>.</td>
+                <td data-label="الفحص الإلزامي ( Investigation )"><strong>3. رسم القلب وغازات الدم <bdi dir="ltr" class="paren-unit">(<span class="en-term">12-Lead ECG &amp; ABG / Lactate</span>)</bdi></strong></td>
+                <td data-label="التوقيت في الاستقبال ( Timing )">فور استقرار الحركات التشنجية.</td>
+                <td data-label="الهدف التشخيصي والعتبة الحرجة ( Critical Cutoff )">استبعاد <span class="en-term">Long QT / Brugada / Heart Block / TCA or Tramadol Cardiotoxicity</span> وتقييم الـ <span class="en-term">Lactic Acidosis</span>.</td>
+                <td data-label="التدخل العلاجي المنقذ الفوري ( Action Plan )">علاج اضطراب النظم القلبي، وتصحيح الأكسجة والتميه الوريدي لمنع الفشل الكلوي من الـ <span class="en-term">Rhabdomyolysis</span>.</td>
               </tr>
               <tr>
-                <td><strong>4. الأشعة المقطعية العاجلة (<span class="en-term">Non-Contrast Brain CT</span>)</strong></td>
-                <td>فور إيقاف التشنج وتأمين مجرى الهواء.</td>
-                <td>إلزامية في: <strong>أول نوبة في العمر للبالغين (<span class="en-term">First-Onset Seizure</span>)، إصابة الرأس، <span class="en-term">Todd's Paralysis</span>، <span class="en-term">Gaze Deviation</span>، الحمى، السيولة، أو عدم استعادة الوعي</strong>.</td>
-                <td>استبعاد النزيف الدماغي أو الأورام أو الخراج قبل أي قرار بالبذل النخاعي (<span class="en-term">LP</span>).</td>
+                <td data-label="الفحص الإلزامي ( Investigation )"><strong>4. الأشعة المقطعية العاجلة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Non-Contrast Brain CT</span>)</bdi></strong></td>
+                <td data-label="التوقيت في الاستقبال ( Timing )">فور إيقاف التشنج وتأمين مجرى الهواء.</td>
+                <td data-label="الهدف التشخيصي والعتبة الحرجة ( Critical Cutoff )">إلزامية في: <strong>أول نوبة في العمر للبالغين <bdi dir="ltr" class="paren-unit">(<span class="en-term">First-Onset Seizure</span>)</bdi>، إصابة الرأس، <span class="en-term">Todd's Paralysis</span>، <span class="en-term">Gaze Deviation</span>، الحمى، السيولة، أو عدم استعادة الوعي</strong>.</td>
+                <td data-label="التدخل العلاجي المنقذ الفوري ( Action Plan )">استبعاد النزيف الدماغي أو الأورام أو الخراج قبل أي قرار بالبذل النخاعي <bdi dir="ltr" class="paren-unit">(<span class="en-term">LP</span>)</bdi>.</td>
               </tr>
             </tbody>
           </table>
@@ -1300,15 +1332,15 @@
           <h2 class="micro-title">Initial ER Stabilization (The Stepwise Escalation Protocol: Minute 0 to Minute 30+)</h2>
         </div>
 
-        <h3 class="sub-heading">الدرجة الأولى — الدقيقة 0 إلى الدقيقة 5: تأمين الحياة وحماية المجرى الهوائي (<span class="en-term">Airway &amp; Stabilization</span>)</h3>
+        <h3 class="sub-heading">الدرجة الأولى — الدقيقة 0 إلى الدقيقة 5: تأمين الحياة وحماية المجرى الهوائي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Airway &amp; Stabilization</span>)</bdi></h3>
         <ul class="clinical-list">
-          <li><strong>الوضعية الآمنة (<span class="en-term">Left Lateral Recovery Position</span>):</strong> ضع المريض فوراً على جانبه الأيسر لمنع سقوط اللسان للخلف وللسماح بخروج اللعاب والإفرازات دون دخولها الرئة (<span class="en-term">Prevents Aspiration</span>).</li>
-          <li><strong>الأكسجين والشفط (<span class="en-term">High-Flow O2 &amp; Suction</span>):</strong> ماسك أكسجين عالي التدفق (<span class="en-term">10–15 L/min via Non-Rebreather Mask</span>) مع تشفط الإفرازات الفموية.</li>
-          <li><strong>تحذير خافض اللسان الخشبي (<span class="en-term">No Oral Foreign Objects Rule</span>):</strong> يُمنع منعاً باتاً إدخال خافض لسان خشبي أو ملعقة أو أصابع بين أسنان المريض المنقبضة؛ لأنه يكسر الأسنان ويسقطها في القصبة الهوائية أو يبتر إصبع المسعف.</li>
-          <li><strong>الخط الوريدي والسكر:</strong> تركيب كانيولا وريدية واسعة (<span class="en-term">Wide-Bore 16G Grey or 18G Green Cannula</span>) وسحب عينة السكر العشوائي الفورية (<span class="en-term">RBS</span>).</li>
+          <li><strong>الوضعية الآمنة <bdi dir="ltr">(&#8288;<span class="en-term">Left Lateral Recovery Position</span>&#8288;)</bdi>:</strong> ضع المريض فوراً على جانبه الأيسر لمنع سقوط اللسان للخلف وللسماح بخروج اللعاب والإفرازات دون دخولها الرئة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Prevents Aspiration</span>)</bdi>.</li>
+          <li><strong>الأكسجين والشفط <bdi dir="ltr" class="paren-unit">(<span class="en-term">High-Flow O2 &amp; Suction</span>)</bdi>:</strong> ماسك أكسجين عالي التدفق <bdi dir="ltr">(&#8288;<span class="en-term">10–15 L/min via Non-Rebreather Mask</span>&#8288;)</bdi> مع تشفط الإفرازات الفموية.</li>
+          <li><strong>تحذير خافض اللسان الخشبي <bdi dir="ltr" class="paren-unit">(<span class="en-term">No Oral Foreign Objects Rule</span>)</bdi>:</strong> يُمنع منعاً باتاً إدخال خافض لسان خشبي أو ملعقة أو أصابع بين أسنان المريض المنقبضة؛ لأنه يكسر الأسنان ويسقطها في القصبة الهوائية أو يبتر إصبع المسعف.</li>
+          <li><strong>الخط الوريدي والسكر:</strong> تركيب كانيولا وريدية واسعة <bdi dir="ltr">(&#8288;<span class="en-term">Wide-Bore 16G Grey or 18G Green Cannula</span>&#8288;)</bdi> وسحب عينة السكر العشوائي الفورية <bdi dir="ltr" class="paren-unit">(<span class="en-term">RBS</span>)</bdi>.</li>
         </ul>
 
-        <h3 class="sub-heading">الدرجة الثانية — الدقيقة 5 إلى الدقيقة 10: خط الدفاع الأول (<span class="en-term">First-Line IV Benzodiazepines — The Electrical Brakes</span>)</h3>
+        <h3 class="sub-heading">الدرجة الثانية — الدقيقة 5 إلى الدقيقة 10: خط الدفاع الأول <bdi dir="ltr">(&#8288;<span class="en-term">First-Line IV Benzodiazepines — The Electrical Brakes</span>&#8288;)</bdi></h3>
         <ul class="clinical-list">
           <li>
             <strong>الخيار الأول — الديازيبام الوريدي (<span class="generic-pill">IV Diazepam</span>):</strong>
@@ -1321,17 +1353,17 @@
             أمبولات <span class="brand-crown">👑 Dormicum 5mg/ml or 15mg/3ml</span> أو <span class="trade-pill">Midazolam</span> بجرعة <strong>5 إلى 10 مجم وريدياً ببطء</strong>.
           </li>
           <li>
-            <strong>سيناريو "فشل الكانيولا" (<span class="en-term">No IV Access Rescue Protocol</span>):</strong>
-            إذا تعذر تركيب كانيولا بسبب عنف التشنج: أعطِ فوراً <strong><span class="generic-pill">Midazolam 10 mg IM</span> (<span class="en-term">0.2 mg/kg IM</span>) في عضلة الفخذ الأمامية</strong> (يمتص بسرعة فائقة توازي الوريدي)، أو <strong><span class="generic-pill">Rectal Diazepam</span> (<span class="en-term">0.2–0.5 mg/kg</span>)</strong> شرجياً بسرنجة منزوعة السن.
+            <strong>سيناريو "فشل الكانيولا" <bdi dir="ltr" class="paren-unit">(<span class="en-term">No IV Access Rescue Protocol</span>)</bdi>:</strong>
+            إذا تعذر تركيب كانيولا بسبب عنف التشنج: أعطِ فوراً <strong><span class="generic-pill">Midazolam 10 mg IM</span> <bdi dir="ltr" class="paren-unit">(<span class="en-term">0.2 mg/kg IM</span>)</bdi> في عضلة الفخذ الأمامية</strong> (يمتص بسرعة فائقة توازي الوريدي)، أو <strong><span class="generic-pill">Rectal Diazepam</span> <bdi dir="ltr" class="paren-unit">(<span class="en-term">0.2–0.5 mg/kg</span>)</bdi></strong> شرجياً بسرنجة منزوعة السن.
           </li>
         </ul>
 
-        <h3 class="sub-heading">الدرجة الثالثة — الدقيقة 10 إلى الدقيقة 30: خط الدفاع الثاني (<span class="en-term">Second-Line Refractory Status Management</span>)</h3>
+        <h3 class="sub-heading">الدرجة الثالثة — الدقيقة 10 إلى الدقيقة 30: خط الدفاع الثاني <bdi dir="ltr">(&#8288;<span class="en-term">Second-Line Refractory Status Management</span>&#8288;)</bdi></h3>
         <p>إذا استمر التشنج بعد جرعتين من الفاليوم/الميدازولام، ننتقل فوراً لأدوية التحميل الوريدية طويلة المفعول:</p>
         <ul class="clinical-list">
           <li>
             <strong>1. الخيار الأحدث والأكثر أماناً هيموديناميكياً — ليفيتيراسيتام وريدي (<span class="generic-pill">IV Levetiracetam</span>):</strong>
-            <br>• <strong>الجرعة القياسية (<span class="en-term">ESETT Trial Standard</span>):</strong> جرعة تحميل <strong><span class="en-term">60 mg/kg IV</span></strong> (الجرعة المعتادة للبالغين: <strong>3,000 إلى 4,000 مجم وريدياً</strong>، بحد أقصى 4,500 مجم) تُحل على <span class="en-term">100 mL Normal Saline 0.9%</span> وتُعطى على مدار <strong>10 إلى 15 دقيقة</strong>.
+            <br>• <strong>الجرعة القياسية <bdi dir="ltr" class="paren-unit">(<span class="en-term">ESETT Trial Standard</span>)</bdi>:</strong> جرعة تحميل <strong><span class="en-term">60 mg/kg IV</span></strong> (الجرعة المعتادة للبالغين: <strong>3,000 إلى 4,000 مجم وريدياً</strong>، بحد أقصى 4,500 مجم) تُحل على <span class="en-term">100 mL Normal Saline 0.9%</span> وتُعطى على مدار <strong>10 إلى 15 دقيقة</strong>.
             <br>• <strong>الأسماء التجارية في مصر:</strong> أمبولات/فيال <span class="brand-crown">👑 Keppra IV 500mg/5ml</span> أو <span class="brand-crown">👑 Levebel IV</span> أو <span class="trade-pill">Tiratam IV</span>.
             <br>• <strong>ميزة المشرف:</strong> آمن جداً هيموديناميكياً؛ لا يسبب هبوط الضغط ولا اضطراب ضربات القلب ولا تثبيط التنفس.
           </li>
@@ -1339,20 +1371,20 @@
             <strong>2. الخيار الكلاسيكي عالي المحاذير — فينيتوين وريدي (<span class="generic-pill">IV Phenytoin</span>):</strong>
             <br>• <strong>الجرعة القياسية:</strong> جرعة تحميل <strong><span class="en-term">20 mg/kg IV</span></strong> (نحو <span class="en-term">1,400–1,500 mg</span> أي <strong>5 إلى 6 أمبولات</strong> لمريض وزنه 70 كجم).
             <br>• <strong>الاسم التجاري في مصر:</strong> أمبولات <span class="brand-crown">👑 Epanutin 250mg/5ml</span>.
-            <br>• <strong>القوانين الثلاثة الحتمية لإعطاء الإيبانيوتين (<span class="en-term">The 3 Iron Laws of IV Phenytoin</span>):</strong>
-            <br>&nbsp;&nbsp;1. <strong>قانون السرعة القصوى (<span class="en-term">Max Rate &le; 50 mg/min</span>):</strong> في البالغين لا تتجاوز سرعة الحقن <span class="en-term">50 mg/min</span> (وفي كبار السن/مرضى القلب <span class="en-term">&le; 20–25 mg/min</span>؛ وللأطفال <span class="en-term">&le; 1 mg/kg/min</span>) — الحقن السريع يسبب توقف القلب (<span class="en-term">Fatal Asystole / VF &amp; Severe Hypotension</span>) بسبب مذيب الـ <span class="en-term">Propylene Glycol</span>!
-            <br>&nbsp;&nbsp;2. <strong>قانون المحلول الحصري (<span class="en-term">Normal Saline 0.9% ONLY — Zero Dextrose Rule</span>):</strong> يُحل حصرياً وبشكل قاطع على محلول ملح (<span class="en-term">Normal Saline 0.9%</span>)، ويُمنع تماماً حله على الجلوكوز (<span class="en-term">Dextrose 5%</span>) لأنه يترسب فوراً كبلورات مجهرية تسد الوريد!
-            <br>&nbsp;&nbsp;3. <strong>قانون المونيتور الإلزامي (<span class="en-term">Continuous ECG &amp; BP Monitor</span>):</strong> مراقبة مستمرة لرسم القلب والضغط أثناء التنقيط.
+            <br>• <strong>القوانين الثلاثة الحتمية لإعطاء الإيبانيوتين <bdi dir="ltr">(&#8288;<span class="en-term">The 3 Iron Laws of IV Phenytoin</span>&#8288;)</bdi>:</strong>
+            <br>&nbsp;&nbsp;1. <strong>قانون السرعة القصوى <bdi dir="ltr" class="paren-unit">(<span class="en-term">Max Rate &le; 50 mg/min</span>)</bdi>:</strong> في البالغين لا تتجاوز سرعة الحقن <span class="en-term">50 mg/min</span> (وفي كبار السن/مرضى القلب <span class="en-term">&le; 20–25 mg/min</span>؛ وللأطفال <span class="en-term">&le; 1 mg/kg/min</span>) — الحقن السريع يسبب توقف القلب <bdi dir="ltr">(&#8288;<span class="en-term">Fatal Asystole / VF &amp; Severe Hypotension</span>&#8288;)</bdi> بسبب مذيب الـ <span class="en-term">Propylene Glycol</span>!
+            <br>&nbsp;&nbsp;2. <strong>قانون المحلول الحصري <bdi dir="ltr">(&#8288;<span class="en-term">Normal Saline 0.9% ONLY — Zero Dextrose Rule</span>&#8288;)</bdi>:</strong> يُحل حصرياً وبشكل قاطع على محلول ملح <bdi dir="ltr" class="paren-unit">(<span class="en-term">Normal Saline 0.9%</span>)</bdi>، ويُمنع تماماً حله على الجلوكوز <bdi dir="ltr" class="paren-unit">(<span class="en-term">Dextrose 5%</span>)</bdi> لأنه يترسب فوراً كبلورات مجهرية تسد الوريد!
+            <br>&nbsp;&nbsp;3. <strong>قانون المونيتور الإلزامي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Continuous ECG &amp; BP Monitor</span>)</bdi>:</strong> مراقبة مستمرة لرسم القلب والضغط أثناء التنقيط.
           </li>
         </ul>
 
-        <h3 class="sub-heading">الدرجة الرابعة — بعد الدقيقة 30: العاصفة المعندة وغرفة الرعاية (<span class="en-term">Refractory Status Epilepticus — Code Blue &amp; ICU Anesthesia</span>)</h3>
+        <h3 class="sub-heading">الدرجة الرابعة — بعد الدقيقة 30: العاصفة المعندة وغرفة الرعاية <bdi dir="ltr">(&#8288;<span class="en-term">Refractory Status Epilepticus — Code Blue &amp; ICU Anesthesia</span>&#8288;)</bdi></h3>
         <p>
-          بمجرد الانتقال للخط الثاني مع استمرار التشنج، استدعِ فوراً طبيب التخدير والرعاية المركزة (<span class="en-term">STAT ICU &amp; Anesthesia Consult</span>). إذا كسر التشنج حاجز الـ 30 دقيقة، يتم تركيب أنبوبة حنجرية (<span class="en-term">Endotracheal Intubation</span>) ووضع المريض على جهاز تنفس صناعي مع غيبوبة دوائية وريدية (<span class="generic-pill">Propofol</span> أو <span class="generic-pill">Midazolam Infusion</span> أو <span class="generic-pill">Thiopental</span>).
+          بمجرد الانتقال للخط الثاني مع استمرار التشنج، استدعِ فوراً طبيب التخدير والرعاية المركزة <bdi dir="ltr" class="paren-unit">(<span class="en-term">STAT ICU &amp; Anesthesia Consult</span>)</bdi>. إذا كسر التشنج حاجز الـ 30 دقيقة، يتم تركيب أنبوبة حنجرية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Endotracheal Intubation</span>)</bdi> ووضع المريض على جهاز تنفس صناعي مع غيبوبة دوائية وريدية (<span class="generic-pill">Propofol</span> أو <span class="generic-pill">Midazolam Infusion</span> أو <span class="generic-pill">Thiopental</span>).
         </p>
 
         <div class="trap-box">
-          <strong>⚠️ Intern Mistake — فخ "الجرعة الجبانة" (<span class="en-term">The Cowardly Under-Dosing of Benzodiazepines</span>):</strong>
+          <strong>⚠️ Intern Mistake — فخ "الجرعة الجبانة" <bdi dir="ltr">(&#8288;<span class="en-term">The Cowardly Under-Dosing of Benzodiazepines</span>&#8288;)</bdi>:</strong>
           أكبر خطأ قاتل في الاستقبال هو إعطاء "ربع أو نصف أمبول فاليوم (2–3 مجم)" لمريض بالغ خوفاً من توقف التنفس! الجرعة الجبانة لن توقف التشنج، بل تترك الدماغ يحترق بالـ <span class="en-term">Hypoxia &amp; Lactic Acidosis</span>.
           <span class="english-quote">"Under-dosing equals zero dosing. Give the full weight-based benzodiazepine dose slowly, and keep the Ambu-bag and oxygen mask ready in your hand. We can ventilate an apneic lungs with an Ambu-bag, but we can never resurrect a dead cortex."</span>
         </div>
@@ -1365,11 +1397,11 @@
           <h2 class="micro-title">Pediatric Modifications (Febrile Seizures, Nelson Classification, &amp; Rectal Diazepam Protocols)</h2>
         </div>
 
-        <h3 class="sub-heading">1. شروط تشخيص التشنج الحراري في الأطفال (<span class="en-term">Nelson Criteria for Febrile Seizures</span>)</h3>
+        <h3 class="sub-heading">1. شروط تشخيص التشنج الحراري في الأطفال <bdi dir="ltr">(&#8288;<span class="en-term">Nelson Criteria for Febrile Seizures</span>&#8288;)</bdi></h3>
         <ul class="clinical-list">
-          <li><strong>الفئة العمرية الحاكمة (<span class="en-term">Age Window</span>):</strong> من عمر <strong>6 أشهر إلى 5 سنوات (60 شهراً)</strong>.</li>
-          <li><strong>الحرارة (<span class="en-term">Fever Threshold</span>):</strong> درجة الحرارة <strong>&gt; 38.0°C</strong>.</li>
-          <li><strong>شروط الاستبعاد الإلزامية:</strong> عدم وجود أي عدوى بالجهاز العصبي المركزي (<span class="en-term">No Meningitis or Encephalitis</span>)، وعدم وجود تاريخ سابق لتشنجات غير حرارية (<span class="en-term">No Prior Afebrile Seizures</span>)، وعدم وجود اضطراب أيضي حاد.</li>
+          <li><strong>الفئة العمرية الحاكمة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Age Window</span>)</bdi>:</strong> من عمر <strong>6 أشهر إلى 5 سنوات (60 شهراً)</strong>.</li>
+          <li><strong>الحرارة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Fever Threshold</span>)</bdi>:</strong> درجة الحرارة <strong>&gt; 38.0°C</strong>.</li>
+          <li><strong>شروط الاستبعاد الإلزامية:</strong> عدم وجود أي عدوى بالجهاز العصبي المركزي <bdi dir="ltr" class="paren-unit">(<span class="en-term">No Meningitis or Encephalitis</span>)</bdi>، وعدم وجود تاريخ سابق لتشنجات غير حرارية <bdi dir="ltr" class="paren-unit">(<span class="en-term">No Prior Afebrile Seizures</span>)</bdi>، وعدم وجود اضطراب أيضي حاد.</li>
         </ul>
 
         <div class="table-wrap">
@@ -1377,50 +1409,50 @@
             <thead>
               <tr>
                 <th>المعيار الإكلينيكي</th>
-                <th>التشنج الحراري البسيط (<span class="en-term">Simple Febrile Seizure</span>)</th>
-                <th>التشنج الحراري المعقد (<span class="en-term">Complex Febrile Seizure</span>)</th>
+                <th>التشنج الحراري البسيط <bdi dir="ltr" class="paren-unit">(<span class="en-term">Simple Febrile Seizure</span>)</bdi></th>
+                <th>التشنج الحراري المعقد <bdi dir="ltr" class="paren-unit">(<span class="en-term">Complex Febrile Seizure</span>)</bdi></th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>شكل النوبة (<span class="en-term">Semiology</span>)</strong></td>
-                <td>تشنج عام متماثل بكل الجسم (<span class="en-term">Generalized Tonic-Clonic</span>).</td>
-                <td>تشنج بؤري في نصف واحد من الجسم أو طرف واحد (<span class="en-term">Focal Onset</span>).</td>
+                <td data-label="المعيار الإكلينيكي"><strong>شكل النوبة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Semiology</span>)</bdi></strong></td>
+                <td data-label="التشنج الحراري البسيط ( Simple Febrile Seizure )">تشنج عام متماثل بكل الجسم <bdi dir="ltr" class="paren-unit">(<span class="en-term">Generalized Tonic-Clonic</span>)</bdi>.</td>
+                <td data-label="التشنج الحراري المعقد ( Complex Febrile Seizure )">تشنج بؤري في نصف واحد من الجسم أو طرف واحد <bdi dir="ltr" class="paren-unit">(<span class="en-term">Focal Onset</span>)</bdi>.</td>
               </tr>
               <tr>
-                <td><strong>مدة النوبة (<span class="en-term">Duration</span>)</strong></td>
-                <td>أقل من <strong>15 دقيقة</strong> (غالباً 1–5 دقائق).</td>
-                <td>يستمر لمدة <strong>&ge; 15 دقيقة</strong>.</td>
+                <td data-label="المعيار الإكلينيكي"><strong>مدة النوبة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Duration</span>)</bdi></strong></td>
+                <td data-label="التشنج الحراري البسيط ( Simple Febrile Seizure )">أقل من <strong>15 دقيقة</strong> (غالباً 1–5 دقائق).</td>
+                <td data-label="التشنج الحراري المعقد ( Complex Febrile Seizure )">يستمر لمدة <strong>&ge; 15 دقيقة</strong>.</td>
               </tr>
               <tr>
-                <td><strong>التكرار خلال 24 ساعة (<span class="en-term">24h Recurrence</span>)</strong></td>
-                <td>يحدث <strong>مرة واحدة فقط</strong> خلال 24 ساعة.</td>
-                <td>يتكرر <strong>أكثر من مرة (&ge; 2 نوبات)</strong> خلال 24 ساعة.</td>
+                <td data-label="المعيار الإكلينيكي"><strong>التكرار خلال 24 ساعة <bdi dir="ltr" class="paren-unit">(<span class="en-term">24h Recurrence</span>)</bdi></strong></td>
+                <td data-label="التشنج الحراري البسيط ( Simple Febrile Seizure )">يحدث <strong>مرة واحدة فقط</strong> خلال 24 ساعة.</td>
+                <td data-label="التشنج الحراري المعقد ( Complex Febrile Seizure )">يتكرر <strong>أكثر من مرة (&ge; 2 نوبات)</strong> خلال 24 ساعة.</td>
               </tr>
               <tr>
-                <td><strong>القرار والمصير (<span class="en-term">Disposition</span>)</strong></td>
-                <td><strong>حالة حميدة تماماً (99% لا تتحول لصرع ولا تسبب تلف مخ)</strong>؛ لا تحتاج <span class="en-term">Brain CT</span> ولا <span class="en-term">EEG</span>، ويخرج الطفل بأمان بعد خفض الحرارة وطمأنة الأهل.</td>
-                <td><strong>حالة خطرة تستلزم الحجز بالمستشفى</strong>، استبعاد التهاب السحايا بالبذل النخاعي (<span class="en-term">Lumbar Puncture</span>)، وعمل تصوير للمخ ورسم مخ.</td>
+                <td data-label="المعيار الإكلينيكي"><strong>القرار والمصير <bdi dir="ltr" class="paren-unit">(<span class="en-term">Disposition</span>)</bdi></strong></td>
+                <td data-label="التشنج الحراري البسيط ( Simple Febrile Seizure )"><strong>حالة حميدة تماماً (99% لا تتحول لصرع ولا تسبب تلف مخ)</strong>؛ لا تحتاج <span class="en-term">Brain CT</span> ولا <span class="en-term">EEG</span>، ويخرج الطفل بأمان بعد خفض الحرارة وطمأنة الأهل.</td>
+                <td data-label="التشنج الحراري المعقد ( Complex Febrile Seizure )"><strong>حالة خطرة تستلزم الحجز بالمستشفى</strong>، استبعاد التهاب السحايا بالبذل النخاعي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Lumbar Puncture</span>)</bdi>، وعمل تصوير للمخ ورسم مخ.</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <h3 class="sub-heading">2. طوق النجاة الشرجي وبروتوكول التبريد الآمن لـ نيلسون (<span class="en-term">Rectal Diazepam Lifeline &amp; Safe Tepid Cooling</span>)</h3>
+        <h3 class="sub-heading">2. طوق النجاة الشرجي وبروتوكول التبريد الآمن لـ نيلسون <bdi dir="ltr">(&#8288;<span class="en-term">Rectal Diazepam Lifeline &amp; Safe Tepid Cooling</span>&#8288;)</bdi></h3>
         <ul class="clinical-list">
           <li>
-            <strong>بروتوكول الديازيبام الشرجي عند فشل الكانيولا (<span class="en-term">Rectal Diazepam: 0.5 mg/kg</span>):</strong>
-            يمتص الغشاء المخاطي للشرج الديازيبام بسرعة تقارب الحقن الوريدي. نسحب جرعة <span class="brand-crown">👑 Valium 10mg/2ml</span> المحسوبة بالوزن (<span class="en-term">0.5 mg/kg = 0.1 mL/kg of standard 10mg/2ml ampoule</span>) في سرنجة، ثم <strong>ننزع السن المعدني تماماً</strong>، وندهن مقدمة السرنجة البلاستيكية بـ <span class="generic-pill">Lidocaine Gel</span>، وندخلها في الشرج ونحقن الدواء ثم <strong>نضم أليتي الطفل معاً باليد لمدة 5 دقائق</strong> لمنع طرد الدواء (أو نستخدم أنبوبة <span class="brand-crown">👑 Stesolid Rectal Tube 5mg / 10mg</span> الجاهزة).
+            <strong>بروتوكول الديازيبام الشرجي عند فشل الكانيولا <bdi dir="ltr" class="paren-unit">(<span class="en-term">Rectal Diazepam: 0.5 mg/kg</span>)</bdi>:</strong>
+            يمتص الغشاء المخاطي للشرج الديازيبام بسرعة تقارب الحقن الوريدي. نسحب جرعة <span class="brand-crown">👑 Valium 10mg/2ml</span> المحسوبة بالوزن <bdi dir="ltr">(&#8288;<span class="en-term">0.5 mg/kg = 0.1 mL/kg of standard 10mg/2ml ampoule</span>&#8288;)</bdi> في سرنجة، ثم <strong>ننزع السن المعدني تماماً</strong>، وندهن مقدمة السرنجة البلاستيكية بـ <span class="generic-pill">Lidocaine Gel</span>، وندخلها في الشرج ونحقن الدواء ثم <strong>نضم أليتي الطفل معاً باليد لمدة 5 دقائق</strong> لمنع طرد الدواء (أو نستخدم أنبوبة <span class="brand-crown">👑 Stesolid Rectal Tube 5mg / 10mg</span> الجاهزة).
           </li>
           <li>
-            <strong>بروتوكول التبريد الآمن (<span class="en-term">Nelson's Safe Cooling Protocol</span>):</strong>
-            <br>• <strong>تحذير الماء المثلج (<span class="en-term">Ice-Water Bath Ban</span>):</strong> وضع الطفل المتشنج تحت ماء مثلج أو ثلج يسبب انقباضاً وعائياً جلدياً (<span class="en-term">Peripheral Vasoconstriction</span>) ورعشة عضلية (<span class="en-term">Shivering</span>) ترفع حرارة المخ الداخلية بدلاً من خفضها!
-            <br>• <strong>الخطوات الصحيحة:</strong> إعطاء لبوس باراسيتامول شرجي (<span class="generic-pill">Paracetamol Suppository 15 mg/kg</span> مثل <span class="brand-crown">👑 Cetal Supp</span> أو <span class="trade-pill">Pyral Supp</span> أو <span class="trade-pill">Abimol Supp</span>) + كمادات ماء فاتر (<span class="en-term">Tepid Sponging</span>) على مسارات الأوعية الدموية الكبرى: <strong>تحت الإبطين (<span class="en-term">Axillae</span>)، بين الفخذين (<span class="en-term">Inguinal Groin</span>)، وعلى جانبي الرقبة (<span class="en-term">Carotid/Jugular Neck</span>)</strong>.
+            <strong>بروتوكول التبريد الآمن <bdi dir="ltr">(&#8288;<span class="en-term">Nelson's Safe Cooling Protocol</span>&#8288;)</bdi>:</strong>
+            <br>• <strong>تحذير الماء المثلج <bdi dir="ltr" class="paren-unit">(<span class="en-term">Ice-Water Bath Ban</span>)</bdi>:</strong> وضع الطفل المتشنج تحت ماء مثلج أو ثلج يسبب انقباضاً وعائياً جلدياً <bdi dir="ltr" class="paren-unit">(<span class="en-term">Peripheral Vasoconstriction</span>)</bdi> ورعشة عضلية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Shivering</span>)</bdi> ترفع حرارة المخ الداخلية بدلاً من خفضها!
+            <br>• <strong>الخطوات الصحيحة:</strong> إعطاء لبوس باراسيتامول شرجي (<span class="generic-pill">Paracetamol Suppository 15 mg/kg</span> مثل <span class="brand-crown">👑 Cetal Supp</span> أو <span class="trade-pill">Pyral Supp</span> أو <span class="trade-pill">Abimol Supp</span>) + كمادات ماء فاتر <bdi dir="ltr" class="paren-unit">(<span class="en-term">Tepid Sponging</span>)</bdi> على مسارات الأوعية الدموية الكبرى: <strong>تحت الإبطين <bdi dir="ltr" class="paren-unit">(<span class="en-term">Axillae</span>)</bdi>، بين الفخذين <bdi dir="ltr" class="paren-unit">(<span class="en-term">Inguinal Groin</span>)</bdi>، وعلى جانبي الرقبة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Carotid/Jugular Neck</span>)</bdi></strong>.
           </li>
         </ul>
 
         <div class="safe-box">
-          <strong>💎 جملة الطمأنة الذهبية للأهل (<span class="en-term">The Ultimate Parental Reassurance</span>):</strong>
+          <strong>💎 جملة الطمأنة الذهبية للأهل <bdi dir="ltr">(&#8288;<span class="en-term">The Ultimate Parental Reassurance</span>&#8288;)</bdi>:</strong>
           <em>"يا فندم اطمئنوا تماماً؛ التشنج الحراري البسيط لا يسبب أي تلف في خلايا المخ، ولا يقلل ذكاء الطفل، ولا يتحول إلى مرض صرع بنسبة 99%؛ هو مجرد رد فعل كهربائي مؤقت لمخ الطفل الحساس تجاه الارتفاع المفاجئ في الحرارة."</em>
         </div>
       </article>
@@ -1432,14 +1464,14 @@
           <h2 class="micro-title">Pregnancy Clinical Mandates (The Eclampsia Trap &gt; 20 Weeks &amp; Magnesium Sulfate Protocol)</h2>
         </div>
 
-        <h3 class="sub-heading">1. القاعدة الذهبية لقاعدة الـ 20 أسبوعاً والنفاس (<span class="en-term">The Eclampsia Paradigm: &gt; 20 Weeks to 6 Weeks Postpartum</span>)</h3>
+        <h3 class="sub-heading">1. القاعدة الذهبية لقاعدة الـ 20 أسبوعاً والنفاس <bdi dir="ltr">(&#8288;<span class="en-term">The Eclampsia Paradigm: &gt; 20 Weeks to 6 Weeks Postpartum</span>&#8288;)</bdi></h3>
         <ul class="clinical-list">
           <li>
-            <strong>القاعدة الذهبية المطلقة:</strong> أي سيدة حامل تخطت الأسبوع العشرين من الحمل (<span class="en-term">&gt; 20 Weeks Gestation</span>) أو في فترة النفاس حتى <strong>6 أسابيع بعد الولادة (<span class="en-term">Postpartum Eclampsia</span>)</strong> تدخل الاستقبال في حالة تشنج هي مريضة <strong>تسمم حمل تشنجي (<span class="en-term">Eclampsia</span>) حتى يثبت العكس</strong>!
+            <strong>القاعدة الذهبية المطلقة:</strong> أي سيدة حامل تخطت الأسبوع العشرين من الحمل <bdi dir="ltr" class="paren-unit">(<span class="en-term">&gt; 20 Weeks Gestation</span>)</bdi> أو في فترة النفاس حتى <strong>6 أسابيع بعد الولادة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Postpartum Eclampsia</span>)</bdi></strong> تدخل الاستقبال في حالة تشنج هي مريضة <strong>تسمم حمل تشنجي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Eclampsia</span>)</bdi> حتى يثبت العكس</strong>!
           </li>
           <li>
-            <strong>المنع المطلق للاعتماد على الفاليوم أو الإيبانيوتين (<span class="en-term">The Diazepam / Phenytoin Trap in Eclampsia</span>):</strong>
-            الفسيولوجيا المرضية في الـ <span class="en-term">Eclampsia</span> هي تشنج وعائي دماغي وتلف بطانة الأوعية وارتشاح (<span class="en-term">Cerebral Vasospasm &amp; Endothelial Dysfunction / PRES</span>). إعطاء جرعات كبيرة من <span class="generic-pill">Diazepam</span> (<span class="trade-pill">Valium</span>) لا يعالج التشنج الوعائي ويعبر المشيمة فوراً فيسبب شللاً في مركز تنفس الجنين (<span class="en-term">Fetal Respiratory Depression &amp; Floppy Baby Syndrome</span>).
+            <strong>المنع المطلق للاعتماد على الفاليوم أو الإيبانيوتين <bdi dir="ltr">(&#8288;<span class="en-term">The Diazepam / Phenytoin Trap in Eclampsia</span>&#8288;)</bdi>:</strong>
+            الفسيولوجيا المرضية في الـ <span class="en-term">Eclampsia</span> هي تشنج وعائي دماغي وتلف بطانة الأوعية وارتشاح <bdi dir="ltr">(&#8288;<span class="en-term">Cerebral Vasospasm &amp; Endothelial Dysfunction / PRES</span>&#8288;)</bdi>. إعطاء جرعات كبيرة من <span class="generic-pill">Diazepam</span> (<span class="trade-pill">Valium</span>) لا يعالج التشنج الوعائي ويعبر المشيمة فوراً فيسبب شللاً في مركز تنفس الجنين <bdi dir="ltr">(&#8288;<span class="en-term">Fetal Respiratory Depression &amp; Floppy Baby Syndrome</span>&#8288;)</bdi>.
           </li>
         </ul>
 
@@ -1457,9 +1489,9 @@
         </div>
 
         <div class="pearl-box">
-          <strong>💎 لآلئ المشرف والحل الجذري (<span class="en-term">Definitive Cure &amp; Postpartum Eclampsia Pearl</span>):</strong>
-          <br>• <strong>الحل القطعي ليس الدواء:</strong> العلاج النهائي الوحيد للـ <span class="en-term">Eclampsia</span> هو <strong>إنهاء الحمل واستخراج الجنين والمشيمة (<span class="en-term">Definitive Delivery after Maternal Stabilization</span>)</strong>؛ لذا استدعِ أخصائي النساء والتوليد فوراً (<span class="en-term">STAT OB/GYN Consult</span>) بمجرد تأمين مجرى الهواء وبدء الـ <span class="generic-pill">MgSO4</span> وخافض الضغط الوريدي (<span class="generic-pill">Labetalol / Hydralazine</span>).
-          <br>• <strong>فخ "لقد ولدت وانتهى الأمر" (<span class="en-term">Postpartum Eclampsia</span>):</strong> حتى 25%–30% من حالات تشنج تسمم الحمل تحدث بعد الولادة (خلال أول 48 ساعة وحتى 6 أسابيع بعد الولادة)؛ تُعالج بنفس بروتوكول سلفات المغنيسيوم.
+          <strong>💎 لآلئ المشرف والحل الجذري <bdi dir="ltr">(&#8288;<span class="en-term">Definitive Cure &amp; Postpartum Eclampsia Pearl</span>&#8288;)</bdi>:</strong>
+          <br>• <strong>الحل القطعي ليس الدواء:</strong> العلاج النهائي الوحيد للـ <span class="en-term">Eclampsia</span> هو <strong>إنهاء الحمل واستخراج الجنين والمشيمة <bdi dir="ltr">(&#8288;<span class="en-term">Definitive Delivery after Maternal Stabilization</span>&#8288;)</bdi></strong>؛ لذا استدعِ أخصائي النساء والتوليد فوراً <bdi dir="ltr" class="paren-unit">(<span class="en-term">STAT OB/GYN Consult</span>)</bdi> بمجرد تأمين مجرى الهواء وبدء الـ <span class="generic-pill">MgSO4</span> وخافض الضغط الوريدي (<span class="generic-pill">Labetalol / Hydralazine</span>).
+          <br>• <strong>فخ "لقد ولدت وانتهى الأمر" <bdi dir="ltr" class="paren-unit">(<span class="en-term">Postpartum Eclampsia</span>)</bdi>:</strong> حتى 25%–30% من حالات تشنج تسمم الحمل تحدث بعد الولادة (خلال أول 48 ساعة وحتى 6 أسابيع بعد الولادة)؛ تُعالج بنفس بروتوكول سلفات المغنيسيوم.
         </div>
       </article>
 
@@ -1470,49 +1502,49 @@
           <h2 class="micro-title">Family First-Aid Education, Lethal Egyptian Myths, &amp; Medico-Legal Timestamped Documentation</h2>
         </div>
 
-        <h3 class="sub-heading">1. روشتة وعي الأهل للإسعافات الأولية بالمنزل ومحو الخرافات القاتلة (<span class="en-term">Home First-Aid &amp; Lethal Myths</span>)</h3>
+        <h3 class="sub-heading">1. روشتة وعي الأهل للإسعافات الأولية بالمنزل ومحو الخرافات القاتلة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Home First-Aid &amp; Lethal Myths</span>)</bdi></h3>
         <div class="table-wrap">
           <table class="clinical-table">
             <thead>
               <tr>
-                <th>الإجراء الصحيح بالمنزل (<span class="en-term">Mandatory Home First-Aid</span>)</th>
-                <th>الخرافة الشعبية القاتلة بمصر (<span class="en-term">Lethal Myth to Ban</span>)</th>
-                <th>النتيجة الكارثية للخرافة (<span class="en-term">Pathophysiological Harm</span>)</th>
+                <th>الإجراء الصحيح بالمنزل <bdi dir="ltr" class="paren-unit">(<span class="en-term">Mandatory Home First-Aid</span>)</bdi></th>
+                <th>الخرافة الشعبية القاتلة بمصر <bdi dir="ltr" class="paren-unit">(<span class="en-term">Lethal Myth to Ban</span>)</bdi></th>
+                <th>النتيجة الكارثية للخرافة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Pathophysiological Harm</span>)</bdi></th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>1. حماية الرأس (<span class="en-term">Protect the Head</span>):</strong> إبعاد الأثاث والزجاج، ووضع وسادة أو جاكيت طري تحت الرأس.</td>
-                <td><strong>خرافة "بلع اللسان" (<span class="en-term">Inserting Spoons / Wood / Fingers in Mouth</span>)</strong>.</td>
-                <td>بلع اللسان مستحيل تشريحياً! إدخال ملعقة أو خشبة يكسر الأسنان ويسقطها في الحنجرة ليختنق المريض، أو يبتر إصبع المسعف.</td>
+                <td data-label="الإجراء الصحيح بالمنزل ( Mandatory Home First-Aid )"><strong>1. حماية الرأس <bdi dir="ltr" class="paren-unit">(<span class="en-term">Protect the Head</span>)</bdi>:</strong> إبعاد الأثاث والزجاج، ووضع وسادة أو جاكيت طري تحت الرأس.</td>
+                <td data-label="الخرافة الشعبية القاتلة بمصر ( Lethal Myth to Ban )"><strong>خرافة "بلع اللسان" <bdi dir="ltr">(&#8288;<span class="en-term">Inserting Spoons / Wood / Fingers in Mouth</span>&#8288;)</bdi></strong>.</td>
+                <td data-label="النتيجة الكارثية للخرافة ( Pathophysiological Harm )">بلع اللسان مستحيل تشريحياً! إدخال ملعقة أو خشبة يكسر الأسنان ويسقطها في الحنجرة ليختنق المريض، أو يبتر إصبع المسعف.</td>
               </tr>
               <tr>
-                <td><strong>2. وضعية الإفاقة الجانبية (<span class="en-term">Left Lateral Position</span>):</strong> قلب المريض على جانبه الأيسر فور هدوء الانتفاضات.</td>
-                <td><strong>خرافة تكتيف المريض (<span class="en-term">Physical Restraint During Convulsion</span>)</strong>.</td>
-                <td>الانقباض العضلي التصلبي عنيف جداً؛ التكتيف يسبب خلع الكتف (<span class="en-term">Posterior Shoulder Dislocation</span>) أو كسور العظام وتمزق العضلات.</td>
+                <td data-label="الإجراء الصحيح بالمنزل ( Mandatory Home First-Aid )"><strong>2. وضعية الإفاقة الجانبية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Left Lateral Position</span>)</bdi>:</strong> قلب المريض على جانبه الأيسر فور هدوء الانتفاضات.</td>
+                <td data-label="الخرافة الشعبية القاتلة بمصر ( Lethal Myth to Ban )"><strong>خرافة تكتيف المريض <bdi dir="ltr">(&#8288;<span class="en-term">Physical Restraint During Convulsion</span>&#8288;)</bdi></strong>.</td>
+                <td data-label="النتيجة الكارثية للخرافة ( Pathophysiological Harm )">الانقباض العضلي التصلبي عنيف جداً؛ التكتيف يسبب خلع الكتف <bdi dir="ltr">(&#8288;<span class="en-term">Posterior Shoulder Dislocation</span>&#8288;)</bdi> أو كسور العظام وتمزق العضلات.</td>
               </tr>
               <tr>
-                <td><strong>3. حساب الوقت بالموبايل (<span class="en-term">Time the Seizure</span>):</strong> تسجيل وقت البداية والنهاية ومراقبة التنفس.</td>
-                <td><strong>خرافة الإفاقة بالبصل أو الكولونيا أو رش الماء في الفم</strong>.</td>
-                <td>يؤدي لشرقة واستنشاق السوائل للرئة (<span class="en-term">Aspiration Pneumonia / Asphyxia</span>) ويعطل تأمين مجرى الهواء.</td>
+                <td data-label="الإجراء الصحيح بالمنزل ( Mandatory Home First-Aid )"><strong>3. حساب الوقت بالموبايل <bdi dir="ltr" class="paren-unit">(<span class="en-term">Time the Seizure</span>)</bdi>:</strong> تسجيل وقت البداية والنهاية ومراقبة التنفس.</td>
+                <td data-label="الخرافة الشعبية القاتلة بمصر ( Lethal Myth to Ban )"><strong>خرافة الإفاقة بالبصل أو الكولونيا أو رش الماء في الفم</strong>.</td>
+                <td data-label="النتيجة الكارثية للخرافة ( Pathophysiological Harm )">يؤدي لشرقة واستنشاق السوائل للرئة <bdi dir="ltr">(&#8288;<span class="en-term">Aspiration Pneumonia / Asphyxia</span>&#8288;)</bdi> ويعطل تأمين مجرى الهواء.</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <h3 class="sub-heading">2. علامات الخطر التي توجب عودة الأهل فوراً للطوارئ (<span class="en-term">Red-Flag Return Precautions</span>)</h3>
+        <h3 class="sub-heading">2. علامات الخطر التي توجب عودة الأهل فوراً للطوارئ <bdi dir="ltr" class="paren-unit">(<span class="en-term">Red-Flag Return Precautions</span>)</bdi></h3>
         <ul class="clinical-list">
           <li><strong>قاعدة الـ 5 دقائق:</strong> استمرار الحركات التشنجية لأكثر من <strong>5 دقائق متواصلة</strong>.</li>
           <li><strong>التشنج المتكرر بدون إفاقة:</strong> عودة الانتفاضات مرة أخرى قبل أن يستعيد المريض وعيه الكامل ويتحدث معهم بوضوح.</li>
-          <li><strong>غيبوبة ما بعد النوبة المطولة (<span class="en-term">Prolonged Post-Ictal Coma &gt; 60 Minutes</span>):</strong> استمرار النوم العميق أو عدم الاستجابة لأكثر من ساعة كاملة بعد توقف النوبة.</li>
+          <li><strong>غيبوبة ما بعد النوبة المطولة <bdi dir="ltr">(&#8288;<span class="en-term">Prolonged Post-Ictal Coma &gt; 60 Minutes</span>&#8288;)</bdi>:</strong> استمرار النوم العميق أو عدم الاستجابة لأكثر من ساعة كاملة بعد توقف النوبة.</li>
           <li><strong>الزرقة أو صعوبة التنفس المستمرة أو إصابة الرأس النزفية.</strong></li>
         </ul>
 
-        <h3 class="sub-heading">3. القالب القانوني الإلزامي للتوثيق الزمني في التذكرة الطبية (<span class="en-term">Medico-Legal Timestamped Charting Template</span>)</h3>
+        <h3 class="sub-heading">3. القالب القانوني الإلزامي للتوثيق الزمني في التذكرة الطبية <bdi dir="ltr">(&#8288;<span class="en-term">Medico-Legal Timestamped Charting Template</span>&#8288;)</bdi></h3>
         <div class="safe-box">
           <strong>⚖️ صيغة التوثيق الطبي القانوني القياسية لملف الاستقبال:</strong>
           <p style="margin-top:0.45rem;">
-            "تمت مناظرة المريض فور وصوله بغرفة الإنعاش أثناء نوبة تشنجية عامة (<span class="en-term">Generalized Tonic-Clonic Seizure</span>). تم تأمين المجرى الهوائي (<span class="en-term">Airway Protection</span>)، تشفيط الإفرازات، ووضع المريض في الوضعية الجانبية الآمنة (<span class="en-term">Left Lateral Recovery Position</span>) مع أكسجين عالي التدفق 100%. مدة النوبة المسجلة من الساعة (00:00) وحتى الساعة (00:00) بإجمالي (X دقيقة). تم سحب عينة سكر عشوائي فورية (<span class="en-term">Immediate RBS = X mg/dL</span>). تم إعطاء جرعة تحميل وريدية (<span class="en-term">Diazepam 10 mg IV slow push over 2 min</span>) الساعة (00:00). توقف النشاط التشنجي تماماً الساعة (00:00). لم يُظهر المريض أي علامات تثبيط تنفسي (<span class="en-term">No Respiratory Depression Observed; SpO2 98%</span>). المريض حالياً في مرحلة ما بعد النوبة (<span class="en-term">Post-Ictal State</span>) ومستقر هيموديناميكياً، وجارٍ متابعة الوعي والعلامات الحيوية كل 15 دقيقة واستكمال الفحوصات المعملية والأشعة المقطعية."
+            "تمت مناظرة المريض فور وصوله بغرفة الإنعاش أثناء نوبة تشنجية عامة <bdi dir="ltr">(&#8288;<span class="en-term">Generalized Tonic-Clonic Seizure</span>&#8288;)</bdi>. تم تأمين المجرى الهوائي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Airway Protection</span>)</bdi>، تشفيط الإفرازات، ووضع المريض في الوضعية الجانبية الآمنة <bdi dir="ltr">(&#8288;<span class="en-term">Left Lateral Recovery Position</span>&#8288;)</bdi> مع أكسجين عالي التدفق 100%. مدة النوبة المسجلة من الساعة 11:00 مساءً وحتى الساعة 11:07 مساءً بإجمالي (7 دقائق). تم سحب عينة سكر عشوائي فورية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Immediate RBS = 92 mg/dL</span>)</bdi>. تم إعطاء جرعة تحميل وريدية <bdi dir="ltr">(&#8288;<span class="en-term">Diazepam 10 mg IV slow push over 2 min</span>&#8288;)</bdi> الساعة 11:05 مساءً. توقف النشاط التشنجي تماماً الساعة 11:07 مساءً. لم يُظهر المريض أي علامات تثبيط تنفسي <bdi dir="ltr">(&#8288;<span class="en-term">No Respiratory Depression Observed; SpO2 98%</span>&#8288;)</bdi>. المريض حالياً في مرحلة ما بعد النوبة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Post-Ictal State</span>)</bdi> ومستقر هيموديناميكياً، وجارٍ متابعة الوعي والعلامات الحيوية كل 15 دقيقة واستكمال الفحوصات المعملية والأشعة المقطعية."
           </p>
         </div>
       </article>
@@ -1547,18 +1579,18 @@
 
           <div class="form-row">
             <div class="form-group">
-              <label>وزن المريض (<span class="en-term">Weight in kg</span>)</label>
+              <label>وزن المريض <bdi dir="ltr" class="paren-unit">(<span class="en-term">Weight in kg</span>)</bdi></label>
               <input type="number" id="seWt" value="70" min="3" max="180" step="1" oninput="calcStatusEscalation()" />
             </div>
             <div class="form-group">
-              <label>حالة الكانيولا الوريدية (<span class="en-term">IV Access</span>)</label>
+              <label>حالة الكانيولا الوريدية <bdi dir="ltr" class="paren-unit">(<span class="en-term">IV Access</span>)</bdi></label>
               <select id="seIvAccess" onchange="calcStatusEscalation()">
                 <option value="iv_ok" selected>كانيولا وريدية متاحة (IV Cannula Secured)</option>
                 <option value="no_iv">فشل تركيب كانيولا (No IV Access — IM / Rectal Rescue)</option>
               </select>
             </div>
             <div class="form-group">
-              <label>السكر العشوائي (<span class="en-term">RBS mg/dL</span>)</label>
+              <label>السكر العشوائي <bdi dir="ltr" class="paren-unit">(<span class="en-term">RBS mg/dL</span>)</bdi></label>
               <input type="number" id="seRbs" value="110" min="10" max="600" oninput="calcStatusEscalation()" />
             </div>
           </div>
@@ -1569,7 +1601,7 @@
         <!-- CALCULATOR 2: TRUE SEIZURE VS DANGEROUS MIMICS DECODER -->
         <div class="calc-card">
           <div class="calc-title">
-            <span>🔍 2. كاشف التشنج الحقيقي ضد المحاكيات الخطرة (<span class="en-term">Seizure vs Mimics</span>)</span>
+            <span>🔍 2. كاشف التشنج الحقيقي ضد المحاكيات الخطرة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Seizure vs Mimics</span>)</bdi></span>
             <span class="micro-badge">Section 1.2 Decoder</span>
           </div>
           <p style="font-size:0.83rem; color:var(--text-secondary);">
@@ -1578,14 +1610,14 @@
 
           <div class="form-row">
             <div class="form-group">
-              <label>اختبار العينين (<span class="en-term">The Eye Test</span>)</label>
+              <label>اختبار العينين <bdi dir="ltr" class="paren-unit">(<span class="en-term">The Eye Test</span>)</bdi></label>
               <select id="mimEyes" onchange="calcMimicDecoder()">
                 <option value="open" selected>مفتوحتان أو شاخصتان للأعلى/الجانب (Open / Deviated)</option>
                 <option value="closed_resist">مغلقتان بقوة مع مقاومة فتح الجفن (Tightly Closed + Resistance)</option>
               </select>
             </div>
             <div class="form-group">
-              <label>موقع عض اللسان (<span class="en-term">Tongue Bite Site</span>)</label>
+              <label>موقع عض اللسان <bdi dir="ltr" class="paren-unit">(<span class="en-term">Tongue Bite Site</span>)</bdi></label>
               <select id="mimTongue" onchange="calcMimicDecoder()">
                 <option value="lateral" selected>الحافة الجانبية للسان (Lateral Border Bite)</option>
                 <option value="tip">طرف اللسان الأمامي (Tip of Tongue) أو لا يوجد</option>
@@ -1595,7 +1627,7 @@
 
           <div class="form-row">
             <div class="form-group">
-              <label>نمط الحركة واختبار سقوط اليد (<span class="en-term">Motor &amp; Drop Arm</span>)</label>
+              <label>نمط الحركة واختبار سقوط اليد <bdi dir="ltr" class="paren-unit">(<span class="en-term">Motor &amp; Drop Arm</span>)</bdi></label>
               <select id="mimMotor" onchange="calcMimicDecoder()">
                 <option value="sym_tc" selected>تصلب ثم انتفاض إيقاعي متماثل (Symmetrical Tonic-Clonic)</option>
                 <option value="pnes_pelvic">دفع الحوض + هز الرأس يميناً ويساراً + اليد تتفادى الوجه (PNES)</option>
@@ -1603,7 +1635,7 @@
               </select>
             </div>
             <div class="form-group">
-              <label>حالة ما بعد النوبة (<span class="en-term">Post-Ictal State</span>)</label>
+              <label>حالة ما بعد النوبة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Post-Ictal State</span>)</bdi></label>
               <select id="mimPostIctal" onchange="calcMimicDecoder()">
                 <option value="confused" selected>تشوش ذهني ونوم عميق 15–30 دقيقة (True Post-Ictal Confusion)</option>
                 <option value="instant">إفاقة فورية كاملة بمجرد الاستلقاء (Instant Recovery)</option>
@@ -1618,28 +1650,28 @@
         <!-- CALCULATOR 3: PEDIATRIC FEBRILE SEIZURE & RECTAL DIAZEPAM ENGINE -->
         <div class="calc-card">
           <div class="calc-title">
-            <span>👶 3. حاسبة التشنج الحراري للأطفال والديازيبام الشرجي (<span class="en-term">Nelson Protocol</span>)</span>
+            <span>👶 3. حاسبة التشنج الحراري للأطفال والديازيبام الشرجي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Nelson Protocol</span>)</bdi></span>
             <span class="micro-badge">Section 3.1 Peds</span>
           </div>
 
           <div class="form-row">
             <div class="form-group">
-              <label>عمر الطفل بالشهور (<span class="en-term">Age Months</span>)</label>
+              <label>عمر الطفل بالشهور <bdi dir="ltr" class="paren-unit">(<span class="en-term">Age Months</span>)</bdi></label>
               <input type="number" id="pedAgeMo" value="18" min="1" max="144" oninput="calcPedsFebrile()" />
             </div>
             <div class="form-group">
-              <label>وزن الطفل (<span class="en-term">Weight kg</span>)</label>
+              <label>وزن الطفل <bdi dir="ltr" class="paren-unit">(<span class="en-term">Weight kg</span>)</bdi></label>
               <input type="number" id="pedWtKg" value="11" min="3" max="50" step="0.5" oninput="calcPedsFebrile()" />
             </div>
             <div class="form-group">
-              <label>درجة الحرارة (<span class="en-term">Temp °C</span>)</label>
+              <label>درجة الحرارة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Temp °C</span>)</bdi></label>
               <input type="number" id="pedTemp" value="39.2" min="36" max="42" step="0.1" oninput="calcPedsFebrile()" />
             </div>
           </div>
 
           <div class="form-row">
             <div class="form-group">
-              <label>مدة التشنج (<span class="en-term">Duration min</span>)</label>
+              <label>مدة التشنج <bdi dir="ltr" class="paren-unit">(<span class="en-term">Duration min</span>)</bdi></label>
               <input type="number" id="pedDurMin" value="3" min="1" max="60" oninput="calcPedsFebrile()" />
             </div>
             <div class="form-group">
@@ -1659,7 +1691,7 @@
         <!-- CALCULATOR 4: ECLAMPSIA MgSO4 INFUSION & TOXICITY TRIAD GUARD -->
         <div class="calc-card">
           <div class="calc-title">
-            <span>🤰 4. حاسبة تسمم الحمل (<span class="en-term">Eclampsia MgSO4 &amp; Toxicity Triad Guard</span>)</span>
+            <span>🤰 4. حاسبة تسمم الحمل <bdi dir="ltr">(&#8288;<span class="en-term">Eclampsia MgSO4 &amp; Toxicity Triad Guard</span>&#8288;)</bdi></span>
             <span class="micro-badge">Section 3.2 OB-ER</span>
           </div>
 
@@ -1672,7 +1704,7 @@
               </select>
             </div>
             <div class="form-group">
-              <label>منعكس الركبة (<span class="en-term">Patellar Reflex</span>)</label>
+              <label>منعكس الركبة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Patellar Reflex</span>)</bdi></label>
               <select id="ecKnee" onchange="calcEclampsiaMg()">
                 <option value="present" selected>موجود وسليم (Present Knee Jerk)</option>
                 <option value="absent">مختفٍ / غائب! (Absent Patellar Reflex — First Toxicity Sign!)</option>
@@ -1682,11 +1714,11 @@
 
           <div class="form-row">
             <div class="form-group">
-              <label>معدل التنفس (<span class="en-term">Resp Rate /min</span>)</label>
+              <label>معدل التنفس <bdi dir="ltr" class="paren-unit">(<span class="en-term">Resp Rate /min</span>)</bdi></label>
               <input type="number" id="ecRr" value="18" min="4" max="40" oninput="calcEclampsiaMg()" />
             </div>
             <div class="form-group">
-              <label>إدرار البول (<span class="en-term">Urine Output mL/hr</span>)</label>
+              <label>إدرار البول <bdi dir="ltr" class="paren-unit">(<span class="en-term">Urine Output mL/hr</span>)</bdi></label>
               <input type="number" id="ecUop" value="45" min="0" max="300" oninput="calcEclampsiaMg()" />
             </div>
           </div>
@@ -1697,7 +1729,7 @@
         <!-- CALCULATOR 5: RED FLAGS, BRAIN CT & LUMBAR PUNCTURE GATEKEEPER -->
         <div class="calc-card">
           <div class="calc-title">
-            <span>🧠 5. محرك الرايات الحمراء وقرار الأشعة المقطعية (<span class="en-term">Brain CT &amp; Red Flags</span>)</span>
+            <span>🧠 5. محرك الرايات الحمراء وقرار الأشعة المقطعية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Brain CT &amp; Red Flags</span>)</bdi></span>
             <span class="micro-badge">Section 1.3 &amp; 2.1</span>
           </div>
 
@@ -1713,7 +1745,7 @@
               </select>
             </div>
             <div class="form-group">
-              <label>مستوى الصوديوم بالدم (<span class="en-term">Serum Na+ mEq/L</span>)</label>
+              <label>مستوى الصوديوم بالدم <bdi dir="ltr" class="paren-unit">(<span class="en-term">Serum Na+ mEq/L</span>)</bdi></label>
               <input type="number" id="ctSodium" value="138" min="100" max="170" oninput="calcBrainCtGate()" />
             </div>
           </div>
@@ -1724,21 +1756,21 @@
         <!-- CALCULATOR 6: MEDICO-LEGAL TIMESTAMPED SEIZURE DOCUMENTATION GENERATOR -->
         <div class="calc-card">
           <div class="calc-title">
-            <span>⚖️ 6. مولّد التوثيق الطبي القانوني بالوقت (<span class="en-term">Medico-Legal Timestamp Builder</span>)</span>
+            <span>⚖️ 6. مولّد التوثيق الطبي القانوني بالوقت <bdi dir="ltr">(&#8288;<span class="en-term">Medico-Legal Timestamp Builder</span>&#8288;)</bdi></span>
             <span class="micro-badge">Section 4.2 Legal</span>
           </div>
 
           <div class="form-row">
             <div class="form-group">
-              <label>وقت بداية النوبة (<span class="en-term">Start Time</span>)</label>
+              <label>وقت بداية النوبة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Start Time</span>)</bdi></label>
               <input type="text" id="legStartTime" value="10:15 PM" oninput="buildSeizureLegalNote()" />
             </div>
             <div class="form-group">
-              <label>وقت توقف النوبة (<span class="en-term">Stop Time</span>)</label>
+              <label>وقت توقف النوبة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Stop Time</span>)</bdi></label>
               <input type="text" id="legStopTime" value="10:21 PM" oninput="buildSeizureLegalNote()" />
             </div>
             <div class="form-group">
-              <label>قراءة السكر (<span class="en-term">RBS mg/dL</span>)</label>
+              <label>قراءة السكر <bdi dir="ltr" class="paren-unit">(<span class="en-term">RBS mg/dL</span>)</bdi></label>
               <input type="number" id="legRbsVal" value="118" oninput="buildSeizureLegalNote()" />
             </div>
           </div>
@@ -1881,54 +1913,54 @@
             <thead>
               <tr>
                 <th>الخط العلاجي / الفئة</th>
-                <th>الاسم العلمي (<span class="en-term">Purple Generic</span>)</th>
-                <th>الاسم التجاري بمصر (<span class="en-term">Green Trade + 👑 #1</span>)</th>
+                <th>الاسم العلمي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Purple Generic</span>)</bdi></th>
+                <th>الاسم التجاري بمصر <bdi dir="ltr" class="paren-unit">(<span class="en-term">Green Trade + 👑 #1</span>)</bdi></th>
                 <th>الجرعة القياسية وطريقة الإعطاء</th>
                 <th>قوانين الأمان والمحاذير الحاسمة</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>خط الدفاع الأول (وريدي / شرجي)</strong></td>
-                <td><span class="generic-pill">Diazepam</span></td>
-                <td><span class="brand-crown">👑 Valium 10mg/2ml</span> <span class="brand-crown">👑 Neuril 10mg/2ml</span> <span class="trade-pill">Epival</span> <span class="trade-pill">Stesolid Rectal 5/10mg</span></td>
-                <td>بالغين: 10 مجم وريدي ببطء (2–5 مجم/دقيقة).<br>أطفال شرجي: <strong>0.5 مجم/كجم</strong> بسرنجة بدون سن.</td>
-                <td>تجنب الجرعة الجبانة؛ جهز <span class="en-term">Ambu-bag</span>؛ يُكرر مرة واحدة فقط بعد 5 دقائق.</td>
+                <td data-label="الخط العلاجي / الفئة"><strong>خط الدفاع الأول (وريدي / شرجي)</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Diazepam</span></td>
+                <td data-label="الاسم التجاري بمصر ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Valium 10mg/2ml</span> <span class="brand-crown">👑 Neuril 10mg/2ml</span> <span class="trade-pill">Epival</span> <span class="trade-pill">Stesolid Rectal 5/10mg</span></td>
+                <td data-label="الجرعة القياسية وطريقة الإعطاء">بالغين: 10 مجم وريدي ببطء (2–5 مجم/دقيقة).<br>أطفال شرجي: <strong>0.5 مجم/كجم</strong> بسرنجة بدون سن.</td>
+                <td data-label="قوانين الأمان والمحاذير الحاسمة">تجنب الجرعة الجبانة؛ جهز <span class="en-term">Ambu-bag</span>؛ يُكرر مرة واحدة فقط بعد 5 دقائق.</td>
               </tr>
               <tr>
-                <td><strong>خط الدفاع الأول (عضلي / وريدي)</strong></td>
-                <td><span class="generic-pill">Midazolam</span></td>
-                <td><span class="brand-crown">👑 Dormicum 5mg/ml or 15mg/3ml</span> <span class="trade-pill">Midazolam Amp</span></td>
-                <td>وريدي: 5–10 مجم ببطء.<br>عند فشل الكانيولا: <strong>10 مجم عضل (IM) فوراً</strong> (0.2 مجم/كجم).</td>
-                <td>الخيار رقم 1 عند تعذر تركيب كانيولا وريدية في البالغين.</td>
+                <td data-label="الخط العلاجي / الفئة"><strong>خط الدفاع الأول (عضلي / وريدي)</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Midazolam</span></td>
+                <td data-label="الاسم التجاري بمصر ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Dormicum 5mg/ml or 15mg/3ml</span> <span class="trade-pill">Midazolam Amp</span></td>
+                <td data-label="الجرعة القياسية وطريقة الإعطاء">وريدي: 5–10 مجم ببطء.<br>عند فشل الكانيولا: <strong>10 مجم عضل (IM) فوراً</strong> (0.2 مجم/كجم).</td>
+                <td data-label="قوانين الأمان والمحاذير الحاسمة">الخيار رقم 1 عند تعذر تركيب كانيولا وريدية في البالغين.</td>
               </tr>
               <tr>
-                <td><strong>خط الدفاع الثاني الآمن (#1 الحديث)</strong></td>
-                <td><span class="generic-pill">Levetiracetam IV</span></td>
-                <td><span class="brand-crown">👑 Keppra IV 500mg/5ml</span> <span class="brand-crown">👑 Levebel IV</span> <span class="trade-pill">Tiratam IV</span></td>
-                <td>جرعة تحميل: <strong>60 مجم/كجم وريدياً</strong> (3000–4000 مجم للبالغين) على 100 مل محلول ملح خلال 10–15 دقيقة.</td>
-                <td>ثبات هيموديناميكي ممتاز؛ لا يسبب هبوط ضغط ولا اضطراب ضربات القلب.</td>
+                <td data-label="الخط العلاجي / الفئة"><strong>خط الدفاع الثاني الآمن (#1 الحديث)</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Levetiracetam IV</span></td>
+                <td data-label="الاسم التجاري بمصر ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Keppra IV 500mg/5ml</span> <span class="brand-crown">👑 Levebel IV</span> <span class="trade-pill">Tiratam IV</span></td>
+                <td data-label="الجرعة القياسية وطريقة الإعطاء">جرعة تحميل: <strong>60 مجم/كجم وريدياً</strong> (3000–4000 مجم للبالغين) على 100 مل محلول ملح خلال 10–15 دقيقة.</td>
+                <td data-label="قوانين الأمان والمحاذير الحاسمة">ثبات هيموديناميكي ممتاز؛ لا يسبب هبوط ضغط ولا اضطراب ضربات القلب.</td>
               </tr>
               <tr>
-                <td><strong>خط الدفاع الثاني الكلاسيكي</strong></td>
-                <td><span class="generic-pill">Phenytoin Sodium IV</span></td>
-                <td><span class="brand-crown">👑 Epanutin 250mg/5ml Amp</span> <span class="trade-pill">Phenytin</span></td>
-                <td>جرعة تحميل: <strong>20 مجم/كجم وريدياً</strong> (~4–6 أمبولات لمريض 70 كجم).</td>
-                <td>1. <strong>يُحل حصرياً على Normal Saline 0.9% (ممنوع الجلوكوز!)</strong>.<br>2. السرعة <strong>&le; 50 mg/min</strong>.<br>3. على <strong>ECG &amp; BP Monitor</strong>.</td>
+                <td data-label="الخط العلاجي / الفئة"><strong>خط الدفاع الثاني الكلاسيكي</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Phenytoin Sodium IV</span></td>
+                <td data-label="الاسم التجاري بمصر ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Epanutin 250mg/5ml Amp</span> <span class="trade-pill">Phenytin</span></td>
+                <td data-label="الجرعة القياسية وطريقة الإعطاء">جرعة تحميل: <strong>20 مجم/كجم وريدياً</strong> (~4–6 أمبولات لمريض 70 كجم).</td>
+                <td data-label="قوانين الأمان والمحاذير الحاسمة">1. <strong>يُحل حصرياً على Normal Saline 0.9% (ممنوع الجلوكوز!)</strong>.<br>2. السرعة <strong>&le; 50 mg/min</strong>.<br>3. على <strong>ECG &amp; BP Monitor</strong>.</td>
               </tr>
               <tr>
-                <td><strong>درع تشنجات تسمم الحمل</strong></td>
-                <td><span class="generic-pill">Magnesium Sulfate (MgSO4)</span></td>
-                <td><span class="brand-crown">👑 Magnesium Sulfate 10% / 50% Amp</span></td>
-                <td>تحميل: <strong>4 جرام وريدي ببطء على 15–20 دقيقة</strong>، ثم <strong>1–2 جرام/ساعة</strong> بالتنقيط المستمر.</td>
-                <td>راقب (منعكس الركبة + التنفس &ge; 14 + البول &ge; 30 مل/ساعة). الترياق: <span class="generic-pill">Calcium Gluconate 10% 10 mL IV</span>.</td>
+                <td data-label="الخط العلاجي / الفئة"><strong>درع تشنجات تسمم الحمل</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Magnesium Sulfate (MgSO4)</span></td>
+                <td data-label="الاسم التجاري بمصر ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Magnesium Sulfate 10% / 50% Amp</span></td>
+                <td data-label="الجرعة القياسية وطريقة الإعطاء">تحميل: <strong>4 جرام وريدي ببطء على 15–20 دقيقة</strong>، ثم <strong>1–2 جرام/ساعة</strong> بالتنقيط المستمر.</td>
+                <td data-label="قوانين الأمان والمحاذير الحاسمة">راقب (منعكس الركبة + التنفس &ge; 14 + البول &ge; 30 مل/ساعة). الترياق: <span class="generic-pill">Calcium Gluconate 10% 10 mL IV</span>.</td>
               </tr>
               <tr>
-                <td><strong>إنقاذ تشنج نقص السكر</strong></td>
-                <td><span class="generic-pill">Hypertonic Dextrose + Thiamine</span></td>
-                <td><span class="brand-crown">👑 Glucose 25% (100 mL)</span> <span class="trade-pill">Dextrose 50% (50 mL)</span></td>
-                <td>100 مل جلوكوز 25% وريدياً فوراً عند <span class="en-term">RBS &lt; 60 mg/dL</span> + ثيامين 100 مجم.</td>
-                <td>يوقف تشنج نقص السكر فوراً في ثوانٍ دون الحاجة لمهدئات.</td>
+                <td data-label="الخط العلاجي / الفئة"><strong>إنقاذ تشنج نقص السكر</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Hypertonic Dextrose + Thiamine</span></td>
+                <td data-label="الاسم التجاري بمصر ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Glucose 25% (100 mL)</span> <span class="trade-pill">Dextrose 50% (50 mL)</span></td>
+                <td data-label="الجرعة القياسية وطريقة الإعطاء">100 مل جلوكوز 25% وريدياً فوراً عند <span class="en-term">RBS &lt; 60 mg/dL</span> + ثيامين 100 مجم.</td>
+                <td data-label="قوانين الأمان والمحاذير الحاسمة">يوقف تشنج نقص السكر فوراً في ثوانٍ دون الحاجة لمهدئات.</td>
               </tr>
             </tbody>
           </table>
@@ -1937,7 +1969,7 @@
         <!-- LIVE ER ORDER & DISCHARGE BUILDER -->
         <div class="calc-card" style="margin-top:1.2rem;">
           <div class="calc-title">
-            <span>🧾 مولّد أوامر الطوارئ وروشتة الخروج (<span class="en-term">Live ER Order &amp; Discharge Builder</span>)</span>
+            <span>🧾 مولّد أوامر الطوارئ وروشتة الخروج <bdi dir="ltr">(&#8288;<span class="en-term">Live ER Order &amp; Discharge Builder</span>&#8288;)</bdi></span>
             <span class="micro-badge">Egyptian ER Practice</span>
           </div>
           <div class="form-group">
@@ -2302,8 +2334,8 @@
       if (rbs < 60) {
         rbsAlert = `
           <div class="trap-box" style="margin-bottom:0.65rem;">
-            🚨 <strong>إنذار نقص سكر حاد (<span class="en-term">RBS = ${rbs} mg/dL &lt; 60 mg/dL</span>):</strong>
-            التشنج سببه احتراق الجلوكوز! احقن فوراً <strong>100 مل جلوكوز 25% وريدياً (<span class="en-term">IV Dextrose 25%</span>)</strong> + <span class="generic-pill">Thiamine 100 mg IV</span>!
+            🚨 <strong>إنذار نقص سكر حاد <bdi dir="ltr" class="paren-unit">(<span class="en-term">RBS = ${rbs} mg/dL &lt; 60 mg/dL</span>)</bdi>:</strong>
+            التشنج سببه احتراق الجلوكوز! احقن فوراً <strong>100 مل جلوكوز 25% وريدياً <bdi dir="ltr" class="paren-unit">(<span class="en-term">IV Dextrose 25%</span>)</bdi></strong> + <span class="generic-pill">Thiamine 100 mg IV</span>!
           </div>`;
       }
 
@@ -2338,28 +2370,28 @@
       if (post === 'hypo') {
         html = `
           <div class="trap-box">
-            🚨 <strong>التشخيص: تشنج نقص السكر الحاد (<span class="en-term">Severe Hypoglycemic Seizure</span>)</strong>
-            <br>• إياك والاعتماد على الفاليوم وحده؛ احقن فوراً <strong>100 مل جلوكوز 25% وريدياً (<span class="en-term">IV Dextrose 25%</span>)</strong> وستتوقف النوبة فوراً!
+            🚨 <strong>التشخيص: تشنج نقص السكر الحاد <bdi dir="ltr" class="paren-unit">(<span class="en-term">Severe Hypoglycemic Seizure</span>)</bdi></strong>
+            <br>• إياك والاعتماد على الفاليوم وحده؛ احقن فوراً <strong>100 مل جلوكوز 25% وريدياً <bdi dir="ltr" class="paren-unit">(<span class="en-term">IV Dextrose 25%</span>)</bdi></strong> وستتوقف النوبة فوراً!
           </div>`;
       } else if (eyes === 'closed_resist' || motor === 'pnes_pelvic') {
         html = `
           <div class="pearl-box">
-            🎭 <strong>التشخيص المرجح: تشنج نفسي غير صرعي (<span class="en-term">Pseudoseizure / PNES — Conversion Disorder</span>)</strong>
-            <br>• <strong>الأدلة السريرية:</strong> إغلاق العينين بقوة مع مقاومة الفتح (<span class="en-term">Active Eyelid Resistance</span>)، دفع الحوض للأمام (<span class="en-term">Pelvic Thrusting</span>)، هز الرأس الجانبي، وتفادي اليد للوجه في <span class="en-term">Drop Arm Test</span>.
+            🎭 <strong>التشخيص المرجح: تشنج نفسي غير صرعي <bdi dir="ltr">(&#8288;<span class="en-term">Pseudoseizure / PNES — Conversion Disorder</span>&#8288;)</bdi></strong>
+            <br>• <strong>الأدلة السريرية:</strong> إغلاق العينين بقوة مع مقاومة الفتح <bdi dir="ltr" class="paren-unit">(<span class="en-term">Active Eyelid Resistance</span>)</bdi>، دفع الحوض للأمام <bdi dir="ltr" class="paren-unit">(<span class="en-term">Pelvic Thrusting</span>)</bdi>، هز الرأس الجانبي، وتفادي اليد للوجه في <span class="en-term">Drop Arm Test</span>.
             <br>• <strong>القرار:</strong> تجنب إعطاء جرعات عالية من الفاليوم أو الإيبانيوتين أو التنبيب الحنجري؛ هدّئ المريض وأبعد المتجمهرين واطلب تقييم الطب النفسي/العصبي.
           </div>`;
       } else if (motor === 'brief_syncope' || post === 'instant') {
         html = `
           <div class="trap-box">
-            🫀 <strong>التشخيص المرجح: إغماء قلبي تشنجي (<span class="en-term">Cardiogenic Convulsive Syncope</span>)</strong>
+            🫀 <strong>التشخيص المرجح: إغماء قلبي تشنجي <bdi dir="ltr">(&#8288;<span class="en-term">Cardiogenic Convulsive Syncope</span>&#8288;)</bdi></strong>
             <br>• <strong>الأدلة السريرية:</strong> انتفاضات قصيرة جداً مع <strong>إفاقة فورية كاملة بدون <span class="en-term">Post-Ictal Confusion</span></strong> بمجرد الاستلقاء.
-            <br>• <strong>القرار الفوري:</strong> اعمل <strong>رسم قلب فوري (<span class="en-term">STAT 12-Lead ECG</span>)</strong> لاستبعاد <span class="en-term">Complete Heart Block / VT / Long QT</span>؛ هذا المريض يحتاج لإنقاذ قلبه وليس أدوية صرع!
+            <br>• <strong>القرار الفوري:</strong> اعمل <strong>رسم قلب فوري <bdi dir="ltr" class="paren-unit">(<span class="en-term">STAT 12-Lead ECG</span>)</bdi></strong> لاستبعاد <span class="en-term">Complete Heart Block / VT / Long QT</span>؛ هذا المريض يحتاج لإنقاذ قلبه وليس أدوية صرع!
           </div>`;
       } else {
         html = `
           <div class="safe-box">
-            ⚡ <strong>التشخيص: نوبة تشنج صرعي عامة حقيقية (<span class="en-term">True Generalized Tonic-Clonic Seizure</span>)</strong>
-            <br>• <strong>الأدلة السريرية:</strong> عيون مفتوحة/شاخصة، عض الحافة الجانبية للسان (<span class="en-term">Lateral Tongue Bite: ${tongue === 'lateral' ? 'مؤكد' : 'محتمل'}</span>)، وتصلب/انتفاض متماثل يتبعه تشوش ذهني (<span class="en-term">Post-Ictal Exhaustion</span>).
+            ⚡ <strong>التشخيص: نوبة تشنج صرعي عامة حقيقية <bdi dir="ltr">(&#8288;<span class="en-term">True Generalized Tonic-Clonic Seizure</span>&#8288;)</bdi></strong>
+            <br>• <strong>الأدلة السريرية:</strong> عيون مفتوحة/شاخصة، عض الحافة الجانبية للسان <bdi dir="ltr">(&#8288;<span class="en-term">Lateral Tongue Bite: ${tongue === 'lateral' ? 'مؤكد' : 'محتمل'}</span>&#8288;)</bdi>، وتصلب/انتفاض متماثل يتبعه تشوش ذهني <bdi dir="ltr" class="paren-unit">(<span class="en-term">Post-Ictal Exhaustion</span>)</bdi>.
             <br>• <strong>القرار:</strong> تأمين مجرى الهواء + <span class="en-term">Immediate RBS</span> + تفعيل بروتوكول الـ 5 دقائق.
           </div>`;
       }
@@ -2385,19 +2417,19 @@
       if (feat === 'meningitis' || ageMo < 6 || ageMo > 60) {
         classHtml = `
           <div class="trap-box">
-            🚨 <strong>خارج نطاق التشنج الحراري البسيط (<span class="en-term">Suspected CNS Infection / Out of 6m–5y Age Range</span>):</strong>
-            العمر (${ageMo} شهراً) أو وجود علامات سحائية يوجب <strong>حجز الطفل فوراً</strong> وعمل بذل نخاعي (<span class="en-term">Lumbar Puncture</span>) وبدء مضاد حيوي وريدي (<span class="generic-pill">Ceftriaxone + Vancomycin</span>)!
+            🚨 <strong>خارج نطاق التشنج الحراري البسيط <bdi dir="ltr">(&#8288;<span class="en-term">Suspected CNS Infection / Out of 6m–5y Age Range</span>&#8288;)</bdi>:</strong>
+            العمر (${ageMo} شهراً) أو وجود علامات سحائية يوجب <strong>حجز الطفل فوراً</strong> وعمل بذل نخاعي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Lumbar Puncture</span>)</bdi> وبدء مضاد حيوي وريدي (<span class="generic-pill">Ceftriaxone + Vancomycin</span>)!
           </div>`;
       } else if (dur >= 15 || feat === 'focal' || feat === 'recurrent') {
         classHtml = `
           <div class="trap-box">
-            ⚠️ <strong>التصنيف: تشنج حراري معقد (<span class="en-term">Complex Febrile Seizure — Nelson Criteria</span>):</strong>
-            بسبب (المدة &ge; 15 دقيقة أو كونه بؤرياً أو تكرر في 24 ساعة). <strong>القرار:</strong> حجز بالمستشفى + استبعاد التهاب السحايا (<span class="en-term">LP</span>) + تقييم بالأشعة ورسم المخ.
+            ⚠️ <strong>التصنيف: تشنج حراري معقد <bdi dir="ltr">(&#8288;<span class="en-term">Complex Febrile Seizure — Nelson Criteria</span>&#8288;)</bdi>:</strong>
+            بسبب (المدة &ge; 15 دقيقة أو كونه بؤرياً أو تكرر في 24 ساعة). <strong>القرار:</strong> حجز بالمستشفى + استبعاد التهاب السحايا <bdi dir="ltr" class="paren-unit">(<span class="en-term">LP</span>)</bdi> + تقييم بالأشعة ورسم المخ.
           </div>`;
       } else {
         classHtml = `
           <div class="safe-box">
-            ✅ <strong>التصنيف: تشنج حراري بسيط حميد (<span class="en-term">Simple Febrile Seizure — 99% Benign</span>):</strong>
+            ✅ <strong>التصنيف: تشنج حراري بسيط حميد <bdi dir="ltr">(&#8288;<span class="en-term">Simple Febrile Seizure — 99% Benign</span>&#8288;)</bdi>:</strong>
             عمر 6 شهور–5 سنوات + حرارة (${temp}°C) + عام متماثل + أقل من 15 دقيقة (${dur} دقائق) + مرة واحدة في 24 ساعة. لا يحتاج <span class="en-term">Brain CT</span> ولا <span class="en-term">EEG</span>، ويخرج بأمان بعد خفض الحرارة وطمأنة الأهل.
           </div>`;
       }
@@ -2405,7 +2437,7 @@
       document.getElementById('pedsFebrileResult').innerHTML = `
         ${classHtml}
         <div style="margin-top:0.55rem;">
-          <strong>💉 جرعة الإنقاذ الشرجي عند استمرار النوبة &ge; 5 دقائق وفشل الكانيولا (<span class="en-term">Rectal Diazepam 0.5 mg/kg</span>):</strong>
+          <strong>💉 جرعة الإنقاذ الشرجي عند استمرار النوبة &ge; 5 دقائق وفشل الكانيولا <bdi dir="ltr" class="paren-unit">(<span class="en-term">Rectal Diazepam 0.5 mg/kg</span>)</bdi>:</strong>
           <br>• الجرعة المحسوبة لوزن ${wt} كجم: <strong>${rectalDiazMg} mg شرجياً</strong> = اسحب <strong>${valiumRectalMl} مل</strong> من أمبول <span class="brand-crown">👑 Valium 10mg/2ml</span> في سرنجة <strong>منزوعة السن المعدني تماماً</strong> ومدهونة بـ <span class="generic-pill">Lidocaine Gel</span>، واحقنها بالشرج مع ضم أليتي الطفل بيدك لمدة 5 دقائق (أو أعطِ <span class="brand-crown">👑 ${stesolidTube}</span>).
           <br>• <strong>بروتوكول التبريد الآمن لـ نيلسون:</strong> لبوس باراسيتامول (<span class="brand-crown">👑 Cetal / Pyral Supp</span>) بجرعة <strong>${paraSuppMg} mg شرجياً</strong> + كمادات مياه فاترة تحت الإبطين وبين الفخذين والرقبة (<strong>ممنوع الماء المثلج!</strong>).
         </div>
@@ -2427,7 +2459,7 @@
       if (isToxic) {
         alertBox = `
           <div class="trap-box">
-            🚨 <strong>إنذار تسمم سلفات المغنيسيوم (<span class="en-term">MAGNESIUM SULFATE TOXICITY ALERT!</span>):</strong>
+            🚨 <strong>إنذار تسمم سلفات المغنيسيوم <bdi dir="ltr">(&#8288;<span class="en-term">MAGNESIUM SULFATE TOXICITY ALERT!</span>&#8288;)</bdi>:</strong>
             <br>• السبب المرصود: ${knee === 'absent' ? '[اختفاء منعكس الركبة Absent Knee Jerk] ' : ''}${rr < 14 ? `[هبوط التنفس RR = ${rr}/min < 14] ` : ''}${uop < 30 ? `[شح البول UOP = ${uop} mL/h < 30]` : ''}
             <br>• <strong>القرار الفوري المنقذ للحياة:</strong>
             <br>1. <strong>أوقف مضخة الـ <span class="generic-pill">MgSO4</span> فوراً!</strong>
@@ -2436,7 +2468,7 @@
       } else {
         alertBox = `
           <div class="safe-box">
-            ✅ <strong>ثالوث مراقبة المغنيسيوم آمن (<span class="en-term">Safe MgSO4 Therapeutic Window</span>):</strong>
+            ✅ <strong>ثالوث مراقبة المغنيسيوم آمن <bdi dir="ltr" class="paren-unit">(<span class="en-term">Safe MgSO4 Therapeutic Window</span>)</bdi>:</strong>
             منعكس الركبة موجود + معدل التنفس (${rr}/دقيقة &ge; 14) + إدرار البول (${uop} مل/ساعة &ge; 30). استمر على الضخ الوريدي بأمان.
           </div>`;
       }
@@ -2444,9 +2476,9 @@
       document.getElementById('eclampsiaResultBox').innerHTML = `
         <div><strong>التشخيص الإلزامي (${timing === 'preg_gt20' ? 'حامل > 20 أسبوعاً' : 'فترة النفاس حتى 6 أسابيع'}):</strong> <span class="en-term">ECLAMPSIA UNTIL PROVEN OTHERWISE</span></div>
         <div style="margin-top:0.45rem;">
-          • <strong>جرعة التحميل (<span class="en-term">Loading Dose</span>):</strong> <strong>4 جرام <span class="generic-pill">Magnesium Sulfate</span></strong> (4 أمبولات من تركيز 10% أي 40 مل، أو 8 مل من تركيز 50%) تُحل على 100 مل محلول ملح وتُعطى وريدياً ببطء على مدار <strong>15–20 دقيقة</strong>.
-          <br>• <strong>جرعة الاستمرارية (<span class="en-term">Maintenance</span>):</strong> <strong>1 إلى 2 جرام/ساعة</strong> بالتنقيط الوريدي المستمر لمدة 24 ساعة بعد الولادة أو آخر نوبة.
-          <br>• <strong>الحل الجذري:</strong> استدعاء عاجل لأخصائي النساء والتوليد (<span class="en-term">STAT OB/GYN Consult</span>) لإنهاء الحمل بعد استقرار الأم (وممنوع استخدام الفاليوم الروتيني لحماية الجنين من الـ <span class="en-term">Floppy Baby Syndrome</span>).
+          • <strong>جرعة التحميل <bdi dir="ltr" class="paren-unit">(<span class="en-term">Loading Dose</span>)</bdi>:</strong> <strong>4 جرام <span class="generic-pill">Magnesium Sulfate</span></strong> (4 أمبولات من تركيز 10% أي 40 مل، أو 8 مل من تركيز 50%) تُحل على 100 مل محلول ملح وتُعطى وريدياً ببطء على مدار <strong>15–20 دقيقة</strong>.
+          <br>• <strong>جرعة الاستمرارية <bdi dir="ltr" class="paren-unit">(<span class="en-term">Maintenance</span>)</bdi>:</strong> <strong>1 إلى 2 جرام/ساعة</strong> بالتنقيط الوريدي المستمر لمدة 24 ساعة بعد الولادة أو آخر نوبة.
+          <br>• <strong>الحل الجذري:</strong> استدعاء عاجل لأخصائي النساء والتوليد <bdi dir="ltr" class="paren-unit">(<span class="en-term">STAT OB/GYN Consult</span>)</bdi> لإنهاء الحمل بعد استقرار الأم (وممنوع استخدام الفاليوم الروتيني لحماية الجنين من الـ <span class="en-term">Floppy Baby Syndrome</span>).
         </div>
         ${alertBox}
       `;
@@ -2461,19 +2493,19 @@
 
       let signText = '';
       if (sign === 'todd') {
-        signText = `<strong>شلل طود (<span class="en-term">Todd's Post-Ictal Paralysis</span>):</strong> شلل نصفي مؤقت بعد النوبة يكشف عن <strong>بؤرة هيكلية في الفص المخي المقابل (ورم / جلطة / نزيف)</strong> ➔ أشعة مقطعية عاجلة (<span class="en-term">STAT Non-Contrast Brain CT</span>)!`;
+        signText = `<strong>شلل طود <bdi dir="ltr" class="paren-unit">(<span class="en-term">Todd's Post-Ictal Paralysis</span>)</bdi>:</strong> شلل نصفي مؤقت بعد النوبة يكشف عن <strong>بؤرة هيكلية في الفص المخي المقابل (ورم / جلطة / نزيف)</strong> ➔ أشعة مقطعية عاجلة <bdi dir="ltr" class="paren-unit">(<span class="en-term">STAT Non-Contrast Brain CT</span>)</bdi>!`;
       } else if (sign === 'gaze') {
-        signText = `<strong>انحراف العين القسري (<span class="en-term">Forced Conjugate Gaze Deviation</span>):</strong> علامة هيكلية كبرى في القشرة المخية ➔ أشعة مقطعية عاجلة للمخ فوراً!`;
+        signText = `<strong>انحراف العين القسري <bdi dir="ltr">(&#8288;<span class="en-term">Forced Conjugate Gaze Deviation</span>&#8288;)</bdi>:</strong> علامة هيكلية كبرى في القشرة المخية ➔ أشعة مقطعية عاجلة للمخ فوراً!`;
       } else if (sign === 'trauma') {
-        signText = `<strong>تشنج ما بعد إصابة الرأس (<span class="en-term">Post-Traumatic Seizure</span>):</strong> نزيف ضاغط على المخ (<span class="en-term">Epidural / Subdural Hematoma</span>) حتى يثبت العكس ➔ إياك وتنويم المريض في الاستقبال؛ انقله فوراً للأشعة المقطعية واستدعِ جراحة المخ والأعصاب!`;
+        signText = `<strong>تشنج ما بعد إصابة الرأس <bdi dir="ltr" class="paren-unit">(<span class="en-term">Post-Traumatic Seizure</span>)</bdi>:</strong> نزيف ضاغط على المخ <bdi dir="ltr" class="paren-unit">(<span class="en-term">Epidural / Subdural Hematoma</span>)</bdi> حتى يثبت العكس ➔ إياك وتنويم المريض في الاستقبال؛ انقله فوراً للأشعة المقطعية واستدعِ جراحة المخ والأعصاب!`;
       } else if (sign === 'fever_adult') {
-        signText = `<strong>تشنج مصحوب بحمى عالية في بالغ (<span class="en-term">Hyperpyrexia &gt; 40°C</span>):</strong> التهاب سحائي بكتيري أو التهاب دماغي فيروسي (<span class="en-term">Meningitis / HSV Encephalitis</span>) ➔ ابدأ فوراً <span class="generic-pill">Ceftriaxone 2g IV + Acyclovir 10 mg/kg IV</span> + اعمل <span class="en-term">Brain CT</span> يتبعها بذل نخاعي (<span class="en-term">LP</span>)!`;
+        signText = `<strong>تشنج مصحوب بحمى عالية في بالغ <bdi dir="ltr" class="paren-unit">(<span class="en-term">Hyperpyrexia &gt; 40°C</span>)</bdi>:</strong> التهاب سحائي بكتيري أو التهاب دماغي فيروسي <bdi dir="ltr" class="paren-unit">(<span class="en-term">Meningitis / HSV Encephalitis</span>)</bdi> ➔ ابدأ فوراً <span class="generic-pill">Ceftriaxone 2g IV + Acyclovir 10 mg/kg IV</span> + اعمل <span class="en-term">Brain CT</span> يتبعها بذل نخاعي <bdi dir="ltr" class="paren-unit">(<span class="en-term">LP</span>)</bdi>!`;
       } else {
-        signText = `<strong>أول نوبة تشنج في العمر لبالغ (<span class="en-term">New-Onset Adult Seizure</span>):</strong> يتطلب عمل <span class="en-term">Non-Contrast Brain CT</span> في الطوارئ لاستبعاد الآفات الهيكلية مع فحص السكر والأملاح ورسم القلب.`;
+        signText = `<strong>أول نوبة تشنج في العمر لبالغ <bdi dir="ltr" class="paren-unit">(<span class="en-term">New-Onset Adult Seizure</span>)</bdi>:</strong> يتطلب عمل <span class="en-term">Non-Contrast Brain CT</span> في الطوارئ لاستبعاد الآفات الهيكلية مع فحص السكر والأملاح ورسم القلب.`;
       }
 
       const naHtml = na < 125
-        ? `<div class="trap-box" style="margin-top:0.5rem;">🚨 <strong>نقص صوديوم حاد مسبب للتشنج (<span class="en-term">Severe Hyponatremia: Na+ = ${na} mEq/L</span>):</strong> أعطِ <strong>100–150 مل محلول ملح ثلاثي التركيز (<span class="en-term">3% Hypertonic Saline IV over 10–20 min</span>)</strong> لرفع الصوديوم 4–6 مكافئ/لتر وإيقاف الارتشاح الدماغي!</div>`
+        ? `<div class="trap-box" style="margin-top:0.5rem;">🚨 <strong>نقص صوديوم حاد مسبب للتشنج <bdi dir="ltr">(&#8288;<span class="en-term">Severe Hyponatremia: Na+ = ${na} mEq/L</span>&#8288;)</bdi>:</strong> أعطِ <strong>100–150 مل محلول ملح ثلاثي التركيز <bdi dir="ltr">(&#8288;<span class="en-term">3% Hypertonic Saline IV over 10–20 min</span>&#8288;)</bdi></strong> لرفع الصوديوم 4–6 مكافئ/لتر وإيقاف الارتشاح الدماغي!</div>`
         : `<div style="margin-top:0.45rem; color:var(--success-text); font-weight:700;">✅ مستوى الصوديوم (${na} mEq/L) خارج نطاق نقص الصوديوم التشنجي الحرج.</div>`;
 
       document.getElementById('brainCtResultBox').innerHTML = `<div>${signText}</div>${naHtml}`;
@@ -2520,21 +2552,21 @@
       if (sel === 'adult_se') {
         html = `
           <div><strong>📋 أوامر غرفة الإنعاش لمريض <span class="en-term">Adult Status Epilepticus (70 kg)</span>:</strong></div>
-          <div>1. <strong>Minute 0–5:</strong> وضعية جانبية يسرى (<span class="en-term">Left Lateral</span>) + تشفيط + ماسك أكسجين 15 لتر/دقيقة + كانيولتين 16G/18G + سحب <span class="en-term">Immediate RBS, Na+, Ca2+, Mg2+</span>.</div>
+          <div>1. <strong>Minute 0–5:</strong> وضعية جانبية يسرى <bdi dir="ltr" class="paren-unit">(<span class="en-term">Left Lateral</span>)</bdi> + تشفيط + ماسك أكسجين 15 لتر/دقيقة + كانيولتين 16G/18G + سحب <span class="en-term">Immediate RBS, Na+, Ca2+, Mg2+</span>.</div>
           <div>2. <strong>Minute 5–10 (1st Line):</strong> أمبول <span class="brand-crown">👑 Valium 10mg/2ml</span> (أو <span class="brand-crown">👑 Neuril</span>) وريدياً ببطء على مدار دقيقتين (تُكرر مرة واحدة بعد 5 دقائق عند اللزوم، مع جاهزية الـ <span class="en-term">Ambu-bag</span>).</div>
           <div>3. <strong>Minute 10–30 (2nd Line):</strong> <span class="brand-crown">👑 Keppra IV 500mg/5ml</span> (7–8 فيال = 3500–4000 مجم) على 100 مل محلول ملح خلال 15 دقيقة (أو <span class="brand-crown">👑 Epanutin 250mg/5ml</span> عدد 5.5 أمبول = 1400 مجم <strong>حصرياً على محلول ملح 0.9%</strong> على مدار 30 دقيقة على الأقل مع مونيتور).</div>
         `;
       } else if (sel === 'peds_simple') {
         html = `
-          <div><strong>📋 روشتة وتعليمات خروج طفل تشنج حراري بسيط (<span class="en-term">Simple Febrile Seizure — 12 kg</span>):</strong></div>
+          <div><strong>📋 روشتة وتعليمات خروج طفل تشنج حراري بسيط <bdi dir="ltr">(&#8288;<span class="en-term">Simple Febrile Seizure — 12 kg</span>&#8288;)</bdi>:</strong></div>
           <div>1. <span class="brand-crown">👑 Cetal Suppositories 200 mg</span> (أو <span class="trade-pill">Abimol / Pyral Supp</span>) ➔ لبوسة شرجية عند ارتفاع الحرارة فوق 38°C كل 6–8 ساعات.</div>
-          <div>2. كمادات مياه فاترة (<span class="en-term">Tepid Sponging</span>) تحت الإبطين وبين الفخذين وعلى جانبي الرقبة (<strong>ممنوع المياه المثلجة أو الكحول</strong>).</div>
+          <div>2. كمادات مياه فاترة <bdi dir="ltr" class="paren-unit">(<span class="en-term">Tepid Sponging</span>)</bdi> تحت الإبطين وبين الفخذين وعلى جانبي الرقبة (<strong>ممنوع المياه المثلجة أو الكحول</strong>).</div>
           <div class="ar-counsel-box"><strong>تعليمات الأهل:</strong> التشنج الحراري البسيط حميد تماماً بنسبة 99%؛ في حال حدوث نوبة بالمنزل يوضع الطفل على جنبه الأيسر مع حساب الوقت والعودة فوراً للاستقبال إذا استمرت النوبة أكثر من 5 دقائق أو تكررت في نفس اليوم.</div>
         `;
       } else {
         html = `
-          <div><strong>📋 أوامر طوارئ تشنج تسمم الحمل (<span class="en-term">Eclampsia MgSO4 Protocol</span>):</strong></div>
-          <div>1. تأمين مجرى الهواء على الجانب الأيسر + أكسجين + استدعاء عاجل لأخصائي النساء والتوليد (<span class="en-term">STAT OB/GYN Consult for Delivery</span>).</div>
+          <div><strong>📋 أوامر طوارئ تشنج تسمم الحمل <bdi dir="ltr" class="paren-unit">(<span class="en-term">Eclampsia MgSO4 Protocol</span>)</bdi>:</strong></div>
+          <div>1. تأمين مجرى الهواء على الجانب الأيسر + أكسجين + استدعاء عاجل لأخصائي النساء والتوليد <bdi dir="ltr">(&#8288;<span class="en-term">STAT OB/GYN Consult for Delivery</span>&#8288;)</bdi>.</div>
           <div>2. <strong>جرعة التحميل:</strong> <span class="generic-pill">Magnesium Sulfate</span> <strong>4 جرام وريدياً</strong> على 100 مل محلول ملح ببطء على مدار 15–20 دقيقة.</div>
           <div>3. <strong>جرعة الاستمرارية:</strong> <span class="generic-pill">Magnesium Sulfate</span> <strong>1–2 جرام/ساعة</strong> بمضخة المحاليل مع فحص (منعكس الركبة + التنفس &ge; 14 + البول &ge; 30 مل/ساعة) كل ساعة.</div>
           <div>4. <strong>الترياق بجوار السرير:</strong> أمبول <span class="generic-pill">Calcium Gluconate 10% (10 mL)</span> جاهز للحقن الوريدي البطيء فور ظهور أي علامة تسمم بالمغنيسيوم.</div>
