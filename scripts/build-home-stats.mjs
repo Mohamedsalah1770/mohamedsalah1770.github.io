@@ -24,6 +24,17 @@ const MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'ماي�
 
 const ar = (n) => String(n).replace(/\d/g, (d) => AR_DIGITS[+d]);
 
+// عدّ الكروت: أي عنصر كلاسه فيه card و item ككلمتين (زي .card.item في الصفحة نفسها)
+// — مش بحث نصي على class="card item"، عشان الكروت اللي عليها كلاس زيادة زي "card item crow" تتحسب برضه.
+function countCards(fragment) {
+  let n = 0;
+  for (const m of fragment.matchAll(/class="([^"]*)"/g)) {
+    const cl = m[1].split(/\s+/);
+    if (cl.includes('card') && cl.includes('item')) n++;
+  }
+  return n;
+}
+
 function countAll(hay, re) {
   return (hay.match(re) || []).length;
 }
@@ -42,7 +53,7 @@ const html = readFileSync(FILE, 'utf8');
 
 const sections = countAll(html, /<section class="sec" id="[^"]*"/g);
 const tabs = countAll(html, /<li><a class="tab" /g);
-const cards = countAll(html, /class="card item"/g);
+const cards = countCards(html);
 if (!sections || !tabs || !cards) {
   console.error('مقدرتش أعد الأقسام أو التابات أو الكروت — الملف مش بالشكل المتوقع');
   process.exit(1);
@@ -76,7 +87,7 @@ for (const mm of html.matchAll(/<section class="sec" id="([^"]*)"/g)) secIds.pus
 for (const { id, at } of secIds) {
   const nextAt = secIds.map(s => s.at).filter(x => x > at).sort((a, b) => a - b)[0] ?? html.length;
   const body = html.slice(at, nextAt);
-  const n = (body.match(/class="card item"/g) || []).length;
+  const n = countCards(body);
   // قسم مفيش فيه كروت (زي «آخر التحديثات» اللي بيتبني بالجافاسكربت) — بنسيب رقمه زي ما هو
   if (n === 0) continue;
   // عدّاد التاب في الشريط العلوي
@@ -114,7 +125,7 @@ for (const p of panels) {
   const nextSec = out.indexOf('</section>', p.at);
   const end = Math.min(nextPanel, nextSec > 0 ? nextSec : out.length);
   const body = out.slice(p.at, end);
-  const n = (body.match(/class="card item"/g) || []).length;
+  const n = countCards(body);
   const pillRe = new RegExp(`(<button class="sub-pill[^"]*" type="button" data-sub="${p.id}"[^>]*>[^<]*)(<span class="n">[^<]*<\\/span>)?`);
   if (!pillRe.test(out)) continue;
   out = out.replace(pillRe, n === 0 ? '$1' : `$1<span class="n">${ar(n)}</span>`);
