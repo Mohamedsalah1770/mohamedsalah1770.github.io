@@ -344,7 +344,7 @@
 
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(215px, 100%), 1fr));
       gap: 0.7rem;
     }
 
@@ -542,7 +542,7 @@
 
     .level1-grid-6 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(390px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(390px, 100%), 1fr));
       gap: 1rem;
     }
 
@@ -885,7 +885,7 @@
 
     .calc-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr));
       gap: 1.15rem;
     }
 
@@ -919,7 +919,7 @@
 
     .form-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
       gap: 0.6rem;
     }
 
@@ -1012,7 +1012,7 @@
        ========================================================================== */
     .med-cards-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
       gap: 1.15rem;
       margin-bottom: 1.8rem;
     }
@@ -1235,7 +1235,7 @@
        ========================================================================== */
     .pearls-grid-12 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr));
       gap: 1.1rem;
     }
 
@@ -1427,7 +1427,7 @@
 
     .fc-grid-container {
       display: none;
-      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
       gap: 1rem;
       margin-top: 1rem;
     }
@@ -1490,7 +1490,50 @@
     .btn-action:hover {
       background: var(--primary-hover);
     }
-  </style>
+  
+    /* fix (measured <480): tables scrolled inside their card; stack each row with its column label instead */
+    @media (max-width: 480px) {
+      .table-responsive{overflow-x:visible}
+      table.clinical-table{display:block;width:100%}
+      table.clinical-table thead{display:none}
+      table.clinical-table tbody,table.clinical-table tr{display:block;width:100%}
+      table.clinical-table tr{border:1px solid var(--border);border-radius:10px;margin-bottom:0.6rem;padding:0.35rem 0.5rem;background:var(--bg-surface)}
+      table.clinical-table td{display:flex;flex-wrap:wrap;gap:0.35rem;border:0;border-bottom:1px dashed var(--border);padding:0.35rem 0;width:100%}
+      table.clinical-table td:last-child{border-bottom:0}
+      table.clinical-table td::before{content:attr(data-label);font-weight:800;color:var(--text-muted);flex:0 0 auto;max-width:100%}
+      table.clinical-table td:not([data-label])::before{content:none}
+    }
+
+    /* fix (measured 320/390): brand badge could not shrink inside the utility bar -> page-wide horizontal scroll */
+    .brand-badge{white-space:normal;overflow-wrap:anywhere;max-width:100%}
+    .brand-cluster{flex-wrap:wrap;min-width:0;max-width:100%}
+    .utility-inner{min-width:0;max-width:100%}
+    .util-btn{max-width:100%;white-space:normal}
+    .originator-pill{white-space:normal;max-width:100%}
+
+    /* fix (measured 320/390): .sub-heading could not wrap -> clipped text and page-wide overflow */
+    .sub-heading{white-space:normal;overflow-wrap:anywhere;max-width:100%;min-width:0}
+    .micro-card{min-width:0}
+    .micro-body{min-width:0}
+
+    /* fix (measured 320): tracker/utility inner rows could not shrink */
+    .study-tracker-inner,.utility-inner,.domain-grid{min-width:0;max-width:100%}
+    .study-tracker-inner{flex-wrap:wrap}
+    .study-tracker-bar{min-width:0;max-width:100%}
+
+    /* fix (measured 320): grid/flex children kept their min-content width and pushed the page */
+    .domain-grid > *,.study-tracker-inner > *,.tracker-stats > *,.case-header > *{min-width:0;max-width:100%}
+    .domain-box,.tracker-stats,.case-card,.case-header,.examiner-script-box,.viva-box{min-width:0;max-width:100%;overflow-wrap:anywhere}
+    .tracker-stats{flex-wrap:wrap}
+
+    /* fix (measured 320): utility bar children kept min-content width */
+    .utility-inner{flex-wrap:wrap;min-width:0;max-width:100%}
+    .utility-inner > *{min-width:0;max-width:100%}
+    .brand-cluster{min-width:0;max-width:100%;flex-wrap:wrap}
+    .brand-title{min-width:0;max-width:100%;overflow-wrap:anywhere}
+    .util-label,.util-btn{max-width:100%;white-space:normal;min-width:0}
+    .top-utility-bar{min-width:0;max-width:100%}
+</style>
 </head>
 <body>
 
@@ -1745,32 +1788,32 @@
               </thead>
               <tbody>
                 <tr>
-                  <td>وجود علامات سريرية صريحة لجلطة الساق العميقة (<span class="en-term">Clinical Signs &amp; Symptoms of DVT: Unilateral Leg Swelling &amp; Deep Vein Tenderness</span>)</td>
-                  <td><strong>+3.0 نقاط</strong></td>
+                  <td data-label="المعيار السريري والفيزيائي ( Wells Clinical Variable )">وجود علامات سريرية صريحة لجلطة الساق العميقة (<span class="en-term">Clinical Signs &amp; Symptoms of DVT: Unilateral Leg Swelling &amp; Deep Vein Tenderness</span>)</td>
+                  <td data-label="النقاط المحتسبة ( Points )"><strong>+3.0 نقاط</strong></td>
                 </tr>
                 <tr>
-                  <td>عدم وجود تشخيص بديل يفسر الأعراض أفضل من الجلطة الرئوية (<span class="en-term">PE is #1 Diagnosis, or Equally Likely</span>)</td>
-                  <td><strong>+3.0 نقاط</strong></td>
+                  <td data-label="المعيار السريري والفيزيائي ( Wells Clinical Variable )">عدم وجود تشخيص بديل يفسر الأعراض أفضل من الجلطة الرئوية (<span class="en-term">PE is #1 Diagnosis, or Equally Likely</span>)</td>
+                  <td data-label="النقاط المحتسبة ( Points )"><strong>+3.0 نقاط</strong></td>
                 </tr>
                 <tr>
-                  <td>تسارع ضربات القلب والنبض أعلى من 100 نبضة/دقيقة (<span class="en-term">Heart Rate / Tachycardia &gt; 100 bpm</span>)</td>
-                  <td><strong>+1.5 نقطة</strong></td>
+                  <td data-label="المعيار السريري والفيزيائي ( Wells Clinical Variable )">تسارع ضربات القلب والنبض أعلى من 100 نبضة/دقيقة (<span class="en-term">Heart Rate / Tachycardia &gt; 100 bpm</span>)</td>
+                  <td data-label="النقاط المحتسبة ( Points )"><strong>+1.5 نقطة</strong></td>
                 </tr>
                 <tr>
-                  <td>القعود الطويل (&ge; 3 أيام) أو إجراء عملية جراحية كبرى خلال آخر 4 أسابيع (<span class="en-term">Immobilization &ge; 3d or Surgery in Previous 4 Weeks</span>)</td>
-                  <td><strong>+1.5 نقطة</strong></td>
+                  <td data-label="المعيار السريري والفيزيائي ( Wells Clinical Variable )">القعود الطويل (&ge; 3 أيام) أو إجراء عملية جراحية كبرى خلال آخر 4 أسابيع (<span class="en-term">Immobilization &ge; 3d or Surgery in Previous 4 Weeks</span>)</td>
+                  <td data-label="النقاط المحتسبة ( Points )"><strong>+1.5 نقطة</strong></td>
                 </tr>
                 <tr>
-                  <td>تاريخ مرضي سابق لإصابة مؤكدة بـ DVT أو جلطة رئوية سابقة (<span class="en-term">Previous Objectively Diagnosed DVT or PE</span>)</td>
-                  <td><strong>+1.5 نقطة</strong></td>
+                  <td data-label="المعيار السريري والفيزيائي ( Wells Clinical Variable )">تاريخ مرضي سابق لإصابة مؤكدة بـ DVT أو جلطة رئوية سابقة (<span class="en-term">Previous Objectively Diagnosed DVT or PE</span>)</td>
+                  <td data-label="النقاط المحتسبة ( Points )"><strong>+1.5 نقطة</strong></td>
                 </tr>
                 <tr>
-                  <td>حدوث بصاق مدمم وخروج دم مع الكحة (<span class="en-term">Hemoptysis</span>)</td>
-                  <td><strong>+1.0 نقطة</strong></td>
+                  <td data-label="المعيار السريري والفيزيائي ( Wells Clinical Variable )">حدوث بصاق مدمم وخروج دم مع الكحة (<span class="en-term">Hemoptysis</span>)</td>
+                  <td data-label="النقاط المحتسبة ( Points )"><strong>+1.0 نقطة</strong></td>
                 </tr>
                 <tr>
-                  <td>وجود نشاط سرطاني أو علاج أورام نشط حالي أو خلال آخر 6 أشهر (<span class="en-term">Active Malignancy Treated Within 6 Months or Palliative</span>)</td>
-                  <td><strong>+1.0 نقطة</strong></td>
+                  <td data-label="المعيار السريري والفيزيائي ( Wells Clinical Variable )">وجود نشاط سرطاني أو علاج أورام نشط حالي أو خلال آخر 6 أشهر (<span class="en-term">Active Malignancy Treated Within 6 Months or Palliative</span>)</td>
+                  <td data-label="النقاط المحتسبة ( Points )"><strong>+1.0 نقطة</strong></td>
                 </tr>
               </tbody>
             </table>
@@ -1824,19 +1867,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>احتشاء عضلة القلب الحاد (<span class="en-term">Acute MI / ACS</span>)</strong></td>
-                  <td>ألم بالصدر + نهجان + عرق غزير.</td>
-                  <td>ألم الـ <span class="en-term">MI</span> عاصر وثقيل خلف القص (<span class="en-term">Crushing Retrosternal</span>) يسمع في الذراع اليسرى والفك ولا يتأثر بالتنفس؛ ورسم القلب يظهر <span class="en-term">Contiguous ST-Elevation (STEMI)</span>، بينما الـ <span class="en-term">PE</span> ألمه جنبوي ويظهر بـ <span class="en-term">Sinus Tachycardia / S1Q3T3 / V1–V4 Strain</span>.</td>
+                  <td data-label="المرض المحاكي ( Dangerous Mimic )"><strong>احتشاء عضلة القلب الحاد (<span class="en-term">Acute MI / ACS</span>)</strong></td>
+                  <td data-label="المشهد الخادع المشترك">ألم بالصدر + نهجان + عرق غزير.</td>
+                  <td data-label="بصمة التفريق السريري والفيزيائي الحاسم ( Bedside &amp; Diagnostic Clues )">ألم الـ <span class="en-term">MI</span> عاصر وثقيل خلف القص (<span class="en-term">Crushing Retrosternal</span>) يسمع في الذراع اليسرى والفك ولا يتأثر بالتنفس؛ ورسم القلب يظهر <span class="en-term">Contiguous ST-Elevation (STEMI)</span>، بينما الـ <span class="en-term">PE</span> ألمه جنبوي ويظهر بـ <span class="en-term">Sinus Tachycardia / S1Q3T3 / V1–V4 Strain</span>.</td>
                 </tr>
                 <tr>
-                  <td><strong>استرواح الصدر التلقائي (<span class="en-term">Spontaneous Pneumothorax</span>)</strong></td>
-                  <td>شاب طويل ونحيف يدخل بنهجان مفاجئ وألم طاعن بجانب واحد مع النفس.</td>
-                  <td>في الاسترواح: <strong>انعدام صوت الهواء بالسمّاعة (<span class="en-term">Absent Breath Sounds</span>)</strong> + رنين طبلي بالنقر (<span class="en-term">Hyper-resonance</span>) + خط انكماش الرئة في الـ <span class="en-term">CXR</span>. أما في الـ <span class="en-term">PE</span>: <strong>صدر نظيف تماماً بالسمّاعة (<span class="en-term">Clear Bilateral Breath Sounds</span>)</strong> و<span class="en-term">CXR</span> طبيعية!</td>
+                  <td data-label="المرض المحاكي ( Dangerous Mimic )"><strong>استرواح الصدر التلقائي (<span class="en-term">Spontaneous Pneumothorax</span>)</strong></td>
+                  <td data-label="المشهد الخادع المشترك">شاب طويل ونحيف يدخل بنهجان مفاجئ وألم طاعن بجانب واحد مع النفس.</td>
+                  <td data-label="بصمة التفريق السريري والفيزيائي الحاسم ( Bedside &amp; Diagnostic Clues )">في الاسترواح: <strong>انعدام صوت الهواء بالسمّاعة (<span class="en-term">Absent Breath Sounds</span>)</strong> + رنين طبلي بالنقر (<span class="en-term">Hyper-resonance</span>) + خط انكماش الرئة في الـ <span class="en-term">CXR</span>. أما في الـ <span class="en-term">PE</span>: <strong>صدر نظيف تماماً بالسمّاعة (<span class="en-term">Clear Bilateral Breath Sounds</span>)</strong> و<span class="en-term">CXR</span> طبيعية!</td>
                 </tr>
                 <tr>
-                  <td><strong>التهاب الغشاء البلوري الفيروسي (<span class="en-term">Viral Pleurisy</span>)</strong></td>
-                  <td>نغزة في الجنب تزداد مع النفس والكحة.</td>
-                  <td>الـ <span class="en-term">Pleurisy</span> يسبقه دور برد، رشح، وسخونة، مع نبض وأكسجين طبيعيين. أما الـ <span class="en-term">PE</span> فيضرب فجأة كالصاعقة دون مقدمات مع <span class="en-term">Tachycardia &gt; 100/min</span> وهبوط الأكسجين وعوامل خطورة للجلطات.</td>
+                  <td data-label="المرض المحاكي ( Dangerous Mimic )"><strong>التهاب الغشاء البلوري الفيروسي (<span class="en-term">Viral Pleurisy</span>)</strong></td>
+                  <td data-label="المشهد الخادع المشترك">نغزة في الجنب تزداد مع النفس والكحة.</td>
+                  <td data-label="بصمة التفريق السريري والفيزيائي الحاسم ( Bedside &amp; Diagnostic Clues )">الـ <span class="en-term">Pleurisy</span> يسبقه دور برد، رشح، وسخونة، مع نبض وأكسجين طبيعيين. أما الـ <span class="en-term">PE</span> فيضرب فجأة كالصاعقة دون مقدمات مع <span class="en-term">Tachycardia &gt; 100/min</span> وهبوط الأكسجين وعوامل خطورة للجلطات.</td>
                 </tr>
               </tbody>
             </table>
@@ -2018,19 +2061,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>جلطة ذات سبب مؤقت عابر (<span class="en-term">Provoked PE by Major Transient Risk Factor</span>)</strong></td>
-                  <td>عملية جراحية كبرى، كسر وتجبير الساق، أو قعود طويل بالمستشفى.</td>
-                  <td><strong>3 أشهر بصرامة (<span class="en-term">Strictly 3 Months</span>)</strong> ثم يُوقف الدواء بعد زوال السبب.</td>
+                  <td data-label="تصنيف سبب الجلطة الرئوية ( PE Etiology Class )"><strong>جلطة ذات سبب مؤقت عابر (<span class="en-term">Provoked PE by Major Transient Risk Factor</span>)</strong></td>
+                  <td data-label="أمثلة إكلينيكية">عملية جراحية كبرى، كسر وتجبير الساق، أو قعود طويل بالمستشفى.</td>
+                  <td data-label="مدة العلاج الحتمية بمضاد التجلط ( Mandatory Duration )"><strong>3 أشهر بصرامة (<span class="en-term">Strictly 3 Months</span>)</strong> ثم يُوقف الدواء بعد زوال السبب.</td>
                 </tr>
                 <tr>
-                  <td><strong>جلطة غير معروفة السبب أو متكررة (<span class="en-term">Unprovoked / Idiopathic or Recurrent PE</span>)</strong></td>
-                  <td>حدوث الجلطة تلقائياً دون سبب عابر واضح، أو تكرار الإصابة بـ <span class="en-term">DVT/PE</span>.</td>
-                  <td><strong>مدى الحياة / ممتدة غير محددة (<span class="en-term">Extended / Indefinite Anticoagulation</span>)</strong> لمنع الانتكاس القاتل.</td>
+                  <td data-label="تصنيف سبب الجلطة الرئوية ( PE Etiology Class )"><strong>جلطة غير معروفة السبب أو متكررة (<span class="en-term">Unprovoked / Idiopathic or Recurrent PE</span>)</strong></td>
+                  <td data-label="أمثلة إكلينيكية">حدوث الجلطة تلقائياً دون سبب عابر واضح، أو تكرار الإصابة بـ <span class="en-term">DVT/PE</span>.</td>
+                  <td data-label="مدة العلاج الحتمية بمضاد التجلط ( Mandatory Duration )"><strong>مدى الحياة / ممتدة غير محددة (<span class="en-term">Extended / Indefinite Anticoagulation</span>)</strong> لمنع الانتكاس القاتل.</td>
                 </tr>
                 <tr>
-                  <td><strong>جلطة مصاحبة للأورام النشطة (<span class="en-term">Cancer-Associated Thrombosis — CAT</span>)</strong></td>
-                  <td>ورم سرطاني نشط أو تحت العلاج الكيميائي.</td>
-                  <td><strong>6 أشهر كحد أدنى، وتستمر طالما أن الورم نشط (<span class="en-term">&ge; 6 Months / While Malignancy is Active</span>)</strong>.</td>
+                  <td data-label="تصنيف سبب الجلطة الرئوية ( PE Etiology Class )"><strong>جلطة مصاحبة للأورام النشطة (<span class="en-term">Cancer-Associated Thrombosis — CAT</span>)</strong></td>
+                  <td data-label="أمثلة إكلينيكية">ورم سرطاني نشط أو تحت العلاج الكيميائي.</td>
+                  <td data-label="مدة العلاج الحتمية بمضاد التجلط ( Mandatory Duration )"><strong>6 أشهر كحد أدنى، وتستمر طالما أن الورم نشط (<span class="en-term">&ge; 6 Months / While Malignancy is Active</span>)</strong>.</td>
                 </tr>
               </tbody>
             </table>
@@ -2709,7 +2752,7 @@
           </div>
           <span class="micro-badge" id="checklistScoreBadge">0 / 10 مكتمل</span>
         </div>
-        <div id="bedsideChecklistContainer" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(360px,1fr)); gap:0.65rem;"></div>
+        <div id="bedsideChecklistContainer" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(360px, 100%), 1fr)); gap:0.65rem;"></div>
       </div>
 
       <!-- ALL CONSOLIDATED COMPARISON TABLES FOR RAPID REVIEW -->

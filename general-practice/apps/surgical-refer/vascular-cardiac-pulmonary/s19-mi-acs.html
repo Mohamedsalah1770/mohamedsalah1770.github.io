@@ -344,7 +344,7 @@
 
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(215px, 100%), 1fr));
       gap: 0.7rem;
     }
 
@@ -542,7 +542,7 @@
 
     .level1-grid-6 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(390px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(390px, 100%), 1fr));
       gap: 1rem;
     }
 
@@ -885,7 +885,7 @@
 
     .calc-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr));
       gap: 1.15rem;
     }
 
@@ -919,7 +919,7 @@
 
     .form-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
       gap: 0.6rem;
     }
 
@@ -984,7 +984,7 @@
        ========================================================================== */
     .med-cards-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
       gap: 1.15rem;
       margin-bottom: 1.8rem;
     }
@@ -1207,7 +1207,7 @@
        ========================================================================== */
     .pearls-grid-12 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr));
       gap: 1.1rem;
     }
 
@@ -1399,7 +1399,7 @@
 
     .fc-grid-container {
       display: none;
-      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
       gap: 1rem;
       margin-top: 1rem;
     }
@@ -1485,7 +1485,50 @@
     .btn-action:hover {
       background: var(--primary-hover);
     }
-  </style>
+  
+    /* fix (measured <480): tables scrolled inside their card; stack each row with its column label instead */
+    @media (max-width: 480px) {
+      .table-responsive{overflow-x:visible}
+      table.clinical-table{display:block;width:100%}
+      table.clinical-table thead{display:none}
+      table.clinical-table tbody,table.clinical-table tr{display:block;width:100%}
+      table.clinical-table tr{border:1px solid var(--border);border-radius:10px;margin-bottom:0.6rem;padding:0.35rem 0.5rem;background:var(--bg-surface)}
+      table.clinical-table td{display:flex;flex-wrap:wrap;gap:0.35rem;border:0;border-bottom:1px dashed var(--border);padding:0.35rem 0;width:100%}
+      table.clinical-table td:last-child{border-bottom:0}
+      table.clinical-table td::before{content:attr(data-label);font-weight:800;color:var(--text-muted);flex:0 0 auto;max-width:100%}
+      table.clinical-table td:not([data-label])::before{content:none}
+    }
+
+    /* fix (measured 320/390): brand badge could not shrink inside the utility bar -> page-wide horizontal scroll */
+    .brand-badge{white-space:normal;overflow-wrap:anywhere;max-width:100%}
+    .brand-cluster{flex-wrap:wrap;min-width:0;max-width:100%}
+    .utility-inner{min-width:0;max-width:100%}
+    .util-btn{max-width:100%;white-space:normal}
+    .originator-pill{white-space:normal;max-width:100%}
+
+    /* fix (measured 320/390): .sub-heading could not wrap -> clipped text and page-wide overflow */
+    .sub-heading{white-space:normal;overflow-wrap:anywhere;max-width:100%;min-width:0}
+    .micro-card{min-width:0}
+    .micro-body{min-width:0}
+
+    /* fix (measured 320): tracker/utility inner rows could not shrink */
+    .study-tracker-inner,.utility-inner,.domain-grid{min-width:0;max-width:100%}
+    .study-tracker-inner{flex-wrap:wrap}
+    .study-tracker-bar{min-width:0;max-width:100%}
+
+    /* fix (measured 320): grid/flex children kept their min-content width and pushed the page */
+    .domain-grid > *,.study-tracker-inner > *,.tracker-stats > *,.case-header > *{min-width:0;max-width:100%}
+    .domain-box,.tracker-stats,.case-card,.case-header,.examiner-script-box,.viva-box{min-width:0;max-width:100%;overflow-wrap:anywhere}
+    .tracker-stats{flex-wrap:wrap}
+
+    /* fix (measured 320): utility bar children kept min-content width */
+    .utility-inner{flex-wrap:wrap;min-width:0;max-width:100%}
+    .utility-inner > *{min-width:0;max-width:100%}
+    .brand-cluster{min-width:0;max-width:100%;flex-wrap:wrap}
+    .brand-title{min-width:0;max-width:100%;overflow-wrap:anywhere}
+    .util-label,.util-btn{max-width:100%;white-space:normal;min-width:0}
+    .top-utility-bar{min-width:0;max-width:100%}
+</style>
 </head>
 <body>
 
@@ -1771,22 +1814,22 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>1. انشطار الشريان الأورطي الحاد</strong><br>(<span class="en-term">Acute Aortic Dissection</span>)</td>
-                  <td>ألم خاطف في ذروته من أول ثانية (<span class="en-term">Sudden Maximal-Onset Tearing Pain</span>) يضرب الظهر بين الكتفين.</td>
-                  <td>فرق ضغط الذراعين <span class="en-term">Inter-arm SBP &gt; 20 mmHg</span> + غياب نبض طرفي + لغط ارتجاع أورطي ➔ <span class="en-term">Emergency CT Aortography</span>.</td>
-                  <td><strong>حظر مطلق للأسبرين والبلافيكس ومذيب الجلطة!</strong> العلاج: <span class="generic-pill">IV Beta-Blocker: Esmolol / Labetalol</span> لتثبيت <span class="en-term">HR &lt; 60 &amp; SBP 100–120</span> + جراحة طارئة.</td>
+                  <td data-label="المحاكي الكارثي ( Deadly Mimic )"><strong>1. انشطار الشريان الأورطي الحاد</strong><br>(<span class="en-term">Acute Aortic Dissection</span>)</td>
+                  <td data-label="طبيعة الألم والعلامات السريرية الفارقة">ألم خاطف في ذروته من أول ثانية (<span class="en-term">Sudden Maximal-Onset Tearing Pain</span>) يضرب الظهر بين الكتفين.</td>
+                  <td data-label="الفحص السريري والإشعاعي الفوري">فرق ضغط الذراعين <span class="en-term">Inter-arm SBP &gt; 20 mmHg</span> + غياب نبض طرفي + لغط ارتجاع أورطي ➔ <span class="en-term">Emergency CT Aortography</span>.</td>
+                  <td data-label="الخطأ الدوائي القاتل والإجراء الصحيح"><strong>حظر مطلق للأسبرين والبلافيكس ومذيب الجلطة!</strong> العلاج: <span class="generic-pill">IV Beta-Blocker: Esmolol / Labetalol</span> لتثبيت <span class="en-term">HR &lt; 60 &amp; SBP 100–120</span> + جراحة طارئة.</td>
                 </tr>
                 <tr>
-                  <td><strong>2. الجلطة الرئوية الحادة</strong><br>(<span class="en-term">Acute Pulmonary Embolism — PE</span>)</td>
-                  <td>ألم صدري جنبوي (<span class="en-term">Pleuritic Chest Pain</span>) يزداد بالشهيق + نهجان مفاجئ + تسارع نبض ونقص أكسجين.</td>
-                  <td>صدر نظيف تماماً بالسماعة (<span class="en-term">Clear Lungs despite Hypoxia</span>) + تورم ساق (<span class="en-term">DVT</span>) + <span class="en-term">S1Q3T3</span> ➔ <span class="en-term">CTPA</span>.</td>
-                  <td>البدء الفوري في مضادات التجلط العلاجية (<span class="brand-crown">👑 Clexane 1 mg/kg SC q12h</span> أو <span class="generic-pill">UFH IV</span>)، ومذيب الجلطة لو <span class="en-term">Massive PE with SBP &lt; 90</span>.</td>
+                  <td data-label="المحاكي الكارثي ( Deadly Mimic )"><strong>2. الجلطة الرئوية الحادة</strong><br>(<span class="en-term">Acute Pulmonary Embolism — PE</span>)</td>
+                  <td data-label="طبيعة الألم والعلامات السريرية الفارقة">ألم صدري جنبوي (<span class="en-term">Pleuritic Chest Pain</span>) يزداد بالشهيق + نهجان مفاجئ + تسارع نبض ونقص أكسجين.</td>
+                  <td data-label="الفحص السريري والإشعاعي الفوري">صدر نظيف تماماً بالسماعة (<span class="en-term">Clear Lungs despite Hypoxia</span>) + تورم ساق (<span class="en-term">DVT</span>) + <span class="en-term">S1Q3T3</span> ➔ <span class="en-term">CTPA</span>.</td>
+                  <td data-label="الخطأ الدوائي القاتل والإجراء الصحيح">البدء الفوري في مضادات التجلط العلاجية (<span class="brand-crown">👑 Clexane 1 mg/kg SC q12h</span> أو <span class="generic-pill">UFH IV</span>)، ومذيب الجلطة لو <span class="en-term">Massive PE with SBP &lt; 90</span>.</td>
                 </tr>
                 <tr>
-                  <td><strong>3. قرحة المعدة المنفجرة</strong><br>(<span class="en-term">Perforated Peptic Ulcer</span>)</td>
-                  <td>ألم حاد طاعن في أعلى البطن وأسفل الصدر يشبه جلطة الجدار السفلي (<span class="en-term">Inferior MI</span>).</td>
-                  <td>بطن متخشبة كلوح الخشب (<span class="en-term">Board-like Abdominal Rigidity</span>) ➔ <span class="en-term">Erect CXR: Free Subdiaphragmatic Air</span>.</td>
-                  <td><strong>حظر مطلق للأسبرين والسيولة!</strong> صيام تام، محاليل، مضادات حيوية وريدية، واستكشاف جراحي فوري (<span class="en-term">Emergency Laparotomy</span>).</td>
+                  <td data-label="المحاكي الكارثي ( Deadly Mimic )"><strong>3. قرحة المعدة المنفجرة</strong><br>(<span class="en-term">Perforated Peptic Ulcer</span>)</td>
+                  <td data-label="طبيعة الألم والعلامات السريرية الفارقة">ألم حاد طاعن في أعلى البطن وأسفل الصدر يشبه جلطة الجدار السفلي (<span class="en-term">Inferior MI</span>).</td>
+                  <td data-label="الفحص السريري والإشعاعي الفوري">بطن متخشبة كلوح الخشب (<span class="en-term">Board-like Abdominal Rigidity</span>) ➔ <span class="en-term">Erect CXR: Free Subdiaphragmatic Air</span>.</td>
+                  <td data-label="الخطأ الدوائي القاتل والإجراء الصحيح"><strong>حظر مطلق للأسبرين والسيولة!</strong> صيام تام، محاليل، مضادات حيوية وريدية، واستكشاف جراحي فوري (<span class="en-term">Emergency Laparotomy</span>).</td>
                 </tr>
               </tbody>
             </table>
@@ -1855,39 +1898,39 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>Septal / Anterior MI</strong></td>
-                  <td><span class="en-term">V1 – V2 / V1 – V4</span></td>
-                  <td><span class="en-term">II, III, aVF</span></td>
-                  <td>الشريان الأمامي النازل الأيسر (<span class="en-term">LAD — Widowmaker</span>)</td>
-                  <td>أعلى خطر لـ <span class="en-term">Cardiogenic Shock (&gt;40% LV)</span> والارتشاح الرئوي.</td>
+                  <td data-label="جدار عضلة القلب ( Infarct Territory )"><strong>Septal / Anterior MI</strong></td>
+                  <td data-label="قنوات ارتفاع الـ ST ( Contiguous Leads )"><span class="en-term">V1 – V2 / V1 – V4</span></td>
+                  <td data-label="التغيرات العاكسة ( Reciprocal ST Depression )"><span class="en-term">II, III, aVF</span></td>
+                  <td data-label="الشريان التاجي المسدود ( Culprit Coronary Artery )">الشريان الأمامي النازل الأيسر (<span class="en-term">LAD — Widowmaker</span>)</td>
+                  <td data-label="التنبيه السريري الحرج">أعلى خطر لـ <span class="en-term">Cardiogenic Shock (&gt;40% LV)</span> والارتشاح الرئوي.</td>
                 </tr>
                 <tr>
-                  <td><strong>Lateral / Extensive Anterior MI</strong></td>
-                  <td><span class="en-term">I, aVL, V5 – V6 (or V1 – V6)</span></td>
-                  <td><span class="en-term">II, III, aVF</span></td>
-                  <td>الشريان المنعطف الأيسر (<span class="en-term">LCx</span>) أو جذع <span class="en-term">Proximal LAD</span></td>
-                  <td>راقب كفاءة البطين الأيسر وعلامات الفشل القلبي الحاد.</td>
+                  <td data-label="جدار عضلة القلب ( Infarct Territory )"><strong>Lateral / Extensive Anterior MI</strong></td>
+                  <td data-label="قنوات ارتفاع الـ ST ( Contiguous Leads )"><span class="en-term">I, aVL, V5 – V6 (or V1 – V6)</span></td>
+                  <td data-label="التغيرات العاكسة ( Reciprocal ST Depression )"><span class="en-term">II, III, aVF</span></td>
+                  <td data-label="الشريان التاجي المسدود ( Culprit Coronary Artery )">الشريان المنعطف الأيسر (<span class="en-term">LCx</span>) أو جذع <span class="en-term">Proximal LAD</span></td>
+                  <td data-label="التنبيه السريري الحرج">راقب كفاءة البطين الأيسر وعلامات الفشل القلبي الحاد.</td>
                 </tr>
                 <tr>
-                  <td><strong>Inferior Wall MI</strong></td>
-                  <td><span class="en-term">II, III, aVF</span></td>
-                  <td><span class="en-term">I, aVL</span></td>
-                  <td>الشريان التاجي الأيمن (<span class="en-term">RCA — 85%</span>) أو <span class="en-term">LCx (15%)</span></td>
-                  <td><strong>إلزامي عمل <span class="en-term">Right-Sided ECG (V3R, V4R)</span>!</strong> يُحظر النيتروجليسرين لو <span class="en-term">V4R+</span>.</td>
+                  <td data-label="جدار عضلة القلب ( Infarct Territory )"><strong>Inferior Wall MI</strong></td>
+                  <td data-label="قنوات ارتفاع الـ ST ( Contiguous Leads )"><span class="en-term">II, III, aVF</span></td>
+                  <td data-label="التغيرات العاكسة ( Reciprocal ST Depression )"><span class="en-term">I, aVL</span></td>
+                  <td data-label="الشريان التاجي المسدود ( Culprit Coronary Artery )">الشريان التاجي الأيمن (<span class="en-term">RCA — 85%</span>) أو <span class="en-term">LCx (15%)</span></td>
+                  <td data-label="التنبيه السريري الحرج"><strong>إلزامي عمل <span class="en-term">Right-Sided ECG (V3R, V4R)</span>!</strong> يُحظر النيتروجليسرين لو <span class="en-term">V4R+</span>.</td>
                 </tr>
                 <tr>
-                  <td><strong>Right Ventricular (RV) MI</strong></td>
-                  <td><span class="en-term">II, III, aVF + V3R, V4R (&ge; 1 mm)</span></td>
-                  <td><span class="en-term">I, aVL</span></td>
-                  <td>الشريان التاجي الأيمن الداني (<span class="en-term">Proximal RCA</span>)</td>
-                  <td>البطين الأيمن يعتمد على الـ <span class="en-term">Preload</span>؛ <strong>ممنوع النيتروجليسرين والمورفين واللازيكس</strong>؛ العلاج محاليل ملح وريدية.</td>
+                  <td data-label="جدار عضلة القلب ( Infarct Territory )"><strong>Right Ventricular (RV) MI</strong></td>
+                  <td data-label="قنوات ارتفاع الـ ST ( Contiguous Leads )"><span class="en-term">II, III, aVF + V3R, V4R (&ge; 1 mm)</span></td>
+                  <td data-label="التغيرات العاكسة ( Reciprocal ST Depression )"><span class="en-term">I, aVL</span></td>
+                  <td data-label="الشريان التاجي المسدود ( Culprit Coronary Artery )">الشريان التاجي الأيمن الداني (<span class="en-term">Proximal RCA</span>)</td>
+                  <td data-label="التنبيه السريري الحرج">البطين الأيمن يعتمد على الـ <span class="en-term">Preload</span>؛ <strong>ممنوع النيتروجليسرين والمورفين واللازيكس</strong>؛ العلاج محاليل ملح وريدية.</td>
                 </tr>
                 <tr>
-                  <td><strong>Posterior Wall MI</strong></td>
-                  <td><span class="en-term">V7 – V9 Elevation</span> (مع <span class="en-term">ST⬇ &amp; Tall R in V1–V3</span>)</td>
-                  <td><span class="en-term">V1 – V3 (Mirror Image)</span></td>
-                  <td>الشريان الخلفي النازل (<span class="en-term">PDA from RCA or LCx</span>)</td>
-                  <td>لا تشخص انخفاض <span class="en-term">V1–V3</span> مع موجة R طويلة كـ NSTEMI قبل وضع إلكترودات الظهر <span class="en-term">V7–V9</span>!</td>
+                  <td data-label="جدار عضلة القلب ( Infarct Territory )"><strong>Posterior Wall MI</strong></td>
+                  <td data-label="قنوات ارتفاع الـ ST ( Contiguous Leads )"><span class="en-term">V7 – V9 Elevation</span> (مع <span class="en-term">ST⬇ &amp; Tall R in V1–V3</span>)</td>
+                  <td data-label="التغيرات العاكسة ( Reciprocal ST Depression )"><span class="en-term">V1 – V3 (Mirror Image)</span></td>
+                  <td data-label="الشريان التاجي المسدود ( Culprit Coronary Artery )">الشريان الخلفي النازل (<span class="en-term">PDA from RCA or LCx</span>)</td>
+                  <td data-label="التنبيه السريري الحرج">لا تشخص انخفاض <span class="en-term">V1–V3</span> مع موجة R طويلة كـ NSTEMI قبل وضع إلكترودات الظهر <span class="en-term">V7–V9</span>!</td>
                 </tr>
               </tbody>
             </table>
@@ -1921,22 +1964,22 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>O — Oxygen Therapy</strong></td>
-                  <td>قناع أو قنية أنفية لضبط <span class="en-term">SpO2 94%–98%</span>.</td>
-                  <td><strong>يُعطى فقط إذا كان <span class="en-term">SpO2 &lt; 90%</span></strong> أو في وجود ارتشاح رئوي حاد.</td>
-                  <td><strong>يُحظر الأكسجين الروتيني</strong> لمريض أكسجينه طبيعي (&ge; 90%) لأن الـ <span class="en-term">Hyperoxia</span> تسبب انقباضاً بالشرايين التاجية!</td>
+                  <td data-label="ركن البروتوكول"><strong>O — Oxygen Therapy</strong></td>
+                  <td data-label="المستحضر بالسوق المصري والجرعة الدقيقة">قناع أو قنية أنفية لضبط <span class="en-term">SpO2 94%–98%</span>.</td>
+                  <td data-label="الآلية الفسيولوجية وشروط الإعطاء لعام 2026"><strong>يُعطى فقط إذا كان <span class="en-term">SpO2 &lt; 90%</span></strong> أو في وجود ارتشاح رئوي حاد.</td>
+                  <td data-label="الموانع المطلقة والمحاذير القاتلة ( Absolute Bans )"><strong>يُحظر الأكسجين الروتيني</strong> لمريض أكسجينه طبيعي (&ge; 90%) لأن الـ <span class="en-term">Hyperoxia</span> تسبب انقباضاً بالشرايين التاجية!</td>
                 </tr>
                 <tr>
-                  <td><strong>N — Nitroglycerin</strong></td>
-                  <td>أقراص تحت اللسان <span class="brand-crown">👑 Dinitra 5 mg</span> كل 5 دقائق (حتى 3 جرعات)، أو ضخ وريدي <strong>5–20 mcg/min</strong>.</td>
-                  <td>موسع وريدي عنيف (<span class="en-term">Potent Venodilator</span>) يقلل الـ <span class="en-term">Preload</span> ويوسع الشرايين التاجية.</td>
-                  <td><strong>حظر مطلق في 3 حالات:</strong> 1) <span class="en-term">SBP &lt; 90 mmHg</span>، 2) جلطة البطين الأيمن (<span class="en-term">V4R+</span>)، 3) تناول <span class="generic-pill">Sildenafil / Viagra</span> خلال 24–48 ساعة.</td>
+                  <td data-label="ركن البروتوكول"><strong>N — Nitroglycerin</strong></td>
+                  <td data-label="المستحضر بالسوق المصري والجرعة الدقيقة">أقراص تحت اللسان <span class="brand-crown">👑 Dinitra 5 mg</span> كل 5 دقائق (حتى 3 جرعات)، أو ضخ وريدي <strong>5–20 mcg/min</strong>.</td>
+                  <td data-label="الآلية الفسيولوجية وشروط الإعطاء لعام 2026">موسع وريدي عنيف (<span class="en-term">Potent Venodilator</span>) يقلل الـ <span class="en-term">Preload</span> ويوسع الشرايين التاجية.</td>
+                  <td data-label="الموانع المطلقة والمحاذير القاتلة ( Absolute Bans )"><strong>حظر مطلق في 3 حالات:</strong> 1) <span class="en-term">SBP &lt; 90 mmHg</span>، 2) جلطة البطين الأيمن (<span class="en-term">V4R+</span>)، 3) تناول <span class="generic-pill">Sildenafil / Viagra</span> خلال 24–48 ساعة.</td>
                 </tr>
                 <tr>
-                  <td><strong>M — Morphine IV</strong></td>
-                  <td><span class="generic-pill">Morphine Sulfate IV</span> بجرعة بطيئة <strong>2 إلى 4 مجم وريدياً</strong>.</td>
-                  <td>يُحجز <strong>حصرياً</strong> للألم العاصي العنيف الذي لم يستجب للنيتروجليسرين الوريدي.</td>
-                  <td><strong>لا يُعطى روتينياً!</strong> لأنه يبطئ حركة الأمعاء ويؤخر امتصاص أقراص الـ <span class="generic-pill">Clopidogrel / Ticagrelor</span>.</td>
+                  <td data-label="ركن البروتوكول"><strong>M — Morphine IV</strong></td>
+                  <td data-label="المستحضر بالسوق المصري والجرعة الدقيقة"><span class="generic-pill">Morphine Sulfate IV</span> بجرعة بطيئة <strong>2 إلى 4 مجم وريدياً</strong>.</td>
+                  <td data-label="الآلية الفسيولوجية وشروط الإعطاء لعام 2026">يُحجز <strong>حصرياً</strong> للألم العاصي العنيف الذي لم يستجب للنيتروجليسرين الوريدي.</td>
+                  <td data-label="الموانع المطلقة والمحاذير القاتلة ( Absolute Bans )"><strong>لا يُعطى روتينياً!</strong> لأنه يبطئ حركة الأمعاء ويؤخر امتصاص أقراص الـ <span class="generic-pill">Clopidogrel / Ticagrelor</span>.</td>
                 </tr>
               </tbody>
             </table>
@@ -2006,46 +2049,46 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>1A. Antiplatelet #1 (Lifelong)</strong></td>
-                  <td><span class="generic-pill">Acetylsalicylic Acid</span></td>
-                  <td><span class="brand-crown">👑 Aspirin Protect 100 mg</span> <span class="trade-pill">Jusprin 81 mg</span> <span class="trade-pill">Aspocid 75 mg</span></td>
-                  <td>قرص واحد يومياً بعد الغداء <strong>مدى الحياة</strong>.</td>
-                  <td>تثبيط مستدام لـ <span class="en-term">COX-1 &amp; TXA2</span>.</td>
+                  <td data-label="الركن الدوائي في روشتة الخروج"><strong>1A. Antiplatelet #1 (Lifelong)</strong></td>
+                  <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Acetylsalicylic Acid</span></td>
+                  <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Aspirin Protect 100 mg</span> <span class="trade-pill">Jusprin 81 mg</span> <span class="trade-pill">Aspocid 75 mg</span></td>
+                  <td data-label="الجرعة ومدة العلاج القياسية">قرص واحد يومياً بعد الغداء <strong>مدى الحياة</strong>.</td>
+                  <td data-label="الهدف الفسيولوجي وحماية العضلة والدعامة">تثبيط مستدام لـ <span class="en-term">COX-1 &amp; TXA2</span>.</td>
                 </tr>
                 <tr>
-                  <td><strong>1B. Antiplatelet #2 (12 Months)</strong></td>
-                  <td><span class="generic-pill">Clopidogrel</span> أو <span class="generic-pill">Ticagrelor</span></td>
-                  <td><span class="brand-crown">👑 Plavix 75 mg</span> <span class="trade-pill">Thrombex 75 mg</span> أو <span class="brand-crown">👑 Brilique 90 mg</span></td>
-                  <td>Plavix قرص يومياً أو Brilique كل 12 ساعة <strong>لمدة 12 شهراً بصرامة</strong>.</td>
-                  <td>ركن الـ <span class="en-term">DAPT</span> لمنع التجلط القاتل داخل الدعامة (<span class="en-term">Acute Stent Thrombosis</span>).</td>
+                  <td data-label="الركن الدوائي في روشتة الخروج"><strong>1B. Antiplatelet #2 (12 Months)</strong></td>
+                  <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Clopidogrel</span> أو <span class="generic-pill">Ticagrelor</span></td>
+                  <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Plavix 75 mg</span> <span class="trade-pill">Thrombex 75 mg</span> أو <span class="brand-crown">👑 Brilique 90 mg</span></td>
+                  <td data-label="الجرعة ومدة العلاج القياسية">Plavix قرص يومياً أو Brilique كل 12 ساعة <strong>لمدة 12 شهراً بصرامة</strong>.</td>
+                  <td data-label="الهدف الفسيولوجي وحماية العضلة والدعامة">ركن الـ <span class="en-term">DAPT</span> لمنع التجلط القاتل داخل الدعامة (<span class="en-term">Acute Stent Thrombosis</span>).</td>
                 </tr>
                 <tr>
-                  <td><strong>2. Beta-Blocker</strong></td>
-                  <td><span class="generic-pill">Bisoprolol</span> أو <span class="generic-pill">Carvedilol</span></td>
-                  <td><span class="brand-crown">👑 Concor 2.5 / 5 mg</span> أو <span class="brand-crown">👑 Dilatrend 6.25 / 25 mg</span></td>
-                  <td>Concor صباحاً أو Dilatrend مرتين يومياً (النبض <strong>55–65 bpm</strong>).</td>
-                  <td>خفض استهلاك الأكسجين (<span class="en-term">MVO2</span>) ومنع النظم البطيني الخبيث.</td>
+                  <td data-label="الركن الدوائي في روشتة الخروج"><strong>2. Beta-Blocker</strong></td>
+                  <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Bisoprolol</span> أو <span class="generic-pill">Carvedilol</span></td>
+                  <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Concor 2.5 / 5 mg</span> أو <span class="brand-crown">👑 Dilatrend 6.25 / 25 mg</span></td>
+                  <td data-label="الجرعة ومدة العلاج القياسية">Concor صباحاً أو Dilatrend مرتين يومياً (النبض <strong>55–65 bpm</strong>).</td>
+                  <td data-label="الهدف الفسيولوجي وحماية العضلة والدعامة">خفض استهلاك الأكسجين (<span class="en-term">MVO2</span>) ومنع النظم البطيني الخبيث.</td>
                 </tr>
                 <tr>
-                  <td><strong>3. ACE Inhibitor / ARB</strong></td>
-                  <td><span class="generic-pill">Ramipril</span> أو <span class="generic-pill">Candesartan</span></td>
-                  <td><span class="brand-crown">👑 Tritace 2.5 / 5 mg</span> أو <span class="trade-pill">Atacand 4 / 8 mg</span></td>
-                  <td>قرص واحد يومياً مساءً.</td>
-                  <td>منع التمدد والتليف المرضي للبطين الأيسر (<span class="en-term">Anti-Remodeling</span>).</td>
+                  <td data-label="الركن الدوائي في روشتة الخروج"><strong>3. ACE Inhibitor / ARB</strong></td>
+                  <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Ramipril</span> أو <span class="generic-pill">Candesartan</span></td>
+                  <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Tritace 2.5 / 5 mg</span> أو <span class="trade-pill">Atacand 4 / 8 mg</span></td>
+                  <td data-label="الجرعة ومدة العلاج القياسية">قرص واحد يومياً مساءً.</td>
+                  <td data-label="الهدف الفسيولوجي وحماية العضلة والدعامة">منع التمدد والتليف المرضي للبطين الأيسر (<span class="en-term">Anti-Remodeling</span>).</td>
                 </tr>
                 <tr>
-                  <td><strong>4. High-Intensity Statin</strong></td>
-                  <td><span class="generic-pill">Atorvastatin</span> أو <span class="generic-pill">Rosuvastatin</span></td>
-                  <td><span class="brand-crown">👑 Ator 40/80 mg</span> <span class="trade-pill">Lipitor 40/80</span> أو <span class="brand-crown">👑 Crestor 20/40 mg</span></td>
-                  <td>قرص واحد يومياً ليلاً مدى الحياة.</td>
-                  <td>تثبيت اللويحات الشريانية والوصول بـ <strong><span class="en-term">LDL-C &lt; 55 mg/dL</span></strong>.</td>
+                  <td data-label="الركن الدوائي في روشتة الخروج"><strong>4. High-Intensity Statin</strong></td>
+                  <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Atorvastatin</span> أو <span class="generic-pill">Rosuvastatin</span></td>
+                  <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Ator 40/80 mg</span> <span class="trade-pill">Lipitor 40/80</span> أو <span class="brand-crown">👑 Crestor 20/40 mg</span></td>
+                  <td data-label="الجرعة ومدة العلاج القياسية">قرص واحد يومياً ليلاً مدى الحياة.</td>
+                  <td data-label="الهدف الفسيولوجي وحماية العضلة والدعامة">تثبيت اللويحات الشريانية والوصول بـ <strong><span class="en-term">LDL-C &lt; 55 mg/dL</span></strong>.</td>
                 </tr>
                 <tr>
-                  <td><strong>5. Gastroprotection (PPI)</strong></td>
-                  <td><span class="generic-pill">Pantoprazole</span> أو <span class="generic-pill">Omeprazole</span></td>
-                  <td><span class="brand-crown">👑 Controloc 40 mg</span> <span class="trade-pill">Omez 20 mg</span></td>
-                  <td>قرص واحد يومياً على الريق طوال فترة الـ <span class="en-term">DAPT</span>.</td>
-                  <td>حماية المعدة من النزيف الهضمي الناتج عن السيولة المزدوجة.</td>
+                  <td data-label="الركن الدوائي في روشتة الخروج"><strong>5. Gastroprotection (PPI)</strong></td>
+                  <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Pantoprazole</span> أو <span class="generic-pill">Omeprazole</span></td>
+                  <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Controloc 40 mg</span> <span class="trade-pill">Omez 20 mg</span></td>
+                  <td data-label="الجرعة ومدة العلاج القياسية">قرص واحد يومياً على الريق طوال فترة الـ <span class="en-term">DAPT</span>.</td>
+                  <td data-label="الهدف الفسيولوجي وحماية العضلة والدعامة">حماية المعدة من النزيف الهضمي الناتج عن السيولة المزدوجة.</td>
                 </tr>
               </tbody>
             </table>
@@ -2679,7 +2722,7 @@
           </div>
           <span class="micro-badge" id="checklistScoreBadge">0 / 10 مكتمل</span>
         </div>
-        <div id="bedsideChecklistContainer" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(360px,1fr)); gap:0.65rem;"></div>
+        <div id="bedsideChecklistContainer" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(360px, 100%), 1fr)); gap:0.65rem;"></div>
       </div>
 
       <!-- ALL CONSOLIDATED COMPARISON TABLES FOR RAPID REVIEW -->
