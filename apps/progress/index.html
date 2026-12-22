@@ -78,6 +78,7 @@ h1 .en{font-size:14px;font-weight:700;color:var(--mut);font-family:var(--mono);d
 .st.active .sd{color:var(--warn);border-color:var(--warn);background:rgba(251,191,36,.16)}
 .st.active .sd i{width:6px;height:6px;border-radius:var(--r-pill);background:var(--warn);display:block;animation:pulse 1.8s ease-in-out infinite}
 @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.7)}}
+.cnt{margin:9px 2px 0;font-size:12.5px;color:var(--tx);overflow-wrap:anywhere}
 .note{margin:9px 2px 0;font-size:12.5px;color:var(--mut);overflow-wrap:anywhere}
 .note::before{content:"↳ ";color:#5b6b82}
 .foot{margin:22px 2px 0;font-size:12.5px;color:var(--mut)}
@@ -106,6 +107,7 @@ h1 .en{font-size:14px;font-weight:700;color:var(--mut);font-family:var(--mono);d
   .st.active .sd{border-color:#a9822a;color:#a9822a}
   .ov-pct,.t-pct,.grp-pct .p{color:#1f7a58}
   .sub,.ov-cap,.ov-meta,.grp-pct,.note,.foot{color:#333}
+  .cnt{color:#111}
 }
 </style>
 </head>
@@ -149,7 +151,7 @@ h1 .en{font-size:14px;font-weight:700;color:var(--mut);font-family:var(--mono);d
 
 <script>
 const FALLBACK = {
-  "updated_at": "2026-12-22T21:30:00+02:00",
+  "updated_at": "2026-12-22T21:51:00+02:00",
   "groups": [
     {
       "id": "lessons",
@@ -167,7 +169,7 @@ const FALLBACK = {
           "steps": [
             "done",
             "done",
-            "pending",
+            "active",
             "done"
           ],
           "pct": 75
@@ -177,7 +179,7 @@ const FALLBACK = {
           "steps": [
             "done",
             "done",
-            "pending",
+            "active",
             "done"
           ],
           "pct": 75
@@ -186,54 +188,44 @@ const FALLBACK = {
           "name": "درس ٠٣",
           "steps": [
             "done",
-            "active",
-            "pending",
-            "pending"
-          ],
-          "pct": 38
-        },
-        {
-          "name": "درس ٠٧",
-          "steps": [
             "done",
             "active",
-            "pending",
-            "pending"
+            "done"
           ],
-          "pct": 38
-        },
-        {
-          "name": "درس ١١",
-          "steps": [
-            "done",
-            "active",
-            "pending",
-            "pending"
-          ],
-          "pct": 38
+          "pct": 75
         },
         {
           "name": "درس ٠٤",
           "steps": [
             "done",
-            "pending",
+            "active",
             "pending",
             "pending"
           ],
-          "pct": 25
+          "pct": 50
         },
         {
           "name": "درس ٠٥",
           "steps": [
             "done",
-            "pending",
+            "active",
             "pending",
             "pending"
           ],
-          "pct": 25
+          "pct": 50
         },
         {
           "name": "درس ٠٦",
+          "steps": [
+            "done",
+            "active",
+            "pending",
+            "pending"
+          ],
+          "pct": 50
+        },
+        {
+          "name": "درس ٠٧",
           "steps": [
             "done",
             "pending",
@@ -246,21 +238,31 @@ const FALLBACK = {
           "name": "درس ٠٨",
           "steps": [
             "done",
-            "pending",
+            "active",
             "pending",
             "pending"
           ],
-          "pct": 25
+          "pct": 50
         },
         {
           "name": "درس ١٠",
           "steps": [
             "done",
-            "pending",
+            "active",
             "pending",
             "pending"
           ],
-          "pct": 25
+          "pct": 50
+        },
+        {
+          "name": "درس ١١",
+          "steps": [
+            "done",
+            "active",
+            "pending",
+            "pending"
+          ],
+          "pct": 50
         },
         {
           "name": "درس ١٢",
@@ -305,25 +307,27 @@ const FALLBACK = {
       "id": "photos",
       "title": "صور الأدوية",
       "title_en": "Drug box photos",
-      "step_names": [
-        "بحث Drug Eye",
-        "صورة ≥٤٠٠px",
-        "الدرايف",
-        "الكارت",
-        "صف في الشيت"
-      ],
       "tasks": [
         {
-          "name": "صور العبوات",
-          "steps": [
-            "done",
-            "done",
-            "done",
-            "done",
-            "done"
-          ],
-          "pct": 93,
-          "note": "١٩٣ من ٢٠٨ · القلق والذهان صفر"
+          "name": "الاكتئاب",
+          "count": {
+            "done": 17,
+            "total": 49
+          }
+        },
+        {
+          "name": "القلق",
+          "count": {
+            "done": 37,
+            "total": 73
+          }
+        },
+        {
+          "name": "الذهان",
+          "count": {
+            "done": 0,
+            "total": 67
+          }
         }
       ]
     },
@@ -404,17 +408,8 @@ const FALLBACK = {
       "tasks": [
         {
           "name": "سلّم التدرج",
-          "step_names": [
-            "البناء",
-            "البنود",
-            "الرفع"
-          ],
-          "steps": [
-            "done",
-            "pending",
-            "pending"
-          ],
-          "pct": 33
+          "pct": 40,
+          "note": "نموذج القلق خلص · مستني موافقة محمد"
         },
         {
           "name": "أداة التقييم المعرفي",
@@ -439,10 +434,11 @@ const FALLBACK = {
           ],
           "steps": [
             "done",
-            "active",
-            "pending"
+            "done",
+            "done"
           ],
-          "pct": 40
+          "pct": 100,
+          "note": "١٦٧ رقم على ١٠ دروس"
         },
         {
           "name": "صفحة اليوم في نوشن",
@@ -493,6 +489,9 @@ const FALLBACK = {
 
   function taskPct(t, group){
     if (typeof t.pct === "number" && isFinite(t.pct)) return Math.max(0, Math.min(100, t.pct));
+    if (t.count && typeof t.count.done === "number" && typeof t.count.total === "number" && t.count.total > 0) {
+      return Math.round(t.count.done / t.count.total * 100);
+    }
     var st = Array.isArray(t.steps) ? t.steps : [];
     if (!st.length) return 0;
     var score = 0;
@@ -542,7 +541,7 @@ const FALLBACK = {
   function render(data){
     if (!data || !Array.isArray(data.groups)) return;
     var groups = data.groups;
-    var totalSteps = 0, doneSteps = 0, activeSteps = 0, weightedSteps = 0;
+    var totalSteps = 0, doneSteps = 0, activeSteps = 0, weightedSteps = 0, weightTotal = 0;
 
     var jumpHtml = "";
     var mainHtml = "";
@@ -556,18 +555,21 @@ const FALLBACK = {
       });
       scored.sort(function(a, b){ return b.pct - a.pct; });
 
-      var gTotal = 0, gWeighted = 0, gDone = 0, gActive = 0;
+      var gTotal = 0, gWeighted = 0, gDone = 0, gActive = 0, gWeight = 0;
       scored.forEach(function(x){
+        var w = x.c.total || 1;
         gTotal += x.c.total;
-        gWeighted += x.pct * x.c.total;
+        gWeight += w;
+        gWeighted += x.pct * w;
         gDone += x.c.done;
         gActive += x.c.active;
         totalSteps += x.c.total;
-        weightedSteps += x.pct * x.c.total;
+        weightedSteps += x.pct * w;
+        weightTotal += w;
         doneSteps += x.c.done;
         activeSteps += x.c.active;
       });
-      var gPct = gTotal ? Math.round(gWeighted / gTotal) : 0;
+      var gPct = gWeight ? Math.round(gWeighted / gWeight) : 0;
 
       jumpHtml += '<li><a href="#' + gid + '">' + esc(g.title || g.id || "") +
         ' <span class="n">' + num(gPct) + '٪</span></a></li>';
@@ -589,6 +591,7 @@ const FALLBACK = {
             '<div class="bar sm" role="progressbar" aria-valuenow="' + Math.round(x.pct) +
               '" aria-valuemin="0" aria-valuemax="100" aria-label="' + esc(t.name) + '"><i style="width:' + x.pct + '%"></i></div>' +
             (stepsHtml ? '<ul class="steps">' + stepsHtml + '</ul>' : '') +
+            (t.count ? '<p class="cnt">' + num(t.count.done) + ' من ' + num(t.count.total) + '</p>' : '') +
             (t.note ? '<p class="note">' + esc(t.note) + '</p>' : '') +
           '</div>';
       });
@@ -599,8 +602,8 @@ const FALLBACK = {
             (g.title_en && String(g.title_en).trim().toLowerCase() !== String(g.title || "").trim().toLowerCase()
               ? '<span class="en">' + esc(g.title_en) + '</span>' : '') + '</h2>' +
             '<div class="grp-pct"><span class="p">' + pctText(gPct) + '</span>' +
-            '<span>' + num(gDone) + ' من ' + num(gTotal) + ' خطوة' +
-            (gActive ? ' · ' + num(gActive) + ' شغالة' : '') + '</span></div>' +
+            (gTotal ? '<span>' + num(gDone) + ' من ' + num(gTotal) + ' خطوة' +
+              (gActive ? ' · ' + num(gActive) + ' شغالة' : '') + '</span>' : '') + '</div>' +
           '</div>' +
           '<div class="bar" role="progressbar" aria-valuenow="' + gPct + '" aria-valuemin="0" aria-valuemax="100" aria-label="' +
             esc(g.title || "") + '"><i style="width:' + gPct + '%"></i></div>' +
@@ -611,7 +614,7 @@ const FALLBACK = {
     el("jump").innerHTML = jumpHtml;
     el("groups").innerHTML = mainHtml || '<p class="empty">مفيش مجموعات في الداتا.</p>';
 
-    var ovPct = totalSteps ? Math.round(weightedSteps / totalSteps) : 0;
+    var ovPct = weightTotal ? Math.round(weightedSteps / weightTotal) : 0;
     el("ov-pct").innerHTML = num(ovPct) + '<small>٪</small>';
     el("ov-bar").style.width = ovPct + "%";
     var ov = el("ov-steps");
