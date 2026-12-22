@@ -1,6 +1,6 @@
 // Service worker for /lessons/notes/. Cache salah-notes-v3.
-const CACHE = 'salah-notes-v3';
-const PREV = 'salah-notes-v2';
+const CACHE = 'salah-notes-v4';
+const PREV = 'salah-notes-v3';
 const START = '/lessons/notes/';
 const SHELL = [
   '/lessons/notes/',
@@ -40,7 +40,7 @@ self.addEventListener('fetch', e => {
     const c = await caches.open(CACHE);
     if (isDoc) {
       try {
-        const res = await fetch(r);
+        const res = await fetch(r, {cache: 'no-store'});
         if (res && res.ok) c.put(r, res.clone());
         return res;
       } catch (err) {
