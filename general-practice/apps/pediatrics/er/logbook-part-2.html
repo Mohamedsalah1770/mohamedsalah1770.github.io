@@ -306,7 +306,7 @@
 
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
       gap: 0.65rem;
     }
 
@@ -492,7 +492,7 @@
 
     .case-jump-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(225px, 100%), 1fr));
       gap: 0.55rem;
       margin-bottom: 1.3rem;
     }
@@ -691,7 +691,7 @@
        ========================================================================== */
     .calc-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(410px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(410px, 100%), 1fr));
       gap: 1.2rem;
     }
 
@@ -715,7 +715,7 @@
 
     .form-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
       gap: 0.6rem;
     }
 
@@ -898,7 +898,50 @@
     .scroll-top-fab.visible {
       display: inline-flex;
     }
-  </style>
+  
+    /* fix (measured <480): tables scrolled inside their card; stack each row with its column label instead */
+    @media (max-width: 480px) {
+      .table-responsive{overflow-x:visible}
+      table.clinical-table{display:block;width:100%}
+      table.clinical-table thead{display:none}
+      table.clinical-table tbody,table.clinical-table tr{display:block;width:100%}
+      table.clinical-table tr{border:1px solid var(--border);border-radius:10px;margin-bottom:0.6rem;padding:0.35rem 0.5rem;background:var(--bg-surface)}
+      table.clinical-table td{display:flex;flex-wrap:wrap;gap:0.35rem;border:0;border-bottom:1px dashed var(--border);padding:0.35rem 0;width:100%}
+      table.clinical-table td:last-child{border-bottom:0}
+      table.clinical-table td::before{content:attr(data-label);font-weight:800;color:var(--text-muted);flex:0 0 auto;max-width:100%}
+      table.clinical-table td:not([data-label])::before{content:none}
+    }
+
+    /* fix (measured 320/390): brand badge could not shrink inside the utility bar -> page-wide horizontal scroll */
+    .brand-badge{white-space:normal;overflow-wrap:anywhere;max-width:100%}
+    .brand-cluster{flex-wrap:wrap;min-width:0;max-width:100%}
+    .utility-inner{min-width:0;max-width:100%}
+    .util-btn{max-width:100%;white-space:normal}
+    .originator-pill{white-space:normal;max-width:100%}
+
+    /* fix (measured 320/390): .sub-heading could not wrap -> clipped text and page-wide overflow */
+    .sub-heading{white-space:normal;overflow-wrap:anywhere;max-width:100%;min-width:0}
+    .micro-card{min-width:0}
+    .micro-body{min-width:0}
+
+    /* fix (measured 320): tracker/utility inner rows could not shrink */
+    .study-tracker-inner,.utility-inner,.domain-grid{min-width:0;max-width:100%}
+    .study-tracker-inner{flex-wrap:wrap}
+    .study-tracker-bar{min-width:0;max-width:100%}
+
+    /* fix (measured 320): grid/flex children kept their min-content width and pushed the page */
+    .domain-grid > *,.study-tracker-inner > *,.tracker-stats > *,.case-header > *{min-width:0;max-width:100%}
+    .domain-box,.tracker-stats,.case-card,.case-header,.examiner-script-box,.viva-box{min-width:0;max-width:100%;overflow-wrap:anywhere}
+    .tracker-stats{flex-wrap:wrap}
+
+    /* fix (measured 320): utility bar children kept min-content width */
+    .utility-inner{flex-wrap:wrap;min-width:0;max-width:100%}
+    .utility-inner > *{min-width:0;max-width:100%}
+    .brand-cluster{min-width:0;max-width:100%;flex-wrap:wrap}
+    .brand-title{min-width:0;max-width:100%;overflow-wrap:anywhere}
+    .util-label,.util-btn{max-width:100%;white-space:normal;min-width:0}
+    .top-utility-bar{min-width:0;max-width:100%}
+</style>
 </head>
 <body>
 
@@ -1331,34 +1374,34 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>الميكروب الأشهر والسن</strong></td>
-                <td><span class="en-term">Parainfluenza virus 1–3</span> (6 أشهر – 3 سنوات)</td>
-                <td><strong><span class="en-term">Staphylococcus aureus / MRSA</span></strong> (فوق كروب فيروسي — 6 أشهر إلى 8 سنوات)</td>
-                <td><span class="en-term">H. influenzae type b / S. pyogenes</span> (2 – 7 سنوات)</td>
+                <td data-label="وجه المقارنة"><strong>الميكروب الأشهر والسن</strong></td>
+                <td data-label="Viral Croup (Laryngotracheobronchitis)"><span class="en-term">Parainfluenza virus 1–3</span> (6 أشهر – 3 سنوات)</td>
+                <td data-label="Acute Bacterial Tracheitis (Case #20)"><strong><span class="en-term">Staphylococcus aureus / MRSA</span></strong> (فوق كروب فيروسي — 6 أشهر إلى 8 سنوات)</td>
+                <td data-label="Acute Epiglottitis (Supraglottitis)"><span class="en-term">H. influenzae type b / S. pyogenes</span> (2 – 7 سنوات)</td>
               </tr>
               <tr>
-                <td><strong>الحرارة والمظهر العام</strong></td>
-                <td>حرارة طفيفة (<span class="en-term">Low-Grade Fever &lt;38.5°C</span>)، الطفل غير سمّي (<span class="en-term">Non-Toxic Appearance</span>)</td>
-                <td><strong>حرارة عالية جداً (&gt;39.5°C) + مظهر سمّي منهك (<span class="en-term">Toxic</span>)</strong></td>
-                <td><strong>بداية صاعقة + حرارة عالية + <span class="en-term">Tripod Sniffing Position</span></strong></td>
+                <td data-label="وجه المقارنة"><strong>الحرارة والمظهر العام</strong></td>
+                <td data-label="Viral Croup (Laryngotracheobronchitis)">حرارة طفيفة (<span class="en-term">Low-Grade Fever &lt;38.5°C</span>)، الطفل غير سمّي (<span class="en-term">Non-Toxic Appearance</span>)</td>
+                <td data-label="Acute Bacterial Tracheitis (Case #20)"><strong>حرارة عالية جداً (&gt;39.5°C) + مظهر سمّي منهك (<span class="en-term">Toxic</span>)</strong></td>
+                <td data-label="Acute Epiglottitis (Supraglottitis)"><strong>بداية صاعقة + حرارة عالية + <span class="en-term">Tripod Sniffing Position</span></strong></td>
               </tr>
               <tr>
-                <td><strong>الكحة والريالة والصوت</strong></td>
-                <td>كحة نباحية كفقمة البحر (<span class="en-term">Seal-Like Barking Cough</span>) + بحة صوت (<span class="en-term">Hoarseness</span>) + بدون ريالة (<span class="en-term">No Drooling</span>)</td>
-                <td><strong>كحة نحاسية صديدية (<span class="en-term">Purulent Brassy Cough</span>) + بدون ريالة (<span class="en-term">Drooling Absent</span>)</strong></td>
-                <td><strong>ريالة غزيرة (<span class="en-term">Profuse Drooling / Sialorrhea</span>) + عسر بلع (<span class="en-term">Odynophagia</span>) + صوت البطاطس الساخنة (<span class="en-term">Muffled 'Hot-Potato' Voice</span>) + بدون كحة (<span class="en-term">Absent Cough</span>)!</strong></td>
+                <td data-label="وجه المقارنة"><strong>الكحة والريالة والصوت</strong></td>
+                <td data-label="Viral Croup (Laryngotracheobronchitis)">كحة نباحية كفقمة البحر (<span class="en-term">Seal-Like Barking Cough</span>) + بحة صوت (<span class="en-term">Hoarseness</span>) + بدون ريالة (<span class="en-term">No Drooling</span>)</td>
+                <td data-label="Acute Bacterial Tracheitis (Case #20)"><strong>كحة نحاسية صديدية (<span class="en-term">Purulent Brassy Cough</span>) + بدون ريالة (<span class="en-term">Drooling Absent</span>)</strong></td>
+                <td data-label="Acute Epiglottitis (Supraglottitis)"><strong>ريالة غزيرة (<span class="en-term">Profuse Drooling / Sialorrhea</span>) + عسر بلع (<span class="en-term">Odynophagia</span>) + صوت البطاطس الساخنة (<span class="en-term">Muffled 'Hot-Potato' Voice</span>) + بدون كحة (<span class="en-term">Absent Cough</span>)!</strong></td>
               </tr>
               <tr>
-                <td><strong>الاستجابة للأدرينالين والأشعة</strong></td>
-                <td>يتحسن سريعاً بالأدرينالين (<span class="en-term">Rapid Response to Nebulized Epinephrine</span>) | <span class="en-term">Subglottic Steeple Sign</span></td>
-                <td><strong>لا يستجيب للأدرينالين نهائياً!</strong> | <span class="en-term">Shaggy Irregular Tracheal Wall (Pseudomembranes)</span></td>
-                <td>ممنوع إزعاج الطفل أو فحص الحلق بخافض اللسان (<span class="en-term">Strictly Avoid Tongue Depressor!</span>) | <span class="en-term">Swollen Epiglottis Thumb Sign</span></td>
+                <td data-label="وجه المقارنة"><strong>الاستجابة للأدرينالين والأشعة</strong></td>
+                <td data-label="Viral Croup (Laryngotracheobronchitis)">يتحسن سريعاً بالأدرينالين (<span class="en-term">Rapid Response to Nebulized Epinephrine</span>) | <span class="en-term">Subglottic Steeple Sign</span></td>
+                <td data-label="Acute Bacterial Tracheitis (Case #20)"><strong>لا يستجيب للأدرينالين نهائياً!</strong> | <span class="en-term">Shaggy Irregular Tracheal Wall (Pseudomembranes)</span></td>
+                <td data-label="Acute Epiglottitis (Supraglottitis)">ممنوع إزعاج الطفل أو فحص الحلق بخافض اللسان (<span class="en-term">Strictly Avoid Tongue Depressor!</span>) | <span class="en-term">Swollen Epiglottis Thumb Sign</span></td>
               </tr>
               <tr>
-                <td><strong>العلاج الأساسي</strong></td>
-                <td><span class="generic-pill">Dexamethasone 0.6 mg/kg</span> + <span class="generic-pill">Nebulized Adrenaline</span></td>
-                <td><strong>تنبيب بالعمليات وتشفيط متكرر + <span class="generic-pill">IV Vancomycin + Ceftriaxone</span></strong></td>
-                <td>تنبيب بالعمليات + <span class="generic-pill">IV Ceftriaxone</span></td>
+                <td data-label="وجه المقارنة"><strong>العلاج الأساسي</strong></td>
+                <td data-label="Viral Croup (Laryngotracheobronchitis)"><span class="generic-pill">Dexamethasone 0.6 mg/kg</span> + <span class="generic-pill">Nebulized Adrenaline</span></td>
+                <td data-label="Acute Bacterial Tracheitis (Case #20)"><strong>تنبيب بالعمليات وتشفيط متكرر + <span class="generic-pill">IV Vancomycin + Ceftriaxone</span></strong></td>
+                <td data-label="Acute Epiglottitis (Supraglottitis)">تنبيب بالعمليات + <span class="generic-pill">IV Ceftriaxone</span></td>
               </tr>
             </tbody>
           </table>
@@ -1379,32 +1422,32 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>العمر الرحمي وعامل الخطر</strong></td>
-                <td><strong>خديج (&lt; 34 أسبوعاً)</strong> أو طفل أم مصابة بالسكري (IDM)</td>
-                <td><strong>متأخر العمر الرحمي (<span class="en-term">Post-Term &ge; 41 Weeks</span>)</strong> + سائل أمينوسي ملوث بالعقي (<span class="en-term">Meconium-Stained Amniotic Fluid</span>)</td>
-                <td><strong>مكتمل النمو مولود بقيصرية اختيارية بدون طلق (<span class="en-term">Elective Cesarean Delivery Without Labor</span>)</strong></td>
-                <td>مكتمل النمو + بطن منخسف (<span class="en-term">Scaphoid abdomen</span>)</td>
+                <td data-label="وجه المقارنة"><strong>العمر الرحمي وعامل الخطر</strong></td>
+                <td data-label="Preterm RDS (Case #34)"><strong>خديج (&lt; 34 أسبوعاً)</strong> أو طفل أم مصابة بالسكري (IDM)</td>
+                <td data-label="Meconium Aspiration — MAS (Case #37)"><strong>متأخر العمر الرحمي (<span class="en-term">Post-Term &ge; 41 Weeks</span>)</strong> + سائل أمينوسي ملوث بالعقي (<span class="en-term">Meconium-Stained Amniotic Fluid</span>)</td>
+                <td data-label="Transient Tachypnea — TTN (Case #49)"><strong>مكتمل النمو مولود بقيصرية اختيارية بدون طلق (<span class="en-term">Elective Cesarean Delivery Without Labor</span>)</strong></td>
+                <td data-label="Congenital Diaphragmatic Hernia — CDH">مكتمل النمو + بطن منخسف (<span class="en-term">Scaphoid abdomen</span>)</td>
               </tr>
               <tr>
-                <td><strong>الباثوفسيولوجيا</strong></td>
-                <td>نقص الـ <span class="en-term">Surfactant</span> وانخماص الحويصلات</td>
-                <td>انسداد ميكانيكي (<span class="en-term">Ball-valve</span>) + التهاب كيميائي + <span class="en-term">PPHN</span></td>
-                <td>تأخر امتصاص سائل الرئة الجنيني (<span class="en-term">ENaC channels</span>)</td>
-                <td>دخول الأمعاء للصدر الأيسر (<span class="en-term">Bochdalek</span>) وضمور الرئة</td>
+                <td data-label="وجه المقارنة"><strong>الباثوفسيولوجيا</strong></td>
+                <td data-label="Preterm RDS (Case #34)">نقص الـ <span class="en-term">Surfactant</span> وانخماص الحويصلات</td>
+                <td data-label="Meconium Aspiration — MAS (Case #37)">انسداد ميكانيكي (<span class="en-term">Ball-valve</span>) + التهاب كيميائي + <span class="en-term">PPHN</span></td>
+                <td data-label="Transient Tachypnea — TTN (Case #49)">تأخر امتصاص سائل الرئة الجنيني (<span class="en-term">ENaC channels</span>)</td>
+                <td data-label="Congenital Diaphragmatic Hernia — CDH">دخول الأمعاء للصدر الأيسر (<span class="en-term">Bochdalek</span>) وضمور الرئة</td>
               </tr>
               <tr>
-                <td><strong>أشعة الصدر (<span class="en-term">CXR</span>)</strong></td>
-                <td><strong><span class="en-term">Low lung volume + Ground-glass reticulogranular + Air bronchograms</span></strong></td>
-                <td><strong><span class="en-term">Hyperinflation + Coarse patchy fluffy infiltrates</span></strong></td>
-                <td><strong><span class="en-term">Hyperinflation + Fluid in horizontal fissure + Perihilar streaking</span></strong></td>
-                <td>عرى الأمعاء المملوءة بالهواء داخل الصدر الأيسر وانزياح القلب والمنصف لليمين (<span class="en-term">Intrathoracic Bowel Loops &amp; Contralateral Mediastinal Shift</span>)</td>
+                <td data-label="وجه المقارنة"><strong>أشعة الصدر (<span class="en-term">CXR</span>)</strong></td>
+                <td data-label="Preterm RDS (Case #34)"><strong><span class="en-term">Low lung volume + Ground-glass reticulogranular + Air bronchograms</span></strong></td>
+                <td data-label="Meconium Aspiration — MAS (Case #37)"><strong><span class="en-term">Hyperinflation + Coarse patchy fluffy infiltrates</span></strong></td>
+                <td data-label="Transient Tachypnea — TTN (Case #49)"><strong><span class="en-term">Hyperinflation + Fluid in horizontal fissure + Perihilar streaking</span></strong></td>
+                <td data-label="Congenital Diaphragmatic Hernia — CDH">عرى الأمعاء المملوءة بالهواء داخل الصدر الأيسر وانزياح القلب والمنصف لليمين (<span class="en-term">Intrathoracic Bowel Loops &amp; Contralateral Mediastinal Shift</span>)</td>
               </tr>
               <tr>
-                <td><strong>العلاج الحاسم</strong></td>
-                <td><span class="en-term">NCPAP + Intratracheal Surfactant (Survanta via InSurE)</span></td>
-                <td>تنفس صناعي + <span class="generic-pill">Inhaled Nitric Oxide (iNO) / Sildenafil</span> للـ PPHN</td>
-                <td>أكسجين بسيط (<span class="en-term">Low-Flow O2</span>) + تغذية بالرايل لو <span class="en-term">RR 60–80/min</span> (يشفى تلقائياً في 48–72 ساعة <span class="en-term">Self-Limiting Wet Lung</span>)</td>
-                <td><strong>تنبيب فوري + رايل معدي (ممنوع الأمبو <span class="en-term">No Bag-Mask!</span>)</strong> + جراحة</td>
+                <td data-label="وجه المقارنة"><strong>العلاج الحاسم</strong></td>
+                <td data-label="Preterm RDS (Case #34)"><span class="en-term">NCPAP + Intratracheal Surfactant (Survanta via InSurE)</span></td>
+                <td data-label="Meconium Aspiration — MAS (Case #37)">تنفس صناعي + <span class="generic-pill">Inhaled Nitric Oxide (iNO) / Sildenafil</span> للـ PPHN</td>
+                <td data-label="Transient Tachypnea — TTN (Case #49)">أكسجين بسيط (<span class="en-term">Low-Flow O2</span>) + تغذية بالرايل لو <span class="en-term">RR 60–80/min</span> (يشفى تلقائياً في 48–72 ساعة <span class="en-term">Self-Limiting Wet Lung</span>)</td>
+                <td data-label="Congenital Diaphragmatic Hernia — CDH"><strong>تنبيب فوري + رايل معدي (ممنوع الأمبو <span class="en-term">No Bag-Mask!</span>)</strong> + جراحة</td>
               </tr>
             </tbody>
           </table>
@@ -1423,29 +1466,29 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>السبب والسن</strong></td>
-                <td>نقص حاد في البروتين مع غذاء نشوي عالي الكربوهيدرات بعد الفطام (<span class="en-term">Protein Deprivation with Starchy Diet, 1–3 Years</span>)</td>
-                <td>نقص شامل في إجمالي السعرات الحرارية والبروتين (<span class="en-term">Total Caloric &amp; Protein Starvation, Infancy &lt; 1 Year</span>)</td>
+                <td data-label="وجه المقارنة"><strong>السبب والسن</strong></td>
+                <td data-label="Kwashiorkor (Edematous SAM)">نقص حاد في البروتين مع غذاء نشوي عالي الكربوهيدرات بعد الفطام (<span class="en-term">Protein Deprivation with Starchy Diet, 1–3 Years</span>)</td>
+                <td data-label="Marasmus (Non-Edematous Wasting SAM)">نقص شامل في إجمالي السعرات الحرارية والبروتين (<span class="en-term">Total Caloric &amp; Protein Starvation, Infancy &lt; 1 Year</span>)</td>
               </tr>
               <tr>
-                <td><strong>الوذمة المنطبعة (<span class="en-term">Pitting Edema</span>)</strong></td>
-                <td><strong>موجودة دائماً (100% — العلامة التشخيصية الفاصلة!)</strong></td>
-                <td><strong>غائبة تماماً (0%)</strong></td>
+                <td data-label="وجه المقارنة"><strong>الوذمة المنطبعة (<span class="en-term">Pitting Edema</span>)</strong></td>
+                <td data-label="Kwashiorkor (Edematous SAM)"><strong>موجودة دائماً (100% — العلامة التشخيصية الفاصلة!)</strong></td>
+                <td data-label="Marasmus (Non-Edematous Wasting SAM)"><strong>غائبة تماماً (0%)</strong></td>
               </tr>
               <tr>
-                <td><strong>الوزن والدهون تحت الجلد والوجه</strong></td>
-                <td>الوزن 60–80% من المتوقع | دهون محفوظة | <strong>وجه القمر (<span class="en-term">Moon Face</span>)</strong></td>
-                <td>الوزن &lt; 60% من المتوقع | ضمور كامل للدهون (<span class="en-term">Baggy pants</span>) | <strong>وجه العجوز/القرد (<span class="en-term">Monkey Facies</span>)</strong></td>
+                <td data-label="وجه المقارنة"><strong>الوزن والدهون تحت الجلد والوجه</strong></td>
+                <td data-label="Kwashiorkor (Edematous SAM)">الوزن 60–80% من المتوقع | دهون محفوظة | <strong>وجه القمر (<span class="en-term">Moon Face</span>)</strong></td>
+                <td data-label="Marasmus (Non-Edematous Wasting SAM)">الوزن &lt; 60% من المتوقع | ضمور كامل للدهون (<span class="en-term">Baggy pants</span>) | <strong>وجه العجوز/القرد (<span class="en-term">Monkey Facies</span>)</strong></td>
               </tr>
               <tr>
-                <td><strong>الحالة النفسية والشهية</strong></td>
-                <td><strong>بليد، بائس، وفاقد للشهية (<span class="en-term">Apathetic &amp; Anorexic</span>)</strong></td>
-                <td><strong>منتبه، قلق، وشهيته مفتوحة جداً (<span class="en-term">Alert &amp; Voraciously Hungry</span>)</strong></td>
+                <td data-label="وجه المقارنة"><strong>الحالة النفسية والشهية</strong></td>
+                <td data-label="Kwashiorkor (Edematous SAM)"><strong>بليد، بائس، وفاقد للشهية (<span class="en-term">Apathetic &amp; Anorexic</span>)</strong></td>
+                <td data-label="Marasmus (Non-Edematous Wasting SAM)"><strong>منتبه، قلق، وشهيته مفتوحة جداً (<span class="en-term">Alert &amp; Voraciously Hungry</span>)</strong></td>
               </tr>
               <tr>
-                <td><strong>تغيرات الجلد والشعر والكبد</strong></td>
-                <td><span class="en-term">Flaky-paint dermatosis + Flag-sign hair + Fatty Hepatomegaly + Low Albumin</span></td>
-                <td>جلد مجعد رقيق (<span class="en-term">Loose Wrinkled Skin without Dermatosis</span>)، غياب الكبد الدهني (<span class="en-term">No Fatty Hepatomegaly</span>)، وألبومين المصل شبه طبيعي (<span class="en-term">Near-Normal Serum Albumin</span>)</td>
+                <td data-label="وجه المقارنة"><strong>تغيرات الجلد والشعر والكبد</strong></td>
+                <td data-label="Kwashiorkor (Edematous SAM)"><span class="en-term">Flaky-paint dermatosis + Flag-sign hair + Fatty Hepatomegaly + Low Albumin</span></td>
+                <td data-label="Marasmus (Non-Edematous Wasting SAM)">جلد مجعد رقيق (<span class="en-term">Loose Wrinkled Skin without Dermatosis</span>)، غياب الكبد الدهني (<span class="en-term">No Fatty Hepatomegaly</span>)، وألبومين المصل شبه طبيعي (<span class="en-term">Near-Normal Serum Albumin</span>)</td>
               </tr>
             </tbody>
           </table>
@@ -1464,24 +1507,24 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>إخراج العقي وبداية الأعراض</strong></td>
-                <td>إخراج العقي طبيعي في أول 24 ساعة (<span class="en-term">Normal Meconium Passage &lt; 24h</span>) | يبدأ بعد سن سنتين (<span class="en-term">Onset at Toilet Training &gt; 2 Years</span>)</td>
-                <td><strong>تأخر إخراج العقي &gt; 48 ساعة بعد الولادة (<span class="en-term">Delayed Meconium Passage &gt; 48h in &gt;90%</span>)</strong> | يبدأ منذ الولادة (<span class="en-term">Neonatal Onset</span>)</td>
+                <td data-label="وجه المقارنة"><strong>إخراج العقي وبداية الأعراض</strong></td>
+                <td data-label="Functional Constipation (Case #39 — &gt;95%)">إخراج العقي طبيعي في أول 24 ساعة (<span class="en-term">Normal Meconium Passage &lt; 24h</span>) | يبدأ بعد سن سنتين (<span class="en-term">Onset at Toilet Training &gt; 2 Years</span>)</td>
+                <td data-label="Hirschsprung Disease (Congenital Aganglionic Megacolon)"><strong>تأخر إخراج العقي &gt; 48 ساعة بعد الولادة (<span class="en-term">Delayed Meconium Passage &gt; 48h in &gt;90%</span>)</strong> | يبدأ منذ الولادة (<span class="en-term">Neonatal Onset</span>)</td>
               </tr>
               <tr>
-                <td><strong>حجم البراز والسلس البرازي (<span class="en-term">Encopresis</span>)</strong></td>
-                <td>براز ضخم الحجم يسد المرحاض + <strong>سلس برازي فيضي يومي (<span class="en-term">Overflow Encopresis</span>) شائع جداً</strong></td>
-                <td>براز شريطي رفيع (<span class="en-term">Ribbon-like</span>) + <strong>لا يوجد سلس برازي (Encopresis absent)</strong></td>
+                <td data-label="وجه المقارنة"><strong>حجم البراز والسلس البرازي (<span class="en-term">Encopresis</span>)</strong></td>
+                <td data-label="Functional Constipation (Case #39 — &gt;95%)">براز ضخم الحجم يسد المرحاض + <strong>سلس برازي فيضي يومي (<span class="en-term">Overflow Encopresis</span>) شائع جداً</strong></td>
+                <td data-label="Hirschsprung Disease (Congenital Aganglionic Megacolon)">براز شريطي رفيع (<span class="en-term">Ribbon-like</span>) + <strong>لا يوجد سلس برازي (Encopresis absent)</strong></td>
               </tr>
               <tr>
-                <td><strong>الفحص الشرجي بالإصبع (<span class="en-term">DRE</span>)</strong></td>
-                <td><strong>المستقيم متسع وممتلئ بكتلة براز صلبة حتى الحافة الشرجية (<span class="en-term">Capacobous Rectal Vault Impacted with Hard Fecaloma down to Anal Verge</span>)</strong></td>
-                <td><strong>المستقيم ضيق وفارغ + انفجار خروج الغازات والبراز عند سحب الإصبع (<span class="en-term">Squirt Sign</span>)</strong></td>
+                <td data-label="وجه المقارنة"><strong>الفحص الشرجي بالإصبع (<span class="en-term">DRE</span>)</strong></td>
+                <td data-label="Functional Constipation (Case #39 — &gt;95%)"><strong>المستقيم متسع وممتلئ بكتلة براز صلبة حتى الحافة الشرجية (<span class="en-term">Capacobous Rectal Vault Impacted with Hard Fecaloma down to Anal Verge</span>)</strong></td>
+                <td data-label="Hirschsprung Disease (Congenital Aganglionic Megacolon)"><strong>المستقيم ضيق وفارغ + انفجار خروج الغازات والبراز عند سحب الإصبع (<span class="en-term">Squirt Sign</span>)</strong></td>
               </tr>
               <tr>
-                <td><strong>التشخيص والعلاج</strong></td>
-                <td>إكلينيكي (<span class="en-term">Rome IV Clinical Criteria</span>) | <span class="brand-crown">👑 Movicol Disimpaction then Maintenance</span></td>
-                <td><span class="en-term">Rectal Suction Biopsy (Absent Ganglion Cells &amp; Hypertrophied Nerve Trunks)</span> | جراحة استئصال الجزء الخالي من العقد العصبية (<span class="en-term">Pull-Through Surgery</span>)</td>
+                <td data-label="وجه المقارنة"><strong>التشخيص والعلاج</strong></td>
+                <td data-label="Functional Constipation (Case #39 — &gt;95%)">إكلينيكي (<span class="en-term">Rome IV Clinical Criteria</span>) | <span class="brand-crown">👑 Movicol Disimpaction then Maintenance</span></td>
+                <td data-label="Hirschsprung Disease (Congenital Aganglionic Megacolon)"><span class="en-term">Rectal Suction Biopsy (Absent Ganglion Cells &amp; Hypertrophied Nerve Trunks)</span> | جراحة استئصال الجزء الخالي من العقد العصبية (<span class="en-term">Pull-Through Surgery</span>)</td>
               </tr>
             </tbody>
           </table>
@@ -1501,40 +1544,40 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>الحالة العامة والوعي (<span class="en-term">General Appearance &amp; Sensorium</span>)</strong></td>
-                <td>يقظ ومنتبه (<span class="en-term">Well, Alert &amp; Active</span>)</td>
-                <td><strong>متهيج، عصبي، وقلق (<span class="en-term">Restless &amp; Irritable</span>)</strong></td>
-                <td><strong>خامل، فاقد للوعي، أو مرتخٍ (<span class="en-term">Lethargic, Unconscious, or Floppy/Obtunded</span>)</strong></td>
+                <td data-label="العلامة الإكلينيكية ( Clinical Parameter )"><strong>الحالة العامة والوعي (<span class="en-term">General Appearance &amp; Sensorium</span>)</strong></td>
+                <td data-label="1. بدون جفاف ( No Visible Dehydration &lt; 5% Deficit )">يقظ ومنتبه (<span class="en-term">Well, Alert &amp; Active</span>)</td>
+                <td data-label="2. جفاف متوسط ( Some Dehydration 5%–10% Deficit )"><strong>متهيج، عصبي، وقلق (<span class="en-term">Restless &amp; Irritable</span>)</strong></td>
+                <td data-label="3. جفاف شديد ( Severe Dehydration ≥ 10% Deficit )"><strong>خامل، فاقد للوعي، أو مرتخٍ (<span class="en-term">Lethargic, Unconscious, or Floppy/Obtunded</span>)</strong></td>
               </tr>
               <tr>
-                <td><strong>العينان والدموع (<span class="en-term">Eyes &amp; Tears</span>)</strong></td>
-                <td>عيون طبيعية غير غائرة مع وجود دموع (<span class="en-term">Normal Non-Sunken Eyes &amp; Present Tears</span>)</td>
-                <td><strong>عيون غائرة مع قلة الدموع (<span class="en-term">Sunken Eyes &amp; Decreased Tears</span>)</strong></td>
-                <td><strong>عيون غائرة بشدة وجافة بدون دموع (<span class="en-term">Deeply / Very Sunken Eyes &amp; Absent Tears</span>)</strong></td>
+                <td data-label="العلامة الإكلينيكية ( Clinical Parameter )"><strong>العينان والدموع (<span class="en-term">Eyes &amp; Tears</span>)</strong></td>
+                <td data-label="1. بدون جفاف ( No Visible Dehydration &lt; 5% Deficit )">عيون طبيعية غير غائرة مع وجود دموع (<span class="en-term">Normal Non-Sunken Eyes &amp; Present Tears</span>)</td>
+                <td data-label="2. جفاف متوسط ( Some Dehydration 5%–10% Deficit )"><strong>عيون غائرة مع قلة الدموع (<span class="en-term">Sunken Eyes &amp; Decreased Tears</span>)</strong></td>
+                <td data-label="3. جفاف شديد ( Severe Dehydration ≥ 10% Deficit )"><strong>عيون غائرة بشدة وجافة بدون دموع (<span class="en-term">Deeply / Very Sunken Eyes &amp; Absent Tears</span>)</strong></td>
               </tr>
               <tr>
-                <td><strong>العطش والقدرة على الشرب (<span class="en-term">Thirst &amp; Drinking Ability</span>)</strong></td>
-                <td>يشرب طبيعياً، غير عطشان (<span class="en-term">Drinks Normally, Not Thirsty</span>)</td>
-                <td><strong>عطشان جداً ويشرب بشغف ولهفة (<span class="en-term">Thirsty, Drinks Eagerly</span>)</strong></td>
-                <td><strong>عاجز عن الشرب أو يرضع بضعف شديد (<span class="en-term">Unable to Drink or Drinks Poorly</span>)</strong></td>
+                <td data-label="العلامة الإكلينيكية ( Clinical Parameter )"><strong>العطش والقدرة على الشرب (<span class="en-term">Thirst &amp; Drinking Ability</span>)</strong></td>
+                <td data-label="1. بدون جفاف ( No Visible Dehydration &lt; 5% Deficit )">يشرب طبيعياً، غير عطشان (<span class="en-term">Drinks Normally, Not Thirsty</span>)</td>
+                <td data-label="2. جفاف متوسط ( Some Dehydration 5%–10% Deficit )"><strong>عطشان جداً ويشرب بشغف ولهفة (<span class="en-term">Thirsty, Drinks Eagerly</span>)</strong></td>
+                <td data-label="3. جفاف شديد ( Severe Dehydration ≥ 10% Deficit )"><strong>عاجز عن الشرب أو يرضع بضعف شديد (<span class="en-term">Unable to Drink or Drinks Poorly</span>)</strong></td>
               </tr>
               <tr>
-                <td><strong>ثنية الجلد البطنية (<span class="en-term">Abdominal Skin Pinch / Skin Turgor</span>)</strong></td>
-                <td>تعود فوراً (<span class="en-term">Skin Pinch Goes Back Immediately / Normal Turgor</span>)</td>
-                <td><strong>تعود ببطء (&lt; 2 ثانية) (<span class="en-term">Skin Pinch Goes Back Slowly &lt; 2 sec / Decreased Turgor</span>)</strong></td>
-                <td><strong>تعود ببطء شديد (&ge; 2 ثانية) (<span class="en-term">Skin Pinch Goes Back Very Slowly &ge; 2 sec / Skin Tenting</span>)</strong></td>
+                <td data-label="العلامة الإكلينيكية ( Clinical Parameter )"><strong>ثنية الجلد البطنية (<span class="en-term">Abdominal Skin Pinch / Skin Turgor</span>)</strong></td>
+                <td data-label="1. بدون جفاف ( No Visible Dehydration &lt; 5% Deficit )">تعود فوراً (<span class="en-term">Skin Pinch Goes Back Immediately / Normal Turgor</span>)</td>
+                <td data-label="2. جفاف متوسط ( Some Dehydration 5%–10% Deficit )"><strong>تعود ببطء (&lt; 2 ثانية) (<span class="en-term">Skin Pinch Goes Back Slowly &lt; 2 sec / Decreased Turgor</span>)</strong></td>
+                <td data-label="3. جفاف شديد ( Severe Dehydration ≥ 10% Deficit )"><strong>تعود ببطء شديد (&ge; 2 ثانية) (<span class="en-term">Skin Pinch Goes Back Very Slowly &ge; 2 sec / Skin Tenting</span>)</strong></td>
               </tr>
               <tr>
-                <td><strong>اليافوخ والأغشية المخاطية والنبض (<span class="en-term">Fontanelle, Mucosa &amp; Perfusion</span>)</strong></td>
-                <td>يافوخ مسطح، لسان رطب، امتلاء شعيري طبيعي (<span class="en-term">Flat Fontanelle, Moist Mucosa, CRT &lt; 2 sec</span>)</td>
-                <td>يافوخ منخسف، لسان جاف، سرعة ضربات القلب (<span class="en-term">Depressed Fontanelle, Dry Mucosa, Tachycardia</span>)</td>
-                <td>يافوخ غائر بشدة، أطراف باردة مبقعة، نبض خيطي (<span class="en-term">Deeply Sunken Fontanelle, Cold Mottled Skin, CRT &gt; 3 sec, Weak Thready Pulse</span>)</td>
+                <td data-label="العلامة الإكلينيكية ( Clinical Parameter )"><strong>اليافوخ والأغشية المخاطية والنبض (<span class="en-term">Fontanelle, Mucosa &amp; Perfusion</span>)</strong></td>
+                <td data-label="1. بدون جفاف ( No Visible Dehydration &lt; 5% Deficit )">يافوخ مسطح، لسان رطب، امتلاء شعيري طبيعي (<span class="en-term">Flat Fontanelle, Moist Mucosa, CRT &lt; 2 sec</span>)</td>
+                <td data-label="2. جفاف متوسط ( Some Dehydration 5%–10% Deficit )">يافوخ منخسف، لسان جاف، سرعة ضربات القلب (<span class="en-term">Depressed Fontanelle, Dry Mucosa, Tachycardia</span>)</td>
+                <td data-label="3. جفاف شديد ( Severe Dehydration ≥ 10% Deficit )">يافوخ غائر بشدة، أطراف باردة مبقعة، نبض خيطي (<span class="en-term">Deeply Sunken Fontanelle, Cold Mottled Skin, CRT &gt; 3 sec, Weak Thready Pulse</span>)</td>
               </tr>
               <tr>
-                <td><strong>خطة العلاج المعتمدة (<span class="en-term">WHO Rehydration Plan</span>)</strong></td>
-                <td><strong><span class="en-term">WHO Plan A (Home Therapy):</span></strong> تعويض الفواقد بعد كل إسهال (<span class="en-term">Low-Osmolarity ORS 10 mL/kg per loose stool</span>) + إكمال الرضاعة والأكل + <span class="generic-pill">Elemental Zinc 10–20 mg/day × 14 days</span>.</td>
-                <td><strong><span class="en-term">WHO Plan B (Oral Rehydration Therapy):</span></strong> <span class="generic-pill">Low-Osmolarity ORS 75 mL/kg</span> بالفم أو الرايل على مدار <strong>4 ساعات</strong> مع إعادة التقييم.</td>
-                <td><strong><span class="en-term">WHO Plan C (Emergency IV Resuscitation):</span></strong> دفعة صدمة <span class="generic-pill">0.9% Normal Saline / Ringer's Lactate 20 mL/kg IV Bolus</span> ثم <span class="en-term">100 mL/kg</span> (<span class="en-term">30 mL/kg</span> في ساعة للرضع أو 30 دقيقة للكبار، ثم <span class="en-term">70 mL/kg</span> في 5 ساعات للرضع أو 2.5 ساعة للكبار).</td>
+                <td data-label="العلامة الإكلينيكية ( Clinical Parameter )"><strong>خطة العلاج المعتمدة (<span class="en-term">WHO Rehydration Plan</span>)</strong></td>
+                <td data-label="1. بدون جفاف ( No Visible Dehydration &lt; 5% Deficit )"><strong><span class="en-term">WHO Plan A (Home Therapy):</span></strong> تعويض الفواقد بعد كل إسهال (<span class="en-term">Low-Osmolarity ORS 10 mL/kg per loose stool</span>) + إكمال الرضاعة والأكل + <span class="generic-pill">Elemental Zinc 10–20 mg/day × 14 days</span>.</td>
+                <td data-label="2. جفاف متوسط ( Some Dehydration 5%–10% Deficit )"><strong><span class="en-term">WHO Plan B (Oral Rehydration Therapy):</span></strong> <span class="generic-pill">Low-Osmolarity ORS 75 mL/kg</span> بالفم أو الرايل على مدار <strong>4 ساعات</strong> مع إعادة التقييم.</td>
+                <td data-label="3. جفاف شديد ( Severe Dehydration ≥ 10% Deficit )"><strong><span class="en-term">WHO Plan C (Emergency IV Resuscitation):</span></strong> دفعة صدمة <span class="generic-pill">0.9% Normal Saline / Ringer's Lactate 20 mL/kg IV Bolus</span> ثم <span class="en-term">100 mL/kg</span> (<span class="en-term">30 mL/kg</span> في ساعة للرضع أو 30 دقيقة للكبار، ثم <span class="en-term">70 mL/kg</span> في 5 ساعات للرضع أو 2.5 ساعة للكبار).</td>
               </tr>
             </tbody>
           </table>
@@ -1553,29 +1596,29 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>الباثوفسيولوجيا الأساسية</strong></td>
-                <td>ترسب معقدات مناعية والتهاب تكاثري بالكبيبات (<span class="en-term">Glomerular Immune-Complex Inflammation &amp; Subepithelial Humps</span>)</td>
-                <td>فقدان الشحنة السالبة واندماج زوائد خلايا البودوسايت (<span class="en-term">Podocyte Foot Process Effacement &amp; Loss of GBM Negative Charge</span>)</td>
+                <td data-label="وجه المقارنة"><strong>الباثوفسيولوجيا الأساسية</strong></td>
+                <td data-label="Acute Nephritic Syndrome (PSGN — Case #44)">ترسب معقدات مناعية والتهاب تكاثري بالكبيبات (<span class="en-term">Glomerular Immune-Complex Inflammation &amp; Subepithelial Humps</span>)</td>
+                <td data-label="Nephrotic Syndrome (Minimal Change Disease — MCD)">فقدان الشحنة السالبة واندماج زوائد خلايا البودوسايت (<span class="en-term">Podocyte Foot Process Effacement &amp; Loss of GBM Negative Charge</span>)</td>
               </tr>
               <tr>
-                <td><strong>الوذمة (<span class="en-term">Edema</span>) وضغط الدم (<span class="en-term">BP</span>)</strong></td>
-                <td>وذمة خفيفة حول العينين (<span class="en-term">Mild Periorbital Puffiness</span>) + <strong>ارتفاع ضغط دم شديد (<span class="en-term">Severe Volume-Overload Hypertension</span>)</strong></td>
-                <td><strong>وذمة معممة شديدة واستسقاء (<span class="en-term">Massive Generalized Pitting Edema &amp; Ascites / Anasarca</span>)</strong> + ضغط طبيعي أو منخفض</td>
+                <td data-label="وجه المقارنة"><strong>الوذمة (<span class="en-term">Edema</span>) وضغط الدم (<span class="en-term">BP</span>)</strong></td>
+                <td data-label="Acute Nephritic Syndrome (PSGN — Case #44)">وذمة خفيفة حول العينين (<span class="en-term">Mild Periorbital Puffiness</span>) + <strong>ارتفاع ضغط دم شديد (<span class="en-term">Severe Volume-Overload Hypertension</span>)</strong></td>
+                <td data-label="Nephrotic Syndrome (Minimal Change Disease — MCD)"><strong>وذمة معممة شديدة واستسقاء (<span class="en-term">Massive Generalized Pitting Edema &amp; Ascites / Anasarca</span>)</strong> + ضغط طبيعي أو منخفض</td>
               </tr>
               <tr>
-                <td><strong>لون البول والزلال والرواسب</strong></td>
-                <td><strong>بول بلون الكولا/الشاي (<span class="en-term">Gross Cola-Colored Hematuria + Dysmorphic RBCs &amp; RBC Casts</span>)</strong> + زلال بسيط (+1/+2)</td>
-                <td>بول رغوي أصفر (<span class="en-term">Frothy Urine</span>) + <strong>زلال غزير (<span class="en-term">Massive Proteinuria &ge; 3+/4+, UPCR &gt; 2, Fatty Casts</span>)</strong> بدون بول مدمم عياني</td>
+                <td data-label="وجه المقارنة"><strong>لون البول والزلال والرواسب</strong></td>
+                <td data-label="Acute Nephritic Syndrome (PSGN — Case #44)"><strong>بول بلون الكولا/الشاي (<span class="en-term">Gross Cola-Colored Hematuria + Dysmorphic RBCs &amp; RBC Casts</span>)</strong> + زلال بسيط (+1/+2)</td>
+                <td data-label="Nephrotic Syndrome (Minimal Change Disease — MCD)">بول رغوي أصفر (<span class="en-term">Frothy Urine</span>) + <strong>زلال غزير (<span class="en-term">Massive Proteinuria &ge; 3+/4+, UPCR &gt; 2, Fatty Casts</span>)</strong> بدون بول مدمم عياني</td>
               </tr>
               <tr>
-                <td><strong>ألبومين المصل والكوليسترول والمكمل <span class="en-term">C3</span></strong></td>
-                <td>ألبومين طبيعي | كوليسترول طبيعي | <strong>انخفاض شديد في <span class="en-term">Serum C3 (&lt; 90 mg/dL, normalizes in 6–8 weeks)</span></strong></td>
-                <td><strong>نقص شديد في الألبومين (<span class="en-term">Hypoalbuminemia &lt; 2.5 g/dL</span>) + ارتفاع الكوليسترول (<span class="en-term">Hypercholesterolemia</span>) + <span class="en-term">Normal C3 &amp; C4</span></strong></td>
+                <td data-label="وجه المقارنة"><strong>ألبومين المصل والكوليسترول والمكمل <span class="en-term">C3</span></strong></td>
+                <td data-label="Acute Nephritic Syndrome (PSGN — Case #44)">ألبومين طبيعي | كوليسترول طبيعي | <strong>انخفاض شديد في <span class="en-term">Serum C3 (&lt; 90 mg/dL, normalizes in 6–8 weeks)</span></strong></td>
+                <td data-label="Nephrotic Syndrome (Minimal Change Disease — MCD)"><strong>نقص شديد في الألبومين (<span class="en-term">Hypoalbuminemia &lt; 2.5 g/dL</span>) + ارتفاع الكوليسترول (<span class="en-term">Hypercholesterolemia</span>) + <span class="en-term">Normal C3 &amp; C4</span></strong></td>
               </tr>
               <tr>
-                <td><strong>العلاج الأساسي (<span class="en-term">First-Line Therapy</span>)</strong></td>
-                <td>تقييد الملح والماء + <strong><span class="generic-pill">IV/PO Furosemide (Lasix)</span></strong> لخفض الضغط والوذمة + بنسلين 10 أيام</td>
-                <td><strong><span class="generic-pill">Oral Prednisolone 60 mg/m²/day daily × 6w then 40 mg/m² alternate-day × 6w</span></strong></td>
+                <td data-label="وجه المقارنة"><strong>العلاج الأساسي (<span class="en-term">First-Line Therapy</span>)</strong></td>
+                <td data-label="Acute Nephritic Syndrome (PSGN — Case #44)">تقييد الملح والماء + <strong><span class="generic-pill">IV/PO Furosemide (Lasix)</span></strong> لخفض الضغط والوذمة + بنسلين 10 أيام</td>
+                <td data-label="Nephrotic Syndrome (Minimal Change Disease — MCD)"><strong><span class="generic-pill">Oral Prednisolone 60 mg/m²/day daily × 6w then 40 mg/m² alternate-day × 6w</span></strong></td>
               </tr>
             </tbody>
           </table>

@@ -293,7 +293,7 @@
 
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
       gap: 0.65rem;
     }
 
@@ -443,7 +443,7 @@
 
     .case-jump-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(195px, 100%), 1fr));
       gap: 0.5rem;
       margin-bottom: 1.35rem;
     }
@@ -673,7 +673,7 @@
     /* CALCULATORS & TABLES */
     .calc-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(410px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(410px, 100%), 1fr));
       gap: 1.2rem;
     }
 
@@ -695,7 +695,7 @@
 
     .form-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
       gap: 0.6rem;
     }
 
@@ -787,7 +787,50 @@
     }
 
     .scroll-top-fab.visible { display: inline-flex; }
-  </style>
+  
+    /* fix (measured <480): tables scrolled inside their card; stack each row with its column label instead */
+    @media (max-width: 480px) {
+      .table-responsive{overflow-x:visible}
+      table.clinical-table{display:block;width:100%}
+      table.clinical-table thead{display:none}
+      table.clinical-table tbody,table.clinical-table tr{display:block;width:100%}
+      table.clinical-table tr{border:1px solid var(--border);border-radius:10px;margin-bottom:0.6rem;padding:0.35rem 0.5rem;background:var(--bg-surface)}
+      table.clinical-table td{display:flex;flex-wrap:wrap;gap:0.35rem;border:0;border-bottom:1px dashed var(--border);padding:0.35rem 0;width:100%}
+      table.clinical-table td:last-child{border-bottom:0}
+      table.clinical-table td::before{content:attr(data-label);font-weight:800;color:var(--text-muted);flex:0 0 auto;max-width:100%}
+      table.clinical-table td:not([data-label])::before{content:none}
+    }
+
+    /* fix (measured 320/390): brand badge could not shrink inside the utility bar -> page-wide horizontal scroll */
+    .brand-badge{white-space:normal;overflow-wrap:anywhere;max-width:100%}
+    .brand-cluster{flex-wrap:wrap;min-width:0;max-width:100%}
+    .utility-inner{min-width:0;max-width:100%}
+    .util-btn{max-width:100%;white-space:normal}
+    .originator-pill{white-space:normal;max-width:100%}
+
+    /* fix (measured 320/390): .sub-heading could not wrap -> clipped text and page-wide overflow */
+    .sub-heading{white-space:normal;overflow-wrap:anywhere;max-width:100%;min-width:0}
+    .micro-card{min-width:0}
+    .micro-body{min-width:0}
+
+    /* fix (measured 320): tracker/utility inner rows could not shrink */
+    .study-tracker-inner,.utility-inner,.domain-grid{min-width:0;max-width:100%}
+    .study-tracker-inner{flex-wrap:wrap}
+    .study-tracker-bar{min-width:0;max-width:100%}
+
+    /* fix (measured 320): grid/flex children kept their min-content width and pushed the page */
+    .domain-grid > *,.study-tracker-inner > *,.tracker-stats > *,.case-header > *{min-width:0;max-width:100%}
+    .domain-box,.tracker-stats,.case-card,.case-header,.examiner-script-box,.viva-box{min-width:0;max-width:100%;overflow-wrap:anywhere}
+    .tracker-stats{flex-wrap:wrap}
+
+    /* fix (measured 320): utility bar children kept min-content width */
+    .utility-inner{flex-wrap:wrap;min-width:0;max-width:100%}
+    .utility-inner > *{min-width:0;max-width:100%}
+    .brand-cluster{min-width:0;max-width:100%;flex-wrap:wrap}
+    .brand-title{min-width:0;max-width:100%;overflow-wrap:anywhere}
+    .util-label,.util-btn{max-width:100%;white-space:normal;min-width:0}
+    .top-utility-bar{min-width:0;max-width:100%}
+</style>
 </head>
 <body>
 
@@ -1125,39 +1168,39 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>السن والمسبب الأشهر</strong></td>
-                <td>6 أشهر – 3 سنوات (<span class="en-term">Parainfluenza 1–3</span>)</td>
-                <td>2 – 7 سنوات (<span class="en-term">H. influenzae type b</span>)</td>
-                <td>1 – 3 سنوات (فول سوداني / لب — 80% باليمنى)</td>
-                <td>&lt; سنتين، الذروة 2–6 أشهر (<span class="en-term">RSV &gt;70%</span>)</td>
+                <td data-label="وجه المقارنة"><strong>السن والمسبب الأشهر</strong></td>
+                <td data-label="Viral Croup (Case #4)">6 أشهر – 3 سنوات (<span class="en-term">Parainfluenza 1–3</span>)</td>
+                <td data-label="Acute Epiglottitis (DDx)">2 – 7 سنوات (<span class="en-term">H. influenzae type b</span>)</td>
+                <td data-label="Foreign Body Aspiration (Case #6)">1 – 3 سنوات (فول سوداني / لب — 80% باليمنى)</td>
+                <td data-label="Acute Bronchiolitis (Case #17)">&lt; سنتين، الذروة 2–6 أشهر (<span class="en-term">RSV &gt;70%</span>)</td>
               </tr>
               <tr>
-                <td><strong>البداية والحرارة</strong></td>
-                <td>بداية تدريجية بعد رشح (<span class="en-term">Gradual Onset after Coryzal Prodrome</span>) + حرارة خفيفة (<span class="en-term">Low-Grade Fever 38.3°C</span>)</td>
-                <td>بداية صاعقة خلال ساعات (<span class="en-term">Fulminant Sudden Onset</span>) + حرارة عالية جداً (<span class="en-term">High Fever &gt;39.5°C &amp; Toxic Appearance</span>)</td>
-                <td>بداية فجائية أثناء الأكل (<span class="en-term">Sudden Witnessed Penetration Syndrome</span>) + <strong>بدون حرارة (<span class="en-term">Strictly Afebrile</span>)</strong></td>
-                <td>بعد 2–3 أيام رشح (<span class="en-term">Post-Coryzal Prodrome</span>) + حرارة خفيفة (<span class="en-term">Low-Grade Fever</span>)</td>
+                <td data-label="وجه المقارنة"><strong>البداية والحرارة</strong></td>
+                <td data-label="Viral Croup (Case #4)">بداية تدريجية بعد رشح (<span class="en-term">Gradual Onset after Coryzal Prodrome</span>) + حرارة خفيفة (<span class="en-term">Low-Grade Fever 38.3°C</span>)</td>
+                <td data-label="Acute Epiglottitis (DDx)">بداية صاعقة خلال ساعات (<span class="en-term">Fulminant Sudden Onset</span>) + حرارة عالية جداً (<span class="en-term">High Fever &gt;39.5°C &amp; Toxic Appearance</span>)</td>
+                <td data-label="Foreign Body Aspiration (Case #6)">بداية فجائية أثناء الأكل (<span class="en-term">Sudden Witnessed Penetration Syndrome</span>) + <strong>بدون حرارة (<span class="en-term">Strictly Afebrile</span>)</strong></td>
+                <td data-label="Acute Bronchiolitis (Case #17)">بعد 2–3 أيام رشح (<span class="en-term">Post-Coryzal Prodrome</span>) + حرارة خفيفة (<span class="en-term">Low-Grade Fever</span>)</td>
               </tr>
               <tr>
-                <td><strong>الصوت والكحة والريالة</strong></td>
-                <td>كحة نباحية (<span class="en-term">Barking Seal-Like Cough</span>) + بحة صوت (<span class="en-term">Hoarseness</span>) + بدون ريالة (<span class="en-term">No Drooling</span>)</td>
-                <td>صوت مكتوم (<span class="en-term">Muffled hot-potato voice</span>) + ريالة غزيرة (<span class="en-term">Drooling</span>) + وضع الـ <span class="en-term">Tripod</span></td>
-                <td>شرقة وكحة تشنجية (<span class="en-term">Choking &amp; Paroxysmal Cough</span>) + <strong>تزييق أحادي الجانب (<span class="en-term">Unilateral Monophonic Wheeze</span>)</strong></td>
-                <td>نهجان (<span class="en-term">RR &gt;60</span>) + <span class="en-term">Bilateral fine crackles &amp; wheezes</span></td>
+                <td data-label="وجه المقارنة"><strong>الصوت والكحة والريالة</strong></td>
+                <td data-label="Viral Croup (Case #4)">كحة نباحية (<span class="en-term">Barking Seal-Like Cough</span>) + بحة صوت (<span class="en-term">Hoarseness</span>) + بدون ريالة (<span class="en-term">No Drooling</span>)</td>
+                <td data-label="Acute Epiglottitis (DDx)">صوت مكتوم (<span class="en-term">Muffled hot-potato voice</span>) + ريالة غزيرة (<span class="en-term">Drooling</span>) + وضع الـ <span class="en-term">Tripod</span></td>
+                <td data-label="Foreign Body Aspiration (Case #6)">شرقة وكحة تشنجية (<span class="en-term">Choking &amp; Paroxysmal Cough</span>) + <strong>تزييق أحادي الجانب (<span class="en-term">Unilateral Monophonic Wheeze</span>)</strong></td>
+                <td data-label="Acute Bronchiolitis (Case #17)">نهجان (<span class="en-term">RR &gt;60</span>) + <span class="en-term">Bilateral fine crackles &amp; wheezes</span></td>
               </tr>
               <tr>
-                <td><strong>العلامة الإشعاعية المميزة</strong></td>
-                <td><span class="en-term">Steeple Sign</span> (AP Neck X-Ray)</td>
-                <td><span class="en-term">Thumb Sign</span> (Lateral Neck X-Ray)</td>
-                <td><span class="en-term">Obstructive Hyperlucency &amp; Air Trapping</span> في الزفير</td>
-                <td><span class="en-term">Bilateral Hyperinflation + Peribronchial Cuffing</span></td>
+                <td data-label="وجه المقارنة"><strong>العلامة الإشعاعية المميزة</strong></td>
+                <td data-label="Viral Croup (Case #4)"><span class="en-term">Steeple Sign</span> (AP Neck X-Ray)</td>
+                <td data-label="Acute Epiglottitis (DDx)"><span class="en-term">Thumb Sign</span> (Lateral Neck X-Ray)</td>
+                <td data-label="Foreign Body Aspiration (Case #6)"><span class="en-term">Obstructive Hyperlucency &amp; Air Trapping</span> في الزفير</td>
+                <td data-label="Acute Bronchiolitis (Case #17)"><span class="en-term">Bilateral Hyperinflation + Peribronchial Cuffing</span></td>
               </tr>
               <tr>
-                <td><strong>العلاج الأساسي</strong></td>
-                <td><span class="brand-crown">👑 Dexazone 0.6 mg/kg</span> + <span class="generic-pill">Nebulized Adrenaline</span></td>
-                <td>تأمين مجرى الهواء بالعمليات + <span class="generic-pill">Ceftriaxone IV</span></td>
-                <td><strong><span class="en-term">Urgent Rigid Bronchoscopy under GA</span></strong></td>
-                <td>أكسجين + تشفيط أنف + <span class="en-term">3% Hypertonic Saline</span> + محاليل</td>
+                <td data-label="وجه المقارنة"><strong>العلاج الأساسي</strong></td>
+                <td data-label="Viral Croup (Case #4)"><span class="brand-crown">👑 Dexazone 0.6 mg/kg</span> + <span class="generic-pill">Nebulized Adrenaline</span></td>
+                <td data-label="Acute Epiglottitis (DDx)">تأمين مجرى الهواء بالعمليات + <span class="generic-pill">Ceftriaxone IV</span></td>
+                <td data-label="Foreign Body Aspiration (Case #6)"><strong><span class="en-term">Urgent Rigid Bronchoscopy under GA</span></strong></td>
+                <td data-label="Acute Bronchiolitis (Case #17)">أكسجين + تشفيط أنف + <span class="en-term">3% Hypertonic Saline</span> + محاليل</td>
               </tr>
             </tbody>
           </table>
@@ -1175,19 +1218,19 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>الرباعي الكلاسيكي</strong></td>
-                <td>1. <span class="en-term">Heavy Proteinuria (4+, &gt;40 mg/m²/hr)</span>، 2. <span class="en-term">Hypoalbuminemia (&lt;2.5 g/dL)</span>، 3. <span class="en-term">Generalized Edema/Anasarca</span>، 4. <span class="en-term">Hypercholesterolemia (&gt;200 mg/dL)</span></td>
-                <td>1. <span class="en-term">Cola/Smoky Gross Hematuria + Dysmorphic RBCs &amp; RBC Casts</span>، 2. <span class="en-term">Hypertension</span>، 3. <span class="en-term">Oliguria &amp; Mild Periorbital Edema</span>، 4. <span class="en-term">Azotemia (High BUN/Cr)</span></td>
+                <td data-label="وجه المقارنة"><strong>الرباعي الكلاسيكي</strong></td>
+                <td data-label="Nephrotic Syndrome (Case #16 — Minimal Change Disease)">1. <span class="en-term">Heavy Proteinuria (4+, &gt;40 mg/m²/hr)</span>، 2. <span class="en-term">Hypoalbuminemia (&lt;2.5 g/dL)</span>، 3. <span class="en-term">Generalized Edema/Anasarca</span>، 4. <span class="en-term">Hypercholesterolemia (&gt;200 mg/dL)</span></td>
+                <td data-label="Acute Nephritic Syndrome (e.g., Post-Streptococcal GN)">1. <span class="en-term">Cola/Smoky Gross Hematuria + Dysmorphic RBCs &amp; RBC Casts</span>، 2. <span class="en-term">Hypertension</span>، 3. <span class="en-term">Oliguria &amp; Mild Periorbital Edema</span>، 4. <span class="en-term">Azotemia (High BUN/Cr)</span></td>
               </tr>
               <tr>
-                <td><strong>ضغط الدم والمكمل C3</strong></td>
-                <td>ضغط الدم طبيعي غالباً (<span class="en-term">Normotensive</span>) + <strong><span class="en-term">Normal Serum C3 &amp; C4</span></strong></td>
-                <td>ارتفاع ضغط الدم (<span class="en-term">Hypertension</span>) + <strong>انخفاض <span class="en-term">Serum C3</span></strong> (يعود طبيعياً خلال 6–8 أسابيع)</td>
+                <td data-label="وجه المقارنة"><strong>ضغط الدم والمكمل C3</strong></td>
+                <td data-label="Nephrotic Syndrome (Case #16 — Minimal Change Disease)">ضغط الدم طبيعي غالباً (<span class="en-term">Normotensive</span>) + <strong><span class="en-term">Normal Serum C3 &amp; C4</span></strong></td>
+                <td data-label="Acute Nephritic Syndrome (e.g., Post-Streptococcal GN)">ارتفاع ضغط الدم (<span class="en-term">Hypertension</span>) + <strong>انخفاض <span class="en-term">Serum C3</span></strong> (يعود طبيعياً خلال 6–8 أسابيع)</td>
               </tr>
               <tr>
-                <td><strong>العلاج الأساسي</strong></td>
-                <td><span class="brand-crown">👑 Solupred (Prednisolone 60 mg/m²/d x 6w then 40 mg/m² QOD x 6w)</span></td>
-                <td>تحديد الملح والماء (<span class="en-term">Salt &amp; Fluid Restriction</span>) + <span class="generic-pill">Furosemide (Lasix)</span> للضغط والوذمة (<span class="en-term">Volume-Overload Hypertension</span>) + بنسلين</td>
+                <td data-label="وجه المقارنة"><strong>العلاج الأساسي</strong></td>
+                <td data-label="Nephrotic Syndrome (Case #16 — Minimal Change Disease)"><span class="brand-crown">👑 Solupred (Prednisolone 60 mg/m²/d x 6w then 40 mg/m² QOD x 6w)</span></td>
+                <td data-label="Acute Nephritic Syndrome (e.g., Post-Streptococcal GN)">تحديد الملح والماء (<span class="en-term">Salt &amp; Fluid Restriction</span>) + <span class="generic-pill">Furosemide (Lasix)</span> للضغط والوذمة (<span class="en-term">Volume-Overload Hypertension</span>) + بنسلين</td>
               </tr>
             </tbody>
           </table>
@@ -1206,28 +1249,28 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>الوعي والحالة العامة</strong></td>
-                <td>يقظ وطبيعي (<span class="en-term">Well, Alert</span>)</td>
-                <td><strong>متهيج وعصبي (<span class="en-term">Restless, Irritable</span>)</strong></td>
-                <td><strong>خامل بشدة أو غائب عن الوعي (<span class="en-term">Lethargic / Unconscious</span>)</strong></td>
+                <td data-label="المعيار الإكلينيكي"><strong>الوعي والحالة العامة</strong></td>
+                <td data-label="No Dehydration (&lt; 5% Deficit — Plan A)">يقظ وطبيعي (<span class="en-term">Well, Alert</span>)</td>
+                <td data-label="Some / Moderate Dehydration (5%–10% — Case #2 Plan B)"><strong>متهيج وعصبي (<span class="en-term">Restless, Irritable</span>)</strong></td>
+                <td data-label="Severe Dehydration (≥ 10% — Case #5 Plan C)"><strong>خامل بشدة أو غائب عن الوعي (<span class="en-term">Lethargic / Unconscious</span>)</strong></td>
               </tr>
               <tr>
-                <td><strong>العيون والعطش</strong></td>
-                <td>عيون طبيعية غير غائرة (<span class="en-term">Normal Non-Sunken Eyes</span>)، يشرب طبيعياً (<span class="en-term">Drinks Normally, Not Thirsty</span>)</td>
-                <td><strong>عيون غائرة (<span class="en-term">Sunken Eyes</span>)، عطشان ويشرب بشغف (<span class="en-term">Thirsty, Drinks Eagerly</span>)</strong></td>
-                <td><strong>عيون غائرة بشدة (<span class="en-term">Deeply / Very Sunken Eyes</span>)، غير قادر على الشرب أو يرضع بضعف (<span class="en-term">Unable to Drink or Drinks Poorly</span>)</strong></td>
+                <td data-label="المعيار الإكلينيكي"><strong>العيون والعطش</strong></td>
+                <td data-label="No Dehydration (&lt; 5% Deficit — Plan A)">عيون طبيعية غير غائرة (<span class="en-term">Normal Non-Sunken Eyes</span>)، يشرب طبيعياً (<span class="en-term">Drinks Normally, Not Thirsty</span>)</td>
+                <td data-label="Some / Moderate Dehydration (5%–10% — Case #2 Plan B)"><strong>عيون غائرة (<span class="en-term">Sunken Eyes</span>)، عطشان ويشرب بشغف (<span class="en-term">Thirsty, Drinks Eagerly</span>)</strong></td>
+                <td data-label="Severe Dehydration (≥ 10% — Case #5 Plan C)"><strong>عيون غائرة بشدة (<span class="en-term">Deeply / Very Sunken Eyes</span>)، غير قادر على الشرب أو يرضع بضعف (<span class="en-term">Unable to Drink or Drinks Poorly</span>)</strong></td>
               </tr>
               <tr>
-                <td><strong>ثنية الجلد (<span class="en-term">Skin Pinch</span>)</strong></td>
-                <td>تعود فوراً (<span class="en-term">Goes Back Quickly / Normal Skin Turgor</span>)</td>
-                <td><strong>تعود ببطء (<span class="en-term">Goes Back Slowly &lt; 2 sec / Decreased Skin Turgor</span>)</strong></td>
-                <td><strong>تعود ببطء شديد (<span class="en-term">Goes Back Very Slowly &gt; 2 sec / Skin Tenting</span>)</strong></td>
+                <td data-label="المعيار الإكلينيكي"><strong>ثنية الجلد (<span class="en-term">Skin Pinch</span>)</strong></td>
+                <td data-label="No Dehydration (&lt; 5% Deficit — Plan A)">تعود فوراً (<span class="en-term">Goes Back Quickly / Normal Skin Turgor</span>)</td>
+                <td data-label="Some / Moderate Dehydration (5%–10% — Case #2 Plan B)"><strong>تعود ببطء (<span class="en-term">Goes Back Slowly &lt; 2 sec / Decreased Skin Turgor</span>)</strong></td>
+                <td data-label="Severe Dehydration (≥ 10% — Case #5 Plan C)"><strong>تعود ببطء شديد (<span class="en-term">Goes Back Very Slowly &gt; 2 sec / Skin Tenting</span>)</strong></td>
               </tr>
               <tr>
-                <td><strong>بروتوكول العلاج</strong></td>
-                <td><strong>WHO Plan A (بالمنزل):</strong> 50–100 مل ORS بعد كل إسهال (&lt;2y) + زنك 14 يوم</td>
-                <td><strong>WHO Plan B (بالطوارئ):</strong> <span class="en-term">75 mL/kg ORS over 4 hours</span> + زنك 14 يوم</td>
-                <td><strong>WHO Plan C (إنعاش وريدي):</strong> دفعة صدمة <span class="en-term">20 mL/kg RL</span> + <span class="en-term">100 mL/kg IV</span> (6 ساعات &lt;1y؛ 3 ساعات &ge;1y)</td>
+                <td data-label="المعيار الإكلينيكي"><strong>بروتوكول العلاج</strong></td>
+                <td data-label="No Dehydration (&lt; 5% Deficit — Plan A)"><strong>WHO Plan A (بالمنزل):</strong> 50–100 مل ORS بعد كل إسهال (&lt;2y) + زنك 14 يوم</td>
+                <td data-label="Some / Moderate Dehydration (5%–10% — Case #2 Plan B)"><strong>WHO Plan B (بالطوارئ):</strong> <span class="en-term">75 mL/kg ORS over 4 hours</span> + زنك 14 يوم</td>
+                <td data-label="Severe Dehydration (≥ 10% — Case #5 Plan C)"><strong>WHO Plan C (إنعاش وريدي):</strong> دفعة صدمة <span class="en-term">20 mL/kg RL</span> + <span class="en-term">100 mL/kg IV</span> (6 ساعات &lt;1y؛ 3 ساعات &ge;1y)</td>
               </tr>
             </tbody>
           </table>
