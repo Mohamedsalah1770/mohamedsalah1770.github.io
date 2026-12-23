@@ -68,6 +68,7 @@ h1 .en{font-size:14px;font-weight:700;color:var(--mut);font-family:var(--mono);d
 .t-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:6px}
 .t-name{font-size:14px;font-weight:700;color:var(--tx);overflow-wrap:anywhere}
 .badge{display:inline-block;font-size:12px;font-weight:700;border-radius:var(--r-pill);padding:1px 8px;margin-inline-start:4px;border:1px solid #1f5a45;background:rgba(52,211,153,.12);color:#8ff0c9;vertical-align:middle}
+.badge.awaiting{border-color:#2b4a6e;background:rgba(96,165,250,.12);color:#93c5fd}
 .badge.returned{border-color:#5b4a1c;background:rgba(251,191,36,.12);color:#fcd34d}
 .t-pct{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--acc);direction:ltr;unicode-bidi:isolate;flex:0 0 auto}
 .t-pct.zero{color:var(--mut)}
@@ -162,7 +163,7 @@ h1 .en{font-size:14px;font-weight:700;color:var(--mut);font-family:var(--mono);d
 
 <script>
 const FALLBACK = {
-  "updated_at": "2026-12-23T03:57:00+02:00",
+  "updated_at": "2026-12-23T04:02:00+02:00",
   "groups": [
     {
       "id": "lessons",
@@ -207,21 +208,21 @@ const FALLBACK = {
           "name": "درس ٠٤",
           "steps": [
             "done",
-            "active",
-            "failed",
-            "pending"
+            "done",
+            "done",
+            "active"
           ],
-          "returned": true
+          "awaiting": true
         },
         {
           "name": "درس ٠٥",
           "steps": [
             "done",
-            "active",
-            "failed",
-            "pending"
+            "done",
+            "done",
+            "active"
           ],
-          "returned": true
+          "awaiting": true
         },
         {
           "name": "درس ٠٦",
@@ -575,7 +576,8 @@ const FALLBACK = {
           '<div class="task">' +
             '<div class="t-h">' + (sameName ? '<span></span>' : '<span class="t-name">' + esc(t.name) +
               (t.closed ? ' <span class="badge closed">مقفول</span>' : '') +
-              (t.returned ? ' <span class="badge returned">رجع للمراجعة</span>' : '') + '</span>') +
+              (t.returned ? ' <span class="badge returned">رجع للمراجعة</span>' : '') +
+              (t.awaiting ? ' <span class="badge awaiting">عدّى · مستني الرفع</span>' : '') + '</span>') +
             '<span class="t-pct' + (x.pct === 0 ? " zero" : "") + '">' + pctText(x.pct) + '</span></div>' +
             '<div class="bar sm" role="progressbar" aria-valuenow="' + Math.round(x.pct) +
               '" aria-valuemin="0" aria-valuemax="100" aria-label="' + esc(t.name) + '"><i style="width:' + x.pct + '%"></i></div>' +
