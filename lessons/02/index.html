@@ -13314,5 +13314,67 @@ html body .ltr-iso[dir="ltr"]:not(#x){unicode-bidi:isolate!important;direction:l
 
 
 
+<script id="dxw-extra">
+(function(){
+  if(window.__dxwExtra) return; window.__dxwExtra=1;
+  /* canvas export: the rtl canvas re-orders pure numeric-range cells; swap operands for the drawing copy only */
+  function swapRange(s){
+    var m=/^(\s*)([٠-٩]+)([ \u00A0]?[–—ـ\/±-][ \u00A0]?)([٠-٩]+)([ \u00A0]?[%٪]?)(\s*)$/.exec(String(s));
+    if(!m) return s;
+    return m[1]+m[4]+m[3]+m[2]+m[5]+m[6];
+  }
+  function patchBtx(){
+    try{
+      if(!window.__btx||window.__btx.__dxwPatched||typeof window.__btx.exportPng!=='function') return;
+      var orig=window.__btx.exportPng;
+      window.__btx.exportPng=function(){
+        try{
+          var st=window.__btx.state;
+          if(st&&st.data&&st.data.rows){
+            var d=JSON.parse(JSON.stringify(st.data));
+            d.rows=d.rows.map(function(r){return r.map(swapRange);});
+            st.data=d;
+          }
+        }catch(e){}
+        return orig.apply(this,arguments);
+      };
+      window.__btx.__dxwPatched=1;
+    }catch(e){}
+  }
+  /* arabic punctuation must sit outside an LTR np-t span */
+  function fixNpt(){
+    try{
+      var els=document.querySelectorAll('.np-t');
+      for(var i=0;i<els.length;i++){
+        var s=els[i];
+        if(s.getAttribute('data-dxwfix')==='1') continue;
+        try{ if(getComputedStyle(s).direction!=='ltr') continue; }catch(e){ continue; }
+        var t=s.textContent||'';
+        var m=/[\u060C\u061B\u061F.,]+$/.exec(t);
+        if(!m) continue;
+        var cut=t.length-m[0].length;
+        if(cut<=0) continue;
+        s.setAttribute('data-dxwfix','1');
+        var tw=document.createTreeWalker(s,NodeFilter.SHOW_TEXT,null,false),n,acc=0,target=null,off=0;
+        while(n=tw.nextNode()){
+          var len=n.nodeValue.length;
+          if(acc+len>=cut){ target=n; off=cut-acc; break; }
+          acc+=len;
+        }
+        if(!target||off<=0) continue;
+        var after=target.splitText(off);
+        var sp=document.createElement('span'); sp.className='np-t'; sp.setAttribute('dir','rtl');
+        sp.textContent=after.nodeValue;
+        after.parentNode.replaceChild(sp,after);
+      }
+    }catch(e){}
+  }
+  patchBtx(); fixNpt();
+  setInterval(function(){ patchBtx(); fixNpt(); }, 1200);
+  setTimeout(fixNpt,300); setTimeout(fixNpt,1500);
+})();
+</script>
+
+
 </body>
 </html>
