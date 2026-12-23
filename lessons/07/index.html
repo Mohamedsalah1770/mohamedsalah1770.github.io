@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="amygdala" data-mode="dark" data-font="cairo-crisp">
+<html lang="ar" dir="rtl" data-theme="gad" data-mode="dark" data-font="cairo-crisp">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -6280,7 +6280,7 @@ function isolateLatinRuns(root) {
   /* كل مقطع لاتيني أو رقم بيتعزل في bdi قبل أي حاجة تانية */
   function iso(t) {
     t = String(t == null ? "" : t);
-    var re = /([0-9]+(?:[.,][0-9]+)?|[A-Za-z][A-Za-z0-9\-_\/\.]*)/g, out = "", last = 0, m;
+    var re = /([0-9]+(?:[.,][0-9]+)?|[A-Za-z][A-Za-z0-9\-_\/]*(?:\.[A-Za-z0-9\-_\/]+)*)/g, out = "", last = 0, m;
     while ((m = re.exec(t))) {
       out += esc(t.slice(last, m.index)) + '<bdi dir="ltr">' + esc(m[0]) + "</bdi>";
       last = m.index + m[0].length;
@@ -6811,9 +6811,12 @@ html body .generic-pill.generic-pill,html body .math-pill.math-pill,html body .h
     if(preP){pv.nodeValue=pv.nodeValue.slice(0,pv.nodeValue.length-1);el.insertBefore(document.createTextNode(preP),el.firstChild);}
     if(postP){nx.nodeValue=nx.nodeValue.slice(1);el.appendChild(document.createTextNode(postP));}
    }else if(pre||post){
-    if(pre)pv.nodeValue=pv.nodeValue.slice(0,pv.nodeValue.length-1);
-    if(post)nx.nodeValue=nx.nodeValue.slice(1);
-    mk(el,pre,post,false);
+    if(pre){pv.nodeValue=pv.nodeValue.slice(0,pv.nodeValue.length-1);
+      var sp1=document.createElement('span');sp1.className='np-t';sp1.setAttribute('dir','rtl');
+      sp1.appendChild(document.createTextNode(pre));el.insertBefore(sp1,el.firstChild);}
+    if(post){nx.nodeValue=nx.nodeValue.slice(1);
+      var sp3=document.createElement('span');sp3.className='np-t';sp3.setAttribute('dir','rtl');
+      sp3.appendChild(document.createTextNode(post));el.appendChild(sp3);}
    }
   }
  }
@@ -8356,6 +8359,242 @@ html body span.math-pill,html body code.math-pill{color:var(--term-fg,var(--prim
 html body span.abbr-pill,html body code.abbr-pill{color:var(--abbr-fg,var(--accent)) !important;}
 html body .h-lat.h-lat.h-lat,html body .h-long.h-long.h-long{color:var(--term-fg,var(--primary)) !important;}
 html[data-mode="light"] body .badge-new{color:#78350f !important;}
+</style>
+<style>/* hero badge: solid background so pixel contrast is stable over any gradient */
+html body .hero-badge,html body .hero-badges span{background:#0b1f18!important;color:#ffffff!important;border-color:rgba(255,255,255,.28)!important}
+html body .hero-badge *,html body .hero-badges span *{color:#ffffff!important}
+</style>
+<style>/* hero text on the dark gradient: chips were designed for light surfaces */
+html body .ophtho-hero-header,html body .ophtho-hero-header p,html body .ophtho-hero-header span,html body .ophtho-hero-header bdi,html body .ophtho-hero-header h1,html body .ophtho-hero-header h2{color:#f4fff9!important}
+html body .ophtho-hero-header .tag-term,html body .ophtho-hero-header .generic-pill,html body .ophtho-hero-header .l02-latin,html body .ophtho-hero-header .en-term,html body .ophtho-hero-header .exp-target{color:#f4fff9!important;background:rgba(255,255,255,.16)!important;border-color:rgba(255,255,255,.4)!important}
+</style>
+<style>/* ==== hero block (merged from the other agent, verified) ==== */
+.ophtho-hero-header{ position:relative; }
+.ophtho-hero-header::before{ content:''; position:absolute; inset:0; background:rgba(3,12,8,.58); pointer-events:none; }
+.ophtho-hero-header > *{ position:relative; z-index:1; }
+.ophtho-hero-header{ --text-primary:#ffffff; --text-secondary:#e8f6ef; --text-muted:#d9eee4;
+  --en-bg:rgba(255,255,255,.90); --en-text:#0b1f18; --en-border:rgba(255,255,255,.55);
+  --trade-bg:rgba(255,255,255,.90); --trade-text:#0b1f18; --trade-border:rgba(255,255,255,.55);
+  color:#ffffff; }
+.ophtho-hero-header :is(h1,h2,h3,h4,p,span,bdi,em,strong,small,li):not(.en-term):not(.trade-pill):not(.generic-pill):not(.math-pill):not(.hero-badge){ color:inherit; }
+.ophtho-hero-header .hero-badge{ color:#ffffff; background:#0b1f18!important; }
+html body .hero-badge{ background:#0b1f18!important; color:#ffffff!important; }
+</style>
+<style>/* confirmed contrast defects */
+html[data-mode="light"] body .unit-tag.tag-blue{color:#7c4a05!important}
+html[data-mode="light"] body .unit-tag.tag-warn{color:#8a3d05!important}
+html[data-mode="dark"] body .unit-tag.tag-blue{color:#fcd34d!important}
+html[data-mode="dark"] body .unit-tag.tag-warn{color:#fdba74!important}
+html body #hl-filter-bar .mk-pill.active,html body #hl-filter-bar .mk-pill.active span{background:#047857!important;color:#ffffff!important;border-color:#047857!important}
+html[data-mode="dark"] body #hl-filter-bar .mk-pill.active,html[data-mode="dark"] body #hl-filter-bar .mk-pill.active span{background:#10b981!important;color:#04231b!important}
+html[data-mode="dark"] body button.subtab.active{background:var(--primary)!important;color:#04231b!important}
+html[data-mode="light"] body button.subtab.active{background:var(--primary)!important;color:#ffffff!important}
+</style>
+<style>/* header / subtab text on gradient + dark chips (image-measured) */
+html[data-mode="dark"] body header.app-header,html[data-mode="dark"] body header.app-header span,html[data-mode="dark"] body header.app-header bdi,html[data-mode="dark"] body header.app-header button{color:#e8f6ef!important}
+html[data-mode="dark"] body header.app-header .q-seal{color:#e8f6ef!important}
+html[data-mode="dark"] body #progress-count-badge bdi{color:#6ee7b7!important}
+html[data-mode="dark"] body button.subtab.active{color:#eafff6!important}
+html[data-mode="light"] body button.subtab.active{color:#ffffff!important}
+</style>
+<style>/* hero chips: white text on the dark hero (works on every gradient stop) */
+.ophtho-hero-header a{color:inherit!important}
+html body .ophtho-hero-header .en-term:not(#x),html body .ophtho-hero-header .trade-pill:not(#x),html body .ophtho-hero-header .generic-pill:not(#x),html body .ophtho-hero-header .math-pill:not(#x),html body .ophtho-hero-header .chip:not(#x),html body .ophtho-hero-header .term-chip:not(#x),html body .ophtho-hero-header .tag-term:not(#x),html body .ophtho-hero-header .tag:not(#x),html body .ophtho-hero-header .l02-latin:not(#x),html body .ophtho-hero-header .exp-target:not(#x){color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;background:rgba(0,0,0,.30)!important;border-color:rgba(255,255,255,.45)!important}
+html body .ophtho-hero-header .en-term:not(#x) a,html body .ophtho-hero-header .tag-term:not(#x) a,html body .ophtho-hero-header .generic-pill:not(#x) a{color:#ffffff!important;-webkit-text-fill-color:#ffffff!important}
+</style>
+<style>html body .ophtho-hero-header .term-unit:not(#x){background:rgba(0,0,0,.55)!important;border-color:rgba(255,255,255,.45)!important}
+html body .ophtho-hero-header .term-unit:not(#x),html body .ophtho-hero-header .term-unit:not(#x) .l02-latin,html body .ophtho-hero-header .term-unit:not(#x) span{color:#ffffff!important;-webkit-text-fill-color:#ffffff!important}
+html body .ophtho-hero-header .l02-latin:not(#x){color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;background:transparent!important}
+</style>
+<style>/* header: light mode header is light -> dark text */
+html[data-mode="light"] body header.app-header,html[data-mode="light"] body header.app-header span,html[data-mode="light"] body header.app-header bdi,html[data-mode="light"] body header.app-header button{color:#0b2415!important;-webkit-text-fill-color:#0b2415!important}
+html[data-mode="light"] body header.app-header .q-seal{color:#0b2415!important}
+html[data-mode="light"] body .dx-sub,html[data-mode="light"] body .dx-sub bdi{color:#3f4a45!important}
+html[data-mode="dark"] body .dx-sub,html[data-mode="dark"] body .dx-sub bdi{color:#cfe9dd!important}
+</style>
+<style>/* hero chips (07): solid dark chip + white text; order matters */
+</style>
+<style>/* LAST: hero-text term chips (they were inheriting a dark hero-text colour) */
+html body .ophtho-hero-header .hero-text .term-unit:not(#x),html body .ophtho-hero-header .hero-text .term-unit:not(#x) span,</style>
+<style></style>
+<style>html[data-mode="light"] body .hero-banner .term-unit:not(#x),html[data-mode="light"] body .hero-banner .term-unit:not(#x) span,</style>
+<style>/* hero chips: give the chip its OWN opaque light surface + dark text (proven in 01/02) */
+html body .ophtho-hero-header :is(.en-term,.term-unit,.generic-pill,.trade-pill,.math-pill,.l02-latin,.tag-term,.tag):not(#x){background-color:#e6f4ec!important;background-image:none!important;color:#0b1f18!important;-webkit-text-fill-color:#0b1f18!important;border-color:rgba(11,31,24,.25)!important}
+html body .ophtho-hero-header :is(.en-term,.term-unit,.generic-pill,.trade-pill,.math-pill,.l02-latin,.tag-term,.tag):not(#x) span,html body .ophtho-hero-header :is(.en-term,.term-unit,.generic-pill,.trade-pill,.math-pill,.l02-latin):not(#x) bdi{color:#0b1f18!important;-webkit-text-fill-color:#0b1f18!important}
+html body .hero-banner :is(.en-term,.term-unit,.generic-pill,.trade-pill,.math-pill,.l02-latin,.tag-term,.tag):not(#x){background-color:#e6f4ec!important;background-image:none!important;color:#0b1f18!important;-webkit-text-fill-color:#0b1f18!important}
+html body .hero-banner :is(.en-term,.term-unit,.generic-pill,.trade-pill,.math-pill,.l02-latin):not(#x) span,html body .hero-banner :is(.en-term,.term-unit,.generic-pill):not(#x) bdi{color:#0b1f18!important;-webkit-text-fill-color:#0b1f18!important}
+</style>
+<style>/* 07 hero: light mint in light mode, dark in dark mode -> mode-aware text */
+html[data-mode="light"] body .ophtho-hero-header,html[data-mode="light"] body .ophtho-hero-header h1,html[data-mode="light"] body .ophtho-hero-header h2,html[data-mode="light"] body .ophtho-hero-header p,html[data-mode="light"] body .ophtho-hero-header span,html[data-mode="light"] body .ophtho-hero-header bdi,html[data-mode="light"] body .ophtho-hero-header li{color:#0b1f18!important;-webkit-text-fill-color:#0b1f18!important}
+html[data-mode="dark"] body .ophtho-hero-header,html[data-mode="dark"] body .ophtho-hero-header h1,html[data-mode="dark"] body .ophtho-hero-header h2,html[data-mode="dark"] body .ophtho-hero-header p,html[data-mode="dark"] body .ophtho-hero-header span,html[data-mode="dark"] body .ophtho-hero-header bdi,html[data-mode="dark"] body .ophtho-hero-header li{color:#eafff6!important;-webkit-text-fill-color:#eafff6!important}
+html[data-mode="dark"] body .ophtho-hero-header :is(.en-term,.term-unit,.generic-pill,.trade-pill,.math-pill,.l02-latin):not(#x),html[data-mode="dark"] body .ophtho-hero-header :is(.en-term,.term-unit,.generic-pill):not(#x) span{background-color:#0b1f18!important;color:#ffffff!important;-webkit-text-fill-color:#ffffff!important}
+</style>
+<style>/* hero badge keeps its solid dark pill + white text (last rule wins) */
+html body .ophtho-hero-header .hero-badge:not(#x),html body .ophtho-hero-header .hero-badge:not(#x) *,html body .hero-badges:not(#x) span,html body .hero-badges:not(#x) span *{background-color:#0b1f18!important;background-image:none!important;color:#ffffff!important;-webkit-text-fill-color:#ffffff!important}
+</style>
+<style>/* 07 hero: one solid surface per mode so text colour is deterministic */
+html[data-mode="light"] body .ophtho-hero-header:not(#x){background-image:none!important;background-color:#eaf6ef!important}
+html[data-mode="dark"] body .ophtho-hero-header:not(#x){background-image:none!important;background-color:#0f2a22!important}
+</style>
+<style>html body .badge-new:not(#x),html body .nav-tab .badge-new:not(#x){background-color:#0b1f18!important;background-image:none!important;color:#ffffff!important;-webkit-text-fill-color:#ffffff!important}
+html[data-mode="light"] body .hero-banner:not(#x){background-image:none!important;background-color:#eaf6ef!important}
+html[data-mode="dark"] body .hero-banner:not(#x){background-image:none!important;background-color:#0f2a22!important}
+html[data-mode="light"] body .hero-banner .hero-text p:not(#x),html[data-mode="light"] body .hero-banner .hero-text h2:not(#x),html[data-mode="light"] body .hero-banner .hero-text span:not(#x){color:#0b1f18!important;-webkit-text-fill-color:#0b1f18!important}
+html[data-mode="dark"] body .hero-banner .hero-text p:not(#x),html[data-mode="dark"] body .hero-banner .hero-text h2:not(#x),html[data-mode="dark"] body .hero-banner .hero-text span:not(#x){color:#eafff6!important;-webkit-text-fill-color:#eafff6!important}
+html[data-mode="dark"] body #progress-count-badge:not(#x),html[data-mode="dark"] body #progress-count-badge:not(#x) bdi,html[data-mode="dark"] body .micro-code:not(#x),html[data-mode="dark"] body .plan-n:not(#x){color:#6ee7b7!important;-webkit-text-fill-color:#6ee7b7!important}
+</style>
+<style>html[data-mode="dark"] body button.subtab.active:not(#x){background-color:#10b981!important;color:#04231b!important;-webkit-text-fill-color:#04231b!important}
+html[data-mode="dark"] body .tag.tag-teal:not(#x),html[data-mode="dark"] body .tag.tag-teal:not(#x) bdi,html[data-mode="dark"] body .tag.tag-danger:not(#x),html[data-mode="dark"] body .tag.tag-danger:not(#x) bdi{color:#0b1f18!important;-webkit-text-fill-color:#0b1f18!important}
+html[data-mode="dark"] body .hero-banner .term-unit:not(#x),html[data-mode="dark"] body .hero-banner .term-unit:not(#x) span{background-color:#0b1f18!important;background-image:none!important;color:#ffffff!important;-webkit-text-fill-color:#ffffff!important}
+html[data-mode="light"] body #bookmarkCount:not(#x){color:#7c4a05!important;-webkit-text-fill-color:#7c4a05!important}
+html[data-mode="dark"] body #bookmarkCount:not(#x){color:#fcd34d!important;-webkit-text-fill-color:#fcd34d!important}
+</style>
+<style id="dxw-lightvars-v1">
+html[data-theme="hpa"][data-mode="light"]{--primary:#8f4207;--en-text:#8f4207}
+html[data-theme="gaba"][data-mode="light"]{--primary:#0f5c2c;--text-muted:#3a6248;--en-text:#0f5c2c}
+</style>
+<style id="dxw-titrstep-v2">
+html[data-mode="light"] body .titr-step-n{color:#085c42!important}
+</style>
+<style id="dxw-utilbtn-v4">
+html[data-mode="light"] body header.app-header .util-btn.active,
+html[data-mode="light"] body header.app-header .util-btn.active *{color:#ffffff!important;-webkit-text-fill-color:#ffffff!important}
+html[data-mode="dark"] body header.app-header .util-btn.active,
+html[data-mode="dark"] body header.app-header .util-btn.active *{color:#04231b!important;-webkit-text-fill-color:#04231b!important}
+</style>
+<style id="dxw-navtab-v5">
+html[data-mode="light"] body header.app-header .nav-tab.active,
+html[data-mode="light"] body header.app-header .nav-tab.active *{color:#ffffff!important;-webkit-text-fill-color:#ffffff!important}
+</style>
+<style id="dxw-maudsley-v6">
+html[data-theme="maudsley"][data-mode="light"]{--warn:#8a5410;--math-text:#6b4408}
+</style>
+<style id="dxw-modeswitch-v7">
+body .dark-mode-switch-btn.dark-active,
+body .dark-mode-switch-btn.dark-active *{color:#ffffff!important;-webkit-text-fill-color:#ffffff!important}
+body .dark-mode-switch-btn:not(.dark-active),
+body .dark-mode-switch-btn:not(.dark-active) *{color:#0b2415!important;-webkit-text-fill-color:#0b2415!important}
+</style>
+<style id="dxw-tagink-v2">
+/* tags/chips: ink must follow the mode, and beat the earlier :not(#x) rules */
+html[data-mode="dark"] body .tag:not(#x),html[data-mode="dark"] body .tag:not(#x) span,html[data-mode="dark"] body .tag:not(#x) bdi{color:#f2fff9!important;-webkit-text-fill-color:#f2fff9!important}
+html[data-mode="dark"] body .tag.tag-danger:not(#x),html[data-mode="dark"] body .tag.tag-danger:not(#x) span,html[data-mode="dark"] body .tag.tag-danger:not(#x) bdi{color:#ffd9d4!important;-webkit-text-fill-color:#ffd9d4!important}
+html[data-mode="dark"] body .tag.tag-purple:not(#x),html[data-mode="dark"] body .tag.tag-purple:not(#x) span,html[data-mode="dark"] body .tag.tag-purple:not(#x) bdi{color:#ecd9ff!important;-webkit-text-fill-color:#ecd9ff!important}
+html[data-mode="dark"] body .tag.tag-warn:not(#x),html[data-mode="dark"] body .tag.tag-warn:not(#x) span,html[data-mode="dark"] body .tag.tag-warn:not(#x) bdi{color:#ffe4a3!important;-webkit-text-fill-color:#ffe4a3!important}
+html[data-mode="dark"] body .tag.tag-blue:not(#x),html[data-mode="dark"] body .tag.tag-blue:not(#x) span,html[data-mode="dark"] body .tag.tag-blue:not(#x) bdi{color:#cfe3ff!important;-webkit-text-fill-color:#cfe3ff!important}
+html[data-mode="light"] body .tag:not(#x),html[data-mode="light"] body .tag:not(#x) span,html[data-mode="light"] body .tag:not(#x) bdi{color:#0b1f18!important;-webkit-text-fill-color:#0b1f18!important}
+/* 4-6px overflow family (same as 04/05) */
+html body .subtab-panel,html body .unit-block,html body .unit-prose,html body .unit-def,html body ol.unit-steps,html body ol.unit-steps li{box-sizing:border-box!important;max-width:100%!important;min-width:0!important;overflow-wrap:anywhere!important}
+html body ol.unit-steps{padding-inline-start:1.4em!important;margin-inline:0!important}
+html body code.trade-pill,html body span.trade-pill,html body .exp-target,html body .trade-pill{white-space:normal!important;overflow-wrap:anywhere!important;max-width:100%!important}
+</style>
+<style id="dxw-tagink-v3">
+html[data-mode="dark"] body .tag.tag-teal:not(#x),html[data-mode="dark"] body .tag.tag-teal:not(#x) span,html[data-mode="dark"] body .tag.tag-teal:not(#x) bdi{color:#c8f5e2!important;-webkit-text-fill-color:#c8f5e2!important}
+html[data-mode="dark"] body .tag.tag-success:not(#x),html[data-mode="dark"] body .tag.tag-success:not(#x) span,html[data-mode="dark"] body .tag.tag-success:not(#x) bdi{color:#c8f5e2!important;-webkit-text-fill-color:#c8f5e2!important}
+html[data-mode="light"] body .tag.tag-teal:not(#x),html[data-mode="light"] body .tag.tag-teal:not(#x) span,html[data-mode="light"] body .tag.tag-teal:not(#x) bdi{color:#064e3b!important;-webkit-text-fill-color:#064e3b!important}
+html[data-mode="light"] body .tag.tag-danger:not(#x),html[data-mode="light"] body .tag.tag-danger:not(#x) span,html[data-mode="light"] body .tag.tag-danger:not(#x) bdi{color:#7f1d1d!important;-webkit-text-fill-color:#7f1d1d!important}
+html[data-mode="light"] body .tag.tag-purple:not(#x),html[data-mode="light"] body .tag.tag-purple:not(#x) span,html[data-mode="light"] body .tag.tag-purple:not(#x) bdi{color:#4c1d95!important;-webkit-text-fill-color:#4c1d95!important}
+html[data-mode="light"] body .tag.tag-success:not(#x),html[data-mode="light"] body .tag.tag-success:not(#x) span,html[data-mode="light"] body .tag.tag-success:not(#x) bdi{color:#064e3b!important;-webkit-text-fill-color:#064e3b!important}
+/* green label on its own dark tinted surface */
+html[data-mode="dark"] body .pearl-box-title:not(#x),html[data-mode="dark"] body .fc-pearl-title:not(#x),html[data-mode="dark"] body .fc-obj-banner:not(#x){color:#a7f3d0!important;-webkit-text-fill-color:#a7f3d0!important}
+html[data-mode="light"] body .pearl-box-title:not(#x),html[data-mode="light"] body .fc-pearl-title:not(#x),html[data-mode="light"] body .fc-obj-banner:not(#x){color:#065f46!important;-webkit-text-fill-color:#065f46!important}
+/* white ink on bright badge fills -> dark ink */
+html[data-mode="dark"] body .fig-node .n:not(#x){color:#06251a!important;-webkit-text-fill-color:#06251a!important}
+html[data-mode="dark"] body .fig-node.no .n:not(#x){color:#3a0d0d!important;-webkit-text-fill-color:#3a0d0d!important}
+html[data-mode="dark"] body .fig-node.ok .n:not(#x){color:#04231b!important;-webkit-text-fill-color:#04231b!important}
+html[data-mode="dark"] body .dx-letter:not(#x),html[data-mode="dark"] body .dx-letter:not(#x) bdi{color:#241a00!important;-webkit-text-fill-color:#241a00!important}
+</style>
+<style id="dxw-primary-ink-v4">
+/* green accent used as TEXT on dark surfaces -> lighter green */
+html[data-mode="dark"] body .term-unit:not(#x),html[data-mode="dark"] body .term-unit:not(#x) *{color:#6ee7b7!important;-webkit-text-fill-color:#6ee7b7!important}
+html[data-mode="dark"] body .ex-chip-btn:not(#x),html[data-mode="dark"] body .ex-chip-btn:not(#x) *{color:#6ee7b7!important;-webkit-text-fill-color:#6ee7b7!important}
+html[data-mode="dark"] body .exp-target:not(#x){color:#6ee7b7!important;-webkit-text-fill-color:#6ee7b7!important}
+/* inline chips inside prose must be able to wrap (was nowrap -> 6px overflow) */
+html body ol.unit-steps :is(code,.en-term,.generic-pill,.trade-pill,.math-pill,.term-unit,.tag,.mono-term):not(#x),
+html body .unit-prose :is(code,.en-term,.generic-pill,.trade-pill,.math-pill,.term-unit,.tag,.mono-term):not(#x),
+html body .unit-def :is(code,.en-term,.generic-pill,.trade-pill,.math-pill,.term-unit,.tag,.mono-term):not(#x){white-space:normal!important;overflow-wrap:anywhere!important;word-break:break-word!important;max-width:100%!important}
+</style>
+<style id="dxw-marker-ink-v7">
+html[data-mode="dark"] body .marker-bar-inner:not(#x),html[data-mode="dark"] body .marker-bar-inner:not(#x) span:not(#x),html[data-mode="dark"] body .marker-bar-inner:not(#x) div:not(#x){color:#6ee7b7!important}
+html[data-mode="dark"] body .marker-bar-inner .marker-color-btn:not(#x),html[data-mode="dark"] body .marker-bar-inner button:not(#x){color:#e8fbf2!important}
+</style>
+<style id="dxw-list-v8">
+html body ol.unit-steps:not(#x){list-style-position:inside!important;padding-inline-start:.9em!important;margin-inline:0!important}
+html body ol.unit-steps>li:not(#x){padding-inline-start:0!important;margin-inline:0!important;word-break:normal!important;overflow-wrap:anywhere!important;white-space:normal!important}
+html body p.unit-def:not(#x),html body div.unit-prose:not(#x),html body div.unit-block:not(#x){word-break:normal!important;overflow-wrap:anywhere!important;white-space:normal!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
+</style>
+<style id="dxw-pill-v9">
+html body .en-term:not(#x):not(#x){font-weight:inherit!important;font-size:1em!important;border:0!important;box-shadow:none!important;border-radius:999px!important;white-space:normal!important}
+</style>
+<style id="dxw-npg-wrap-v13">
+html body .np-g:not(#x){white-space:normal!important}
+html body .np-t:not(#x){white-space:nowrap!important}
+</style>
+<style id="dxw-npt-in-v14">
+html body .np-t:not(#x){white-space:nowrap!important;direction:rtl!important;unicode-bidi:isolate!important}
+</style>
+<script id="dxw-nw-unified">
+(function(){
+ var POSTC=/[\)\]\}».,;:!?\u060C\u061B\u061F]+$/;
+ var PREC=/^[\(\[\{«،؛؟:]+/;
+ function lastText(n){ var w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT); var x,last=null; while(x=w.nextNode()){ if(x.nodeValue.trim()) last=x; } return last; }
+ function firstText(n){ var w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT); var x; while(x=w.nextNode()){ if(x.nodeValue.trim()) return x; } return null; }
+ function mkPunct(ch){ var s=document.createElement('span'); s.className='np-t'; s.setAttribute('dir','rtl'); s.textContent=ch; return s; }
+ function mkBdi(txt){ var b=document.createElement('bdi'); b.setAttribute('dir','ltr'); b.textContent=txt; return b; }
+ function ensureBdi(el){
+   var b=el.querySelector(':scope > bdi[dir="ltr"]');
+   if(b) return b;
+   b=document.createElement('bdi'); b.setAttribute('dir','ltr');
+   while(el.firstChild) b.appendChild(el.firstChild);
+   el.appendChild(b); return b;
+ }
+ function fix(el){
+   var b=ensureBdi(el);
+   var lt=lastText(b);
+   if(lt){
+     var v=lt.nodeValue, m=/(\S+)$/.exec(v);
+     if(m){
+       var word=m[1], pm=POSTC.exec(word);
+       if(pm){
+         var punct=pm[0], core=word.slice(0,word.length-punct.length);
+         lt.nodeValue=v.slice(0,m.index);
+         var nw=document.createElement('span'); nw.className='nw';
+         nw.appendChild(mkBdi(core)); nw.appendChild(mkPunct(punct));
+         el.appendChild(nw);
+       }
+     }
+   }
+   var ft=firstText(b);
+   if(ft){
+     var v2=ft.nodeValue, mm=PREC.exec(v2);
+     if(mm){
+       var punct2=mm[0];
+       ft.nodeValue=v2.slice(punct2.length);
+       var rest=ft.nodeValue, wm=/^(\S+)/.exec(rest);
+       var nw2=document.createElement('span'); nw2.className='nw';
+       nw2.appendChild(mkPunct(punct2));
+       if(wm){ nw2.appendChild(mkBdi(wm[1])); ft.nodeValue=rest.slice(wm[1].length); }
+       el.insertBefore(nw2, b);
+     }
+   }
+ }
+ function run(){ try{ document.querySelectorAll('.en-term').forEach(fix); }catch(e){} }
+ run();
+ try{ new MutationObserver(function(){ run(); }).observe(document.body,{childList:true,subtree:true}); }catch(e){}
+ document.addEventListener('click',function(){setTimeout(run,80);},true);
+})();
+</script>
+<style id="dxw-nw-css">
+html body .nw:not(#x){white-space:nowrap!important}
+html body .np-t:not(#x){direction:rtl!important;unicode-bidi:isolate!important}
+html body .en-term:not(#x)>bdi[dir="ltr"]{display:inline!important;unicode-bidi:isolate!important}
+</style>
+<style id="dxw-bdi-wrap">
+html body .en-term:not(#x) bdi:not(#x){white-space:normal!important;word-break:normal!important}
+html body .en-term:not(#x) .nw:not(#x){white-space:nowrap!important}
+</style>
+<style id="dxw-bdi-ink">
+html body .en-term:not(#x) bdi:not(#x),html body .en-term:not(#x) bdi:not(#x) *{color:inherit!important;-webkit-text-fill-color:inherit!important}
 </style>
 </body>
 </html>
