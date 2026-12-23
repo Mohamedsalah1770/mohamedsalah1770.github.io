@@ -2296,7 +2296,8 @@ html[data-mode="light"] body .btn-outline{color:#b91c1c!important}
             </select>
           </div>
 
-          <div id="biiSvgChartBox" style="background:var(--bg-elevated); border:1px solid var(--border-color); border-radius:10px; padding:12px; margin-bottom:12px;"></div>
+          <div id="biiSvgChartBox" class="bii-chart-wrap" style="background:var(--bg-elevated); border:1px solid var(--border-color); border-radius:10px; padding:12px; margin-bottom:12px;"></div>
+          <div class="bii-chart-legend"><span><i style="background:#0f6e66"></i>ضغط الدم الشرياني (MAP)</span><span><i style="background:#2b59c3"></i>معدل نبض القلب (HR)</span><span><i style="background:#ef4444"></i>⚠️ عتبة الإغماء: MAP أقل من 60 mmHg</span><span style="opacity:.8">المحور الأفقي: خط الأساس ← الطور ١ (0–10s) ← الطور ٢ المبهمي (30–90s) ← التعافي (3m)</span></div>
           <div id="biiSimExplanation"></div>
         </div>
 
@@ -5911,15 +5912,15 @@ html[data-mode="light"] body .btn-outline{color:#b91c1c!important}
         <svg viewBox="0 0 560 225" style="width:100%; height:auto; display:block;">
           <rect x="0" y="155" width="560" height="55" fill="rgba(239,68,68,0.13)" />
           <line x1="0" y1="155" x2="560" y2="155" stroke="#ef4444" stroke-dasharray="5,5" stroke-width="1.5" />
-          <text x="545" y="172" fill="#ef4444" font-size="11" font-weight="bold" text-anchor="end">⚠️ عتبة الإغماء ونقص التروية الدماغية (Syncope Threshold: MAP &lt; 60 mmHg)</text>
+          <text x="280" y="170" fill="#ef4444" font-size="11" font-weight="bold" text-anchor="middle">⚠️ عتبة الإغماء ونقص التروية الدماغية</text><text x="280" y="184" fill="#ef4444" font-size="10.5" font-weight="bold" text-anchor="middle">(Syncope Threshold: MAP &lt; 60 mmHg)</text>
           <polyline fill="none" stroke="#0f6e66" stroke-width="3.5" points="${c.bpPoints}" />
           <polyline fill="none" stroke="#2b59c3" stroke-width="2.5" stroke-dasharray="6,3" points="${c.hrPoints}" />
-          <text x="20" y="24" fill="#0f6e66" font-size="12" font-weight="bold">— ضغط الدم الشرياني (Blood Pressure / MAP)</text>
-          <text x="270" y="24" fill="#2b59c3" font-size="12" font-weight="bold">-- معدل نبض القلب (Heart Rate)</text>
-          <text x="45" y="218" fill="#64748b" font-size="11">خط الأساس</text>
-          <text x="135" y="218" fill="#64748b" font-size="11">الطور 1 (0–10s)</text>
-          <text x="275" y="218" fill="#64748b" font-size="11">الطور 2 المبهمي (30–90s)</text>
-          <text x="465" y="218" fill="#64748b" font-size="11">التعافي (3m)</text>
+          <text x="150" y="22" fill="#0f6e66" font-size="11.5" font-weight="bold" text-anchor="middle">ضغط الدم الشرياني (MAP)</text>
+          <text x="410" y="22" fill="#2b59c3" font-size="11.5" font-weight="bold" text-anchor="middle">معدل نبض القلب (HR)</text>
+          <text x="45" y="218" fill="#64748b" font-size="11" text-anchor="middle">خط الأساس</text>
+          <text x="135" y="218" fill="#64748b" font-size="11" text-anchor="middle">الطور 1 (0–10s)</text>
+          <text x="275" y="218" fill="#64748b" font-size="11" text-anchor="middle">الطور 2 المبهمي (30–90s)</text>
+          <text x="465" y="218" fill="#64748b" font-size="11" text-anchor="middle">التعافي (3m)</text>
         </svg>
       `;
       expBox.innerHTML = `
@@ -8599,5 +8600,28 @@ html body .qz-nextrow { display: none !important; }
 </script>
 
 
+<style>
+/* aa-fix3: contrast pass */
+html[data-mode="light"] body header.app-header nav.nav-tabs button.nav-tab.active{color:#1e3a8a!important}
+html[data-mode="dark"] body header.app-header nav.nav-tabs button.nav-tab.active{color:#eaf2ff!important}
+html[data-mode="dark"] body .step-badge{color:#0b1220!important}
+html[data-mode="dark"] body .micro-num{color:#93c5fd!important}
+html[data-mode="dark"] body .ex-chip-btn span{color:#bfdbfe!important}
+html[data-mode="light"] body details.dx-scid summary,html[data-mode="light"] body .dx-letter bdi{color:#036e52!important}
+html[data-mode="light"] body .rev-pill--single{color:#92400e!important}
+</style>
+<style>html[data-theme="exposure-teal"][data-mode="dark"] body .tag.tag-danger{color:#fca5a5!important}
+</style>
+<style>/* chart stays 1:1 with its viewBox on small screens; wrapper scrolls */
+.bii-chart-wrap{max-width:100%;overflow:hidden}
+.bii-chart-wrap svg{display:block;width:100%;height:auto}
+.bii-chart-legend{display:none;gap:6px 14px;flex-wrap:wrap;font-size:12.5px;line-height:1.9;margin:6px 0 2px}
+.bii-chart-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:5px}
+@media(max-width:600px){
+  .bii-chart-legend{display:flex}
+  .bii-chart-wrap svg text{display:none}
+}
+
+</style>
 </body>
                                                                                                                                                                                                                                                       </html>
