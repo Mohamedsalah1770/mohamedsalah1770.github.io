@@ -13,7 +13,7 @@
   --r-card:14px;--r-row:10px;--r-pill:999px;
   --lift:0 4px 12px -4px rgba(0,0,0,.7),0 30px 64px -30px rgba(0,0,0,.95);
   --hair:inset 0 1px 0 rgba(255,255,255,.10);
-  --mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --mono:'Cairo','IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
 }
 *{box-sizing:border-box}
 html{background:var(--bg)}
@@ -143,7 +143,7 @@ h1 .en{font-size:14px;font-weight:700;color:var(--mut);font-family:var(--mono);d
 
   <section class="card overall" aria-label="الإجمالي">
     <div>
-      <div class="ov-pct" id="ov-pct">—<small>٪</small></div>
+      <div class="ov-pct" id="ov-pct">—<small>%</small></div>
       <div class="ov-cap">تقدم مرجّح</div>
     </div>
     <div>
@@ -171,11 +171,14 @@ h1 .en{font-size:14px;font-weight:700;color:var(--mut);font-family:var(--mono);d
 <script>
 (function(){
   "use strict";
+  var WESTERN = true; /* true = أرقام لاتينية 0-9 ، false = أرقام هندية */
   var AR = "٠١٢٣٤٥٦٧٨٩";
   var el = function(id){ return document.getElementById(id); };
-  function ar(v){ return String(v).replace(/[0-9]/g, function(d){ return AR[+d]; }); }
+  function ar(v){ return WESTERN ? String(v) : String(v).replace(/[0-9]/g, function(d){ return AR[+d]; }); }
+  function lat(v){ return String(v == null ? "" : v).replace(/[٠-٩]/g, function(d){ return String("٠١٢٣٤٥٦٧٨٩".indexOf(d)); }); }
+  var PCT = WESTERN ? "%" : "٪";
   function num(n){ return ar(n); }
-  function pctText(p){ return num(Math.round(p)) + "٪"; }
+  function pctText(p){ return num(Math.round(p)) + PCT; }
 
   var state = { data: null, lastFetchOk: null, online: null, timer: null };
 
@@ -211,7 +214,7 @@ h1 .en{font-size:14px;font-weight:700;color:var(--mut);font-family:var(--mono);d
   }
 
   function esc(s){
-    return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+    return lat(s).replace(/[&<>"']/g, function(c){
       return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
     });
   }
@@ -270,7 +273,7 @@ h1 .en{font-size:14px;font-weight:700;color:var(--mut);font-family:var(--mono);d
       overallWeight += gWeight;
 
       jumpHtml += '<li><a href="#' + gid + '">' + esc(g.title || g.id || "") +
-        ' <span class="n">' + num(gPct) + '٪</span></a></li>';
+        ' <span class="n">' + num(gPct) + PCT + '</span></a></li>';
 
       var tasksHtml = "";
       scored.forEach(function(x){
@@ -324,13 +327,13 @@ h1 .en{font-size:14px;font-weight:700;color:var(--mut);font-family:var(--mono);d
     el("groups").innerHTML = mainHtml || '<p class="empty">مفيش مجموعات في الداتا.</p>';
 
     var ovPct = overallWeight ? Math.round(overallWeighted / overallWeight) : 0;
-    el("ov-pct").innerHTML = num(ovPct) + '<small>٪</small>';
+    el("ov-pct").innerHTML = num(ovPct) + '<small>' + PCT + '</small>';
     el("ov-bar").style.width = ovPct + "%";
     var ov = el("ov-steps");
     ov.innerHTML = '<b>' + num(doneSteps) + '</b> من <b>' + num(totalSteps) + '</b> خطوة خلصت' +
       (activeSteps ? ' · <b>' + num(activeSteps) + '</b> شغالة دلوقتي' : '');
 
-    el("upd").textContent = fmtUpdated(data.updated_at);
+    el("upd").textContent = lat(fmtUpdated(data.updated_at));
   }
 
   function setNet(ok, why){
