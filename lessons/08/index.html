@@ -1625,7 +1625,8 @@ html[data-mode="light"] body .btn-outline{color:#b91c1c!important}
         <span class="hero-badge">BII BIPHASIC VASOVAGAL SYNCOPE &amp; ÖST APPLIED TENSION (10–15s/20–30s)</span>
         <span class="hero-badge">EGYPTIAN MARKET REFERENCE • 150 ACTIVE-RECALL FLASHCARDS</span>
       </div>
-      <h1 class="ophtho-hero-title">🕷️ الدرس الثامن: المخاوف المحددة (Specific Phobias — Interactive Clinical &amp; Neurobiological Masterclass)</h1>
+      <h1 class="ophtho-hero-title">🕷️ الدرس الثامن: المخاوف المحددة</h1>
+<div class="hero-en-title" dir="ltr" style="display:block;font-size:.68rem;font-weight:700;line-height:1.45;margin-top:6px;color:var(--text-muted);opacity:.95;white-space:normal;text-align:center">(Specific Phobias) — Interactive Clinical &amp; Neurobiological Masterclass</div>
       <p class="ophtho-hero-subtitle">
         الموسوعة الإكلينيكية المتكاملة لتشخيص وإدارة المخاوف المحددة: تشمل تفكيك الإشراط الكلاسيكي <span class=ltr-iso>(<span class="en-term" style="background:rgba(255,255,255,0.2);color:#fff;border-color:rgba(255,255,255,0.4);">Mowrer Two-Factor Model</span>)</span>، والتمييز الفسيولوجي للاستجابة الوعائية المبهمية ثنائية الطور لدى نسبة من مرضى فوبيا الدم والحقن <span class=ltr-iso>(<span class="en-term" style="background:rgba(255,255,255,0.2);color:#fff;border-color:rgba(255,255,255,0.4);">BII Biphasic Vasovagal Syncope</span>)</span>، وبروتوكول الشد العضلي التطبيقي لـ أوست <span class=ltr-iso>(<span class="en-term" style="background:rgba(255,255,255,0.2);color:#fff;border-color:rgba(255,255,255,0.4);">Öst Applied Tension 10–15s/20–30s</span>)</span>، وقواعد <span class="term-unit">العلاج الدوائي<span class="en-term">Pharmacotherapy</span></span> وجسر <span class="term-unit">الطوارئ<span class="en-term">Emergency</span></span> الظرفي <span class=ltr-iso>(<span class="en-term" style="background:rgba(255,255,255,0.2);color:#fff;border-color:rgba(255,255,255,0.4);">Situational Bridge &amp; Exposure-First Rule</span>)</span>، وجلسة العلاج الواحدة المتدرجة <span class=ltr-iso>(<span class="en-term" style="background:rgba(255,255,255,0.2);color:#fff;border-color:rgba(255,255,255,0.4);">OST ≤3h &amp; Inhibitory Learning</span>)</span>.
       </p>
@@ -8724,6 +8725,13 @@ html body .en-term:not(#x) bdi:not(#x),html body .en-term:not(#x) bdi:not(#x) *{
   }catch(e){}
   busy=false; return c;
  }
+ function unwrapNp(){
+  var els=document.querySelectorAll('.np-g');
+  for(var i=0;i<els.length;i++){var el=els[i],p=el.parentNode;if(!p)continue;
+   while(el.firstChild)p.insertBefore(el.firstChild,el);
+   p.removeChild(el); if(p.normalize)p.normalize();}
+  return els.length;
+ }
  function fixPct(){
   var re=/\((\s*~?\s*\d+(?:[.,]\d+)?\s*%)\)/g;
   var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null);
@@ -8786,7 +8794,7 @@ html body .en-term:not(#x) bdi:not(#x),html body .en-term:not(#x) bdi:not(#x) *{
    }
   }
  }
- function runAll(){ try{fixPct();}catch(e){} var c=run(); try{mergeAdjacent();}catch(e){} try{latinBlocks();}catch(e){} return c; }
+ function runAll(){ try{unwrapNp();}catch(e){} try{fixPct();}catch(e){} var c=run(); try{mergeAdjacent();}catch(e){} try{latinBlocks();}catch(e){} return c; }
  window.__dxwBidi=runAll;
  window.addEventListener('load',function(){setTimeout(runAll,400);});
  document.addEventListener('click',function(){setTimeout(runAll,150);},true);
