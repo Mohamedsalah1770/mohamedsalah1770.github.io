@@ -266,16 +266,16 @@ h1 .en{font-size:14px;font-weight:700;color:var(--mut);font-family:var(--mono);d
         activeSteps += x.c.active;
       });
       var gClosedCount = scored.filter(function(x){ return x.t.closed === true; }).length;
+      var gNoTotal = !!(g.count && (g.count.total == null || g.count.total === 0));
       var gPct = gWeight ? Math.round(gWeighted / gWeight) : 0;
       if (g.count && typeof g.count.done === "number" && typeof g.count.total === "number" && g.count.total > 0) {
         gPct = Math.round(g.count.done / g.count.total * 100);
       }
       if (typeof g.pct === "number" && isFinite(g.pct)) gPct = Math.max(0, Math.min(100, g.pct));
-      overallSum += gPct;
-      overallCount += 1;
+      if (!gNoTotal) { overallSum += gPct; overallCount += 1; }
 
       jumpHtml += '<li><a href="#' + gid + '">' + esc(g.title || g.id || "") +
-        ' <span class="n">' + num(gPct) + PCT + '</span></a></li>';
+        ' <span class="n">' + (gNoTotal ? '—' : num(gPct) + PCT) + '</span></a></li>';
 
       var tasksHtml = "";
       scored.forEach(function(x){
@@ -313,16 +313,19 @@ h1 .en{font-size:14px;font-weight:700;color:var(--mut);font-family:var(--mono);d
           '<div class="grp-h"><h2>' + esc(g.title || g.id || "") +
             (g.title_en && String(g.title_en).trim().toLowerCase() !== String(g.title || "").trim().toLowerCase()
               ? '<span class="en">' + esc(g.title_en) + '</span>' : '') + '</h2>' +
-            '<div class="grp-pct"><span class="p">' + pctText(gPct) + '</span>' +
+            '<div class="grp-pct"><span class="p">' + (gNoTotal ? '—' : pctText(gPct)) + '</span>' +
             '<span>' + (g.count && typeof g.count.done === 'number'
-              ? num(g.count.done) + ' من ' + num(g.count.total) + ' ' + esc(g.count.label || '')
+              ? (gNoTotal
+                  ? num(g.count.done) + ' ' + esc(g.count.label || '') + ' خلص · الإجمالي مش معروف'
+                  : num(g.count.done) + ' من ' + num(g.count.total) + ' ' + esc(g.count.label || ''))
               : (gTotal ? num(gScore) + ' من ' + num(gTotal) + ' خطوة' +
               (gActive ? ' · ' + num(gActive) + ' شغالة' : '') : '')) +
               (gClosedCount ? ' · ' + num(gClosedCount) + ' من ' + num(tasks.length) + ' مقفول' : '') +
             '</span></div>' +
           '</div>' +
+          (gNoTotal ? '' :
           '<div class="bar" role="progressbar" aria-valuenow="' + gPct + '" aria-valuemin="0" aria-valuemax="100" aria-label="' +
-            esc(g.title || "") + '"><i style="width:' + gPct + '%"></i></div>' +
+            esc(g.title || "") + '"><i style="width:' + gPct + '%"></i></div>') +
           (g.note ? '<p class="gnote">' + esc(g.note) + '</p>' : '') +
           '<div class="tasks">' + tasksHtml + '</div>' +
         '</section>';
@@ -337,7 +340,7 @@ h1 .en{font-size:14px;font-weight:700;color:var(--mut);font-family:var(--mono);d
     el("ov-pct").innerHTML = num(ovPct) + '<small>' + PCT + '</small>';
     el("ov-bar").style.width = ovPct + "%";
     var ov = el("ov-steps");
-    ov.innerHTML = 'متوسط <b>' + num(overallCount) + '</b> بلوك · كل بلوك وزنه واحد';
+    ov.innerHTML = 'متوسط <b>' + num((typeof data.overall_blocks === "number") ? data.overall_blocks : overallCount) + '</b> بلوك · كل بلوك وزنه واحد';
 
     el("upd").textContent = lat(fmtUpdated(data.updated_at));
   }
