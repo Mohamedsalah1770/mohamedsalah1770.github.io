@@ -91,6 +91,11 @@ h1 .en{font-size:14px;font-weight:700;color:var(--mut);font-family:var(--mono);d
 .foot{margin:22px 2px 0;font-size:12.5px;color:var(--mut)}
 .foot code{font-family:var(--mono);font-size:12px;direction:ltr;unicode-bidi:isolate;color:#c3d0e0}
 .empty{font-size:13px;color:var(--mut);padding:10px 2px}
+.err{border:1px solid #5b4a1c;background:rgba(251,191,36,.08);border-radius:var(--r-card);padding:14px;margin:0 0 14px;box-shadow:var(--hair)}
+.err h3{margin:0 0 6px;font-size:15px;font-weight:800;color:#fcd34d;line-height:1.4}
+.err p{margin:0 0 11px;font-size:13px;color:var(--mut);line-height:1.6;overflow-wrap:anywhere}
+.err .btn{border-color:#5b4a1c;color:#fcd34d}
+.err .btn:hover{border-color:var(--warn)}
 @media (max-width:430px){
   .overall{grid-template-columns:1fr;gap:10px}
   .ov-pct{font-size:32px}
@@ -134,6 +139,8 @@ h1 .en{font-size:14px;font-weight:700;color:var(--mut);font-family:var(--mono);d
     <p class="sub">كل التشيك ليستات في صفحة واحدة — بتتحدّث لوحدها كل دقيقة من غير ما تعمل حاجة.</p>
   </header>
 
+  <div id="err" aria-live="polite"></div>
+
   <section class="card overall" aria-label="الإجمالي">
     <div>
       <div class="ov-pct" id="ov-pct">—<small>٪</small></div>
@@ -155,315 +162,12 @@ h1 .en{font-size:14px;font-weight:700;color:var(--mut);font-family:var(--mono);d
   <main id="groups"><p class="empty">بيحمّل…</p></main>
 
   <footer class="foot">
-    <p>الصفحة دي بتقرا <code>progress.json</code> وبتحدّث نفسها كل ٦٠ ثانية. لو النت قطع بتفضل شغالة بآخر نسخة وصلت.</p>
+    <p>الصفحة دي بتقرا <code>progress.json</code> وبتحدّث نفسها كل ٦٠ ثانية. مفيش أرقام محفوظة جوّاها — لو التحميل فشل بتظهر رسالة تحديث بدل أرقام قديمة.</p>
   </footer>
 </div>
 
 <noscript><div class="wrap"><p class="empty">الصفحة محتاجة JavaScript عشان تعرض النسب.</p></div></noscript>
 
-<script>
-const FALLBACK = {
-  "updated_at": "2026-12-23T04:36:00+02:00",
-  "groups": [
-    {
-      "id": "lessons",
-      "title": "الدروس",
-      "title_en": "Lessons",
-      "step_names": [
-        "مراجعة البنود",
-        "تطبيق الإصلاحات",
-        "المراجعة البصرية",
-        "الرفع"
-      ],
-      "tasks": [
-        {
-          "name": "درس ٠١",
-          "steps": [
-            "done",
-            "done",
-            "done",
-            "done"
-          ],
-          "closed": true
-        },
-        {
-          "name": "درس ٠٢",
-          "steps": [
-            "done",
-            "done",
-            "active",
-            "pending"
-          ]
-        },
-        {
-          "name": "درس ٠٣",
-          "steps": [
-            "done",
-            "done",
-            "active",
-            "pending"
-          ]
-        },
-        {
-          "name": "درس ٠٤",
-          "steps": [
-            "done",
-            "done",
-            "done",
-            "done"
-          ],
-          "closed": true
-        },
-        {
-          "name": "درس ٠٥",
-          "steps": [
-            "done",
-            "done",
-            "done",
-            "active"
-          ],
-          "fixing": true
-        },
-        {
-          "name": "درس ٠٦",
-          "steps": [
-            "done",
-            "done",
-            "done",
-            "active"
-          ],
-          "closed": true
-        },
-        {
-          "name": "درس ٠٧",
-          "steps": [
-            "active",
-            "pending",
-            "pending",
-            "pending"
-          ]
-        },
-        {
-          "name": "درس ٠٨",
-          "steps": [
-            "done",
-            "done",
-            "done",
-            "done"
-          ],
-          "closed": true
-        },
-        {
-          "name": "درس ١٠",
-          "steps": [
-            "active",
-            "pending",
-            "pending",
-            "pending"
-          ]
-        },
-        {
-          "name": "درس ١١",
-          "steps": [
-            "pending",
-            "pending",
-            "pending",
-            "pending"
-          ]
-        },
-        {
-          "name": "درس ١٢",
-          "steps": [
-            "active",
-            "active",
-            "done",
-            "done"
-          ]
-        }
-      ],
-      "note": "الشارات اتصلحت — خلفية صلبة #0b1f18 ونص أبيض، والتباين ١٧.١٧ في الوضعين. الحكم للمراجع البصري."
-    },
-    {
-      "id": "gp",
-      "title": "تطبيقات GP",
-      "title_en": "General Practice",
-      "tasks": [
-        {
-          "name": "تطبيقات GP",
-          "note": "اتعالجوا لغويًا — إعادة قياس تباين على الثيمات شغالة"
-        }
-      ],
-      "count": {
-        "done": 7,
-        "total": 65
-      },
-      "note": "٤٨٧ مخالفة اتلقطت في الثيمات غير الافتراضية — مفيش ملف بيتحسب خلص قبل ما يعدّي كل ثيماته"
-    },
-    {
-      "id": "photos",
-      "title": "صور الأدوية",
-      "title_en": "Drug box photos",
-      "tasks": [
-        {
-          "name": "الاكتئاب",
-          "count": {
-            "done": 43,
-            "total": 49
-          }
-        },
-        {
-          "name": "القلق",
-          "count": {
-            "done": 43,
-            "total": 73
-          }
-        },
-        {
-          "name": "الذهان",
-          "count": {
-            "done": 42,
-            "total": 67
-          }
-        }
-      ],
-      "count": {
-        "done": 128,
-        "total": 189
-      }
-    },
-    {
-      "id": "casedesk",
-      "title": "CaseDesk",
-      "title_en": "CaseDesk",
-      "tasks": [
-        {
-          "name": "CaseDesk",
-          "note": "v2.04 لايف: ٦٩ من ١٢٥ (٥٥٪) · v2.12 عند الناشر: ٨١ من ١٢٥ (٦٥٪)"
-        }
-      ],
-      "count": {
-        "done": 69,
-        "total": 125
-      }
-    },
-    {
-      "id": "dose",
-      "title": "حاسبة الجرعات",
-      "title_en": "Dose calculator",
-      "tasks": [
-        {
-          "name": "حاسبة الجرعات",
-          "pct": 100,
-          "steps": [
-            "done",
-            "done",
-            "done"
-          ]
-        }
-      ],
-      "step_names": [
-        "الكتالوج",
-        "قواعد الجرعة",
-        "الكلى والكبد"
-      ]
-    },
-    {
-      "id": "pharma",
-      "title": "الفارما",
-      "title_en": "Pharma",
-      "tasks": [
-        {
-          "name": "الفارما",
-          "pct": 100,
-          "steps": [
-            "done",
-            "done",
-            "done",
-            "done"
-          ]
-        }
-      ],
-      "step_names": [
-        "الصور",
-        "الجرعات",
-        "الأسعار",
-        "التصنيف"
-      ]
-    },
-    {
-      "id": "tools",
-      "title": "الأدوات",
-      "title_en": "Tools",
-      "tasks": [
-        {
-          "name": "سلّم التدرج",
-          "pct": 40,
-          "note": "نموذج القلق خلص · مستني موافقة محمد"
-        },
-        {
-          "name": "أداة التقييم المعرفي",
-          "step_names": [
-            "البناء",
-            "البنود",
-            "الرفع"
-          ],
-          "steps": [
-            "done",
-            "done",
-            "done"
-          ],
-          "pct": 100
-        },
-        {
-          "name": "جرد مصادر الأرقام",
-          "step_names": [
-            "الحصر",
-            "التحقق",
-            "التقرير"
-          ],
-          "steps": [
-            "done",
-            "done",
-            "done"
-          ],
-          "pct": 100,
-          "note": "١٦٧ رقم على ١٠ دروس"
-        },
-        {
-          "name": "صفحة اليوم في نوشن",
-          "step_names": [
-            "الصفحة"
-          ],
-          "steps": [
-            "done"
-          ],
-          "pct": 100
-        }
-      ],
-      "pct": 93
-    },
-    {
-      "id": "tasks",
-      "title": "مهام",
-      "title_en": "Tasks",
-      "tasks": [
-        {
-          "name": "فولدر سالم",
-          "step_names": [
-            "التجميع",
-            "الرفع"
-          ],
-          "steps": [
-            "done",
-            "pending"
-          ],
-          "pct": 50
-        }
-      ]
-    }
-  ]
-};
-</script>
 <script>
 (function(){
   "use strict";
@@ -578,6 +282,11 @@ const FALLBACK = {
             inner + '</span><span>' + esc(it.name) + '</span></li>';
         });
         var sameName = (t.name || "") === (g.title || "");
+        var bare = sameName && !c.items.length && !t.count && !(typeof t.pct === "number" && isFinite(t.pct));
+        if (bare) {
+          if (t.note) tasksHtml += '<div class="task"><p class="note">' + esc(t.note) + '</p></div>';
+          return;
+        }
         tasksHtml +=
           '<div class="task">' +
             '<div class="t-h">' + (sameName ? '<span></span>' : '<span class="t-name">' + esc(t.name) +
@@ -632,6 +341,27 @@ const FALLBACK = {
     else { label.textContent = "بيتصل…"; }
   }
 
+  function clearErr(){
+    var box = el("err");
+    if (box) box.innerHTML = "";
+  }
+
+  function showErr(hasData){
+    var box = el("err");
+    if (!box) return;
+    box.innerHTML =
+      '<div class="err" role="alert">' +
+        '<h3>' + (hasData ? "تعذر تحديث البيانات" : "تعذر تحميل البيانات — حدّث الصفحة") + '</h3>' +
+        '<p>' + (hasData
+          ? "الأرقام اللي تحت من آخر تحميل ناجح، ومش مضمون إنها لسه صح. حدّث الصفحة عشان تجيب آخر نسخة."
+          : "الصفحة بتقرا الأرقام من progress.json ومقدرتش توصله. مفيش أرقام معروضة لأن أي رقم قديم ممكن يكون غلط.") +
+        '</p>' +
+        '<button class="btn" id="retry" type="button">حدّث الصفحة</button>' +
+      '</div>';
+    var r = el("retry");
+    if (r) r.addEventListener("click", function(){ location.reload(); });
+  }
+
   function load(){
     if (state.inFlight) return;
     state.inFlight = true;
@@ -647,10 +377,17 @@ const FALLBACK = {
       state.lastFetchOk = Date.now();
       render(d);
       setNet(true);
+      clearErr();
     }).catch(function(){
-      setNet(false);
-      if (state.data) { render(state.data); }
-      else if (!state.shownFallback) { state.shownFallback = true; render(FALLBACK); }
+      setNet(false, state.data ? "مش متصل — بآخر نسخة" : "مش متصل");
+      if (state.data) {
+        render(state.data);
+      } else {
+        el("jump").innerHTML = "";
+        el("groups").innerHTML = "";
+        el("ov-steps").innerHTML = "";
+      }
+      showErr(!!state.data);
     }).then(function(){
       state.inFlight = false;
     });
@@ -658,7 +395,6 @@ const FALLBACK = {
 
   el("print").addEventListener("click", function(){ window.print(); });
 
-  render(FALLBACK);
   setNet(null);
   load();
   state.timer = setInterval(load, 60000);
