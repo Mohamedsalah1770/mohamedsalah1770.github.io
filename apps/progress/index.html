@@ -67,6 +67,7 @@ h1 .en{font-size:14px;font-weight:700;color:var(--mut);font-family:var(--mono);d
 .task:first-of-type{border-top:0;margin-top:0;padding-top:0}
 .t-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:6px}
 .t-name{font-size:14px;font-weight:700;color:var(--tx);overflow-wrap:anywhere}
+.badge{display:inline-block;font-size:12px;font-weight:700;border-radius:var(--r-pill);padding:1px 8px;margin-inline-start:4px;border:1px solid #1f5a45;background:rgba(52,211,153,.12);color:#8ff0c9;vertical-align:middle}
 .t-pct{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--acc);direction:ltr;unicode-bidi:isolate;flex:0 0 auto}
 .t-pct.zero{color:var(--mut)}
 .bar.sm{height:6px;margin-bottom:9px}
@@ -109,6 +110,7 @@ h1 .en{font-size:14px;font-weight:700;color:var(--mut);font-family:var(--mono);d
   .st.active .sd{border-color:#a9822a;color:#a9822a}
   .ov-pct,.t-pct,.grp-pct .p{color:#1f7a58}
   .sub,.ov-cap,.ov-meta,.ov-hint,.grp-pct,.note,.gnote,.foot{color:#333}
+  .badge{border-color:#7fbfa5;background:#eaf6f0;color:#0d2b20}
   .cnt{color:#111}
 }
 </style>
@@ -154,7 +156,7 @@ h1 .en{font-size:14px;font-weight:700;color:var(--mut);font-family:var(--mono);d
 
 <script>
 const FALLBACK = {
-  "updated_at": "2026-12-23T03:27:00+02:00",
+  "updated_at": "2026-12-23T03:39:00+02:00",
   "groups": [
     {
       "id": "lessons",
@@ -175,7 +177,8 @@ const FALLBACK = {
             "done",
             "active"
           ],
-          "pct": 87
+          "pct": 88,
+          "closed": true
         },
         {
           "name": "درس ٠٢",
@@ -205,7 +208,8 @@ const FALLBACK = {
             "done",
             "active"
           ],
-          "pct": 87
+          "pct": 88,
+          "closed": true
         },
         {
           "name": "درس ٠٥",
@@ -215,7 +219,8 @@ const FALLBACK = {
             "done",
             "active"
           ],
-          "pct": 87
+          "pct": 88,
+          "closed": true
         },
         {
           "name": "درس ٠٦",
@@ -225,7 +230,8 @@ const FALLBACK = {
             "done",
             "active"
           ],
-          "pct": 87
+          "pct": 88,
+          "closed": true
         },
         {
           "name": "درس ٠٧",
@@ -242,10 +248,11 @@ const FALLBACK = {
           "steps": [
             "done",
             "done",
-            "active",
-            "pending"
+            "done",
+            "active"
           ],
-          "pct": 62
+          "pct": 88,
+          "closed": true
         },
         {
           "name": "درس ١٠",
@@ -307,20 +314,20 @@ const FALLBACK = {
         {
           "name": "القلق",
           "count": {
-            "done": 38,
+            "done": 43,
             "total": 73
           }
         },
         {
           "name": "الذهان",
           "count": {
-            "done": 39,
+            "done": 42,
             "total": 67
           }
         }
       ],
       "count": {
-        "done": 120,
+        "done": 128,
         "total": 189
       }
     },
@@ -332,7 +339,7 @@ const FALLBACK = {
         {
           "name": "CaseDesk",
           "pct": 88,
-          "note": "v2.02 لايف · الأعراض ٤٣ حالة"
+          "note": "v2.02 لايف · الحالات اللي عندها أعراض ٥٣ · فاضل ٧٢"
         }
       ],
       "pct": 88
@@ -571,7 +578,8 @@ const FALLBACK = {
         var sameName = (t.name || "") === (g.title || "");
         tasksHtml +=
           '<div class="task">' +
-            '<div class="t-h">' + (sameName ? '<span></span>' : '<span class="t-name">' + esc(t.name) + '</span>') +
+            '<div class="t-h">' + (sameName ? '<span></span>' : '<span class="t-name">' + esc(t.name) +
+              (t.closed ? ' <span class="badge closed">مقفول</span>' : '') + '</span>') +
             '<span class="t-pct' + (x.pct === 0 ? " zero" : "") + '">' + pctText(x.pct) + '</span></div>' +
             '<div class="bar sm" role="progressbar" aria-valuenow="' + Math.round(x.pct) +
               '" aria-valuemin="0" aria-valuemax="100" aria-label="' + esc(t.name) + '"><i style="width:' + x.pct + '%"></i></div>' +
