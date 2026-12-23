@@ -163,7 +163,7 @@ h1 .en{font-size:14px;font-weight:700;color:var(--mut);font-family:var(--mono);d
 
 <script>
 const FALLBACK = {
-  "updated_at": "2026-12-23T04:02:00+02:00",
+  "updated_at": "2026-12-23T04:14:00+02:00",
   "groups": [
     {
       "id": "lessons",
@@ -210,9 +210,9 @@ const FALLBACK = {
             "done",
             "done",
             "done",
-            "active"
+            "done"
           ],
-          "awaiting": true
+          "closed": true
         },
         {
           "name": "درس ٠٥",
@@ -220,9 +220,9 @@ const FALLBACK = {
             "done",
             "done",
             "done",
-            "active"
+            "done"
           ],
-          "awaiting": true
+          "closed": true
         },
         {
           "name": "درس ٠٦",
@@ -230,9 +230,10 @@ const FALLBACK = {
             "done",
             "done",
             "done",
-            "done"
+            "active"
           ],
-          "closed": true
+          "closed": true,
+          "fixing": true
         },
         {
           "name": "درس ٠٧",
@@ -577,7 +578,8 @@ const FALLBACK = {
             '<div class="t-h">' + (sameName ? '<span></span>' : '<span class="t-name">' + esc(t.name) +
               (t.closed ? ' <span class="badge closed">مقفول</span>' : '') +
               (t.returned ? ' <span class="badge returned">رجع للمراجعة</span>' : '') +
-              (t.awaiting ? ' <span class="badge awaiting">عدّى · مستني الرفع</span>' : '') + '</span>') +
+              (t.awaiting ? ' <span class="badge awaiting">عدّى · مستني الرفع</span>' : '') +
+              (t.fixing ? ' <span class="badge returned">منشور · تصليح في المراجعة</span>' : '') + '</span>') +
             '<span class="t-pct' + (x.pct === 0 ? " zero" : "") + '">' + pctText(x.pct) + '</span></div>' +
             '<div class="bar sm" role="progressbar" aria-valuenow="' + Math.round(x.pct) +
               '" aria-valuemin="0" aria-valuemax="100" aria-label="' + esc(t.name) + '"><i style="width:' + x.pct + '%"></i></div>' +
