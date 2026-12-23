@@ -144,12 +144,12 @@ h1 .en{font-size:14px;font-weight:700;color:var(--mut);font-family:var(--mono);d
   <section class="card overall" aria-label="الإجمالي">
     <div>
       <div class="ov-pct" id="ov-pct">—<small>%</small></div>
-      <div class="ov-cap">تقدم مرجّح</div>
+      <div class="ov-cap">متوسط البلوكات</div>
     </div>
     <div>
       <div class="bar big"><i id="ov-bar"></i></div>
       <div class="ov-meta" id="ov-steps">…</div>
-      <p class="ov-hint">النسبة مرجّحة بعدد خطوات كل مهمة · العدّاد تحت عدد خطوات فعلي، فمش نفس الحساب.</p>
+      <p class="ov-hint">متوسط نسب البلوكات — كل بلوك وزنه واحد. البارات تحت هي الأساس، والرقم ده ملخّص سريع مش وزن شغل.</p>
       <div class="ov-status">
         <span class="pill" id="net"><span class="d"></span><span id="net-t">بيتصل…</span></span>
         <span id="upd">آخر تحديث: —</span>
@@ -238,7 +238,7 @@ h1 .en{font-size:14px;font-weight:700;color:var(--mut);font-family:var(--mono);d
   function render(data){
     if (!data || !Array.isArray(data.groups)) return;
     var groups = data.groups;
-    var totalSteps = 0, doneSteps = 0, activeSteps = 0, overallWeighted = 0, overallWeight = 0;
+    var totalSteps = 0, doneSteps = 0, activeSteps = 0, overallSum = 0, overallCount = 0;
 
     var jumpHtml = "";
     var mainHtml = "";
@@ -252,7 +252,7 @@ h1 .en{font-size:14px;font-weight:700;color:var(--mut);font-family:var(--mono);d
       });
       scored.sort(function(a, b){ return b.pct - a.pct; });
 
-      var gTotal = 0, gWeighted = 0, gDone = 0, gActive = 0, gWeight = 0;
+      var gTotal = 0, gWeighted = 0, gDone = 0, gActive = 0, gWeight = 0, gScore = 0;
       scored.forEach(function(x){
         var w = x.c.total || 1;
         gTotal += x.c.total;
@@ -260,17 +260,19 @@ h1 .en{font-size:14px;font-weight:700;color:var(--mut);font-family:var(--mono);d
         gWeighted += x.pct * w;
         gDone += x.c.done;
         gActive += x.c.active;
+        gScore += x.c.done + 0.5 * x.c.active;
         totalSteps += x.c.total;
         doneSteps += x.c.done;
         activeSteps += x.c.active;
       });
+      var gClosedCount = scored.filter(function(x){ return x.t.closed === true; }).length;
       var gPct = gWeight ? Math.round(gWeighted / gWeight) : 0;
       if (g.count && typeof g.count.done === "number" && typeof g.count.total === "number" && g.count.total > 0) {
         gPct = Math.round(g.count.done / g.count.total * 100);
       }
       if (typeof g.pct === "number" && isFinite(g.pct)) gPct = Math.max(0, Math.min(100, g.pct));
-      overallWeighted += gPct * gWeight;
-      overallWeight += gWeight;
+      overallSum += gPct;
+      overallCount += 1;
 
       jumpHtml += '<li><a href="#' + gid + '">' + esc(g.title || g.id || "") +
         ' <span class="n">' + num(gPct) + PCT + '</span></a></li>';
@@ -312,8 +314,10 @@ h1 .en{font-size:14px;font-weight:700;color:var(--mut);font-family:var(--mono);d
             (g.title_en && String(g.title_en).trim().toLowerCase() !== String(g.title || "").trim().toLowerCase()
               ? '<span class="en">' + esc(g.title_en) + '</span>' : '') + '</h2>' +
             '<div class="grp-pct"><span class="p">' + pctText(gPct) + '</span>' +
-            (gTotal ? '<span>' + num(gDone) + ' من ' + num(gTotal) + ' خطوة' +
-              (gActive ? ' · ' + num(gActive) + ' شغالة' : '') + '</span>' : '') + '</div>' +
+            '<span>' + (gTotal ? num(gScore) + ' من ' + num(gTotal) + ' خطوة' +
+              (gActive ? ' · ' + num(gActive) + ' شغالة' : '') : '') +
+              (gClosedCount ? (gTotal ? ' · ' : '') + num(gClosedCount) + ' من ' + num(tasks.length) + ' مقفول' : '') +
+            '</span></div>' +
           '</div>' +
           '<div class="bar" role="progressbar" aria-valuenow="' + gPct + '" aria-valuemin="0" aria-valuemax="100" aria-label="' +
             esc(g.title || "") + '"><i style="width:' + gPct + '%"></i></div>' +
@@ -326,12 +330,11 @@ h1 .en{font-size:14px;font-weight:700;color:var(--mut);font-family:var(--mono);d
     el("jump").innerHTML = jumpHtml;
     el("groups").innerHTML = mainHtml || '<p class="empty">مفيش مجموعات في الداتا.</p>';
 
-    var ovPct = overallWeight ? Math.round(overallWeighted / overallWeight) : 0;
+    var ovPct = overallCount ? Math.round(overallSum / overallCount) : 0;
     el("ov-pct").innerHTML = num(ovPct) + '<small>' + PCT + '</small>';
     el("ov-bar").style.width = ovPct + "%";
     var ov = el("ov-steps");
-    ov.innerHTML = '<b>' + num(doneSteps) + '</b> من <b>' + num(totalSteps) + '</b> خطوة خلصت' +
-      (activeSteps ? ' · <b>' + num(activeSteps) + '</b> شغالة دلوقتي' : '');
+    ov.innerHTML = 'متوسط <b>' + num(overallCount) + '</b> بلوك · كل بلوك وزنه واحد';
 
     el("upd").textContent = lat(fmtUpdated(data.updated_at));
   }
