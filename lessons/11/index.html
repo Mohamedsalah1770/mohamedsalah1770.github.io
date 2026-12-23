@@ -10525,5 +10525,60 @@ html[data-mode="light"] body .ex-nb:not(#x){
 <style id="dxw-bidi-final-css">
 html body .ltr-iso[dir="ltr"]:not(#x){unicode-bidi:isolate!important;direction:ltr!important;white-space:normal}
 </style>
+<style id="dxw-num-css">bdi.dxw-num{unicode-bidi:isolate-override!important;direction:ltr!important;white-space:nowrap}</style>
+<script id="dxw-num-wrap">
+(function(){
+  if(window.__dxwNumWrap) return; window.__dxwNumWrap=1;
+  var ARD=/[٠-٩]/, ARA=/[\u0621-\u064A]/;
+  var RE=/[٠-٩0-9]+[ \u00A0]?[–—ـ\/±-][ \u00A0]?[٠-٩0-9]+[ \u00A0]?[%٪]?/g;
+  function fixNode(t){
+    var v=t.nodeValue; if(!v||v.length<3) return;
+    RE.lastIndex=0; if(!RE.test(v)) return;
+    var p=t.parentNode; if(!p) return;
+    var tag=p.nodeName;
+    if(tag==='SCRIPT'||tag==='STYLE'||tag==='BDI'||tag==='TEXTAREA') return;
+    if(p.closest && p.closest('bdi.dxw-num')) return;
+    RE.lastIndex=0;
+    var frag=document.createDocumentFragment(),last=0,m;
+    while((m=RE.exec(v))){
+      var s=m.index, e=s+m[0].length, txt=m[0];
+      var arabic=ARD.test(txt);
+      if(!arabic){
+        var ctx=v.slice(Math.max(0,s-18),Math.min(v.length,e+18));
+        if(!ARA.test(ctx)) continue;
+      }
+      if(s>last) frag.appendChild(document.createTextNode(v.slice(last,s)));
+      var b=document.createElement('bdi'); b.className='dxw-num'; b.setAttribute('dir','ltr');
+      b.textContent=txt; frag.appendChild(b); last=e;
+    }
+    if(!last) return;
+    if(last<v.length) frag.appendChild(document.createTextNode(v.slice(last)));
+    p.replaceChild(frag,t);
+  }
+  function walk(root){
+    if(!root) return;
+    if(root.nodeType===3){ fixNode(root); return; }
+    if(root.nodeType!==1) return;
+    if(root.classList && root.classList.contains('dxw-num')) return;
+    var tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null,false),n,batch=[];
+    while(n=tw.nextNode()) batch.push(n);
+    for(var i=0;i<batch.length;i++) fixNode(batch[i]);
+  }
+  function boot(){ try{ walk(document.body); }catch(e){} }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
+  setTimeout(boot,400); setTimeout(boot,1500); setTimeout(boot,4000);
+  new MutationObserver(function(muts){
+    for(var i=0;i<muts.length;i++){
+      var mu=muts[i];
+      if(mu.type==='characterData'){ fixNode(mu.target); continue; }
+      for(var j=0;j<mu.addedNodes.length;j++){
+        var nd=mu.addedNodes[j];
+        if(nd.nodeType===1) walk(nd); else if(nd.nodeType===3) fixNode(nd);
+      }
+    }
+  }).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
+})();
+</script>
+
 </body>
  </html>
