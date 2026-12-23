@@ -154,7 +154,7 @@ h1 .en{font-size:14px;font-weight:700;color:var(--mut);font-family:var(--mono);d
 
 <script>
 const FALLBACK = {
-  "updated_at": "2026-12-23T03:17:00+02:00",
+  "updated_at": "2026-12-23T03:23:00+02:00",
   "groups": [
     {
       "id": "lessons",
@@ -301,7 +301,7 @@ const FALLBACK = {
         {
           "name": "الاكتئاب",
           "count": {
-            "done": 17,
+            "done": 43,
             "total": 49
           }
         },
@@ -320,7 +320,10 @@ const FALLBACK = {
           }
         }
       ],
-      "pct": 50
+      "count": {
+        "done": 120,
+        "total": 189
+      }
     },
     {
       "id": "casedesk",
@@ -547,6 +550,9 @@ const FALLBACK = {
         activeSteps += x.c.active;
       });
       var gPct = gWeight ? Math.round(gWeighted / gWeight) : 0;
+      if (g.count && typeof g.count.done === "number" && typeof g.count.total === "number" && g.count.total > 0) {
+        gPct = Math.round(g.count.done / g.count.total * 100);
+      }
       if (typeof g.pct === "number" && isFinite(g.pct)) gPct = Math.max(0, Math.min(100, g.pct));
       overallWeighted += gPct * gWeight;
       overallWeight += gWeight;
@@ -587,6 +593,7 @@ const FALLBACK = {
           '</div>' +
           '<div class="bar" role="progressbar" aria-valuenow="' + gPct + '" aria-valuemin="0" aria-valuemax="100" aria-label="' +
             esc(g.title || "") + '"><i style="width:' + gPct + '%"></i></div>' +
+          (g.count ? '<p class="cnt">' + num(g.count.done) + ' من ' + num(g.count.total) + '</p>' : '') +
           (g.note ? '<p class="gnote">' + esc(g.note) + '</p>' : '') +
           '<div class="tasks">' + tasksHtml + '</div>' +
         '</section>';
