@@ -1,0 +1,2996 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="arterial" data-mode="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Section 12: ABG Interpretation &amp; Respiratory ER | موسوعة غازات الدم الشرياني وطوارئ التنفس بالسوق المصري</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       DECOUPLED SPECIALTY THEME PALETTES + INDEPENDENT DARK MODE
+       4 Specialty Palettes:
+       1. arterial    -> Arterial Crimson / Ruby Red (Default ABG Theme)
+       2. pulmo       -> Alveolar Oxygen Cyan / Sapphire Blue
+       3. electrolyte -> Acid-Base & Potassium Emerald / Teal
+       4. ventilator  -> ICU Ventilator & BiPAP Royal Indigo / Violet
+       ========================================================================== */
+    :root,
+    html[data-theme="arterial"] {
+      --primary: #dc2626;
+      --primary-hover: #b91c1c;
+      --primary-soft: #fee2e2;
+      --primary-border: #fca5a5;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --hero-grad-1: #7f1d1d;
+      --hero-grad-2: #dc2626;
+      --hero-grad-3: #1e3a8a;
+    }
+
+    html[data-theme="pulmo"] {
+      --primary: #0284c7;
+      --primary-hover: #0369a1;
+      --primary-soft: #e0f2fe;
+      --primary-border: #7dd3fc;
+      --accent: #0d9488;
+      --accent-soft: #ccfbf1;
+      --hero-grad-1: #0c4a6e;
+      --hero-grad-2: #0284c7;
+      --hero-grad-3: #0f766e;
+    }
+
+    html[data-theme="electrolyte"] {
+      --primary: #0f766e;
+      --primary-hover: #115e59;
+      --primary-soft: #ccfbf1;
+      --primary-border: #5eead4;
+      --accent: #d97706;
+      --accent-soft: #fef3c7;
+      --hero-grad-1: #134e4a;
+      --hero-grad-2: #0f766e;
+      --hero-grad-3: #b45309;
+    }
+
+    html[data-theme="ventilator"] {
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #e0e7ff;
+      --primary-border: #a5b4fc;
+      --accent: #e11d48;
+      --accent-soft: #ffe4e6;
+      --hero-grad-1: #312e81;
+      --hero-grad-2: #4f46e5;
+      --hero-grad-3: #9d174d;
+    }
+
+    /* LIGHT MODE SURFACES (Default) */
+    html[data-mode="light"] {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-muted: #f1f5f9;
+      --bg-elevated: #ffffff;
+      --text-main: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.09);
+      --trade-bg: #dcfce7;
+      --trade-text: #14532d;
+      --trade-border: #86efac;
+      --generic-bg: #f3e8ff;
+      --generic-text: #581c87;
+      --generic-border: #d8b4fe;
+      --en-bg: #f1f5f9;
+      --en-text: #0f172a;
+      --en-border: #cbd5e1;
+      --danger-bg: #fef2f2;
+      --danger-text: #991b1b;
+      --danger-border: #fca5a5;
+      --warn-bg: #fffbeb;
+      --warn-text: #92400e;
+      --warn-border: #fcd34d;
+      --success-bg: #f0fdf4;
+      --success-text: #166534;
+      --success-border: #86efac;
+      --info-bg: #eff6ff;
+      --info-text: #1e40af;
+      --info-border: #93c5fd;
+    }
+
+    /* DARK MODE SURFACES (Independent of chosen specialty theme) */
+    html[data-mode="dark"] {
+      --bg-page: #0b1120;
+      --bg-card: #111827;
+      --bg-muted: #1e293b;
+      --bg-elevated: #1f2937;
+      --text-main: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-color: #1e293b;
+      --border-strong: #334155;
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.45);
+      --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.6);
+      --trade-bg: rgba(22, 163, 74, 0.22);
+      --trade-text: #86efac;
+      --trade-border: #22c55e;
+      --generic-bg: rgba(147, 51, 234, 0.24);
+      --generic-text: #e9d5ff;
+      --generic-border: #a855f7;
+      --en-bg: rgba(30, 41, 59, 0.9);
+      --en-text: #e2e8f0;
+      --en-border: #475569;
+      --danger-bg: rgba(153, 27, 27, 0.25);
+      --danger-text: #fecaca;
+      --danger-border: #ef4444;
+      --warn-bg: rgba(146, 64, 14, 0.25);
+      --warn-text: #fde68a;
+      --warn-border: #f59e0b;
+      --success-bg: rgba(22, 101, 52, 0.25);
+      --success-text: #bbf7d0;
+      --success-border: #22c55e;
+      --info-bg: rgba(30, 64, 175, 0.25);
+      --info-text: #bfdbfe;
+      --info-border: #3b82f6;
+      --primary-soft: rgba(239, 68, 68, 0.16);
+      --accent-soft: rgba(56, 189, 248, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.8;
+      font-size: 16px;
+      transition: background 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+    }
+
+    /* ==========================================================================
+       NON-STICKY TOP UTILITY BAR (Stays at the top of the page only)
+       ========================================================================== */
+    .top-utility-bar {
+      position: relative;
+      z-index: 50;
+      background: var(--bg-card);
+      border-bottom: 2px solid var(--border-strong);
+      padding: 0.75rem 1.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .utility-inner {
+      max-width: 1420px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+
+    .brand-cluster {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, var(--hero-grad-1), var(--hero-grad-2));
+      color: #fff;
+      font-weight: 900;
+      font-size: 0.84rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 10px;
+      letter-spacing: 0.4px;
+      white-space: nowrap;
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--text-main);
+    }
+
+    .controls-cluster {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .search-box {
+      position: relative;
+      min-width: 230px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-muted);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.88rem;
+    }
+
+    .search-box input:focus {
+      outline: 2px solid var(--primary);
+      background: var(--bg-card);
+    }
+
+    .theme-pills {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: var(--bg-muted);
+      padding: 0.25rem 0.4rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+    }
+
+    .theme-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.28rem 0.65rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .theme-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .mode-toggle-btn {
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-muted);
+      color: var(--text-main);
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 0.38rem 0.85rem;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.2s;
+    }
+
+    .mode-toggle-btn:hover {
+      border-color: var(--primary);
+    }
+
+    /* ==========================================================================
+       HERO BANNER & HIGH-YIELD PHYSIOLOGICAL KPIs
+       ========================================================================== */
+    .hero-banner {
+      background: linear-gradient(135deg, var(--hero-grad-1) 0%, var(--hero-grad-2) 55%, var(--hero-grad-3) 100%);
+      color: #ffffff;
+      padding: 1.8rem 1.25rem 1.5rem;
+      border-bottom: 3px solid var(--primary-border);
+    }
+
+    .hero-inner {
+      max-width: 1420px;
+      margin: 0 auto;
+    }
+
+    .hero-tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-pill {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.2rem 0.7rem;
+      border-radius: 999px;
+      direction: ltr;
+    }
+
+    .hero-title {
+      font-size: 1.7rem;
+      font-weight: 900;
+      line-height: 1.35;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-subtitle {
+      font-size: 0.96rem;
+      opacity: 0.95;
+      max-width: 1180px;
+      margin-bottom: 1.2rem;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(215px, 100%), 1fr));
+      gap: 0.75rem;
+    }
+
+    .kpi-card {
+      background: rgba(15, 23, 42, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 12px;
+      padding: 0.7rem 0.9rem;
+      backdrop-filter: blur(6px);
+    }
+
+    .kpi-label {
+      font-size: 0.76rem;
+      opacity: 0.85;
+      font-weight: 700;
+    }
+
+    .kpi-val {
+      font-size: 1.03rem;
+      font-weight: 900;
+      direction: ltr;
+      text-align: right;
+      color: #fef08a;
+      margin-top: 0.15rem;
+    }
+
+    .kpi-sub {
+      font-size: 0.75rem;
+      opacity: 0.9;
+      margin-top: 0.1rem;
+    }
+
+    /* ==========================================================================
+       MAIN NAVIGATION TABS (Non-sticky so scrolling stays unobstructed)
+       ========================================================================== */
+    .main-nav-wrap {
+      max-width: 1420px;
+      margin: 1rem auto 0;
+      padding: 0 1.25rem;
+    }
+
+    .main-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      background: var(--bg-card);
+      padding: 0.55rem;
+      border-radius: 14px;
+      border: 1.5px solid var(--border-strong);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tab-btn {
+      flex: 1 1 auto;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 0.65rem 0.95rem;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+    }
+
+    .tab-btn:hover {
+      background: var(--bg-muted);
+      color: var(--text-main);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(220, 38, 38, 0.28);
+    }
+
+    /* ==========================================================================
+       CONTAINER & TAB PANELS
+       ========================================================================== */
+    .container {
+      max-width: 1420px;
+      margin: 1.25rem auto 4rem;
+      padding: 0 1.25rem;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+      animation: fadeIn 0.22s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       MEDICAL TERMS, TRADE (GREEN) & GENERIC (PURPLE) PILLS
+       ========================================================================== */
+    .en-term {
+      display: inline-block;
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+      direction: ltr;
+      background: var(--en-bg);
+      color: var(--en-text);
+      border: 1px solid var(--en-border);
+      padding: 0.04rem 0.42rem;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.87em;
+      margin: 0 2px;
+    }
+
+    .trade-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--trade-bg);
+      color: var(--trade-text);
+      border: 1.5px solid var(--trade-border);
+      padding: 0.08rem 0.55rem;
+      border-radius: 7px;
+      font-weight: 800;
+      font-size: 0.88em;
+      direction: ltr;
+      margin: 0 2px;
+    }
+
+    .generic-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--generic-bg);
+      color: var(--generic-text);
+      border: 1.5px solid var(--generic-border);
+      padding: 0.08rem 0.55rem;
+      border-radius: 7px;
+      font-weight: 800;
+      font-size: 0.88em;
+      direction: ltr;
+      margin: 0 2px;
+    }
+
+    .brand-crown {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: var(--trade-bg);
+      color: var(--trade-text);
+      border: 1.5px solid #f59e0b;
+      padding: 0.08rem 0.55rem;
+      border-radius: 7px;
+      font-weight: 900;
+      font-size: 0.87em;
+      direction: ltr;
+      margin: 0 2px;
+    }
+
+    /* ==========================================================================
+       CARDS, MICRO-SECTIONS, TABLES, & CALLOUT BOXES
+       ========================================================================== */
+    .sub-jump-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.2rem;
+      background: var(--bg-card);
+      padding: 0.65rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+    }
+
+    .jump-chip {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-muted);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.79rem;
+      font-weight: 700;
+      padding: 0.34rem 0.68rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .jump-chip:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .micro-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-strong);
+      border-right: 6px solid var(--primary);
+      border-radius: 16px;
+      padding: 1.35rem 1.45rem;
+      margin-bottom: 1.4rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .micro-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      border-bottom: 2px solid var(--border-color);
+      padding-bottom: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .micro-badge {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 900;
+      font-size: 0.78rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 8px;
+      direction: ltr;
+    }
+
+    .micro-title {
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: var(--text-main);
+      flex: 1;
+    }
+
+    .sub-heading {
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 1rem 0 0.55rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .clinical-list {
+      list-style: none;
+      padding-right: 0.3rem;
+    }
+
+    .clinical-list li {
+      position: relative;
+      padding-right: 1.25rem;
+      margin-bottom: 0.65rem;
+      color: var(--text-secondary);
+    }
+
+    .clinical-list li::before {
+      content: "◆";
+      position: absolute;
+      right: 0;
+      top: 0;
+      color: var(--primary);
+      font-size: 0.8rem;
+    }
+
+    .formula-box {
+      background: var(--bg-muted);
+      border: 2px dashed var(--primary);
+      border-radius: 12px;
+      padding: 0.9rem 1.1rem;
+      margin: 0.85rem 0;
+      font-weight: 800;
+      direction: ltr;
+      text-align: left;
+      font-family: 'Segoe UI', monospace, sans-serif;
+    }
+
+    .pearl-box {
+      background: var(--warn-bg);
+      border: 1.5px solid var(--warn-border);
+      border-right: 6px solid #f59e0b;
+      color: var(--warn-text);
+      padding: 1rem 1.15rem;
+      border-radius: 12px;
+      margin-top: 1rem;
+    }
+
+    .trap-box {
+      background: var(--danger-bg);
+      border: 1.5px solid var(--danger-border);
+      border-right: 6px solid #dc2626;
+      color: var(--danger-text);
+      padding: 1rem 1.15rem;
+      border-radius: 12px;
+      margin-top: 0.9rem;
+    }
+
+    .safe-box {
+      background: var(--success-bg);
+      border: 1.5px solid var(--success-border);
+      border-right: 6px solid #16a34a;
+      color: var(--success-text);
+      padding: 1rem 1.15rem;
+      border-radius: 12px;
+      margin-top: 0.9rem;
+    }
+
+    .english-quote {
+      display: block;
+      direction: ltr;
+      text-align: left;
+      font-family: 'Segoe UI', sans-serif;
+      font-weight: 800;
+      background: rgba(15, 23, 42, 0.08);
+      padding: 0.55rem 0.85rem;
+      border-left: 4px solid var(--primary);
+      border-radius: 6px;
+      margin-top: 0.55rem;
+      font-size: 0.9rem;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1rem 0;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-strong);
+    }
+
+    table.clinical-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+      background: var(--bg-card);
+    }
+
+    table.clinical-table th {
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 0.75rem 0.9rem;
+      text-align: right;
+      border-bottom: 2px solid var(--border-strong);
+    }
+
+    table.clinical-table td {
+      padding: 0.72rem 0.9rem;
+      border-bottom: 1px solid var(--border-color);
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      vertical-align: top;
+    }
+
+    table.clinical-table tr:nth-child(even) td {
+      background: var(--bg-muted);
+    }
+
+    /* ==========================================================================
+       CALCULATOR GRID & INTERACTIVE PANELS (TAB 2)
+       ========================================================================== */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 520px) {
+      .calc-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .calc-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-strong);
+      border-top: 5px solid var(--primary);
+      border-radius: 16px;
+      padding: 1.25rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .calc-title {
+      font-size: 1.06rem;
+      font-weight: 900;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(135px, 100%), 1fr));
+      gap: 0.65rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.28rem;
+    }
+
+    .form-group label {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--text-secondary);
+    }
+
+    .form-group input,
+    .form-group select {
+      padding: 0.5rem 0.65rem;
+      border-radius: 9px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-muted);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .calc-result {
+      background: var(--bg-muted);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 0.95rem 1.05rem;
+      font-size: 0.9rem;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .preset-chip {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-muted);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.22rem 0.55rem;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .preset-chip:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* ==========================================================================
+       STEPWISE CLINICAL TREATMENT ALGORITHMS (100% PURE ENGLISH + KEEP/ADD/SWITCH)
+       ========================================================================== */
+    .en-pane {
+      direction: ltr;
+      text-align: left;
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.7;
+    }
+
+    .step-line-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-strong);
+      border-left: 6px solid var(--primary);
+      border-radius: 14px;
+      padding: 1.1rem 1.25rem;
+      margin-bottom: 1rem;
+      box-shadow: var(--shadow-sm);
+      direction: ltr;
+      text-align: left;
+    }
+
+    .step-line-card.line-2 { border-left-color: #d97706; }
+    .step-line-card.line-3 { border-left-color: #dc2626; }
+
+    .step-status-banner {
+      background: var(--bg-muted);
+      border: 1px dashed var(--border-strong);
+      border-radius: 10px;
+      padding: 0.65rem 0.9rem;
+      margin: 0.55rem 0 0.75rem;
+      font-size: 0.9rem;
+    }
+
+    .act-keep {
+      display: inline-block;
+      background: #dcfce7;
+      color: #166534;
+      border: 1.5px solid #86efac;
+      padding: 1px 8px;
+      border-radius: 6px;
+      font-weight: 900;
+      font-size: 0.8rem;
+    }
+
+    .act-addon {
+      display: inline-block;
+      background: #f3e8ff;
+      color: #6b21a8;
+      border: 1.5px solid #d8b4fe;
+      padding: 1px 8px;
+      border-radius: 6px;
+      font-weight: 900;
+      font-size: 0.8rem;
+    }
+
+    .act-switch {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1.5px solid #fcd34d;
+      padding: 1px 8px;
+      border-radius: 6px;
+      font-weight: 900;
+      font-size: 0.8rem;
+    }
+
+    .act-stop {
+      display: inline-block;
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1.5px solid #fca5a5;
+      padding: 1px 8px;
+      border-radius: 6px;
+      font-weight: 900;
+      font-size: 0.8rem;
+    }
+
+    .ar-counsel-box {
+      direction: rtl;
+      text-align: right;
+      font-family: 'Cairo', sans-serif;
+      background: var(--primary-soft);
+      border-right: 4px solid var(--primary);
+      padding: 0.65rem 0.9rem;
+      border-radius: 8px;
+      margin-top: 0.75rem;
+      color: var(--text-main);
+      font-size: 0.9rem;
+    }
+
+    /* ==========================================================================
+       HIGH-CONTRAST SVG ATLAS & MODAL
+       ========================================================================== */
+    .atlas-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(480px, 100%), 1fr));
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 560px) {
+      .atlas-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .atlas-card {
+      background: #0f172a;
+      color: #f8fafc;
+      border: 2px solid #334155;
+      border-radius: 16px;
+      padding: 1rem;
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .atlas-card:hover {
+      transform: translateY(-2px);
+      border-color: #38bdf8;
+    }
+
+    .atlas-card h4 {
+      color: #f8fafc;
+      margin-bottom: 0.5rem;
+      font-size: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .svg-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.88);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .svg-modal-backdrop.open {
+      display: flex;
+    }
+
+    .svg-modal-box {
+      background: #0f172a;
+      border: 2px solid #38bdf8;
+      border-radius: 16px;
+      max-width: 1100px;
+      width: 100%;
+      padding: 1.25rem;
+      color: #f8fafc;
+    }
+
+    /* ==========================================================================
+       SCROLL TO TOP FAB
+       ========================================================================== */
+    .scroll-top-fab {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      z-index: 900;
+      background: var(--primary);
+      color: #ffffff;
+      border: 2px solid #ffffff;
+      border-radius: 999px;
+      padding: 0.5rem 0.95rem;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      box-shadow: var(--shadow-md);
+      display: none;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .scroll-top-fab.visible {
+      display: inline-flex;
+    }
+
+    .btn-action {
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.86rem;
+      padding: 0.5rem 0.95rem;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    .btn-action:hover {
+      background: var(--primary-hover);
+    }
+  
+    /* fix (measured <480): tables scrolled inside their card; stack each row with its column label instead */
+    @media (max-width: 480px) {
+      .table-responsive{overflow-x:visible}
+      table.clinical-table{display:block;width:100%}
+      table.clinical-table thead{display:none}
+      table.clinical-table tbody,table.clinical-table tr{display:block;width:100%}
+      table.clinical-table tr{border:1px solid var(--border);border-radius:10px;margin-bottom:0.6rem;padding:0.35rem 0.5rem;background:var(--bg-surface)}
+      table.clinical-table td{display:flex;flex-wrap:wrap;gap:0.35rem;border:0;border-bottom:1px dashed var(--border);padding:0.35rem 0;width:100%}
+      table.clinical-table td:last-child{border-bottom:0}
+      table.clinical-table td::before{content:attr(data-label);font-weight:800;color:var(--text-muted);flex:0 0 auto;max-width:100%}
+      table.clinical-table td:not([data-label])::before{content:none}
+    }
+
+    /* fix (measured 320/390): brand badge could not shrink inside the utility bar -> page-wide horizontal scroll */
+    .brand-badge{white-space:normal;overflow-wrap:anywhere;max-width:100%}
+    .brand-cluster{flex-wrap:wrap;min-width:0;max-width:100%}
+    .utility-inner{min-width:0;max-width:100%}
+    .util-btn{max-width:100%;white-space:normal}
+    .originator-pill{white-space:normal;max-width:100%}
+
+    /* fix (measured 320/390): .sub-heading could not wrap -> clipped text and page-wide overflow */
+    .sub-heading{white-space:normal;overflow-wrap:anywhere;max-width:100%;min-width:0}
+    .micro-card{min-width:0}
+    .micro-body{min-width:0}
+
+    /* fix (measured 320): tracker/utility inner rows could not shrink */
+    .study-tracker-inner,.utility-inner,.domain-grid{min-width:0;max-width:100%}
+    .study-tracker-inner{flex-wrap:wrap}
+    .study-tracker-bar{min-width:0;max-width:100%}
+
+    /* fix (measured 320): grid/flex children kept their min-content width and pushed the page */
+    .domain-grid > *,.study-tracker-inner > *,.tracker-stats > *,.case-header > *{min-width:0;max-width:100%}
+    .domain-box,.tracker-stats,.case-card,.case-header,.examiner-script-box,.viva-box{min-width:0;max-width:100%;overflow-wrap:anywhere}
+    .tracker-stats{flex-wrap:wrap}
+
+    /* fix (measured 320): utility bar children kept min-content width */
+    .utility-inner{flex-wrap:wrap;min-width:0;max-width:100%}
+    .utility-inner > *{min-width:0;max-width:100%}
+    .brand-cluster{min-width:0;max-width:100%;flex-wrap:wrap}
+    .brand-title{min-width:0;max-width:100%;overflow-wrap:anywhere}
+    .util-label,.util-btn{max-width:100%;white-space:normal;min-width:0}
+    .top-utility-bar{min-width:0;max-width:100%}
+</style>
+<style id="gp-min-font">
+/* clause 177: smallest readable text is 12px (was 11.2-11.97px) */
+@media screen{
+ .tab-badge,.trade-pill,.generic-pill,.math-pill,.en-term,.sub-badge,.dose-lbl,.dose-cite,
+ .tag,.hero-pill,.kpi-sub,.bookmark-mini-btn,.micro-badge,.chip,.pill{font-size:12px} .exec-card,.exec-card p,.exec-card div,.exec-card span,.exec-card bdi{font-size:12px!important}
+}
+</style>
+
+
+<style id="gp-contrast">
+body > section.hero-banner > div.hero-inner > div.hero-tag-row:nth-of-type(1) > span.hero-pill:nth-of-type(1){background-image:none!important;background-color:#934141!important}
+body > section.hero-banner > div.hero-inner > div.hero-tag-row:nth-of-type(1) > span.hero-pill:nth-of-type(2){background-image:none!important;background-color:#934141!important}
+body > section.hero-banner > div.hero-inner > div.hero-tag-row:nth-of-type(1) > span.hero-pill:nth-of-type(3){background-image:none!important;background-color:#934141!important}
+body > section.hero-banner > div.hero-inner > div.hero-tag-row:nth-of-type(1) > span.hero-pill:nth-of-type(4){background-image:none!important;background-color:#934141!important}
+body > section.hero-banner > div.hero-inner > div.hero-tag-row:nth-of-type(1) > span.hero-pill:nth-of-type(5){background-image:none!important;background-color:#934141!important}
+</style>
+
+
+
+<style id="gp-contrast-dark">
+html[data-mode="dark"][data-mode="dark"][data-mode="dark"][data-mode="dark"] #ms3 > p{color:#7E828C!important}
+html[data-mode="dark"][data-mode="dark"][data-mode="dark"][data-mode="dark"] #ms3 > p > strong:nth-of-type(1){color:#7E828C!important}
+html[data-mode="dark"][data-mode="dark"][data-mode="dark"][data-mode="dark"] #ms3 > p > strong:nth-of-type(2){color:#7E828C!important}
+html[data-mode="dark"][data-mode="dark"][data-mode="dark"][data-mode="dark"] #ms3 > p > strong:nth-of-type(3){color:#7E828C!important}
+html[data-mode="dark"][data-mode="dark"][data-mode="dark"][data-mode="dark"] #ms1 > div.formula-box:nth-of-type(2){color:#8D9099!important}
+html[data-mode="dark"][data-mode="dark"][data-mode="dark"][data-mode="dark"] #ms5 > div.formula-box:nth-of-type(2){color:#8D9099!important}
+html[data-mode="dark"][data-mode="dark"][data-mode="dark"][data-mode="dark"] #ms6 > div.formula-box:nth-of-type(2){color:#8D9099!important}
+html[data-mode="dark"][data-mode="dark"][data-mode="dark"][data-mode="dark"] #ms8 > div.formula-box:nth-of-type(2){color:#8D9099!important}
+html[data-mode="dark"][data-mode="dark"][data-mode="dark"][data-mode="dark"] #topUtilityBar > div.utility-inner > div.controls-cluster:nth-of-type(2) > div.theme-pills:nth-of-type(2) > button.theme-btn:nth-of-type(2){color:#89919D!important}
+html[data-mode="dark"][data-mode="dark"][data-mode="dark"][data-mode="dark"] #topUtilityBar > div.utility-inner > div.controls-cluster:nth-of-type(2) > div.theme-pills:nth-of-type(2) > button.theme-btn:nth-of-type(3){color:#89919D!important}
+html[data-mode="dark"][data-mode="dark"][data-mode="dark"][data-mode="dark"] #topUtilityBar > div.utility-inner > div.controls-cluster:nth-of-type(2) > div.theme-pills:nth-of-type(2) > button.theme-btn:nth-of-type(4){color:#89919D!important}
+html[data-mode="dark"][data-mode="dark"][data-mode="dark"][data-mode="dark"] body > nav.main-nav-wrap > div.main-tabs > button.tab-btn:nth-of-type(2){color:#798390!important}
+html[data-mode="dark"][data-mode="dark"][data-mode="dark"][data-mode="dark"] body > nav.main-nav-wrap > div.main-tabs > button.tab-btn:nth-of-type(3){color:#798390!important}
+html[data-mode="dark"][data-mode="dark"][data-mode="dark"][data-mode="dark"] body > nav.main-nav-wrap > div.main-tabs > button.tab-btn:nth-of-type(4){color:#798390!important}
+html[data-mode="dark"][data-mode="dark"][data-mode="dark"][data-mode="dark"] body > nav.main-nav-wrap > div.main-tabs > button.tab-btn:nth-of-type(5){color:#798390!important}
+html[data-mode="dark"][data-mode="dark"][data-mode="dark"][data-mode="dark"] body > nav.main-nav-wrap > div.main-tabs > button.tab-btn:nth-of-type(6){color:#798390!important}
+html[data-mode="dark"][data-mode="dark"][data-mode="dark"][data-mode="dark"] #ms1 > h3.sub-heading:nth-of-type(1){color:#E24E4E!important}
+html[data-mode="dark"][data-mode="dark"][data-mode="dark"][data-mode="dark"] #ms1 > h3.sub-heading:nth-of-type(2){color:#E24E4E!important}
+html[data-mode="dark"][data-mode="dark"][data-mode="dark"][data-mode="dark"] #ms1 > h3.sub-heading:nth-of-type(3){color:#E24E4E!important}
+html[data-mode="dark"][data-mode="dark"][data-mode="dark"][data-mode="dark"] #ms2 > h3.sub-heading:nth-of-type(1){color:#E24E4E!important}
+html[data-mode="dark"][data-mode="dark"][data-mode="dark"][data-mode="dark"] #ms2 > h3.sub-heading:nth-of-type(2){color:#E24E4E!important}
+html[data-mode="dark"][data-mode="dark"][data-mode="dark"][data-mode="dark"] #ms3 > h3.sub-heading:nth-of-type(1){color:#E24E4E!important}
+html[data-mode="dark"][data-mode="dark"][data-mode="dark"][data-mode="dark"] #ms3 > h3.sub-heading:nth-of-type(2){color:#E24E4E!important}
+html[data-mode="dark"][data-mode="dark"][data-mode="dark"][data-mode="dark"] #ms4 > h3.sub-heading{color:#E24E4E!important}
+html[data-mode="dark"][data-mode="dark"][data-mode="dark"][data-mode="dark"] #ms6 > h3.sub-heading:nth-of-type(1){color:#E24E4E!important}
+html[data-mode="dark"][data-mode="dark"][data-mode="dark"][data-mode="dark"] #ms6 > h3.sub-heading:nth-of-type(2){color:#E24E4E!important}
+html[data-mode="dark"][data-mode="dark"][data-mode="dark"][data-mode="dark"] #ms7 > h3.sub-heading{color:#E24E4E!important}
+html[data-mode="dark"][data-mode="dark"][data-mode="dark"][data-mode="dark"] #ms9 > h3.sub-heading{color:#E24E4E!important}
+html[data-mode="dark"][data-mode="dark"][data-mode="dark"][data-mode="dark"] button.theme-btn{color:#8B939E!important}
+html[data-mode="dark"][data-mode="dark"][data-mode="dark"][data-mode="dark"] button.tab-btn{color:#7B8491!important}
+html[data-mode="dark"][data-mode="dark"][data-mode="dark"][data-mode="dark"] body > nav.main-nav-wrap > div.main-tabs > button.tab-btn.active:nth-of-type(1){color:#F9F9FA!important}
+html[data-mode="dark"][data-mode="dark"][data-mode="dark"][data-mode="dark"] #topUtilityBar > div.utility-inner > div.controls-cluster:nth-of-type(2) > div.theme-pills:nth-of-type(2) > button.theme-btn.active:nth-of-type(1){color:#F9F9FA!important}
+</style>
+<style id="gp-contrast-dark2">
+html[data-mode="dark"] .tab-btn:not(.active){color:#CBD5E1!important}
+html[data-mode="dark"] .theme-btn:not(.active){color:#CBD5E1!important}
+</style>
+</head>
+<body>
+
+  <!-- ==========================================================================
+       NON-STICKY TOP UTILITY BAR (Disappears naturally on scroll)
+       ========================================================================== -->
+  <header class="top-utility-bar" id="topUtilityBar">
+    <div class="utility-inner">
+      <div class="brand-cluster">
+        <span class="brand-badge">SECTION 12 • ABG &amp; RESPIRATORY ER</span>
+        <span class="brand-title">فك شفرات غازات الدم الشرياني وإدارة الأزمات التنفسية الحادة بالسوق المصري</span>
+      </div>
+
+      <div class="controls-cluster">
+        <div class="search-box">
+          <input type="text" id="globalSearchInput" placeholder="ابحث عن معادلة، متلازمة، أو دواء (Winters, Delta, Farcolin, BiPAP)..." oninput="filterEncyclopedia(this.value)" />
+        </div>
+
+        <div class="theme-pills" role="group" aria-label="Specialty Theme Selector">
+          <button type="button" class="theme-btn active" data-theme-val="arterial" onclick="setSpecialtyTheme('arterial')">🩸 Arterial Red</button>
+          <button type="button" class="theme-btn" data-theme-val="pulmo" onclick="setSpecialtyTheme('pulmo')">🫁 Oxygen Cyan</button>
+          <button type="button" class="theme-btn" data-theme-val="electrolyte" onclick="setSpecialtyTheme('electrolyte')">⚡ K+ &amp; Buffer Teal</button>
+          <button type="button" class="theme-btn" data-theme-val="ventilator" onclick="setSpecialtyTheme('ventilator')">📟 BiPAP Indigo</button>
+        </div>
+
+        <button type="button" class="mode-toggle-btn" id="darkModeToggleBtn" onclick="toggleDarkMode()">
+          <span id="darkModeIcon">🌙</span>
+          <span id="darkModeLabel">Dark Mode</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       HERO BANNER & HIGH-YIELD ICU / ER KPIs
+       ========================================================================== -->
+  <section class="hero-banner">
+    <div class="hero-inner">
+      <div class="hero-tag-row">
+        <span class="hero-pill">SCCM &amp; GINA / GOLD Guidelines</span>
+        <span class="hero-pill">Winter's Formula: 1.5 × HCO3 + 8 ± 2</span>
+        <span class="hero-pill">Albumin-Corrected AG &amp; Delta-Delta Ratio</span>
+        <span class="hero-pill">A-a Gradient = [150 - pCO2/0.8] - paO2</span>
+        <span class="hero-pill">1-Hour NIV (BiPAP) Trial Rule</span>
+      </div>
+      <h1 class="hero-title">Section 12: ABG Interpretation &amp; Respiratory ER | موسوعة غازات الدم الشرياني وطوارئ التنفس والعناية المركزة</h1>
+      <p class="hero-subtitle">
+        الدليل الإكلينيكي والرياضي الشامل للخطوات الست لفك شفرة الـ <span class="en-term">ABG</span>، معادلة وينترز (<span class="en-term">Winter's Formula</span>)، تصحيح الفجوة الأيونية بالألبومين (<span class="en-term">Albumin-Adjusted Anion Gap</span>)، نسبة الدلتا (<span class="en-term">Delta-Delta Ratio</span>)، المنحدر الحويصلي الشرياني (<span class="en-term">A-a Gradient</span>)، ترشيد البيكربونات (<span class="en-term">Bicarbonate Stewardship</span>)، بروتوكولات الـ <span class="en-term">Status Asthmaticus &amp; COPD</span>، هجرة البوتاسيوم وحماية الـ <span class="en-term">ECG</span>، ومعايير الـ <span class="en-term">BiPAP / CPAP vs Endotracheal Intubation</span>.
+      </p>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">معادلة وينترز للتعويض التنفسي</div>
+          <div class="kpi-val">pCO2 = (1.5 × HCO3) + 8 ± 2</div>
+          <div class="kpi-sub">لفرز الحموضة الأيضية النقية عن الحموضة التنفسية المضافة</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">الفجوة الأيونية المصححة بالألبومين</div>
+          <div class="kpi-val">AGc = AG + 2.5 × (4.5 - Alb)</div>
+          <div class="kpi-sub">تمنع تفويت الـ HAGMA المستترة في مرضى نقص الألبومين</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">نسبة الدلتا للاختلالات المختلطة</div>
+          <div class="kpi-val">ΔRatio = (AG - 12)/(24 - HCO3)</div>
+          <div class="kpi-sub">&lt;1: HAGMA+NAGMA | 1–2: Pure HAGMA | &gt;2: +Met Alkalosis</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">معادلة الهجرة الأيونية للبوتاسيوم</div>
+          <div class="kpi-val">ΔpH ↓ 0.1 ⟷ ΔK+ ↑ 0.6 mEq/L</div>
+          <div class="kpi-sub">يُحظر بدء الإنسولين في الـ DKA إذا كان K+ &lt; 3.3 mEq/L</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">الخط الأحمر لتركيب الأنبوبة الحنجرية</div>
+          <div class="kpi-val">pH &lt; 7.20 | pCO2 &gt; 65 | GCS &lt; 10</div>
+          <div class="kpi-sub">أو فشل تحسن الـ ABG بعد 60 دقيقة من الـ BiPAP</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       MAIN NAVIGATION TABS
+       ========================================================================== -->
+  <nav class="main-nav-wrap" aria-label="Main Sections">
+    <div class="main-tabs">
+      <button type="button" class="tab-btn active" data-tab="tab-encyclopedia" onclick="switchTab('tab-encyclopedia')">
+        📚 1. الموسوعة الإكلينيكية (10 Micro-Sections)
+      </button>
+      <button type="button" class="tab-btn" data-tab="tab-calculators" onclick="switchTab('tab-calculators')">
+        🧮 2. الحاسبات التفاعلية (6 Live ABG &amp; ICU Calculators)
+      </button>
+      <button type="button" class="tab-btn" data-tab="tab-algorithms" onclick="switchTab('tab-algorithms')">
+        🧭 3. خوارزميات الطوارئ (100% English KEEP/ADD/SWITCH)
+      </button>
+      <button type="button" class="tab-btn" data-tab="tab-formulary" onclick="switchTab('tab-formulary')">
+        💊 4. أدوية طوارئ التنفس بالسوق المصري
+      </button>
+      <button type="button" class="tab-btn" data-tab="tab-atlas" onclick="switchTab('tab-atlas')">
+        🔬 5. أطلس الغازات ورسم القلب (SVG Zoom Atlas)
+      </button>
+      <button type="button" class="tab-btn" data-tab="tab-quiz" onclick="switchTab('tab-quiz')">
+        🧠 6. حالات إكلينيكية واختبار (Clinical Cases)
+      </button>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- ========================================================================
+         TAB 1: THE 10 MICRO-SECTIONS ENCYCLOPEDIA
+         ======================================================================== -->
+    <section id="tab-encyclopedia" class="tab-panel active">
+
+      <div class="sub-jump-bar">
+        <button type="button" class="jump-chip" onclick="scrollToSection('ms1')">1. Acid-Base, Winter's &amp; Type I/II Failure</button>
+        <button type="button" class="jump-chip" onclick="scrollToSection('ms2')">2. Kussmaul, Tetany &amp; 4 Mimics (Salicylate/DKA)</button>
+        <button type="button" class="jump-chip" onclick="scrollToSection('ms3')">3. Allen's Test &amp; Pre-Analytical Traps</button>
+        <button type="button" class="jump-chip" onclick="scrollToSection('ms4')">4. 6-Step Loop, Albumin AG &amp; Delta-Delta</button>
+        <button type="button" class="jump-chip" onclick="scrollToSection('ms5')">5. A-a Gradient &amp; CXR/CTPA Integration</button>
+        <button type="button" class="jump-chip" onclick="scrollToSection('ms6')">6. NaHCO3 Stewardship &amp; Deficit Math</button>
+        <button type="button" class="jump-chip" onclick="scrollToSection('ms7')">7. Status Asthmaticus, COPD &amp; Fatigue Trap</button>
+        <button type="button" class="jump-chip" onclick="scrollToSection('ms8')">8. Potassium Shifts, ECG &amp; DKA K+ Gatekeeper</button>
+        <button type="button" class="jump-chip" onclick="scrollToSection('ms9')">9. NIV (BiPAP/CPAP) vs Intubation Benchmarks</button>
+        <button type="button" class="jump-chip" onclick="scrollToSection('ms10')">10. Medico-Legal Serial ABG, DAMA &amp; QTc Guard</button>
+      </div>
+
+      <!-- MICRO-SECTION 1 -->
+      <article class="micro-card searchable-block" id="ms1">
+        <div class="micro-header">
+          <span class="micro-badge">Subsection A • Micro-Section 1</span>
+          <h2 class="micro-title">Acid-Base Homeostasis, Compensatory Logic &amp; Triage Framework (Type I vs Type II Respiratory Failure)</h2>
+        </div>
+
+        <h3 class="sub-heading">1. التفكيك الفسيولوجي لتوازن الأس الهيدروجيني وأنظمة التخزين (<span class="en-term">Acid-Base Homeostasis &amp; Buffer Systems</span>)</h3>
+        <ul class="clinical-list">
+          <li>
+            <strong>النطاق الشرياني الفسيولوجي الصارم (<span class="en-term">Standard Arterial pH = 7.35 to 7.45</span>):</strong>
+            أي انحراف دون <span class="en-term">7.35</span> يُعلن حموضة الدم (<span class="en-term">Acidemia</span>)، وفوق <span class="en-term">7.45</span> يُعلن قلوية الدم (<span class="en-term">Alkalemia</span>).
+          </li>
+          <li>
+            <strong>نظام بيكربونات الصوديوم وحمض الكربونيك (<span class="en-term">Extracellular Bicarbonate-Carbonic Acid Buffer System</span>):</strong>
+            النظام الأسرع والأهم خارج الخلايا؛ تحكمه المعادلة الديناميكية:
+            <span class="en-term">H+ + HCO3- ⟷ H2CO3 ⟷ H2O + CO2</span>، حيث تتحكم الكلى في <span class="en-term">HCO3- (Normal: 22–26 mEq/L)</span> وتتحكم الرئة في طرد <span class="en-term">pCO2 (Normal: 35–45 mmHg)</span>.
+          </li>
+          <li>
+            <strong>أنظمة التخزين داخل الخلايا (<span class="en-term">Intracellular Hemoglobin, Protein, &amp; Phosphate Buffers</span>):</strong>
+            يعمل الهيموجلوبين المختزل (<span class="en-term">Deoxyhemoglobin Buffer</span>) والفوسفات داخل الخلايا والأنابيب الكلوية كخزانات كيميائية تربط أيونات الهيدروجين الحرة.
+          </li>
+        </ul>
+
+        <h3 class="sub-heading">2. قوانين الحساب السريري للميزان التعويضية (<span class="en-term">Compensatory Logic &amp; Winter's Formula</span>)</h3>
+        <div class="formula-box">
+          1. Primary Metabolic Acidosis (HCO3 &lt; 22 mEq/L) ➔ Winter's Formula:<br>
+          &nbsp;&nbsp;&nbsp;Expected pCO2 = (1.5 × Measured HCO3) + 8 (± 2)<br>
+          &nbsp;&nbsp;&nbsp;• Measured pCO2 &gt; Expected Range ➔ Concomitant Primary Respiratory Acidosis (Ventilatory Fatigue!).<br>
+          &nbsp;&nbsp;&nbsp;• Measured pCO2 &lt; Expected Range ➔ Concomitant Primary Respiratory Alkalosis (e.g., Salicylates / Sepsis).<br><br>
+          2. Primary Metabolic Alkalosis (HCO3 &gt; 26 mEq/L):<br>
+          &nbsp;&nbsp;&nbsp;Expected pCO2 = (0.7 × [Measured HCO3 - 24]) + 40 (± 2)<br><br>
+          3. Primary Respiratory Acidosis (pCO2 &gt; 45 mmHg):<br>
+          &nbsp;&nbsp;&nbsp;• Acute (First hours): HCO3 rises by +1 mEq/L for every +10 mmHg rise in pCO2 above 40.<br>
+          &nbsp;&nbsp;&nbsp;• Chronic (&gt; 3–5 days, e.g., COPD): HCO3 rises by +3.5 to +4 mEq/L for every +10 mmHg rise in pCO2.<br><br>
+          4. Primary Respiratory Alkalosis (pCO2 &lt; 35 mmHg):<br>
+          &nbsp;&nbsp;&nbsp;• Acute: HCO3 drops by -2 mEq/L per -10 mmHg drop in pCO2 | Chronic: HCO3 drops by -4 to -5 mEq/L per -10 mmHg drop.
+        </div>
+
+        <h3 class="sub-heading">3. مصفوفة فرز وتصنيف الفشل التنفسي الحاد بالترياج (<span class="en-term">Type I Hypoxemic vs Type II Hypercapnic Respiratory Failure</span>)</h3>
+        <div class="table-wrap">
+          <table class="clinical-table">
+            <thead>
+              <tr>
+                <th>نوع الفشل التنفسي الحاد (Type of Acute Respiratory Failure)</th>
+                <th>البصمة الفسيولوجية الرقمية في الـ <span class="en-term">ABG</span></th>
+                <th>الآلية الباثولوجية الحاكمة بالصدر (Dominant Thoracic Pathology)</th>
+                <th>العلامات السريرية بجانب السرير (<span class="en-term">Triage Signs</span>)</th>
+                <th>المسار الإجرائي الفوري بالطوارئ (Immediate Emergency Pathway)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="نوع الفشل التنفسي الحاد (Type of Acute Respiratory Failure)"><strong>النوع الأول: نقص الأكسجين النقي</strong><br>(<span class="en-term">Type I Hypoxemic Failure</span>)</td>
+                <td data-label="البصمة الفسيولوجية الرقمية في الـ ABG">• <span class="en-term">paO2 &lt; 60 mmHg</span><br>• <span class="en-term">pCO2</span> = طبيعي أو منخفض (<span class="en-term">&lt; 35 mmHg</span> نتيجة اللهث).</td>
+                <td data-label="الآلية الباثولوجية الحاكمة بالصدر (Dominant Thoracic Pathology)">فشل في تبادل الغازات على مستوى غشاء الحويصلات (<span class="en-term">V/Q Mismatch or Shunt</span>): <span class="en-term">ARDS</span>، <span class="en-term">Lobar Pneumonia</span>، <span class="en-term">Pulmonary Edema</span>، أو <span class="en-term">Pulmonary Embolism</span>.</td>
+                <td data-label="العلامات السريرية بجانب السرير ( Triage Signs )">• تسارع تنفسي عنيف وسحب تحت الضلوع (<span class="en-term">Subcostal Retractions</span>).<br>• زرقان مركزي بالشفاه (<span class="en-term">Central Cyanosis</span>) وتسارع النبض (<span class="en-term">Tachycardia</span>).</td>
+                <td data-label="المسار الإجرائي الفوري بالطوارئ (Immediate Emergency Pathway)">ضخ أكسجين عالي التدفق عبر <span class="en-term">Non-Rebreather Mask</span>، وتحضير جلسات <span class="en-term">CPAP / HFNC</span> أو النقل للرعاية.</td>
+              </tr>
+              <tr>
+                <td data-label="نوع الفشل التنفسي الحاد (Type of Acute Respiratory Failure)"><strong>النوع الثاني: الاحتباس الفنتوري الكربوني</strong><br>(<span class="en-term">Type II Hypercapnic Failure</span>)</td>
+                <td data-label="البصمة الفسيولوجية الرقمية في الـ ABG">• <span class="en-term">paO2 &lt; 60 mmHg</span><br>• <span class="en-term">pCO2 &gt; 50 mmHg</span><br>• <span class="en-term">pH &lt; 7.35</span> (حموضة تنفسية حادة).</td>
+                <td data-label="الآلية الباثولوجية الحاكمة بالصدر (Dominant Thoracic Pathology)">فشل ميكانيكي في مضخة التنفس وعضلات الصدر (<span class="en-term">Ventilatory Pump Failure</span>): هيجان <span class="en-term">COPD</span>، غيبوبة الأفيونات، أو وهن العضلات.</td>
+                <td data-label="العلامات السريرية بجانب السرير ( Triage Signs )">• خمول وتدهور متسارع في الوعي (<span class="en-term">CO2 Narcosis</span>) وارتعاش خافق (<span class="en-term">Asterixis</span>).<br>• كفوف دافئة متعرقة (<span class="en-term">Warm Diaphoretic Palms</span>) ونفس سطحي أو مجهد منهار.</td>
+                <td data-label="المسار الإجرائي الفوري بالطوارئ (Immediate Emergency Pathway)">ممنوع ترك المريض ينام؛ بدء التنفس الصناعي غير التداخلي <span class="en-term">BiPAP</span> فوراً، وتحضير الأنبوبة الحنجرية إذا انهار الوعي.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="trap-box">
+          <strong>⚠️ Intern Mistake — فخ المساس بالبيكربونات التعويضية المرتفعة في مريض <span class="en-term">Chronic COPD</span>:</strong>
+          رؤية <span class="en-term">pCO2 = 65 mmHg</span> مع <span class="en-term">HCO3 = 34 mEq/L</span> و<span class="en-term">pH = 7.36</span> في مريض سدة رئوية مزمنة تمثل تعويضاً كلوياً منقذاً للحياة (<span class="en-term">Fully Compensated Chronic Respiratory Acidosis</span>).
+          <span class="english-quote">"Never touch a high HCO3 level in a stable chronic COPD patient; it is their physiological survival shield."</span>
+        </div>
+
+        <div class="pearl-box">
+          <strong>💎 Clinical Supervisor Pearl — علامة الموت الصامت بتعب عضلات التنفس (<span class="en-term">The "Normalizing pCO2" Respiratory Fatigue Death Trap</span>):</strong>
+          مريض أزمة ربوية حادة (<span class="en-term">Status Asthmaticus</span>) يبدأ بـ <span class="en-term">pCO2 = 28–30 mmHg</span>؛ فإذا قفز الـ <span class="en-term">pCO2</span> بعد ساعة ليصبح <span class="en-term">40 mmHg</span> (طبيعي ظاهرياً!)، فهذا ليس تحسناً بل هو الإنذار الأخير لشلل وإجهاد عضلات التنفس (<span class="en-term">Incipient Respiratory Arrest</span>)؛ جهّز الأنبوبة الحنجرية فوراً!
+        </div>
+      </article>
+
+      <!-- MICRO-SECTION 2 -->
+      <article class="micro-card searchable-block" id="ms2">
+        <div class="micro-header">
+          <span class="micro-badge">Subsection A • Micro-Section 2</span>
+          <h2 class="micro-title">Clinical Presentations Framework &amp; Dangerous Mimics (Salicylate Toxicity, Severe DKA, Silent MI, &amp; Acute Pancreatitis)</h2>
+        </div>
+
+        <h3 class="sub-heading">1. تفكيك الشكوى السريرية المعقدة للاختلالات الحمضية والقلوية</h3>
+        <ul class="clinical-list">
+          <li><strong>تنفس كوسماول الحامضي (<span class="en-term">Kussmaul Breathing</span>):</strong> تنفس عميق جداً ومتسارع ورتيب (<span class="en-term">Deep, Rapid, Sighing Hyperventilation</span>)؛ يمثل المحاولة التعويضية القصوى لزيادة الـ <span class="en-term">Minute Ventilation</span> وطرد الـ <span class="en-term">CO2</span> في حالات الحموضة الأيضية الشرسة (<span class="en-term">Severe DKA, Uremia, Methanol/Salicylate Toxicity</span>).</li>
+          <li><strong>اضطراب الوعي والتوجه العقلي (<span class="en-term">Altered Mental Status &amp; CO2 Narcosis</span>):</strong> الحموضة الشديدة تثبط التوصيل العصبي وتسبب خمولاً وغيبوبة (<span class="en-term">Acidotic Coma</span>)، بينما القلوية الشديدة تزيد استثارة الأعصاب وتسبب تشنجات (<span class="en-term">Seizures</span>).</li>
+          <li><strong>التشنج الكاربو-بيداوي وتكزز اليدين (<span class="en-term">Carpopedal Spasm &amp; Alkalotic Tetany</span>):</strong> في حالات القلوية التنفسية الحادة الناتجة عن اللهث (<span class="en-term">Acute Hyperventilation ➔ pH &gt; 7.50</span>)، تزداد شحنات الألبومين السالبة فترتبط بالكالسيوم الحر (<span class="en-term">Ionized Ca2+</span>)، مما يسبب هبوطاً حاداً في الكالسيوم المتأين (<span class="en-term">Acute Ionized Hypocalcemia</span>) مع بقاء الكالسيوم الكلي طبيعياً!</li>
+        </ul>
+
+        <h3 class="sub-heading">2. مصفوفة الفرز الاستخباراتي واصطياد المحاكيات الأربعة القاتلة بالطوارئ (<span class="en-term">Dangerous Mimics</span>)</h3>
+        <div class="table-wrap">
+          <table class="clinical-table">
+            <thead>
+              <tr>
+                <th>الكارثة المتنكرة (<span class="en-term">The Mimic</span>)</th>
+                <th>العرض والظاهر السريري الخادع (Deceptive Clinical Presentation)</th>
+                <th>البصمة الحقيقية في ورقة الـ <span class="en-term">ABG</span></th>
+                <th>الآلية البيولوجية الفسيولوجية المستترة (Underlying Physiological Mechanism)</th>
+                <th>الإجراء السريري الفوري المنقذ للحياة (Immediate Life-Saving Action)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="الكارثة المتنكرة ( The Mimic )"><strong>Salicylate Toxicity</strong><br>(تسمم الأسبرين)</td>
+                <td data-label="العرض والظاهر السريري الخادع (Deceptive Clinical Presentation)">لهث عنيف، سخونة، طنين بالأذن (<span class="en-term">Tinnitus</span>)، عرق غزير واضطراب وعي.</td>
+                <td data-label="البصمة الحقيقية في ورقة الـ ABG"><span class="en-term">Mixed Primary Respiratory Alkalosis &amp; High Anion Gap Metabolic Acidosis (HAGMA)</span>.</td>
+                <td data-label="الآلية البيولوجية الفسيولوجية المستترة (Underlying Physiological Mechanism)">تحفيز مباشر لمركز التنفس بالمخ + فصل الفسفرة التأكسدية بالميتوكوندريا (<span class="en-term">Uncoupling of Oxidative Phosphorylation</span>).</td>
+                <td data-label="الإجراء السريري الفوري المنقذ للحياة (Immediate Life-Saving Action)">بدء تسريب بيكربونات صوديوم فوراً لقلونة البول (<span class="en-term">Urine Alkalinization pH 7.5–8.0</span>) وتحضير غسيل الكلى.</td>
+              </tr>
+              <tr>
+                <td data-label="الكارثة المتنكرة ( The Mimic )"><strong>Severe DKA</strong><br>(الحموضة الكيتونية السكرية)</td>
+                <td data-label="العرض والظاهر السريري الخادع (Deceptive Clinical Presentation)">تنفس كوسماول (<span class="en-term">Kussmaul</span>)، آلام بطن جراحية كاذبة (<span class="en-term">Pseudo-Peritonitis</span>)، وجفاف.</td>
+                <td data-label="البصمة الحقيقية في ورقة الـ ABG"><span class="en-term">Severe HAGMA</span> (<span class="en-term">pH &lt; 7.30, HCO3 &lt; 15 mEq/L, AG &gt; 20</span>).</td>
+                <td data-label="الآلية البيولوجية الفسيولوجية المستترة (Underlying Physiological Mechanism)">حرق دهني جارف أنتج أحماضاً كيتونية (<span class="en-term">Acetoacetate &amp; Beta-Hydroxybutyrate</span>).</td>
+                <td data-label="الإجراء السريري الفوري المنقذ للحياة (Immediate Life-Saving Action)">قياس السكر والكيتونات فوراً قبل أي جراحة؛ ضخ محاليل ملحية وبروتوكول الإنسولين الوريدي مع حماية البوتاسيوم. (Immediate glucose and ketone check, saline infusion and IV insulin protocol)</td>
+              </tr>
+              <tr>
+                <td data-label="الكارثة المتنكرة ( The Mimic )"><strong>Silent Acute MI</strong><br>(الجلطة القلبية الصامتة)</td>
+                <td data-label="العرض والظاهر السريري الخادع (Deceptive Clinical Presentation)">نهجان مباغت في مسن أو مريض سكر مع غياب ألم الصدر الكلاسيكي (Sudden dyspnoea without classic chest pain).</td>
+                <td data-label="البصمة الحقيقية في ورقة الـ ABG"><span class="en-term">Type A Lactic Acidosis (HAGMA)</span> مع نقص أكسجين.</td>
+                <td data-label="الآلية البيولوجية الفسيولوجية المستترة (Underlying Physiological Mechanism)">فشل ضخ القلب الوعائي (<span class="en-term">Cardiogenic Hypoperfusion</span>) أجبر الأنسجة على التنفس اللاهوائي.</td>
+                <td data-label="الإجراء السريري الفوري المنقذ للحياة (Immediate Life-Saving Action)">عمل <span class="en-term">12-Lead ECG</span> متسلسل، سحب <span class="en-term">Cardiac Troponin</span>، واستدعاء طوارئ القلب.</td>
+              </tr>
+              <tr>
+                <td data-label="الكارثة المتنكرة ( The Mimic )"><strong>Acute Pancreatitis</strong><br>(التهاب البنكرياس الحاد)</td>
+                <td data-label="العرض والظاهر السريري الخادع (Deceptive Clinical Presentation)">قيء مستمر (persistent vomiting)، ألم بطن حاد ممتد للظهر (epigastric pain radiating to the back)، نهجان وتدهور ضغط (dyspnoea and hypotension).</td>
+                <td data-label="البصمة الحقيقية في ورقة الـ ABG"><span class="en-term">HAGMA (Lactic Acidosis)</span> ± <span class="en-term">Hypoxemia (ARDS)</span>.</td>
+                <td data-label="الآلية البيولوجية الفسيولوجية المستترة (Underlying Physiological Mechanism)">عاصفة الـ <span class="en-term">SIRS</span> وهروب السوائل خلف البريتون عطلا التروية وفجرا شلال اللاكتات.</td>
+                <td data-label="الإجراء السريري الفوري المنقذ للحياة (Immediate Life-Saving Action)">سحب <span class="en-term">Serum Lipase &amp; Amylase</span> فوراً، إنعاش بالسوائل، وأشعة مقطعية.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="trap-box">
+          <strong>⚠️ Intern Mistake — فخ حقن الكالسيوم أو إعطاء جلسات فاركولين لمريضة تلهث من التوتر (<span class="en-term">Hysterical Hyperventilation with Carpopedal Spasm</span>):</strong>
+          <span class="english-quote">"Do not inject calcium and permanently abort asthma nebulizers in psychogenic hyperventilation. Re-breathing into a simple paper bag raises alveolar pCO2, normalizes arterial pH, dissociates albumin-bound calcium, and melts carpopedal tetany instantly."</span>
+        </div>
+      </article>
+
+      <!-- MICRO-SECTION 3 -->
+      <article class="micro-card searchable-block" id="ms3">
+        <div class="micro-header">
+          <span class="micro-badge">Subsection B • Micro-Section 3</span>
+          <h2 class="micro-title">Bedside Allen's Test, Radial Artery Puncture Mechanics &amp; Pre-Analytical Error Control</h2>
+        </div>
+
+        <h3 class="sub-heading">1. مناورة فحص ألان الوعائية بجانب السرير (<span class="en-term">Modified Bedside Allen's Test</span>)</h3>
+        <ul class="clinical-list">
+          <li><strong>الخطوة 1:</strong> اطلب من المريض قبض يده بقوة (<span class="en-term">Forced Fist Clenching for 10 sec</span>) لتفريغ الدم من الكف، ثم اضغط بإبهاميك بقوة متزامنة على الشريانين الكعبري والزندي معاً (<span class="en-term">Simultaneous Radial &amp; Ulnar Artery Occlusion</span>).</li>
+          <li><strong>الخطوة 2:</strong> اطلب من المريض بسط كفه بلطف (سيظهر الكف شاحباً أبيض <span class="en-term">Blanched / Pale Palm</span>)، ثم ارفع ضغطك عن <strong>الشريان الزندي (<span class="en-term">Ulnar Artery</span>) فقط</strong> مع استمرار غلق الشريان الكعبري.</li>
+          <li><strong>التفسير الحاسم:</strong>
+            <br>• <span class="act-keep">Positive Allen's Test (Normal Collateral Flow):</span> عودة اللون الوردي الدموي لكف اليد خلال <strong>5 إلى 15 ثانية</strong> ➔ الشريان الزندي سليم ويسمح بوخز الشريان الكعبري بأمان.
+            <br>• <span class="act-stop">Negative Allen's Test (Abnormal &gt; 15 sec):</span> بقاء الكف شاحباً لأكثر من <strong>15 ثانية</strong> ➔ قصور في القوس الشرياني الكفي؛ <strong>يُحظر قطعياً وخز الشريان الكعبري في هذه اليد</strong> تجنباً لحدوث غرغرينا وبتر الأصابع!
+          </li>
+        </ul>
+
+        <h3 class="sub-heading">2. التكنيك العملياتي للوخز الشرياني (<span class="en-term">Radial Puncture at 45° Angle</span>) وفخاخ ما قبل التحليل (<span class="en-term">Pre-Analytical Traps</span>)</h3>
+        <p>
+          استخدم سرنجة مبطنة بالهيبارين الجاف المتوازن بالليثيوم (<span class="en-term">Dry Lithium-Heparinized Syringe</span>)، وادخل بزاوية <strong>45 درجة</strong> (<span class="en-term">Bevel Up</span>) عكس تيار الدم الشرياني حتى ظهور الاندفاع الشرياني النابض الزاهي (<span class="en-term">Bright Red Pulsating Flashback</span>). بعد السحب، اضغط بقوة لمدة <strong>5 دقائق كاملة</strong> (و<strong>10 إلى 15 دقيقة</strong> لمرضى السيولة أو نقص الصفائح لمنع <span class="en-term">Compartment Syndrome Hematoma</span>).
+        </p>
+
+        <div class="table-wrap">
+          <table class="clinical-table">
+            <thead>
+              <tr>
+                <th>الخطأ الإجرائي قبل التحليل (<span class="en-term">Pre-Analytical Error</span>)</th>
+                <th>التغير الرقمي الخاطئ الناتج بالجهاز (Spurious Machine Reading)</th>
+                <th>التفسير الفيزيائي والحيوي للكارثة (Physical & Biological Explanation)</th>
+                <th>السلوك الحمائي المنقذ لدقة القراءة (<span class="en-term">Action</span>)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="الخطأ الإجرائي قبل التحليل ( Pre-Analytical Error )"><strong>محابسة فقاعات الهواء</strong><br>(<span class="en-term">Trapped Air Bubbles</span>)</td>
+                <td data-label="التغير الرقمي الخاطئ الناتج بالجهاز (Spurious Machine Reading)">• <span class="en-term">paO2</span> مرتفع كاذب (<span class="en-term">Falsely High</span>).<br>• <span class="en-term">pCO2</span> منخفض كاذب (<span class="en-term">Falsely Low</span>).</td>
+                <td data-label="التفسير الفيزيائي والحيوي للكارثة (Physical & Biological Explanation)">موازنة الغازات مع الهواء الجوي المحبوس (<span class="en-term">Room Air PO2 ~150 mmHg, PCO2 ~0 mmHg</span>).</td>
+                <td data-label="السلوك الحمائي المنقذ لدقة القراءة ( Action )">طرد فقاعات الهواء ميكانيكياً في أول ثانيتين، وغلق السرنجة بغطائها المطاطي المحكم. (Mechanical air-bubble expulsion and immediate cap seal)</td>
+              </tr>
+              <tr>
+                <td data-label="الخطأ الإجرائي قبل التحليل ( Pre-Analytical Error )"><strong>التأخر في النقل &gt; 15 دقيقة في حرارة الغرفة</strong></td>
+                <td data-label="التغير الرقمي الخاطئ الناتج بالجهاز (Spurious Machine Reading)">• <span class="en-term">pH</span> منخفض كاذب.<br>• <span class="en-term">pCO2</span> مرتفع كاذب.<br>• <span class="en-term">paO2</span> منخفض كاذب (<span class="en-term">Leukocyte Larceny</span>).</td>
+                <td data-label="التفسير الفيزيائي والحيوي للكارثة (Physical & Biological Explanation)">استمرار كرات الدم البيضاء والصفائح الحية في استهلاك الـ <span class="en-term">O2</span> وإنتاج الـ <span class="en-term">CO2 &amp; Lactate (In-vitro Glycolysis)</span>.</td>
+                <td data-label="السلوك الحمائي المنقذ لدقة القراءة ( Action )">التحليل الفوري خلال 10 دقائق؛ أو غمر السرنجة في حمام ثلج مائي (<span class="en-term">Ice-Water Slurry</span>) لتجميد الأيض الخلوي.</td>
+              </tr>
+              <tr>
+                <td data-label="الخطأ الإجرائي قبل التحليل ( Pre-Analytical Error )"><strong>سحب دم وريدي بالخطأ</strong><br>(<span class="en-term">Accidental Venous Sample</span>)</td>
+                <td data-label="التغير الرقمي الخاطئ الناتج بالجهاز (Spurious Machine Reading)">• <span class="en-term">paO2</span> منخفض جداً (~40 mmHg) لا يتماشى مع مريض واعٍ مستقر.<br>• <span class="en-term">pCO2</span> مرتفع.</td>
+                <td data-label="التفسير الفيزيائي والحيوي للكارثة (Physical & Biological Explanation)">الإبرة دخلت في وريد مجاور فجمعت دماً وريدياً مستهلك الأكسجين (Accidental venous sampling — deoxygenated blood).</td>
+                <td data-label="السلوك الحمائي المنقذ لدقة القراءة ( Action )">التأكد من الـ <span class="en-term">Pulsating Flashback</span> ومقارنة الـ <span class="en-term">SaO2</span> بقراءة الـ <span class="en-term">Pulse Oximeter (SpO2)</span>.</td>
+              </tr>
+              <tr>
+                <td data-label="الخطأ الإجرائي قبل التحليل ( Pre-Analytical Error )"><strong>زيادة كمية الهيبارين السائل</strong><br>(<span class="en-term">Excess Liquid Heparin</span>)</td>
+                <td data-label="التغير الرقمي الخاطئ الناتج بالجهاز (Spurious Machine Reading)">• <span class="en-term">pCO2 &amp; HCO3</span> منخفضان كاذبان بالتخفيف مع انحراف <span class="en-term">pH</span> للحموضة.</td>
+                <td data-label="التفسير الفيزيائي والحيوي للكارثة (Physical & Biological Explanation)">الهيبارين السائل يخفف الأيونات وغاز الكربون فيزيائياً (Liquid heparin dilutes ions and CO2) إذا زادت نسبته بالسرنجة.</td>
+                <td data-label="السلوك الحمائي المنقذ لدقة القراءة ( Action )">استخدام سرنجات <span class="en-term">Dry Lithium-Heparin</span>، أو طرد كامل السائل الزائد خارج المحقن قبل الوخز.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- MICRO-SECTION 4 -->
+      <article class="micro-card searchable-block" id="ms4">
+        <div class="micro-header">
+          <span class="micro-badge">Subsection B • Micro-Section 4</span>
+          <h2 class="micro-title">The 6-Step ABG Interpretation Loop, Albumin-Adjusted Anion Gap &amp; Delta-Delta Ratio Paradoxes</h2>
+        </div>
+
+        <h3 class="sub-heading">1. الخطوات الست الحاكمة لفك شفرة أي ورقة غازات دم (<span class="en-term">The 6-Step ABG Loop</span>)</h3>
+        <ul class="clinical-list">
+          <li><strong>Step 1 — Evaluate pH:</strong> تحديد <span class="en-term">Acidemia (pH &lt; 7.35)</span> أو <span class="en-term">Alkalemia (pH &gt; 7.45)</span> (مع تذكر أن <span class="en-term">pH 7.35–7.45</span> قد يخفي اختلالاً مزدوجاً متعادلاً!).</li>
+          <li><strong>Step 2 — Identify Primary Process:</strong> إذا تحركت الـ <span class="en-term">HCO3</span> في نفس اتجاه الـ <span class="en-term">pH</span> فالاضطراب أولي أيضي (<span class="en-term">Metabolic</span>)؛ وإذا تحرك الـ <span class="en-term">pCO2</span> عكس اتجاه الـ <span class="en-term">pH</span> فالاضطراب أولي تنفسي (<span class="en-term">Respiratory</span>).</li>
+          <li><strong>Step 3 — Calculate Expected Compensation:</strong> تطبيق معادلة <span class="en-term">Winter's Formula</span> أو قوانين التعويض الحاد/المزمن.</li>
+          <li><strong>Step 4 — Always Calculate Anion Gap (<span class="en-term">AG</span>):</strong> <span class="en-term">AG = Na+ - (Cl- + HCO3-)</span> (الطبيعي: <span class="en-term">8–12 mEq/L</span>؛ أسباب الارتفاع <span class="en-term">MUDPILES</span>).</li>
+          <li><strong>Step 5 — Adjust Anion Gap for Serum Albumin:</strong> لأن الألبومين يشكل 80% من الأيونات السالبة غير المقاسة، فإن كل هبوط في الألبومين بمقدار <span class="en-term">1 g/dL</span> تحت <span class="en-term">4.5 g/dL</span> يخفض الفجوة الظاهرية بمقدار <span class="en-term">2.5 mEq/L</span>:
+            <div class="formula-box">
+              Albumin-Corrected AG = Observed AG + [2.5 × (4.5 - Measured Serum Albumin g/dL)]
+            </div>
+          </li>
+          <li><strong>Step 6 — Calculate Delta-Delta Ratio (<span class="en-term">ΔAG / ΔHCO3</span>) in Every HAGMA:</strong>
+            <div class="formula-box">
+              Delta-Delta Ratio (Δ/Δ) = (Corrected AG - 12) ÷ (24 - Measured HCO3)
+            </div>
+          </li>
+        </ul>
+
+        <div class="table-wrap">
+          <table class="clinical-table">
+            <thead>
+              <tr>
+                <th>القيمة الحسابية للـ <span class="en-term">Delta-Delta Ratio</span></th>
+                <th>التشخيص الأيضي الدقيق المركب (Precise Composite Metabolic Diagnosis)</th>
+                <th>الآلية الفسيولوجية المرضية في مجرى الدم (Pathophysiological Mechanism in the Bloodstream)</th>
+                <th>الأمثلة السريرية الأكثر شيوعاً بمصر (Commonest Clinical Examples in Egypt)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="القيمة الحسابية للـ Delta-Delta Ratio"><strong>Ratio = 1.0 to 2.0</strong></td>
+                <td data-label="التشخيص الأيضي الدقيق المركب (Precise Composite Metabolic Diagnosis)"><span class="en-term">Pure High Anion Gap Metabolic Acidosis (Pure HAGMA)</span></td>
+                <td data-label="الآلية الفسيولوجية المرضية في مجرى الدم (Pathophysiological Mechanism in the Bloodstream)">تراكم الأحماض العضوية السامة واستهلاك بيكربونات الدم بمعدل متساوٍ ومتوازن فيزيائياً. (Organic acid accumulation with matching bicarbonate consumption)</td>
+                <td data-label="الأمثلة السريرية الأكثر شيوعاً بمصر (Commonest Clinical Examples in Egypt)">حالات الـ <span class="en-term">Uncomplicated DKA</span> وحالات الـ <span class="en-term">Lactic Acidosis</span> النقية.</td>
+              </tr>
+              <tr>
+                <td data-label="القيمة الحسابية للـ Delta-Delta Ratio"><strong>Ratio &lt; 1.0</strong></td>
+                <td data-label="التشخيص الأيضي الدقيق المركب (Precise Composite Metabolic Diagnosis)"><span class="en-term">Mixed HAGMA + Normal Anion Gap Metabolic Acidosis (NAGMA)</span></td>
+                <td data-label="الآلية الفسيولوجية المرضية في مجرى الدم (Pathophysiological Mechanism in the Bloodstream)">خسارة مباشرة للبيكربونات (<span class="en-term">Hyperchloremic Loss</span>) متزامنة مع تراكم أحماض الفجوة المرتفعة.</td>
+                <td data-label="الأمثلة السريرية الأكثر شيوعاً بمصر (Commonest Clinical Examples in Egypt)">مريض صدمة تسممية (<span class="en-term">Lactic Acidosis</span>) يعاني من إسهال شديد، أو مريض فشل كلوي مزمن متقدم.</td>
+              </tr>
+              <tr>
+                <td data-label="القيمة الحسابية للـ Delta-Delta Ratio"><strong>Ratio &gt; 2.0</strong></td>
+                <td data-label="التشخيص الأيضي الدقيق المركب (Precise Composite Metabolic Diagnosis)"><span class="en-term">Mixed HAGMA + Primary Metabolic Alkalosis</span> (أو <span class="en-term">Chronic Resp Acidosis</span>)</td>
+                <td data-label="الآلية الفسيولوجية المرضية في مجرى الدم (Pathophysiological Mechanism in the Bloodstream)">البيكربونات أعلى من المتوقع رغم وجود <span class="en-term">HAGMA</span> نتيجة فقدان حمض المعدة أو احتباس بيكربونات مسبق.</td>
+                <td data-label="الأمثلة السريرية الأكثر شيوعاً بمصر (Commonest Clinical Examples in Egypt)">مريض <span class="en-term">DKA / Uremia</span> يتقيأ بعنف، أو مريض <span class="en-term">COPD</span> مزمن أصيب بـ <span class="en-term">Sepsis / Lactic Acidosis</span>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- MICRO-SECTION 5 -->
+      <article class="micro-card searchable-block" id="ms5">
+        <div class="micro-header">
+          <span class="micro-badge">Subsection B • Micro-Section 5</span>
+          <h2 class="micro-title">Alveolar-Arterial (A-a) Oxygen Gradient Logic &amp; Radiographic (CXR / CTPA) Integration</h2>
+        </div>
+
+        <div class="formula-box">
+          1. Alveolar Gas Equation (At Sea Level Room Air FiO2 = 0.21, Patm = 760, PH2O = 47, R = 0.8):<br>
+          &nbsp;&nbsp;&nbsp;pAO2 = [FiO2 × (760 - 47)] - (pCO2 ÷ 0.8)  ➔  At Room Air: pAO2 = 150 - (1.25 × pCO2)<br><br>
+          2. Alveolar-Arterial Gradient:<br>
+          &nbsp;&nbsp;&nbsp;Measured A-a Gradient = pAO2 - paO2<br><br>
+          3. Age-Adjusted Upper Limit of Normal:<br>
+          &nbsp;&nbsp;&nbsp;Expected Normal A-a Gradient = (Age in Years ÷ 4) + 4
+        </div>
+
+        <div class="table-wrap">
+          <table class="clinical-table">
+            <thead>
+              <tr>
+                <th>قيمة الـ <span class="en-term">A-a Gradient</span></th>
+                <th>المظهر التشريحي للأشعة (<span class="en-term">CXR / HRCT Pattern</span>)</th>
+                <th>الآلية الفسيولوجية الحاكمة بالصدر (Dominant Thoracic Physiology)</th>
+                <th>التشخيص السريري التفريقي والتدخل الموجه (Clinical Differential & Targeted Intervention)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="قيمة الـ A-a Gradient"><strong>Normal A-a Gradient</strong><br>(منحدر طبيعي للسن)</td>
+                <td data-label="المظهر التشريحي للأشعة ( CXR / HRCT Pattern )"><span class="en-term">Clear Normal Lung Fields</span><br>(الرئة سوداء سليمة تماماً).</td>
+                <td data-label="الآلية الفسيولوجية الحاكمة بالصدر (Dominant Thoracic Physiology)">نقص تهوية مركزي/عضلي خالص خارج الرئة (<span class="en-term">Pure Extrapulmonary Hypoventilation</span>) مع سلامة غشاء الحويصلات.</td>
+                <td data-label="التشخيص السريري التفريقي والتدخل الموجه (Clinical Differential & Targeted Intervention)">غيبوبة تسمم الأفيونات والمخدرات (أعطِ <span class="generic-pill">Naloxone IV</span> فوراً!)، تسمم المهدئات، أو <span class="en-term">Guillain-Barré / Myasthenia</span>.</td>
+              </tr>
+              <tr>
+                <td data-label="قيمة الـ A-a Gradient"><strong>Elevated A-a Gradient</strong><br>(منحدر مرتفع متسع)</td>
+                <td data-label="المظهر التشريحي للأشعة ( CXR / HRCT Pattern )"><span class="en-term">Clear Normal Lung Fields</span><br>(التناقض الإشعاعي الأكبر!).</td>
+                <td data-label="الآلية الفسيولوجية الحاكمة بالصدر (Dominant Thoracic Physiology)">انسداد وعائي دموي رئوي مفاجئ أحدث <span class="en-term">Dead-Space &amp; Severe V/Q Mismatch</span> دون سوائل بالحويصلات.</td>
+                <td data-label="التشخيص السريري التفريقي والتدخل الموجه (Clinical Differential & Targeted Intervention)">جلطة الشريان الرئوي الحادة (<span class="en-term">Acute Pulmonary Embolism — PE</span>) ➔ اطلب <span class="en-term">CTPA</span> وابدأ مضاد التجلط!</td>
+              </tr>
+              <tr>
+                <td data-label="قيمة الـ A-a Gradient"><strong>Markedly Elevated A-a Gradient</strong><br>(&gt; 50 mmHg, Refractory to 100% O2)</td>
+                <td data-label="المظهر التشريحي للأشعة ( CXR / HRCT Pattern )"><span class="en-term">Bilateral Diffuse Alveolar White-Out</span><br>(ارتشاح أبيض منتشر على الجانبين).</td>
+                <td data-label="الآلية الفسيولوجية الحاكمة بالصدر (Dominant Thoracic Physiology)">غرق الحويصلات بالسوائل وتفعيل تحويلة يمينية-يسارية (<span class="en-term">True Right-to-Left Intrapulmonary Shunt</span>).</td>
+                <td data-label="التشخيص السريري التفريقي والتدخل الموجه (Clinical Differential & Targeted Intervention)">متلازمة الضائقة التنفسية الحادة (<span class="en-term">Severe ARDS</span>) أو <span class="en-term">Cardiogenic Pulmonary Edema</span> ➔ يحتاج <span class="en-term">PEEP / CPAP</span>.</td>
+              </tr>
+              <tr>
+                <td data-label="قيمة الـ A-a Gradient"><strong>Elevated A-a Gradient</strong></td>
+                <td data-label="المظهر التشريحي للأشعة ( CXR / HRCT Pattern )"><span class="en-term">Localized Lobar Opacity + Ipsilateral Tracheal/Mediastinal Shift Towards Lesion</span></td>
+                <td data-label="الآلية الفسيولوجية الحاكمة بالصدر (Dominant Thoracic Physiology)">انسداد شعبة بمخاط (<span class="en-term">Mucus Plug</span>) أدى لامتصاص الهواء وانخساف الفص ميكانيكياً.</td>
+                <td data-label="التشخيص السريري التفريقي والتدخل الموجه (Clinical Differential & Targeted Intervention)">انكماش الرئة الحاد (<span class="en-term">Acute Lobar Atelectasis</span>) ➔ علاج طبيعي صدري ومذيبات بلغم أو منظار شعبي.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- MICRO-SECTION 6 -->
+      <article class="micro-card searchable-block" id="ms6">
+        <div class="micro-header">
+          <span class="micro-badge">Subsection C • Micro-Section 6</span>
+          <h2 class="micro-title">Acute Metabolic Acidosis Treatment &amp; Sodium Bicarbonate Stewardship</h2>
+        </div>
+
+        <h3 class="sub-heading">1. معادلة حساب عجز البيكربونات (<span class="en-term">Bicarbonate Deficit Formula</span>) والهدف الآمن</h3>
+        <div class="formula-box">
+          Bicarbonate Deficit (mEq) = 0.5 × Body Weight (kg) × (Target HCO3 [10 to 12 mEq/L] - Measured HCO3)<br>
+          • Safe Administration Rule: Infuse ONLY 50% of the calculated deficit diluted in D5W or hypotonic saline slowly over 2 to 4 hours, then repeat ABG. NEVER inject 8.4% NaHCO3 as a rapid IV push in metabolic acidosis!
+        </div>
+
+        <h3 class="sub-heading">2. الفخاخ الثلاثة لحقن البيكربونات العشوائي (<span class="en-term">Why Routine NaHCO3 is Contraindicated in DKA &amp; Sepsis</span>)</h3>
+        <ul class="clinical-list">
+          <li><strong>الفخ الأول — التناقض الحمضي الداخلي للمخ (<span class="en-term">Paradoxical Intracellular &amp; Cerebral Acidosis</span>):</strong> يتفاعل الـ <span class="en-term">NaHCO3</span> مع <span class="en-term">H+</span> لينتج غاز <span class="en-term">CO2</span> الذي يعبر الحاجز الدموي الدماغي (<span class="en-term">Blood-Brain Barrier</span>) بسرعة البرق بينما تعجز البيكربونات عن العبور، فينخفض الـ <span class="en-term">CSF pH</span> ويفجر وذمة دماغية وغيبوبة (<span class="en-term">Cerebral Edema</span>).</li>
+          <li><strong>الفخ الثاني — إزاحة منحنى الهيموجلوبين لليسار (<span class="en-term">Leftward Shift of Oxyhemoglobin Curve</span>):</strong> رفع الـ <span class="en-term">pH</span> المفاجئ يزيد تشبث الهيموجلوبين بالأكسجين ويمنع تفريغه للأنسجة المخنوقة أصلاً في الصدمة التسممية.</li>
+          <li><strong>الفخ الثالث — فرط الصوديوم والوذمة الرئوية ونقص الكالسيوم المتأين الحاد (<span class="en-term">Hypernatremia, Pulmonary Edema &amp; Acute Ionized Hypocalcemia</span>).</strong></li>
+        </ul>
+
+        <div class="table-wrap">
+          <table class="clinical-table">
+            <thead>
+              <tr>
+                <th>الحالة الأيضية في الاستقبال (Metabolic Status on Arrival)</th>
+                <th>رقم الـ <span class="en-term">pH</span> الحاكم فسيولوجياً</th>
+                <th>السلوك الصيدلاني الصحيح المعتمد (<span class="en-term">Action</span>)</th>
+                <th>التبرير البيولوجي والوقائي للحظر أو الإدخال (Biological & Preventive Rationale)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="الحالة الأيضية في الاستقبال (Metabolic Status on Arrival)"><strong>Severe DKA</strong><br>(الحموضة الكيتونية السكرية)</td>
+                <td data-label="رقم الـ pH الحاكم فسيولوجياً"><span class="en-term">pH &ge; 6.90</span></td>
+                <td data-label="السلوك الصيدلاني الصحيح المعتمد ( Action )"><strong>حظر مطلق وقطعي</strong> لحقن البيكربونات؛ العلاج هو المحاليل والإنسولين فقط. (Absolute contraindication to bicarbonate; fluids and insulin only)</td>
+                <td data-label="التبرير البيولوجي والوقائي للحظر أو الإدخال (Biological & Preventive Rationale)">الإنسولين يؤكسد الكيتونات الكامنة ويحولها ذاتياً لبيكربونات فسيولوجية نقية دون خطر الوذمة الدماغية. (Insulin converts ketones into endogenous bicarbonate)</td>
+              </tr>
+              <tr>
+                <td data-label="الحالة الأيضية في الاستقبال (Metabolic Status on Arrival)"><strong>Critical DKA</strong><br>(الحموضة الكيتونية الحرجة)</td>
+                <td data-label="رقم الـ pH الحاكم فسيولوجياً"><span class="en-term">pH &lt; 6.90</span></td>
+                <td data-label="السلوك الصيدلاني الصحيح المعتمد ( Action )">إدخال بحذر شديد جداً؛ <span class="en-term">100 mmol NaHCO3 in 400 mL sterile water + 20 mEq KCl over 2 hours</span> حتى يصل <span class="en-term">pH &ge; 7.0</span>.</td>
+                <td data-label="التبرير البيولوجي والوقائي للحظر أو الإدخال (Biological & Preventive Rationale)">حماية عضلة القلب من التوقف الكهربائي وفشل الأوعية تحت وطأة الحموضة الكاسحة (Cardioprotection against arrhythmia and vascular collapse in severe acidaemia).</td>
+              </tr>
+              <tr>
+                <td data-label="الحالة الأيضية في الاستقبال (Metabolic Status on Arrival)"><strong>Lactic Acidosis / Sepsis</strong><br>(الصدمة التسممية واللاكتات)</td>
+                <td data-label="رقم الـ pH الحاكم فسيولوجياً"><span class="en-term">pH &ge; 7.15</span></td>
+                <td data-label="السلوك الصيدلاني الصحيح المعتمد ( Action )"><strong>حظر تام وحتمي</strong> للبيكربونات؛ التركيز على المضادات والمحاليل والـ <span class="generic-pill">Norepinephrine</span>.</td>
+                <td data-label="التبرير البيولوجي والوقائي للحظر أو الإدخال (Biological & Preventive Rationale)">الحقن يعمق اختناق الأنسجة (<span class="en-term">Left Shift</span>) ويرفع الكربون داخل خلايا القلب والمخ.</td>
+              </tr>
+              <tr>
+                <td data-label="الحالة الأيضية في الاستقبال (Metabolic Status on Arrival)"><strong>Severe Uremic Acidosis / NAGMA</strong><br>(الفشل الكلوي الحاد / الإسهال)</td>
+                <td data-label="رقم الـ pH الحاكم فسيولوجياً"><span class="en-term">pH &lt; 7.10–7.15</span> + ارتفاع البوتاسيوم</td>
+                <td data-label="السلوك الصيدلاني الصحيح المعتمد ( Action )">بدء حساب الـ <span class="en-term">Bicarbonate Deficit</span> والضخ عبر تسريب وريدي بطيء.</td>
+                <td data-label="التبرير البيولوجي والوقائي للحظر أو الإدخال (Biological & Preventive Rationale)">الكلى منهارة أو هناك فقدان مباشر للبيكربونات؛ والبيكربونات تحمي القلب وتساعد في إدخال البوتاسيوم للخلايا. (Renal bicarbonate loss; cardioprotection and intracellular potassium shift)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- MICRO-SECTION 7 -->
+      <article class="micro-card searchable-block" id="ms7">
+        <div class="micro-header">
+          <span class="micro-badge">Subsection C • Micro-Section 7</span>
+          <h2 class="micro-title">Emergency Management of Acute Severe Asthma (Status Asthmaticus) &amp; COPD Exacerbation</h2>
+        </div>
+
+        <h3 class="sub-heading">1. الترسانة الصيدلانية الهجومية بالسوق المصري (<span class="en-term">First-Hour Respiratory ER Blitz</span>)</h3>
+        <ul class="clinical-list">
+          <li>
+            <strong>موسعات الشعب الاستنشاقية المزدوجة المتتالية (<span class="en-term">Back-to-Back SABA + SAMA Nebulizers q20min × 3</span>):</strong>
+            دمج <span class="generic-pill">Salbutamol Solution</span> (<span class="brand-crown">👑 Farcolin Nebulizer Solution 0.5–1 mL = 10–20 drops / 2.5–5 mg</span>) + <span class="generic-pill">Ipratropium Bromide</span> (<span class="brand-crown">👑 Atrovent 500 mcg Ampoule</span>) + <span class="en-term">3 mL Normal Saline 0.9%</span> عبر نيبوليزر مدفوع بالأكسجين كل 20 دقيقة لمدة ساعة كاملة.
+          </li>
+          <li>
+            <strong>الكورتيزون الوريدي المبكر (<span class="en-term">Early Systemic Corticosteroids</span>):</strong>
+            يحتاج 4–6 ساعات ليبدأ مفعوله الجيني في تقليص وذمة الغشاء المخاطي للشعب؛ لذلك يُعطى فوراً عند الدخول: <span class="generic-pill">Methylprednisolone</span> (<span class="brand-crown">👑 Solu-Medrol 40–80 mg IV</span>) أو <span class="generic-pill">Hydrocortisone</span> (<span class="brand-crown">👑 Solu-Cortef 100–200 mg IV q6–8h</span>).
+          </li>
+          <li>
+            <strong>سلفات المغنيسيوم الوريدية للأزمة الربوية المستعصية (<span class="en-term">IV Magnesium Sulfate 2 g over 20 min</span>):</strong>
+            يعمل كحاصر فسيولوجي لقنوات الكالسيوم في العضلات الملساء للشعب الهوائية (<span class="en-term">Bronchial Smooth Muscle Calcium-Channel Antagonist</span>)؛ يُعطى <strong>2 جرام وريدياً</strong> (2 أمبولة <span class="generic-pill">Magnesium Sulfate 10%</span> في 100 مل محلول ملح على مدار 20 دقيقة).
+          </li>
+        </ul>
+
+        <div class="table-wrap">
+          <table class="clinical-table">
+            <thead>
+              <tr>
+                <th>المرحلة الإكلينيكية والغازية (Clinical & Blood-Gas Stage)</th>
+                <th>النمط الرقمي في ورقة الـ <span class="en-term">ABG</span></th>
+                <th>الحالة الفسيولوجية لعضلات الصدر (Physiological State of Thoracic Muscles)</th>
+                <th>القرار الصيدلاني والإجرائي الفوري (<span class="en-term">Action</span>)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="المرحلة الإكلينيكية والغازية (Clinical & Blood-Gas Stage)"><strong>Early Acute Attack</strong><br>(بداية الهيجان التنفسي)</td>
+                <td data-label="النمط الرقمي في ورقة الـ ABG">• <span class="en-term">pH &gt; 7.45</span> (قلوية تنفسية).<br>• <span class="en-term">pCO2 &lt; 35 mmHg</span> (منخفض).</td>
+                <td data-label="الحالة الفسيولوجية لعضلات الصدر (Physiological State of Thoracic Muscles)">العضلات قوية وتعمل بكفاءة لطرد الكربون (Muscles strong and efficient at CO2 clearance).</td>
+                <td data-label="القرار الصيدلاني والإجرائي الفوري ( Action )">تفعيل جلسات (<span class="brand-crown">👑 Farcolin + Atrovent</span>) كل 20 دقيقة + <span class="brand-crown">👑 Solu-Medrol / Solu-Cortef IV</span>.</td>
+              </tr>
+              <tr>
+                <td data-label="المرحلة الإكلينيكية والغازية (Clinical & Blood-Gas Stage)"><strong>Respiratory Fatigue Trap</strong><br>(الفخ الصامت المرعب!)</td>
+                <td data-label="النمط الرقمي في ورقة الـ ABG">• <span class="en-term">pH = 7.38 – 7.42</span> (طبيعي مخادع!).<br>• <span class="en-term">pCO2 = 38 – 42 mmHg</span> (طبيعي كاذب!).</td>
+                <td data-label="الحالة الفسيولوجية لعضلات الصدر (Physiological State of Thoracic Muscles)">عضلات التنفس منهكة ومصابة بالتعب الوشيك (<span class="en-term">Exhaustion</span>).</td>
+                <td data-label="القرار الصيدلاني والإجرائي الفوري ( Action )">استدعاء الرعاية والتخدير فوراً، إعطاء <span class="generic-pill">IV Magnesium Sulfate 2g</span>، منع النوم/المهدئات، وتجهيز الإرواء الميكانيكي.</td>
+              </tr>
+              <tr>
+                <td data-label="المرحلة الإكلينيكية والغازية (Clinical & Blood-Gas Stage)"><strong>Imminent Respiratory Arrest / Silent Chest</strong></td>
+                <td data-label="النمط الرقمي في ورقة الـ ABG">• <span class="en-term">pH &lt; 7.30</span> (حموضة تنفسية حادة).<br>• <span class="en-term">pCO2 &gt; 50–60 mmHg</span> + <span class="en-term">Silent Chest</span>.</td>
+                <td data-label="الحالة الفسيولوجية لعضلات الصدر (Physiological State of Thoracic Muscles)">فشل كامل في مضخة التنفس وانسداد تام للشعب مع <span class="en-term">CO2 Narcosis</span>.</td>
+                <td data-label="القرار الصيدلاني والإجرائي الفوري ( Action )">النقل الفوري لغرفة الصدمات وتركيب الأنبوبة الحنجرية (<span class="en-term">Endotracheal Intubation</span>).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- MICRO-SECTION 8 -->
+      <article class="micro-card searchable-block" id="ms8">
+        <div class="micro-header">
+          <span class="micro-badge">Subsection C • Micro-Section 8</span>
+          <h2 class="micro-title">Electrolyte Shifts in Acid-Base Disorders, ECG Protection &amp; The DKA Potassium Gatekeeper</h2>
+        </div>
+
+        <div class="formula-box">
+          Internal Potassium-pH Shift Rule:<br>
+          • Every ↓ 0.1 decrease in arterial pH ➔ causes an ↑ 0.6 mEq/L rise in Serum K+ (Extracellular Shift).<br>
+          • Every ↑ 0.1 increase in arterial pH ➔ causes a ↓ 0.6 mEq/L drop in Serum K+ (Intracellular Shift).<br>
+          • True Baseline K+ at pH 7.40 = Measured K+ - [ ((7.40 - Measured pH) ÷ 0.1) × 0.6 ]
+        </div>
+
+        <div class="table-wrap">
+          <table class="clinical-table">
+            <thead>
+              <tr>
+                <th>القيمة الرقمية للبوتاسيوم (<span class="en-term">Serum K+</span>)</th>
+                <th>البصمة الكهربائية الحاكمة في الـ <span class="en-term">12-Lead ECG</span></th>
+                <th>الوضع البيولوجي الفعلي للمريض (Actual Biological Status)</th>
+                <th>القرار الإكلينيكي والصيدلاني الحتمي (<span class="en-term">Action</span>)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="القيمة الرقمية للبوتاسيوم ( Serum K+ )"><strong>K+ &gt; 6.5 mEq/L</strong><br>(ارتفاع حاد مع حموضة)</td>
+                <td data-label="البصمة الكهربائية الحاكمة في الـ 12-Lead ECG"><span class="en-term">Tall Peaked/Tented T-waves ➔ PR Prolongation &amp; Flat P ➔ Wide QRS &amp; Sine-Wave</span>.</td>
+                <td data-label="الوضع البيولوجي الفعلي للمريض (Actual Biological Status)">كهرباء القلب مهددة بالتوقف الفوري في الانبساط (<span class="en-term">Diastolic Arrest</span>).</td>
+                <td data-label="القرار الإكلينيكي والصيدلاني الحتمي ( Action )"><strong>أولاً:</strong> حقن أمبولة <span class="generic-pill">Calcium Gluconate 10% (10 mL IV over 5–10 min)</span> لحماية غشاء القلب، <strong>ثانياً:</strong> <span class="generic-pill">10 U Regular Insulin (Actrapid) + 50g Dextrose IV</span> + جلسات <span class="brand-crown">👑 Farcolin</span>.</td>
+              </tr>
+              <tr>
+                <td data-label="القيمة الرقمية للبوتاسيوم ( Serum K+ )"><strong>K+ = 3.5 to 5.2 mEq/L</strong><br>(في مريض <span class="en-term">DKA</span> قبل الإنسولين)</td>
+                <td data-label="البصمة الكهربائية الحاكمة في الـ 12-Lead ECG">رسم القلب طبيعي أو مستقر نسبياً (ECG normal or relatively stable).</td>
+                <td data-label="الوضع البيولوجي الفعلي للمريض (Actual Biological Status)">رقم طبيعي ظاهري كاذب بينما المخزون الكلي للجسم منهار (<span class="en-term">Total Body K+ Depletion</span>).</td>
+                <td data-label="القرار الإكلينيكي والصيدلاني الحتمي ( Action )">يُمنع بدء الإنسولين دون إضافة بوتاسيوم للمحاليل! يُضاف <strong>20–40 mEq <span class="generic-pill">KCl</span></strong> لكل لتر محاليل متزامناً مع الإنسولين.</td>
+              </tr>
+              <tr>
+                <td data-label="القيمة الرقمية للبوتاسيوم ( Serum K+ )"><strong>K+ &lt; 3.3 mEq/L</strong><br>(في مريض <span class="en-term">DKA</span> أو قلوية)</td>
+                <td data-label="البصمة الكهربائية الحاكمة في الـ 12-Lead ECG"><span class="en-term">Flattened T-waves + ST Depression + Prominent U-Waves</span>.</td>
+                <td data-label="الوضع البيولوجي الفعلي للمريض (Actual Biological Status)">نقص حاد قاتل يفجر <span class="en-term">Ventricular Fibrillation / Arrest</span> فور إعطاء الإنسولين.</td>
+                <td data-label="القرار الإكلينيكي والصيدلاني الحتمي ( Action )"><strong>حظر مطلق لإعطاء الإنسولين!</strong> أوقف الإنسولين فوراً، وعوّض البوتاسيوم وريدياً بمضخة (<span class="en-term">KCl diluted in Saline, Max 10–20 mEq/hr, NEVER IV Push!</span>) حتى يرتفع <span class="en-term">K+ &ge; 3.3 mEq/L</span>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- MICRO-SECTION 9 -->
+      <article class="micro-card searchable-block" id="ms9">
+        <div class="micro-header">
+          <span class="micro-badge">Subsection D • Micro-Section 9</span>
+          <h2 class="micro-title">Non-Invasive Ventilation (NIV: CPAP / BiPAP) vs Endotracheal Intubation Benchmarks</h2>
+        </div>
+
+        <h3 class="sub-heading">1. معايير وموانع الـ <span class="en-term">NIV (BiPAP / CPAP)</span> وقاعدة الساعة الواحدة (<span class="en-term">The 1-Hour NIV Re-Evaluation Rule</span>)</h3>
+        <ul class="clinical-list">
+          <li><strong>دواعي بدء الـ <span class="en-term">BiPAP</span> الفوري:</strong> حموضة تنفسية حادة (<span class="en-term">pH 7.25 – 7.35</span> مع <span class="en-term">pCO2 &gt; 45 mmHg</span>) + نهجان (<span class="en-term">RR &gt; 25–30 bpm</span>) واستخدام العضلات المساعدة + <strong>مريض واعٍ متعاون يحمي مجرى هوائه (<span class="en-term">GCS &ge; 12–15</span>)</strong>.</li>
+          <li><strong>الموانع المطلقة للـ <span class="en-term">NIV</span> (اقفز فوراً للأنبوبة الحنجرية!):</strong> توقف النفس أو الـ <span class="en-term">Gasping</span>، تدهور الوعي (<span class="en-term">GCS &lt; 10 / CO2 Narcosis</span> لخطر الـ <span class="en-term">Fatal Aspiration Pneumonitis</span>)، الصدمة الوعائية غير المستقرة (<span class="en-term">Hemodynamic Shock</span>)، أو إصابات وتشوهات الوجه.</li>
+          <li><strong>قاعدة الساعة الواحدة (<span class="en-term">The 1-Hour NIV Rule</span>):</strong> أعد سحب الـ <span class="en-term">ABG</span> بعد <strong>60 دقيقة</strong> من بدء الـ <span class="en-term">BiPAP</span>؛ إذا لم يتحسن الـ <span class="en-term">pH (&ge; +0.05)</span> ويهبط الـ <span class="en-term">pCO2</span> والنهجان، أوقف الـ <span class="en-term">NIV</span> وركّب الأنبوبة الحنجرية فوراً!</li>
+        </ul>
+
+        <div class="table-wrap">
+          <table class="clinical-table">
+            <thead>
+              <tr>
+                <th>النمط السريري والغازي للمريض (Clinical & Gas Pattern)</th>
+                <th>الأرقام الحاكمة في ورقة الـ <span class="en-term">ABG</span></th>
+                <th>الحالة الميكانيكية للصدر والوعي (Thoracic Mechanics & Consciousness)</th>
+                <th>القرار الإجرائي الفوري والمصيري (<span class="en-term">Action</span>)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="النمط السريري والغازي للمريض (Clinical & Gas Pattern)"><strong>قصور تنفسي معتدل مستقر (Stable moderate respiratory failure)</strong></td>
+                <td data-label="الأرقام الحاكمة في ورقة الـ ABG">• <span class="en-term">pH = 7.35 – 7.45</span><br>• <span class="en-term">paO2 = 65 – 80 mmHg</span><br>• <span class="en-term">pCO2</span> طبيعي.</td>
+                <td data-label="الحالة الميكانيكية للصدر والوعي (Thoracic Mechanics & Consciousness)">التنفس هادئ، لا يوجد مجهود عضلي زائد، والوعي كامل <span class="en-term">GCS 15/15</span>.</td>
+                <td data-label="القرار الإجرائي الفوري والمصيري ( Action )"><span class="en-term">Conventional Oxygen Therapy</span> (شوكة أنفية أو ماسك بسيط؛ وفي مريض <span class="en-term">COPD</span> استخدم <span class="en-term">Venturi Mask 24%–28%</span> لضبط <span class="en-term">SpO2 88%–92%</span>).</td>
+              </tr>
+              <tr>
+                <td data-label="النمط السريري والغازي للمريض (Clinical & Gas Pattern)"><strong>قصور فنتوري كربوني حاد متوسط</strong><br>(هيجان <span class="en-term">COPD</span> أو وذمة رئوية)</td>
+                <td data-label="الأرقام الحاكمة في ورقة الـ ABG">• <span class="en-term">pH = 7.25 – 7.34</span><br>• <span class="en-term">pCO2 &gt; 45–50 mmHg</span><br>• <span class="en-term">paO2 &lt; 60 mmHg</span>.</td>
+                <td data-label="الحالة الميكانيكية للصدر والوعي (Thoracic Mechanics & Consciousness)">نهجان عنيف (<span class="en-term">RR &gt; 28–30</span>)، استخدام عضلات الرقبة، والوعي صاحٍ ومتعاون.</td>
+                <td data-label="القرار الإجرائي الفوري والمصيري ( Action )">بدء التنفس غير التداخلي (<span class="en-term">BiPAP: IPAP 12–16 / EPAP 4–5 cmH2O</span> أو <span class="en-term">CPAP</span> في الوذمة الرئوية) وإعادة <span class="en-term">ABG</span> بعد 60 دقيقة.</td>
+              </tr>
+              <tr>
+                <td data-label="النمط السريري والغازي للمريض (Clinical & Gas Pattern)"><strong>انهيار تنفسي كامل مهدد للحياة (Life-threatening respiratory collapse)</strong></td>
+                <td data-label="الأرقام الحاكمة في ورقة الـ ABG">• <span class="en-term">pH &lt; 7.20</span> (حموضة قاتلة).<br>• <span class="en-term">pCO2 &gt; 65–70 mmHg</span>.<br>• <span class="en-term">paO2 &lt; 50 mmHg</span> مستعصٍ.</td>
+                <td data-label="الحالة الميكانيكية للصدر والوعي (Thoracic Mechanics & Consciousness)">خمول، تدهور وعي (<span class="en-term">GCS &lt; 10 / CO2 Narcosis</span>)، أو <span class="en-term">Gasping / Silent Chest</span>.</td>
+                <td data-label="القرار الإجرائي الفوري والمصيري ( Action )">نقل طارئ لغرفة الصدمات وتركيب الأنبوبة الحنجرية فوراً (<span class="en-term">Endotracheal Intubation &amp; Mechanical Ventilation</span>).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- MICRO-SECTION 10 -->
+      <article class="micro-card searchable-block" id="ms10">
+        <div class="micro-header">
+          <span class="micro-badge">Subsection D • Micro-Section 10</span>
+          <h2 class="micro-title">Medico-Legal Prescribing, Serial ABG Defensive Charting &amp; Supervisor Pearls</h2>
+        </div>
+
+        <div class="safe-box">
+          <strong>📝 صيغة التوثيق الطبي القانوني القياسية لغازات الدم المتسلسلة والـ BiPAP في تذكرة الطوارئ:</strong>
+          <p style="margin-top:0.45rem;">
+            "الساعة (02:15 صباحاً): تم سحب وتقييم عينة غازات دم شريانية متسلسلة (<span class="en-term">Serial ABG</span>) للمريض بعد إجراء اختبار ألان الوعائي بنجاح (<span class="en-term">Positive Allen's Test &lt; 10 sec</span>) وتبين الآتي:
+            <br>1. <strong>القراءة الحالية للـ ABG:</strong> (<span class="en-term">pH = 7.28 | pCO2 = 58 mmHg | HCO3 = 26 mEq/L | paO2 = 54 mmHg</span>) ➔ فشل تنفسي حاد من النوع الثاني (<span class="en-term">Type II Hypercapnic Respiratory Failure</span>).
+            <br>2. <strong>العلامات الحيوية قبل التدخل:</strong> (<span class="en-term">RR = 32 bpm</span> مع استخدام العضلات المساعدة، <span class="en-term">HR = 110 bpm</span>، <span class="en-term">BP = 130/80 mmHg</span>، والوعي كامل <span class="en-term">GCS = 15/15</span> دون موانع للـ NIV).
+            <br>3. <strong>التدخل الموجه:</strong> تم وضع المريض فوراً على جهاز <span class="en-term">BiPAP (IPAP = 12 cmH2O / EPAP = 5 cmH2O)</span> لاستهداف <span class="en-term">SpO2 = 88%–92%</span> مع جلسات (<span class="brand-crown">👑 Farcolin + Atrovent</span>) و<span class="brand-crown">👑 Solu-Medrol IV</span>.
+            <br>4. <strong>خطة المتابعة الدفاعية (1-Hour Loop):</strong> المريض تحت المراقبة اللصيقة وسيتم سحب عينة <span class="en-term">ABG</span> تقييمية ثانية بعد 60 دقيقة لحسم قرار الاستمرار أو التصعيد للأنبوبة الحنجرية."
+          </p>
+        </div>
+
+        <div class="pearl-box">
+          <strong>💎 لآلئ الحماية القانونية في الطوارئ المصرية:</strong>
+          <br>• <strong>منع الخروج العشوائي لمريض الاحتباس الكربوني (<span class="en-term">High-Risk DAMA Shield</span>):</strong> يُحظر السماح لمريض <span class="en-term">COPD</span> بالخروج لمجرد نزول الـ <span class="en-term">pCO2</span> من 70 إلى 55؛ وإذا صمم المريض والأهل على الخروج، يجب توقيعهم وبصمتهم على إقرار رسمي (<span class="en-term">Discharge Against Medical Advice — DAMA</span>) بعد شرح خطر غيبوبة الكربون وتوقف القلب بالمنزل.
+          <br>• <strong>قاعدة رسم القلب وفحص الـ <span class="en-term">QTc</span> قبل وصف الكينولونات التنفسية:</strong> عند وصف <span class="generic-pill">Levofloxacin</span> (<span class="trade-pill">Tavanic / Levoxin</span>) أو <span class="generic-pill">Moxifloxacin</span> لمريض <span class="en-term">COPD</span>، وثّق في التذكرة: <em>"تمت مراجعة رسم القلب الأساسي للمريض ومسافة الـ <span class="en-term">QTc &lt; 450 ms</span> طبيعية مع استقرار البوتاسيوم والمغنيسيوم قبل الصرف لمنع <span class="en-term">Torsades de Pointes</span>."</em>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- ========================================================================
+         TAB 2: 6 LIVE INTERACTIVE ABG & RESPIRATORY ER CALCULATORS
+         ======================================================================== -->
+    <section id="tab-calculators" class="tab-panel">
+      <div class="calc-grid">
+
+        <!-- CALCULATOR 1: 6-STEP ABG, WINTER'S FORMULA, ALBUMIN-AG & DELTA-DELTA -->
+        <div class="calc-card">
+          <div class="calc-title">
+            <span>🩸 1. محرك فك شفرات الـ ABG السداسي (<span class="en-term">6-Step Loop, AGc &amp; Delta Ratio</span>)</span>
+            <span class="micro-badge">Sections 1 &amp; 4</span>
+          </div>
+          <p style="font-size:0.82rem; color:var(--text-secondary);">
+            يطبق الخطوات الست كاملة: تحديد الخلل الأولي، معادلة <span class="en-term">Winter's</span> أو تعويض الـ <span class="en-term">COPD</span>، الفجوة الأيونية المصححة بالألبومين (<span class="en-term">Albumin-Adjusted AG</span>)، ونسبة الدلتا (<span class="en-term">Delta-Delta Ratio</span>).
+          </p>
+
+          <div class="preset-row">
+            <button type="button" class="preset-chip" onclick="loadAbgPreset('dka')">Pure DKA (HAGMA)</button>
+            <button type="button" class="preset-chip" onclick="loadAbgPreset('salicylate')">Salicylate (HAGMA + Resp Alk)</button>
+            <button type="button" class="preset-chip" onclick="loadAbgPreset('copd_chronic')">Compensated Chronic COPD</button>
+            <button type="button" class="preset-chip" onclick="loadAbgPreset('triple_normal_ph')">Hidden Double Disorder (pH 7.40!)</button>
+            <button type="button" class="preset-chip" onclick="loadAbgPreset('sepsis_diarrhea')">Sepsis + Diarrhea (Δ/Δ &lt; 1)</button>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Arterial pH</label>
+              <input type="number" id="abgPh" value="7.18" step="0.01" min="6.6" max="7.8" oninput="runMasterAbgDecoder()" />
+            </div>
+            <div class="form-group">
+              <label>pCO2 (mmHg)</label>
+              <input type="number" id="abgPco2" value="23" step="1" min="10" max="130" oninput="runMasterAbgDecoder()" />
+            </div>
+            <div class="form-group">
+              <label>HCO3- (mEq/L)</label>
+              <input type="number" id="abgHco3" value="10" step="0.5" min="2" max="60" oninput="runMasterAbgDecoder()" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Na+ (mEq/L)</label>
+              <input type="number" id="abgNa" value="138" step="1" min="100" max="180" oninput="runMasterAbgDecoder()" />
+            </div>
+            <div class="form-group">
+              <label>Cl- (mEq/L)</label>
+              <input type="number" id="abgCl" value="100" step="1" min="60" max="140" oninput="runMasterAbgDecoder()" />
+            </div>
+            <div class="form-group">
+              <label>Serum Albumin (g/dL)</label>
+              <input type="number" id="abgAlb" value="4.5" step="0.1" min="1.0" max="6.0" oninput="runMasterAbgDecoder()" />
+            </div>
+            <div class="form-group">
+              <label>المدة الزمنية للتنفسي</label>
+              <select id="abgChronicity" onchange="runMasterAbgDecoder()">
+                <option value="acute" selected>Acute (ساعات)</option>
+                <option value="chronic">Chronic (&gt; 3 أيام / COPD)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="calc-result" id="abgMasterResultBox"></div>
+        </div>
+
+        <!-- CALCULATOR 2: A-a OXYGEN GRADIENT & CXR / SHUNT INTEGRATOR -->
+        <div class="calc-card">
+          <div class="calc-title">
+            <span>🫁 2. حاسبة المنحدر الحويصلي الشرياني والربط الإشعاعي (<span class="en-term">A-a Gradient &amp; CXR</span>)</span>
+            <span class="micro-badge">Section 5 Logic</span>
+          </div>
+          <p style="font-size:0.82rem; color:var(--text-secondary);">
+            تحسب الـ <span class="en-term">pAO2</span> والـ <span class="en-term">Measured A-a Gradient</span> مقارنة بالحد الأقصى لعمر المريض (<span class="en-term">Age/4 + 4</span>)، وتفرّق بين شلل التنفس المركزي والـ <span class="en-term">PE</span> والـ <span class="en-term">ARDS</span>.
+          </p>
+
+          <div class="preset-row">
+            <button type="button" class="preset-chip" onclick="loadAaPreset('opioid')">Opioid Overdose (Normal A-a)</button>
+            <button type="button" class="preset-chip" onclick="loadAaPreset('pe')">Acute PE (High A-a + Clear CXR)</button>
+            <button type="button" class="preset-chip" onclick="loadAaPreset('ards')">Severe ARDS (White-Out Shunt)</button>
+            <button type="button" class="preset-chip" onclick="loadAaPreset('atelectasis')">Acute Lobar Atelectasis</button>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>عمر المريض (<span class="en-term">Age yrs</span>)</label>
+              <input type="number" id="aaAge" value="28" min="1" max="105" oninput="runAaGradientCalc()" />
+            </div>
+            <div class="form-group">
+              <label>paO2 الشرياني (mmHg)</label>
+              <input type="number" id="aaPao2" value="50" min="15" max="600" oninput="runAaGradientCalc()" />
+            </div>
+            <div class="form-group">
+              <label>pCO2 الشرياني (mmHg)</label>
+              <input type="number" id="aaPco2" value="70" min="10" max="130" oninput="runAaGradientCalc()" />
+            </div>
+            <div class="form-group">
+              <label>نسبة الأكسجين (<span class="en-term">FiO2 %</span>)</label>
+              <input type="number" id="aaFio2" value="21" min="21" max="100" oninput="runAaGradientCalc()" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>مظهر أشعة الصدر (<span class="en-term">CXR / HRCT Pattern</span>) والاستجابة لـ 100% O2</label>
+            <select id="aaCxrPattern" onchange="runAaGradientCalc()">
+              <option value="clear" selected>أشعة صدر سوداء صافية تماماً (Clear Normal Lung Fields)</option>
+              <option value="whiteout">ارتشاح أبيض منتشر بالجانبين لا يستجيب لـ 100% O2 (Bilateral White-Out)</option>
+              <option value="shift_same">عتامة فصية مع انحراف القصبة الهوائية نحو نفس الجهة (Ipsilateral Shift)</option>
+            </select>
+          </div>
+
+          <div class="calc-result" id="aaResultBox"></div>
+        </div>
+
+        <!-- CALCULATOR 3: SODIUM BICARBONATE DEFICIT & STEWARDSHIP GATEKEEPER -->
+        <div class="calc-card">
+          <div class="calc-title">
+            <span>🧪 3. حاسبة عجز البيكربونات وترشيد الصرف (<span class="en-term">NaHCO3 Deficit &amp; Gatekeeper</span>)</span>
+            <span class="micro-badge">Section 6 Stewardship</span>
+          </div>
+          <p style="font-size:0.82rem; color:var(--text-secondary);">
+            تطبق معادلة <span class="en-term">0.5 × Wt × (Target 12 - Measured HCO3)</span> وتمنع الحقن العشوائي المسبب للـ <span class="en-term">Paradoxical Intracellular Cerebral Acidosis</span>.
+          </p>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>السبب الإكلينيكي للحموضة الأيضية</label>
+              <select id="bicEtiology" onchange="runBicarbCalc()">
+                <option value="dka" selected>Diabetic Ketoacidosis (DKA)</option>
+                <option value="sepsis">Sepsis / Lactic Acidosis</option>
+                <option value="uremia">Acute Kidney Injury / Uremic Acidosis</option>
+                <option value="nagma">Severe Diarrhea / RTA (NAGMA)</option>
+                <option value="salicylate">Salicylate / TCA Poisoning</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Arterial pH الحالي</label>
+              <input type="number" id="bicPh" value="7.08" step="0.01" min="6.5" max="7.4" oninput="runBicarbCalc()" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>وزن المريض (<span class="en-term">Weight kg</span>)</label>
+              <input type="number" id="bicWt" value="75" min="10" max="200" oninput="runBicarbCalc()" />
+            </div>
+            <div class="form-group">
+              <label>HCO3- المقاس (mEq/L)</label>
+              <input type="number" id="bicMeasured" value="6" step="0.5" min="1" max="22" oninput="runBicarbCalc()" />
+            </div>
+            <div class="form-group">
+              <label>Target HCO3 الآمن (10–12)</label>
+              <input type="number" id="bicTarget" value="12" step="1" min="10" max="15" oninput="runBicarbCalc()" />
+            </div>
+          </div>
+
+          <div class="calc-result" id="bicResultBox"></div>
+        </div>
+
+        <!-- CALCULATOR 4: POTASSIUM-pH SHIFT & DKA INSULIN-K+ GATEKEEPER -->
+        <div class="calc-card">
+          <div class="calc-title">
+            <span>⚡ 4. حاسبة هجرة البوتاسيوم وبوابة أمان الإنسولين (<span class="en-term">K+-pH Shift &amp; ECG Shield</span>)</span>
+            <span class="micro-badge">Section 8 Safety</span>
+          </div>
+          <p style="font-size:0.82rem; color:var(--text-secondary);">
+            تحسب البوتاسيوم الحقيقي عند تصحيح الـ <span class="en-term">pH</span> لـ <span class="en-term">7.40</span> (<span class="en-term">Δ0.1 pH ↔ Δ0.6 K+</span>)، وتفحص أمان إعطاء الإنسولين في الـ <span class="en-term">DKA</span> وحماية الـ <span class="en-term">ECG</span>.
+          </p>
+
+          <div class="preset-row">
+            <button type="button" class="preset-chip" onclick="loadKPreset('dka_low')">DKA + K+ 3.1 (STOP Insulin!)</button>
+            <button type="button" class="preset-chip" onclick="loadKPreset('dka_mid')">DKA + K+ 4.5 (Pseudonormal K+)</button>
+            <button type="button" class="preset-chip" onclick="loadKPreset('hyperk_ecg')">Severe Acidosis + K+ 6.8 (Tall T-Waves)</button>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Serum K+ المقاس (mEq/L)</label>
+              <input type="number" id="kMeasured" value="4.5" step="0.1" min="1.5" max="9.5" oninput="runPotassiumShiftCalc()" />
+            </div>
+            <div class="form-group">
+              <label>Arterial pH الحالي</label>
+              <input type="number" id="kPh" value="7.10" step="0.01" min="6.7" max="7.7" oninput="runPotassiumShiftCalc()" />
+            </div>
+            <div class="form-group">
+              <label>التغيرات الحالية في الـ ECG</label>
+              <select id="kEcgSign" onchange="runPotassiumShiftCalc()">
+                <option value="normal" selected>لا توجد تغيرات حادة بالـ ECG</option>
+                <option value="tented">Tall Peaked T-Waves / Wide QRS (Hyperkalemia)</option>
+                <option value="uwave">Flat T-Waves + Prominent U-Waves (Hypokalemia)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="calc-result" id="kShiftResultBox"></div>
+        </div>
+
+        <!-- CALCULATOR 5: STATUS ASTHMATICUS, COPD & NIV VS INTUBATION ENGINE -->
+        <div class="calc-card">
+          <div class="calc-title">
+            <span>📟 5. رادار الأزمة الربوية والـ COPD وقرار الـ BiPAP ضد الأنبوبة الحنجرية</span>
+            <span class="micro-badge">Sections 7 &amp; 9</span>
+          </div>
+          <p style="font-size:0.82rem; color:var(--text-secondary);">
+            يكشف فخ التعب العضلي الصامت (<span class="en-term">Normalizing pCO2 = 40 mmHg in Asthma</span>) ويحسم قرار الـ <span class="en-term">BiPAP</span> مقابل الـ <span class="en-term">Endotracheal Intubation</span>.
+          </p>
+
+          <div class="preset-row">
+            <button type="button" class="preset-chip" onclick="loadVentPreset('asthma_fatigue')">Asthma + pCO2 41 (Fatigue Trap!)</button>
+            <button type="button" class="preset-chip" onclick="loadVentPreset('copd_bipap')">COPD + pH 7.28 + GCS 15 (BiPAP)</button>
+            <button type="button" class="preset-chip" onclick="loadVentPreset('copd_coma')">COPD + pH 7.16 + GCS 9 (Intubate!)</button>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>التشخيص الصدري الأساسي</label>
+              <select id="ventDiag" onchange="runVentDecisionEngine()">
+                <option value="asthma" selected>Acute Severe Asthma (Status Asthmaticus)</option>
+                <option value="copd">Acute COPD Exacerbation</option>
+                <option value="edema">Acute Cardiogenic Pulmonary Edema</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Arterial pH</label>
+              <input type="number" id="ventPh" value="7.40" step="0.01" min="6.8" max="7.65" oninput="runVentDecisionEngine()" />
+            </div>
+            <div class="form-group">
+              <label>pCO2 (mmHg)</label>
+              <input type="number" id="ventPco2" value="41" step="1" min="15" max="120" oninput="runVentDecisionEngine()" />
+            </div>
+            <div class="form-group">
+              <label>درجة الوعي والصدر (<span class="en-term">GCS / Chest</span>)</label>
+              <select id="ventGcs" onchange="runVentDecisionEngine()">
+                <option value="alert" selected>واعٍ متعاون (GCS 15/15) + تزييق مسموع</option>
+                <option value="silent">واعٍ مجهد جداً + صمت صدري مطبق (Silent Chest!)</option>
+                <option value="narcosis">خمول / غيبوبة كربون (GCS &lt; 10) أو Gasping</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="calc-result" id="ventDecisionResultBox"></div>
+        </div>
+
+        <!-- CALCULATOR 6: MEDICO-LEGAL SERIAL ABG & DAMA CHART GENERATOR -->
+        <div class="calc-card">
+          <div class="calc-title">
+            <span>⚖️ 6. مولّد التوثيق الطبي القانوني للـ ABG المتسلسل وإقرار الـ DAMA</span>
+            <span class="micro-badge">Section 10 Legal</span>
+          </div>
+          <p style="font-size:0.82rem; color:var(--text-secondary);">
+            يولّد نص التوثيق الدفاعي لتذكرة الاستقبال شاملاً <span class="en-term">Positive Allen's Test</span>، قراءة الـ <span class="en-term">ABG</span>، بارامترات الـ <span class="en-term">BiPAP</span>، وقاعدة التقييم بعد 60 دقيقة.
+          </p>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>نوع التوثيق المطلوب بالتذكرة</label>
+              <select id="legAbgMode" onchange="buildAbgLegalChart()">
+                <option value="bipap" selected>1. توثيق بدء BiPAP ومتابعة الساعة الواحدة (1-Hour Serial ABG Loop)</option>
+                <option value="intubate">2. توثيق قرار تركيب الأنبوبة الحنجرية الطارئ (Emergency Intubation Note)</option>
+                <option value="dama">3. إقرار خروج عالي الخطورة ضد النصح الطبي (High-Risk COPD DAMA)</option>
+                <option value="qtc">4. توثيق مراجعة الـ QTc واختبار ألان قبل الصرف الدوائي</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>pH / pCO2 / paO2 الموثق</label>
+              <input type="text" id="legAbgValues" value="pH 7.28 | pCO2 58 mmHg | HCO3 26 | paO2 54 mmHg" oninput="buildAbgLegalChart()" />
+            </div>
+          </div>
+
+          <div class="calc-result" id="legAbgOutputBox" style="white-space:pre-line; font-size:0.85rem;"></div>
+          <button type="button" class="btn-action" onclick="copyAbgLegalNote()">📋 نسخ التوثيق الطبي القانوني لتذكرة الطوارئ</button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         TAB 3: 100% PURE ENGLISH STEPWISE CLINICAL TREATMENT ALGORITHMS
+         (KEEP / ADD-ON / SWITCH / STOP + Arabic Patient Counseling)
+         ======================================================================== -->
+    <section id="tab-algorithms" class="tab-panel">
+      <div class="micro-card">
+        <div class="micro-header">
+          <span class="micro-badge">100% Pure English Clinical Algorithms</span>
+          <h2 class="micro-title">🧭 Stepwise Clinical Treatment Algorithms (KEEP / ADD-ON / SWITCH / STOP)</h2>
+        </div>
+
+        <!-- ALGORITHM 1: ACUTE SEVERE ASTHMA (STATUS ASTHMATICUS) -->
+        <h3 class="sub-heading">Algorithm 1: Acute Severe Asthma (Status Asthmaticus) &amp; Respiratory Fatigue Escalation</h3>
+        <div class="en-pane">
+          <div class="step-line-card">
+            <h4>STEP 1 (First-Hour Immediate Bronchodilator Blitz &amp; Systemic Steroid Load — Early Attack: pCO2 &lt; 35 mmHg)</h4>
+            <div class="step-status-banner">
+              <strong>🧭 Status of Previous Regimen &amp; Action Plan:</strong><br>
+              • <span class="act-stop">STOP / ABSOLUTE BAN</span> All sedatives, benzodiazepines (<span class="trade-pill">Dormicum / Neuril</span>), opioids, and mucolytics during acute bronchospasm (precipitates fatal central respiratory arrest).<br>
+              • <span class="act-switch">START IMMEDIATELY</span> Controlled oxygen therapy to maintain <span class="en-term">SpO2 93%–95%</span> + Back-to-back oxygen-driven nebulizers every 20 minutes for 1 hour (3 consecutive doses): <span class="generic-pill">Salbutamol Nebulizer Solution</span> (<span class="brand-crown">👑 Farcolin Solution 0.5–1 mL [2.5–5 mg]</span>) <span class="act-addon">ADD-ON</span> <span class="generic-pill">Ipratropium Bromide</span> (<span class="brand-crown">👑 Atrovent 500 mcg Vial</span>) diluted in 3 mL 0.9% Normal Saline.<br>
+              • <span class="act-addon">ADD-ON</span> Early intravenous corticosteroid within the first 15 minutes: <span class="generic-pill">Methylprednisolone Sodium Succinate</span> (<span class="brand-crown">👑 Solu-Medrol 40–80 mg IV</span>) OR <span class="generic-pill">Hydrocortisone</span> (<span class="brand-crown">👑 Solu-Cortef 100–200 mg IV q6h</span>).
+            </div>
+            <div class="ar-counsel-box">
+              <strong>🗣️ تعليمات المريض والأهل بالعربي:</strong> "بدأنا فوراً 3 جلسات استنشاق متتالية (<span class="brand-crown">👑 Farcolin + Atrovent</span>) كل 20 دقيقة مع حقنة الكورتيزون الوريدي لفتح الشعب الهوائية ومنع التورم، وممنوع تماماً أخذ أي مهدئ أو منوم."
+            </div>
+          </div>
+
+          <div class="step-line-card line-2">
+            <h4>STEP 2 (Refractory Severe Asthma / Incipient Muscle Fatigue — "Normalizing" pCO2 = 38–42 mmHg)</h4>
+            <div class="step-status-banner">
+              <strong>🧭 Status of Previous Regimen &amp; Action Plan:</strong><br>
+              • <span class="act-keep">KEEP</span> Continuous nebulized <span class="generic-pill">Salbutamol</span> (<span class="brand-crown">👑 Farcolin</span>) + <span class="generic-pill">Ipratropium</span> (<span class="brand-crown">👑 Atrovent</span>) + scheduled IV <span class="generic-pill">Methylprednisolone</span> (<span class="brand-crown">👑 Solu-Medrol</span>) + continuous potassium monitoring (high-dose SABA drives <span class="en-term">K+</span> intracellularly!).<br>
+              • <span class="act-addon">ADD-ON</span> Intravenous <span class="generic-pill">Magnesium Sulfate 10%</span> <strong>2 g IV (2 ampoules diluted in 100 mL 0.9% Normal Saline infused slowly over 20 minutes)</strong> to block bronchial smooth-muscle calcium channels.<br>
+              • <span class="act-addon">ADD-ON</span> Immediate ICU &amp; anesthesia standby at bedside; do NOT be fooled by a "normal" <span class="en-term">pCO2 of 40 mmHg</span> in a tachypneic patient.
+            </div>
+            <div class="ar-counsel-box">
+              <strong>🗣️ تعليمات الأهل بالعربي:</strong> "رجوع رقم الكربون لـ 40 مع استمرار النهجان معناه إن عضلات الصدر بدأت تتعب؛ ضفنا محلول سلفات المغنيسيوم الوريدي على مدار 20 دقيقة لترخية الشعب الهوائية واستدعينا فريق الرعاية المركزة."
+            </div>
+          </div>
+
+          <div class="step-line-card line-3">
+            <h4>STEP 3 (Life-Threatening Asthma / Silent Chest / Type II Failure: pH &lt; 7.30, pCO2 &gt; 50 mmHg, or Drowsiness)</h4>
+            <div class="step-status-banner">
+              <strong>🧭 Status of Previous Regimen &amp; Action Plan:</strong><br>
+              • <span class="act-stop">STOP</span> Delaying airway control with prolonged mask trials once <span class="en-term">Silent Chest, Bradycardia, or CO2 Narcosis</span> appears.<br>
+              • <span class="act-switch">SWITCH TO EMERGENCY ENDOTRACHEAL INTUBATION</span> Rapid Sequence Intubation (RSI) using bronchodilating induction agent <span class="generic-pill">Ketamine IV (1–2 mg/kg)</span> + neuromuscular blockade, followed by permissive hypercapnia ventilator strategy (low respiratory rate 10–12/min, prolonged expiratory time I:E 1:3 to 1:4 to prevent auto-PEEP and barotrauma).
+            </div>
+            <div class="ar-counsel-box">
+              <strong>🗣️ تعليمات العائلة بالعربي:</strong> "عضلات التنفس أُجهدت بالكامل؛ تم تأمين مجرى الهواء بالأنبوبة الحنجرية وجهاز التنفس الصناعي بالرعاية المركزة لإراحة عضلات الصدر تماماً حتى تفك الأزمة الشعبية."
+            </div>
+          </div>
+        </div>
+
+        <!-- ALGORITHM 2: ACUTE COPD EXACERBATION & BIPAP ESCALATION -->
+        <h3 class="sub-heading" style="margin-top:1.4rem;">Algorithm 2: Acute Hypercapnic COPD Exacerbation (BiPAP &amp; 1-Hour ABG Rule)</h3>
+        <div class="en-pane">
+          <div class="step-line-card">
+            <h4>STEP 1 (Controlled Venturi Oxygen, Bronchodilators, Steroids &amp; Antibiotic Coverage)</h4>
+            <div class="step-status-banner">
+              <strong>🧭 Status of Previous Regimen &amp; Action Plan:</strong><br>
+              • <span class="act-stop">STOP</span> Uncontrolled 100% high-flow oxygen in chronic hypercapnic <span class="en-term">COPD</span> retainers (worsens <span class="en-term">Haldane Effect &amp; V/Q Mismatch</span>, driving severe <span class="en-term">CO2 Narcosis</span>).<br>
+              • <span class="act-switch">START</span> Controlled <span class="en-term">Venturi Mask 24%–28%</span> targeting strict <span class="en-term">SpO2 88%–92%</span> + nebulized <span class="generic-pill">Salbutamol</span> (<span class="brand-crown">👑 Farcolin</span>) + <span class="generic-pill">Ipratropium</span> (<span class="brand-crown">👑 Atrovent</span>) driven by compressed air (or titrated oxygen) + <span class="generic-pill">Methylprednisolone</span> (<span class="brand-crown">👑 Solu-Medrol 40 mg IV</span>) + empirical antibiotic (<span class="generic-pill">Amoxicillin-Clavulanate</span> [<span class="brand-crown">👑 Augmentin / Hibiotic 1g</span>] or <span class="generic-pill">Levofloxacin</span> [<span class="trade-pill">Tavanic 500 mg</span>] after verifying baseline <span class="en-term">ECG QTc &lt; 450 ms</span>).
+            </div>
+            <div class="ar-counsel-box">
+              <strong>🗣️ تعليمات المريض والأهل بالعربي:</strong> "في مريض السدة الرئوية بنضبط الأكسجين بدقة بين 88% و92% فقط لأن الأكسجين العالي العشوائي بيحبس الكربون ويدخل المريض في غيبوبة."
+            </div>
+          </div>
+
+          <div class="step-line-card line-2">
+            <h4>STEP 2 (Non-Invasive Ventilation [BiPAP] for Acute-on-Chronic Respiratory Acidosis: pH 7.25–7.35 &amp; pCO2 &gt; 45 mmHg)</h4>
+            <div class="step-status-banner">
+              <strong>🧭 Status of Previous Regimen &amp; Action Plan:</strong><br>
+              • <span class="act-keep">KEEP</span> Nebulized bronchodilators, systemic corticosteroids, and targeted <span class="en-term">SpO2 88%–92%</span>.<br>
+              • <span class="act-addon">ADD-ON</span> Immediate bedside <span class="en-term">BiPAP (Bilevel Positive Airway Pressure)</span> in conscious cooperative patients (<span class="en-term">GCS &ge; 12</span>): start <span class="en-term">IPAP 12–14 cmH2O</span> (titrate up to 16–20 cmH2O to unload inspiratory muscles and blow off <span class="en-term">CO2</span>) and <span class="en-term">EPAP 4–5 cmH2O</span>.<br>
+              • <span class="act-addon">MANDATORY 1-HOUR SERIAL ABG</span> Draw repeat <span class="en-term">ABG at 60 minutes</span>: if <span class="en-term">pH &lt; 7.20</span>, <span class="en-term">pCO2 rises</span>, or consciousness drops (<span class="en-term">GCS &lt; 10</span>), <span class="act-switch">SWITCH IMMEDIATELY</span> to <span class="en-term">Endotracheal Intubation</span>.
+            </div>
+            <div class="ar-counsel-box">
+              <strong>🗣️ تعليمات المريض والأهل بالعربي:</strong> "ركبنا ماسك الـ <span class="en-term">BiPAP</span> لمساعدة عضلات الصدر على طرد غاز الكربون، وهنسحب عينة غازات دم تانية بعد ساعة بالضبط للاطمئنان على استجابة الرئة."
+            </div>
+          </div>
+        </div>
+
+        <!-- ALGORITHM 3: DKA ACIDOSIS & POTASSIUM-INSULIN SAFETY LOOP -->
+        <h3 class="sub-heading" style="margin-top:1.4rem;">Algorithm 3: Severe DKA Metabolic Acidosis &amp; The Potassium-Insulin Safety Loop</h3>
+        <div class="en-pane">
+          <div class="step-line-card">
+            <h4>STEP 1 (Volume Resuscitation &amp; Mandatory Pre-Insulin Serum K+ Gatekeeper)</h4>
+            <div class="step-status-banner">
+              <strong>🧭 Status of Previous Regimen &amp; Action Plan:</strong><br>
+              • <span class="act-stop">STOP / BAN</span> Routine <span class="generic-pill">Sodium Bicarbonate</span> when <span class="en-term">pH &ge; 6.90</span> (prevents <span class="en-term">Paradoxical Cerebral Acidosis &amp; Hypokalemia</span>) AND <span class="act-stop">HOLD INSULIN</span> if baseline <span class="en-term">Serum K+ &lt; 3.3 mEq/L</span>!<br>
+              • <span class="act-switch">START</span> Isotonic <span class="generic-pill">0.9% Normal Saline</span> <strong>15–20 mL/kg (1–1.5 L) IV in the first hour</strong> + Potassium-guided gatekeeper:<br>
+              &nbsp;&nbsp;1. <strong>If K+ &lt; 3.3 mEq/L:</strong> Hold insulin completely; infuse <span class="generic-pill">Potassium Chloride (KCl)</span> <strong>20–40 mEq/hr diluted via infusion pump</strong> until <span class="en-term">K+ &ge; 3.3 mEq/L</span>.<br>
+              &nbsp;&nbsp;2. <strong>If K+ 3.3 – 5.2 mEq/L:</strong> Add <strong>20–30 mEq KCl per liter of IV fluid</strong> and initiate regular <span class="generic-pill">Human Insulin</span> (<span class="brand-crown">👑 Actrapid HM</span>) <strong>0.1 U/kg/hr continuous IV infusion</strong>.<br>
+              &nbsp;&nbsp;3. <strong>If K+ &gt; 5.2 mEq/L:</strong> Start <span class="generic-pill">Regular Insulin</span> (<span class="brand-crown">👑 Actrapid HM 0.1 U/kg/hr IV</span>) without KCl; recheck <span class="en-term">K+</span> every 2 hours.
+            </div>
+            <div class="ar-counsel-box">
+              <strong>🗣️ تعليمات الفريق الطبي والأهل بالعربي:</strong> "في حموضة السكر الكيتونية، الأنسولين بيسحب البوتاسيوم جوة الخلايا بسرعة؛ عشان كده لازم نتأكد إن البوتاسيوم فوق 3.3 قبل أول نقطة أنسولين، ونعوض المحاليل والأنسولين فيتحول الكيتون لبيكربونات طبيعية بأمان."
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         TAB 4: EGYPTIAN MARKET RESPIRATORY ER & ACID-BASE FORMULARY
+         ======================================================================== -->
+    <section id="tab-formulary" class="tab-panel">
+      <div class="micro-card">
+        <div class="micro-header">
+          <span class="micro-badge">Egyptian Market Respiratory ER &amp; ICU Formulary</span>
+          <h2 class="micro-title">💊 دليل أدوية طوارئ التنفس والاختلالات الحمضية والأيونية بالسوق المصري</h2>
+        </div>
+
+        <div class="table-wrap">
+          <table class="clinical-table">
+            <thead>
+              <tr>
+                <th>المجموعة العلاجية (Drug Class)</th>
+                <th>الاسم العلمي (<span class="en-term">Purple Generic</span>)</th>
+                <th>الاسم التجاري بالسوق المصري (<span class="en-term">Green Trade + 👑 #1</span>)</th>
+                <th>الدواعي والجرعة الإكلينيكية بالطوارئ (Indications & Emergency Dose)</th>
+                <th>محاذير الأمان والـ <span class="en-term">ABG / ECG</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="المجموعة العلاجية (Drug Class)"><strong>موسع شعب سريع (SABA Nebulizer)</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Salbutamol Sulfate</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Farcolin Nebulizer Sol (5 mg/mL)</span> <span class="trade-pill">Ventolin Nebules</span></td>
+                <td data-label="الدواعي والجرعة الإكلينيكية بالطوارئ (Indications & Emergency Dose)">0.5–1 مل (10–20 نقطة = 2.5–5 مجم) على 3 مل محلول ملح (saline) كل 20 دقيقة في الساعة الأولى.</td>
+                <td data-label="محاذير الأمان والـ ABG / ECG">يسحب البوتاسيوم داخل الخلايا؛ راقب الـ <span class="en-term">Serum K+</span> و<span class="en-term">Tachycardia</span>.</td>
+              </tr>
+              <tr>
+                <td data-label="المجموعة العلاجية (Drug Class)"><strong>موسع شعب مضاد للكولين (SAMA)</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Ipratropium Bromide</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Atrovent 250 / 500 mcg Vial</span></td>
+                <td data-label="الدواعي والجرعة الإكلينيكية بالطوارئ (Indications & Emergency Dose)">أمبولة 500 ميكروجرام تُدمج مع الفاركولين (combined with salbutamol) كل 20 دقيقة لثلاث جلسات ثم كل 6 ساعات.</td>
+                <td data-label="محاذير الأمان والـ ABG / ECG">يغلق مستقبلات <span class="en-term">M3</span> ويقلل الإفرازات والتقلص الشعبي بأمان.</td>
+              </tr>
+              <tr>
+                <td data-label="المجموعة العلاجية (Drug Class)"><strong>كورتيزون وريدي سريع للطوارئ (Rapid IV Corticosteroid)</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Methylprednisolone</span> / <span class="generic-pill">Hydrocortisone</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Solu-Medrol 40 / 80 / 500 mg Vial</span> <span class="brand-crown">👑 Solu-Cortef 100 mg Vial</span></td>
+                <td data-label="الدواعي والجرعة الإكلينيكية بالطوارئ (Indications & Emergency Dose)">Solu-Medrol 40–80 mg IV أو Solu-Cortef 100–200 mg IV كل 6–8 ساعات.</td>
+                <td data-label="محاذير الأمان والـ ABG / ECG">يُعطى في أول دقائق لأن مفعوله الجيني يبدأ بعد 4–6 ساعات؛ يُمنع في الـ <span class="en-term">DKA</span> المتنكرة!</td>
+              </tr>
+              <tr>
+                <td data-label="المجموعة العلاجية (Drug Class)"><strong>مرخي الشعب للأزمة المستعصية (Bronchodilator for Refractory Attack)</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Magnesium Sulfate 10%</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Magnesium Sulfate 10% Amp (1g/10mL)</span></td>
+                <td data-label="الدواعي والجرعة الإكلينيكية بالطوارئ (Indications & Emergency Dose)">2 جرام (2 أمبولة) في 100 مل محلول ملح (saline) بالتسريب الوريدي البطيء (slow IV infusion) على مدار 20 دقيقة.</td>
+                <td data-label="محاذير الأمان والـ ABG / ECG">حاصر قنوات الكالسيوم للشعب (Bronchial calcium-channel blocker)؛ يُمنع في الفشل الكلوي الحاد وراقب الضغط والمنعكسات.</td>
+              </tr>
+              <tr>
+                <td data-label="المجموعة العلاجية (Drug Class)"><strong>ترياق غيبوبة الأفيونات (Normal A-a)</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Naloxone Hydrochloride</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Narcan / Naloxone 0.4 mg Amp</span></td>
+                <td data-label="الدواعي والجرعة الإكلينيكية بالطوارئ (Indications & Emergency Dose)">0.4 إلى 2 مجم وريدياً وتكرر كل 2–3 دقائق في حالة <span class="en-term">Hypoventilation + Normal A-a Gradient</span>.</td>
+                <td data-label="محاذير الأمان والـ ABG / ECG">نصف عمره قصير (30–60 دقيقة)؛ راقب المريض لمنع عودة تثبيط التنفس (<span class="en-term">Re-narcosis</span>).</td>
+              </tr>
+              <tr>
+                <td data-label="المجموعة العلاجية (Drug Class)"><strong>محلول قلونة الدم والبول (Urinary Alkaliniser)</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Sodium Bicarbonate 8.4%</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Sodium Bicarbonate 8.4% (1 mEq/mL)</span></td>
+                <td data-label="الدواعي والجرعة الإكلينيكية بالطوارئ (Indications & Emergency Dose)">يُعطى فقط عند <span class="en-term">pH &lt; 7.10</span> (أو <span class="en-term">&lt; 6.90 في DKA</span>) أو تسمم الأسبرين؛ يُحسب العجز ويُضخ نصفه ببطء على 2–4 ساعات.</td>
+                <td data-label="محاذير الأمان والـ ABG / ECG"><strong>ممنوع الحقن الوريدي السريع (Never IV Push)</strong>؛ يسبب <span class="en-term">Cerebral Acidosis &amp; Ionized Hypocalcemia</span>.</td>
+              </tr>
+              <tr>
+                <td data-label="المجموعة العلاجية (Drug Class)"><strong>حارس غشاء القلب في Hyperkalemia</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Calcium Gluconate 10%</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Calcium Gluconate 10% (10 mL Amp)</span></td>
+                <td data-label="الدواعي والجرعة الإكلينيكية بالطوارئ (Indications & Emergency Dose)">أمبولة 10 مل وريدياً ببطء على مدار 5–10 دقائق فور ظهور <span class="en-term">Peaked T-waves / Wide QRS</span>.</td>
+                <td data-label="محاذير الأمان والـ ABG / ECG">يحمي غشاء القلب لمدة 30–60 دقيقة لكنه لا يخفض رقم البوتاسيوم؛ اتبعه بـ <span class="brand-crown">👑 Actrapid + Dextrose</span>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         TAB 5: HIGH-CONTRAST DARK-BACKGROUND SVG CLINICAL ATLAS
+         ======================================================================== -->
+    <section id="tab-atlas" class="tab-panel">
+      <div class="micro-card">
+        <div class="micro-header">
+          <span class="micro-badge">High-Contrast Interactive SVG Atlas</span>
+          <h2 class="micro-title">🔬 أطلس فك شفرات الـ ABG، المنحدر الحويصلي، وتغيرات رسم القلب للبوتاسيوم (اضغط للتكبير)</h2>
+        </div>
+
+        <div class="atlas-grid">
+
+          <!-- SVG 1: THE 6-STEP ABG & DELTA-DELTA RATIO ARCHITECTURE -->
+          <div class="atlas-card" onclick="openSvgModal(this)">
+            <h4>
+              <span>1. The 6-Step ABG Loop, Albumin-Corrected AG &amp; Delta-Delta Ratio</span>
+              <span style="font-size:0.78rem; color:#38bdf8;">🔍 تكبير</span>
+            </h4>
+            <svg viewBox="0 0 680 340" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+              <rect width="680" height="340" rx="12" fill="#090d16"/>
+              <text x="340" y="32" fill="#f8fafc" font-size="15" font-weight="bold" text-anchor="middle">THE 6-STEP ABG DECODING &amp; DELTA-DELTA ARCHITECTURE</text>
+
+              <!-- Top Row Steps 1-3 -->
+              <rect x="20" y="50" width="200" height="110" rx="10" fill="#1e1b4b" stroke="#818cf8" stroke-width="2"/>
+              <text x="120" y="74" fill="#a5b4fc" font-size="13" font-weight="bold" text-anchor="middle">STEP 1 &amp; 2: pH &amp; Primary</text>
+              <text x="120" y="98" fill="#ffffff" font-size="11" text-anchor="middle">• pH &lt; 7.35 Acidemia</text>
+              <text x="120" y="118" fill="#ffffff" font-size="11" text-anchor="middle">• pH &gt; 7.45 Alkalemia</text>
+              <text x="120" y="138" fill="#fde047" font-size="11" font-weight="bold" text-anchor="middle">Normal pH ≠ Normal ABG!</text>
+
+              <rect x="240" y="50" width="200" height="110" rx="10" fill="#064e3b" stroke="#34d399" stroke-width="2"/>
+              <text x="340" y="74" fill="#6ee7b7" font-size="13" font-weight="bold" text-anchor="middle">STEP 3: Compensation</text>
+              <text x="340" y="98" fill="#ffffff" font-size="11" text-anchor="middle">Winter's Formula (Met Acid):</text>
+              <text x="340" y="118" fill="#fef08a" font-size="12" font-weight="bold" text-anchor="middle">pCO2 = 1.5(HCO3) + 8 ± 2</text>
+              <text x="340" y="138" fill="#d1fae5" font-size="11" text-anchor="middle">Chronic COPD: +3.5–4 HCO3/10</text>
+
+              <rect x="460" y="50" width="200" height="110" rx="10" fill="#3b0764" stroke="#f472b6" stroke-width="2"/>
+              <text x="560" y="74" fill="#f9a8d4" font-size="13" font-weight="bold" text-anchor="middle">STEP 4 &amp; 5: Corrected AG</text>
+              <text x="560" y="98" fill="#ffffff" font-size="11" text-anchor="middle">AG = Na - (Cl + HCO3)</text>
+              <text x="560" y="118" fill="#fef08a" font-size="11" font-weight="bold" text-anchor="middle">AGc = AG + 2.5(4.5 - Alb)</text>
+              <text x="560" y="138" fill="#fbcfe8" font-size="11" text-anchor="middle">Unmasks hypoalbuminemic HAGMA</text>
+
+              <!-- Bottom Row Step 6 Delta-Delta Ratio -->
+              <rect x="20" y="180" width="640" height="140" rx="10" fill="#111827" stroke="#38bdf8" stroke-width="2"/>
+              <text x="340" y="205" fill="#38bdf8" font-size="14" font-weight="bold" text-anchor="middle">STEP 6: DELTA-DELTA RATIO = (Corrected AG - 12) ÷ (24 - Measured HCO3)</text>
+
+              <rect x="38" y="220" width="185" height="82" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/>
+              <text x="130" y="242" fill="#fcd34d" font-size="12" font-weight="bold" text-anchor="middle">Ratio &lt; 1.0</text>
+              <text x="130" y="262" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle">HAGMA + NAGMA</text>
+              <text x="130" y="282" fill="#cbd5e1" font-size="10" text-anchor="middle">(Sepsis + Severe Diarrhea/RTA)</text>
+
+              <rect x="247" y="220" width="185" height="82" rx="8" fill="#064e3b" stroke="#22c55e" stroke-width="1.5"/>
+              <text x="340" y="242" fill="#86efac" font-size="12" font-weight="bold" text-anchor="middle">Ratio = 1.0 to 2.0</text>
+              <text x="340" y="262" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle">PURE HAGMA</text>
+              <text x="340" y="282" fill="#d1fae5" font-size="10" text-anchor="middle">(Uncomplicated DKA / Lactic)</text>
+
+              <rect x="456" y="220" width="185" height="82" rx="8" fill="#450a0a" stroke="#ef4444" stroke-width="1.5"/>
+              <text x="548" y="242" fill="#fca5a5" font-size="12" font-weight="bold" text-anchor="middle">Ratio &gt; 2.0</text>
+              <text x="548" y="262" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle">HAGMA + Met Alkalosis</text>
+              <text x="548" y="282" fill="#fecaca" font-size="10" text-anchor="middle">(DKA + Severe Vomiting / COPD)</text>
+            </svg>
+          </div>
+
+          <!-- SVG 2: A-a GRADIENT & CXR DIAGNOSTIC MATRIX -->
+          <div class="atlas-card" onclick="openSvgModal(this)">
+            <h4>
+              <span>2. Alveolar-Arterial (A-a) Gradient &amp; CXR Integration Matrix</span>
+              <span style="font-size:0.78rem; color:#38bdf8;">🔍 تكبير</span>
+            </h4>
+            <svg viewBox="0 0 680 340" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+              <rect width="680" height="340" rx="12" fill="#090d16"/>
+              <text x="340" y="32" fill="#f8fafc" font-size="15" font-weight="bold" text-anchor="middle">HYPOXEMIA (paO2 &lt; 60) DECODING VIA A-a GRADIENT &amp; CXR</text>
+              <text x="340" y="54" fill="#fde047" font-size="12" font-weight="bold" text-anchor="middle">pAO2 = 150 - (pCO2 / 0.8)  |  Normal A-a = (Age / 4) + 4</text>
+
+              <!-- Normal A-a Box -->
+              <rect x="22" y="72" width="200" height="245" rx="10" fill="#064e3b" stroke="#34d399" stroke-width="2"/>
+              <text x="122" y="98" fill="#86efac" font-size="13" font-weight="bold" text-anchor="middle">NORMAL A-a GRADIENT</text>
+              <text x="122" y="120" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle">+ Clear Normal CXR</text>
+              <text x="122" y="150" fill="#fef08a" font-size="12" font-weight="bold" text-anchor="middle">PURE HYPOVENTILATION</text>
+              <text x="122" y="178" fill="#d1fae5" font-size="11" text-anchor="middle">• Opioid / Heroin Overdose</text>
+              <text x="122" y="198" fill="#d1fae5" font-size="11" text-anchor="middle">• Sedative Toxicity</text>
+              <text x="122" y="218" fill="#d1fae5" font-size="11" text-anchor="middle">• Guillain-Barré / Myasthenia</text>
+              <rect x="38" y="250" width="168" height="45" rx="8" fill="#14532d"/>
+              <text x="122" y="277" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle">Give Naloxone IV / Ventilate!</text>
+
+              <!-- Elevated A-a + Clear CXR (PE) -->
+              <rect x="240" y="72" width="200" height="245" rx="10" fill="#450a0a" stroke="#f87171" stroke-width="2"/>
+              <text x="340" y="98" fill="#fca5a5" font-size="13" font-weight="bold" text-anchor="middle">ELEVATED A-a GRADIENT</text>
+              <text x="340" y="120" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle">+ Clear Normal CXR!</text>
+              <text x="340" y="150" fill="#fde047" font-size="12" font-weight="bold" text-anchor="middle">PULMONARY EMBOLISM</text>
+              <text x="340" y="178" fill="#fecaca" font-size="11" text-anchor="middle">• Vascular Dead Space</text>
+              <text x="340" y="198" fill="#fecaca" font-size="11" text-anchor="middle">• Severe V/Q Mismatch</text>
+              <text x="340" y="218" fill="#fecaca" font-size="11" text-anchor="middle">• Responds to 100% O2</text>
+              <rect x="256" y="250" width="168" height="45" rx="8" fill="#7f1d1d"/>
+              <text x="340" y="277" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle">Order Emergency CTPA + Clexane!</text>
+
+              <!-- Elevated A-a + Abnormal CXR (ARDS / Atelectasis) -->
+              <rect x="458" y="72" width="200" height="245" rx="10" fill="#172554" stroke="#38bdf8" stroke-width="2"/>
+              <text x="558" y="98" fill="#7dd3fc" font-size="13" font-weight="bold" text-anchor="middle">ELEVATED A-a GRADIENT</text>
+              <text x="558" y="120" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle">+ White-Out / Opacity CXR</text>
+              <text x="558" y="150" fill="#fde047" font-size="12" font-weight="bold" text-anchor="middle">TRUE SHUNT / COLLAPSE</text>
+              <text x="558" y="178" fill="#bfdbfe" font-size="11" text-anchor="middle">• Bilateral White-Out: ARDS /</text>
+              <text x="558" y="196" fill="#bfdbfe" font-size="11" text-anchor="middle">Pulmonary Edema (No O2 resp)</text>
+              <text x="558" y="220" fill="#bfdbfe" font-size="11" text-anchor="middle">• Ipsilateral Tracheal Shift:</text>
+              <text x="558" y="236" fill="#bfdbfe" font-size="11" text-anchor="middle">Acute Lobar Atelectasis</text>
+              <rect x="474" y="250" width="168" height="45" rx="8" fill="#1e3a8a"/>
+              <text x="558" y="277" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle">Apply PEEP / CPAP / Bronchoscopy</text>
+            </svg>
+          </div>
+
+          <!-- SVG 3: POTASSIUM-pH SHIFTS & ECG HYPER/HYPOKALEMIA RADAR -->
+          <div class="atlas-card" onclick="openSvgModal(this)">
+            <h4>
+              <span>3. Acid-Base Potassium Shifts (Δ0.1 pH ↔ Δ0.6 K+) &amp; ECG Radar</span>
+              <span style="font-size:0.78rem; color:#38bdf8;">🔍 تكبير</span>
+            </h4>
+            <svg viewBox="0 0 680 340" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+              <rect width="680" height="340" rx="12" fill="#090d16"/>
+              <!-- Left: Acidosis -> Hyperkalemia -->
+              <rect x="20" y="25" width="310" height="290" rx="10" fill="#450a0a" stroke="#ef4444" stroke-width="2"/>
+              <text x="175" y="52" fill="#fca5a5" font-size="14" font-weight="bold" text-anchor="middle">ACIDOSIS ➔ HYPERKALEMIA (K+ &gt; 5.5)</text>
+              <text x="175" y="75" fill="#fef08a" font-size="11" font-weight="bold" text-anchor="middle">H+ enters cell ⟷ K+ forced OUT into blood</text>
+              <!-- Simulated Peaked T and Sine Wave -->
+              <rect x="40" y="92" width="270" height="90" rx="8" fill="#090d16" stroke="#f87171" stroke-width="1.5"/>
+              <polyline points="50,155 75,155 85,145 95,155 110,155 115,170 122,115 130,165 140,155 165,100 185,155 210,155 230,110 250,170 270,110 295,165" fill="none" stroke="#4ade80" stroke-width="3"/>
+              <text x="175" y="110" fill="#86efac" font-size="10" font-weight="bold" text-anchor="middle">Tall Peaked T-Waves ➔ Wide QRS ➔ Sine-Wave</text>
+              <text x="175" y="208" fill="#ffffff" font-size="12" font-weight="bold" text-anchor="middle">1. Calcium Gluconate 10% 10mL IV FIRST!</text>
+              <text x="175" y="232" fill="#fecaca" font-size="11" text-anchor="middle">(Stabilizes myocardium in 1–3 min)</text>
+              <text x="175" y="258" fill="#ffffff" font-size="12" font-weight="bold" text-anchor="middle">2. Insulin 10U + Dextrose 50g IV + SABA</text>
+              <text x="175" y="282" fill="#fde047" font-size="11" font-weight="bold" text-anchor="middle">DKA K+ 3.5–5.2 = Pseudonormal (Add KCl!)</text>
+
+              <!-- Right: Alkalosis / DKA Insulin -> Hypokalemia -->
+              <rect x="350" y="25" width="310" height="290" rx="10" fill="#172554" stroke="#38bdf8" stroke-width="2"/>
+              <text x="505" y="52" fill="#7dd3fc" font-size="14" font-weight="bold" text-anchor="middle">ALKALOSIS / INSULIN ➔ HYPOKALEMIA</text>
+              <text x="505" y="75" fill="#fef08a" font-size="11" font-weight="bold" text-anchor="middle">H+ exits cell ⟷ K+ rushes INTO cell</text>
+              <!-- Simulated Flat T and U Wave -->
+              <rect x="370" y="92" width="270" height="90" rx="8" fill="#090d16" stroke="#38bdf8" stroke-width="1.5"/>
+              <polyline points="380,150 410,150 420,140 430,150 445,150 452,110 460,162 475,162 495,148 510,150 530,132 550,150 610,150" fill="none" stroke="#38bdf8" stroke-width="3"/>
+              <text x="505" y="110" fill="#7dd3fc" font-size="10" font-weight="bold" text-anchor="middle">ST Depression + Flat T + Prominent U-Wave</text>
+              <text x="505" y="208" fill="#fca5a5" font-size="12" font-weight="bold" text-anchor="middle">DKA RULE: IF K+ &lt; 3.3 mEq/L ➔ HOLD INSULIN!</text>
+              <text x="505" y="232" fill="#e2e8f0" font-size="11" text-anchor="middle">Giving insulin at K+ &lt;3.3 causes fatal V-Fib!</text>
+              <text x="505" y="258" fill="#ffffff" font-size="12" font-weight="bold" text-anchor="middle">Infuse Diluted KCl (Max 10–20 mEq/hr Pump)</text>
+              <text x="505" y="282" fill="#fde047" font-size="11" font-weight="bold" text-anchor="middle">NEVER inject KCl as an IV Push (Lethal!)</text>
+            </svg>
+          </div>
+
+          <!-- SVG 4: ASTHMA FATIGUE TRAP & NIV VS INTUBATION ESCALATION -->
+          <div class="atlas-card" onclick="openSvgModal(this)">
+            <h4>
+              <span>4. Asthma "Normalizing pCO2" Fatigue Trap &amp; NIV vs Intubation Ladder</span>
+              <span style="font-size:0.78rem; color:#38bdf8;">🔍 تكبير</span>
+            </h4>
+            <svg viewBox="0 0 680 340" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+              <rect width="680" height="340" rx="12" fill="#090d16"/>
+              <text x="340" y="32" fill="#f8fafc" font-size="15" font-weight="bold" text-anchor="middle">ACUTE ASTHMA ABG PROGRESSION &amp; VENTILATORY ESCALATION</text>
+
+              <!-- Stage 1 -->
+              <rect x="20" y="55" width="200" height="255" rx="10" fill="#064e3b" stroke="#22c55e" stroke-width="2"/>
+              <text x="120" y="82" fill="#86efac" font-size="13" font-weight="bold" text-anchor="middle">STAGE 1: EARLY ATTACK</text>
+              <text x="120" y="108" fill="#ffffff" font-size="12" font-weight="bold" text-anchor="middle">pH &gt; 7.45 | pCO2 &lt; 35</text>
+              <text x="120" y="135" fill="#d1fae5" font-size="11" text-anchor="middle">Strong respiratory drive</text>
+              <text x="120" y="155" fill="#d1fae5" font-size="11" text-anchor="middle">Loud expiratory wheezes</text>
+              <text x="120" y="195" fill="#fef08a" font-size="11" font-weight="bold" text-anchor="middle">Action: Farcolin + Atrovent</text>
+              <text x="120" y="215" fill="#fef08a" font-size="11" font-weight="bold" text-anchor="middle">q20min × 3 + Solu-Medrol IV</text>
+
+              <!-- Stage 2 Fatigue Trap -->
+              <rect x="240" y="55" width="200" height="255" rx="10" fill="#78350f" stroke="#f59e0b" stroke-width="2.5"/>
+              <text x="340" y="82" fill="#fde047" font-size="13" font-weight="bold" text-anchor="middle">STAGE 2: FATIGUE TRAP!</text>
+              <text x="340" y="108" fill="#ffffff" font-size="12" font-weight="bold" text-anchor="middle">pH ~7.40 | pCO2 = 40!</text>
+              <text x="340" y="135" fill="#fef3c7" font-size="11" text-anchor="middle">"Pseudo-Normal" ABG!</text>
+              <text x="340" y="155" fill="#fef3c7" font-size="11" text-anchor="middle">Diaphragm is exhausting!</text>
+              <text x="340" y="195" fill="#fde047" font-size="11" font-weight="bold" text-anchor="middle">Action: IV MgSO4 2g/20min</text>
+              <text x="340" y="215" fill="#fde047" font-size="11" font-weight="bold" text-anchor="middle">Call ICU &amp; Prepare Tube!</text>
+
+              <!-- Stage 3 Crash -->
+              <rect x="460" y="55" width="200" height="255" rx="10" fill="#450a0a" stroke="#ef4444" stroke-width="2.5"/>
+              <text x="560" y="82" fill="#fca5a5" font-size="13" font-weight="bold" text-anchor="middle">STAGE 3: CRASH / ARREST</text>
+              <text x="560" y="108" fill="#ffffff" font-size="12" font-weight="bold" text-anchor="middle">pH &lt; 7.25 | pCO2 &gt; 55</text>
+              <text x="560" y="135" fill="#fecaca" font-size="11" text-anchor="middle">SILENT CHEST + Drowsy</text>
+              <text x="560" y="155" fill="#fecaca" font-size="11" text-anchor="middle">CO2 Narcosis (GCS &lt; 10)</text>
+              <text x="560" y="195" fill="#fef08a" font-size="11" font-weight="bold" text-anchor="middle">Action: ABORT BiPAP!</text>
+              <text x="560" y="215" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle">IMMEDIATE INTUBATION!</text>
+            </svg>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         TAB 6: INTERACTIVE CLINICAL CASE VIGNETTES & QUIZ
+         ======================================================================== -->
+    <section id="tab-quiz" class="tab-panel">
+      <div class="micro-card">
+        <div class="micro-header">
+          <span class="micro-badge">Interactive ICU &amp; ER Board Cases</span>
+          <h2 class="micro-title">🧠 بنك الحالات الإكلينيكية واختبار غازات الدم وطوارئ التنفس</h2>
+        </div>
+
+        <div id="quizContainer"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- SVG ZOOM MODAL -->
+  <div class="svg-modal-backdrop" id="svgModalBackdrop" onclick="closeSvgModal()">
+    <div class="svg-modal-box" onclick="event.stopPropagation()">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem;">
+        <h3 id="svgModalTitle" style="font-size:1.05rem; color:#38bdf8;">مخطط إكلينيكي مكبّر</h3>
+        <button type="button" class="btn-action" onclick="closeSvgModal()">✖ إغلاق</button>
+      </div>
+      <div id="svgModalBody"></div>
+    </div>
+  </div>
+
+  <!-- FLOATING SCROLL-TO-TOP BUTTON -->
+  <button type="button" class="scroll-top-fab" id="scrollTopFab" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+    ⬆️ أعلى الصفحة
+  </button>
+
+  <script>
+    /* ==========================================================================
+       1. THEME & INDEPENDENT DARK MODE CONTROLLER
+       ========================================================================== */
+    function setSpecialtyTheme(themeName) {
+      document.documentElement.setAttribute('data-theme', themeName);
+      document.querySelectorAll('.theme-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-theme-val') === themeName);
+      });
+    }
+
+    function toggleDarkMode() {
+      const currentMode = document.documentElement.getAttribute('data-mode') || 'light';
+      const nextMode = currentMode === 'light' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-mode', nextMode);
+      document.getElementById('darkModeIcon').textContent = nextMode === 'dark' ? '☀️' : '🌙';
+      document.getElementById('darkModeLabel').textContent = nextMode === 'dark' ? 'Light Mode' : 'Dark Mode';
+    }
+
+    /* ==========================================================================
+       2. TAB NAVIGATION & SCROLL-TO-TOP FAB
+       ========================================================================== */
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-panel').forEach(panel => {
+        panel.classList.toggle('active', panel.id === tabId);
+      });
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-tab') === tabId);
+      });
+    }
+
+    function scrollToSection(id) {
+      switchTab('tab-encyclopedia');
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    window.addEventListener('scroll', () => {
+      const fab = document.getElementById('scrollTopFab');
+      if (fab) {
+        fab.classList.toggle('visible', window.scrollY > 320);
+      }
+    });
+
+    function filterEncyclopedia(query) {
+      const q = (query || '').trim().toLowerCase();
+      switchTab('tab-encyclopedia');
+      document.querySelectorAll('.searchable-block').forEach(card => {
+        if (!q) {
+          card.style.display = '';
+        } else {
+          const match = card.innerText.toLowerCase().includes(q);
+          card.style.display = match ? '' : 'none';
+        }
+      });
+    }
+
+    /* ==========================================================================
+       3. CALCULATOR 1: MASTER 6-STEP ABG DECODER
+       ========================================================================== */
+    const ABG_PRESETS = {
+      dka: [7.18, 23, 10, 138, 100, 4.5, 'acute', 'Uncomplicated Severe DKA (Pure HAGMA)'],
+      salicylate: [7.44, 18, 12, 140, 102, 4.5, 'acute', 'Salicylate Toxicity (Mixed Primary Resp Alkalosis + HAGMA)'],
+      copd_chronic: [7.36, 65, 35, 140, 93, 4.2, 'chronic', 'Compensated Chronic COPD (Do NOT touch high HCO3!)'],
+      triple_normal_ph: [7.41, 40, 24, 142, 92, 2.5, 'acute', 'Hidden Severe HAGMA + Metabolic Alkalosis in Hypoalbuminemic ICU Patient!'],
+      sepsis_diarrhea: [7.15, 22, 8, 136, 110, 4.0, 'acute', 'Mixed HAGMA + NAGMA (Sepsis Lactic Acidosis + Severe Diarrhea)']
+    };
+
+    let currentAbgPresetLabel = ABG_PRESETS.dka[7];
+
+    function loadAbgPreset(key) {
+      const p = ABG_PRESETS[key] || ABG_PRESETS.dka;
+      currentAbgPresetLabel = p[7];
+      document.getElementById('abgPh').value = p[0];
+      document.getElementById('abgPco2').value = p[1];
+      document.getElementById('abgHco3').value = p[2];
+      document.getElementById('abgNa').value = p[3];
+      document.getElementById('abgCl').value = p[4];
+      document.getElementById('abgAlb').value = p[5];
+      document.getElementById('abgChronicity').value = p[6];
+      runMasterAbgDecoder();
+    }
+
+    function runMasterAbgDecoder() {
+      const ph = parseFloat(document.getElementById('abgPh').value) || 7.40;
+      const pco2 = parseFloat(document.getElementById('abgPco2').value) || 40;
+      const hco3 = parseFloat(document.getElementById('abgHco3').value) || 24;
+      const na = parseFloat(document.getElementById('abgNa').value) || 140;
+      const cl = parseFloat(document.getElementById('abgCl').value) || 104;
+      const alb = parseFloat(document.getElementById('abgAlb').value) || 4.5;
+      const chron = document.getElementById('abgChronicity').value;
+
+      // Step 1: pH status
+      let step1 = '';
+      if (ph < 7.35) step1 = `<span class="act-stop">Acidemia (pH = ${ph.toFixed(2)} &lt; 7.35)</span>`;
+      else if (ph > 7.45) step1 = `<span class="act-switch">Alkalemia (pH = ${ph.toFixed(2)} &gt; 7.45)</span>`;
+      else step1 = `<span class="act-keep">Normal Range pH (${ph.toFixed(2)}) — Check AG &amp; pCO2 for Hidden Mixed Disorder!</span>`;
+
+      // Step 4 & 5: Observed & Albumin-Corrected Anion Gap
+      const obsAg = na - (cl + hco3);
+      const corrAg = obsAg + 2.5 * (4.5 - alb);
+
+      // Step 2 & 3: Primary Disorder & Expected Compensation
+      let primaryStr = '';
+      let compStr = '';
+      if (hco3 < 22 && (ph < 7.40 || corrAg > 14)) {
+        primaryStr = 'Primary Metabolic Acidosis';
+        const winTarget = 1.5 * hco3 + 8;
+        const winLow = (winTarget - 2).toFixed(1);
+        const winHigh = (winTarget + 2).toFixed(1);
+        if (pco2 >= winTarget - 2 && pco2 <= winTarget + 2) {
+          compStr = `✅ <strong>Winter's Formula Met:</strong> Expected pCO2 = <span class="en-term">${winLow}–${winHigh} mmHg</span> (Measured = ${pco2}) ➔ Appropriate Respiratory Compensation.`;
+        } else if (pco2 > winTarget + 2) {
+          compStr = `🚨 <strong>Winter's Formula Violated (Measured pCO2 ${pco2} &gt; ${winHigh}):</strong> Concomitant <strong>Primary Respiratory Acidosis</strong> (Respiratory Muscle Fatigue / CO2 Retention!).`;
+        } else {
+          compStr = `⚠️ <strong>Winter's Formula Violated (Measured pCO2 ${pco2} &lt; ${winLow}):</strong> Concomitant <strong>Primary Respiratory Alkalosis</strong> (Rule out <strong>Salicylate Toxicity</strong> or Early Sepsis!).`;
+        }
+      } else if (pco2 > 45 && ph <= 7.40) {
+        primaryStr = `Primary Respiratory Acidosis (${chron === 'chronic' ? 'Chronic' : 'Acute'})`;
+        const deltaPco2 = pco2 - 40;
+        const expHco3 = chron === 'chronic' ? 24 + 0.35 * deltaPco2 : 24 + 0.1 * deltaPco2;
+        compStr = `Expected Compensatory HCO3 (${chron}) ≈ <span class="en-term">${expHco3.toFixed(1)} mEq/L</span> (Measured = ${hco3} mEq/L).`;
+      } else if (hco3 > 26 && ph >= 7.40) {
+        primaryStr = 'Primary Metabolic Alkalosis';
+        const expPco2 = 40 + 0.7 * (hco3 - 24);
+        compStr = `Expected Compensatory pCO2 ≈ <span class="en-term">${(expPco2 - 2).toFixed(1)}–${(expPco2 + 2).toFixed(1)} mmHg</span> (Measured = ${pco2}).`;
+      } else if (pco2 < 35 && ph >= 7.40) {
+        primaryStr = 'Primary Respiratory Alkalosis';
+        compStr = `Low pCO2 (${pco2} mmHg) driving Alkalemia (check A-a gradient for PE vs Psychogenic Hyperventilation).`;
+      } else {
+        primaryStr = corrAg > 14 ? 'Hidden High Anion Gap Metabolic Acidosis (Masked by Normal pH!)' : 'Balanced / Normal Acid-Base Status';
+        compStr = corrAg > 14 ? '⚠️ Normal pH &amp; HCO3 are masking simultaneous HAGMA + Primary Metabolic Alkalosis!' : 'All primary parameters within physiological bounds.';
+      }
+
+      // Step 6: Delta-Delta Ratio if CorrAG > 12
+      let deltaHtml = '';
+      if (corrAg > 13.5) {
+        const denom = 24 - hco3;
+        if (denom <= 0) {
+          deltaHtml = `<span class="act-stop">Delta Ratio &gt; 2.0 (Infinite / HCO3 &ge; 24)</span> ➔ <strong>Mixed HAGMA + Primary Metabolic Alkalosis</strong> (or Chronic Resp Acidosis)!`;
+        } else {
+          const dRatio = (corrAg - 12) / denom;
+          if (dRatio < 1.0) {
+            deltaHtml = `<span class="act-switch">Delta Ratio = ${dRatio.toFixed(2)} (&lt; 1.0)</span> ➔ <strong>Mixed HAGMA + Normal Anion Gap Metabolic Acidosis (NAGMA)</strong> (e.g., Sepsis + Diarrhea/RTA).`;
+          } else if (dRatio <= 2.0) {
+            deltaHtml = `<span class="act-keep">Delta Ratio = ${dRatio.toFixed(2)} (1.0 – 2.0)</span> ➔ <strong>Pure High Anion Gap Metabolic Acidosis (Pure HAGMA)</strong> (Check MUDPILES: DKA, Lactic, Uremia).`;
+          } else {
+            deltaHtml = `<span class="act-stop">Delta Ratio = ${dRatio.toFixed(2)} (&gt; 2.0)</span> ➔ <strong>Mixed HAGMA + Primary Metabolic Alkalosis</strong> (e.g., DKA/Uremia + Vomiting).`;
+          }
+        }
+      } else {
+        deltaHtml = `<span class="act-keep">Normal Anion Gap (Corrected AG = ${corrAg.toFixed(1)} mEq/L &le; 12)</span> ➔ No HAGMA present.`;
+      }
+
+      document.getElementById('abgMasterResultBox').innerHTML = `
+        <div style="margin-bottom:0.4rem;"><strong>النموذج الإكلينيكي:</strong> <span class="en-term">${currentAbgPresetLabel}</span></div>
+        <div><strong>1. حالة الـ pH:</strong> ${step1}</div>
+        <div style="margin-top:0.35rem;"><strong>2. الاضطراب الأولي:</strong> <span class="en-term">${primaryStr}</span></div>
+        <div style="margin-top:0.35rem;"><strong>3. معادلة التعويض:</strong> ${compStr}</div>
+        <div style="margin-top:0.35rem;"><strong>4 &amp; 5. الفجوة الأيونية (Observed vs Albumin-Corrected):</strong> Observed AG = <span class="en-term">${obsAg.toFixed(1)}</span> | <strong>Corrected AG = <span class="en-term">${corrAg.toFixed(1)} mEq/L</span></strong></div>
+        <div style="margin-top:0.45rem;"><strong>6. نسبة الدلتا (<span class="en-term">Delta-Delta Ratio</span>):</strong><br>${deltaHtml}</div>
+      `;
+    }
+
+    /* ==========================================================================
+       4. CALCULATOR 2: A-a GRADIENT & CXR INTEGRATOR
+       ========================================================================== */
+    const AA_PRESETS = {
+      opioid: [28, 50, 70, 21, 'clear', 'Opioid / Heroin Overdose (Central Hypoventilation — Normal A-a Gradient)'],
+      pe: [42, 56, 26, 21, 'clear', 'Acute Pulmonary Embolism (Elevated A-a Gradient + Clear Normal CXR)'],
+      ards: [55, 48, 34, 21, 'whiteout', 'Severe ARDS / Pulmonary Edema (Bilateral White-Out + True Shunt)'],
+      atelectasis: [60, 58, 36, 21, 'shift_same', 'Post-Op Acute Lobar Atelectasis (Mucus Plug + Ipsilateral Shift)']
+    };
+
+    let currentAaLabel = AA_PRESETS.opioid[5];
+
+    function loadAaPreset(key) {
+      const p = AA_PRESETS[key] || AA_PRESETS.opioid;
+      currentAaLabel = p[5];
+      document.getElementById('aaAge').value = p[0];
+      document.getElementById('aaPao2').value = p[1];
+      document.getElementById('aaPco2').value = p[2];
+      document.getElementById('aaFio2').value = p[3];
+      document.getElementById('aaCxrPattern').value = p[4];
+      runAaGradientCalc();
+    }
+
+    function runAaGradientCalc() {
+      const age = parseFloat(document.getElementById('aaAge').value) || 30;
+      const pao2 = parseFloat(document.getElementById('aaPao2').value) || 60;
+      const pco2 = parseFloat(document.getElementById('aaPco2').value) || 40;
+      const fio2 = (parseFloat(document.getElementById('aaFio2').value) || 21) / 100.0;
+      const cxr = document.getElementById('aaCxrPattern').value;
+
+      const bigPao2 = fio2 * (760 - 47) - (pco2 / 0.8);
+      const aaGrad = Math.max(0, bigPao2 - pao2);
+      const expectedNormal = (age / 4.0) + 4.0;
+      const isElevated = aaGrad > expectedNormal + 2;
+
+      let verdictHtml = '';
+      if (!isElevated) {
+        verdictHtml = `
+          <div class="safe-box" style="margin-top:0.5rem;">
+            ✅ <strong>Normal A-a Gradient (${aaGrad.toFixed(1)} &le; Expected ${expectedNormal.toFixed(1)} mmHg) + Clear CXR:</strong>
+            نقص الأكسجين ناتج عن <strong>نقص تهوية مركزي أو عضلي خارج الرئة (<span class="en-term">Pure Extrapulmonary Hypoventilation</span>)</strong> وغشاء الحويصلات سليم 100%!
+            <br>🚨 <strong>الإجراء الفوري:</strong> في مريض الغيبوبة وبطء التنفس، أعطِ <span class="brand-crown">👑 Naloxone (Narcan) 0.4–2 mg IV</span> فوراً (تسمم أفيونات/مخدرات) أو ادعم التهوية الميكانيكية (لا تُضِع الوقت في جلسات الفنتولين!).
+          </div>`;
+      } else if (cxr === 'clear') {
+        verdictHtml = `
+          <div class="trap-box" style="margin-top:0.5rem;">
+            🚨 <strong>Elevated A-a Gradient (${aaGrad.toFixed(1)} &gt; ${expectedNormal.toFixed(1)} mmHg) + Clear Normal CXR (The CXR Paradox!):</strong>
+            اشتباه قصوى في <strong>جلطة الشريان الرئوي الحادة (<span class="en-term">Acute Pulmonary Embolism — PE</span>)</strong>! اطلب فوراً أشعة مقطعية بالصبغة على الشريان الرئوي (<span class="en-term">CTPA</span>) وابدأ <span class="brand-crown">👑 Clexane SC</span> العلاجي.
+          </div>`;
+      } else if (cxr === 'whiteout') {
+        verdictHtml = `
+          <div class="trap-box" style="margin-top:0.5rem;">
+            🚨 <strong>Markedly Elevated A-a Gradient (${aaGrad.toFixed(1)} mmHg) + Bilateral Diffuse White-Out CXR:</strong>
+            غرق الحويصلات بالسوائل وتفعيل تحويلة يمينية-يسارية (<span class="en-term">True Intrapulmonary Shunt: Severe ARDS or Cardiogenic Pulmonary Edema</span>). الأكسجين العادي وحده لا يكفي؛ يحتاج فوراً إلى ضغط إيجابي مستمر (<span class="en-term">CPAP / PEEP</span>) لفتح الحويصلات الغارقة!
+          </div>`;
+      } else {
+        verdictHtml = `
+          <div class="pearl-box" style="margin-top:0.5rem;">
+            ⚠️ <strong>Elevated A-a Gradient (${aaGrad.toFixed(1)} mmHg) + Localized Opacity with Ipsilateral Shift:</strong>
+            انكماش وانخساف فصي حاد بالرئة (<span class="en-term">Acute Lobar Atelectasis due to Mucus Plug</span>). يحتاج جلسات ترطيب وتشفيط وعلاج طبيعي صدري مكثف أو منظار شعبي (<span class="en-term">Bronchoscopy</span>).
+          </div>`;
+      }
+
+      document.getElementById('aaResultBox').innerHTML = `
+        <div><strong>السيناريو:</strong> <span class="en-term">${currentAaLabel}</span></div>
+        <div style="margin-top:0.4rem; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(165px, 100%), 1fr)); gap:0.45rem;">
+          <div>• <strong>Alveolar pAO2:</strong> <span class="en-term">${bigPao2.toFixed(1)} mmHg</span></div>
+          <div>• <strong>Measured A-a Gradient:</strong> <span class="en-term">${aaGrad.toFixed(1)} mmHg</span></div>
+          <div>• <strong>Age Expected Max:</strong> <span class="en-term">${expectedNormal.toFixed(1)} mmHg</span></div>
+        </div>
+        ${verdictHtml}
+      `;
+    }
+
+    /* ==========================================================================
+       5. CALCULATOR 3: SODIUM BICARBONATE DEFICIT & STEWARDSHIP GATEKEEPER
+       ========================================================================== */
+    function runBicarbCalc() {
+      const etio = document.getElementById('bicEtiology').value;
+      const ph = parseFloat(document.getElementById('bicPh').value) || 7.10;
+      const wt = parseFloat(document.getElementById('bicWt').value) || 70;
+      const meas = parseFloat(document.getElementById('bicMeasured').value) || 6;
+      const targ = parseFloat(document.getElementById('bicTarget').value) || 12;
+
+      const deficit = Math.max(0, 0.5 * wt * (targ - meas));
+      const halfDose = deficit * 0.5;
+
+      let gateHtml = '';
+      if (etio === 'dka' && ph >= 6.90) {
+        gateHtml = `
+          <div class="trap-box">
+            ⛔ <strong>حظر مطلق لحقن بيكربونات الصوديوم (<span class="en-term">DKA with pH = ${ph.toFixed(2)} &ge; 6.90</span>):</strong>
+            إعطاء البيكربونات هنا يفجر <strong>التناقض الحمضي الداخلي للمخ والوذمة الدماغية (<span class="en-term">Paradoxical Cerebral Acidosis</span>)</strong> ويسقط البوتاسيوم! الإنسولين الوريدي والمحاليل سيحولان الأجسام الكيتونية ذاتياً إلى بيكربونات فسيولوجية نقية.
+          </div>`;
+      } else if (etio === 'sepsis' && ph >= 7.15) {
+        gateHtml = `
+          <div class="trap-box">
+            ⛔ <strong>حظر تام لحقن البيكربونات (<span class="en-term">Sepsis / Lactic Acidosis with pH = ${ph.toFixed(2)} &ge; 7.15</span>):</strong>
+            الحقن يزيح منحنى الهيموجلوبين لليسار (<span class="en-term">Left Shift</span>) فيمنع تفريغ الأكسجين للأنسجة المخنوقة ويرفع اللاكتات. عالج السبب بالمضادات الحيوية والمحاليل والـ <span class="generic-pill">Norepinephrine</span>.
+          </div>`;
+      } else {
+        gateHtml = `
+          <div class="safe-box">
+            ✅ <strong>داعٍ إكلينيكي معتمد لإعطاء بيكربونات الصوديوم بالتسريب البطيء (<span class="en-term">pH = ${ph.toFixed(2)} / ${etio.toUpperCase()}</span>):</strong>
+            <br>• <strong>إجمالي عجز البيكربونات المحسوب (<span class="en-term">Total Deficit to Target ${targ} mEq/L</span>):</strong> <span class="en-term">${deficit.toFixed(0)} mEq (mL of 8.4% NaHCO3)</span>.
+            <br>• <strong>الجرعة الآمنة للضخ الآن (50% من العجز):</strong> أضف <strong><span class="en-term">${halfDose.toFixed(0)} mEq</span></strong> في محلول جلوكوز 5% أو ماء مقطر بالتسريب الوريدي البطيء على مدار <strong>2 إلى 4 ساعات</strong> ثم أعد سحب الـ <span class="en-term">ABG</span> والـ <span class="en-term">K+</span>.
+            <br>🚨 <strong>تحذير قاطع:</strong> يُحظر تماماً الحقن الوريدي المباشر السريع (<span class="en-term">NEVER Rapid IV Push!</span>) لمنع شلل القلب بنقص الكالسيوم المتأين الحاد.
+          </div>`;
+      }
+
+      document.getElementById('bicResultBox').innerHTML = gateHtml;
+    }
+
+    /* ==========================================================================
+       6. CALCULATOR 4: POTASSIUM-pH SHIFT & DKA INSULIN-K+ GATEKEEPER
+       ========================================================================== */
+    const K_PRESETS = {
+      dka_low: [3.1, 7.10, 'uwave'],
+      dka_mid: [4.5, 7.10, 'normal'],
+      hyperk_ecg: [6.8, 7.05, 'tented']
+    };
+
+    function loadKPreset(key) {
+      const p = K_PRESETS[key] || K_PRESETS.dka_mid;
+      document.getElementById('kMeasured').value = p[0];
+      document.getElementById('kPh').value = p[1];
+      document.getElementById('kEcgSign').value = p[2];
+      runPotassiumShiftCalc();
+    }
+
+    function runPotassiumShiftCalc() {
+      const kMeas = parseFloat(document.getElementById('kMeasured').value) || 4.5;
+      const ph = parseFloat(document.getElementById('kPh').value) || 7.10;
+      const ecg = document.getElementById('kEcgSign').value;
+
+      // For every 0.1 pH below 7.40, K+ was artificially raised by 0.6 mEq/L
+      const phDiffFromNormal = (7.40 - ph) / 0.1;
+      const shiftAmount = phDiffFromNormal * 0.6;
+      const trueKAt740 = kMeas - shiftAmount;
+
+      let actionHtml = '';
+      if (kMeas > 6.5 || ecg === 'tented') {
+        actionHtml = `
+          <div class="trap-box">
+            🚨 <strong>طوارئ ارتفاع بوتاسيوم مهدد لتوقف القلب (<span class="en-term">Severe Hyperkalemia K+ = ${kMeas.toFixed(1)} mEq/L</span>):</strong>
+            <br>1. <strong>درع غشاء القلب الفوري (خلال دقيقة):</strong> احقن أمبولة <span class="brand-crown">👑 Calcium Gluconate 10% (10 mL IV over 5–10 min)</span> (يحمي القلب لـ 30–60 دقيقة ولا يخفض الرقم).
+            <br>2. <strong>إدخال البوتاسيوم للخلايا:</strong> <span class="brand-crown">👑 Actrapid 10 Units IV</span> + <span class="en-term">50 g Dextrose (500 mL D10% or 100 mL D50%)</span> + جلسات <span class="brand-crown">👑 Farcolin Nebulizer</span>.
+          </div>`;
+      } else if (kMeas < 3.3 || ecg === 'uwave') {
+        actionHtml = `
+          <div class="trap-box">
+            ⛔ <strong>حظر مطلق لإعطاء الإنسولين الآن (<span class="en-term">CRITICAL HYPOKALEMIA K+ = ${kMeas.toFixed(1)} &lt; 3.3 mEq/L</span>):</strong>
+            إعطاء نقطة إنسولين واحدة الآن سيدفع البوتاسيوم المتبقي داخل الخلايا ويفجر <span class="en-term">Fatal Ventricular Fibrillation</span>!
+            <br>✅ <strong>الإجراء المنقذ:</strong> أوقف الإنسولين تماماً، وعوّض البوتاسيوم وريدياً بمضخة (<span class="en-term">20–40 mEq KCl diluted in 500 mL Saline at max 10–20 mEq/hr — NEVER IV PUSH!</span>) حتى يرتفع <span class="en-term">K+ &ge; 3.3 mEq/L</span>.
+          </div>`;
+      } else if (kMeas <= 5.2) {
+        actionHtml = `
+          <div class="pearl-box">
+            ⚠️ <strong>بوتاسيوم طبيعي ظاهرياً ومخزون منهار (<span class="en-term">Pseudonormal K+ = ${kMeas.toFixed(1)} mEq/L</span>):</strong>
+            بمجرد تصحيح الـ <span class="en-term">pH</span> لـ 7.40 وإعطاء الإنسولين، سيهبط البوتاسيوم الفعلي إلى <strong><span class="en-term">${trueKAt740.toFixed(1)} mEq/L</span></strong>!
+            <br>✅ <strong>الإجراء الإلزامي:</strong> أضف <strong>20–30 mEq <span class="generic-pill">KCl</span></strong> لكل لتر محاليل وريدية متزامناً مع بدء تسريب الإنسولين الوريدي.
+          </div>`;
+      } else {
+        actionHtml = `
+          <div class="safe-box">
+            ✅ <strong>البوتاسيوم الحالي (<span class="en-term">${kMeas.toFixed(1)} mEq/L &gt; 5.2</span>):</strong> يمكنك بدء تسريب الإنسولين الوريدي والمحاليل الملحية الآن دون إضافة بوتاسيوم في الساعة الأولى، مع إعادة قياس الـ <span class="en-term">K+</span> كل ساعتين.
+          </div>`;
+      }
+
+      document.getElementById('kShiftResultBox').innerHTML = `
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(180px, 100%), 1fr)); gap:0.45rem; margin-bottom:0.5rem;">
+          <div>• <strong>البوتاسيوم المقاس حالياً:</strong> <span class="en-term">${kMeas.toFixed(1)} mEq/L</span></div>
+          <div>• <strong>أثر إزاحة الـ pH (${ph.toFixed(2)}):</strong> <span class="en-term">${shiftAmount >= 0 ? '+' : ''}${shiftAmount.toFixed(2)} mEq/L</span></div>
+          <div>• <strong>البوتاسيوم الحقيقي المتوقع عند pH 7.40:</strong> <span class="en-term">${trueKAt740.toFixed(2)} mEq/L</span></div>
+        </div>
+        ${actionHtml}
+      `;
+    }
+
+    /* ==========================================================================
+       7. CALCULATOR 5: ASTHMA / COPD & NIV VS INTUBATION ENGINE
+       ========================================================================== */
+    const VENT_PRESETS = {
+      asthma_fatigue: ['asthma', 7.40, 41, 'alert'],
+      copd_bipap: ['copd', 7.28, 58, 'alert'],
+      copd_coma: ['copd', 7.16, 76, 'narcosis']
+    };
+
+    function loadVentPreset(key) {
+      const p = VENT_PRESETS[key] || VENT_PRESETS.asthma_fatigue;
+      document.getElementById('ventDiag').value = p[0];
+      document.getElementById('ventPh').value = p[1];
+      document.getElementById('ventPco2').value = p[2];
+      document.getElementById('ventGcs').value = p[3];
+      runVentDecisionEngine();
+    }
+
+    function runVentDecisionEngine() {
+      const diag = document.getElementById('ventDiag').value;
+      const ph = parseFloat(document.getElementById('ventPh').value) || 7.35;
+      const pco2 = parseFloat(document.getElementById('ventPco2').value) || 40;
+      const gcs = document.getElementById('ventGcs').value;
+
+      let html = '';
+      if (gcs === 'narcosis' || gcs === 'silent' || ph < 7.20 || pco2 > 65) {
+        html = `
+          <div class="trap-box">
+            🚨 <strong>خط أحمر قاطع — تركيب الأنبوبة الحنجرية فوراً (<span class="en-term">IMMEDIATE ENDOTRACHEAL INTUBATION</span>):</strong>
+            <br>• السبب: ${gcs === 'narcosis' ? 'غيبوبة الكربون وفقدان حماية مجرى الهواء (GCS < 10 — خطر Aspiration قاتل مع الـ BiPAP!)' : gcs === 'silent' ? 'الصمت الصدري المطبق (Silent Chest — انسداد شعبي كامل!)' : `حموضة تنفسية حرجة (pH = ${ph.toFixed(2)} < 7.20 / pCO2 = ${pco2} mmHg)`}.
+            <br>• انقل المريض فوراً لغرفة الصدمات واستدعِ التخدير والرعاية لتركيب الأنبوبة الحنجرية والتنفس الصناعي التداخلي.
+          </div>`;
+      } else if (diag === 'asthma' && pco2 >= 38 && pco2 <= 45) {
+        html = `
+          <div class="pearl-box">
+            ⚠️ <strong>إنذار الفخ الصامت في الأزمة الربوية (<span class="en-term">Respiratory Muscle Fatigue Indicator — "Normal" pCO2 = ${pco2} mmHg</span>):</strong>
+            لا تنخدع بالرقم الطبيعي للـ <span class="en-term">pCO2</span> والـ <span class="en-term">pH (${ph.toFixed(2)})</span>! مريض الأزمة الربوية يلهث والمفترض أن يكون <span class="en-term">pCO2 &lt; 35 mmHg</span>؛ عودة الكربون لـ 40 تعني بداية <strong>إجهاد وشلل عضلات التنفس</strong>!
+            <br>✅ <strong>الإجراء الفوري:</strong> أعطِ <span class="brand-crown">👑 Magnesium Sulfate 2g IV over 20 min</span> + جلسات مستمرة (<span class="brand-crown">👑 Farcolin + Atrovent</span>) + <span class="brand-crown">👑 Solu-Medrol IV</span> وجهّز الأنبوبة الحنجرية بجانب السرير!
+          </div>`;
+      } else if (diag === 'copd' && ph >= 7.25 && ph <= 7.35 && pco2 > 45) {
+        html = `
+          <div class="safe-box">
+            📟 <strong>المرشح الذهبي للتنفس غير التداخلي (<span class="en-term">START BiPAP IMMEDIATELY + 1-Hour ABG Rule</span>):</strong>
+            <br>• المريض واعٍ ومتعاون (<span class="en-term">GCS 15/15</span>) ويعاني من حموضة تنفسية حادة متوسطة (<span class="en-term">pH ${ph.toFixed(2)}, pCO2 ${pco2} mmHg</span>).
+            <br>• ابدأ <span class="en-term">BiPAP (IPAP 12–16 cmH2O / EPAP 4–5 cmH2O)</span> مع استهداف <span class="en-term">SpO2 88%–92%</span>، وأعد سحب الـ <span class="en-term">ABG</span> بعد <strong>60 دقيقة</strong> بالضبط!
+          </div>`;
+      } else if (diag === 'edema') {
+        html = `
+          <div class="safe-box">
+            📟 <strong>الوذمة الرئوية القلبية الحادة (<span class="en-term">Acute Cardiogenic Pulmonary Edema</span>):</strong>
+            ابدأ <span class="en-term">CPAP (8–10 cmH2O)</span> أو <span class="en-term">BiPAP</span> لفتح الحويصلات الغارقة وتقليل الـ <span class="en-term">Preload &amp; Afterload</span>، مع مراقبة الـ <span class="en-term">ABG</span> بعد 60 دقيقة.
+          </div>`;
+      } else {
+        html = `
+          <div class="safe-box">
+            ✅ <strong>نوبة مبكرة / مستقرة نسبياً (<span class="en-term">pH ${ph.toFixed(2)} | pCO2 ${pco2} mmHg</span>):</strong>
+            استمر في جلسات (<span class="brand-crown">👑 Farcolin + Atrovent</span>) والكورتيزون الوريدي والأكسجين المحكوم مع المتابعة اللصيقة.
+          </div>`;
+      }
+
+      document.getElementById('ventDecisionResultBox').innerHTML = html;
+    }
+
+    /* ==========================================================================
+       8. CALCULATOR 6: MEDICO-LEGAL SERIAL ABG & DAMA CHART GENERATOR
+       ========================================================================== */
+    function buildAbgLegalChart() {
+      const mode = document.getElementById('legAbgMode').value;
+      const vals = document.getElementById('legAbgValues').value;
+
+      let text = '';
+      if (mode === 'bipap') {
+        text = `الساعة (02:15 صباحاً): تم سحب وتقييم عينة غازات دم شريانية متسلسلة (Serial ABG) للمريض بعد إجراء اختبار ألان الوعائي بنجاح (Positive Allen's Test < 10 sec) وتبين الآتي:
+1. قراءة الـ ABG الحالية: (${vals}) ➔ فشل تنفسي حاد من النوع الثاني (Type II Hypercapnic Respiratory Failure).
+2. العلامات الحيوية قبل التدخل: معدل التنفس (RR = 32 bpm) مع استخدام عضلات الرقبة المساعدة، النبض (110 bpm)، الضغط (130/80 mmHg)، ودرجة الوعي كاملة (GCS = 15/15) دون وجود موانع للـ NIV.
+3. التدخل الإجرائي والدوائي: تم وضع المريض فوراً على جهاز التنفس غير التداخلي (BiPAP: IPAP = 12 cmH2O / EPAP = 5 cmH2O) لاستهداف SpO2 = 88%–92% مع جلسات (Farcolin + Atrovent) و Solu-Medrol IV.
+4. خطة المتابعة الدفاعية (1-Hour Loop): المريض تحت المراقبة اللصيقة وسيتم سحب عينة ABG تقييمية ثانية بعد مرور 60 دقيقة (الساعة 03:15 صباحاً) لحسم قرار الاستمرار أو التصعيد للأنبوبة الحنجرية.`;
+      } else if (mode === 'intubate') {
+        text = `الساعة (03:15 صباحاً): بعد إعادة تقييم المريض وسحب عينة الـ ABG المتسلسلة (${vals})، تبين تدهور الحموضة التنفسية / هبوط درجة الوعي (CO2 Narcosis / Respiratory Muscle Exhaustion) وفشل استجابة الـ NIV بعد مرور 60 دقيقة.
+• تم نقل المريض فوراً لغرفة الصدمات واستدعاء طاقم الرعاية والتخدير، وتأمين مجرى الهواء بتركيب الأنبوبة الحنجرية (Endotracheal Intubation) وتوصيله بجهاز التنفس الصناعي التداخلي ومراقبة العلامات الحيوية.`;
+      } else if (mode === 'dama') {
+        text = `إقرار خروج عالي الخطورة ضد النصح الطبي (High-Risk Discharge Against Medical Advice — DAMA):
+"أقر أنا المريض / قريب الدرجة الأولى للمريض بأنه قد تم شرح خطورة الحالة التنفسية الحالية ونتائج غازات الدم (${vals}) من قِبل الطبيب المعالج، وأن التحسن الحالي جزئي ومؤقت، وأن الخروج من المستشفى الآن يعرض المريض لخطر وشيك لارتداد ثاني أكسيد الكربون، غيبوبة الكربون (CO2 Narcosis)، وتوقف عضلة القلب والتنفس والوفاة بالمنزل، وأتحمل كامل المسؤولية القانونية والطبية عن رفض الحجز." (الاسم / الرقم القومي / التوقيع والبصمة).`;
+      } else {
+        text = `توثيق الأمان الوعائي والكهربائي قبل الإجراء والصرف الدوائي:
+1. تم إجراء اختبار ألان الوعائي (Modified Allen's Test) قبل وخز الشريان الكعبري وكانت النتيجة إيجابية طبيعية (Palmar Blush < 10 seconds) مع الضغط الميكانيكي المحكم لمدة 10 دقائق بعد السحب.
+2. تمت مراجعة رسم القلب الأساسي (Baseline 12-Lead ECG) ومستوى البوتاسيوم والمغنيسيوم، وتبين أن مسافة الـ QTc طبيعية (< 450 ms) وخالية من اضطرابات التوصيل قبل صرف المضاد الحيوي.`;
+      }
+
+      document.getElementById('legAbgOutputBox').textContent = text;
+    }
+
+    function copyAbgLegalNote() {
+      const txt = document.getElementById('legAbgOutputBox').textContent;
+      navigator.clipboard.writeText(txt);
+    }
+
+    /* ==========================================================================
+       9. SVG MODAL CONTROLLER & CLINICAL QUIZ
+       ========================================================================== */
+    function openSvgModal(cardEl) {
+      const title = cardEl.querySelector('h4 span').textContent;
+      const svgClone = cardEl.querySelector('svg').cloneNode(true);
+      document.getElementById('svgModalTitle').textContent = title;
+      const body = document.getElementById('svgModalBody');
+      body.innerHTML = '';
+      body.appendChild(svgClone);
+      document.getElementById('svgModalBackdrop').classList.add('open');
+    }
+
+    function closeSvgModal() {
+      document.getElementById('svgModalBackdrop').classList.remove('open');
+    }
+
+    const QUIZ_QUESTIONS = [
+      {
+        q: "1. مريض أزمة ربوية حادة (Status Asthmaticus) كانت قراءة الـ ABG عند دخوله: pH = 7.48 و pCO2 = 28 mmHg. بعد ساعة من الجلسات، لا يزال ينهج بشدة ولكن ورقة الـ ABG أظهرت: pH = 7.40 و pCO2 = 41 mmHg. ما التفسير والقرار الصحيح؟",
+        options: [
+          "علامة خطر قصوى لإجهاد وشلل عضلات التنفس (Respiratory Muscle Fatigue Indicator)؛ يجب إعطاء IV Magnesium Sulfate واستدعاء الرعاية فوراً لتحضير الأنبوبة الحنجرية",
+          "تحسن تام وشفاء من الأزمة الربوية ويُسمح بخروج المريض للمنزل",
+          "إعطاء المريض أمبولة مهدئ (Dormicum) ليستريح وينام",
+          "وضع كيس ورقي على فم المريض لإعادة تنفس الكربون"
+        ],
+        correct: 0,
+        explanation: "صحيح! عودة الـ pCO2 إلى 40 mmHg في مريض أزمة ربوية مستمرة وينهج ليست تحسناً، بل هي الإنذار الصامت على إنهاك عضلات الصدر وعجزها عن طرد الغاز قبل توقف التنفس بدقائق."
+      },
+      {
+        q: "2. شاب حضر للطوارئ في غيبوبة ويتنفس ببطء (RR = 8 bpm). ورقة الـ ABG أظهرت: paO2 = 50 mmHg و pCO2 = 70 mmHg، وأشعة الصدر سليمة تماماً. عند حساب الـ A-a Gradient وجدته 12.5 mmHg (طبيعي). ما التشخيص والعلاج الفوري؟",
+        options: [
+          "نقص تهوية مركزي خارج الرئة بسبب جرعة زائدة من الأفيونات/المخدرات (Opioid Overdose)؛ العلاج الفوري هو Naloxone (Narcan) IV ودعم التهوية",
+          "متلازمة الضائقة التنفسية الحادة (Severe ARDS)؛ العلاج هو جلسات فاركولين",
+          "انكماش فصي بالرئة (Acute Atelectasis)",
+          "قلوية تنفسية هستيرية"
+        ],
+        correct: 0,
+        explanation: "ممتاز! وجود نقص أكسجين واحتباس كربوني مع A-a Gradient طبيعي يثبت أن نسيج الرئة وغشاء الحويصلات سليم 100% وأن المشكلة هي تثبيط مركز التنفس بالمخ."
+      },
+      {
+        q: "3. مريض حموضة كيتونية سكرية (DKA) حضر بـ pH = 7.12، HCO3 = 8 mEq/L، والسكر = 480 mg/dL، وتحليل البوتاسيوم بالدم (Serum K+) = 3.0 mEq/L. ما القرار الصيدلاني الصحيح؟",
+        options: [
+          "حظر مطلق لإعطاء الإنسولين الآن (Hold Insulin) وبدء تعويض البوتاسيوم وريدياً بمضخة (KCl) ومحاليل ملحية حتى يرتفع K+ إلى 3.3 mEq/L أو أكثر، مع عدم إعطاء بيكربونات لأن pH ≥ 6.90",
+          "حقن 20 وحدة إنسولين وريدي فوراً مع 3 أمبولات بيكربونات صوديوم IV Push",
+          "حقن أمبولة بوتاسيوم كلوريد (KCl) مباشرة بالوريد (Rapid IV Push)",
+          "إعطاء كورتيزون وريدي وجلسات فنتولين"
+        ],
+        correct: 0,
+        explanation: "أحسنت! إعطاء الإنسولين عندما يكون البوتاسيوم أقل من 3.3 mEq/L يدفع البوتاسيوم داخل الخلايا ويسبب رجفاناً بطينياً وتوقفاً للقلب، كما أن البيكربونات ممنوعة في الـ DKA طالما pH ≥ 6.90."
+      },
+      {
+        q: "4. مريض تليف كبدي يعاني من قيء شديد وصدمة تسممية؛ أظهرت تحاليله: pH = 7.40، pCO2 = 40، HCO3 = 24، Na = 140، Cl = 98، والألبومين = 2.0 g/dL. ما الفجوة الأيونية المصححة (Albumin-Corrected AG) ونسبة الدلتا؟",
+        options: [
+          "الفجوة الظاهرية = 18، والفجوة المصححة بالألبومين = 24.25 mEq/L، ونسبة الدلتا > 2 مما يكشف وجود اختلالين خطيرين معاً: HAGMA + Primary Metabolic Alkalosis رغم أن الـ pH طبيعي 7.40!",
+          "المريض سليم تماماً ولا يعاني من أي اختلال حمضي أو قلوي لأن الـ pH = 7.40 والـ HCO3 = 24",
+          "المريض يعاني من قلوية تنفسية بسيطة فقط",
+          "الفجوة المصححة = 8 mEq/L"
+        ],
+        correct: 0,
+        explanation: "بالضبط! الفجوة الظاهرية = 140 - (98+24) = 18، وتصحيح الألبومين يضيف 2.5 × (4.5 - 2.0) = +6.25 لتصبح الفجوة الحقيقية 24.25 mEq/L! وبما أن البيكربونات لم تنخفض (24)، فالمريض يعاني من HAGMA شرسة مع قلوية أيضية من القيء عادلت الرقم ظاهرياً."
+      }
+    ];
+
+    function renderQuiz() {
+      const container = document.getElementById('quizContainer');
+      container.innerHTML = QUIZ_QUESTIONS.map((item, idx) => `
+        <div class="step-line-card" style="direction:rtl; text-align:right; border-left:none; border-right:6px solid var(--primary);">
+          <h4 style="margin-bottom:0.65rem; color:var(--text-main);">${item.q}</h4>
+          <div style="display:flex; flex-direction:column; gap:0.45rem;">
+            ${item.options.map((opt, oIdx) => `
+              <button type="button" class="jump-chip" style="text-align:right; padding:0.55rem 0.85rem;" onclick="checkQuizAnswer(${idx}, ${oIdx})">
+                ${opt}
+              </button>
+            `).join('')}
+          </div>
+          <div id="quizFeedback-${idx}" style="margin-top:0.65rem; display:none;"></div>
+        </div>
+      `).join('');
+    }
+
+    function checkQuizAnswer(qIdx, selectedIdx) {
+      const item = QUIZ_QUESTIONS[qIdx];
+      const box = document.getElementById(`quizFeedback-${qIdx}`);
+      box.style.display = 'block';
+      if (selectedIdx === item.correct) {
+        box.className = 'safe-box';
+        box.innerHTML = `✅ <strong>إجابة صحيحة!</strong> ${item.explanation}`;
+      } else {
+        box.className = 'trap-box';
+        box.innerHTML = `❌ <strong>إجابة غير دقيقة.</strong> ${item.explanation}`;
+      }
+    }
+
+    /* INITIALIZE ALL CALCULATORS ON LOAD */
+    window.addEventListener('DOMContentLoaded', () => {
+      runMasterAbgDecoder();
+      runAaGradientCalc();
+      runBicarbCalc();
+      runPotassiumShiftCalc();
+      runVentDecisionEngine();
+      buildAbgLegalChart();
+      renderQuiz();
+    });
+  </script>
+<div class="gp-review-stamp" style="margin-top:.8rem;font-size:12px;opacity:.85;text-align:center">آخر تعديل تقني: ٢٢/١٢/٢٠٢٦ · آخر مراجعة إكلينيكية: غير مسجّلة</div></body>
+</html>

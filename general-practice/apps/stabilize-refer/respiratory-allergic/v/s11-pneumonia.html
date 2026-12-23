@@ -1,0 +1,2877 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="alveolar" data-mode="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Section 11: Pneumonia (CAP, HAP &amp; VAP) | موسوعة الالتهاب الرئوي (Pneumonia) الحاد والعناية المركزة وبروتوكولات السوق المصري</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       NEW DECOUPLED THEME ARCHITECTURE:
+       4 Specialty Color Palettes (data-theme) + Independent Dark/Light Mode (data-mode)
+       1. alveolar  -> Pulmonary Cyan / Deep Respiratory Teal (Default)
+       2. icu       -> ICU Ventilator & Hemodynamic Royal Indigo
+       3. radiology -> Auscultation & Thoracic HRCT Emerald
+       4. sepsis    -> MDR HAP/VAP & Sepsis Alert Crimson/Amber
+       ========================================================================== */
+    :root,
+    html[data-theme="alveolar"] {
+      --primary: #0284c7;
+      --primary-hover: #0369a1;
+      --primary-soft: #e0f2fe;
+      --primary-border: #7dd3fc;
+      --accent: #0d9488;
+      --accent-soft: #ccfbf1;
+      --hero-grad-1: #0c4a6e;
+      --hero-grad-2: #0284c7;
+      --hero-grad-3: #0f766e;
+    }
+
+    html[data-theme="icu"] {
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #e0e7ff;
+      --primary-border: #a5b4fc;
+      --accent: #7c3aed;
+      --accent-soft: #ede9fe;
+      --hero-grad-1: #1e1b4b;
+      --hero-grad-2: #4f46e5;
+      --hero-grad-3: #6d28d9;
+    }
+
+    html[data-theme="radiology"] {
+      --primary: #0f766e;
+      --primary-hover: #115e59;
+      --primary-soft: #ccfbf1;
+      --primary-border: #5eead4;
+      --accent: #059669;
+      --accent-soft: #d1fae5;
+      --hero-grad-1: #064e3b;
+      --hero-grad-2: #0f766e;
+      --hero-grad-3: #047857;
+    }
+
+    html[data-theme="sepsis"] {
+      --primary: #dc2626;
+      --primary-hover: #b91c1c;
+      --primary-soft: #fee2e2;
+      --primary-border: #fca5a5;
+      --accent: #d97706;
+      --accent-soft: #fef3c7;
+      --hero-grad-1: #7f1d1d;
+      --hero-grad-2: #dc2626;
+      --hero-grad-3: #b45309;
+    }
+
+    /* LIGHT MODE SURFACES */
+    html[data-mode="light"] {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-muted: #f1f5f9;
+      --bg-elevated: #ffffff;
+      --text-main: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.09);
+      --trade-bg: #dcfce7;
+      --trade-text: #14532d;
+      --trade-border: #86efac;
+      --generic-bg: #f3e8ff;
+      --generic-text: #581c87;
+      --generic-border: #d8b4fe;
+      --en-bg: #f1f5f9;
+      --en-text: #0f172a;
+      --en-border: #cbd5e1;
+      --danger-bg: #fef2f2;
+      --danger-text: #991b1b;
+      --danger-border: #fca5a5;
+      --warn-bg: #fffbeb;
+      --warn-text: #92400e;
+      --warn-border: #fcd34d;
+      --success-bg: #f0fdf4;
+      --success-text: #166534;
+      --success-border: #86efac;
+      --info-bg: #eff6ff;
+      --info-text: #1e40af;
+      --info-border: #93c5fd;
+    }
+
+    /* DARK MODE SURFACES (Works independently on top of any specialty theme) */
+    html[data-mode="dark"] {
+      --bg-page: #0b1120;
+      --bg-card: #111827;
+      --bg-muted: #1e293b;
+      --bg-elevated: #1f2937;
+      --text-main: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-color: #1e293b;
+      --border-strong: #334155;
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.45);
+      --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.6);
+      --trade-bg: rgba(22, 163, 74, 0.22);
+      --trade-text: #86efac;
+      --trade-border: #22c55e;
+      --generic-bg: rgba(147, 51, 234, 0.24);
+      --generic-text: #e9d5ff;
+      --generic-border: #a855f7;
+      --en-bg: rgba(30, 41, 59, 0.9);
+      --en-text: #e2e8f0;
+      --en-border: #475569;
+      --danger-bg: rgba(153, 27, 27, 0.25);
+      --danger-text: #fecaca;
+      --danger-border: #ef4444;
+      --warn-bg: rgba(146, 64, 14, 0.25);
+      --warn-text: #fde68a;
+      --warn-border: #f59e0b;
+      --success-bg: rgba(22, 101, 52, 0.25);
+      --success-text: #bbf7d0;
+      --success-border: #22c55e;
+      --info-bg: rgba(30, 64, 175, 0.25);
+      --info-text: #bfdbfe;
+      --info-border: #3b82f6;
+      --primary-soft: rgba(14, 165, 233, 0.16);
+      --accent-soft: rgba(20, 184, 166, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.8;
+      font-size: 16px;
+      transition: background 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+    }
+
+    /* ==========================================================================
+       NON-STICKY TOP UTILITY HEADER (Scrolls away naturally as requested)
+       ========================================================================== */
+    .top-utility-bar {
+      position: relative;
+      z-index: 50;
+      background: var(--bg-card);
+      border-bottom: 2px solid var(--border-strong);
+      padding: 0.75rem 1.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .utility-inner {
+      max-width: 1420px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+
+    .brand-cluster {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, var(--hero-grad-1), var(--hero-grad-2));
+      color: #fff;
+      font-weight: 900;
+      font-size: 0.85rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 10px;
+      letter-spacing: 0.4px;
+      white-space: nowrap;
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--text-main);
+    }
+
+    .controls-cluster {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .search-box {
+      position: relative;
+      min-width: 240px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-muted);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.88rem;
+    }
+
+    .search-box input:focus {
+      outline: 2px solid var(--primary);
+      background: var(--bg-card);
+    }
+
+    .theme-pills {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: var(--bg-muted);
+      padding: 0.25rem 0.4rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+    }
+
+    .theme-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.28rem 0.65rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .theme-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .mode-toggle-btn {
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-muted);
+      color: var(--text-main);
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 0.38rem 0.85rem;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.2s;
+    }
+
+    .mode-toggle-btn:hover {
+      border-color: var(--primary);
+    }
+
+    /* ==========================================================================
+       HERO BANNER & KPI STRIP
+       ========================================================================== */
+    .hero-banner {
+      background: linear-gradient(135deg, var(--hero-grad-1) 0%, var(--hero-grad-2) 55%, var(--hero-grad-3) 100%);
+      color: #ffffff;
+      padding: 1.8rem 1.25rem 1.5rem;
+      border-bottom: 3px solid var(--primary-border);
+    }
+
+    .hero-inner {
+      max-width: 1420px;
+      margin: 0 auto;
+    }
+
+    .hero-tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-pill {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.2rem 0.7rem;
+      border-radius: 999px;
+      direction: ltr;
+    }
+
+    .hero-title {
+      font-size: 1.7rem;
+      font-weight: 900;
+      line-height: 1.35;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-subtitle {
+      font-size: 0.96rem;
+      opacity: 0.95;
+      max-width: 1180px;
+      margin-bottom: 1.2rem;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: 0.75rem;
+    }
+
+    .kpi-card {
+      background: rgba(15, 23, 42, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 12px;
+      padding: 0.7rem 0.9rem;
+      backdrop-filter: blur(6px);
+    }
+
+    .kpi-label {
+      font-size: 0.76rem;
+      opacity: 0.85;
+      font-weight: 700;
+    }
+
+    .kpi-val {
+      font-size: 1.04rem;
+      font-weight: 900;
+      direction: ltr;
+      text-align: right;
+      color: #fef08a;
+      margin-top: 0.15rem;
+    }
+
+    .kpi-sub {
+      font-size: 0.75rem;
+      opacity: 0.9;
+      margin-top: 0.1rem;
+    }
+
+    /* ==========================================================================
+       MAIN NAVIGATION TABS (Non-sticky so scrolling stays clean)
+       ========================================================================== */
+    .main-nav-wrap {
+      max-width: 1420px;
+      margin: 1rem auto 0;
+      padding: 0 1.25rem;
+    }
+
+    .main-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      background: var(--bg-card);
+      padding: 0.55rem;
+      border-radius: 14px;
+      border: 1.5px solid var(--border-strong);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tab-btn {
+      flex: 1 1 auto;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 0.65rem 0.95rem;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+    }
+
+    .tab-btn:hover {
+      background: var(--bg-muted);
+      color: var(--text-main);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.28);
+    }
+
+    /* ==========================================================================
+       CONTAINER & TAB PANELS
+       ========================================================================== */
+    .container {
+      max-width: 1420px;
+      margin: 1.25rem auto 4rem;
+      padding: 0 1.25rem;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+      animation: fadeIn 0.22s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       MEDICAL TERMS, TRADE (GREEN) & GENERIC (PURPLE) PILLS
+       ========================================================================== */
+    .en-term {
+      display: inline-block;
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+      direction: ltr;
+      background: var(--en-bg);
+      color: var(--en-text);
+      border: 1px solid var(--en-border);
+      padding: 0.04rem 0.42rem;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.87em;
+      margin: 0 2px;
+    }
+
+    .trade-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--trade-bg);
+      color: var(--trade-text);
+      border: 1.5px solid var(--trade-border);
+      padding: 0.08rem 0.55rem;
+      border-radius: 7px;
+      font-weight: 800;
+      font-size: 0.88em;
+      direction: ltr;
+      margin: 0 2px;
+    }
+
+    .generic-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--generic-bg);
+      color: var(--generic-text);
+      border: 1.5px solid var(--generic-border);
+      padding: 0.08rem 0.55rem;
+      border-radius: 7px;
+      font-weight: 800;
+      font-size: 0.88em;
+      direction: ltr;
+      margin: 0 2px;
+    }
+
+    .brand-crown {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: var(--trade-bg);
+      color: var(--trade-text);
+      border: 1.5px solid #f59e0b;
+      padding: 0.08rem 0.55rem;
+      border-radius: 7px;
+      font-weight: 900;
+      font-size: 0.87em;
+      direction: ltr;
+      margin: 0 2px;
+    }
+
+    /* ==========================================================================
+       CARDS, MICRO-SECTIONS, TABLES, & CALLOUT BOXES
+       ========================================================================== */
+    .sub-jump-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.2rem;
+      background: var(--bg-card);
+      padding: 0.65rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+    }
+
+    .jump-chip {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-muted);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.79rem;
+      font-weight: 700;
+      padding: 0.34rem 0.68rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .jump-chip:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .micro-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-strong);
+      border-right: 6px solid var(--primary);
+      border-radius: 16px;
+      padding: 1.35rem 1.45rem;
+      margin-bottom: 1.4rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .micro-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      border-bottom: 2px solid var(--border-color);
+      padding-bottom: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .micro-badge {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 900;
+      font-size: 0.78rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 8px;
+      direction: ltr;
+    }
+
+    .micro-title {
+      font-size: 1.22rem;
+      font-weight: 900;
+      color: var(--text-main);
+      flex: 1;
+    }
+
+    .sub-heading {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 1rem 0 0.55rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .clinical-list {
+      list-style: none;
+      padding-right: 0.3rem;
+    }
+
+    .clinical-list li {
+      position: relative;
+      padding-right: 1.25rem;
+      margin-bottom: 0.65rem;
+      color: var(--text-secondary);
+    }
+
+    .clinical-list li::before {
+      content: "◆";
+      position: absolute;
+      right: 0;
+      top: 0;
+      color: var(--primary);
+      font-size: 0.8rem;
+    }
+
+    .formula-box {
+      background: var(--bg-muted);
+      border: 2px dashed var(--primary);
+      border-radius: 12px;
+      padding: 0.9rem 1.1rem;
+      margin: 0.85rem 0;
+      font-weight: 800;
+      direction: ltr;
+      text-align: left;
+      font-family: 'Segoe UI', monospace, sans-serif;
+    }
+
+    .pearl-box {
+      background: var(--warn-bg);
+      border: 1.5px solid var(--warn-border);
+      border-right: 6px solid #f59e0b;
+      color: var(--warn-text);
+      padding: 1rem 1.15rem;
+      border-radius: 12px;
+      margin-top: 1rem;
+    }
+
+    .trap-box {
+      background: var(--danger-bg);
+      border: 1.5px solid var(--danger-border);
+      border-right: 6px solid #dc2626;
+      color: var(--danger-text);
+      padding: 1rem 1.15rem;
+      border-radius: 12px;
+      margin-top: 0.9rem;
+    }
+
+    .safe-box {
+      background: var(--success-bg);
+      border: 1.5px solid var(--success-border);
+      border-right: 6px solid #16a34a;
+      color: var(--success-text);
+      padding: 1rem 1.15rem;
+      border-radius: 12px;
+      margin-top: 0.9rem;
+    }
+
+    .english-quote {
+      display: block;
+      direction: ltr;
+      text-align: left;
+      font-family: 'Segoe UI', sans-serif;
+      font-weight: 800;
+      background: rgba(15, 23, 42, 0.08);
+      padding: 0.55rem 0.85rem;
+      border-left: 4px solid var(--primary);
+      border-radius: 6px;
+      margin-top: 0.55rem;
+      font-size: 0.9rem;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1rem 0;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-strong);
+    }
+
+    table.clinical-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+      background: var(--bg-card);
+    }
+
+    table.clinical-table th {
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 0.75rem 0.9rem;
+      text-align: right;
+      border-bottom: 2px solid var(--border-strong);
+    }
+
+    table.clinical-table td {
+      padding: 0.72rem 0.9rem;
+      border-bottom: 1px solid var(--border-color);
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      vertical-align: top;
+    }
+
+    table.clinical-table tr:nth-child(even) td {
+      background: var(--bg-muted);
+    }
+
+    /* ==========================================================================
+       CALCULATOR GRID & INTERACTIVE PANELS (TAB 2)
+       ========================================================================== */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(410px, 100%), 1fr));
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 520px) {
+      .calc-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .calc-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-strong);
+      border-top: 5px solid var(--primary);
+      border-radius: 16px;
+      padding: 1.25rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .calc-title {
+      font-size: 1.06rem;
+      font-weight: 900;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+      gap: 0.65rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.28rem;
+    }
+
+    .form-group label {
+      font-size: 0.81rem;
+      font-weight: 800;
+      color: var(--text-secondary);
+    }
+
+    .form-group input,
+    .form-group select {
+      padding: 0.5rem 0.68rem;
+      border-radius: 9px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-muted);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .calc-result {
+      background: var(--bg-muted);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 0.95rem 1.05rem;
+      font-size: 0.9rem;
+    }
+
+    .check-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: 0.45rem;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--bg-muted);
+      border: 1px solid var(--border-strong);
+      padding: 0.42rem 0.65rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       STEPWISE CLINICAL TREATMENT ALGORITHMS (100% PURE ENGLISH + KEEP/ADD/SWITCH)
+       ========================================================================== */
+    .en-pane {
+      direction: ltr;
+      text-align: left;
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.7;
+    }
+
+    .step-line-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-strong);
+      border-left: 6px solid var(--primary);
+      border-radius: 14px;
+      padding: 1.1rem 1.25rem;
+      margin-bottom: 1rem;
+      box-shadow: var(--shadow-sm);
+      direction: ltr;
+      text-align: left;
+    }
+
+    .step-line-card.line-2 { border-left-color: #d97706; }
+    .step-line-card.line-3 { border-left-color: #dc2626; }
+
+    .step-status-banner {
+      background: var(--bg-muted);
+      border: 1px dashed var(--border-strong);
+      border-radius: 10px;
+      padding: 0.65rem 0.9rem;
+      margin: 0.55rem 0 0.75rem;
+      font-size: 0.9rem;
+    }
+
+    .act-keep {
+      display: inline-block;
+      background: #dcfce7;
+      color: #166534;
+      border: 1.5px solid #86efac;
+      padding: 1px 8px;
+      border-radius: 6px;
+      font-weight: 900;
+      font-size: 0.8rem;
+    }
+
+    .act-addon {
+      display: inline-block;
+      background: #f3e8ff;
+      color: #6b21a8;
+      border: 1.5px solid #d8b4fe;
+      padding: 1px 8px;
+      border-radius: 6px;
+      font-weight: 900;
+      font-size: 0.8rem;
+    }
+
+    .act-switch {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1.5px solid #fcd34d;
+      padding: 1px 8px;
+      border-radius: 6px;
+      font-weight: 900;
+      font-size: 0.8rem;
+    }
+
+    .act-stop {
+      display: inline-block;
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1.5px solid #fca5a5;
+      padding: 1px 8px;
+      border-radius: 6px;
+      font-weight: 900;
+      font-size: 0.8rem;
+    }
+
+    .ar-counsel-box {
+      direction: rtl;
+      text-align: right;
+      font-family: 'Cairo', sans-serif;
+      background: var(--primary-soft);
+      border-right: 4px solid var(--primary);
+      padding: 0.65rem 0.9rem;
+      border-radius: 8px;
+      margin-top: 0.75rem;
+      color: var(--text-main);
+      font-size: 0.9rem;
+    }
+
+    /* ==========================================================================
+       HIGH-CONTRAST SVG ATLAS & MODAL
+       ========================================================================== */
+    .atlas-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(480px, 100%), 1fr));
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 560px) {
+      .atlas-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .atlas-card {
+      background: #0f172a;
+      color: #f8fafc;
+      border: 2px solid #334155;
+      border-radius: 16px;
+      padding: 1rem;
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .atlas-card:hover {
+      transform: translateY(-2px);
+      border-color: #38bdf8;
+    }
+
+    .atlas-card h4 {
+      color: #f8fafc;
+      margin-bottom: 0.5rem;
+      font-size: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .svg-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.88);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .svg-modal-backdrop.open {
+      display: flex;
+    }
+
+    .svg-modal-box {
+      background: #0f172a;
+      border: 2px solid #38bdf8;
+      border-radius: 16px;
+      max-width: 1100px;
+      width: 100%;
+      padding: 1.25rem;
+      color: #f8fafc;
+    }
+
+    /* ==========================================================================
+       SCROLL TO TOP FAB
+       ========================================================================== */
+    .scroll-top-fab {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      z-index: 900;
+      background: var(--primary);
+      color: #ffffff;
+      border: 2px solid #ffffff;
+      border-radius: 999px;
+      padding: 0.5rem 0.95rem;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      box-shadow: var(--shadow-md);
+      display: none;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .scroll-top-fab.visible {
+      display: inline-flex;
+    }
+
+    .btn-action {
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.86rem;
+      padding: 0.5rem 0.95rem;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    .btn-action:hover {
+      background: var(--primary-hover);
+    }
+  
+    /* fix (measured <480): tables scrolled inside their card; stack each row with its column label instead */
+    @media (max-width: 480px) {
+      .table-responsive{overflow-x:visible}
+      table.clinical-table{display:block;width:100%}
+      table.clinical-table thead{display:none}
+      table.clinical-table tbody,table.clinical-table tr{display:block;width:100%}
+      table.clinical-table tr{border:1px solid var(--border);border-radius:10px;margin-bottom:0.6rem;padding:0.35rem 0.5rem;background:var(--bg-surface)}
+      table.clinical-table td{display:flex;flex-wrap:wrap;gap:0.35rem;border:0;border-bottom:1px dashed var(--border);padding:0.35rem 0;width:100%}
+      table.clinical-table td:last-child{border-bottom:0}
+      table.clinical-table td::before{content:attr(data-label);font-weight:800;color:var(--text-muted);flex:0 0 auto;max-width:100%}
+      table.clinical-table td:not([data-label])::before{content:none}
+    }
+
+    /* fix (measured 320/390): brand badge could not shrink inside the utility bar -> page-wide horizontal scroll */
+    .brand-badge{white-space:normal;overflow-wrap:anywhere;max-width:100%}
+    .brand-cluster{flex-wrap:wrap;min-width:0;max-width:100%}
+    .utility-inner{min-width:0;max-width:100%}
+    .util-btn{max-width:100%;white-space:normal}
+    .originator-pill{white-space:normal;max-width:100%}
+
+    /* fix (measured 320/390): .sub-heading could not wrap -> clipped text and page-wide overflow */
+    .sub-heading{white-space:normal;overflow-wrap:anywhere;max-width:100%;min-width:0}
+    .micro-card{min-width:0}
+    .micro-body{min-width:0}
+
+    /* fix (measured 320): tracker/utility inner rows could not shrink */
+    .study-tracker-inner,.utility-inner,.domain-grid{min-width:0;max-width:100%}
+    .study-tracker-inner{flex-wrap:wrap}
+    .study-tracker-bar{min-width:0;max-width:100%}
+
+    /* fix (measured 320): grid/flex children kept their min-content width and pushed the page */
+    .domain-grid > *,.study-tracker-inner > *,.tracker-stats > *,.case-header > *{min-width:0;max-width:100%}
+    .domain-box,.tracker-stats,.case-card,.case-header,.examiner-script-box,.viva-box{min-width:0;max-width:100%;overflow-wrap:anywhere}
+    .tracker-stats{flex-wrap:wrap}
+
+    /* fix (measured 320): utility bar children kept min-content width */
+    .utility-inner{flex-wrap:wrap;min-width:0;max-width:100%}
+    .utility-inner > *{min-width:0;max-width:100%}
+    .brand-cluster{min-width:0;max-width:100%;flex-wrap:wrap}
+    .brand-title{min-width:0;max-width:100%;overflow-wrap:anywhere}
+    .util-label,.util-btn{max-width:100%;white-space:normal;min-width:0}
+    .top-utility-bar{min-width:0;max-width:100%}
+</style>
+<style id="gp-mobile-fix">
+/* measured 320: utility bar children kept their min-content width and widened the page */
+.utility-inner{flex-wrap:wrap!important;min-width:0!important;max-width:100%!important}
+.utility-inner>*{min-width:0!important;max-width:100%!important}
+.brand-cluster{flex-wrap:wrap!important;min-width:0!important;max-width:100%!important}
+.brand-badge{white-space:normal!important;overflow-wrap:anywhere!important;max-width:100%!important}
+.brand-title{min-width:0!important;max-width:100%!important;overflow-wrap:anywhere!important}
+.util-label,.util-btn{max-width:100%!important;white-space:normal!important;min-width:0!important}
+</style>
+<style>.theme-pills{flex-wrap:wrap!important;min-width:0!important;max-width:100%!important}
+.theme-pills>*{min-width:0!important;max-width:100%!important}
+.controls-cluster{flex-wrap:wrap!important;min-width:0!important;max-width:100%!important}
+.search-box{min-width:0!important;max-width:100%!important}
+</style><style id="gp-min-font">
+/* clause 177: smallest readable text is 12px (was 11.2-11.97px) */
+@media screen{
+ .tab-badge,.trade-pill,.generic-pill,.math-pill,.en-term,.sub-badge,.dose-lbl,.dose-cite,
+ .tag,.hero-pill,.kpi-sub,.bookmark-mini-btn,.micro-badge,.chip,.pill{font-size:12px} .exec-card,.exec-card p,.exec-card div,.exec-card span,.exec-card bdi{font-size:12px!important}
+}
+</style>
+
+
+<style id="gp-contrast">
+body > section.hero-banner > div.hero-inner > div.hero-tag-row:nth-of-type(1) > span.hero-pill:nth-of-type(1){background-image:none!important;background-color:#336785!important}
+body > section.hero-banner > div.hero-inner > div.hero-tag-row:nth-of-type(1) > span.hero-pill:nth-of-type(2){background-image:none!important;background-color:#336785!important}
+body > section.hero-banner > div.hero-inner > div.hero-tag-row:nth-of-type(1) > span.hero-pill:nth-of-type(3){background-image:none!important;background-color:#336785!important}
+body > section.hero-banner > div.hero-inner > div.hero-tag-row:nth-of-type(1) > span.hero-pill:nth-of-type(4){background-image:none!important;background-color:#336785!important}
+body > section.hero-banner > div.hero-inner > div.hero-tag-row:nth-of-type(1) > span.hero-pill:nth-of-type(5){background-image:none!important;background-color:#336785!important}
+#topUtilityBar > div.utility-inner > div.brand-cluster:nth-of-type(1) > span.brand-badge:nth-of-type(1){background-image:none!important;background-color:#0C4A6E!important}
+#topUtilityBar > div.utility-inner > div.controls-cluster:nth-of-type(2) > div.theme-pills:nth-of-type(2) > button.theme-btn.active:nth-of-type(1){color:#111111!important}
+body > section.hero-banner{background-image:none!important;background-color:#0C4A6E!important}
+body > nav.main-nav-wrap > div.main-tabs > button.tab-btn.active:nth-of-type(1){color:#111111!important}
+#ms1 > div.micro-header:nth-of-type(1) > span.micro-badge{color:#111111!important}
+#ms1 > h3.sub-heading:nth-of-type(1){color:#027BBA!important}
+#ms1 > h3.sub-heading:nth-of-type(2){color:#027BBA!important}
+#ms1 > h3.sub-heading:nth-of-type(3){color:#027BBA!important}
+#ms2 > div.micro-header:nth-of-type(1) > span.micro-badge{color:#111111!important}
+#ms2 > h3.sub-heading:nth-of-type(1){color:#027BBA!important}
+#ms2 > h3.sub-heading:nth-of-type(2){color:#027BBA!important}
+#ms3 > div.micro-header:nth-of-type(1) > span.micro-badge{color:#111111!important}
+#ms3 > h3.sub-heading:nth-of-type(1){color:#027BBA!important}
+#ms3 > h3.sub-heading:nth-of-type(2){color:#027BBA!important}
+#ms4 > div.micro-header:nth-of-type(1) > span.micro-badge{color:#111111!important}
+#ms4 > h3.sub-heading:nth-of-type(1){color:#027BBA!important}
+#ms4 > h3.sub-heading:nth-of-type(2){color:#027BBA!important}
+#ms5 > div.micro-header:nth-of-type(1) > span.micro-badge{color:#111111!important}
+#ms6 > div.micro-header:nth-of-type(1) > span.micro-badge{color:#111111!important}
+#ms7 > div.micro-header:nth-of-type(1) > span.micro-badge{color:#111111!important}
+#ms8 > div.micro-header:nth-of-type(1) > span.micro-badge{color:#111111!important}
+#ms9 > div.micro-header:nth-of-type(1) > span.micro-badge{color:#111111!important}
+#ms9 > h3.sub-heading:nth-of-type(1){color:#027BBA!important}
+#ms9 > h3.sub-heading:nth-of-type(2){color:#027BBA!important}
+#ms10 > div.micro-header:nth-of-type(1) > span.micro-badge{color:#111111!important}
+#ms10 > h3.sub-heading:nth-of-type(1){color:#027BBA!important}
+#ms10 > h3.sub-heading:nth-of-type(2){color:#027BBA!important}
+</style>
+
+
+
+<style id="gp-contrast-dark">
+html[data-mode="dark"][data-mode="dark"][data-mode="dark"][data-mode="dark"] #ms1 > p{color:#7E828C!important}
+html[data-mode="dark"][data-mode="dark"][data-mode="dark"][data-mode="dark"] #ms3 > p{color:#7E828C!important}
+html[data-mode="dark"][data-mode="dark"][data-mode="dark"][data-mode="dark"] #ms4 > p{color:#7E828C!important}
+html[data-mode="dark"][data-mode="dark"][data-mode="dark"][data-mode="dark"] #ms6 > p{color:#7E828C!important}
+html[data-mode="dark"][data-mode="dark"][data-mode="dark"][data-mode="dark"] #ms7 > p{color:#7E828C!important}
+html[data-mode="dark"][data-mode="dark"][data-mode="dark"][data-mode="dark"] #ms8 > div.formula-box:nth-of-type(2){color:#8D9099!important}
+html[data-mode="dark"][data-mode="dark"][data-mode="dark"][data-mode="dark"] #topUtilityBar > div.utility-inner > div.controls-cluster:nth-of-type(2) > div.theme-pills:nth-of-type(2) > button.theme-btn:nth-of-type(2){color:#89919D!important}
+html[data-mode="dark"][data-mode="dark"][data-mode="dark"][data-mode="dark"] #topUtilityBar > div.utility-inner > div.controls-cluster:nth-of-type(2) > div.theme-pills:nth-of-type(2) > button.theme-btn:nth-of-type(3){color:#89919D!important}
+html[data-mode="dark"][data-mode="dark"][data-mode="dark"][data-mode="dark"] #topUtilityBar > div.utility-inner > div.controls-cluster:nth-of-type(2) > div.theme-pills:nth-of-type(2) > button.theme-btn:nth-of-type(4){color:#89919D!important}
+html[data-mode="dark"][data-mode="dark"][data-mode="dark"][data-mode="dark"] body > nav.main-nav-wrap > div.main-tabs > button.tab-btn:nth-of-type(2){color:#798390!important}
+html[data-mode="dark"][data-mode="dark"][data-mode="dark"][data-mode="dark"] body > nav.main-nav-wrap > div.main-tabs > button.tab-btn:nth-of-type(3){color:#798390!important}
+html[data-mode="dark"][data-mode="dark"][data-mode="dark"][data-mode="dark"] body > nav.main-nav-wrap > div.main-tabs > button.tab-btn:nth-of-type(4){color:#798390!important}
+html[data-mode="dark"][data-mode="dark"][data-mode="dark"][data-mode="dark"] body > nav.main-nav-wrap > div.main-tabs > button.tab-btn:nth-of-type(5){color:#798390!important}
+html[data-mode="dark"][data-mode="dark"][data-mode="dark"][data-mode="dark"] body > nav.main-nav-wrap > div.main-tabs > button.tab-btn:nth-of-type(6){color:#798390!important}
+html[data-mode="dark"][data-mode="dark"][data-mode="dark"][data-mode="dark"] #ms1 > h3.sub-heading:nth-of-type(1){color:#1E8AC2!important}
+html[data-mode="dark"][data-mode="dark"][data-mode="dark"][data-mode="dark"] #ms1 > h3.sub-heading:nth-of-type(2){color:#1E8AC2!important}
+html[data-mode="dark"][data-mode="dark"][data-mode="dark"][data-mode="dark"] #ms1 > h3.sub-heading:nth-of-type(3){color:#1E8AC2!important}
+html[data-mode="dark"][data-mode="dark"][data-mode="dark"][data-mode="dark"] #ms2 > h3.sub-heading:nth-of-type(1){color:#1E8AC2!important}
+html[data-mode="dark"][data-mode="dark"][data-mode="dark"][data-mode="dark"] #ms2 > h3.sub-heading:nth-of-type(2){color:#1E8AC2!important}
+html[data-mode="dark"][data-mode="dark"][data-mode="dark"][data-mode="dark"] #ms3 > h3.sub-heading:nth-of-type(1){color:#1E8AC2!important}
+html[data-mode="dark"][data-mode="dark"][data-mode="dark"][data-mode="dark"] #ms3 > h3.sub-heading:nth-of-type(2){color:#1E8AC2!important}
+html[data-mode="dark"][data-mode="dark"][data-mode="dark"][data-mode="dark"] #ms4 > h3.sub-heading:nth-of-type(1){color:#1E8AC2!important}
+html[data-mode="dark"][data-mode="dark"][data-mode="dark"][data-mode="dark"] #ms4 > h3.sub-heading:nth-of-type(2){color:#1E8AC2!important}
+html[data-mode="dark"][data-mode="dark"][data-mode="dark"][data-mode="dark"] #ms9 > h3.sub-heading:nth-of-type(1){color:#1E8AC2!important}
+html[data-mode="dark"][data-mode="dark"][data-mode="dark"][data-mode="dark"] #ms9 > h3.sub-heading:nth-of-type(2){color:#1E8AC2!important}
+html[data-mode="dark"][data-mode="dark"][data-mode="dark"][data-mode="dark"] #ms10 > h3.sub-heading:nth-of-type(1){color:#1E8AC2!important}
+html[data-mode="dark"][data-mode="dark"][data-mode="dark"][data-mode="dark"] #ms10 > h3.sub-heading:nth-of-type(2){color:#1E8AC2!important}
+
+html[data-mode="dark"][data-mode="dark"][data-mode="dark"][data-mode="dark"] button.theme-btn{color:#8B939E!important}
+html[data-mode="dark"][data-mode="dark"][data-mode="dark"][data-mode="dark"] button.tab-btn{color:#7B8491!important}</style>
+<style id="gp-contrast-dark2">
+html[data-mode="dark"] .tab-btn:not(.active){color:#CBD5E1!important}
+html[data-mode="dark"] .theme-btn:not(.active){color:#CBD5E1!important}
+</style>
+</head>
+<body>
+
+  <!-- ==========================================================================
+       NON-STICKY TOP UTILITY BAR (Stays at the top of the page only)
+       ========================================================================== -->
+  <header class="top-utility-bar" id="topUtilityBar">
+    <div class="utility-inner">
+      <div class="brand-cluster">
+        <span class="brand-badge">SECTION 11 • PULMONOLOGY &amp; ICU STEWARDSHIP</span>
+        <span class="brand-title">موسوعة الالتهاب الرئوي الحاد (CAP / HAP / VAP) وبروتوكولات السوق المصري</span>
+      </div>
+
+      <div class="controls-cluster">
+        <div class="search-box">
+          <input type="text" id="globalSearchInput" placeholder="ابحث عن مصطلح، دواء، أو علامة (CURB-65, Tazocin, Averozolid, PCT)..." oninput="filterEncyclopedia(this.value)" />
+        </div>
+
+        <div class="theme-pills" role="group" aria-label="Specialty Theme Selector">
+          <button type="button" class="theme-btn active" data-theme-val="alveolar" onclick="setSpecialtyTheme('alveolar')">🫁 Alveolar Cyan</button>
+          <button type="button" class="theme-btn" data-theme-val="icu" onclick="setSpecialtyTheme('icu')">🏥 ICU Indigo</button>
+          <button type="button" class="theme-btn" data-theme-val="radiology" onclick="setSpecialtyTheme('radiology')">🩻 Auscultation Teal</button>
+          <button type="button" class="theme-btn" data-theme-val="sepsis" onclick="setSpecialtyTheme('sepsis')">🚨 Sepsis Crimson</button>
+        </div>
+
+        <button type="button" class="mode-toggle-btn" id="darkModeToggleBtn" onclick="toggleDarkMode()">
+          <span id="darkModeIcon">🌙</span>
+          <span id="darkModeLabel">Dark Mode</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       HERO BANNER & HIGH-YIELD PULMONARY KPIs
+       ========================================================================== -->
+  <section class="hero-banner">
+    <div class="hero-inner">
+      <div class="hero-tag-row">
+        <span class="hero-pill">IDSA / ATS &amp; BTS Guidelines</span>
+        <span class="hero-pill">CURB-65 &amp; Pediatric Grunting Triage</span>
+        <span class="hero-pill">Procalcitonin (PCT &gt; 0.25 mcg/L)</span>
+        <span class="hero-pill">Tazocin Extended Infusion &amp; Averozolid ELF</span>
+        <span class="hero-pill">ARDS 6 mL/kg PBW &amp; QTc Guard</span>
+      </div>
+      <h1 class="hero-title">Section 11: Pneumonia (CAP, HAP &amp; VAP) | موسوعة الالتهاب الرئوي (Pneumonia) الحاد، الاندماج الحويصلي، وبروتوكولات العناية المركزة بالسوق المصري</h1>
+      <p class="hero-subtitle">
+        المرجع الإكلينيكي الشامل لتفكيك أطوار الاندماج الرئوي الأربعة (<span class="en-term">Congestion, Red &amp; Gray Hepatization, Resolution</span>)، التمييز بين <span class="en-term">Typical vs Atypical Pneumonia</span>، محسب <span class="en-term">CURB-65</span>، استبعاد المحاكيات القلبية والجراحية (<span class="en-term">Inferior MI, PE, Subdiaphragmatic Abscess, Acute LVF</span>)، مناورات السماعة والقرع (<span class="en-term">Bronchial Breathing, Bronchophony, Egophony, Stony Dullness</span>)، البروكالسيتونين (<span class="en-term">PCT</span>)، علامة الـ <span class="en-term">Air Bronchogram</span>، وبروتوكولات الـ <span class="en-term">CAP / HAP / VAP</span> والـ <span class="en-term">ICU Lung-Protective Ventilation</span>.
+      </p>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">مؤشر حسم الحجز بالبالغين</div>
+          <div class="kpi-val">CURB-65: 0-1 | 2 | &ge;3</div>
+          <div class="kpi-sub">0-1 منزل | 2 قسم داخلي | &ge;3 عناية مركزة (مع مراعاة العزلة الاجتماعية)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">عتبة البروكالسيتونين البكتيرية</div>
+          <div class="kpi-val">PCT &ge; 0.25 mcg/L | Bands &gt;10%</div>
+          <div class="kpi-sub">PCT &lt; 0.1 فيروسي (الإنترفيرون يثبطه) | &gt;0.5 Sepsis</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">أسلحة الـ HAP / VAP بالرعاية</div>
+          <div class="kpi-val">Tazocin 4.5g Q6H + Averozolid</div>
+          <div class="kpi-sub">تسريب ممتد 3 ساعات للتازوسين + لينيزوليد آمن كلوياً 100%</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">حماية كهرباء القلب والكلى</div>
+          <div class="kpi-val">QTc &lt; 500 ms | CrCl Loop</div>
+          <div class="kpi-sub">منع دمج Quinolones/Macrolides مع Zofran أو Cordarone</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">تهوية الـ ARDS وأهداف الأكسجين</div>
+          <div class="kpi-val">TV 6 mL/kg PBW | Pplat &lt; 30</div>
+          <div class="kpi-sub">SpO2 94-98% (أو 88-92% في COPD) | PaO2/FiO2 Ratio</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       MAIN NAVIGATION TABS
+       ========================================================================== -->
+  <nav class="main-nav-wrap" aria-label="Main Sections">
+    <div class="main-tabs">
+      <button type="button" class="tab-btn active" data-tab="tab-encyclopedia" onclick="switchTab('tab-encyclopedia')">
+        📚 1. الموسوعة الإكلينيكية (10 Micro-Sections)
+      </button>
+      <button type="button" class="tab-btn" data-tab="tab-calculators" onclick="switchTab('tab-calculators')">
+        🧮 2. الحاسبات التفاعلية (6 Live Calculators)
+      </button>
+      <button type="button" class="tab-btn" data-tab="tab-algorithms" onclick="switchTab('tab-algorithms')">
+        🧭 3. خوارزميات العلاج (100% English KEEP/ADD/SWITCH)
+      </button>
+      <button type="button" class="tab-btn" data-tab="tab-formulary" onclick="switchTab('tab-formulary')">
+        💊 4. أدوية السوق المصري وباني الروشتة
+      </button>
+      <button type="button" class="tab-btn" data-tab="tab-atlas" onclick="switchTab('tab-atlas')">
+        🔬 5. أطلس الصدر والأشعة (SVG Zoom Atlas)
+      </button>
+      <button type="button" class="tab-btn" data-tab="tab-quiz" onclick="switchTab('tab-quiz')">
+        🧠 6. حالات إكلينيكية واختبار (Clinical Cases)
+      </button>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- ========================================================================
+         TAB 1: THE 10 MICRO-SECTIONS ENCYCLOPEDIA
+         ======================================================================== -->
+    <section id="tab-encyclopedia" class="tab-panel active">
+
+      <div class="sub-jump-bar">
+        <button type="button" class="jump-chip" onclick="scrollToSection('ms1')">1. Pathophysiology &amp; CURB-65</button>
+        <button type="button" class="jump-chip" onclick="scrollToSection('ms2')">2. Presentations &amp; Dangerous Mimics</button>
+        <button type="button" class="jump-chip" onclick="scrollToSection('ms3')">3. Auscultation &amp; Pleural Mechanics</button>
+        <button type="button" class="jump-chip" onclick="scrollToSection('ms4')">4. Lab Biomarkers, Bands &amp; PCT</button>
+        <button type="button" class="jump-chip" onclick="scrollToSection('ms5')">5. CXR Air Bronchogram &amp; HRCT</button>
+        <button type="button" class="jump-chip" onclick="scrollToSection('ms6')">6. CAP Empiric Protocols (Egypt)</button>
+        <button type="button" class="jump-chip" onclick="scrollToSection('ms7')">7. HAP &amp; VAP (Pseudomonas &amp; MRSA)</button>
+        <button type="button" class="jump-chip" onclick="scrollToSection('ms8')">8. Renal CrCl &amp; QTc Torsades Guard</button>
+        <button type="button" class="jump-chip" onclick="scrollToSection('ms9')">9. ICU Step-Up, Sepsis &amp; ARDS</button>
+        <button type="button" class="jump-chip" onclick="scrollToSection('ms10')">10. Medico-Legal &amp; Antitussive Trap</button>
+      </div>
+
+      <!-- MICRO-SECTION 1 -->
+      <article class="micro-card searchable-block" id="ms1">
+        <div class="micro-header">
+          <span class="micro-badge">Subsection A • Micro-Section 1</span>
+          <h2 class="micro-title">Pathophysiological Consolidation, Severity Indexing &amp; Triage Framework</h2>
+        </div>
+
+        <h3 class="sub-heading">1. التفكيك الفسيولوجي (Physiological) المرضي لآلية الاندماج الرئوي (<span class="en-term">4 Pathological Stages of Alveolar Consolidation</span>)</h3>
+        <p>
+          يتطور الالتهاب الرئوي (Pneumonia) عندما تتخطى الميكروبات المهاجمة دفاعات المجرى الهوائي العلوي وتستقر داخل الفراغات الحويصلية والنسيج الخلالي (<span class="en-term">Alveolar Spaces &amp; Interstitial Parenchyma</span>)، وتمر المعركة بأربع مراحل باثولوجية كلاسيكية:
+        </p>
+        <ul class="clinical-list">
+          <li>
+            <strong>1. مرحلة الاحتقان الحاد (<span class="en-term">Congestion Phase — First 24 Hours</span>):</strong>
+            اتساع وعائي عنيف في الشعيرات الدموية المحيطة بالحويصلات (<span class="en-term">Active Pulmonary Vascular Engorgement</span>) نتيجة إطلاق الوسائط الالتهابية، مع ارتشاح مصلي خفيف (<span class="en-term">Proteinaceous Serous Exudate</span>) غني بالبكتيريا داخل الحويصلات.
+          </li>
+          <li>
+            <strong>2. مرحلة الاندماج الكبدي الأحمر (<span class="en-term">Red Hepatization — Days 2 to 4</span>):</strong>
+            تزداد نفاذية الأوعية الدموية بشكل حرج، ويندفع سيل جارف من الإفرازات النضحية السميكة (<span class="en-term">Exudative Alveolar Flooding</span>) الغنية بكرات الدم الحمراء (<span class="en-term">Erythrocytes</span>)، خيوط الفيبرين (<span class="en-term">Fibrin Strands</span>)، والخلايا المتعادلة (<span class="en-term">Neutrophils</span>). تتحول الرئة من إسفنجة هوائية مرنة إلى نسيج صلب مصمت يشبه الكبد (<span class="en-term">Liver-Like Parenchymal Consolidation</span>) وينعدم تبادل الغازات في الفص المصاب (<span class="en-term">Intrapulmonary Right-to-Left Shunt</span>).
+          </li>
+          <li>
+            <strong>3. مرحلة الاندماج الكبدي الرمادي (<span class="en-term">Gray Hepatization — Days 5 to 7</span>):</strong>
+            تتحلل كرات الدم الحمراء وتندثر (<span class="en-term">Erythrocyte Lysis &amp; Hemosiderin Breakdown</span>)، بينما يظل النضح الصديدي الفيبريني (<span class="en-term">Fibrinopurulent Exudate</span>) محتبساً داخل الحويصلات، فيتحول لون الفص المندمج من الأحمر الداكن إلى الرمادي الشاحب الصلب.
+          </li>
+          <li>
+            <strong>4. مرحلة الانقشاع والشفاء (<span class="en-term">Resolution Phase — Day 8 Onwards</span>):</strong>
+            تغزو الخلايا البالعة الكبرى (<span class="en-term">Alveolar Macrophages</span>) الحويصلات لتقوم بالهضم الإنزيمي الحيوي (<span class="en-term">Enzymatic Fibrinolysis &amp; Phagocytosis</span>) لبقايا الفيبرين والصديد، فيتحول إلى سائل خفيف يُطرد عبر الكحة أو يُمتص عبر الأوعية الليمفاوية.
+          </li>
+        </ul>
+
+        <h3 class="sub-heading">2. التمييز السريري الصارم بين (<span class="en-term">Typical vs Atypical Pneumonia</span>)</h3>
+        <ul class="clinical-list">
+          <li>
+            <strong>الالتهاب الرئوي (Pneumonia) النموذجي (<span class="en-term">Typical Pneumonia</span>):</strong>
+            تسببه بكتيريا خارج خلوية ذات جدار خلوي وعلى رأسها <span class="en-term">Streptococcus pneumoniae (Pneumococcus)</span>، <span class="en-term">Haemophilus influenzae</span>، و<span class="en-term">Staphylococcus aureus</span>. يتميز ببداية حادة وعاصفة (<span class="en-term">Acute Fulminant Onset</span>)، حمى شديدة مع قشعريرة ورعشة (<span class="en-term">High-Grade Fever with Shaking Chills / Rigors</span>)، كحة رطبة ببلغم صديدي أو بني صدئي (<span class="en-term">Productive Cough with Purulent or Rusty Sputum</span>)، وألم صدري بلوري طاعن (<span class="en-term">Pleuritic Chest Pain</span>).
+          </li>
+          <li>
+            <strong>الالتهاب الرئوي اللانموذجي (<span class="en-term">Atypical / "Walking" Pneumonia</span>):</strong>
+            تسببه كائنات تعيش داخل الخلايا وتفتقر للجدار الخلوي (<span class="en-term">Intracellular Pathogens: Mycoplasma pneumoniae, Chlamydia pneumoniae, Legionella</span>). يتميز ببداية تدريجية هادئة (<span class="en-term">Subacute Insidious Onset</span>)، وهيمنة الأعراض الجهازية خارج الصدر (<span class="en-term">Systemic Extrapulmonary Features: Severe Frontal Headache, Myalgia, Arthralgia</span>) مع كحة جافة عنيفة ومستعصية لأسابيع (<span class="en-term">Persistent Dry Hacking Cough</span>) وغياب الألم البلوري والبلغم (Sputum) الصديدي.
+          </li>
+        </ul>
+
+        <h3 class="sub-heading">3. حساب وتطبيق مؤشرات الخطورة (Risk) الحاكمة في الترياج (<span class="en-term">CURB-65 &amp; Pediatric Severity Indexing</span>)</h3>
+        <ul class="clinical-list">
+          <li>
+            <strong>مقياس البالغين (<span class="en-term">CURB-65 Severity Score — 1 Point Each</span>):</strong>
+            <br>• <strong>C — Confusion:</strong> اضطراب أو تدهور حديث في درجة الوعي والتوجه العقلي.
+            <br>• <strong>U — Urea:</strong> ارتفاع اليوريا <span class="en-term">Urea &gt; 7 mmol/L</span> (أو <span class="en-term">BUN &gt; 19–20 mg/dL</span>).
+            <br>• <strong>R — Respiratory Rate:</strong> تسارع تنفسي حرج (<span class="en-term">RR &ge; 30 breaths/min</span>).
+            <br>• <strong>B — Blood Pressure:</strong> هبوط ضغط الدم (<span class="en-term">SBP &lt; 90 mmHg or DBP &le; 60 mmHg</span>).
+            <br>• <strong>65 — Age:</strong> عمر المريض <span class="en-term">&ge; 65 Years</span>.
+          </li>
+          <li>
+            <strong>مقياس خطورة الأطفال والرضع (<span class="en-term">Pediatric Pneumonia Severity Red Flags</span>):</strong>
+            تسارع تنفسي حسب السن (<span class="en-term">&gt; 60/min [&lt; 2 months], &gt; 50/min [2–12 months], &gt; 40/min [&gt; 1 year]</span>)، سحب وانكماش شديد تحت وبين الضلوع (<span class="en-term">Severe Subcostal &amp; Intercostal Retractions</span>)، اتساع فتحات الأنف (<span class="en-term">Nasal Flaring</span>)، الأنين الزفيري الصريح (<span class="en-term">Expiratory Grunting</span> = غلق جزئي للسان المزمار لصنع <span class="en-term">Auto-PEEP</span>)، ورفض الرضاعة أو الخمول (<span class="en-term">Inability to Feed / Lethargy / Central Cyanosis</span>).
+          </li>
+        </ul>
+
+        <div class="table-wrap">
+          <table class="clinical-table">
+            <thead>
+              <tr>
+                <th>قيمة مقياس البالغين (<span class="en-term">CURB-65</span>)</th>
+                <th>حالة فحص الأطفال والرضع (Paediatric Assessment)</th>
+                <th>مستوى الخطورة الفسيولوجية (Physiological Severity)</th>
+                <th>القرار والتوجيه السريري الحاسم (<span class="en-term">Disposition</span>)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="قيمة مقياس البالغين ( CURB-65 )"><strong>0 أو 1 نقطة فقط</strong><br>(<span class="en-term">0 – 1 Point</span>)</td>
+                <td data-label="حالة فحص الأطفال والرضع (Paediatric Assessment)">طفل يكح، يتنفس بجهد طبيعي، يرضع ويلعب بانتظام، ولا توجد علامات سحب (No respiratory distress, no retractions).</td>
+                <td data-label="مستوى الخطورة الفسيولوجية (Physiological Severity)">منخفضة الخطورة (<span class="en-term">Low Risk</span>)</td>
+                <td data-label="القرار والتوجيه السريري الحاسم ( Disposition )">علاج منزلي آمن (<span class="en-term">Home / Outpatient Care</span>) بمضادات حيوية فموية، مع شرح علامات الخطر للأهل.</td>
+              </tr>
+              <tr>
+                <td data-label="قيمة مقياس البالغين ( CURB-65 )"><strong>2 نقطتان صريحتان</strong><br>(<span class="en-term">2 Points</span>)</td>
+                <td data-label="حالة فحص الأطفال والرضع (Paediatric Assessment)">طفل يعاني من تسارع تنفسي واضح مع سحب خفيف تحت الضلوع ورفض جزئي للطعام (Tachypnoea with subcostal recession).</td>
+                <td data-label="مستوى الخطورة الفسيولوجية (Physiological Severity)">متوسطة الخطورة (<span class="en-term">Moderate Risk</span>)</td>
+                <td data-label="القرار والتوجيه السريري الحاسم ( Disposition )">إنهاء المسار المنزلي؛ حجز إلزامي بالقسم الداخلي للمستشفى (<span class="en-term">Inpatient Ward Admission</span>) للمضادات الوريدية.</td>
+              </tr>
+              <tr>
+                <td data-label="قيمة مقياس البالغين ( CURB-65 )"><strong>3 نقاط أو أكثر</strong><br>(<span class="en-term">3 – 5 Points</span>)</td>
+                <td data-label="حالة فحص الأطفال والرضع (Paediatric Assessment)">طفل يمر بحالة انهيار تنفسي كامل، <span class="en-term">Grunting</span>، زرقان مركزي، أو غيبوبة وخمول.</td>
+                <td data-label="مستوى الخطورة الفسيولوجية (Physiological Severity)">شديدة الخطورة وحرجة (<span class="en-term">Severe / Critical Risk</span>)</td>
+                <td data-label="القرار والتوجيه السريري الحاسم ( Disposition )">نقل فوري فائق الاستعجال لغرفة العناية المركزة (<span class="en-term">ICU Admission</span>) لبدء دعم التنفس والداعمات الوعائية.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="trap-box">
+          <strong>⚠️ Intern Mistake — فخ إخراج مسن يعيش بمفرده لأن <span class="en-term">CURB-65 = 1</span> (نقطة السن فقط):</strong>
+          <span class="english-quote">"The CURB-65 score is a clinical guide, not a rigid law. Clinical judgment and social support stability must always override the calculated number. If the elderly patient is isolated at home or hypoxic (SpO2 &lt; 92%), admit them to the ward immediately."</span>
+        </div>
+
+        <div class="pearl-box">
+          <strong>💎 Clinical Supervisor Pearl — إنذار الأنين الزفيري في الأطفال (<span class="en-term">The Pediatric Grunting Auto-PEEP Warning</span>):</strong>
+          سماع صوت <span class="en-term">Expiratory Grunting</span> في طفل مصاب بالتهاب رئوي يعني أن الطفل يغلق لسان المزمار جزئياً أثناء الزفير (<span class="en-term">Partial Glottic Closure</span>) ليحبس الهواء ويرفع الـ <span class="en-term">End-Expiratory Pressure</span> منعاً لانهيار الحويصلات الغارقة بالصديد؛ وهي علامة انهيار تنفسي وشيك تستدعي حجز <span class="en-term">PICU &amp; CPAP / Intubation</span> فوراً!
+        </div>
+      </article>
+
+      <!-- MICRO-SECTION 2 -->
+      <article class="micro-card searchable-block" id="ms2">
+        <div class="micro-header">
+          <span class="micro-badge">Subsection A • Micro-Section 2</span>
+          <h2 class="micro-title">Clinical Presentations Framework &amp; Dangerous Mimics (MI, PE, Subdiaphragmatic Abscess &amp; LVF)</h2>
+        </div>
+
+        <h3 class="sub-heading">1. تفكيك الشكوى السريرية المركبة (<span class="en-term">Consolidation Symptom Deconstruction</span>)</h3>
+        <ul class="clinical-list">
+          <li><strong>الكحة الرطبة بالبلغم (Sputum) الصديدي (<span class="en-term">Productive Cough &amp; Purulent/Rusty Sputum</span>):</strong> تحفيز المستقبلات الميكانيكية والكيميائية بالشعب الهوائية بفعل السيل النضحي (<span class="en-term">Exudative Flooding</span>).</li>
+          <li><strong>الحمى (Fever) الشديدة مع القشعريرة (<span class="en-term">High-Grade Fever with Shaking Chills / Rigors</span>):</strong> إطلاق الـ <span class="en-term">Endogenous Pyrogens (IL-1, TNF-&alpha;, IL-6)</span> التي تعيد ضبط مركز الحرارة في الـ <span class="en-term">Hypothalamus</span>.</li>
+          <li><strong>الألم الصدري البلوري (<span class="en-term">Pleuritic Chest Pain</span>):</strong> نسيج الرئة نفسه خالٍ من مستقبلات الألم؛ ينشأ الألم الطاعن المحدد موضعياً فقط عند امتداد الالتهاب إلى غشاء البلورا الجداري الغني بالأعصاب الجسدية (<span class="en-term">Parietal Pleura Inflammation</span>) ويزداد مع الشهيق العميق والكحة.</li>
+          <li><strong>تسارع معدل التنفس (<span class="en-term">Compensatory Tachypnea</span>):</strong> استجابة مركز التنفس لتعويض خروج الفص المندمج من الخدمة الهوائية.</li>
+        </ul>
+
+        <h3 class="sub-heading">2. الفرز التشخيصي لاستبعاد الكوارث والمحاكيات الأربع (<span class="en-term">The 4 Deadly Pneumonia Mimics</span>)</h3>
+        <div class="table-wrap">
+          <table class="clinical-table">
+            <thead>
+              <tr>
+                <th>الباثولوجيا التشريحية (Structural Pathology)</th>
+                <th>طبيعة الألم الصدري والبلغم (Sputum)</th>
+                <th>البصمة السريرية الحاسمة بجانب السرير (<span class="en-term">Red Flag</span>)</th>
+                <th>الفحص الاستقصائي الحاسم (<span class="en-term">Action</span>)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="الباثولوجيا التشريحية (Structural Pathology)"><strong>Pneumonia الكلاسيكية</strong></td>
+                <td data-label="طبيعة الألم الصدري والبلغم">ألم بلوري حاد يزداد مع النفس (Pleuritic pain). بلغم صديدي بني صدئي أو أصفر كثيف (Rusty or purulent sputum).</td>
+                <td data-label="البصمة السريرية الحاسمة بجانب السرير ( Red Flag )">بداية حادة مع <span class="en-term">Shaking Chills</span>، وسماع تخرير فصي محدد (<span class="en-term">Localized Crackles &amp; Bronchial Breathing</span>).</td>
+                <td data-label="الفحص الاستقصائي الحاسم ( Action )">عمل <span class="en-term">Chest X-ray (PA &amp; Lateral)</span> لرصد الـ <span class="en-term">Lobar Consolidation</span> الصريح.</td>
+              </tr>
+              <tr>
+                <td data-label="الباثولوجيا التشريحية (Structural Pathology)"><strong>Acute Inferior MI</strong></td>
+                <td data-label="طبيعة الألم الصدري والبلغم">ألم عاصر ضاغط في منتصف الصدر والفك، لا يتأثر بالشهيق والزفير (<span class="en-term">Non-Pleuritic</span>).</td>
+                <td data-label="البصمة السريرية الحاسمة بجانب السرير ( Red Flag )">تغيرات ديناميكية في رسم القلب في ليدات الجدار السفلي (<span class="en-term">Leads II, III, aVF ST-Elevation</span>).</td>
+                <td data-label="الفحص الاستقصائي الحاسم ( Action )">عمل <span class="en-term">12-Lead ECG</span> وسحب <span class="en-term">Serial Cardiac Troponin</span> فوراً وتجهيز قسطرة القلب.</td>
+              </tr>
+              <tr>
+                <td data-label="الباثولوجيا التشريحية (Structural Pathology)"><strong>Acute Pulmonary Embolism (PE)</strong></td>
+                <td data-label="طبيعة الألم الصدري والبلغم">ألم بلوري طاعن مفاجئ جداً، مع مسحات دم صريحة في البصاق (<span class="en-term">Hemoptysis</span>).</td>
+                <td data-label="البصمة السريرية الحاسمة بجانب السرير ( Red Flag )"><span class="en-term">Sudden Catastrophic Dyspnea + Persistent Tachycardia (&gt;100 bpm)</span> مع صدر نظيف تماماً بالسماعة.</td>
+                <td data-label="الفحص الاستقصائي الحاسم ( Action )">حساب <span class="en-term">Wells' Score</span> وطلب <span class="en-term">CTPA</span> (أشعة مقطعية بالصبغة على الشريان الرئوي).</td>
+              </tr>
+              <tr>
+                <td data-label="الباثولوجيا التشريحية (Structural Pathology)"><strong>Subdiaphragmatic Abscess</strong></td>
+                <td data-label="طبيعة الألم الصدري والبلغم">ألم أسفل الصدر مشع للكتف (<span class="en-term">Phrenic Nerve Referral</span>)، مع كحة انعكاسية وسخونة عالية.</td>
+                <td data-label="البصمة السريرية الحاسمة بجانب السرير ( Red Flag )"><span class="en-term">Abdominal Guarding, Rigidity &amp; Rebound Tenderness</span> عند فحص جدار البطن السريري.</td>
+                <td data-label="الفحص الاستقصائي الحاسم ( Action )">عمل <span class="en-term">Erect Chest/Abdominal X-ray</span> لرصد الهواء الحر تحت الحجاب الحاجز أو سونار البطن.</td>
+              </tr>
+              <tr>
+                <td data-label="الباثولوجيا التشريحية (Structural Pathology)"><strong>Acute LVF / Pulmonary Edema</strong></td>
+                <td data-label="طبيعة الألم الصدري والبلغم">ضيق نفس خانق عند الاستلقاء (<span class="en-term">Severe Orthopnea</span>). بلغم رغوي وردي مميز (<span class="en-term">Frothy Pink Sputum</span>).</td>
+                <td data-label="البصمة السريرية الحاسمة بجانب السرير ( Red Flag )"><span class="en-term">Bilateral Diffuse Bubbling Crackles</span> من القاعدة للأعلى مع <span class="en-term">S3 Gallop &amp; Elevated JVP</span>.</td>
+                <td data-label="الفحص الاستقصائي الحاسم ( Action )">عمل <span class="en-term">Echocardiography</span> عاجل لقياس الـ <span class="en-term">EF%</span> وإعطاء مدرات البول (<span class="trade-pill">Lasix</span>).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="trap-box">
+          <strong>⚠️ Intern Mistake — فخ حقن <span class="trade-pill">Lasix</span> لمريض التهاب رئوي لمجرد سماع <span class="en-term">Crackles</span> في الرئة:</strong>
+          إعطاء مدرات البول لمريض يعاني من <span class="en-term">Basal Pneumonia</span> وحمى وجفاف يسحب السوائل من وعائه الدموي ويدخله في صدمة جفاف وفشل كلوي حاد (<span class="en-term">Pre-Renal AKI</span>) ويزيد لزوجة الصديد بالحويصلات!
+          <span class="english-quote">"Never give diuretics for lung crackles until you check for fever, sputum purulence, and cardiac history; unilateral localized crackles with bronchial breathing mean infection, whereas bilateral basal-to-apical frothy crackles with orthopnea mean heart failure."</span>
+        </div>
+      </article>
+
+      <!-- MICRO-SECTION 3 -->
+      <article class="micro-card searchable-block" id="ms3">
+        <div class="micro-header">
+          <span class="micro-badge">Subsection B • Micro-Section 3</span>
+          <h2 class="micro-title">Bedside Alveolar Auscultation &amp; Pleural Fluid Mechanics (Consolidation vs Parapneumonic Effusion)</h2>
+        </div>
+
+        <h3 class="sub-heading">1. الثلاثي السمعي للاندماج الحويصلي (<span class="en-term">Consolidation Auscultation Triad</span>)</h3>
+        <p>
+          عندما تمتلئ الحويصلات بالصديد والفيبرين، يتحول الفص الرئوي من وسط هوائي عازل للصوت إلى وسط صلب متجانس (<span class="en-term">Solid Acoustic Conductor</span>) ينقل ذبذبات القصبة الهوائية مباشرة لجدار الصدر:
+        </p>
+        <ul class="clinical-list">
+          <li><strong>1. صوت التنفس الشعبي غير الطبيعي (<span class="en-term">Abnormal Bronchial Breathing</span>):</strong> صوت أنبوبي خشن عالي التردد (<span class="en-term">High-Pitched Loud Tubular Sound</span>)، مرحلة الزفير فيه طويلة وتساوي أو تتجاوز الشهيق (<span class="en-term">Expiratory Phase &ge; Inspiratory Phase</span>) مع فجوة صامتة واضحة بينهما (<span class="en-term">Distinct Pause</span>).</li>
+          <li><strong>2. التخرير الخشن (<span class="en-term">Coarse Crepitations / Crackles</span>):</strong> أصوات فرقعية مائية متقطعة في بداية ومنتصف الشهيق ناتجة عن اندفاع الهواء عبر الصديد والسوائل داخل الشعب الصغيرة.</li>
+          <li><strong>3. زيادة الرنين الصوتي والتكلم الصدري (<span class="en-term">Increased Vocal Resonance / Bronchophony &amp; Egophony</span>):</strong> عند نطق المريض رقم <strong>"44"</strong> (أو 99) يُسمع الصوت واضحاً ورناناً (<span class="en-term">Positive Bronchophony</span>)، وعند الحد العلوي للارتشاح البلوري يتحول نطق حرف <strong>"E"</strong> إلى <strong>"A"</strong> أنفية تشبه ثغاء الماعز (<span class="en-term">Egophony — E-to-A Sign</span>).</li>
+        </ul>
+
+        <h3 class="sub-heading">2. مصفوفة الفرز الميكانيكي والسمعي: (<span class="en-term">Lobar Consolidation vs Parapneumonic Pleural Effusion</span>)</h3>
+        <div class="table-wrap">
+          <table class="clinical-table">
+            <thead>
+              <tr>
+                <th>مناورة الفحص السريري (Bedside Manoeuvre)</th>
+                <th>نمط الالتهاب الرئوي (Pneumonia) المندمج (<span class="en-term">Alveolar Consolidation</span>)</th>
+                <th>نمط الارتشاح البلوري المتزامن (<span class="en-term">Parapneumonic Effusion</span>)</th>
+                <th>التفسير الفيزيائي والفسيولوجي (Physiological) المرضي</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="مناورة الفحص السريري (Bedside Manoeuvre)"><strong>سماع طبيعة صوت التنفس (Breath Sound Character)</strong></td>
+                <td data-label="نمط الالتهاب الرئوي المندمج ( Alveolar Consolidation )"><span class="en-term">Bronchial Breathing</span> (خشن، زفير طويل، فجوة صامتة).</td>
+                <td data-label="نمط الارتشاح البلوري المتزامن ( Parapneumonic Effusion )"><span class="en-term">Absent or Diminished Breath Sounds</span> (خفوت كامل أو غياب الصوت).</td>
+                <td data-label="التفسير الفيزيائي والفسيولوجي المرضي">النسيج الصلب ينقل صوت القصبة (Bronchial breath sounds transmitted through consolidation)، بينما السائل البلوري يعزل ويحجب مرور أصوات الهواء تماماً (effusion dampens air-entry sounds).</td>
+              </tr>
+              <tr>
+                <td data-label="مناورة الفحص السريري (Bedside Manoeuvre)"><strong>الأصوات الإضافية العابرة (Adventitious Sounds)</strong></td>
+                <td data-label="نمط الالتهاب الرئوي المندمج ( Alveolar Consolidation )"><span class="en-term">Coarse Crepitations</span> (تخرير خشن مائي متفجر في الشهيق).</td>
+                <td data-label="نمط الارتشاح البلوري المتزامن ( Parapneumonic Effusion )"><span class="en-term">Absent Crackles</span> (غياب الأصوات الإضافية فوق منطقة السائل).</td>
+                <td data-label="التفسير الفيزيائي والفسيولوجي المرضي">الهواء يعصف بالصديد داخل الشعب (Air bubbling through pus in the airways)، بينما في السائل لا يوجد تيار هواء يمر أصلاً (no airflow within fluid).</td>
+              </tr>
+              <tr>
+                <td data-label="مناورة الفحص السريري (Bedside Manoeuvre)"><strong>القرع والنقر الميكانيكي (<span class="en-term">Percussion</span>)</strong></td>
+                <td data-label="نمط الالتهاب الرئوي المندمج ( Alveolar Consolidation )"><span class="en-term">Woody / Moderate Dullness</span> (أصمية معتدلة مكتومة).</td>
+                <td data-label="نمط الارتشاح البلوري المتزامن ( Parapneumonic Effusion )"><span class="en-term">Stony Dullness</span> (أصمية حجرية صارخة كالنقر على الخرسانة).</td>
+                <td data-label="التفسير الفيزيائي والفسيولوجي المرضي">كثافة السائل البلوري الحر وحجمه المعزول تعكس صمتاً فيزيائياً كاملاً للموجة الناقرة (Dull percussion note from free pleural fluid).</td>
+              </tr>
+              <tr>
+                <td data-label="مناورة الفحص السريري (Bedside Manoeuvre)"><strong>الرنين اللمسي والصوتي (<span class="en-term">Fremitus &amp; Resonance</span>)</strong></td>
+                <td data-label="نمط الالتهاب الرئوي المندمج ( Alveolar Consolidation )"><span class="en-term">Markedly Increased</span> (ارتفاع الـ <span class="en-term">Tactile Fremitus &amp; Bronchophony</span>).</td>
+                <td data-label="نمط الارتشاح البلوري المتزامن ( Parapneumonic Effusion )"><span class="en-term">Decreased or Absent</span> (مسح كامل للاهتزاز اللمسي والصوتي).</td>
+                <td data-label="التفسير الفيزيائي والفسيولوجي المرضي">الكتلة المتصلبة موصل ممتاز للموجات (Consolidation transmits percussion waves)، بينما السائل السائب يعمل كممتص صدمات هيدروليكي عازل (fluid acts as a hydraulic damper).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- MICRO-SECTION 4 -->
+      <article class="micro-card searchable-block" id="ms4">
+        <div class="micro-header">
+          <span class="micro-badge">Subsection B • Micro-Section 4</span>
+          <h2 class="micro-title">Laboratory Biomarkers, Leukocytic Left Shift (&gt;10% Bands) &amp; Procalcitonin (PCT) Benchmarks</h2>
+        </div>
+
+        <h3 class="sub-heading">1. الانحراف العددي الخلوي (<span class="en-term">Leukocytic Left Shift &amp; Band Cells &gt; 10%</span>) وحركية الـ <span class="en-term">CRP</span></h3>
+        <ul class="clinical-list">
+          <li><strong>ظاهرة الانحراف نحو اليسار (<span class="en-term">Left Shift with Bandemia &gt; 10%</span>):</strong> عند استهلاك مخزون الخلايا المتعادلة الناضجة (<span class="en-term">Segmented Neutrophils</span>)، يقذف نخاع العظام خلايا غير ناضجة (<span class="en-term">Immature Band Neutrophils &gt; 10%</span>) إلى الدم. في المسنين، قد تكون الـ <span class="en-term">Total WBCs</span> طبيعية ظاهرياً (مثلاً 7,500/mm³) بينما تكشف الـ <span class="en-term">Band Cells &gt; 10%</span> عن اجتياح بكتيري قاتل!</li>
+          <li><strong>حركية بروتين سي التفاعلي (<span class="en-term">CRP 48-Hour Kinetics</span>):</strong> يقفز في الالتهاب البكتيري الفصي فوق <span class="en-term">50–100 mg/L</span>؛ هبوطه بنسبة <span class="en-term">&gt; 50%</span> بعد 48 ساعة من بدء المضاد الحيوي (Antibiotic) يثبت نجاح الخطة، بينما ثباته أو تصاعده ينذر بفشل المضاد أو تكوّن <span class="en-term">Empyema / Lung Abscess</span>.</li>
+          <li><strong>مزارع الدم والبلغم (Sputum) قبل أول جرعة (<span class="en-term">Two Sets of Pre-Antibiotic Blood Cultures + Sputum Gram Stain</span>):</strong> تسحب إجبارياً في المرضى المحجوزين قبل حقن أول جرعة مضاد حيوي وريدي.</li>
+        </ul>
+
+        <h3 class="sub-heading">2. مصفوفة فك شفرة البروكالسيتونين (<span class="en-term">Procalcitonin — PCT Stewardship Matrix</span>)</h3>
+        <p>
+          العدوى (Infection) الفيروسية تطلق مادة الـ <span class="en-term">Interferon-gamma (IFN-&gamma;)</span> التي تثبط تصنيع الـ <span class="en-term">Procalcitonin</span> مباشرة، بينما العدوى البكتيرية تحفز إفرازه خلال 3–6 ساعات:
+        </p>
+        <div class="table-wrap">
+          <table class="clinical-table">
+            <thead>
+              <tr>
+                <th>رقم التحليل المعملي (<span class="en-term">PCT Level</span>)</th>
+                <th>التفسير البيولوجي والفسيولوجي (Physiological)</th>
+                <th>القرار الإكلينيكي الموجه وقانونية المضاد الحيوي (Antibiotic)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="رقم التحليل المعملي ( PCT Level )"><span class="en-term">&lt; 0.1 mcg/L</span></td>
+                <td data-label="التفسير البيولوجي والفسيولوجي">غياب كامل لأي نشاط بكتيري (No bacterial activity)؛ الالتهاب فيروسي بحت (purely viral) أو نزلة غير معدية.</td>
+                <td data-label="القرار الإكلينيكي الموجه وقانونية المضاد الحيوي">يُحظر بدء مضاد حيوي (Antibiotics withheld)؛ يتم الاعتماد على العلاج العرضي (symptomatic care) والترطيب (hydration) (إلا في تدهور سريري فائق البكور يعاد بعد 6–24 ساعة).</td>
+              </tr>
+              <tr>
+                <td data-label="رقم التحليل المعملي ( PCT Level )"><span class="en-term">0.1 to 0.25 mcg/L</span></td>
+                <td data-label="التفسير البيولوجي والفسيولوجي">احتمال ضعيف لوجود بكتيريا (Low bacterial probability)؛ قد يعكس بداية عدوى موضعية خفيفة (early mild local infection).</td>
+                <td data-label="القرار الإكلينيكي الموجه وقانونية المضاد الحيوي">يُفضل عدم استخدام المضاد الحيوي (Antibiotic deferred)، مع إعادة الفحص (re-examination) والمراقبة اللصيقة خلال 24 ساعة.</td>
+              </tr>
+              <tr>
+                <td data-label="رقم التحليل المعملي ( PCT Level )"><span class="en-term">0.25 to 0.5 mcg/L</span></td>
+                <td data-label="التفسير البيولوجي والفسيولوجي">مؤشر إيجابي صريح على وجود عدوى بكتيرية نشطة (Active bacterial infection) تستدعي التدخل.</td>
+                <td data-label="القرار الإكلينيكي الموجه وقانونية المضاد الحيوي"><strong>ابدأ بروتوكول المضادات الحيوية التجريبية فوراً</strong> لحماية نسيج الحويصلات الرئوية. (Start empirical antibiotics immediately to protect alveolar tissue)</td>
+              </tr>
+              <tr>
+                <td data-label="رقم التحليل المعملي ( PCT Level )"><span class="en-term">&gt; 0.5 mcg/L</span></td>
+                <td data-label="التفسير البيولوجي والفسيولوجي">عدوى بكتيرية شرسة، خطيرة، وواسعة النطاق مع احتمالية عالية لحدوث <span class="en-term">Sepsis / Septic Shock</span>.</td>
+                <td data-label="القرار الإكلينيكي الموجه وقانونية المضاد الحيوي"><strong>تدخل فوري بمضادات حيوية وريدية قوية وموسعة</strong>، مع حجز المريض وتقييم المؤشرات الحيوية. (Broad-spectrum IV antibiotics, admission and vital-sign monitoring)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- MICRO-SECTION 5 -->
+      <article class="micro-card searchable-block" id="ms5">
+        <div class="micro-header">
+          <span class="micro-badge">Subsection B • Micro-Section 5</span>
+          <h2 class="micro-title">Radiographic Consolidation Logic (Air Bronchogram) &amp; HRCT Thorax Indicators</h2>
+        </div>
+
+        <div class="table-wrap">
+          <table class="clinical-table">
+            <thead>
+              <tr>
+                <th>العلامة الإشعاعية المرصودة (Radiological Sign)</th>
+                <th>النمط التصويري والتشريحي (Imaging & Anatomical Pattern)</th>
+                <th>الدلالة الفسيولوجية المرضية (Pathophysiological Significance)</th>
+                <th>القرار الإكلينيكي الموجه (<span class="en-term">Action</span>)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="العلامة الإشعاعية المرصودة (Radiological Sign)"><strong>Lobar Opacity with Fissure Limit</strong></td>
+                <td data-label="النمط التصويري والتشريحي (Imaging & Anatomical Pattern)">عتامة بيضاء متجانسة تتوقف بدقة عند خط الشق التشريحي (<span class="en-term">Anatomical Fissure</span>).</td>
+                <td data-label="الدلالة الفسيولوجية المرضية (Pathophysiological Significance)">امتلاء كامل للحويصلات بالصديد والفيبرين (Alveolar filling with pus and fibrin) داخل فص رئوي محدد (single lobe).</td>
+                <td data-label="القرار الإكلينيكي الموجه ( Action )">تشخيص <span class="en-term">Typical Lobar Pneumonia</span>؛ ابدأ بروتوكول المضادات الحيوية التجريبية فوراً.</td>
+              </tr>
+              <tr>
+                <td data-label="العلامة الإشعاعية المرصودة (Radiological Sign)"><strong>Air Bronchogram Sign</strong></td>
+                <td data-label="النمط التصويري والتشريحي (Imaging & Anatomical Pattern)">أنابيب سوداء متفرعة ممتدة بوضوح داخل العتامة البيضاء الكثيفة (Air bronchograms within consolidation).</td>
+                <td data-label="الدلالة الفسيولوجية المرضية (Pathophysiological Significance)">الشعب الهوائية الموصلة مفتوحة وممتلئة بالهواء (Patent air-filled bronchi) وسط حويصلات غارقة بالارتشاح (exudate-filled alveoli).</td>
+                <td data-label="القرار الإكلينيكي الموجه ( Action )">إثبات قطعي أن الباثولوجيا حويصلية (<span class="en-term">Alveolar</span>) وليست ورماً يسد القصبة الهوائية من الداخل.</td>
+              </tr>
+              <tr>
+                <td data-label="العلامة الإشعاعية المرصودة (Radiological Sign)"><strong>Thick-Walled Cavity on HRCT</strong></td>
+                <td data-label="النمط التصويري والتشريحي (Imaging & Anatomical Pattern)">فجوة مفرغة سوداء ذات جدار سميك غير منتظم داخل الـ <span class="en-term">Consolidation</span>.</td>
+                <td data-label="الدلالة الفسيولوجية المرضية (Pathophysiological Significance)">تآكل وتموت نسيجي حاد بفعل بكتيريا مدمرة للنسيج (<span class="en-term">Necrotizing Pneumonia: Staph aureus / Klebsiella</span>).</td>
+                <td data-label="القرار الإكلينيكي الموجه ( Action )">تغطية بكتيريا الـ <span class="en-term">MRSA</span> والـ <span class="en-term">Gram-Negative</span> فوراً بأسلحة دوائية شرسة.</td>
+              </tr>
+              <tr>
+                <td data-label="العلامة الإشعاعية المرصودة (Radiological Sign)"><strong>Air-Fluid Level on HRCT</strong></td>
+                <td data-label="النمط التصويري والتشريحي (Imaging & Anatomical Pattern)">خط أفقي مستقيم (Straight horizontal meniscus) يفصل بين السواد في الأعلى والبياض في الأسفل داخل فجوة.</td>
+                <td data-label="الدلالة الفسيولوجية المرضية (Pathophysiological Significance)">خراج رئوي نشط (<span class="en-term">Acute Lung Abscess</span>) مع بلغم كريه الرائحة (<span class="en-term">Putrid Sputum</span>).</td>
+                <td data-label="القرار الإكلينيكي الموجه ( Action )">إضافة مضاد لاهوائي قوي (<span class="generic-pill">Clindamycin / Dalacin C</span> أو <span class="generic-pill">Metronidazole</span>) والمتابعة لمنع الانفجار البلوري.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="pearl-box">
+          <strong>💎 لآلئ الأشعة الصدرية (<span class="en-term">Radiological Lag &amp; Aspiration Segment Radar</span>):</strong>
+          <br>1. <strong>تأخر الانقشاع الإشعاعي (<span class="en-term">Radiological Resolution Lag</span>):</strong> يستغرق امتصاص الفيبرين عبر الـ <span class="en-term">Macrophages</span> من <strong>4 إلى 6 أسابيع</strong>؛ فلا تطلب أشعة صدر بعد أسبوع واحد لمريض تعافى إكلينيكياً وتغير المضاد الحيوي (Antibiotic) بسبب بقايا عتامة طبيعية!
+          <br>2. <strong>رادار الالتهاب الرئوي (Pneumonia) الاستنشاقي (<span class="en-term">Aspiration Pneumonia Segments</span>):</strong> في مرضى الجلطات الدماغية أو الغيبوبة المستلقين على ظهورهم، تستقر العصارة المعدية بفعل الجاذبية في الـ <span class="en-term">Superior Segment of Right Lower Lobe (RLL)</span> أو الـ <span class="en-term">Posterior Segment of Right Upper Lobe (RUL)</span>، مما يستلزم تغطية اللاهوائيات.
+        </div>
+      </article>
+
+      <!-- MICRO-SECTION 6 -->
+      <article class="micro-card searchable-block" id="ms6">
+        <div class="micro-header">
+          <span class="micro-badge">Subsection C • Micro-Section 6</span>
+          <h2 class="micro-title">Community-Acquired Pneumonia (CAP) Empiric Protocols in the Egyptian Market</h2>
+        </div>
+
+        <p>
+          البكتيريا اللانموذجية (<span class="en-term">Mycoplasma &amp; Chlamydia pneumoniae</span>) تفتقر تماماً للجدار الخلوي (<span class="en-term">Cell-Wall Deficient</span>)، لذا فهي مقاومة بنسبة 100% للبنسلينات والسيفالوسبورينات وحدها، مما يوجب الدمج مع <span class="en-term">Macrolide</span> أو استخدام <span class="en-term">Respiratory Fluoroquinolone</span>:
+        </p>
+
+        <div class="table-wrap">
+          <table class="clinical-table">
+            <thead>
+              <tr>
+                <th>الفئة السريرية للمريض (Clinical Category)</th>
+                <th>قيمة الـ <span class="en-term">CURB-65</span></th>
+                <th>الخطة العلاجية الدوائية المقترحة بمصر (Proposed Egyptian Treatment Plan)</th>
+                <th>الهدف البيولوجي والميكروبي (Biological & Microbial Target)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="الفئة السريرية للمريض (Clinical Category)"><strong>Outpatient Care</strong><br>(العلاج المنزلي المستقر)</td>
+                <td data-label="قيمة الـ CURB-65"><span class="en-term">0 – 1 Point</span></td>
+                <td data-label="الخطة العلاجية الدوائية المقترحة بمصر (Proposed Egyptian Treatment Plan)"><span class="brand-crown">👑 Augmentin 1g Tab</span> (أو <span class="trade-pill">Hibiotic / Megamox 1g</span>) كل 12 ساعة بعد الأكل + <span class="brand-crown">👑 Zithromax 500mg Tab</span> (أو <span class="trade-pill">Xithrone / Azrolacin</span>) قرص يومياً لمدة 3–5 أيام.</td>
+                <td data-label="الهدف البيولوجي والميكروبي (Biological & Microbial Target)">تغطية ثنائية متكاملة تبيد الـ <span class="en-term">Pneumococcus</span> والـ <span class="en-term">Mycoplasma</span> في آن واحد.</td>
+              </tr>
+              <tr>
+                <td data-label="الفئة السريرية للمريض (Clinical Category)"><strong>Inpatient Ward Care</strong><br>(الحجز الداخلي بالمستشفى)</td>
+                <td data-label="قيمة الـ CURB-65"><span class="en-term">2 Points</span> (أو وجود <span class="en-term">Comorbidities</span>)</td>
+                <td data-label="الخطة العلاجية الدوائية المقترحة بمصر (Proposed Egyptian Treatment Plan)"><span class="brand-crown">👑 Ceftriaxone / Rocephin 1g IV</span> (أو <span class="trade-pill">Cefaxone / Xone</span>) كل 12 ساعة وريدياً (أو 2g مرة يومياً بعد اختبار الحساسية) + <span class="brand-crown">👑 Zithromax 500mg</span> فموياً/وريدياً يومياً.</td>
+                <td data-label="الهدف البيولوجي والميكروبي (Biological & Microbial Target)">تفعيل المسار الوريدي السريع لمحاصرة الالتهاب الفصي الممتد ومنع تغلغل العدوى (Infection).</td>
+              </tr>
+              <tr>
+                <td data-label="الفئة السريرية للمريض (Clinical Category)"><strong>Beta-Lactam Allergy / Monotherapy Option</strong></td>
+                <td data-label="قيمة الـ CURB-65">أي فئة (طبقاً لدرجة الخطورة (Risk))</td>
+                <td data-label="الخطة العلاجية الدوائية المقترحة بمصر (Proposed Egyptian Treatment Plan)"><span class="brand-crown">👑 Tavanic 500mg or 750mg Tab / IV</span> (<span class="generic-pill">Levofloxacin</span>) أو <span class="brand-crown">👑 Avalox 400mg</span> (<span class="generic-pill">Moxifloxacin</span>) مرة واحدة يومياً.</td>
+                <td data-label="الهدف البيولوجي والميكروبي (Biological & Microbial Target)">علاج أحادي قوي (<span class="en-term">Respiratory Quinolone Monotherapy</span>) يثبط <span class="en-term">DNA Gyrase</span> ويغطي الـ <span class="en-term">Typical &amp; Atypical</span> معاً.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- MICRO-SECTION 7 -->
+      <article class="micro-card searchable-block" id="ms7">
+        <div class="micro-header">
+          <span class="micro-badge">Subsection C • Micro-Section 7</span>
+          <h2 class="micro-title">Hospital-Acquired (HAP &ge;48h) &amp; Ventilator-Associated (VAP &ge;48–72h) Protocols</h2>
+        </div>
+
+        <p>
+          في التهابات المستشفيات وأجهزة التنفس الصناعي، نواجه سلالات مقاومة متعددة (<span class="en-term">MDR Gram-Negative Bacilli: Pseudomonas aeruginosa, Acinetobacter baumannii, Klebsiella</span>) بالإضافة إلى المكورات العنقودية المقاومة للميثيسيلين (<span class="en-term">MRSA</span>):
+        </p>
+
+        <div class="table-wrap">
+          <table class="clinical-table">
+            <thead>
+              <tr>
+                <th>السلاح الدوائي بمصر (Egyptian Drug Armamentarium)</th>
+                <th>الجرعة القياسية في الرعاية المركزة (Standard ICU Dose)</th>
+                <th>التعديل الفسيولوجي (Physiological) في القصور الكلوي الشديد</th>
+                <th>الأمان والسمية الخلوية المستهدفة (Safety & Target Cellular Toxicity)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="السلاح الدوائي بمصر (Egyptian Drug Armamentarium)"><span class="brand-crown">👑 Tazocin 4.5g IV</span><br>(<span class="generic-pill">Piperacillin / Tazobactam</span>)</td>
+                <td data-label="الجرعة القياسية في الرعاية المركزة (Standard ICU Dose)"><strong>4.5 غرام وريدياً كل 6 ساعات</strong> عبر التسريب الممتد على مدار 3 إلى 4 ساعات (<span class="en-term">Extended Infusion</span>).</td>
+                <td data-label="التعديل الفسيولوجي في القصور الكلوي الشديد">تخفض الجرعة عند هبوط <span class="en-term">CrCl &lt; 20 mL/min</span> لتصبح <strong>2.25 غرام كل 6 إلى 8 ساعات</strong>.</td>
+                <td data-label="الأمان والسمية الخلوية المستهدفة (Safety & Target Cellular Toxicity)">مضاد شرس للـ <span class="en-term">Pseudomonas</span> يعتمد على الوقت (<span class="en-term">Time-Dependent T &gt; MIC</span>).</td>
+              </tr>
+              <tr>
+                <td data-label="السلاح الدوائي بمصر (Egyptian Drug Armamentarium)"><span class="brand-crown">👑 Meronem 1g IV</span><br>(<span class="generic-pill">Meropenem</span>)</td>
+                <td data-label="الجرعة القياسية في الرعاية المركزة (Standard ICU Dose)"><strong>1 غرام وريدياً كل 8 ساعات</strong> (تُرفع لـ 2 غرام كل 8 ساعات في العدوى (Infection) الشرسة أو العصبية).</td>
+                <td data-label="التعديل الفسيولوجي في القصور الكلوي الشديد">لو <span class="en-term">CrCl 10–25</span>: 500 مجم كل 12 ساعة؛ لو <span class="en-term">CrCl &lt; 10</span>: 500 مجم كل 24 ساعة.</td>
+                <td data-label="الأمان والسمية الخلوية المستهدفة (Safety & Target Cellular Toxicity)">مقاوم لأغلب إنزيمات الـ <span class="en-term">ESBL</span>؛ أمان كبدي وكلوي عالٍ مع تعديل الجرعة.</td>
+              </tr>
+              <tr>
+                <td data-label="السلاح الدوائي بمصر (Egyptian Drug Armamentarium)"><span class="brand-crown">👑 Vancocin 500mg/1g IV</span><br>(<span class="generic-pill">Vancomycin</span>)</td>
+                <td data-label="الجرعة القياسية في الرعاية المركزة (Standard ICU Dose)">جرعة تحميل <span class="en-term">25–30 mg/kg</span>، ثم صيانة <span class="en-term">15–20 mg/kg Q8–12H</span> على مدار ساعتين (لمنع <span class="en-term">Red Man Syndrome</span>).</td>
+                <td data-label="التعديل الفسيولوجي في القصور الكلوي الشديد">تعتمد كلياً على الـ <span class="en-term">CrCl &amp; Trough Levels</span>؛ قد تمتد لمرة كل 48–72 ساعة.</td>
+                <td data-label="الأمان والسمية الخلوية المستهدفة (Safety & Target Cellular Toxicity)">سمية كلوية حادة (<span class="en-term">High Nephrotoxicity</span>)؛ يُتجنب في مرضى الفشل الكلوي الحاد.</td>
+              </tr>
+              <tr>
+                <td data-label="السلاح الدوائي بمصر (Egyptian Drug Armamentarium)"><span class="brand-crown">👑 Averozolid 600mg IV/Tab</span><br>(<span class="generic-pill">Linezolid</span>)</td>
+                <td data-label="الجرعة القياسية في الرعاية المركزة (Standard ICU Dose)"><strong>600 مجم وريدياً أو فموياً كل 12 ساعة</strong> بانتظام. (IV or PO)</td>
+                <td data-label="التعديل الفسيولوجي في القصور الكلوي الشديد"><strong>لا يحتاج إلى أي تعديل في الجرعات (0% Renal Adjustment)</strong> حتى مع الفشل الكلوي أو الغسيل!</td>
+                <td data-label="الأمان والسمية الخلوية المستهدفة (Safety & Target Cellular Toxicity)">نفاذية خارقة للسائل المبطن للحويصلات (<span class="en-term">Superior ELF Penetration</span>) ضد <span class="en-term">MRSA</span>؛ راقب الصفائح لو تخطى 14 يوماً.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="trap-box">
+          <strong>⚠️ Intern Mistake — فخ حقن <span class="generic-pill">Vancomycin</span> لمريض VAP يعاني من فشل كلوي حاد (<span class="en-term">Creatinine = 3.5 mg/dL</span>):</strong>
+          <span class="english-quote">"In hepato-renal compromised patients with MRSA HAP/VAP, permanently bypass Vancomycin and instantly deploy Linezolid (Averozolid 600 mg IV/PO q12h). It delivers superior lung Epithelial Lining Fluid (ELF) penetration and safeguards the kidneys 100% from catastrophic nephrotoxicity."</span>
+        </div>
+      </article>
+
+      <!-- MICRO-SECTION 8 -->
+      <article class="micro-card searchable-block" id="ms8">
+        <div class="micro-header">
+          <span class="micro-badge">Subsection C • Micro-Section 8</span>
+          <h2 class="micro-title">Renal-Hepatic Safety Loops (Cockcroft-Gault CrCl) &amp; QT-Interval (Torsades de Pointes) Monitoring</h2>
+        </div>
+
+        <div class="formula-box">
+          1. Cockcroft-Gault Creatinine Clearance (CrCl mL/min) = [(140 - Age) × Weight (kg)] ÷ [72 × Serum Creatinine (mg/dL)]  (× 0.85 if Female)<br>
+          &nbsp;&nbsp;&nbsp;• Levofloxacin (Tavanic) Renal Loop: If CrCl 20–49 mL/min ➔ 500 mg loading, then 250 mg q24h (If CrCl &lt; 20 ➔ 250 mg q48h).<br>
+          &nbsp;&nbsp;&nbsp;• Tazocin Renal Loop: If CrCl &lt; 20 mL/min ➔ Reduce from 4.5 g Q6H to 2.25 g Q6–8H.<br><br>
+          2. Cardiac IKr Potassium Channel &amp; QTc Safety Threshold:<br>
+          &nbsp;&nbsp;&nbsp;• Danger Threshold: QTc &gt; 450 ms (Men) / &gt; 470 ms (Women) | Critical Torsades Threshold: QTc &gt; 500 ms.<br>
+          &nbsp;&nbsp;&nbsp;• Mandatory Electrolyte Shield on Diuretics (Lasix): Maintain Serum K+ &gt; 4.0 mEq/L &amp; Mg2+ &gt; 2.0 mg/dL!
+        </div>
+
+        <div class="table-wrap">
+          <table class="clinical-table">
+            <thead>
+              <tr>
+                <th>المجموعة الدوائية (Drug Class) بمصر (Egyptian Drug Class)</th>
+                <th>التأثير الفسيولوجي (Physiological) والكلوي</th>
+                <th>الخطر الكهربائي على القلب (<span class="en-term">QTc / IKr Blockade</span>)</th>
+                <th>البديل الآمن والإجراء الإكلينيكي (<span class="en-term">Action</span>)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="المجموعة الدوائية (Drug Class) بمصر (Egyptian Drug Class)"><strong>Respiratory Quinolones</strong><br>(<span class="trade-pill">Tavanic / Avalox</span>)</td>
+                <td data-label="التأثير الفسيولوجي والكلوي">تُطرد كلوياً (<span class="en-term">Levofloxacin</span>)، وتتراكم لو <span class="en-term">CrCl &lt; 50</span> مسببة تشنجات وهلوسة.</td>
+                <td data-label="الخطر الكهربائي على القلب ( QTc / IKr Blockade )">شديدة الخطورة (Risk): تغلق قنوات البوتاسيوم <span class="en-term">IKr</span> وتطيل مسافة الـ <span class="en-term">QTc</span> بعنف.</td>
+                <td data-label="البديل الآمن والإجراء الإكلينيكي ( Action )">خفض الجرعة للنصف لو الكلى متضررة؛ طلب رسم قلب إجباري وتصحيح <span class="en-term">K+ &amp; Mg2+</span>.</td>
+              </tr>
+              <tr>
+                <td data-label="المجموعة الدوائية (Drug Class) بمصر (Egyptian Drug Class)"><strong>Macrolides</strong><br>(<span class="trade-pill">Zithromax / Azrolacin</span>)</td>
+                <td data-label="التأثير الفسيولوجي والكلوي">تتحول حيوياً في الكبد، وتثبط تكسير الـ <span class="en-term">Statins</span>.</td>
+                <td data-label="الخطر الكهربائي على القلب ( QTc / IKr Blockade )">عالية الخطورة: تسبب إطالة الـ <span class="en-term">QTc</span> وتتفاعل قاتلياً مع أدوية القيء والقلب.</td>
+                <td data-label="البديل الآمن والإجراء الإكلينيكي ( Action )">يُمنع دمجها مع <span class="trade-pill">Zofran / Cortigen</span> (<span class="generic-pill">Ondansetron</span>) أو <span class="trade-pill">Cordarone</span> (<span class="generic-pill">Amiodarone</span>)؛ إيقاف <span class="trade-pill">Lipitor / Ator</span> مؤقتاً 5 أيام لمنع <span class="en-term">Rhabdomyolysis</span>.</td>
+              </tr>
+              <tr>
+                <td data-label="المجموعة الدوائية (Drug Class) بمصر (Egyptian Drug Class)"><strong>Oxazolidinones</strong><br>(<span class="brand-crown">👑 Averozolid 600mg</span>)</td>
+                <td data-label="التأثير الفسيولوجي والكلوي">يتطهر غير كلوي، وآمن تماماً بنسبة 100% في الفشل الكلوي (Non-renal clearance; renal-safe).</td>
+                <td data-label="الخطر الكهربائي على القلب ( QTc / IKr Blockade )">آمن تماماً كهربائياً: لا يمس قنوات البوتاسيوم ولا يطيل الـ <span class="en-term">QT Interval</span>.</td>
+                <td data-label="البديل الآمن والإجراء الإكلينيكي ( Action )">البديل الذهبي للمريض الذي يعاني من فشل كلوي وإطالة في الـ <span class="en-term">QTc</span> معاً.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- MICRO-SECTION 9 -->
+      <article class="micro-card searchable-block" id="ms9">
+        <div class="micro-header">
+          <span class="micro-badge">Subsection D • Micro-Section 9</span>
+          <h2 class="micro-title">ICU Step-Up Criteria (IDSA/ATS), Sepsis Protocols &amp; Lung-Protective Oxygenation Targets</h2>
+        </div>
+
+        <h3 class="sub-heading">1. معايير التصعيد الفوري للعناية المركزة (<span class="en-term">IDSA/ATS Severe CAP ICU Criteria</span>)</h3>
+        <ul class="clinical-list">
+          <li><strong>المعايير الكبرى (<span class="en-term">Major Criteria — 1 Criterion = Immediate ICU</span>):</strong> (1) الحاجة للتهوية الميكانيكية الغازية (<span class="en-term">Invasive Mechanical Ventilation</span>)، أو (2) الصدمة التسممية التي تتطلب رافعات ضغط وريدية (<span class="en-term">Septic Shock requiring Vasopressors e.g., Norepinephrine</span>).</li>
+          <li><strong>المعايير الصغرى (<span class="en-term">Minor Criteria — &ge; 3 Criteria = Immediate ICU</span>):</strong> (1) <span class="en-term">RR &ge; 30 bpm</span>، (2) <span class="en-term">PaO2/FiO2 Ratio &le; 250 mmHg</span>، (3) ارتشاح متعدد الفصوص (<span class="en-term">Multilobar Infiltrates</span>)، (4) اضطراب الوعي (<span class="en-term">Confusion</span>)، (5) <span class="en-term">BUN &ge; 20 mg/dL</span>، (6) <span class="en-term">Leukopenia WBC &lt; 4,000/mm³</span>، (7) <span class="en-term">Thrombocytopenia Platelets &lt; 100,000/mm³</span>، (8) <span class="en-term">Hypothermia &lt; 36&deg;C</span>، (9) هبوط ضغط يستدعي إرواءً مكثفاً بالسوائل.</li>
+        </ul>
+
+        <h3 class="sub-heading">2. مصفوفة إدارة الـ ICU، الصدمة التسممية، والتهوية الحامية للرئة (<span class="en-term">ARDS Lung-Protective Strategy</span>)</h3>
+        <div class="table-wrap">
+          <table class="clinical-table">
+            <thead>
+              <tr>
+                <th>الحالة السريرية والفسيولوجية (Clinical & Physiological State)</th>
+                <th>المعيار الرقمي الحاكم بجانب السرير (Bedside Numerical Benchmark)</th>
+                <th>الإجراء الاستراتيجي الفوري في الـ ICU (<span class="en-term">Action</span>)</th>
+                <th>الهدف الفسيولوجي (Physiological) الحامي</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="الحالة السريرية والفسيولوجية (Clinical & Physiological State)"><strong>Severe CAP</strong><br>(التهاب رئوي فصي حاد متصاعد)</td>
+                <td data-label="المعيار الرقمي الحاكم بجانب السرير (Bedside Numerical Benchmark)">تحقق 3 معايير صغرى (أو 1 كبرى) مع <span class="en-term">PaO2/FiO2 &le; 250 mmHg</span>.</td>
+                <td data-label="الإجراء الاستراتيجي الفوري في الـ ICU ( Action )">نقل فوري للـ ICU، ضبط الأكسجين (<span class="en-term">SpO2 94–98%</span> لغير COPD، و<span class="en-term">88–92%</span> لمرضى COPD لمنع <span class="en-term">CO2 Narcosis</span>).</td>
+                <td data-label="الهدف الفسيولوجي الحامي">استباق الانهيار التنفسي ومنع دخول المريض في صدمة تسممية صامتة (Prevent respiratory collapse and silent septic shock).</td>
+              </tr>
+              <tr>
+                <td data-label="الحالة السريرية والفسيولوجية (Clinical & Physiological State)"><strong>Septic Shock</strong><br>(الصدمة التسممية)</td>
+                <td data-label="المعيار الرقمي الحاكم بجانب السرير (Bedside Numerical Benchmark)">هبوط الضغط <span class="en-term">SBP &lt; 90 mmHg (MAP &lt; 65)</span> رغم إعطاء لتر محاليل فسيولوجية (<span class="en-term">30 mL/kg</span>).</td>
+                <td data-label="الإجراء الاستراتيجي الفوري في الـ ICU ( Action )">بدء ضخ <span class="generic-pill">Norepinephrine Infusion</span> فوراً عبر <span class="en-term">Central Line</span>، وعدم إغراق الرئة بمحاليل زائدة!</td>
+                <td data-label="الهدف الفسيولوجي الحامي">الحفاظ على <span class="en-term">MAP &ge; 65 mmHg</span> ومنع حدوث <span class="en-term">Fluid-Overload Induced ARDS</span>.</td>
+              </tr>
+              <tr>
+                <td data-label="الحالة السريرية والفسيولوجية (Clinical & Physiological State)"><strong>Acute ARDS on Ventilator</strong></td>
+                <td data-label="المعيار الرقمي الحاكم بجانب السرير (Bedside Numerical Benchmark)">انهيار مؤشر الرئة الشرياني <span class="en-term">PaO2/FiO2 &lt; 150–200 mmHg</span>.</td>
+                <td data-label="الإجراء الاستراتيجي الفوري في الـ ICU ( Action )">تطبيق <span class="en-term">Lung-Protective Strategy</span>: حجم نفس <span class="en-term">Tidal Volume = 6 mL/kg PBW</span>، وضغط <span class="en-term">Plateau Pressure &lt; 30 cmH2O</span>، مع <span class="en-term">PEEP 5–15 cmH2O</span>.</td>
+                <td data-label="الهدف الفسيولوجي الحامي">منع التمزق الفيزيائي للحويصلات (<span class="en-term">Volutrauma &amp; Barotrauma</span>) وإبقاء الحويصلات مفتوحة.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- MICRO-SECTION 10 -->
+      <article class="micro-card searchable-block" id="ms10">
+        <div class="micro-header">
+          <span class="micro-badge">Subsection D • Micro-Section 10</span>
+          <h2 class="micro-title">Medico-Legal Prescribing, 3-Point Defensive Charting &amp; The Antitussive / Steroid Traps</h2>
+        </div>
+
+        <h3 class="sub-heading">1. صيغة التوثيق الطبي القانوني الصارم في تذكرة مريض الـ Pneumonia (<span class="en-term">Defensive Charting</span>)</h3>
+        <div class="safe-box">
+          <strong>📝 النص القانوني الجاهز للتدوين في تذكرة الطوارئ قبل خروج مريض الـ Low-Risk CAP:</strong>
+          <p style="margin-top:0.45rem;">
+            "الساعة (11:30 مساءً): تم فحص وتقييم مريض الالتهاب الرئوي (Pneumonia) سريرياً وتوثيق الآتي بدقة حاسمة:
+            <br><strong>1. حساب مؤشر الخطورة (Risk) الدولي (<span class="en-term">Severity Indexing</span>):</strong> تم حساب مقياس <span class="en-term">CURB-65</span> السريري وسجل المريض رسمياً (0 أو 1 نقطة)، واليوريا طبيعية، والوعي صاحٍ وموجه (<span class="en-term">GCS = 15/15</span>)، ومعدل التنفس (Respiratory Rate) مستقر (19 نفساً/دقيقة)؛ مما يجعله يقع ضمن المسار الآمن للعلاج المنزلي.
+            <br><strong>2. إثبات نفي علامات التسمم الجهازي (<span class="en-term">Sepsis &amp; Septic Shock Exclusion</span>):</strong> ضغط الدم مستقر (120/80 mmHg)، النبض منتظم (82 bpm)، زمن ارتداد الشعيرات طبيعي (<span class="en-term">Capillary Refill Time &lt; 2 sec</span>)، وإدرار البول طبيعي (<span class="en-term">No Oliguria</span>).
+            <br><strong>3. نفي علامات الانهيار التنفسي الحاد (<span class="en-term">Respiratory Failure Exclusion</span>):</strong> نسبة تشبع الأكسجين في هواء الغرفة ممتازة (<span class="en-term">SpO2 = 96% on Room Air</span>)، دون سحب ضلعي أو استخدام لعضلات التنفس المساعدة. تم كتابة العلاج التجريبي المستهدف (مع اشتراط اختبار الحساسية لأي حقن)، وتنبيه المريض والأهل بالعودة الفورية حال ظهور نهجان أو زرقة أو اضطراب وعي."
+          </p>
+        </div>
+
+        <h3 class="sub-heading">2. الخطوط الحمراء الثلاثة في روشتة الالتهاب الرئوي (Pneumonia) بالسوق المصري</h3>
+        <div class="trap-box">
+          <strong>🚨 1. فخ خوافض السعال (Cough) المركزية السامة التي تحبس الصديد (<span class="en-term">The Central Antitussive Trap — Codilar / Tussilar / Codeine</span>):</strong>
+          إعطاء مهدئ سعال مركزي لمريض <span class="en-term">Productive Lobar Pneumonia</span> يشل منعكس الكحة الدفاعي (<span class="en-term">Protective Cough Reflex</span>)، فيحبس الصديد والفيبرين داخل الحويصلات والشعيبات (<span class="en-term">Pooling of Purulent Secretions</span>) ويفجر انخماصاً فصياً كاملاً (<span class="en-term">Lobar Atelectasis</span>) وخراريج متكهفة (<span class="en-term">Anaerobic Lung Abscess</span>)! استخدم فقط الإرواء المائي ومذيبات البلغم (<span class="trade-pill">Mucosolvan / Bisolvon / Acetylcysteine</span>).
+          <span class="english-quote">"Never prescribe a central cough suppressant to a patient with productive pneumonia. Use mucolytics and hydration to liquefy the pus, and let the lung clear itself naturally."</span>
+        </div>
+
+        <div class="trap-box">
+          <strong>🚨 2. فخ الكورتيزون العشوائي لإطفاء الحرارة (<span class="en-term">The Uncovered Systemic Corticosteroid Trap</span>):</strong>
+          حقن <span class="generic-pill">Dexamethasone</span> أو <span class="generic-pill">Methylprednisolone</span> لمجرد خفض الحرارة السريع يشل هجرة وبلعمة الخلايا المتعادلة (<span class="en-term">Suppresses Neutrophil Chemotaxis &amp; Phagocytosis</span>) ويفجر تسمماً دموياً بكتيرياً قاتلاً (<span class="en-term">Fulminant Bacteremia &amp; Septicemia</span>).
+        </div>
+
+        <div class="pearl-box">
+          <strong>💎 3. قاعدة توثيق اختبار الحساسية الإلزامي (<span class="en-term">Mandatory Intradermal Sensitivity Test Documentation</span>):</strong>
+          عند كتابة أي حقن <span class="generic-pill">Ceftriaxone</span> أو <span class="generic-pill">Beta-Lactams</span>، الزم قلمك بكتابة جملة: <strong>"(يُعطى بالمستشفى بعد عمل اختبار حساسية)"</strong> لحماية المريض من <span class="en-term">Anaphylactic Shock</span> وتأمين موقفك القانوني.
+        </div>
+      </article>
+
+    </section>
+
+    <!-- ========================================================================
+         TAB 2: 6 LIVE INTERACTIVE CLINICAL CALCULATORS & ICU ENGINES
+         ======================================================================== -->
+    <section id="tab-calculators" class="tab-panel">
+      <div class="calc-grid">
+
+        <!-- CALCULATOR 1: CURB-65 + IDSA/ATS SEVERE CAP + PEDIATRIC TRIAGE -->
+        <div class="calc-card">
+          <div class="calc-title">
+            <span>🏥 1. محرك الفرز وحسم الحجز (<span class="en-term">CURB-65 + IDSA/ATS + Pediatric Triage</span>)</span>
+            <span class="micro-badge">Sections 1 &amp; 9</span>
+          </div>
+          <p style="font-size:0.82rem; color:var(--text-secondary);">
+            يحسب نقاط الـ <span class="en-term">CURB-65</span> ومعايير الـ <span class="en-term">IDSA/ATS</span> والعوامل الاجتماعية لتحديد مسار المريض بدقة (<span class="en-term">Home vs Ward vs ICU</span>).
+          </p>
+
+          <div class="check-grid">
+            <label class="check-item"><input type="checkbox" id="c65_c" onchange="calcCurb65Engine()"> C: اضطراب الوعي (Confusion)</label>
+            <label class="check-item"><input type="checkbox" id="c65_u" onchange="calcCurb65Engine()"> U: BUN &gt; 19 mg/dL (Urea &gt; 7)</label>
+            <label class="check-item"><input type="checkbox" id="c65_r" onchange="calcCurb65Engine()"> R: التنفس RR &ge; 30 bpm</label>
+            <label class="check-item"><input type="checkbox" id="c65_b" onchange="calcCurb65Engine()"> B: الضغط &lt; 90/60 mmHg</label>
+            <label class="check-item"><input type="checkbox" id="c65_65" onchange="calcCurb65Engine()" checked> 65: العمر &ge; 65 سنة</label>
+            <label class="check-item"><input type="checkbox" id="c65_social" onchange="calcCurb65Engine()"> يعيش بمفرده / أمراض مزمنة / SpO2 &lt; 92%</label>
+            <label class="check-item"><input type="checkbox" id="c65_major" onchange="calcCurb65Engine()"> Major: صدمة تسممية أو تنفس صناعي</label>
+            <label class="check-item"><input type="checkbox" id="c65_multilobar" onchange="calcCurb65Engine()"> Minor: ارتشاح متعدد الفصوص / PaO2/FiO2 &le; 250</label>
+          </div>
+
+          <div class="calc-result" id="curb65ResultBox"></div>
+        </div>
+
+        <!-- CALCULATOR 2: PROCALCITONIN (PCT) + WBC BANDS + 48H CRP KINETICS -->
+        <div class="calc-card">
+          <div class="calc-title">
+            <span>🧪 2. رادار البروكالسيتونين والانحراف الخلوي (<span class="en-term">PCT, Band % &amp; CRP Engine</span>)</span>
+            <span class="micro-badge">Section 4 Labs</span>
+          </div>
+          <p style="font-size:0.82rem; color:var(--text-secondary);">
+            يفك شفرة الـ <span class="en-term">Procalcitonin (PCT)</span> ونسبة الـ <span class="en-term">Band Cells (%)</span> واستجابة الـ <span class="en-term">CRP</span> بعد 48 ساعة.
+          </p>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>مستوى البروكالسيتونين (<span class="en-term">PCT mcg/L</span>)</label>
+              <input type="number" id="pctVal" value="0.65" step="0.05" min="0" oninput="calcPctBiomarker()" />
+            </div>
+            <div class="form-group">
+              <label>نسبة الخلايا الشريطية (<span class="en-term">Band Cells %</span>)</label>
+              <input type="number" id="bandVal" value="14" step="1" min="0" max="60" oninput="calcPctBiomarker()" />
+            </div>
+            <div class="form-group">
+              <label>تغير الـ <span class="en-term">CRP</span> بعد 48 ساعة</label>
+              <select id="crpTrend" onchange="calcPctBiomarker()">
+                <option value="initial" selected>تقييم مبدئي عند الدخول (Baseline)</option>
+                <option value="drop">انخفض بأكثر من 50% بعد 48 ساعة (Responding)</option>
+                <option value="rise">ثابت أو يرتفع بعد 48–72 ساعة (Non-Resolving!)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="calc-result" id="pctResultBox"></div>
+        </div>
+
+        <!-- CALCULATOR 3: BEDSIDE AUSCULTATION & DANGEROUS MIMICS DECODER -->
+        <div class="calc-card">
+          <div class="calc-title">
+            <span>🩺 3. محرك تفريق فحص الصدر والمحاكيات القاتلة (<span class="en-term">Auscultation &amp; Mimics Decoder</span>)</span>
+            <span class="micro-badge">Sections 2 &amp; 3</span>
+          </div>
+          <p style="font-size:0.82rem; color:var(--text-secondary);">
+            اختر العلامات السمعية والسريرية ليحدد لك التشخيص (Diagnosis) الفيزيائي الدقيق والفحص الحاسم المطلوب فوراً.
+          </p>
+
+          <div class="form-group">
+            <label>اختر اللوحة السريرية والسمعية بجانب السرير (<span class="en-term">Bedside Clinical Pattern</span>)</label>
+            <select id="auscPatternSelect" onchange="calcAuscultationDecoder()">
+              <option value="consolidation" selected>1. Bronchial Breathing + Coarse Crackles + Increased Fremitus/Bronchophony (44) + Woody Dullness</option>
+              <option value="effusion">2. Diminished/Absent Breath Sounds + Stony Dullness + Absent Tactile Fremitus + Egophony at top border</option>
+              <option value="pe">3. Sudden Catastrophic Dyspnea + Pleuritic Pain + Hemoptysis + Tachycardia &gt;100 + CLEAR LUNGS</option>
+              <option value="mi">4. Crushing Central/Epigastric Non-Pleuritic Pain + Diaphoresis + Inferior ECG Changes (II, III, aVF)</option>
+              <option value="abscess">5. Right Basal Chest/Shoulder Pain + High Fever + Abdominal Guarding / Rigidity / Rebound</option>
+              <option value="lvf">6. Severe Orthopnea + Frothy Pink Sputum + Bilateral Diffuse Bubbling Crackles + S3 Gallop</option>
+            </select>
+          </div>
+
+          <div class="calc-result" id="auscResultBox"></div>
+        </div>
+
+        <!-- CALCULATOR 4: COCKCROFT-GAULT CrCl + QTc & DRUG INTERACTION GUARD -->
+        <div class="calc-card">
+          <div class="calc-title">
+            <span>⚡ 4. حاسبة تصفية الكلى ورادار الـ QTc (<span class="en-term">Cockcroft-Gault &amp; Torsades Guard</span>)</span>
+            <span class="micro-badge">Sections 7 &amp; 8</span>
+          </div>
+          <p style="font-size:0.82rem; color:var(--text-secondary);">
+            تحسب الـ <span class="en-term">CrCl</span> لتعديل جرعات مضادات الالتهاب الرئوي وتفحص مسافة الـ <span class="en-term">QTc</span> والتفاعلات القاتلة (<span class="en-term">Zofran / Cordarone / Statins / Lasix</span>).
+          </p>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>العمر (<span class="en-term">Years</span>)</label>
+              <input type="number" id="cgAge" value="68" min="18" max="105" oninput="calcRenalQtcGuard()" />
+            </div>
+            <div class="form-group">
+              <label>الوزن (<span class="en-term">Weight kg</span>)</label>
+              <input type="number" id="cgWt" value="75" min="30" max="180" oninput="calcRenalQtcGuard()" />
+            </div>
+            <div class="form-group">
+              <label>الكرياتينين (<span class="en-term">SCr mg/dL</span>)</label>
+              <input type="number" id="cgScr" value="2.1" step="0.1" min="0.4" max="12" oninput="calcRenalQtcGuard()" />
+            </div>
+            <div class="form-group">
+              <label>الجنس</label>
+              <select id="cgSex" onchange="calcRenalQtcGuard()">
+                <option value="male" selected>ذكر (Male)</option>
+                <option value="female">أنثى (Female ×0.85)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>مسافة <span class="en-term">QTc (ms)</span> برسم القلب</label>
+              <input type="number" id="qtcVal" value="485" step="5" min="320" max="650" oninput="calcRenalQtcGuard()" />
+            </div>
+            <div class="form-group">
+              <label>أدوية مصاحبة يتناولها المريض حالياً</label>
+              <select id="coMedSelect" onchange="calcRenalQtcGuard()">
+                <option value="none">لا يوجد أدوية متداخلة</option>
+                <option value="zofran_cordarone" selected>Zofran (Ondansetron) أو Cordarone (Amiodarone) أو Lasix</option>
+                <option value="statin">Atorvastatin (Lipitor / Ator) للكوليسترول</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="calc-result" id="renalQtcResultBox"></div>
+        </div>
+
+        <!-- CALCULATOR 5: ICU PaO2/FiO2 RATIO & ARDS LUNG-PROTECTIVE VENTILATOR -->
+        <div class="calc-card">
+          <div class="calc-title">
+            <span>🫁 5. حاسبة مؤشر الرئة وإعدادات التنفس الصناعي (<span class="en-term">PaO2/FiO2 &amp; ARDS 6 mL/kg PBW</span>)</span>
+            <span class="micro-badge">Section 9 ICU</span>
+          </div>
+          <p style="font-size:0.82rem; color:var(--text-secondary);">
+            تحسب النسبة الحقيقية للـ <span class="en-term">PaO2/FiO2</span>، وتضبط حجم النفس الحامي للرئة (<span class="en-term">6 mL/kg Predicted Body Weight</span>) وهدف الأكسجين.
+          </p>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>ضغط الأكسجين الشرياني (<span class="en-term">PaO2 mmHg</span>)</label>
+              <input type="number" id="icuPao2" value="75" step="1" min="30" max="500" oninput="calcIcuVentEngine()" />
+            </div>
+            <div class="form-group">
+              <label>نسبة الأكسجين المعطاة (<span class="en-term">FiO2 %</span>)</label>
+              <input type="number" id="icuFio2" value="60" step="5" min="21" max="100" oninput="calcIcuVentEngine()" />
+            </div>
+            <div class="form-group">
+              <label>طول المريض (<span class="en-term">Height cm</span>)</label>
+              <input type="number" id="icuHeight" value="172" step="1" min="130" max="210" oninput="calcIcuVentEngine()" />
+            </div>
+            <div class="form-group">
+              <label>حالة الرئة المزمنة</label>
+              <select id="icuCopd" onchange="calcIcuVentEngine()">
+                <option value="non_copd" selected>رئة عادية (Non-COPD)</option>
+                <option value="copd">سدة رئوية مزمنة (COPD — CO2 Retainer)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="calc-result" id="icuVentResultBox"></div>
+        </div>
+
+        <!-- CALCULATOR 6: MEDICO-LEGAL 3-POINT DEFENSIVE CHART GENERATOR -->
+        <div class="calc-card">
+          <div class="calc-title">
+            <span>⚖️ 6. مولّد التوثيق الطبي القانوني للالتهاب الرئوي (<span class="en-term">Medico-Legal Chart Builder</span>)</span>
+            <span class="micro-badge">Section 10 Legal</span>
+          </div>
+          <p style="font-size:0.82rem; color:var(--text-secondary);">
+            يجهز نص التوثيق الدفاعي لتذكرة الطوارئ شاملاً <span class="en-term">CURB-65</span>، نفي الـ <span class="en-term">Sepsis</span>، تشبع الأكسجين، واشتراط اختبار الحساسية.
+          </p>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>مسار المريض الموثق</label>
+              <select id="legDispSelect" onchange="buildPneumoniaLegalNote()">
+                <option value="outpatient" selected>خروج للعلاج المنزلي الآمن (CURB-65 = 0–1)</option>
+                <option value="ward">حجز بالقسم الداخلي (Ward Admission — CURB-65 = 2)</option>
+                <option value="icu">نقل فوري للعناية المركزة (ICU Step-Up — Severe CAP)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>تشبع الأكسجين (<span class="en-term">SpO2 % Room Air</span>)</label>
+              <input type="number" id="legSpo2" value="96" min="65" max="100" oninput="buildPneumoniaLegalNote()" />
+            </div>
+            <div class="form-group">
+              <label>ضغط الدم والنبض</label>
+              <input type="text" id="legVitals" value="BP 120/80 mmHg, HR 82 bpm, RR 19/min" oninput="buildPneumoniaLegalNote()" />
+            </div>
+          </div>
+
+          <div class="calc-result" id="pneumoniaLegalNoteBox" style="white-space:pre-line; font-size:0.85rem;"></div>
+          <button type="button" class="btn-action" onclick="copyPneumoniaLegalNote()">📋 نسخ التوثيق الطبي القانوني لتذكرة الطوارئ</button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         TAB 3: 100% PURE ENGLISH STEPWISE CLINICAL TREATMENT ALGORITHMS
+         (KEEP / ADD-ON / SWITCH / STOP + Arabic Patient Counseling)
+         ======================================================================== -->
+    <section id="tab-algorithms" class="tab-panel">
+      <div class="micro-card">
+        <div class="micro-header">
+          <span class="micro-badge">100% Pure English Stepwise Algorithms</span>
+          <h2 class="micro-title">🧭 Stepwise Clinical Treatment Algorithms (KEEP / ADD-ON / SWITCH / STOP)</h2>
+        </div>
+
+        <!-- ALGORITHM 1: COMMUNITY-ACQUIRED PNEUMONIA (CAP) STEPWISE ESCALATION -->
+        <h3 class="sub-heading">Algorithm 1: Community-Acquired Pneumonia (CAP) — Outpatient to Inpatient Ward &amp; ICU Escalation</h3>
+        <div class="en-pane">
+          <div class="step-line-card">
+            <h4>STEP 1 (Outpatient Low-Risk CAP — CURB-65 Score 0 to 1, SpO2 &ge; 94% on Room Air, Reliable Social Support)</h4>
+            <div class="step-status-banner">
+              <strong>🧭 Status of Previous Regimen &amp; Action Plan:</strong><br>
+              • <span class="act-stop">STOP / BAN</span> Central cough suppressants (<span class="trade-pill">Codilar / Tussilar / Codeine</span> — causes pus pooling, <span class="en-term">Atelectasis &amp; Lung Abscess</span>) and uncovered systemic corticosteroids (<span class="generic-pill">Dexamethasone</span> — triggers <span class="en-term">Fulminant Bacteremia</span>).<br>
+              • <span class="act-switch">START DUAL EMPIRIC ORAL REGIMEN</span> Typical cell-wall active beta-lactam <span class="generic-pill">Amoxicillin-Clavulanate</span> (<span class="brand-crown">👑 Augmentin 1 g Tab</span> or <span class="trade-pill">Hibiotic / Megamox 1 g</span>) <strong>1 g PO every 12 hours after meals for 5–7 days</strong> <span class="act-addon">ADD-ON</span> Intracellular atypical coverage <span class="generic-pill">Azithromycin</span> (<span class="brand-crown">👑 Zithromax 500 mg Tab</span> or <span class="trade-pill">Xithrone / Azrolacin</span>) <strong>500 mg PO once daily 1 hour before meals for 3–5 days</strong>.<br>
+              • <span class="act-switch">ALTERNATIVE MONOTHERAPY (Beta-Lactam Allergy)</span> Respiratory fluoroquinolone <span class="generic-pill">Levofloxacin</span> (<span class="brand-crown">👑 Tavanic 500–750 mg Tab</span>) <strong>once daily for 5 days</strong> OR <span class="generic-pill">Moxifloxacin</span> (<span class="brand-crown">👑 Avalox 400 mg Tab</span>) <strong>once daily</strong> (verify <span class="en-term">QTc &lt; 450–470 ms</span> and avoid <span class="trade-pill">Zofran / Cordarone</span>).
+            </div>
+            <div class="ar-counsel-box">
+              <strong>🗣️ تعليمات المريض بالعربي:</strong> "هنمشي على <span class="brand-crown">👑 Augmentin 1g</span> قرص كل 12 ساعة بعد الأكل مع <span class="brand-crown">👑 Zithromax 500mg</span> قرص يومياً عشان نغطي كل أنواع البكتيريا؛ ممنوع تماماً أي دواء كحة ناشفة يحبس البلغم، واشرب سوائل دافئة بكثرة، ولو كنت بتاخد دواء دهون مثل <span class="trade-pill">Lipitor / Ator</span> وقفه مؤقتاً لمدة 5 أيام."
+            </div>
+          </div>
+
+          <div class="step-line-card line-2">
+            <h4>STEP 2 (Inpatient Medical Ward CAP — CURB-65 Score = 2, Isolated Elderly, or Major Comorbidities)</h4>
+            <div class="step-status-banner">
+              <strong>🧭 Status of Previous Regimen &amp; Action Plan:</strong><br>
+              • <span class="act-keep">KEEP</span> Oral/IV hydration, mucolytic clearance (<span class="generic-pill">Ambroxol / N-Acetylcysteine</span>), and targeted oxygen therapy (<span class="en-term">SpO2 94%–98%</span> or <span class="en-term">88%–92% in COPD</span>). Draw <strong>2 sets of blood cultures + sputum culture</strong> prior to first IV dose.<br>
+              • <span class="act-switch">SWITCH TO INPATIENT IV COMBINATION</span> Parenteral 3rd-generation cephalosporin <span class="generic-pill">Ceftriaxone</span> (<span class="brand-crown">👑 Rocephin / Cefaxone / Xone 1 g IV</span>) <strong>1 g IV every 12 hours (or 2 g IV once daily) strictly after intradermal sensitivity test</strong> <span class="act-addon">ADD-ON</span> <span class="generic-pill">Azithromycin</span> (<span class="brand-crown">👑 Zithromax 500 mg IV/PO</span>) <strong>once daily</strong>.<br>
+              • <span class="act-addon">ADD-ON (If Aspiration Pneumonia / Lung Abscess / Putrid Sputum)</span> Anaerobic coverage with <span class="generic-pill">Clindamycin</span> (<span class="brand-crown">👑 Dalacin C 600 mg IV/PO q8h</span>) or <span class="generic-pill">Metronidazole</span> (<span class="trade-pill">Flagyl 500 mg IV q8h</span>).
+            </div>
+            <div class="ar-counsel-box">
+              <strong>🗣️ تعليمات المريض والأهل بالعربي:</strong> "حجزنا المريض بالقسم الداخلي لإعطاء <span class="brand-crown">👑 Ceftriaxone IV</span> بالوريد (بعد عمل اختبار الحساسية) مع <span class="brand-crown">👑 Zithromax</span> ومتابعة انخفاض تحليل الـ <span class="en-term">CRP</span> بعد 48 ساعة."
+            </div>
+          </div>
+
+          <div class="step-line-card line-3">
+            <h4>STEP 3 (ICU Severe CAP / Non-Resolving Cavitary Pneumonia at 48–72h — CURB-65 &ge; 3 or IDSA/ATS Severe Criteria)</h4>
+            <div class="step-status-banner">
+              <strong>🧭 Status of Previous Regimen &amp; Action Plan:</strong><br>
+              • <span class="act-keep">KEEP</span> Parenteral beta-lactam + macrolide/fluoroquinolone backbone AND perform urgent <span class="en-term">HRCT Thorax</span> to rule out <span class="en-term">Thick-Walled Cavitation, Necrotizing Pneumonia, or Parapneumonic Empyema</span>.<br>
+              • <span class="act-addon">ADD-ON</span> Anti-MRSA coverage if necrotizing cavitary infiltrates: <span class="generic-pill">Linezolid</span> (<span class="brand-crown">👑 Averozolid 600 mg IV q12h</span>) OR <span class="generic-pill">Vancomycin</span> (<span class="trade-pill">Vancocin 15–20 mg/kg IV q8–12h</span> if normal renal function).<br>
+              • <span class="act-addon">ADD-ON</span> Early <span class="generic-pill">Norepinephrine IV Infusion</span> if <span class="en-term">SBP &lt; 90 mmHg / MAP &lt; 65 mmHg</span> persists after initial 1L (<span class="en-term">30 mL/kg</span>) crystalloid bolus + <span class="en-term">Lung-Protective Ventilation (TV 6 mL/kg PBW, Pplat &lt; 30 cmH2O, PEEP 5–15 cmH2O)</span>.
+            </div>
+            <div class="ar-counsel-box">
+              <strong>🗣️ تعليمات العناية المركزة للأهل بالعربي:</strong> "تم نقل المريض للرعاية المركزة لتأمين الأكسجين وضغط الدم بالداعمات الوريدية دون إغراق الرئة بالمحاليل، مع تغطية البكتيريا الشرسة بدقة."
+            </div>
+          </div>
+        </div>
+
+        <!-- ALGORITHM 2: HOSPITAL-ACQUIRED (HAP) & VENTILATOR-ASSOCIATED (VAP) PNEUMONIA -->
+        <h3 class="sub-heading" style="margin-top:1.4rem;">Algorithm 2: Hospital-Acquired (HAP &ge;48h) &amp; Ventilator-Associated (VAP &ge;48–72h) MDR Protocol</h3>
+        <div class="en-pane">
+          <div class="step-line-card">
+            <h4>STEP 1 (Empiric Anti-Pseudomonal Beta-Lactam Backbone — Extended Infusion Strategy)</h4>
+            <div class="step-status-banner">
+              <strong>🧭 Status of Previous Regimen &amp; Action Plan:</strong><br>
+              • <span class="act-stop">STOP</span> Standard community antibiotics (<span class="trade-pill">Augmentin / Ceftriaxone</span> are ineffective against <span class="en-term">MDR Pseudomonas &amp; Acinetobacter</span>).<br>
+              • <span class="act-switch">SWITCH TO</span> Anti-Pseudomonal ureidopenicillin <span class="generic-pill">Piperacillin-Tazobactam</span> (<span class="brand-crown">👑 Tazocin 4.5 g IV</span>) <strong>4.5 g IV every 6 hours infused slowly over 3 to 4 hours (Extended Infusion)</strong> OR carbapenem <span class="generic-pill">Meropenem</span> (<span class="brand-crown">👑 Meronem 1 g IV</span>) <strong>1 g IV every 8 hours</strong> (adjust dose by <span class="en-term">Cockcroft-Gault CrCl</span>).
+            </div>
+            <div class="ar-counsel-box">
+              <strong>🗣️ توجيه التمريض والرعاية بالعربي:</strong> "أمبولة <span class="brand-crown">👑 Tazocin 4.5g</span> تتعلق على مضخة المحاليل بالتسريب البطيء الممتد على مدار 3 ساعات كاملة كل 6 ساعات لمضاعفة كفاءة قتل بكتيريا الـ <span class="en-term">Pseudomonas</span>."
+            </div>
+          </div>
+
+          <div class="step-line-card line-2">
+            <h4>STEP 2 (Dual Anti-MRSA Coverage Selection — Renal-Safe Linezolid vs Vancomycin)</h4>
+            <div class="step-status-banner">
+              <strong>🧭 Status of Previous Regimen &amp; Action Plan:</strong><br>
+              • <span class="act-keep">KEEP</span> Anti-Pseudomonal backbone (<span class="brand-crown">👑 Tazocin 4.5 g Q6H</span> or <span class="brand-crown">👑 Meronem 1 g Q8H</span>).<br>
+              • <span class="act-addon">ADD-ON (Preferred in Renal Impairment or High-ELF Need)</span> Oxazolidinone <span class="generic-pill">Linezolid</span> (<span class="brand-crown">👑 Averozolid / Resporid 600 mg IV/PO</span>) <strong>600 mg every 12 hours</strong> (100% renal-safe, zero <span class="en-term">QTc</span> prolongation, superior <span class="en-term">Epithelial Lining Fluid [ELF]</span> concentration; monitor platelets if &gt;14 days).<br>
+              • <span class="act-addon">ALTERNATIVE ADD-ON (Only if Normal GFR)</span> Glycopeptide <span class="generic-pill">Vancomycin</span> (<span class="trade-pill">Vancocin</span>) <strong>25–30 mg/kg loading, then 15–20 mg/kg IV q8–12h infused over 2 hours</strong> (prevents <span class="en-term">Red Man Syndrome</span>; check SCr twice weekly).<br>
+              • <span class="act-switch">DE-ESCALATE AT 48–72H</span> Narrow spectrum immediately once endotracheal aspirate / blood cultures and <span class="en-term">Procalcitonin (PCT)</span> trends return.
+            </div>
+            <div class="ar-counsel-box">
+              <strong>🗣️ توجيه الفريق الطبي بالعربي:</strong> "لو الكرياتينين مرتفع أو الكلى متأثرة، يُمنع الفانكومايسين نهائياً ونستخدم <span class="brand-crown">👑 Averozolid 600mg Q12H</span> لأنه يخترق نسيج الرئة بكفاءة أعلى وآمن كلوياً بنسبة 100%."
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         TAB 4: EGYPTIAN MARKET FORMULARY & LIVE SAFE PRESCRIPTION BUILDER
+         ======================================================================== -->
+    <section id="tab-formulary" class="tab-panel">
+      <div class="micro-card">
+        <div class="micro-header">
+          <span class="micro-badge">Egyptian Market Pneumonia &amp; ICU Formulary</span>
+          <h2 class="micro-title">💊 دليل مضادات الالتهاب الرئوي (Pneumonia) بالسوق المصري وباني الروشتة الآمنة</h2>
+        </div>
+
+        <div class="table-wrap">
+          <table class="clinical-table">
+            <thead>
+              <tr>
+                <th>المجموعة الدوائية (Drug Class)</th>
+                <th>الاسم العلمي (<span class="en-term">Purple Generic</span>)</th>
+                <th>الاسم التجاري بالسوق المصري (<span class="en-term">Green Trade + 👑 #1</span>)</th>
+                <th>الجرعة القياسية والتعديل الكلوي (<span class="en-term">CrCl Loop</span>)</th>
+                <th>المحاذير القلبية والتفاعلات (<span class="en-term">Safety Loop</span>)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="المجموعة الدوائية (Drug Class)"><strong>بنسلين محمي (Outpatient CAP)</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Amoxicillin / Clavulanate</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Augmentin 1g</span> <span class="trade-pill">Hibiotic 1g</span> <span class="trade-pill">Megamox 1g</span></td>
+                <td data-label="الجرعة القياسية والتعديل الكلوي ( CrCl Loop )">1 جرام فموياً (PO) كل 12 ساعة بعد الأكل لمدة 5–7 أيام.</td>
+                <td data-label="المحاذير القلبية والتفاعلات ( Safety Loop )">لا يغطي الـ <span class="en-term">Atypical Mycoplasma</span> بمفرده؛ يُدمج مع الماكروليد.</td>
+              </tr>
+              <tr>
+                <td data-label="المجموعة الدوائية (Drug Class)"><strong>ماكروليد (Atypical Coverage)</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Azithromycin</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Zithromax 500mg</span> <span class="trade-pill">Xithrone 500mg</span> <span class="trade-pill">Azrolacin</span></td>
+                <td data-label="الجرعة القياسية والتعديل الكلوي ( CrCl Loop )">500 مجم مرة يومياً قبل الأكل بساعة لمدة 3–5 أيام (no renal dose adjustment).</td>
+                <td data-label="المحاذير القلبية والتفاعلات ( Safety Loop )">يطيل <span class="en-term">QTc</span> (ممنوع مع <span class="trade-pill">Zofran / Cordarone</span>)؛ أوقف <span class="trade-pill">Atorvastatin</span> مؤقتاً 5 أيام.</td>
+              </tr>
+              <tr>
+                <td data-label="المجموعة الدوائية (Drug Class)"><strong>سيفالوسبورين جيل ثالث (Ward CAP)</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Ceftriaxone</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Rocephin 1g IV</span> <span class="trade-pill">Cefaxone 1g</span> <span class="trade-pill">Xone 1g</span></td>
+                <td data-label="الجرعة القياسية والتعديل الكلوي ( CrCl Loop )">1 جرام وريدياً (IV) كل 12 ساعة (أو 2 جرام مرة يومياً).</td>
+                <td data-label="المحاذير القلبية والتفاعلات ( Safety Loop )"><strong>إلزامي عمل اختبار حساسية</strong> قبل الحقن؛ يُدمج مع <span class="brand-crown">👑 Zithromax</span>.</td>
+              </tr>
+              <tr>
+                <td data-label="المجموعة الدوائية (Drug Class)"><strong>كينولون تنفسي (Monotherapy)</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Levofloxacin</span> / <span class="generic-pill">Moxifloxacin</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Tavanic 500/750mg</span> <span class="trade-pill">Levoxin</span> <span class="brand-crown">👑 Avalox 400mg</span></td>
+                <td data-label="الجرعة القياسية والتعديل الكلوي ( CrCl Loop )">Tavanic: لو <span class="en-term">CrCl &lt; 50</span> يُخفض للنصف (250mg) بعد جرعة التحميل.</td>
+                <td data-label="المحاذير القلبية والتفاعلات ( Safety Loop )">خطر <span class="en-term">QTc Prolongation &amp; Torsades</span>؛ صحح <span class="en-term">K+ &gt; 4 &amp; Mg2+ &gt; 2</span> أولاً.</td>
+              </tr>
+              <tr>
+                <td data-label="المجموعة الدوائية (Drug Class)"><strong>مضاد Pseudomonas (HAP/VAP)</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Piperacillin / Tazobactam</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Tazocin 4.5g IV</span> <span class="trade-pill">Piprazo 4.5g</span></td>
+                <td data-label="الجرعة القياسية والتعديل الكلوي ( CrCl Loop )">4.5 جرام كل 6 ساعات تسريب ممتد 3 ساعات (لو <span class="en-term">CrCl &lt; 20</span>: 2.25g Q6–8H).</td>
+                <td data-label="المحاذير القلبية والتفاعلات ( Safety Loop )">اختبار حساسية البنسلين (Penicillin sensitivity test)؛ مراقبة الصوديوم والصفائح (sodium and platelet monitoring).</td>
+              </tr>
+              <tr>
+                <td data-label="المجموعة الدوائية (Drug Class)"><strong>كاربابينيم (MDR HAP/VAP)</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Meropenem</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Meronem 1g IV</span> <span class="trade-pill">Meponaz 1g</span></td>
+                <td data-label="الجرعة القياسية والتعديل الكلوي ( CrCl Loop )">1 جرام كل 8 ساعات (لو <span class="en-term">CrCl 10–25</span>: 500mg Q12H؛ لو <span class="en-term">&lt;10</span>: 500mg Q24H).</td>
+                <td data-label="المحاذير القلبية والتفاعلات ( Safety Loop )">حظر دمج الفالبروات أو الإيبوبروفين بجرعات عالية لتجنب التشنجات (Avoid valproate or high-dose ibuprofen — seizure risk).</td>
+              </tr>
+              <tr>
+                <td data-label="المجموعة الدوائية (Drug Class)"><strong>مضاد MRSA الآمن كلوياً</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Linezolid</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Averozolid 600mg IV/Tab</span> <span class="trade-pill">Resporid 600mg</span></td>
+                <td data-label="الجرعة القياسية والتعديل الكلوي ( CrCl Loop )">600 مجم كل 12 ساعة (<strong>بدون أي تعديل كلوي 0% Adjustment</strong>).</td>
+                <td data-label="المحاذير القلبية والتفاعلات ( Safety Loop )">أعلى نفاذية للـ <span class="en-term">ELF</span>؛ آمن على الـ <span class="en-term">QTc</span>؛ راقب الصفائح بعد 14 يوماً.</td>
+              </tr>
+              <tr>
+                <td data-label="المجموعة الدوائية (Drug Class)"><strong>مضاد اللاهوائيات (Lung Abscess)</strong></td>
+                <td data-label="الاسم العلمي ( Purple Generic )"><span class="generic-pill">Clindamycin</span></td>
+                <td data-label="الاسم التجاري بالسوق المصري ( Green Trade + 👑 #1 )"><span class="brand-crown">👑 Dalacin C 300/600mg</span> <span class="trade-pill">Clinacin</span></td>
+                <td data-label="الجرعة القياسية والتعديل الكلوي ( CrCl Loop )">600 مجم وريدياً (IV) أو فموياً (PO) كل 8 ساعات.</td>
+                <td data-label="المحاذير القلبية والتفاعلات ( Safety Loop )">أساسي في <span class="en-term">Aspiration Pneumonia &amp; Putrid Lung Abscess</span>؛ راقب الإسهال.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- LIVE SAFE PRESCRIPTION BUILDER -->
+        <div class="calc-card" style="margin-top:1.2rem;">
+          <div class="calc-title">
+            <span>🧾 باني الروشتة الآمنة للالتهاب الرئوي (<span class="en-term">Live Pneumonia Prescription Builder</span>)</span>
+            <span class="micro-badge">Egyptian Market Rx</span>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>اختر السيناريو الإكلينيكي للالتهاب الرئوي</label>
+              <select id="pneuRxSelect" onchange="generatePneumoniaRx()">
+                <option value="cap_out" selected>1. التهاب رئوي مجتمعي بسيط بالمنزل (Outpatient CAP — CURB-65 0–1)</option>
+                <option value="cap_allergy">2. التهاب رئوي مع حساسية بنسلين (Beta-Lactam Allergy CAP)</option>
+                <option value="cap_ward">3. التهاب رئوي متوسط بالقسم الداخلي (Inpatient Ward CAP — CURB-65 = 2)</option>
+                <option value="aspiration">4. التهاب رئوي استنشاقي أو خراج رئوي (Aspiration Pneumonia / Lung Abscess)</option>
+                <option value="vap_renal">5. التهاب رئوي بالرعاية/التنفس الصناعي مع قصور كلوي (MDR VAP + High Cr)</option>
+              </select>
+            </div>
+          </div>
+          <div class="calc-result" id="pneuRxOutputBox"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         TAB 5: HIGH-CONTRAST DARK-BACKGROUND SVG CLINICAL ATLAS
+         ======================================================================== -->
+    <section id="tab-atlas" class="tab-panel">
+      <div class="micro-card">
+        <div class="micro-header">
+          <span class="micro-badge">High-Contrast Interactive SVG Atlas</span>
+          <h2 class="micro-title">🔬 أطلس الاندماج الرئوي، الفحص الفيزيائي، والأشعة (اضغط على أي لوحة للتكبير)</h2>
+        </div>
+
+        <div class="atlas-grid">
+
+          <!-- SVG 1: 4 STAGES OF ALVEOLAR CONSOLIDATION -->
+          <div class="atlas-card" onclick="openSvgModal(this)">
+            <h4>
+              <span>1. The 4 Pathological Stages of Alveolar Consolidation (Hepatization Cycle)</span>
+              <span style="font-size:0.78rem; color:#38bdf8;">🔍 تكبير</span>
+            </h4>
+            <svg viewBox="0 0 680 340" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+              <rect width="680" height="340" rx="12" fill="#090d16"/>
+              <text x="340" y="32" fill="#f8fafc" font-size="15" font-weight="bold" text-anchor="middle">4 PATHOLOGICAL STAGES OF LOBAR ALVEOLAR CONSOLIDATION</text>
+
+              <!-- Stage 1 -->
+              <rect x="20" y="55" width="150" height="255" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+              <text x="95" y="82" fill="#38bdf8" font-size="13" font-weight="bold" text-anchor="middle">1. CONGESTION</text>
+              <text x="95" y="102" fill="#93c5fd" font-size="11" font-weight="bold" text-anchor="middle">(First 24 Hours)</text>
+              <circle cx="95" cy="155" r="34" fill="#0c4a6e" stroke="#7dd3fc" stroke-width="2"/>
+              <text x="95" y="158" fill="#e0f2fe" font-size="10" text-anchor="middle">Serous Fluid</text>
+              <text x="95" y="218" fill="#cbd5e1" font-size="11" text-anchor="middle">• Vascular engorgement</text>
+              <text x="95" y="238" fill="#cbd5e1" font-size="11" text-anchor="middle">• Bacteria proliferation</text>
+              <text x="95" y="258" fill="#cbd5e1" font-size="11" text-anchor="middle">• Early fine crackles</text>
+
+              <!-- Stage 2 -->
+              <rect x="184" y="55" width="150" height="255" rx="10" fill="#450a0a" stroke="#ef4444" stroke-width="2"/>
+              <text x="259" y="82" fill="#fca5a5" font-size="13" font-weight="bold" text-anchor="middle">2. RED HEPATIZATION</text>
+              <text x="259" y="102" fill="#fecaca" font-size="11" font-weight="bold" text-anchor="middle">(Days 2 to 4)</text>
+              <circle cx="259" cy="155" r="34" fill="#991b1b" stroke="#f87171" stroke-width="2"/>
+              <text x="259" y="152" fill="#ffffff" font-size="10" font-weight="bold" text-anchor="middle">RBCs + Fibrin</text>
+              <text x="259" y="166" fill="#fde047" font-size="9" text-anchor="middle">+ Neutrophils</text>
+              <text x="259" y="218" fill="#fecaca" font-size="11" text-anchor="middle">• Liver-like solid lung</text>
+              <text x="259" y="238" fill="#fecaca" font-size="11" text-anchor="middle">• Rusty sputum</text>
+              <text x="259" y="258" fill="#fde047" font-size="11" font-weight="bold" text-anchor="middle">• Bronchial breathing!</text>
+
+              <!-- Stage 3 -->
+              <rect x="348" y="55" width="150" height="255" rx="10" fill="#1f2937" stroke="#9ca3af" stroke-width="2"/>
+              <text x="423" y="82" fill="#e5e7eb" font-size="13" font-weight="bold" text-anchor="middle">3. GRAY HEPATIZATION</text>
+              <text x="423" y="102" fill="#d1d5db" font-size="11" font-weight="bold" text-anchor="middle">(Days 5 to 7)</text>
+              <circle cx="423" cy="155" r="34" fill="#4b5563" stroke="#d1d5db" stroke-width="2"/>
+              <text x="423" y="152" fill="#ffffff" font-size="10" font-weight="bold" text-anchor="middle">RBC Lysis</text>
+              <text x="423" y="166" fill="#fef08a" font-size="9" text-anchor="middle">Fibrinopurulent</text>
+              <text x="423" y="218" fill="#e5e7eb" font-size="11" text-anchor="middle">• Grayish firm lobe</text>
+              <text x="423" y="238" fill="#e5e7eb" font-size="11" text-anchor="middle">• Dense fibrin plugs</text>
+              <text x="423" y="258" fill="#e5e7eb" font-size="11" text-anchor="middle">• Contained infection</text>
+
+              <!-- Stage 4 -->
+              <rect x="512" y="55" width="148" height="255" rx="10" fill="#064e3b" stroke="#34d399" stroke-width="2"/>
+              <text x="586" y="82" fill="#86efac" font-size="13" font-weight="bold" text-anchor="middle">4. RESOLUTION</text>
+              <text x="586" y="102" fill="#a7f3d0" font-size="11" font-weight="bold" text-anchor="middle">(Day 8 Onwards)</text>
+              <circle cx="586" cy="155" r="34" fill="#047857" stroke="#6ee7b7" stroke-width="2"/>
+              <text x="586" y="152" fill="#ffffff" font-size="10" font-weight="bold" text-anchor="middle">Macrophage</text>
+              <text x="586" y="166" fill="#d1fae5" font-size="9" text-anchor="middle">Enzymatic Lysis</text>
+              <text x="586" y="218" fill="#d1fae5" font-size="11" text-anchor="middle">• Liquefaction of pus</text>
+              <text x="586" y="238" fill="#d1fae5" font-size="11" text-anchor="middle">• Productive clearance</text>
+              <text x="586" y="258" fill="#fde047" font-size="10" font-weight="bold" text-anchor="middle">• CXR lags 4–6 wks!</text>
+            </svg>
+          </div>
+
+          <!-- SVG 2: CONSOLIDATION VS PARAPNEUMONIC EFFUSION MECHANICS -->
+          <div class="atlas-card" onclick="openSvgModal(this)">
+            <h4>
+              <span>2. Bedside Acoustics: Lobar Consolidation vs Parapneumonic Pleural Effusion</span>
+              <span style="font-size:0.78rem; color:#38bdf8;">🔍 تكبير</span>
+            </h4>
+            <svg viewBox="0 0 680 340" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+              <rect width="680" height="340" rx="12" fill="#090d16"/>
+              <!-- Left: Consolidation -->
+              <rect x="20" y="25" width="310" height="290" rx="10" fill="#1e1b4b" stroke="#818cf8" stroke-width="2"/>
+              <text x="175" y="52" fill="#c7d2fe" font-size="14" font-weight="bold" text-anchor="middle">LOBAR CONSOLIDATION (SOLID CONDUCTOR)</text>
+              <rect x="45" y="72" width="260" height="45" rx="8" fill="#312e81"/>
+              <text x="175" y="92" fill="#ffffff" font-size="12" font-weight="bold" text-anchor="middle">Breath Sounds: BRONCHIAL BREATHING</text>
+              <text x="175" y="109" fill="#fde047" font-size="11" text-anchor="middle">(Hollow tubular, Expiratory &ge; Inspiratory + Pause)</text>
+              <text x="175" y="145" fill="#a5b4fc" font-size="12" font-weight="bold" text-anchor="middle">• Added Sounds: Coarse Crepitations</text>
+              <text x="175" y="175" fill="#86efac" font-size="12" font-weight="bold" text-anchor="middle">• Tactile Fremitus ("44"): INCREASED ⬆</text>
+              <text x="175" y="205" fill="#86efac" font-size="12" font-weight="bold" text-anchor="middle">• Vocal Resonance: BRONCHOPHONY ⬆</text>
+              <text x="175" y="235" fill="#cbd5e1" font-size="12" font-weight="bold" text-anchor="middle">• Percussion: Woody Dullness</text>
+              <rect x="45" y="255" width="260" height="42" rx="8" fill="#064e3b" stroke="#34d399" stroke-width="1.5"/>
+              <text x="175" y="281" fill="#a7f3d0" font-size="12" font-weight="bold" text-anchor="middle">CXR: Homogeneous Opacity + Air Bronchogram</text>
+
+              <!-- Right: Pleural Effusion -->
+              <rect x="350" y="25" width="310" height="290" rx="10" fill="#31102f" stroke="#f472b6" stroke-width="2"/>
+              <text x="505" y="52" fill="#fbcfe8" font-size="14" font-weight="bold" text-anchor="middle">PARAPNEUMONIC EFFUSION (FLUID INSULATOR)</text>
+              <rect x="375" y="72" width="260" height="45" rx="8" fill="#4a044e"/>
+              <text x="505" y="92" fill="#ffffff" font-size="12" font-weight="bold" text-anchor="middle">Breath Sounds: ABSENT / DIMINISHED</text>
+              <text x="505" y="109" fill="#f9a8d4" font-size="11" text-anchor="middle">(Fluid barrier insulates chest wall)</text>
+              <text x="505" y="145" fill="#f9a8d4" font-size="12" font-weight="bold" text-anchor="middle">• Added Sounds: Absent over fluid</text>
+              <text x="505" y="175" fill="#fca5a5" font-size="12" font-weight="bold" text-anchor="middle">• Tactile Fremitus ("44"): ABSENT ⬇</text>
+              <text x="505" y="205" fill="#fde047" font-size="12" font-weight="bold" text-anchor="middle">• Upper Border: EGOPHONY (E-to-A Bleating)</text>
+              <text x="505" y="235" fill="#fca5a5" font-size="12" font-weight="bold" text-anchor="middle">• Percussion: STONY DULLNESS (Rock-hard)</text>
+              <rect x="375" y="255" width="260" height="42" rx="8" fill="#7f1d1d" stroke="#f87171" stroke-width="1.5"/>
+              <text x="505" y="281" fill="#fecaca" font-size="12" font-weight="bold" text-anchor="middle">Action: Chest Ultrasound + Diagnostic Tap</text>
+            </svg>
+          </div>
+
+          <!-- SVG 3: CXR AIR BRONCHOGRAM VS HRCT CAVITATION & AIR-FLUID LEVEL -->
+          <div class="atlas-card" onclick="openSvgModal(this)">
+            <h4>
+              <span>3. Radiographic Logic: Air Bronchogram vs HRCT Cavitation &amp; Lung Abscess</span>
+              <span style="font-size:0.78rem; color:#38bdf8;">🔍 تكبير</span>
+            </h4>
+            <svg viewBox="0 0 680 340" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+              <rect width="680" height="340" rx="12" fill="#090d16"/>
+              <!-- Left Box: Air Bronchogram -->
+              <rect x="20" y="25" width="310" height="290" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+              <text x="175" y="52" fill="#7dd3fc" font-size="14" font-weight="bold" text-anchor="middle">CXR: LOBAR OPACITY &amp; AIR BRONCHOGRAM</text>
+              <!-- White alveolar consolidation block with dark branching bronchus -->
+              <rect x="65" y="75" width="220" height="140" rx="12" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+              <path d="M 175 78 L 175 135 M 175 135 L 120 185 M 175 135 L 230 185 M 145 162 L 110 200 M 205 162 L 245 200" stroke="#0f172a" stroke-width="10" stroke-linecap="round"/>
+              <text x="175" y="238" fill="#f8fafc" font-size="12" font-weight="bold" text-anchor="middle">Dark Air-Filled Bronchi Inside White Pus</text>
+              <text x="175" y="262" fill="#86efac" font-size="11" text-anchor="middle">• Proves alveolar consolidation (Not bronchial mass)</text>
+              <text x="175" y="284" fill="#fde047" font-size="11" text-anchor="middle">• Stops sharply at anatomical interlobar fissure</text>
+
+              <!-- Right Box: HRCT Lung Abscess Air-Fluid Level -->
+              <rect x="350" y="25" width="310" height="290" rx="10" fill="#1e1b4b" stroke="#f43f5e" stroke-width="2"/>
+              <text x="505" y="52" fill="#fda4af" font-size="14" font-weight="bold" text-anchor="middle">HRCT: NECROTIZING CAVITY &amp; ABSCESS</text>
+              <!-- Thick walled cavity with horizontal air-fluid level -->
+              <circle cx="505" cy="145" r="65" fill="#090d16" stroke="#f87171" stroke-width="10"/>
+              <path d="M 445 150 A 60 60 0 0 0 565 150 Z" fill="#cbd5e1"/>
+              <line x1="443" y1="150" x2="567" y2="150" stroke="#fde047" stroke-width="3"/>
+              <text x="505" y="125" fill="#38bdf8" font-size="11" font-weight="bold" text-anchor="middle">AIR POCKET (Black)</text>
+              <text x="505" y="180" fill="#0f172a" font-size="11" font-weight="bold" text-anchor="middle">PURULENT FLUID</text>
+              <text x="505" y="238" fill="#fecdd3" font-size="12" font-weight="bold" text-anchor="middle">Thick-Walled Cavity + Air-Fluid Level</text>
+              <text x="505" y="262" fill="#fca5a5" font-size="11" text-anchor="middle">• Triggered by Staph/Klebsiella or Aspiration</text>
+              <text x="505" y="284" fill="#86efac" font-size="11" font-weight="bold" text-anchor="middle">• ADD Anaerobic Arm: Dalacin C (Clindamycin)</text>
+            </svg>
+          </div>
+
+          <!-- SVG 4: QTc TORSADES GUARD & ICU LUNG-PROTECTIVE VENTILATION -->
+          <div class="atlas-card" onclick="openSvgModal(this)">
+            <h4>
+              <span>4. Cardiac QTc (Torsades) Shield &amp; ARDS Lung-Protective Ventilation</span>
+              <span style="font-size:0.78rem; color:#38bdf8;">🔍 تكبير</span>
+            </h4>
+            <svg viewBox="0 0 680 340" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+              <rect width="680" height="340" rx="12" fill="#090d16"/>
+              <!-- Left: QTc Guard -->
+              <rect x="20" y="25" width="310" height="290" rx="10" fill="#450a0a" stroke="#ef4444" stroke-width="2"/>
+              <text x="175" y="52" fill="#fca5a5" font-size="14" font-weight="bold" text-anchor="middle">QTc &gt; 500 ms TORSADES DE POINTES TRAP</text>
+              <text x="175" y="82" fill="#ffffff" font-size="12" font-weight="bold" text-anchor="middle">IKr Blockers: Tavanic / Avalox / Zithromax</text>
+              <rect x="40" y="98" width="270" height="65" rx="8" fill="#7f1d1d"/>
+              <text x="175" y="120" fill="#fef08a" font-size="11" font-weight="bold" text-anchor="middle">⛔ NEVER COMBINE WITH:</text>
+              <text x="175" y="139" fill="#fecaca" font-size="11" text-anchor="middle">• Ondansetron (Zofran / Cortigen)</text>
+              <text x="175" y="155" fill="#fecaca" font-size="11" text-anchor="middle">• Amiodarone (Cordarone) or Uncorrected Lasix</text>
+              <text x="175" y="190" fill="#86efac" font-size="11" font-weight="bold" text-anchor="middle">✅ Keep Serum K+ &gt; 4.0 &amp; Mg2+ &gt; 2.0</text>
+              <text x="175" y="214" fill="#86efac" font-size="11" font-weight="bold" text-anchor="middle">✅ Hold Atorvastatin 5d during Zithromax</text>
+              <rect x="40" y="238" width="270" height="55" rx="8" fill="#064e3b" stroke="#34d399" stroke-width="1.5"/>
+              <text x="175" y="262" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle">100% QTc &amp; Renal-Safe MRSA Shield:</text>
+              <text x="175" y="281" fill="#fde047" font-size="12" font-weight="bold" text-anchor="middle">👑 Averozolid 600mg (Linezolid Q12H)</text>
+
+              <!-- Right: ICU ARDS & Sepsis -->
+              <rect x="350" y="25" width="310" height="290" rx="10" fill="#064e3b" stroke="#22c55e" stroke-width="2"/>
+              <text x="505" y="52" fill="#86efac" font-size="14" font-weight="bold" text-anchor="middle">ICU ARDS &amp; SEPTIC SHOCK TARGETS</text>
+              <text x="505" y="85" fill="#ffffff" font-size="12" font-weight="bold" text-anchor="middle">1. Oxygenation Targets (SpO2):</text>
+              <text x="505" y="106" fill="#d1fae5" font-size="11" text-anchor="middle">• Non-COPD: 94%–98% | COPD: 88%–92%</text>
+              <text x="505" y="136" fill="#ffffff" font-size="12" font-weight="bold" text-anchor="middle">2. Lung-Protective Ventilation (ARDS):</text>
+              <text x="505" y="157" fill="#fde047" font-size="11" font-weight="bold" text-anchor="middle">• Tidal Volume = 6 mL/kg PBW</text>
+              <text x="505" y="177" fill="#d1fae5" font-size="11" text-anchor="middle">• Plateau Pressure &lt; 30 cmH2O | PEEP 5–15</text>
+              <text x="505" y="207" fill="#ffffff" font-size="12" font-weight="bold" text-anchor="middle">3. Septic Shock Fluid-Overload Guard:</text>
+              <text x="505" y="228" fill="#fca5a5" font-size="11" text-anchor="middle">• Do NOT drown lungs with endless IV fluids!</text>
+              <text x="505" y="250" fill="#fde047" font-size="11" font-weight="bold" text-anchor="middle">• Start Norepinephrine if SBP &lt;90 after 1L</text>
+              <text x="505" y="274" fill="#d1fae5" font-size="11" text-anchor="middle">• Target MAP &ge; 65 mmHg</text>
+            </svg>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         TAB 6: INTERACTIVE CLINICAL CASE VIGNETTES & QUIZ
+         ======================================================================== -->
+    <section id="tab-quiz" class="tab-panel">
+      <div class="micro-card">
+        <div class="micro-header">
+          <span class="micro-badge">Interactive Pulmonology &amp; ICU Board Cases</span>
+          <h2 class="micro-title">🧠 بنك الحالات الإكلينيكية واختبار اتخاذ القرار الطبي في الالتهاب الرئوي (Pneumonia)</h2>
+        </div>
+
+        <div id="quizContainer"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- SVG ZOOM MODAL -->
+  <div class="svg-modal-backdrop" id="svgModalBackdrop" onclick="closeSvgModal()">
+    <div class="svg-modal-box" onclick="event.stopPropagation()">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem;">
+        <h3 id="svgModalTitle" style="font-size:1.05rem; color:#38bdf8;">مخطط إكلينيكي مكبّر</h3>
+        <button type="button" class="btn-action" onclick="closeSvgModal()">✖ إغلاق</button>
+      </div>
+      <div id="svgModalBody"></div>
+    </div>
+  </div>
+
+  <!-- FLOATING SCROLL-TO-TOP BUTTON -->
+  <button type="button" class="scroll-top-fab" id="scrollTopFab" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+    ⬆️ أعلى الصفحة
+  </button>
+
+  <script>
+    /* ==========================================================================
+       1. THEME & INDEPENDENT DARK MODE CONTROLLER
+       ========================================================================== */
+    function setSpecialtyTheme(themeName) {
+      document.documentElement.setAttribute('data-theme', themeName);
+      document.querySelectorAll('.theme-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-theme-val') === themeName);
+      });
+    }
+
+    function toggleDarkMode() {
+      const currentMode = document.documentElement.getAttribute('data-mode') || 'light';
+      const nextMode = currentMode === 'light' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-mode', nextMode);
+      document.getElementById('darkModeIcon').textContent = nextMode === 'dark' ? '☀️' : '🌙';
+      document.getElementById('darkModeLabel').textContent = nextMode === 'dark' ? 'Light Mode' : 'Dark Mode';
+    }
+
+    /* ==========================================================================
+       2. TAB NAVIGATION & SCROLL-TO-TOP FAB
+       ========================================================================== */
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-panel').forEach(panel => {
+        panel.classList.toggle('active', panel.id === tabId);
+      });
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-tab') === tabId);
+      });
+    }
+
+    function scrollToSection(id) {
+      switchTab('tab-encyclopedia');
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    window.addEventListener('scroll', () => {
+      const fab = document.getElementById('scrollTopFab');
+      if (fab) {
+        fab.classList.toggle('visible', window.scrollY > 320);
+      }
+    });
+
+    function filterEncyclopedia(query) {
+      const q = (query || '').trim().toLowerCase();
+      switchTab('tab-encyclopedia');
+      document.querySelectorAll('.searchable-block').forEach(card => {
+        if (!q) {
+          card.style.display = '';
+        } else {
+          const match = card.innerText.toLowerCase().includes(q);
+          card.style.display = match ? '' : 'none';
+        }
+      });
+    }
+
+    /* ==========================================================================
+       3. CALCULATOR 1: CURB-65 + IDSA/ATS + SOCIAL ISOLATION ENGINE
+       ========================================================================== */
+    function calcCurb65Engine() {
+      const c = document.getElementById('c65_c').checked ? 1 : 0;
+      const u = document.getElementById('c65_u').checked ? 1 : 0;
+      const r = document.getElementById('c65_r').checked ? 1 : 0;
+      const b = document.getElementById('c65_b').checked ? 1 : 0;
+      const a65 = document.getElementById('c65_65').checked ? 1 : 0;
+      const social = document.getElementById('c65_social').checked;
+      const major = document.getElementById('c65_major').checked;
+      const multilobar = document.getElementById('c65_multilobar').checked;
+
+      const score = c + u + r + b + a65;
+
+      let badge = '';
+      let actionHtml = '';
+
+      if (major || score >= 3 || (score >= 2 && multilobar)) {
+        badge = `<span class="act-stop">CRITICAL / SEVERE CAP • CURB-65 = ${score}/5 ${major ? '+ IDSA/ATS MAJOR CRITERION' : ''}</span>`;
+        actionHtml = `
+          <div style="margin-top:0.55rem; color:var(--danger-text); font-weight:700;">
+            🚨 <strong>القرار المصيري (ICU Admission):</strong> نقل فوري لغرفة العناية المركزة! سحب مزرعتي دم ومزرعة بلغم، وبدء <span class="brand-crown">👑 Ceftriaxone 2g IV</span> + <span class="brand-crown">👑 Zithromax 500mg IV</span> (أو <span class="brand-crown">👑 Tavanic IV</span>) مع إضافة <span class="brand-crown">👑 Averozolid 600mg Q12H</span> عند الاشتباه في <span class="en-term">MRSA / Necrotizing Cavitation</span>.
+          </div>`;
+      } else if (score === 2 || social || multilobar) {
+        badge = `<span class="act-switch">MODERATE RISK • CURB-65 = ${score}/5 ${social ? '(+ Social Isolation / Comorbidity Override)' : ''}</span>`;
+        actionHtml = `
+          <div style="margin-top:0.55rem; color:var(--warn-text); font-weight:700;">
+            🏥 <strong>القرار المصيري (Inpatient Ward Admission):</strong> حجز إلزامي بالقسم الداخلي للمستشفى (حتى لو كان CURB-65 = 1 في مسن يعيش بمفرده أو يعاني من نقص أكسجين)! ابدأ <span class="brand-crown">👑 Ceftriaxone 1g IV q12h</span> + <span class="brand-crown">👑 Zithromax 500mg OD</span>.
+          </div>`;
+      } else {
+        badge = `<span class="act-keep">LOW RISK • CURB-65 = ${score}/5 (Outpatient Safe)</span>`;
+        actionHtml = `
+          <div style="margin-top:0.55rem; color:var(--success-text); font-weight:700;">
+            🏠 <strong>القرار المصيري (Home / Outpatient Care):</strong> علاج منزلي آمن بـ <span class="brand-crown">👑 Augmentin 1g PO q12h</span> + <span class="brand-crown">👑 Zithromax 500mg PO OD</span> (أو <span class="brand-crown">👑 Tavanic 500mg OD</span> عند حساسية البنسلين) مع شرح علامات الخطر للأهل.
+          </div>`;
+      }
+
+      document.getElementById('curb65ResultBox').innerHTML = badge + actionHtml;
+    }
+
+    /* ==========================================================================
+       4. CALCULATOR 2: PROCALCITONIN (PCT) + WBC BANDS + 48H CRP
+       ========================================================================== */
+    function calcPctBiomarker() {
+      const pct = parseFloat(document.getElementById('pctVal').value) || 0;
+      const bands = parseFloat(document.getElementById('bandVal').value) || 0;
+      const crp = document.getElementById('crpTrend').value;
+
+      let pctHtml = '';
+      if (pct < 0.1) {
+        pctHtml = `<span class="act-keep">PCT = ${pct.toFixed(2)} mcg/L (&lt; 0.1) • VIRAL / NON-BACTERIAL</span> الإنترفيرون الفيروسي يثبط الـ PCT؛ لا تبدأ مضاداً حيوياً (إلا لو وُجد Left Shift صريح أو جاء المريض في أول ساعتين فيُعاد بعد 24 ساعة).`;
+      } else if (pct <= 0.25) {
+        pctHtml = `<span class="act-switch">PCT = ${pct.toFixed(2)} mcg/L (0.1–0.25) • LOW BACTERIAL PROBABILITY</span> راقب المريض وأعد سحب الـ PCT خلال 24 ساعة.`;
+      } else if (pct <= 0.5) {
+        pctHtml = `<span class="act-addon">PCT = ${pct.toFixed(2)} mcg/L (0.25–0.50) • ACTIVE BACTERIAL PNEUMONIA</span> ابدأ بروتوكول المضادات الحيوية التجريبية فوراً!`;
+      } else {
+        pctHtml = `<span class="act-stop">PCT = ${pct.toFixed(2)} mcg/L (&gt; 0.50) • SEVERE BACTERIAL / SEPSIS ALERT</span> عدوى بكتيرية شرسة؛ ابدأ المضادات الوريدية الموسعة فوراً بعد سحب مزرعتي دم!`;
+      }
+
+      const bandHtml = bands > 10
+        ? `<div style="margin-top:0.45rem; color:var(--danger-text); font-weight:700;">🚨 <strong>إنذار <span class="en-term">Left Shift (Band Cells = ${bands}% &gt; 10%)</span>:</strong> نخاع العظام يقذف خلايا غير ناضجة لمواجهة اجتياح بكتيري غازٍ (حتى لو كان العدد الكلي للـ WBCs طبيعياً في المسنين)!</div>`
+        : `<div style="margin-top:0.45rem; color:var(--success-text);">✅ <strong>الخلايا الشريطية (<span class="en-term">Band Cells = ${bands}% &le; 10%</span>):</strong> لا يوجد انحراف يساري حرج.</div>`;
+
+      let crpHtml = '';
+      if (crp === 'drop') {
+        crpHtml = `<div style="margin-top:0.45rem; color:var(--success-text); font-weight:700;">📉 <strong>استجابة الـ CRP ممتازة (&gt;50% Drop at 48h):</strong> البكتيريا تستجيب للمضاد الحيوي؛ طبّق قاعدة الـ <span class="en-term">De-escalation</span> فور ظهور المزرعة.</div>`;
+      } else if (crp === 'rise') {
+        crpHtml = `<div style="margin-top:0.45rem; color:var(--danger-text); font-weight:700;">📈 <strong>فشل استجابة بعد 48–72 ساعة (<span class="en-term">Non-Resolving Pneumonia</span>):</strong> اطلب فوراً <span class="en-term">HRCT Thorax &amp; Chest Ultrasound</span> لاستبعاد <span class="en-term">Cavitation, Lung Abscess, or Parapneumonic Empyema</span>!</div>`;
+      }
+
+      document.getElementById('pctResultBox').innerHTML = pctHtml + bandHtml + crpHtml;
+    }
+
+    /* ==========================================================================
+       5. CALCULATOR 3: AUSCULTATION & MIMICS DECODER
+       ========================================================================== */
+    const AUSC_PATTERNS = {
+      consolidation: {
+        title: 'Typical Lobar Alveolar Consolidation (التهاب رئوي فصي مندمج)',
+        mech: 'امتلاء الحويصلات بالصديد والفيبرين يحول الفص إلى موصل صوتي صلب ينقل صوت القصبة الهوائية (Bronchial Breathing) ويزيد الرنين الصوتي (Bronchophony) واللمسي (Tactile Fremitus).',
+        action: 'اطلب CXR (PA & Lateral) لرصد الـ Lobar Opacity والـ Air Bronchogram وابدأ بروتوكول المضادات الحيوية فوراً.'
+      },
+      effusion: {
+        title: 'Parapneumonic Pleural Effusion / Empyema (ارتشاح بلوري متزامن)',
+        mech: 'السائل المتجمع في التجويف البلوري يعمل كعازل صوتي وهيدروليكي يمسح أصوات التنفس والـ Tactile Fremitus ويعطي أصمية حجرية (Stony Dullness) مع Egophony عند حافته العلوية.',
+        action: 'اطلب سونار صدري عاجل (Bedside Chest Ultrasound) وبزل تشخيصي/علاجي للسائل البلوري لاستبعاد الصديد البلوري (Empyema pH < 7.2).'
+      },
+      pe: {
+        title: 'Acute Pulmonary Embolism (PE) with Infarction (جلطة الشريان الرئوي الحادة)',
+        mech: 'انغلاق شرياني رئوي مفاجئ يسبب نهجاناً صاعقاً ونفث دموي وتسرع قلب مستمر مع صدر نظيف تماماً بالسماعة (No Crepitations).',
+        action: 'احسب Wells Score واطلب أشعة مقطعية بالصبغة على الشريان الرئوي (CTPA) وابدأ مضاد التجلط العلاجي.'
+      },
+      mi: {
+        title: 'Acute Inferior / Posterior Myocardial Infarction (احتشاء الجدار السفلي للقلب)',
+        mech: 'ألم غير بلوري لا يتغير بالشهيق والزفير مع تعرق وغثيان وتغيرات ST في الليدات السفلية (II, III, aVF).',
+        action: 'رسم قلب فوري (12-Lead ECG) + إنزيمات قلب متسلسلة (Serial Cardiac Troponin) وتفعيل بروتوكول القسطرة.'
+      },
+      abscess: {
+        title: 'Subdiaphragmatic Abscess / Perforated Viscera (خراج تحت الحجاب الحاجز)',
+        mech: 'تهيج الحجاب الحاجز والعصب الحجابي (Phrenic Nerve) يعطي ألماً بأسفل الصدر والكتف وكحة انعكاسية مع تيبس دفاعي بجدار البطن (Guarding & Rebound).',
+        action: 'افحص البطن إجبارياً واطلب Erect CXR / Abdominal Ultrasound/CT واستدعِ الجراحة فوراً.'
+      },
+      lvf: {
+        title: 'Acute Left Ventricular Failure / Cardiogenic Pulmonary Edema (ارتشاح رئوي قلبي حاد)',
+        mech: 'فشل البطين الأيسر يرفع الضغط الشعيري الرئوي فيسبب Orthopnea وبلغم رغوي وردي (Frothy Pink Sputum) وتخرير فقاعي مائي على الجانبين مع S3 Gallop.',
+        action: 'أوقف المحاليل، أعطِ الأكسجين ومدرات البول الوريدية (Lasix) والنيتروجليسرين، واطلب Echocardiography عاجل.'
+      }
+    };
+
+    function calcAuscultationDecoder() {
+      const key = document.getElementById('auscPatternSelect').value;
+      const item = AUSC_PATTERNS[key];
+      document.getElementById('auscResultBox').innerHTML = `
+        <div style="margin-bottom:0.45rem;"><strong>🎯 التشخيص (Diagnosis) الفيزيائي الحاسم:</strong> <span class="en-term">${item.title}</span></div>
+        <div style="margin-bottom:0.45rem;"><strong>🔬 التفسير الميكانيكي والفسيولوجي (Physiological):</strong><br>${item.mech}</div>
+        <div style="color:var(--primary); font-weight:800;">⚡ <strong>الإجراء الطبي الفوري (Action):</strong> ${item.action}</div>
+      `;
+    }
+
+    /* ==========================================================================
+       6. CALCULATOR 4: COCKCROFT-GAULT CrCl + QTc & INTERACTION GUARD
+       ========================================================================== */
+    function calcRenalQtcGuard() {
+      const age = parseFloat(document.getElementById('cgAge').value) || 65;
+      const wt = parseFloat(document.getElementById('cgWt').value) || 75;
+      const scr = parseFloat(document.getElementById('cgScr').value) || 1.0;
+      const sex = document.getElementById('cgSex').value;
+      const qtc = parseFloat(document.getElementById('qtcVal').value) || 440;
+      const comed = document.getElementById('coMedSelect').value;
+
+      let crcl = ((140 - age) * wt) / (72 * scr);
+      if (sex === 'female') crcl *= 0.85;
+
+      let renalDoseHtml = '';
+      if (crcl >= 50) {
+        renalDoseHtml = `<span class="act-keep">CrCl = ${crcl.toFixed(1)} mL/min (&ge; 50) • Normal Renal Dosing</span> الجرعات القياسية آمنة (Tavanic 500–750mg q24h | Tazocin 4.5g Q6H | Meronem 1g Q8H | Averozolid 600mg Q12H).`;
+      } else if (crcl >= 20) {
+        renalDoseHtml = `
+          <span class="act-switch">CrCl = ${crcl.toFixed(1)} mL/min (20–49) • MODERATE RENAL IMPAIRMENT</span>
+          <br>• <strong>Tavanic (Levofloxacin):</strong> جرعة تحميل 500 مجم أول يوم، ثم تخفض إلى <strong>250 مجم كل 24 ساعة</strong> لمنع التشنجات العصبية!
+          <br>• <strong>Meronem:</strong> لو CrCl 10–25 يُخفض إلى <strong>500 مجم كل 12 ساعة</strong>.
+          <br>• <strong>MRSA Arm:</strong> يمنع Vancomycin نهائياً؛ استخدم <span class="brand-crown">👑 Averozolid 600mg Q12H</span> (آمن 100% بدون تعديل).`;
+      } else {
+        renalDoseHtml = `
+          <span class="act-stop">CrCl = ${crcl.toFixed(1)} mL/min (&lt; 20) • SEVERE RENAL FAILURE</span>
+          <br>• <strong>Tazocin:</strong> اخفض الجرعة إلى <strong>2.25 جرام كل 6 إلى 8 ساعات</strong>.
+          <br>• <strong>Tavanic:</strong> 500 مجم تحميل ثم <strong>250 مجم كل 48 ساعة</strong>.
+          <br>• <strong>Meronem:</strong> <strong>500 مجم كل 24 ساعة</strong>.
+          <br>• <strong>Averozolid (Linezolid):</strong> <strong>600 مجم كل 12 ساعة (0% Renal Adjustment!)</strong>.`;
+      }
+
+      let qtcHtml = '';
+      if (qtc >= 500 || comed === 'zofran_cordarone') {
+        qtcHtml = `
+          <div class="trap-box" style="margin-top:0.55rem;">
+            🚨 <strong>خطر سكتة قلبية (<span class="en-term">QTc = ${qtc} ms / Torsades de Pointes Alert</span>):</strong>
+            يُحظر تماماً إعطاء <span class="en-term">Macrolides (Zithromax)</span> أو <span class="en-term">Quinolones (Tavanic/Avalox)</span> مع <span class="trade-pill">Zofran / Cortigen</span> أو <span class="trade-pill">Cordarone</span> أو عند تجاوز <span class="en-term">QTc &gt; 470–500 ms</span>! صحح البوتاسيوم (<span class="en-term">K+ &gt; 4.0</span>) والمغنسيوم (<span class="en-term">Mg2+ &gt; 2.0</span>) واستبدل المضاد بـ <span class="brand-crown">👑 Ceftriaxone</span> أو <span class="brand-crown">👑 Averozolid</span>.
+          </div>`;
+      } else if (comed === 'statin') {
+        qtcHtml = `
+          <div class="pearl-box" style="margin-top:0.55rem;">
+            ⚠️ <strong>تنبيه تفاعل الدهون (<span class="en-term">Azithromycin + Statin Rhabdomyolysis Trap</span>):</strong>
+            أوقف دواء الكوليسترول (<span class="trade-pill">Lipitor / Ator</span>) مؤقتاً طوال الـ 5 أيام الخاصة بكورس الـ <span class="brand-crown">👑 Zithromax</span> لمنع تحلل العضلات (<span class="en-term">Rhabdomyolysis</span>) والفشل الكلوي!
+          </div>`;
+      } else {
+        qtcHtml = `<div class="safe-box" style="margin-top:0.55rem;">✅ <strong>كهرباء القلب مستقرة (<span class="en-term">QTc = ${qtc} ms</span>):</strong> لا توجد تفاعلات قاتلة مسجلة حالياً.</div>`;
+      }
+
+      document.getElementById('renalQtcResultBox').innerHTML = renalDoseHtml + qtcHtml;
+    }
+
+    /* ==========================================================================
+       7. CALCULATOR 5: ICU PaO2/FiO2 RATIO & ARDS VENTILATOR ENGINE
+       ========================================================================== */
+    function calcIcuVentEngine() {
+      const pao2 = parseFloat(document.getElementById('icuPao2').value) || 75;
+      const fio2Pct = parseFloat(document.getElementById('icuFio2').value) || 60;
+      const height = parseFloat(document.getElementById('icuHeight').value) || 170;
+      const copd = document.getElementById('icuCopd').value;
+
+      const pfRatio = pao2 / (fio2Pct / 100.0);
+      const pbwKg = Math.max(40, 50 + 0.91 * (height - 152.4));
+      const tvMl = Math.round(pbwKg * 6);
+
+      let pfBadge = '';
+      if (pfRatio > 300) {
+        pfBadge = `<span class="act-keep">PaO2/FiO2 Ratio = ${pfRatio.toFixed(0)} mmHg (&gt; 300 • Normal / Mild)</span>`;
+      } else if (pfRatio > 200) {
+        pfBadge = `<span class="act-switch">PaO2/FiO2 Ratio = ${pfRatio.toFixed(0)} mmHg (200–300 • Mild ARDS / Severe CAP Criterion &le;250)</span>`;
+      } else if (pfRatio > 100) {
+        pfBadge = `<span class="act-stop">PaO2/FiO2 Ratio = ${pfRatio.toFixed(0)} mmHg (100–200 • MODERATE ARDS!)</span>`;
+      } else {
+        pfBadge = `<span class="act-stop">PaO2/FiO2 Ratio = ${pfRatio.toFixed(0)} mmHg (&le; 100 • SEVERE CRITICAL ARDS!)</span>`;
+      }
+
+      const spo2Target = copd === 'copd'
+        ? '🎯 <strong>هدف الأكسجين لمريض COPD:</strong> حافظ على <span class="en-term">SpO2 = 88% – 92%</span> بصرامة (تجنب فرط الأكسجين لمنع <span class="en-term">CO2 Narcosis</span>).'
+        : '🎯 <strong>هدف الأكسجين (Non-COPD):</strong> حافظ على <span class="en-term">SpO2 = 94% – 98%</span>.';
+
+      document.getElementById('icuVentResultBox').innerHTML = `
+        ${pfBadge}
+        <div style="margin-top:0.55rem;">${spo2Target}</div>
+        <div style="margin-top:0.45rem;">
+          🫁 <strong>إعدادات التهوية الحامية للرئة (<span class="en-term">Lung-Protective ARDS Strategy</span>):</strong>
+          <br>• الوزن المثالي المتوقع (<span class="en-term">PBW</span>): <strong>${pbwKg.toFixed(1)} kg</strong>
+          <br>• حجم النفس المستهدف (<span class="en-term">Low Tidal Volume = 6 mL/kg PBW</span>): <strong>${tvMl} mL</strong>
+          <br>• سقف ضغط السكون (<span class="en-term">Plateau Pressure Limit</span>): <strong>&lt; 30 cmH2O</strong> | <strong>PEEP:</strong> <strong>5 – 15 cmH2O</strong>
+        </div>
+        <div style="margin-top:0.45rem; font-size:0.83rem; color:var(--danger-text); font-weight:700;">
+          ⚠️ <strong>قاعدة الصدمة التسممية:</strong> إذا ظل الضغط <span class="en-term">SBP &lt; 90 (MAP &lt; 65)</span> بعد 1 لتر محاليل، ابدأ <span class="generic-pill">Norepinephrine Infusion</span> فوراً ولا تغرق الرئة بالمحاليل!
+        </div>
+      `;
+    }
+
+    /* ==========================================================================
+       8. CALCULATOR 6: MEDICO-LEGAL DEFENSIVE CHART GENERATOR
+       ========================================================================== */
+    function buildPneumoniaLegalNote() {
+      const disp = document.getElementById('legDispSelect').value;
+      const spo2 = document.getElementById('legSpo2').value || 96;
+      const vitals = document.getElementById('legVitals').value || 'BP 120/80 mmHg, HR 82 bpm, RR 19/min';
+
+      let dispTitle = 'العلاج الخارجي المنزلي الآمن (Outpatient Home Care — CURB-65 = 0–1)';
+      let planLine = 'تم كتابة العلاج التجريبي المستهدف بالفم (Augmentin 1g q12h + Zithromax 500mg OD)، مع منع مهدئات السعال (Cough) المركزية وتنبيه المريض والأهل بعلامات الخطر.';
+      if (disp === 'ward') {
+        dispTitle = 'الحجز الإلزامي بالقسم الداخلي (Inpatient Ward Admission — CURB-65 = 2)';
+        planLine = 'تم سحب مزرعتي دم ومزرعة بلغم قبل المضاد الحيوي، وبدء Ceftriaxone 1g IV q12h (بعد عمل اختبار الحساسية بالمستشفى) + Azithromycin 500mg OD.';
+      } else if (disp === 'icu') {
+        dispTitle = 'التصعيد الفوري لغرفة العناية المركزة (Immediate ICU Step-Up — Severe CAP)';
+        planLine = 'تم نقل المريض فوراً للـ ICU، سحب المزارع والـ ABG، وتطبيق بروتوكول الرعاية المركزة والتهوية الحامية للرئة.';
+      }
+
+      const text = `الساعة (11:30 مساءً): تم فحص وتقييم مريض الالتهاب الرئوي (Pneumonia) سريرياً وتوثيق الآتي بدقة حاسمة:
+1. حساب مؤشر الخطورة (Risk) الدولي (Severity Indexing): تم تقييم المريض بمقياس CURB-65 ومعايير IDSA/ATS وتوجيهه إلى مسار [${dispTitle}]، والوعي صاحٍ وموجه (GCS = 15/15).
+2. فحص المؤشرات الحيوية ونفي/تقييم التسمم الجهازي (Hemodynamic & Sepsis Check): العلامات الحيوية المسجلة [${vitals}]، زمن ارتداد الشعيرات طبيعي (CRT < 2 sec)، وإدرار البول منتظم.
+3. تقييم الكفاءة التنفسية (Oxygenation Check): نسبة تشبع الأكسجين المسجلة (SpO2 = ${spo2}% on room air).
+4. الخطة العلاجية والتأمين القانوني: ${planLine}`;
+
+      document.getElementById('pneumoniaLegalNoteBox').textContent = text;
+    }
+
+    function copyPneumoniaLegalNote() {
+      const txt = document.getElementById('pneumoniaLegalNoteBox').textContent;
+      navigator.clipboard.writeText(txt);
+    }
+
+    /* ==========================================================================
+       9. LIVE SAFE PRESCRIPTION BUILDER (TAB 4)
+       ========================================================================== */
+    function generatePneumoniaRx() {
+      const key = document.getElementById('pneuRxSelect').value;
+      let html = '';
+      if (key === 'cap_out') {
+        html = `
+          <div><strong>📋 روشتة العلاج المنزلي للالتهاب الرئوي المكتسب من المجتمع (<span class="en-term">Outpatient Low-Risk CAP</span>):</strong></div>
+          <div>1. <span class="brand-crown">👑 Augmentin 1g Tab</span> (أو <span class="trade-pill">Hibiotic / Megamox 1g</span>) ➔ قرص كل 12 ساعة بعد الأكل لمدة 7 أيام.</div>
+          <div>2. <span class="brand-crown">👑 Zithromax 500mg Tab</span> (أو <span class="trade-pill">Xithrone 500mg</span>) ➔ قرص واحد يومياً قبل الأكل بساعة لمدة 3 إلى 5 أيام.</div>
+          <div>3. <span class="trade-pill">Mucosolvan SR 75mg Cap</span> (أو <span class="trade-pill">Acetylcysteine 600mg</span> فوار) ➔ مرة يومياً لإذابة الصديد (<strong>ممنوع تماماً Codilar / Tussilar!</strong>).</div>
+          <div>4. <span class="brand-crown">👑 Cetal / Panadol 500mg</span> ➔ عند اللزوم للحرارة (<strong>ممنوع الكورتيزون!</strong>).</div>
+        `;
+      } else if (key === 'cap_allergy') {
+        html = `
+          <div><strong>📋 روشتة الالتهاب الرئوي لمريض حساسية البنسلين (<span class="en-term">Respiratory Quinolone Monotherapy</span>):</strong></div>
+          <div>1. <span class="brand-crown">👑 Tavanic 500mg or 750mg Tab</span> (<span class="generic-pill">Levofloxacin</span>) أو <span class="brand-crown">👑 Avalox 400mg Tab</span> (<span class="generic-pill">Moxifloxacin</span>) ➔ قرص واحد يومياً لمدة 5–7 أيام.</div>
+          <div class="ar-counsel-box"><strong>تنبيه الأمان القلبي والكلوي:</strong> تأكد من سلامة رسم القلب (<span class="en-term">QTc</span>)، وتجنب دمجه مع <span class="trade-pill">Zofran / Cortigen</span> أو <span class="trade-pill">Cordarone</span>، واخفض جرعة التافانيك للنصف إذا كان <span class="en-term">CrCl &lt; 50 mL/min</span>.</div>
+        `;
+      } else if (key === 'cap_ward') {
+        html = `
+          <div><strong>📋 بروتوكول القسم الداخلي للالتهاب الرئوي المتوسط (<span class="en-term">Inpatient Ward CAP — CURB-65 = 2</span>):</strong></div>
+          <div>1. سحب مجموعتين من مزارع الدم (<span class="en-term">2 Sets of Blood Cultures</span>) + مزرعة بلغم قبل أول جرعة.</div>
+          <div>2. <span class="brand-crown">👑 Rocephin / Cefaxone 1g IV</span> (<span class="generic-pill">Ceftriaxone</span>) ➔ أمبولة وريد كل 12 ساعة <strong>(بعد عمل اختبار حساسية بالمستشفى)</strong>.</div>
+          <div>3. <span class="brand-crown">👑 Zithromax 500mg Tab / IV</span> (<span class="generic-pill">Azithromycin</span>) ➔ 500 مجم مرة يومياً.</div>
+        `;
+      } else if (key === 'aspiration') {
+        html = `
+          <div><strong>📋 بروتوكول الالتهاب الرئوي الاستنشاقي (Aspiration Pneumonia) والخراج الرئوي (<span class="en-term">Aspiration Pneumonia &amp; Putrid Lung Abscess</span>):</strong></div>
+          <div>1. <span class="brand-crown">👑 Rocephin / Cefaxone 1g IV q12h</span> <strong>(بعد اختبار الحساسية)</strong>.</div>
+          <div>2. <span class="brand-crown">👑 Dalacin C 600mg IV / PO</span> (<span class="generic-pill">Clindamycin</span>) ➔ كل 8 ساعات لتغطية البكتيريا اللاهوائية المدمرة للنسيج (<span class="en-term">Anaerobes</span>).</div>
+        `;
+      } else {
+        html = `
+          <div><strong>📋 بروتوكول التهاب العناية المركزة والتنفس الصناعي مع قصور كلوي (<span class="en-term">MDR HAP/VAP + Renal Failure</span>):</strong></div>
+          <div>1. <span class="brand-crown">👑 Tazocin IV</span> (<span class="generic-pill">Piperacillin/Tazobactam</span>) أو <span class="brand-crown">👑 Meronem IV</span> ➔ بالتسريب الوريدي الممتد على 3 ساعات مع ضبط الجرعة حسب الـ <span class="en-term">CrCl</span>.</div>
+          <div>2. <span class="brand-crown">👑 Averozolid 600mg IV</span> (<span class="generic-pill">Linezolid</span>) ➔ 600 مجم وريدياً كل 12 ساعة (<strong>آمن كلوياً 100% دون تعديل جرعة + أعلى نفاذية للـ ELF ضد MRSA؛ يُمنع Vancomycin لحماية الكلى!</strong>).</div>
+        `;
+      }
+      document.getElementById('pneuRxOutputBox').innerHTML = html;
+    }
+
+    /* ==========================================================================
+       10. SVG MODAL CONTROLLER & CLINICAL QUIZ
+       ========================================================================== */
+    function openSvgModal(cardEl) {
+      const title = cardEl.querySelector('h4 span').textContent;
+      const svgClone = cardEl.querySelector('svg').cloneNode(true);
+      document.getElementById('svgModalTitle').textContent = title;
+      const body = document.getElementById('svgModalBody');
+      body.innerHTML = '';
+      body.appendChild(svgClone);
+      document.getElementById('svgModalBackdrop').classList.add('open');
+    }
+
+    function closeSvgModal() {
+      document.getElementById('svgModalBackdrop').classList.remove('open');
+    }
+
+    const QUIZ_QUESTIONS = [
+      {
+        q: "1. مريض شاب يعاني من كحة جافة مستعصية منذ أسبوعين مع صداع جبهي شديد وألم عضلات، وأشعة الصدر تظهر ارتشاحاً خلالياً؛ لماذا تفشل حقن السيفترآكسون (Ceftriaxone) وحدها في علاجه؟",
+        options: [
+          "لأن الميكروب اللانموذجي (Mycoplasma pneumoniae) يعيش داخل الخلايا ويفتقر للجدار الخلوي (Cell-Wall Deficient) فلا يتأثر بالبيتا-لاكتامز ويحتاج Macrolide أو Respiratory Quinolone",
+          "لأن السيفترآكسون يتكسر بحمض المعدة",
+          "لأن المريض يحتاج إلى شراب مهدئ كحة مركزي (Codilar)",
+          "لأن السيفترآكسون لا يعبر الشعيرات الدموية الرئوية"
+        ],
+        correct: 0,
+        explanation: "صحيح! الميكروبات اللانموذجية (Mycoplasma / Chlamydia) لا تمتلك جداراً خلوياً أصلاً، لذا تمر حقن السيفترآكسون والأوجمنتين فوقها دون أي تأثير؛ ويجب إضافة Zithromax أو استخدام Tavanic."
+      },
+      {
+        q: "2. مريض في الرعاية المركزة على جهاز التنفس الصناعي منذ 5 أيام أصيب بـ VAP واشتباه MRSA، وأمبولة الكرياتينين قفزت إلى 3.6 mg/dL؛ ما الخيار الأمثل لتغطية الـ MRSA؟",
+        options: [
+          "إعطاء Linezolid (Averozolid 600mg IV Q12H) لأنه يخترق السائل المبطن للحويصلات (ELF) بكفاءة فائقة وآمن كلوياً بنسبة 100% دون الحاجة لتعديل الجرعة",
+          "إعطاء Vancomycin بجرعة 2 جرام كل 6 ساعات سريعاً",
+          "إعطاء Augmentin فموي فقط",
+          "إعطاء حقن Dexamethasone بمفردها"
+        ],
+        correct: 0,
+        explanation: "ممتاز! Averozolid (Linezolid) يتفوق في نفاذيته لنسيج الرئة (ELF) ولا يسبب أي سمية كلوية ولا يحتاج لتعديل الجرعة في القصور الكلوي، ولا يطيل مسافة الـ QTc."
+      },
+      {
+        q: "3. عند فحص صدر مريض بالالتهاب الرئوي، سمعت غياباً تاماً لأصوات التنفس في قاعدة الرئة اليمنى مع أصمية حجرية بالقرع (Stony Dullness) وانعدام الـ Tactile Fremitus؛ ما التفسير الفيزيائي؟",
+        options: [
+          "تجمع سائل بلوري متزامن (Parapneumonic Pleural Effusion) يعمل كعازل صوتي وهيدروليكي يفصل الرئة عن جدار الصدر",
+          "اندماج فصي نقي (Pure Lobar Consolidation) بدون سوائل بلورية",
+          "جلطة شريان رئوي حادة (Acute PE)",
+          "ربو شعبي بسيط"
+        ],
+        correct: 0,
+        explanation: "أحسنت! الـ Consolidation النقي يرفع الـ Tactile Fremitus ويعطي Bronchial Breathing، بينما الـ Pleural Effusion يعزل الصوت والاهتزاز ويعطي Stony Dullness."
+      },
+      {
+        q: "4. لماذا يُحظر تماماً وصف مهدئات السعال المركزية (مثل Codilar أو Tussilar) لمريض الالتهاب الرئوي المصحوب ببلغم صديدي؟",
+        options: [
+          "لأنها تشل منعكس الكحة الدفاعي فتحبس الصديد داخل الحويصلات والشعيبات وتسبب انخماص الرئة (Atelectasis) وخراج الرئة (Lung Abscess)",
+          "لأنها ترفع مستوى البروكالسيتونين في الدم",
+          "لأنها تسبب علامة Air Bronchogram",
+          "لأنها تزيد من سرعة طرد الصديد"
+        ],
+        correct: 0,
+        explanation: "بالضبط! شل الكحة الرطبة في مريض الالتهاب الرئوي يحول الفص الرئوي إلى مستنقع صديدي مغلق يؤدي لانسداد الشعب والـ Atelectasis والـ Lung Abscess."
+      }
+    ];
+
+    function renderQuiz() {
+      const container = document.getElementById('quizContainer');
+      container.innerHTML = QUIZ_QUESTIONS.map((item, idx) => `
+        <div class="step-line-card" style="direction:rtl; text-align:right; border-left:none; border-right:6px solid var(--primary);">
+          <h4 style="margin-bottom:0.65rem; color:var(--text-main);">${item.q}</h4>
+          <div style="display:flex; flex-direction:column; gap:0.45rem;">
+            ${item.options.map((opt, oIdx) => `
+              <button type="button" class="jump-chip" style="text-align:right; padding:0.55rem 0.85rem;" onclick="checkQuizAnswer(${idx}, ${oIdx})">
+                ${opt}
+              </button>
+            `).join('')}
+          </div>
+          <div id="quizFeedback-${idx}" style="margin-top:0.65rem; display:none;"></div>
+        </div>
+      `).join('');
+    }
+
+    function checkQuizAnswer(qIdx, selectedIdx) {
+      const item = QUIZ_QUESTIONS[qIdx];
+      const box = document.getElementById(`quizFeedback-${qIdx}`);
+      box.style.display = 'block';
+      if (selectedIdx === item.correct) {
+        box.className = 'safe-box';
+        box.innerHTML = `✅ <strong>إجابة صحيحة!</strong> ${item.explanation}`;
+      } else {
+        box.className = 'trap-box';
+        box.innerHTML = `❌ <strong>إجابة غير دقيقة.</strong> ${item.explanation}`;
+      }
+    }
+
+    /* INITIALIZE ALL CALCULATORS ON LOAD */
+    window.addEventListener('DOMContentLoaded', () => {
+      calcCurb65Engine();
+      calcPctBiomarker();
+      calcAuscultationDecoder();
+      calcRenalQtcGuard();
+      calcIcuVentEngine();
+      buildPneumoniaLegalNote();
+      generatePneumoniaRx();
+      renderQuiz();
+    });
+  </script>
+<div class="gp-review-stamp" style="margin-top:.8rem;font-size:12px;opacity:.85;text-align:center">آخر تعديل تقني: ٢٢/١٢/٢٠٢٦ · آخر مراجعة إكلينيكية: غير مسجّلة</div></body>
+</html>
