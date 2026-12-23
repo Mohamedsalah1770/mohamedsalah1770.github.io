@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a1020">
+<title>العناية المركزة — Critical Care | Salah Psych</title>
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  :root{
+    --bg:#0a1020; --bg2:#0e1626; --card:#121c2f; --card2:#16223a;
+    --line:#22304a; --line2:#2c3d5c;
+    --txt:#eef3fb; --muted:#9fb0c9; --dim:#7c8ea9;
+    --accent:#38bdf8; --accent2:#22d3ee; --gold:#fbbf24;
+    --radius:18px;
+  }
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--txt);
+    font-family:"Cairo","Segoe UI","Noto Kufi Arabic","Tahoma",system-ui,-apple-system,sans-serif;
+    -webkit-text-size-adjust:100%;}
+  body{min-height:100vh;background:
+      radial-gradient(1200px 600px at 80% -10%, #14233d 0%, rgba(10,16,32,0) 60%),
+      radial-gradient(900px 500px at 0% 0%, #101a2c 0%, rgba(10,16,32,0) 55%),
+      var(--bg);
+    line-height:1.7;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:100%;max-width:960px;margin:0 auto;padding:0 16px}
+
+  header.top{padding:22px 0 6px}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .home{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);
+    border:1px solid var(--line);background:rgba(255,255,255,.02);
+    padding:6px 12px;border-radius:999px;transition:.18s}
+  .home:hover{color:var(--txt);border-color:var(--line2);background:rgba(56,189,248,.08)}
+  .pill{font-size:12.5px;color:var(--accent);background:rgba(56,189,248,.10);
+    border:1px solid rgba(56,189,248,.28);padding:6px 12px;border-radius:999px;white-space:nowrap}
+
+  h1{margin:16px 0 6px;font-size:clamp(23px,6.2vw,34px);line-height:1.35;font-weight:800;letter-spacing:-.2px}
+  h1 .en{display:inline-block;font-size:.62em;font-weight:700;color:var(--accent);
+    letter-spacing:.3px;vertical-align:middle;margin-inline-start:8px;direction:ltr}
+  .sub{margin:0 0 4px;color:var(--muted);font-size:14.5px}
+  .sub .en{direction:ltr;unicode-bidi:isolate;color:var(--dim);font-size:.95em}
+  .rule{height:1px;background:linear-gradient(90deg,rgba(56,189,248,.55),rgba(56,189,248,0) 70%);
+    margin:16px 0 4px;border:0}
+
+  main{padding:10px 0 40px}
+  .grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:14px}
+  @media(min-width:720px){.grid{grid-template-columns:1fr 1fr;gap:16px}}
+
+  .card{position:relative;display:flex;flex-direction:column;gap:0;
+    background:linear-gradient(180deg,var(--card2),var(--card));
+    border:1px solid var(--line);border-radius:var(--radius);
+    padding:16px 16px 14px;transition:transform .16s,border-color .16s,box-shadow .16s;
+    overflow:hidden;min-width:0}
+  .card::after{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:3px;
+    background:linear-gradient(180deg,var(--accent),rgba(34,211,238,0));opacity:.55}
+  .card:hover,.card:focus-visible{border-color:var(--line2);transform:translateY(-2px);
+    box-shadow:0 12px 28px -18px rgba(56,189,248,.55);outline:none}
+  .card:active{transform:translateY(0)}
+
+  .head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .num{flex:0 0 auto;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;
+    font-size:15px;font-weight:800;color:#04121f;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 6px 14px -8px rgba(56,189,248,.9)}
+  .ico{flex:0 0 auto;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:18px;
+    background:rgba(255,255,255,.045);border:1px solid var(--line)}
+  .head .spacer{flex:1 1 auto;min-width:0}
+
+  h2{margin:0;font-size:17.5px;font-weight:800;line-height:1.5;overflow-wrap:anywhere}
+  .en2{margin:2px 0 8px;font-size:12.5px;font-weight:700;color:var(--accent);
+    direction:ltr;unicode-bidi:isolate;text-align:right;letter-spacing:.2px;overflow-wrap:anywhere}
+  .desc{margin:0 0 12px;font-size:13.8px;color:#c7d4e6;line-height:1.85;overflow-wrap:anywhere}
+  .desc b{color:#e8f1ff;font-weight:700}
+  .desc .en{color:var(--accent);direction:ltr;unicode-bidi:isolate;font-weight:600}
+
+  .meta{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto}
+  .meta span{font-size:11.5px;color:#cfe0f5;background:rgba(255,255,255,.05);
+    border:1px solid var(--line);border-radius:999px;padding:3px 9px;white-space:nowrap}
+  .meta span.q{color:#fde68a;background:rgba(251,191,36,.09);border-color:rgba(251,191,36,.28)}
+
+  .who{margin-top:9px;font-size:11.5px;color:var(--dim);line-height:1.6;overflow-wrap:anywhere}
+
+  .go{margin-top:12px;display:inline-flex;align-items:center;gap:7px;align-self:flex-start;
+    font-size:12.5px;font-weight:800;color:var(--accent);
+    background:rgba(56,189,248,.10);border:1px solid rgba(56,189,248,.30);
+    border-radius:999px;padding:6px 13px}
+  .card:hover .go{background:rgba(56,189,248,.18);border-color:rgba(56,189,248,.5)}
+  .go .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent)}
+
+  .note{margin-top:22px;padding:14px 16px;border:1px dashed var(--line2);border-radius:14px;
+    background:rgba(255,255,255,.02);color:var(--muted);font-size:12.8px;line-height:1.9}
+  .note b{color:#dbe7f7}
+
+  footer{padding:0 0 34px;color:var(--dim);font-size:11.5px;text-align:center}
+  footer a{color:var(--muted);border-bottom:1px dotted var(--line2)}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="bar">
+      <a class="home" href="/">الصفحة الرئيسية</a>
+      <span class="pill">٦ تطبيقات · ١٢٠ سؤال</span>
+    </div>
+    <h1>العناية المركزة <span class="en">Critical Care</span></h1>
+    <p class="sub">دليل تفاعلي + بنك أسئلة لكل محاضرة · <span class="en">Interactive guide &amp; question bank</span></p>
+    <hr class="rule">
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="grid">
+
+    <a class="card" href="01-tracheostomy.html">
+      <div class="head"><span class="num">١</span><span class="ico">🫁</span><span class="spacer"></span></div>
+      <h2>العناية بالشق الحنجري</h2>
+      <div class="en2">Tracheostomy Care &amp; Suctioning</div>
+      <p class="desc">الأساسيات وأنواع الأنابيب (tube types)، أجزاء الأنبوبة، العناية بالفتحة (<span class="en">stoma care</span>)، وشفط الإفرازات (<span class="en">suctioning</span>) بخطواته ومعاييره.</p>
+      <div class="meta"><span>٥ أقسام</span><span class="q">٢٠ سؤال</span></div>
+      <div class="who">د. ولاء شوقي جمعة — تمريض باطني وجراحي</div>
+      <div class="go"><span class="dot"></span>افتح التطبيق</div>
+    </a>
+
+    <a class="card" href="02-cardiac-defibrillation.html">
+      <div class="head"><span class="num">٢</span><span class="ico">⚡</span><span class="spacer"></span></div>
+      <h2>الصدمات الكهربائية للقلب</h2>
+      <div class="en2">Cardiac Defibrillation</div>
+      <p class="desc">الموجات والطاقة (<span class="en">waveforms &amp; energy</span>)، أنواع الأجهزة والـ<span class="en">AED</span>، الفرق بين <span class="en">cardioversion</span> والـ<span class="en">defibrillation</span>، وخطوات الصدمة بأمان ورعاية ما بعدها.</p>
+      <div class="meta"><span>٥ أقسام</span><span class="q">٢٠ سؤال</span></div>
+      <div class="who">د. مريم صبري شهاب — كلية التمريض جامعة دمياط</div>
+      <div class="go"><span class="dot"></span>افتح التطبيق</div>
+    </a>
+
+    <a class="card" href="03-mechanical-ventilation.html">
+      <div class="head"><span class="num">٣</span><span class="ico">🌬️</span><span class="spacer"></span></div>
+      <h2>التنفس الصناعي الميكانيكي</h2>
+      <div class="en2">Mechanical Ventilation</div>
+      <p class="desc">المصطلحات والأرقام، معايير الدخول على الجهاز، أنماط الحجم (<span class="en">volume modes</span>) والضغط (<span class="en">pressure modes</span>)، الترطيب والإنذارات (<span class="en">alarms</span>).</p>
+      <div class="meta"><span>٥ أقسام</span><span class="q">٢٠ سؤال</span></div>
+      <div class="who">د. مريم صبري شهاب — كلية التمريض جامعة دمياط</div>
+      <div class="go"><span class="dot"></span>افتح التطبيق</div>
+    </a>
+
+    <a class="card" href="04-medication-calculations.html">
+      <div class="head"><span class="num">٤</span><span class="ico">💉</span><span class="spacer"></span></div>
+      <h2>حسابات جرعات أدوية العناية المركزة</h2>
+      <div class="en2">Continuous IV Infusion &amp; Weight-Based Calculations</div>
+      <p class="desc">العوامل الثلاثة في الحساب، الجرعات بالساعة (<span class="en">per hour</span>) وبالدقيقة (<span class="en">per min</span>) وبالوزن (<span class="en">weight-based</span>)، مع حالات محلولة على <span class="en">dopamine · dobutamine · norepinephrine</span>.</p>
+      <div class="meta"><span>٤ أقسام</span><span class="q">٢٠ سؤال</span></div>
+      <div class="who">قسم تمريض الحالات الحرجة والطوارئ — جامعة دمياط</div>
+      <div class="go"><span class="dot"></span>افتح التطبيق</div>
+    </a>
+
+    <a class="card" href="05-chest-tube-care.html">
+      <div class="head"><span class="num">٥</span><span class="ico">🩻</span><span class="spacer"></span></div>
+      <h2>العناية بالأنبوبة الصدرية</h2>
+      <div class="en2">Chest Tube Care &amp; Pleural Drainage</div>
+      <p class="desc">التشريح والمصطلحات، مواضع الإدخال والمقاسات، أنظمة الزجاجات (<span class="en">water seal</span>)، الرعاية وتغيير الزجاجة، والإزالة مع تقييم <span class="en">STOP</span>.</p>
+      <div class="meta"><span>٥ أقسام</span><span class="q">٢٠ سؤال</span></div>
+      <div class="who">تمريض باطني وجراحي — كلية التمريض جامعة دمياط</div>
+      <div class="go"><span class="dot"></span>افتح التطبيق</div>
+    </a>
+
+    <a class="card" href="06-cvp-cvc.html">
+      <div class="head"><span class="num">٦</span><span class="ico">🩺</span><span class="spacer"></span></div>
+      <h2>القسطرة الوريدية المركزية وقياس CVP</h2>
+      <div class="en2">Central Venous Catheter (CVC) &amp; CVP Manometer</div>
+      <p class="desc">مواضع الإدخال ودواعيه، قياس <span class="en">CVP</span> بالمانومتر ونقطة الصفر (<span class="en">zero point</span>)، المضاعفات الخمسة، والغيار والعناية بالـ<span class="en">CVC</span>.</p>
+      <div class="meta"><span>٤ أقسام</span><span class="q">٢٠ سؤال</span></div>
+      <div class="who">أ.د. مريم صبري — كلية التمريض جامعة دمياط</div>
+      <div class="go"><span class="dot"></span>افتح التطبيق</div>
+    </a>
+
+  </div>
+
+  <div class="note">
+    كل تطبيق ملف مستقل يفتح لوحده، وفيه تاب «الاختبار التقييمي» بأسئلة MCQ مع تصحيح وشرح،
+    وزر تبديل الوضع الليلي/النهاري. الأفضل يفتح على <b>واي فاي أو نت سريع</b> لأن التطبيقات بتحمّل صورها من نفسها.
+  </div>
+</main>
+
+<footer class="wrap">
+  <a href="/">Salah Psych</a> · العناية المركزة
+</footer>
+
+</body>
+</html>
