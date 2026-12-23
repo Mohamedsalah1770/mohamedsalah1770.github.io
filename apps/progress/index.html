@@ -314,14 +314,15 @@ h1 .en{font-size:14px;font-weight:700;color:var(--mut);font-family:var(--mono);d
             (g.title_en && String(g.title_en).trim().toLowerCase() !== String(g.title || "").trim().toLowerCase()
               ? '<span class="en">' + esc(g.title_en) + '</span>' : '') + '</h2>' +
             '<div class="grp-pct"><span class="p">' + pctText(gPct) + '</span>' +
-            '<span>' + (gTotal ? num(gScore) + ' من ' + num(gTotal) + ' خطوة' +
-              (gActive ? ' · ' + num(gActive) + ' شغالة' : '') : '') +
-              (gClosedCount ? (gTotal ? ' · ' : '') + num(gClosedCount) + ' من ' + num(tasks.length) + ' مقفول' : '') +
+            '<span>' + (g.count && typeof g.count.done === 'number'
+              ? num(g.count.done) + ' من ' + num(g.count.total) + ' ' + esc(g.count.label || '')
+              : (gTotal ? num(gScore) + ' من ' + num(gTotal) + ' خطوة' +
+              (gActive ? ' · ' + num(gActive) + ' شغالة' : '') : '')) +
+              (gClosedCount ? ' · ' + num(gClosedCount) + ' من ' + num(tasks.length) + ' مقفول' : '') +
             '</span></div>' +
           '</div>' +
           '<div class="bar" role="progressbar" aria-valuenow="' + gPct + '" aria-valuemin="0" aria-valuemax="100" aria-label="' +
             esc(g.title || "") + '"><i style="width:' + gPct + '%"></i></div>' +
-          (g.count ? '<p class="cnt">' + num(g.count.done) + ' من ' + num(g.count.total) + '</p>' : '') +
           (g.note ? '<p class="gnote">' + esc(g.note) + '</p>' : '') +
           '<div class="tasks">' + tasksHtml + '</div>' +
         '</section>';
@@ -330,7 +331,9 @@ h1 .en{font-size:14px;font-weight:700;color:var(--mut);font-family:var(--mono);d
     el("jump").innerHTML = jumpHtml;
     el("groups").innerHTML = mainHtml || '<p class="empty">مفيش مجموعات في الداتا.</p>';
 
-    var ovPct = overallCount ? Math.round(overallSum / overallCount) : 0;
+    var ovPct = (typeof data.overall === "number" && isFinite(data.overall))
+      ? Math.max(0, Math.min(100, Math.round(data.overall)))
+      : (overallCount ? Math.round(overallSum / overallCount) : 0);
     el("ov-pct").innerHTML = num(ovPct) + '<small>' + PCT + '</small>';
     el("ov-bar").style.width = ovPct + "%";
     var ov = el("ov-steps");
