@@ -2872,6 +2872,70 @@ section.tab-panel > h2.section-title bdi,section.tab-panel > h2.section-title .e
 code.th-en{font:inherit;background:none;border:0;padding:0;margin:0;color:inherit;
  direction:ltr;unicode-bidi:isolate;font-size:.86em;opacity:.92}
 </style>
+
+<style id="aa-fix">
+/* ===== aa-fix 2026-12-23: contrast (static, replaces the runtime contrast script) ===== */
+:root{--on-primary:#ffffff}
+html[data-mode="dark"]{--on-primary:#04120c}
+/* English-term chips: the light-mode token was too light on its own tinted background */
+html[data-theme="cortex"][data-mode="light"]{--en-text:#2f27a0}
+html[data-theme="amygdala"][data-mode="light"]{--en-text:#8a0d2c}
+html[data-theme="gaba"][data-mode="light"]{--en-text:#0b5c2c}
+html[data-theme="hpa"][data-mode="light"]{--en-text:#7f3b06}
+html[data-theme="engine"][data-mode="light"]{--primary:#0b6b4f}
+html body .chip-btn.active,html body .subtab.active,html body .subtab-btn.active,
+html body .filter-pill.active,html body #tbx-big,html body .fc-pill.active,html body .step-badge{color:var(--on-primary)!important}
+html[data-mode="light"] body .nav-tab.active{color:#0f1b2e!important}
+html[data-mode="dark"] body .nav-tab.active{color:#ffffff!important}
+html[data-mode="light"] body .titr-num,html[data-mode="light"] body .alg-num{color:#f0fdf4!important}
+html[data-mode="dark"] body .titr-num,html[data-mode="dark"] body .alg-num{color:var(--on-primary)!important}
+
+html[data-theme="cortex"][data-mode="light"]{--primary:#2f27a0}
+html[data-theme="amygdala"][data-mode="light"]{--primary:#8a0d2c}
+html[data-theme="gaba"][data-mode="light"]{--primary:#0b5c2c}
+html[data-theme="hpa"][data-mode="light"]{--primary:#7f3b06}
+html[data-mode="light"] body #appVer{color:#2f5c44!important}
+html[data-mode="dark"] body #appVer{color:#a7f3d0!important}
+html[data-mode="light"] body header.app-header .util-btn.active{background:#0b5c2c!important;color:#ffffff!important;border-color:#0b5c2c!important}
+html[data-mode="dark"] body header.app-header .util-btn.active{background:var(--primary)!important;color:#04120c!important}
+html[data-mode="light"] body #tab-egypt-meds .med-card details.lpack-acc summary,html[data-mode="light"] body #tab-egypt-meds .med-card details.lpack-acc summary bdi,html[data-mode="light"] body #tab-egypt-meds .med-card details.lpack-acc .lpack-ghead{color:#0b2b1f!important}
+html[data-mode="light"] body #tab-egypt-meds .med-card details.lpack-acc .lpack-gcount{color:#475569!important}
+
+html[data-theme="cortex"][data-mode="light"]{--text-muted:#41456f;--accent:#0b5f75}
+html[data-theme="amygdala"][data-mode="light"]{--text-muted:#7e2b38;--accent:#8f3f06}
+html[data-theme="gaba"][data-mode="light"]{--text-muted:#2f5c44;--accent:#365314}
+html[data-theme="hpa"][data-mode="light"]{--text-muted:#5f4520;--accent:#9a3409}
+html[data-mode="light"] body #tab-protocol .titr-tag-rescue{background:rgba(159,18,57,.10)!important;color:#9f1239!important;border-color:#9f1239!important}
+html[data-mode="dark"] body #tab-protocol .titr-tag-rescue{color:#fda4af!important;border-color:#fda4af!important}
+
+html[data-mode="dark"] body .fig-node .n{color:var(--on-primary)!important}
+html[data-mode="dark"] body .fig-node.ok .n{color:#04120c!important}
+html[data-mode="dark"] body #dxw-root .dxw-btn{color:var(--on-primary)!important}
+html[data-mode="dark"] body #fcSrsBar #fcSrsStart{color:var(--on-primary)!important}
+html[data-mode="light"] body #fcSrsBar #fcSrsStart{color:#ffffff!important}
+html[data-mode="light"] body .rev-pill--hyp{color:#6b4f08!important}
+
+html[data-mode="dark"] body #dxw-root .dxw-btn.ghost{color:var(--text-primary)!important;background:transparent!important}
+html[data-mode="light"] body #dxw-root .dxw-btn.ghost{color:#0b2b1f!important;background:transparent!important}
+html[data-mode="dark"] body .mk-pill.active,html[data-mode="dark"] body .mk-pill.active span{color:var(--on-primary)!important}
+html[data-mode="light"] body .mk-pill.active,html[data-mode="light"] body .mk-pill.active span{color:#ffffff!important}
+body .rev-pill--hyp{color:#6b4f08!important}
+html[data-mode="light"] body .en-term.exp-target{color:#14532d!important;background:rgba(20,83,45,.12)!important}
+html[data-mode="dark"] body .en-term.exp-target{color:#86efac!important;background:rgba(134,239,172,.14)!important}
+
+html[data-mode="dark"] body .rev-flag .en-term.exp-target{color:#14532d!important;background:rgba(20,83,45,.10)!important}
+
+html[data-mode="dark"] body .ex-chip-btn,html[data-mode="dark"] body .ex-chip-btn span{color:#e6fff2!important}
+
+
+/* fig index: wrap table + fixed layout so headers never overlap at 320 */
+#tab-figs .fig-index-wrap{max-width:100%;overflow-x:auto}
+#tab-figs .fig-index{table-layout:fixed;width:100%!important}
+#tab-figs .fig-index th,#tab-figs .fig-index td{white-space:normal!important;overflow-wrap:break-word;word-break:break-word}
+#tab-figs .fig-index code.th-en{white-space:normal!important;overflow-wrap:break-word}
+/* en-term sitting on a primary chip inherits the chip's own text colour */
+html body .fig-step .t .en-term,html body .fig-node .n .en-term{color:inherit!important;background:transparent!important}
+</style>
 </head>
 <body>
 <a id="home-back" href="/" aria-label="رجوع للصفحة الرئيسية" style="position:fixed;top:10px;inset-inline-start:12px;z-index:9999;display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:999px;background:rgba(13,23,39,.92);color:#e8eff9;border:1px solid #24405f;font:600 14px/1.2 Cairo,system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.35)">→ رجوع للرئيسية</a>
@@ -4151,13 +4215,13 @@ code.th-en{font:inherit;background:none;border:0;padding:0;margin:0;color:inheri
 <section class="tab-panel" id="tab-figs">
  <h2 class="section-title">الرسومات — تلات رسمات بتلخّص بيولوجيا القلق في الدرس</h2>
  <p class="section-sub">تلات رسمات: المسار السريع والبطيء&#160;<span class="en-term">Fast &amp; Slow Pathways</span> للخوف المشروط، محور HPA والتغذية الراجعة السلبية، ودائرة الهلع الجذعية مقابل حلقة CSTC. كل عنصر جوه الرسمة اسمه موجود بالنص في تاباته الأصلية، والرسم كله جوه الملف — مفيش صور خارجية ولا مكتبات، ومفيش أرقام أو نسب مخترعة.</p>
- <table class="fig-index"><caption>فهرس الأشكال <span class="tag-term">Figures Index</span></caption>
+ <div class="fig-index-wrap"><table class="fig-index"><caption>فهرس الأشكال <span class="tag-term">Figures Index</span></caption>
  <thead><tr><th>الشكل <code class="th-en" data-no-decorate>Figure</code></th><th>اسم الرسمة <code class="th-en" data-no-decorate>Figure name</code></th><th>إيه اللي بتوضحه <code class="th-en" data-no-decorate>What it shows</code></th></tr></thead>
  <tbody>
  <tr><td>1</td><td>المسار السريع والبطيء <span class="en-term">Fast &amp; Slow Pathways</span></td><td>إزاي المنبه بيوصل للوزة مرتين: مرة مباشرة من الثالاموس ومرة عبر القشرة، وإزاي ITC بتقفل مخرج CeA.</td></tr>
  <tr><td>2</td><td>محور HPA</td><td>CRH ثم ACTH ثم كورتيزول، والرجوع السلبي على الحصين والوطاء.</td></tr>
  <tr><td>3</td><td>الهلع الجذعي مقابل CSTC</td><td>أربع أنوية بتطلّع نوبة الهلع جسمياً، مقابل حلقة CSTC كنموذج تعليمي للاجترار.</td></tr>
- </tbody></table>
+ </tbody></table></div>
 
  <div class="figcard">
  <div class="fig-h">شكل 1: المسار السريع والبطيء للخوف المشروط <span class="tag-term">Low Road / High Road</span></div>
