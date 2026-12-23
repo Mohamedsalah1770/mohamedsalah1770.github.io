@@ -269,7 +269,7 @@ h1 .en{font-size:14px;font-weight:700;color:var(--mut);font-family:var(--mono);d
         activeSteps += x.c.active;
       });
       var gClosedCount = scored.filter(function(x){ return x.t.closed === true; }).length;
-      var gNoTotal = !!(g.count && (g.count.total == null || g.count.total === 0));
+      var gNoTotal = !!(g.count && (g.count.status || g.count.done == null || g.count.total == null || g.count.total === 0));
       var gPct = gWeight ? Math.round(gWeighted / gWeight) : 0;
       if (g.count && typeof g.count.done === "number" && typeof g.count.total === "number" && g.count.total > 0) {
         gPct = Math.round(g.count.done / g.count.total * 100);
@@ -320,7 +320,9 @@ h1 .en{font-size:14px;font-weight:700;color:var(--mut);font-family:var(--mono);d
             '<div class="grp-pct"><span class="p">' + (gNoTotal ? '—' : pctText(gPct)) + '</span>' +
             '<span>' + (g.count && typeof g.count.done === 'number'
               ? (gNoTotal
-                  ? num(g.count.done) + ' ' + esc(g.count.label || '') + ' خلص · الإجمالي مش معروف'
+                  ? (g.count.status
+                      ? esc(g.count.status) + (g.count.total ? ' · ' + num(g.count.total) + ' ' + esc(g.count.label || '') : '')
+                      : num(g.count.done) + ' ' + esc(g.count.label || '') + ' خلص · الإجمالي مش معروف')
                   : num(g.count.done) + ' من ' + num(g.count.total) + ' ' + esc(g.count.label || ''))
               : (gTotal ? num(gDone) + ' خطوة خلصت' +
               (gActive ? ' · ' + num(gActive) + ' شغالة فيهم' : '') + ' · من ' + num(gTotal) + ' · الشغالة بنص' : '')) +
