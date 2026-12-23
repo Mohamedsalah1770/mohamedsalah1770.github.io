@@ -37,6 +37,7 @@ h1 .en{font-size:14px;font-weight:700;color:var(--mut);font-family:var(--mono);d
 .ov-cap{font-size:12.5px;color:var(--mut);margin-top:6px}
 .ov-meta{font-size:12.5px;color:var(--mut);margin-top:7px}
 .ov-meta b{color:var(--tx);font-weight:700}
+.ov-hint{margin:8px 0 0;font-size:12px;color:var(--mut);line-height:1.5}
 .ov-status{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:9px;font-size:12.5px;color:var(--mut)}
 .pill{display:inline-flex;align-items:center;gap:6px;border-radius:var(--r-pill);padding:3px 9px;font-size:12px;font-weight:700;border:1px solid #2b3d59;background:#0e1a2b;color:var(--mut)}
 .pill .d{width:8px;height:8px;border-radius:var(--r-pill);background:#5b6b82;flex:0 0 auto}
@@ -106,7 +107,7 @@ h1 .en{font-size:14px;font-weight:700;color:var(--mut);font-family:var(--mono);d
   .st.active{background:#fdf6e3;border-color:#c9a94a;color:#3a2c05}
   .st.active .sd{border-color:#a9822a;color:#a9822a}
   .ov-pct,.t-pct,.grp-pct .p{color:#1f7a58}
-  .sub,.ov-cap,.ov-meta,.grp-pct,.note,.foot{color:#333}
+  .sub,.ov-cap,.ov-meta,.ov-hint,.grp-pct,.note,.foot{color:#333}
   .cnt{color:#111}
 }
 </style>
@@ -126,11 +127,12 @@ h1 .en{font-size:14px;font-weight:700;color:var(--mut);font-family:var(--mono);d
   <section class="card overall" aria-label="الإجمالي">
     <div>
       <div class="ov-pct" id="ov-pct">—<small>٪</small></div>
-      <div class="ov-cap">إجمالي المشروع</div>
+      <div class="ov-cap">تقدم مرجّح</div>
     </div>
     <div>
       <div class="bar big"><i id="ov-bar"></i></div>
       <div class="ov-meta" id="ov-steps">…</div>
+      <p class="ov-hint">النسبة مرجّحة بعدد خطوات كل مهمة · العدّاد تحت عدد خطوات فعلي، فمش نفس الحساب.</p>
       <div class="ov-status">
         <span class="pill" id="net"><span class="d"></span><span id="net-t">بيتصل…</span></span>
         <span id="upd">آخر تحديث: —</span>
@@ -591,8 +593,8 @@ const FALLBACK = {
     el("ov-pct").innerHTML = num(ovPct) + '<small>٪</small>';
     el("ov-bar").style.width = ovPct + "%";
     var ov = el("ov-steps");
-    ov.innerHTML = '<b>' + num(doneSteps) + '</b> خطوة خلصت من <b>' + num(totalSteps) + '</b>' +
-      (activeSteps ? ' · <b>' + num(activeSteps) + '</b> شغالين دلوقتي' : '');
+    ov.innerHTML = '<b>' + num(doneSteps) + '</b> من <b>' + num(totalSteps) + '</b> خطوة خلصت' +
+      (activeSteps ? ' · <b>' + num(activeSteps) + '</b> شغالة دلوقتي' : '');
 
     el("upd").textContent = fmtUpdated(data.updated_at);
   }
