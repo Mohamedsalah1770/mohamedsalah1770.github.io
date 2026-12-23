@@ -2353,7 +2353,7 @@ html[data-theme="amygdala"][data-mode="light"] {
   --text-primary:#3b0a14;--text-secondary:#6b1d2c;--text-muted:#9f4553;
   --border-color:#fbcfd6;--border-strong:#e11d48;
   --primary:#be123c;--primary-hover:#9f1239;--primary-soft:rgba(190, 18, 60, 0.12);
-  --accent:#b45309;--accent-soft:rgba(180, 83, 9, 0.12);--hero-grad:linear-gradient(135deg, #3b0a14 0%, #be123c 55%, #b45309 100%);
+  --accent:#92400e;--accent-soft:rgba(180, 83, 9, 0.12);--hero-grad:linear-gradient(135deg, #3b0a14 0%, #be123c 55%, #b45309 100%);
   --en-bg:rgba(190, 18, 60, 0.2);--en-text:#be123c;--en-border:#be123c;
 }
 html[data-theme="amygdala"][data-mode="light"] .en-term { --pill-c:#be123c; }
@@ -2713,9 +2713,9 @@ html[data-theme="cartography"][data-mode="light"]{
   --bg-main:#f1f8f4; --bg-surface:#ffffff; --bg-elevated:#e4f1ea; --bg-subtle:#d3e8dd;
   --text-primary:#08211a; --text-secondary:#1f4438; --text-muted:#4a6f61;
   --border-color:#c3ded1; --border-strong:#0f8a66;
-  --primary:#0f7a5a; --primary-hover:#0b5f46; --primary-soft:#ccf5e6;
-  --accent:#b45309; --accent-soft:#fef3c7;
-  --warn:#b45309; --warn-soft:#fef3c7; --danger:#b91c1c; --danger-soft:#fee2e2;
+  --primary:#0E7157; --primary-hover:#0b5f46; --primary-soft:#ccf5e6;
+  --accent:#92400e; --accent-soft:#fef3c7;
+  --warn:#92400e; --warn-soft:#fef3c7; --danger:#b91c1c; --danger-soft:#fee2e2;
   --success:#047857; --success-soft:#d1fae5; --purple:#6d28d9; --purple-soft:#ede9fe;
   --hero-grad:linear-gradient(135deg,#062a20 0%,#0f7a5a 55%,#8a6512 100%);
   --shadow-sm:0 2px 8px rgba(15,122,90,.08); --shadow-md:0 8px 24px rgba(15,122,90,.14);
@@ -2747,7 +2747,7 @@ html[data-theme="dsm"][data-mode="light"]{
   --border-color:#e3d3b3; --border-strong:#a9741f;
   --primary:#96620f; --primary-hover:#7a4f0a; --primary-soft:#fbeccd;
   --accent:#0f766e; --accent-soft:#ccfbf1;
-  --warn:#b45309; --warn-soft:#fef3c7; --danger:#b91c1c; --danger-soft:#fee2e2;
+  --warn:#92400e; --warn-soft:#fef3c7; --danger:#b91c1c; --danger-soft:#fee2e2;
   --success:#047857; --success-soft:#d1fae5; --purple:#6d28d9; --purple-soft:#ede9fe;
   --hero-grad:linear-gradient(135deg,#3a2a10 0%,#8a5f16 55%,#0f5f52 100%);
   --shadow-sm:0 2px 8px rgba(150,98,15,.1); --shadow-md:0 8px 24px rgba(150,98,15,.16);
@@ -2779,7 +2779,7 @@ html[data-theme="rdoc"][data-mode="light"]{
   --border-color:#d6c7fc; --border-strong:#7c3aed;
   --primary:#6d28d9; --primary-hover:#4c1d95; --primary-soft:#ede9fe;
   --accent:#0284c7; --accent-soft:#e0f2fe;
-  --warn:#b45309; --warn-soft:#fef3c7; --danger:#b91c1c; --danger-soft:#fee2e2;
+  --warn:#92400e; --warn-soft:#fef3c7; --danger:#b91c1c; --danger-soft:#fee2e2;
   --success:#047857; --success-soft:#d1fae5; --purple:#9333ea; --purple-soft:#f3e8ff;
   --hero-grad:linear-gradient(135deg,#1b0a38 0%,#5b21b6 54%,#0284c7 100%);
   --shadow-sm:0 2px 8px rgba(109,40,217,.08); --shadow-md:0 8px 24px rgba(109,40,217,.14);
@@ -7986,8 +7986,27 @@ html[data-mode="light"] .nav-tab.active, html[data-mode="light"] .nav-tab.active
 #algoSvgM{display:none}
 @media(max-width:560px){ #algoSvg{display:none} #algoSvgM{display:block} }
 
+/* بند ١٠: طبقة تغميق على الهيرو — تضمن قراية النص فوق أي تدرّج في أي ثيم */
+.ophtho-hero-header{ position:relative; }
+.ophtho-hero-header::before{ content:''; position:absolute; inset:0; background:rgba(3,12,8,.58); pointer-events:none; }
+.ophtho-hero-header > *{ position:relative; z-index:1; }
+
+/* بند ١٠: مجموعة ألوان الهيرو — أي نص جوّه الهيرو ما يستخدمش توكن سطح */
+.ophtho-hero-header{ --text-primary:#ffffff; --text-secondary:#e8f6ef; --text-muted:#d9eee4;
+  --en-bg:rgba(255,255,255,.90); --en-text:#0b1f18; --en-border:rgba(255,255,255,.55);
+  --trade-bg:rgba(255,255,255,.90); --trade-text:#0b1f18; --trade-border:rgba(255,255,255,.55);
+  color:#ffffff; }
+.ophtho-hero-header :is(h1,h2,h3,h4,p,span,bdi,em,strong,small,li):not(.en-term):not(.trade-pill):not(.generic-pill):not(.math-pill):not(.hero-badge){ color:inherit; }
+.ophtho-hero-header .hero-badge{ color:#ffffff; }
+
+/* بند ١٠: شارة الهيرو في الفاتح — خلفية أغمق لنص أبيض مقروء */
+.hero-badge{ background:#0b1f18 !important; color:#ffffff !important; }
+html[data-mode="light"] th .th-en{ color:#475569; }
+
 /* بند ١٠: زر primary في الغامق — نص غامق على المينت */
 html[data-mode="dark"] .btn-primary{ color:#052e22 !important; }
+html[data-mode="dark"] .mk-pill.active{ color:#04231b !important; }
+html[data-mode="dark"] .ex-chip-btn{ color:#8ff0cd !important; }
 
 .ls-start{font-weight:800}
 .ls-lab{direction:ltr;unicode-bidi:isolate;display:inline-block;font-size:.76rem;color:var(--text-muted,#8aa0bd);font-weight:700;margin-inline-start:6px}
