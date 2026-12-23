@@ -99,20 +99,15 @@ for (const { id, at } of secIds) {
 const verRe = /(<p class="ver"[^>]*>[\s\S]*?·\s*)[٠-٩0-9]{1,2} [^<]{3,12} [٠-٩0-9]{4}([\s\S]*?<\/p>)/;
 if (verRe.test(out)) out = out.replace(verRe, `$1${dateAr}$2`);
 
-// 6) كارت «خط التقدم» — النسبة بتتقرا من apps/progress/progress.json بنفس معادلة الصفحة:
-//    round((خطوات خلصت + الخطوات الشغالة × ٠.٥) / كل الخطوات × ١٠٠). لو الملف مش موجود، الرقم بيتشال.
+// 6) كارت «خط التقدم» — الرقم بيتقري من data.overall في apps/progress/progress.json زي ما هو.
+//    مفيش حساب هنا خالص: الحساب في ملف واحد بس. لو overall مش موجود أو مش رقم، بنكتب «—».
 const progChipRe = /(<span class="n" data-progress>)[^<]*(<\/span>)/;
 if (progChipRe.test(out)) {
   let pct = null;
   try {
     const data = JSON.parse(readFileSync(new URL('../apps/progress/progress.json', import.meta.url), 'utf8'));
-    let done = 0, active = 0, total = 0;
-    for (const g of data.groups || []) for (const t of g.tasks || []) for (const st of t.steps || []) {
-      total++;
-      if (st === 'done') done++;
-      else if (st === 'active') active++;
-    }
-    if (total) pct = Math.round((done + active * 0.5) / total * 100);
+    const v = data.overall;
+    if (v !== undefined && v !== null && v !== '' && isFinite(+v)) pct = Math.round(+v);
   } catch { /* مفيش progress.json — منكتبش رقم من دماغنا */ }
   out = out.replace(progChipRe, pct === null ? '$1—$2' : `$1${ar(pct)}$2`);
 }
