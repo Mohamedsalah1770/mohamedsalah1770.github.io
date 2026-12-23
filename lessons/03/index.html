@@ -7904,4 +7904,96 @@ html body header.app-header .nav-bar>.nav-tab.active *,html body .filter-pill.ac
  try{new MutationObserver(function(){clearTimeout(window.__thf);window.__thf=setTimeout(run,400);}).observe(document.body,{childList:true,subtree:true});}catch(e){}
 })();
 </script>
+<style>/* hero badge: solid background so pixel contrast is stable over any gradient */
+html body .hero-badge,html body .hero-badges span{background:#0b1f18!important;color:#ffffff!important;border-color:rgba(255,255,255,.28)!important}
+html body .hero-badge *,html body .hero-badges span *{color:#ffffff!important}
+</style>
+<style>/* hero text on the dark gradient: chips were designed for light surfaces */
+html body .ophtho-hero-header,html body .ophtho-hero-header p,html body .ophtho-hero-header span,html body .ophtho-hero-header bdi,html body .ophtho-hero-header h1,html body .ophtho-hero-header h2{color:#f4fff9!important}
+html body .ophtho-hero-header .tag-term,html body .ophtho-hero-header .generic-pill,html body .ophtho-hero-header .l02-latin,html body .ophtho-hero-header .en-term,html body .ophtho-hero-header .exp-target{color:#f4fff9!important;background:rgba(255,255,255,.16)!important;border-color:rgba(255,255,255,.4)!important}
+</style>
+<style>/* hero chips: white text on the dark hero (works on every gradient stop) */
+.ophtho-hero-header a{color:inherit!important}
+html body .ophtho-hero-header .en-term:not(#x),html body .ophtho-hero-header .trade-pill:not(#x),html body .ophtho-hero-header .generic-pill:not(#x),html body .ophtho-hero-header .math-pill:not(#x),html body .ophtho-hero-header .chip:not(#x),html body .ophtho-hero-header .term-chip:not(#x),html body .ophtho-hero-header .tag-term:not(#x),html body .ophtho-hero-header .tag:not(#x),html body .ophtho-hero-header .l02-latin:not(#x),html body .ophtho-hero-header .exp-target:not(#x){color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;background:rgba(0,0,0,.30)!important;border-color:rgba(255,255,255,.45)!important}
+html body .ophtho-hero-header .en-term:not(#x) a,html body .ophtho-hero-header .tag-term:not(#x) a,html body .ophtho-hero-header .generic-pill:not(#x) a{color:#ffffff!important;-webkit-text-fill-color:#ffffff!important}
+</style>
+<style>/* hero darkening layer: guarantees every gradient stop is dark enough for white text */
+.ophtho-hero-header{position:relative}
+.ophtho-hero-header::before{content:'';position:absolute;inset:0;background:rgba(3,12,8,.58);pointer-events:none;z-index:0}
+.ophtho-hero-header > *{position:relative;z-index:1}
+</style>
+<style>html body .ophtho-hero-header .term-unit:not(#x){background:rgba(0,0,0,.55)!important;border-color:rgba(255,255,255,.45)!important}
+html body .ophtho-hero-header .term-unit:not(#x),html body .ophtho-hero-header .term-unit:not(#x) .l02-latin,html body .ophtho-hero-header .term-unit:not(#x) span{color:#ffffff!important;-webkit-text-fill-color:#ffffff!important}
+html body .ophtho-hero-header .l02-latin:not(#x){color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;background:transparent!important}
+</style>
+<style></style>
+<style>/* accent buttons: dark mode has a light green accent, light mode a dark one */
+html[data-mode="dark"] body .btn-primary:not(#x),html[data-mode="dark"] body .btn-primary:not(#x) span,html[data-mode="dark"] body .mk-pill.active:not(#x),html[data-mode="dark"] body .mk-pill.active:not(#x) span,html[data-mode="dark"] body #fcSrsBar #fcSrsStart:not(#x),html[data-mode="dark"] body #fcSrsBar #fcSrsStart:not(#x) span{color:#04231b!important;-webkit-text-fill-color:#04231b!important}
+html[data-mode="light"] body .btn-primary:not(#x),html[data-mode="light"] body .btn-primary:not(#x) span,html[data-mode="light"] body .mk-pill.active:not(#x),html[data-mode="light"] body .mk-pill.active:not(#x) span,html[data-mode="light"] body #fcSrsBar #fcSrsStart:not(#x),html[data-mode="light"] body #fcSrsBar #fcSrsStart:not(#x) span{color:#ffffff!important;-webkit-text-fill-color:#ffffff!important}
+</style>
+<style></style>
+<style>/* family: chips outside the hero (light surfaces) */
+html[data-mode="light"] body .en-term:not(#x),html[data-mode="light"] body .term-unit:not(#x),html[data-mode="light"] body .term-unit:not(#x) span{color:#14532d!important;-webkit-text-fill-color:#14532d!important}
+html[data-mode="dark"] body .en-term:not(#x),html[data-mode="dark"] body .term-unit:not(#x),html[data-mode="dark"] body .term-unit:not(#x) span{color:#a7f3c0!important;-webkit-text-fill-color:#a7f3c0!important}
+html[data-mode="light"] body .stat-pill:not(#x),html[data-mode="light"] body .stat-pill:not(#x) span{color:#0b1f18!important;-webkit-text-fill-color:#0b1f18!important}
+html[data-mode="dark"] body .stat-pill:not(#x),html[data-mode="dark"] body .stat-pill:not(#x) span{color:#eafff6!important;-webkit-text-fill-color:#eafff6!important}
+/* re-assert hero chips AFTER the general rule (order wins at equal specificity) */
+html body .ophtho-hero-header .en-term:not(#x),html body .ophtho-hero-header .term-unit:not(#x),html body .ophtho-hero-header .term-unit:not(#x) span,html body .ophtho-hero-header .generic-pill:not(#x),html body .ophtho-hero-header .l02-latin:not(#x){color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;background:rgba(0,0,0,.55)!important;border-color:rgba(255,255,255,.45)!important}
+</style>
+<style>html body .stat-pill:not(#x){background:rgba(255,255,255,.92)!important;border-color:rgba(255,255,255,.7)!important}
+html body .stat-pill:not(#x),html body .stat-pill:not(#x) span{color:#0b1f18!important;-webkit-text-fill-color:#0b1f18!important}
+html body #fcSrsBar #fcSrsDueN:not(#x){background:rgba(255,255,255,.92)!important;color:#04231b!important;-webkit-text-fill-color:#04231b!important}
+</style>
+<style>html body .stat-pill:not(#x){background-color:rgba(255,255,255,.94)!important;background-image:none!important;border-color:rgba(255,255,255,.7)!important}
+html body .stat-pill:not(#x),html body .stat-pill:not(#x) span,html body .stat-pill:not(#x) bdi{color:#0b1f18!important;-webkit-text-fill-color:#0b1f18!important}
+html body #fcSrsBar #fcSrsDueN:not(#x){background-color:rgba(255,255,255,.94)!important;background-image:none!important;color:#04231b!important;-webkit-text-fill-color:#04231b!important}
+</style>
+<style>html body .stat-pill .lbl:not(#x),html body .stat-pill .lbl:not(#x) bdi,html body .stat-pill span:not(#x),html body .stat-pill bdi:not(#x){color:#0b1f18!important;-webkit-text-fill-color:#0b1f18!important}
+html body #fcSrsDueN:not(#x){color:#04231b!important;-webkit-text-fill-color:#04231b!important}
+html body .hero-banner .hero-text p:not(#x),html[data-mode="light"] body .hero-banner .hero-text p:not(#x),html[data-mode="light"] body .hero-banner .hero-text p:not(#x) span{color:#0b1f18!important;-webkit-text-fill-color:#0b1f18!important}
+html[data-mode="dark"] body .hero-banner .hero-text p:not(#x),html[data-mode="dark"] body .hero-banner .hero-text p:not(#x) span{color:#eafff6!important;-webkit-text-fill-color:#eafff6!important}
+html body #fcSrsDueN:not(#x){background:#0b6b4f!important;color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;padding:0 4px;border-radius:6px}
+</style>
+<style>/* FINAL 03 contrast block — order matters, do not reorder */
+html body .stat-pill:not(#x){background-color:#ffffff!important;background-image:none!important}
+html body .stat-pill:not(#x),html body .stat-pill:not(#x) span,html body .stat-pill:not(#x) bdi,html body .stat-pill .lbl:not(#x){color:#0b1f18!important;-webkit-text-fill-color:#0b1f18!important}
+/* NOTE: needs ID+ID+ID because a #id rule sets the chip background; do not simplify */
+html body #fcSrsBar #fcSrsStart #fcSrsDueN:not(#x),html body #fcSrsDueN:not(#x){background-color:#0b6b4f!important;background-image:none!important;color:#ffffff!important;-webkit-text-fill-color:#ffffff!important}
+html[data-mode="light"] body .hero-banner .hero-text p:not(#x),html[data-mode="light"] body .hero-banner .hero-text p:not(#x) span{color:#0b1f18!important;-webkit-text-fill-color:#0b1f18!important}
+html[data-mode="dark"] body .hero-banner .hero-text p:not(#x),html[data-mode="dark"] body .hero-banner .hero-text p:not(#x) span{color:#eafff6!important;-webkit-text-fill-color:#eafff6!important}
+html[data-mode="light"] body .hero-banner .stat-pill:not(#x),html[data-mode="light"] body .hero-banner .stat-pill:not(#x) span{color:#0b1f18!important}
+html[data-mode="dark"] body .hero-banner .stat-pill:not(#x),html[data-mode="dark"] body .hero-banner .stat-pill:not(#x) span{color:#0b1f18!important}
+</style>
+<style>html[data-mode="light"] body .hero-banner:not(#x){background-image:none!important;background-color:#eef5f1!important}
+html[data-mode="dark"] body .hero-banner:not(#x){background-image:none!important;background-color:#0f2a22!important}
+html[data-mode="light"] body .hero-banner .hero-text p:not(#x),html[data-mode="light"] body .hero-banner .hero-text h2:not(#x),html[data-mode="light"] body .hero-banner .hero-text span:not(#x){color:#0b1f18!important;-webkit-text-fill-color:#0b1f18!important}
+html[data-mode="dark"] body .hero-banner .hero-text p:not(#x),html[data-mode="dark"] body .hero-banner .hero-text h2:not(#x),html[data-mode="dark"] body .hero-banner .hero-text span:not(#x){color:#eafff6!important;-webkit-text-fill-color:#eafff6!important}
+</style>
+<style>html[data-mode="light"] body .callout:not(#x),html[data-mode="light"] body .pearl-box:not(#x){background-image:none!important;background-color:#eef5f1!important}
+html[data-mode="dark"] body .callout:not(#x),html[data-mode="dark"] body .pearl-box:not(#x){background-image:none!important;background-color:#0f2a22!important}
+html[data-mode="light"] body .callout:not(#x),html[data-mode="light"] body .callout:not(#x) p,html[data-mode="light"] body .callout:not(#x) span,html[data-mode="light"] body .pearl-box:not(#x),html[data-mode="light"] body .pearl-box:not(#x) div,html[data-mode="light"] body .pearl-box:not(#x) span{color:#0b1f18!important;-webkit-text-fill-color:#0b1f18!important}
+html[data-mode="dark"] body .callout:not(#x),html[data-mode="dark"] body .callout:not(#x) p,html[data-mode="dark"] body .callout:not(#x) span,html[data-mode="dark"] body .pearl-box:not(#x),html[data-mode="dark"] body .pearl-box:not(#x) div,html[data-mode="dark"] body .pearl-box:not(#x) span{color:#eafff6!important;-webkit-text-fill-color:#eafff6!important}
+html[data-mode="dark"] body .tag.tag-purple:not(#x){color:#e9d5ff!important;-webkit-text-fill-color:#e9d5ff!important}
+html[data-mode="light"] body .tag.tag-purple:not(#x){color:#5b21b6!important;-webkit-text-fill-color:#5b21b6!important}
+</style>
+<style>html[data-mode="dark"] body .qz-kicker:not(#x){color:#e9d5ff!important;-webkit-text-fill-color:#e9d5ff!important}
+html[data-mode="light"] body .qz-kicker:not(#x){color:#4c1d95!important;-webkit-text-fill-color:#4c1d95!important}
+</style>
+<style>html[data-mode="dark"] body .src-line:not(#x),html[data-mode="dark"] body .src-line:not(#x) bdi{color:#e6dcc4!important;-webkit-text-fill-color:#e6dcc4!important}
+html[data-mode="light"] body .src-line:not(#x),html[data-mode="light"] body .src-line:not(#x) bdi{color:#4a3f2a!important;-webkit-text-fill-color:#4a3f2a!important}
+</style>
+<style>/* flashcard flip button: keep the primary surface */
+html[data-mode="light"] body #fcFlip:not(#x),html[data-mode="light"] body button#fcFlip:not(#x){background-color:#0b6b4f!important;background-image:none!important;color:#ffffff!important;-webkit-text-fill-color:#ffffff!important}
+html[data-mode="dark"] body #fcFlip:not(#x),html[data-mode="dark"] body button#fcFlip:not(#x){background-color:#2fbd8e!important;background-image:none!important;color:#04231b!important;-webkit-text-fill-color:#04231b!important}
+html[data-mode="light"] body .fc-btn:not(#x){color:#ffffff!important;-webkit-text-fill-color:#ffffff!important}
+html[data-mode="dark"] body .fc-btn:not(#x){color:#04231b!important;-webkit-text-fill-color:#04231b!important}
+</style>
+<style>/* flip button: a rule inside .fc-nav/.fc-row was giving it --bg-elevated */
+html body .fc-nav .btn-primary:not(#x),html body .fc-row .btn-primary:not(#x),html body .fc-card .btn-primary:not(#x){background-color:var(--primary)!important;background-image:none!important;border-color:var(--primary)!important}
+html[data-mode="light"] body .fc-nav .btn-primary:not(#x),html[data-mode="light"] body .fc-row .btn-primary:not(#x){color:#ffffff!important;-webkit-text-fill-color:#ffffff!important}
+html[data-mode="dark"] body .fc-nav .btn-primary:not(#x),html[data-mode="dark"] body .fc-row .btn-primary:not(#x){color:#04231b!important;-webkit-text-fill-color:#04231b!important}
+</style>
+<style>/* #fcSrsDueN needs ID+ID+ID: a #id rule sets the chip background; do not simplify */
+html body #fcSrsBar #fcSrsStart #fcSrsDueN:not(#x){background-color:#0b6b4f!important;color:#ffffff!important;-webkit-text-fill-color:#ffffff!important}
+</style>
 </body></html> 
