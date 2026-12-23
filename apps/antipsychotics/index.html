@@ -8044,5 +8044,138 @@ function pkgClose(e){var v=document.getElementById('pkgv');if(e&&e.target&&e.tar
 function pkgZoom(d,e){if(e)e.stopPropagation();pkgSet(PKGZ+(d>0?0.5:-0.5));}
 function pkgTap(e){e.stopPropagation();pkgSet(PKGZ>1?1:2);}
 </script>
+<style>
+/* ===== سلّم التدرج الدوائي — تاب مستقل ===== */
+#app .lad-wrap{max-width:1080px;margin:0 auto}
+.lad-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 12px}
+.lad-tab{font:inherit;font-size:.82em;font-weight:700;cursor:pointer;padding:7px 13px;border-radius:999px;
+  border:1px solid var(--border-color);background:var(--bg-surface);color:var(--text-secondary)}
+.lad-tab.on{background:var(--primary);border-color:var(--primary);color:#fff}
+.lad-hd{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;
+  border-bottom:2px solid var(--lad-c,var(--primary));padding-bottom:6px;margin-bottom:8px}
+.lad-h1{font-size:1.1em;font-weight:700;color:var(--lad-c,var(--primary));margin:0}
+.lad-h1en{font-size:.72em;color:var(--text-muted);direction:ltr;unicode-bidi:isolate}
+.lad-legend{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:.7em;color:var(--text-secondary);
+  background:var(--bg-elevated);border:1px solid var(--border-color);border-radius:10px;padding:6px 10px;margin-bottom:10px;line-height:1.5}
+.lad-legend b{color:var(--lad-c,var(--primary))}
+.lad-ladder{display:flex;flex-direction:column;gap:12px}
+.lad-rung{display:grid;grid-template-columns:58px 1fr;gap:10px;position:relative}
+.lad-g{position:relative;text-align:center}
+.lad-n{width:34px;height:34px;border-radius:50%;background:var(--lad-c,var(--primary));color:#fff;font-weight:700;
+  display:flex;align-items:center;justify-content:center;margin:0 auto 4px;font-size:.95em;position:relative;z-index:2}
+.lad-s{display:block;font-size:.66em;font-weight:700;color:var(--lad-c,var(--primary));line-height:1.2}
+.lad-se{display:block;font-size:.5em;color:var(--text-muted);direction:ltr;unicode-bidi:isolate;line-height:1.25;margin-top:2px}
+.lad-card{border:1px solid var(--border-color);border-inline-start:4px solid var(--lad-c,var(--primary));
+  border-radius:12px;background:var(--bg-surface);padding:10px 12px;min-width:0}
+.lad-t{width:100%;border-collapse:collapse;font-size:.8em}
+.lad-t th{text-align:start;font-size:.82em;color:var(--text-muted);border-bottom:1px solid var(--border-color);padding:3px 6px;font-weight:700}
+.lad-t td{padding:5px 6px;border-bottom:1px dotted var(--border-color);vertical-align:top;line-height:1.45}
+.lad-t tbody tr:last-child td{border-bottom:0}
+.lad-dr{font-weight:700}
+.lad-d{direction:ltr;unicode-bidi:isolate;font-weight:700;white-space:nowrap}
+.lad-src{direction:ltr;unicode-bidi:isolate;font-size:.86em;color:var(--text-muted);white-space:nowrap;margin-inline-start:.45em}
+.lad-bad{color:var(--danger);font-weight:700}
+.lad-note{font-size:.78em;color:var(--text-secondary);margin:8px 0 0;line-height:1.6}
+.lad-note b{color:var(--text-primary)}
+.lad-warn{background:var(--warn-soft);border:1px solid var(--warn);border-radius:9px;padding:6px 10px;
+  font-size:.76em;margin-top:8px;line-height:1.6;color:var(--text-primary)}
+.lad-list{margin:0;padding-inline-start:18px;font-size:.8em;line-height:1.65}
+.lad-list li{margin:4px 0}
+.lad-two{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.lad-sec{font-size:.8em;font-weight:700;color:var(--lad-c,var(--primary));margin:10px 0 4px}
+.lad-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px 18px}
+.lad-si{font-size:.78em;line-height:1.55;border-bottom:1px dotted var(--border-color);padding:4px 0}
+.lad-exp{font-size:.72em;color:var(--text-muted);margin-top:8px;border-top:1px dashed var(--border-color);padding-top:6px;line-height:1.6}
+.lad-exp b{color:var(--text-secondary)}
+.lad-ft{font-size:.68em;color:var(--text-muted);margin-top:14px;border-top:1px solid var(--border-color);padding-top:6px;line-height:1.6}
+@media (min-width:561px){
+  .lad-g::after{content:"";position:absolute;top:40px;bottom:-14px;left:50%;width:2px;background:var(--border-color);z-index:1}
+  .lad-rung:last-child .lad-g::after{display:none}
+}
+@media (max-width:560px){
+  .lad-t thead{display:none}
+  .lad-t,.lad-t tbody,.lad-t tr,.lad-t td{display:block;width:auto}
+  .lad-t tr{border:1px solid var(--border-color);border-radius:10px;padding:7px 9px;margin:8px 0;background:var(--bg-elevated)}
+  .lad-t td{border:0;padding:2px 0;font-size:1em}
+  .lad-t td:before{content:attr(data-l);display:block;font-size:.78em;color:var(--text-muted);font-weight:700;line-height:1.3}
+  .lad-t td.lad-dr:before{display:none}
+  .lad-h1{font-size:1.05em}
+  .lad-h1en{display:block;margin-top:2px}
+  .lad-rung{grid-template-columns:1fr;gap:6px}
+  .lad-g{display:flex;align-items:center;gap:8px;text-align:start}
+  .lad-n{margin:0;width:28px;height:28px;font-size:.85em}
+  .lad-s{font-size:.78em}.lad-se{font-size:.6em;margin:0}
+  .lad-two,.lad-grid{grid-template-columns:1fr}
+  .lad-card{padding:9px 10px}
+  .lad-t{font-size:.78em}
+}
+</style>
+<script>
+/* ===== سلّم التدرج الدوائي — بيانات وعرض ===== */
+var LAD = [{"id": "sz", "ar": "الفصام", "en": "Schizophrenia", "hue": "#0f766e", "rungs": [{"n": 1, "ar": "البداية", "en": "START", "type": "table", "head": ["الدوا", "أقل جرعة فعّالة — الحلقة الأولى", "المصدر"], "widths": ["34%", "46%", "20%"], "rows": [["Olanzapine أولانزابين", "<d>5 mg/day</d>", "M 8 Tab 1.1"], ["Risperidone ريسبيريدون", "<d>2 mg/day</d>", "M 8 Tab 1.1"], ["Aripiprazole أريببرازول", "<d>10 mg/day</d>", "M 8 Tab 1.1"], ["Quetiapine كويتيابين", "<d>150 mg/day</d>", "M 8 Tab 1.1"], ["Amisulpride أميسولبرايد", "<d>300 mg/day</d>", "M 8 Tab 1.1"], ["Paliperidone باليبيريدون", "<d>3 mg/day</d>", "M 8 Tab 1.1"], ["Lurasidone لوراسيدون", "<d>40 mg/day</d>", "M 8 Tab 1.1"], ["Cariprazine كاريبرازين", "<d>1.5 mg/day</d>", "M 8 Tab 1.1"], ["Haloperidol هالوبيريدول", "<d>2 mg/day</d>", "M 8 Tab 1.1"], ["Chlorpromazine كلوربرومازين", "<d>200 mg/day</d>", "M 8 Tab 1.1"]], "note": "<b>الحلقة الأولى أقل من المتعددة:</b> نفس الجدول بيدي جرعات أعلى للمرضى متعددي الحلقات (شوف ٢) <s>M 8 Tab 1.1</s>.", "nAr": "١"}, {"n": 2, "ar": "المدى", "en": "RANGE", "type": "table", "head": ["الدوا", "الجرعة في تعدد الحلقات", "المصدر"], "widths": ["34%", "46%", "20%"], "rows": [["Olanzapine", "<d>7.5 mg/day</d>", "M 8 Tab 1.1"], ["Risperidone", "<d>4 mg/day</d>", "M 8 Tab 1.1"], ["Quetiapine", "<d>300 mg/day</d> (IR) · <d>500 mg</d> (MR)", "M 8 Tab 1.1"], ["Amisulpride", "<d>400 mg/day</d>", "M 8 Tab 1.1"], ["Aripiprazole", "<d>10 mg/day</d>", "M 8 Tab 1.1"], ["Haloperidol", "<d>4 mg/day</d>", "M 8 Tab 1.1"], ["Chlorpromazine", "<d>300 mg/day</d>", "M 8 Tab 1.1"]], "note": "الجرعات دي «أقل جرعة فعّالة» مش سقف — ممكن يزيد لو الاستجابة ناقصة، لحد السقف المرخّص في المرحلة ٣ <s>M 8</s>.", "nAr": "٢"}, {"n": 3, "ar": "الأقصى", "en": "MAX", "type": "table", "head": ["الدوا", "أقصى جرعة مرخّصة (EMA)", "المصدر"], "widths": ["34%", "46%", "20%"], "rows": [["Olanzapine", "<d>20 mg/day</d>", "M 11 Tab 1.2"], ["Risperidone", "<d>16 mg/day</d>", "M 11 Tab 1.2"], ["Aripiprazole", "<d>30 mg/day</d>", "M 11 Tab 1.2"], ["Quetiapine", "<d>750 mg/day</d> (و<d>800 mg</d> MR)", "M 11 Tab 1.2"], ["Amisulpride", "<d>1200 mg/day</d>", "M 11 Tab 1.2"], ["Paliperidone", "<d>12 mg/day</d>", "M 11 Tab 1.2"], ["Lurasidone", "<d>160 mg/day</d> (هيدروكلوريد)", "M 11 Tab 1.2"], ["Cariprazine", "<d>6 mg/day</d>", "M 11 Tab 1.2"], ["Haloperidol", "<d>20 mg/day</d>", "M 11 Tab 1.2"], ["Chlorpromazine", "<d>1000 mg/day</d>", "M 11 Tab 1.2"], ["Clozapine", "<d>900 mg/day</d>", "M 11 Tab 1.2"]], "nAr": "٣"}, {"n": 4, "ar": "تقييم الاستجابة", "en": "RESPONSE CHECK", "type": "list", "items": ["<b>لو الاستجابة ناقصة:</b> قبل أي قرار اتأكد من الجرعة والمدة والالتزام — «تجربة كافية» بتشمل التلاتة <s>M 55</s>.", "<b>بعد فشل تجربتين كافيتين</b> من مضادات الذهان (وواحدة منهم SGA غير كلوزابين، والأفضل أولانزابين) يبقى كلوزابين هو الخطوة <s>M 53</s>.", "<b>تأخير الكلوزابين</b> بيقلّل الاستجابة ليه بعدين <s>M 45</s>."], "nAr": "٤"}, {"n": 5, "ar": "زيادة · تبديل · تعزيز", "en": "INCREASE · SWITCH · AUGMENT", "type": "table", "head": ["الخيار", "التفصيل", "المصدر"], "widths": ["20%", "58%", "22%"], "rows": [["كلوزابين (المقاومة)", "بعد فشل ≥<d>2</d> مضاد ذهان بجرعات ومدة كافية — ومع استبعاد المواد والأمراض العضوية", "M 53"], ["تعزيز الكلوزابين", "بعد تحسين الجرعة والتأكد من الالتزام ومستوى الدوا — تجربة تعزيز لحد <d>8–10</d> أسابيع", "M 53"], ["بدائل لو رفض الكلوزابين", "زيادة الجرعة · التبديل · إضافة دوا · أو المراقبة — والدليل على الأربعة محدود", "M 55"], ["جرعات عالية", "زيادة الجرعة فوق المدى مش مبنية على دليل قوي في المقاومة", "M 17"]], "nAr": "٥"}, {"n": 6, "ar": "السحب", "en": "WITHDRAWAL", "type": "list", "items": ["<b>الكلوزابين:</b> الوقف بيتم على مدى <d>4</d> أسابيع على الأقل — مش فجأة <s>S 196</s>.", "<b>أي تبديل بين مضادات الذهان:</b> التبديل التدريجي أفضل من المفاجئ <s>M 55</s>."], "nAr": "٦"}]}, {"id": "mania", "ar": "نوبة الهوس", "en": "Acute Mania", "hue": "#b45309", "rungs": [{"n": 1, "ar": "البداية", "en": "START", "type": "table", "head": ["الدوا", "جرعة البداية", "المصدر"], "widths": ["30%", "50%", "20%"], "rows": [["Aripiprazole أريببرازول", "<d>15 mg/day</d> — وأقل من <d>15</d> ممكن مايفعّلش", "M 311 Tab 2.6"], ["Olanzapine أولانزابين", "<d>10 mg/day</d>", "M 311 Tab 2.6"], ["Risperidone ريسبيريدون", "<d>2</d> أو <d>3 mg/day</d>", "M 311 Tab 2.6"], ["Quetiapine IR", "<d>100 mg/day</d> — وفيه دراسات بجرعات بداية أعلى", "M 311 Tab 2.6"], ["Quetiapine XL", "<d>300 mg/day</d> وبيزيد لـ<d>600</d> في اليوم التاني", "M 311 Tab 2.6"], ["Asenapine أسينابين", "<d>5 mg</d> مرتين يوميًا", "M 311 Tab 2.6"], ["Cariprazine كاريبرازين", "<d>3 mg/day</d>", "M 311 Tab 2.6"], ["Haloperidol هالوبيريدول", "<d>5–10 mg/day</d>", "M 311 Tab 2.6"], ["Lithium ليثيوم", "<d>400 mg/day</d> وبيزيد كل <d>3–4</d> أيام حسب المستوى (دراسة استخدمت <d>800</d> كبداية)", "M 311 Tab 2.6"], ["Carbamazepine كارمامازيبين", "<d>400 mg</d> MR مرتين يوميًا", "M 311 Tab 2.6"], ["Valproate فالبروات", "<d>250 mg</d> تلات مرات يوميًا (semi-sodium)", "M 311 Tab 2.6"]], "note": "<b>الأساس:</b> مزيج مضاد ذهان + مثبت مزاج أسرع وأقوى من كل واحد لوحده، وأغلب الأدلة بتفضّل المزيج كخيار أول في الهوس <s>M 311</s>.", "nAr": "١"}, {"n": 2, "ar": "المدى", "en": "RANGE", "type": "table", "head": ["الدوا", "الزيادة لحد", "المصدر"], "widths": ["30%", "50%", "20%"], "rows": [["Aripiprazole", "لحد <d>30 mg/day</d> حسب الحاجة", "M 311 Tab 2.6"], ["Olanzapine", "لحد <d>15</d> أو <d>20 mg/day</d>", "M 311 Tab 2.6"], ["Risperidone", "لحد <d>6 mg/day</d>", "M 311 Tab 2.6"], ["Quetiapine IR", "لحد <d>800 mg/day</d>", "M 311 Tab 2.6"], ["Quetiapine XL", "لحد <d>600 mg/day</d>", "M 311 Tab 2.6"], ["Asenapine", "لحد <d>10 mg</d> مرتين يوميًا", "M 311 Tab 2.6"], ["Cariprazine", "لحد <d>12 mg/day</d>", "M 311 Tab 2.6"], ["Haloperidol", "لحد <d>15 mg/day</d>", "M 311 Tab 2.6"], ["Carbamazepine", "لحد <d>800–1600 mg/day</d>", "M 311 Tab 2.6"], ["Valproate SR", "<d>15–30 mg/kg</d> يوميًا", "M 311 Tab 2.6"]], "nAr": "٢"}, {"n": 3, "ar": "الأقصى", "en": "MAX", "type": "table", "head": ["الدوا", "أقصى جرعة في الجدول", "المصدر"], "widths": ["30%", "50%", "20%"], "rows": [["Aripiprazole", "<d>30 mg/day</d>", "M 311 Tab 2.6"], ["Olanzapine", "<d>20 mg/day</d>", "M 311 Tab 2.6"], ["Risperidone", "<d>6 mg/day</d>", "M 311 Tab 2.6"], ["Quetiapine IR", "<d>800 mg/day</d>", "M 311 Tab 2.6"], ["Quetiapine XL", "<d>600 mg/day</d>", "M 311 Tab 2.6"], ["Cariprazine", "<d>12 mg/day</d>", "M 311 Tab 2.6"], ["Haloperidol", "<d>15 mg/day</d>", "M 311 Tab 2.6"], ["Lorazepam (بينزوديازيبين)", "لحد <d>4 mg/day</d> — وبعض المراكز بتستخدم أعلى", "M 311 Tab 2.6"], ["Clonazepam (بينزوديازيبين)", "لحد <d>8 mg/day</d>", "M 311 Tab 2.6"]], "note": "الأرقام دي هي سقوف الجرعات في جدول Maudsley للهوس <s>M 311 Tab 2.6</s> — والسقوف المرخّصة العامة لمضادات الذهان موجودة في سلّم الفصام <s>M 11 Tab 1.2</s>.", "nAr": "٣"}, {"n": 4, "ar": "تقييم الاستجابة", "en": "RESPONSE CHECK", "type": "list", "items": ["<b>المزيج أسرع:</b> مضاد ذهان + مثبت مزاج أسرع في الفعل من أي منهما لوحده <s>M 311</s>.", "<b>الليثيوم:</b> الزيادة بتتم كل <d>3–4</d> أيام حسب مستوى البلازما — مش بالجرعة العمياء <s>M 311</s>.", "<b>الكارمامازيبين:</b> الجرعة ممكن تحتاج زيادة بعد <d>2</d> أسبوع بسبب تحفيز الإنزيمات <s>M 311</s>."], "nAr": "٤"}, {"n": 5, "ar": "زيادة · تبديل · تعزيز", "en": "INCREASE · SWITCH · AUGMENT", "type": "table", "head": ["الخيار", "الجرعة", "المصدر"], "widths": ["30%", "50%", "20%"], "rows": [["Clozapine (للهوس المقاوم)", "خيار مثبت في الهوس/ثنائي القطب المقاوم — وفيه تقارير عن تدرّج سريع", "M 312 Tab 2.7"], ["Tamoxifen", "<d>20–140 mg/day</d> — دليل قوي كإضافة أو كدوا لوحده", "M 312 Tab 2.7"], ["Allopurinol", "<d>300–600 mg/day</d> كإضافة", "M 312 Tab 2.7"], ["Oxcarbazepine", "<d>300–3000 mg/day</d>", "M 312 Tab 2.7"], ["Levetiracetam", "لحد <d>1500 mg/day</d> كإضافة", "M 312 Tab 2.7"], ["Melatonin", "<d>6 mg/day</d> كإضافة — دليل أولي", "M 312 Tab 2.7"]], "note": "<b>لاموتريجين مش للهوس:</b> مفيش له نشاط في الهوس ومينفعش يستخدم فيه <s>M 311</s>.", "nAr": "٥"}, {"n": 6, "ar": "السحب", "en": "WITHDRAWAL", "type": "two", "left": ["<b>الليثيوم — تنزيل بطيء:</b> قلّل <d>200 mg</d> كل شهر لحد <d>800</d>، بعدها <d>100 mg</d> كل شهر لحد <d>400</d>، بعدها <d>50 mg</d> كل شهر لحد <d>100</d>، بعدها <d>25 mg</d> كل شهر لحد الوقف <s>M 333 Box 2.3</s>."], "right": ["<b>القاعدة العامة:</b> أول تخفيض <d>10–25%</d> من الجرعة الحالية، ومتابعة الأعراض <d>4</d> أسابيع على الأقل قبل الخطوة اللي بعدها <s>M 333</s>.", "<b>الوقف السريع</b> بيرفع خطر الانتكاس وأعراض الانسحاب <s>M 333</s>."], "nAr": "٦"}]}, {"id": "bipdep", "ar": "الاكتئاب ثنائي القطب", "en": "Bipolar Depression", "hue": "#4338ca", "rungs": [{"n": 1, "ar": "البداية", "en": "START", "type": "table", "head": ["الدوا", "جرعة البداية", "المصدر"], "widths": ["30%", "50%", "20%"], "rows": [["Quetiapine كويتيابين", "<d>300 mg/day</d> — وده اللي عليه أكبر دليل", "M 321 Tab 2.9"], ["Lamotrigine لاموتريجين", "<d>50 mg/day</d> — وبيتدرّج ببطء عشان خطر الطفح", "M 320 Tab 2.9"], ["Lithium ليثيوم", "فعّال في الاكتئاب ثنائي القطب بس الدليل عليه أضعف من الهوس", "M 320 Tab 2.9"]], "warn": "<b>مضادات الاكتئاب لوحدها ممنوعة:</b> «unopposed» antidepressant في ثنائي القطب بترفع خطر الانقلاب للهوس والدوران السريع <s>M 321 Tab 2.10</s>.", "nAr": "١"}, {"n": 2, "ar": "المدى", "en": "RANGE", "type": "table", "head": ["الدوا", "خطوات الزيادة", "المصدر"], "widths": ["30%", "50%", "20%"], "rows": [["Quetiapine", "<d>300</d> ثم <d>600 mg/day</d> — التجارب الكبيرة استخدمت الجرعتين", "M 321 Tab 2.9"], ["Lamotrigine", "<d>50</d> ثم <d>200 mg/day</d> — والـ<d>200</d> غالبًا أفضل", "M 320 Tab 2.9"]], "nAr": "٢"}, {"n": 3, "ar": "الأقصى", "en": "MAX", "type": "table", "head": ["الدوا", "أقصى جرعة", "المصدر"], "widths": ["30%", "50%", "20%"], "rows": [["Quetiapine", "<d>600 mg/day</d> (الجرعة اللي عليها التجارب)", "M 321 Tab 2.9"], ["Lamotrigine", "<d>200 mg/day</d> أفضل من <d>50</d> — وفي أمريكا استُخدم لحد <d>1200 mg/day</d> (المتوسط ~<d>250</d>)", "M 320 Tab 2.9"]], "note": "جرعة اللاموتريجين بتتحدد بالتحمّل وسرعة التدرّج — والطفح الجلدي مرتبط بسرعة الزيادة <s>M 320</s>.", "nAr": "٣"}, {"n": 4, "ar": "تقييم الاستجابة", "en": "RESPONSE CHECK", "type": "list", "items": ["<b>الكويتيابين</b> مش بيرفع خطر الانقلاب للهوس <s>M 321</s>.", "<b>اللاموتريجين</b> مابيعملش switch ولا rapid cycling <s>M 320</s>.", "<b>مضادات الاكتئاب</b> أقل فعالية في ثنائي القطب منها في أحادي القطب — والجرعة ممكن تكون عامل <s>M 321</s>."], "nAr": "٤"}, {"n": 5, "ar": "زيادة · تبديل · تعزيز", "en": "INCREASE · SWITCH · AUGMENT", "type": "table", "head": ["الخيار", "التفصيل", "المصدر"], "widths": ["24%", "56%", "20%"], "rows": [["لاموتريجين + كويتيابين", "توليفة عليها دليل قوي <b>robust efficacy</b>", "M 320"], ["لاموتريجين + ليثيوم", "اللاموتريجين ممكن يكون إضافة للليثيوم أو بديل ليه في الحمل", "M 320"], ["ليثيوم", "بيقلّل خطر الانتحار وعنده دليل على منع انتكاس الاكتئاب", "M 320"], ["مضاد اكتئاب قصير المدى", "fluoxetine أو venlafaxine أو moclobemide ممكن يكونوا آمنين كفاية لفترة قصيرة", "M 321 Tab 2.10"]], "nAr": "٥"}, {"n": 6, "ar": "السحب", "en": "WITHDRAWAL", "type": "list", "items": ["<b>الليثيوم:</b> تنزيل بطيء — <d>200 mg</d> كل شهر لحد <d>800</d>، ثم <d>100</d> لحد <d>400</d>، ثم <d>50</d> لحد <d>100</d>، ثم <d>25</d> لحد الوقف <s>M 333 Box 2.3</s>.", "<b>أي مثبت مزاج:</b> أول خطوة <d>10–25%</d> ومتابعة <d>4</d> أسابيع على الأقل <s>M 333</s>."], "nAr": "٦"}]}];
+var LAD_CUR = (LAD[0]||{}).id;
+var LAD_VIEW = 'ladder';
+var LAD_OLD = (typeof VIEWS!=='undefined' && VIEWS[LAD_VIEW]) ? VIEWS[LAD_VIEW] : null;
+var LAD_MODE = 'new';
+function ladMode(m){ LAD_MODE = m; render(LAD_VIEW); }
+function ladSet(id){ LAD_CUR = id; render('ladder'); }
+function ladX(s){
+  return String(s)
+    .replace(/<d>/g,'<span class="lad-d">').replace(/<\/d>/g,'</span>')
+    .replace(/<s>/g,' <span class="lad-src">').replace(/<\/s>/g,'</span>')
+    .replace(/<bad>/g,'<span class="lad-bad">').replace(/<\/bad>/g,'</span>');
+}
+function ladTbl(r){
+  var h='<div class="lad-tw"><table class="lad-t" data-stacked="1"><thead><tr>';
+  h+=r.head.map(function(t,i){ var w=(r.widths&&r.widths[i])?' style="width:'+r.widths[i]+'"':''; return '<th'+w+'>'+ladX(t)+'</th>'; }).join('');
+  h+='</tr></thead><tbody>';
+  h+=r.rows.map(function(row){
+    return '<tr>'+row.map(function(c,i){
+      var lab=(r.head[i]||'').replace(/<[^>]+>/g,'');
+      return '<td'+(i===0?' class="lad-dr"':'')+' data-l="'+lab+'">'+ladX(c)+'</td>';
+    }).join('')+'</tr>';
+  }).join('');
+  return h+'</tbody></table></div>';
+}
+function ladRung(r){
+  var body='';
+  if(r.type==='table') body=ladTbl(r);
+  else if(r.type==='list') body='<ul class="lad-list">'+r.items.map(function(x){return '<li>'+ladX(x)+'</li>';}).join('')+'</ul>';
+  else if(r.type==='two') body='<div class="lad-two"><ul class="lad-list">'+r.left.map(function(x){return '<li>'+ladX(x)+'</li>';}).join('')+
+      '</ul><ul class="lad-list">'+r.right.map(function(x){return '<li>'+ladX(x)+'</li>';}).join('')+'</ul></div>';
+  if(r.second){
+    body+='<div class="lad-sec">'+ladX(r.second.title)+' <span class="lad-src">'+ladX(r.second.src)+'</span></div>';
+    body+='<div class="lad-grid">'+r.second.items.map(function(x){return '<div class="lad-si">'+ladX(x)+'</div>';}).join('')+'</div>';
+  }
+  if(r.note) body+='<p class="lad-note">'+ladX(r.note)+'</p>';
+  if(r.warn) body+='<div class="lad-warn">'+ladX(r.warn)+'</div>';
+  if(r.exp) body+='<div class="lad-exp">'+ladX(r.exp)+'</div>';
+  return '<div class="lad-rung"><div class="lad-g"><div class="lad-n">'+r.nAr+'</div><span class="lad-s">'+r.ar+'</span><span class="lad-se">'+r.en+'</span></div>'+
+         '<div class="lad-card">'+body+'</div></div>';
+}
+function ladderHTML(){
+  var modeTabs='<div class="lad-tabs" style="margin-bottom:10px">'+
+    '<button class="lad-tab'+(LAD_MODE!=='old'?' on':'')+'" onclick="ladMode(\'new\')">سلّم الاضطرابات</button>'+
+    (LAD_OLD?'<button class="lad-tab'+(LAD_MODE==='old'?' on':'')+'" onclick="ladMode(\'old\')">عرض بالدوا</button>':'')+
+    '</div>';
+  if(LAD_MODE==='old' && LAD_OLD) return '<div class="lad-wrap">'+modeTabs+'</div>'+LAD_OLD();
+  var d = LAD.filter(function(x){ return x.id===LAD_CUR; })[0] || LAD[0];
+  if(!d) return '<div class="lad-wrap"><p class="lad-note">مفيش بيانات سلّم.</p></div>';
+  var tabs = LAD.map(function(x){
+    return '<button class="lad-tab'+(x.id===d.id?' on':'')+'" onclick="ladSet(\''+x.id+'\')">'+x.ar+'</button>';
+  }).join('');
+  var body = d.rungs.map(ladRung).join('');
+  return '<div class="lad-wrap">'+modeTabs+
+    '<div class="lad-tabs">'+tabs+'</div>'+
+    '<div class="lad-hd"><h2 class="lad-h1">'+d.ar+' <span class="lad-h1en">'+d.en+'</span></h2></div>'+
+    '<div class="lad-legend"><span><b>M</b> = Maudsley 15e (2025) — والرقم بعدها صفحة مطبوعة</span>'+
+      '<span><b>S</b> = Stahl Prescriber\u2019s Guide 8e (2024) — والرقم صفحة مطبوعة</span>'+
+      '<span><b>Box / Tab</b> = رقم الصندوق أو الجدول في نفس المصدر</span></div>'+
+    '<div class="lad-ladder">'+body+'</div>'+
+    '<div class="lad-ft">المصادر: The Maudsley Prescribing Guidelines in Psychiatry, 15th ed. (2025) · Stahl\u2019s Essential Psychopharmacology: Prescriber\u2019s Guide, 8th ed. (2024) — كل رقم جنبه مصدره، واللي مش في المصدر مكتوب «مش في المصدر».</div>'+
+  '</div>';
+}
+try { VIEWS[LAD_VIEW] = ladderHTML; } catch(e) { window.VIEWS && (window.VIEWS[LAD_VIEW] = ladderHTML); }
+</script>
 </body>
 </html>
