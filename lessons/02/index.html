@@ -13216,7 +13216,7 @@ html body .l02-latin:not(#x) bdi:not(#x),html body .term-unit:not(#x) bdi:not(#x
 <style id="dxw-bidi-final-css">
 html body .ltr-iso[dir="ltr"]:not(#x){unicode-bidi:isolate!important;direction:ltr!important;white-space:normal}
 </style>
-<style id="dxw-num-css">bdi.dxw-num{unicode-bidi:isolate-override!important;direction:ltr!important;white-space:nowrap}</style>
+<style id="dxw-num-css">bdi.dxw-num{unicode-bidi:isolate-override!important;direction:ltr!important;white-space:nowrap}bdi.dxw-cite{unicode-bidi:isolate!important;direction:ltr!important}</style>
 <script id="dxw-num-wrap">
 (function(){
   if(window.__dxwNumWrap) return; window.__dxwNumWrap=1;
@@ -13227,14 +13227,13 @@ html body .ltr-iso[dir="ltr"]:not(#x){unicode-bidi:isolate!important;direction:l
     RE.lastIndex=0; if(!RE.test(v)) return;
     var p=t.parentNode; if(!p) return;
     var tag=p.nodeName;
-    if(tag==='SCRIPT'||tag==='STYLE'||tag==='BDI'||tag==='TEXTAREA') return;
-    if(p.closest && p.closest('bdi.dxw-num')) return;
+    if(tag==='SCRIPT'||tag==='STYLE'||tag==='TEXTAREA') return;
+    if(p.closest && p.closest('bdi.dxw-num,bdi.dxw-cite')) return;
     RE.lastIndex=0;
     var frag=document.createDocumentFragment(),last=0,m;
     while((m=RE.exec(v))){
       var s=m.index, e=s+m[0].length, txt=m[0];
-      var arabic=ARD.test(txt);
-      if(!arabic){
+      if(!ARD.test(txt)){
         var ctx=v.slice(Math.max(0,s-18),Math.min(v.length,e+18));
         if(!ARA.test(ctx)) continue;
       }
@@ -13246,16 +13245,57 @@ html body .ltr-iso[dir="ltr"]:not(#x){unicode-bidi:isolate!important;direction:l
     if(last<v.length) frag.appendChild(document.createTextNode(v.slice(last)));
     p.replaceChild(frag,t);
   }
+  function mergeCite(el){
+    if(!el||el.querySelector('bdi.dxw-cite')) return 0;
+    var txt=el.textContent||'';
+    if(!/[A-Za-z]/.test(txt)) return 0;
+    var lastAr=-1;
+    for(var i=0;i<txt.length;i++){ if(ARA.test(txt.charAt(i))) lastAr=i; }
+    var L=-1;
+    for(var j=lastAr+1;j<txt.length;j++){ if(/[A-Za-z]/.test(txt.charAt(j))){ L=j; break; } }
+    if(L<0) return 0;
+    var cut=L;
+    while(cut>0 && /[\s(\[]/.test(txt.charAt(cut-1))) cut--;
+    if(cut<=0) return 0;
+    var tail=txt.slice(cut);
+    if(tail.length<12 && !/[0-9]/.test(tail)) return 0;
+    if(!/[0-9]/.test(tail) && tail.length<25) return 0;
+    var acc=0,node=null,off=0;
+    for(var n=el.firstChild;n;n=n.nextSibling){
+      var len=(n.textContent||'').length;
+      if(acc+len>cut){ node=n; off=cut-acc; break; }
+      acc+=len;
+    }
+    if(!node) return 0;
+    var start=node;
+    if(node.nodeType===3){ if(off>0) start=node.splitText(off); }
+    else if(off>0){ start=node.nextSibling; }
+    if(!start) return 0;
+    var b=document.createElement('bdi'); b.className='dxw-cite'; b.setAttribute('dir','ltr');
+    el.insertBefore(b,start);
+    var cur=start;
+    while(cur){ var nx=cur.nextSibling; b.appendChild(cur); cur=nx; }
+    if(!(b.textContent||'').trim()){ b.parentNode.removeChild(b); return 0; }
+    return 1;
+  }
   function walk(root){
     if(!root) return;
     if(root.nodeType===3){ fixNode(root); return; }
     if(root.nodeType!==1) return;
-    if(root.classList && root.classList.contains('dxw-num')) return;
+    if(root.classList && (root.classList.contains('dxw-num')||root.classList.contains('dxw-cite'))) return;
     var tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null,false),n,batch=[];
     while(n=tw.nextNode()) batch.push(n);
     for(var i=0;i<batch.length;i++) fixNode(batch[i]);
   }
-  function boot(){ try{ walk(document.body); }catch(e){} }
+  function cites(root){
+    try{
+      var scope=(root&&root.querySelectorAll)?root:document;
+      var els=[].slice.call(scope.querySelectorAll('.dxw-src,cite,.ref,.src-chip,.rev-cite,.rev-v'));
+      if(scope.matches && scope.matches('.dxw-src,cite,.ref,.src-chip,.rev-cite,.rev-v')) els.push(scope);
+      for(var i=0;i<els.length;i++){ try{ mergeCite(els[i]); }catch(e){} }
+    }catch(e){}
+  }
+  function boot(){ try{ walk(document.body); cites(document); }catch(e){} }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
   setTimeout(boot,400); setTimeout(boot,1500); setTimeout(boot,4000);
   new MutationObserver(function(muts){
@@ -13264,12 +13304,15 @@ html body .ltr-iso[dir="ltr"]:not(#x){unicode-bidi:isolate!important;direction:l
       if(mu.type==='characterData'){ fixNode(mu.target); continue; }
       for(var j=0;j<mu.addedNodes.length;j++){
         var nd=mu.addedNodes[j];
-        if(nd.nodeType===1) walk(nd); else if(nd.nodeType===3) fixNode(nd);
+        if(nd.nodeType===1){ walk(nd); cites(nd); } else if(nd.nodeType===3) fixNode(nd);
       }
     }
   }).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
 })();
 </script>
+
+
+
 
 </body>
 </html>
