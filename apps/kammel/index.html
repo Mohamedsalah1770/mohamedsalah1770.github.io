@@ -152,6 +152,8 @@
   .dayline h2{font-size:15px;margin:0 0 10px;font-weight:700}
   .dayline textarea{width:100%;min-height:88px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px;color:var(--text);font-family:inherit;font-size:14px;line-height:1.75;resize:vertical}
   .saved{font-size:11.5px;color:var(--soft);margin:8px 0 0;min-height:16px}
+  input[type=url],input[type=time],#lib-input{direction:ltr;text-align:left;unicode-bidi:plaintext}
+  .sync-note{font-size:11px;color:var(--soft);margin:4px 0 0;min-height:14px}
 </style>
 <style>
   /* ---------- training ---------- */
@@ -412,6 +414,7 @@
         <h2>اكتب سطر عن اليوم</h2>
         <textarea id="dayline" maxlength="600" placeholder="سطر واحد… أي حاجة."></textarea>
         <p class="saved" id="dayline-saved"></p>
+        <p class="sync-note" id="sync-note"></p>
       </div>
     </section>
 
@@ -450,13 +453,13 @@
           </div>
           <button class="sw" id="remind-sw" aria-pressed="false" aria-label="تشغيل تنبيه الوعي"></button>
         </div>
-        <div class="field"><label>الوقت</label><input type="time" id="remind-time" value="21:00"></div>
+        <div class="field"><label>الوقت</label><input type="time" id="remind-time" dir="ltr" value="21:00"></div>
         <p class="sect-note" id="remind-note"></p>
       </div>
       <div class="panel">
         <h2>مكتبتك</h2>
         <p>لو حابب تحط لينك مكتبتك على درايف، هيظهر كزرار في «قراءة اليوم». مفيش محتوى بيتجاب لوحده.</p>
-        <div class="field"><input type="url" id="lib-input" placeholder="https://drive.google.com/…"></div>
+        <div class="field"><input type="url" id="lib-input" dir="ltr" placeholder="https://drive.google.com/…"></div>
       </div>
       <div class="panel">
         <h2>نسخة احتياطية</h2>
@@ -805,7 +808,7 @@
       }),
       open:{}, days:{}, retired:[],
       settings:{ remindOn:false, remindTime:'21:00', lib:'' },
-      lastRemind:''
+      lastRemind:'', synced:{}, queue:[]
     };
   }
   function migrate(s){
@@ -820,6 +823,8 @@
     if (!s.settings.remindTime) s.settings.remindTime = '21:00';
     if (typeof s.settings.lib !== 'string') s.settings.lib = '';
     if (typeof s.lastRemind !== 'string') s.lastRemind = '';
+    if (!s.synced || typeof s.synced !== 'object') s.synced = {};
+    if (!Array.isArray(s.queue)) s.queue = [];
     s.habits.forEach(function(h){
       if (!h.icon || !ICONS[h.icon]) h.icon = 'star';
       if (!h.color) h.color = '#63c39b';
@@ -1906,6 +1911,7 @@
     });
   }
   $('sum-btn').addEventListener('click', function(){
+    syncDay();
     var note = $('sum-note');
     copyText(summaryText()).then(function(){
       note.textContent = 'اتنسخ';
@@ -1914,6 +1920,72 @@
       note.textContent = 'مش قادر أنسخ — جرّب تاني.';
     });
   });
+
+  // ---------- sync to sheet ----------
+  var SYNC_URL = 'https://script.google.com/macros/s/AKfycbzv4ksiac2CG7N_IkkFoSGgOCATt-M9lxpVXaLKMVTrA0qLV-lBxARdYcWwtKWpYXaWSA/exec';
+
+  function sentAt(){
+    var d = new Date();
+    return keyOf(d) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+  }
+  function buildPayload(k){
+    var d = state.days[k] || {};
+    var habits = state.habits.map(function(h){
+      var ok = !!(d.floor && d.floor[h.id]);
+      return h.name + ' ' + (ok ? '✓' : '✗');
+    }).join(' · ');
+    var st = (d.mood && d.mood.chips && d.mood.chips.length) ? d.mood.chips.join(' · ') : '';
+    var noticed = 0, i;
+    for (i = 0; i < 7; i++){
+      var dd = state.days[keyShift(-i)];
+      if (dd && dd.exercises && dd.exercises.some(function(x){ return x.k === 'notice'; })) noticed++;
+    }
+    var last = null;
+    for (i = 0; i < 7 && !last; i++){
+      var d2 = state.days[keyShift(-i)];
+      if (d2 && d2.exercises && d2.exercises.length) last = d2.exercises[d2.exercises.length - 1];
+    }
+    var card = '';
+    if (last){ var ex = exByKey(last.k); card = ex ? ex.title : last.k; }
+    return { date:k, habits:habits, state:st, line:(d.line || '').trim(), noticed:noticed, card:card, sent_at:sentAt() };
+  }
+  function markSent(payload){
+    state.synced[payload.date] = true;
+    state.queue = (state.queue || []).filter(function(q){ return q.date !== payload.date; });
+    save();
+    var n = $('sync-note');
+    if (n && payload.date === todayKey()) n.textContent = '';
+  }
+  function queueRow(payload){
+    if (state.synced[payload.date]) return;
+    state.queue = (state.queue || []).filter(function(q){ return q.date !== payload.date; });
+    state.queue.push(payload);
+    save();
+    var n = $('sync-note');
+    if (n && payload.date === todayKey()) n.textContent = 'مش متزامن';
+  }
+  function postRow(payload){
+    try {
+      fetch(SYNC_URL, {
+        method:'POST',
+        headers:{ 'Content-Type':'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      }).then(function(r){ return r.text(); })
+        .then(function(){ markSent(payload); })
+        .catch(function(){ queueRow(payload); });
+    } catch(e){ queueRow(payload); }
+  }
+  function syncDay(){
+    var k = todayKey();
+    if (state.synced[k]) return;
+    postRow(buildPayload(k));
+  }
+  function flushQueue(){
+    if (!state.queue || !state.queue.length) return;
+    state.queue.slice().forEach(function(payload){
+      if (!state.synced[payload.date]) postRow(payload);
+    });
+  }
 
   // ---------- nav + init ----------
   $('nav-ic-today').outerHTML = iconSVG('home');
@@ -1942,6 +2014,7 @@
 
   setTab('today');
   setTimeout(fireReminder, 800);
+  setTimeout(flushQueue, 1200);
 })();
 </script>
 </body>
