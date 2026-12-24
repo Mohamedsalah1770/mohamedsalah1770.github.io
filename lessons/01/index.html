@@ -12454,5 +12454,86 @@ html body .ltr-iso[dir="ltr"]:not(#x){unicode-bidi:isolate!important;direction:l
 </script>
 
 
+<style id="dxw-nw-css">.nw{white-space:nowrap}.np-t[dir="rtl"]{unicode-bidi:isolate!important}html body .en-term:not(#x) bdi:not(#x),html body .term-unit:not(#x) bdi:not(#x),html body .tag-term:not(#x) bdi:not(#x){color:inherit!important;-webkit-text-fill-color:inherit!important}</style>
+<script id="dxw-nw-unified">
+(function(){
+ var POSTC=/[\)\]\}».,;:!?\u060C\u061B\u061F]+$/;
+ var PREC=/^[\(\[\{«،؛؟:]+/;
+ var SEL='.en-term,.term-unit,.tag-term,.tw,.pill';
+ function lastText(n){ var w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT); var x,last=null; while(x=w.nextNode()){ if(x.nodeValue.trim()) last=x; } return last; }
+ function firstText(n){ var w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT); var x; while(x=w.nextNode()){ if(x.nodeValue.trim()) return x; } return null; }
+ function mkPunct(ch){ var s=document.createElement('span'); s.className='np-t'; s.setAttribute('dir','rtl'); s.textContent=ch; return s; }
+ function mkBdi(txt){ var b=document.createElement('bdi'); b.setAttribute('dir','ltr'); b.textContent=txt; return b; }
+ function ensureBdi(el){
+   var b=el.querySelector(':scope > bdi[dir="ltr"]');
+   if(b) return b;
+   b=document.createElement('bdi'); b.setAttribute('dir','ltr');
+   while(el.firstChild) b.appendChild(el.firstChild);
+   el.appendChild(b); return b;
+ }
+ function fixOnce(el){
+   var b=ensureBdi(el);
+   var lt=lastText(b);
+   if(lt){
+     var v=lt.nodeValue, m=/(\S+)$/.exec(v);
+     if(m){
+       var word=m[1], pm=POSTC.exec(word);
+       if(pm){
+         var punct=pm[0], core=word.slice(0,word.length-punct.length);
+         if(core){
+           lt.nodeValue=v.slice(0,m.index);
+           var nw=document.createElement('span'); nw.className='nw';
+           nw.appendChild(mkBdi(core)); nw.appendChild(mkPunct(punct));
+           el.appendChild(nw);
+         }
+       }
+     }
+   }
+   var ft=firstText(b);
+   if(ft){
+     var v2=ft.nodeValue, mm=PREC.exec(v2);
+     if(mm){
+       var punct2=mm[0];
+       ft.nodeValue=v2.slice(punct2.length);
+       var rest=ft.nodeValue, wm=/^(\S+)/.exec(rest);
+       var nw2=document.createElement('span'); nw2.className='nw';
+       nw2.appendChild(mkPunct(punct2));
+       if(wm){ nw2.appendChild(mkBdi(wm[1])); ft.nodeValue=rest.slice(wm[1].length); }
+       el.insertBefore(nw2, b);
+     }
+   }
+ }
+
+ function gluePunct(el){
+   var last=el.lastElementChild;
+   if(!last||!last.classList||!last.classList.contains('np-t')) return;
+   if(el.querySelector(':scope > .nw')) return;
+   var txt=(last.textContent||'').trim();
+   if(!/^[.,;:!?\u060C\u061B\u061F\)\]\}»]+$/.test(txt)) return;
+   var prev=last.previousElementSibling;
+   if(!prev) return;
+   var nw=document.createElement('span'); nw.className='nw';
+   el.insertBefore(nw,prev); nw.appendChild(prev); nw.appendChild(last);
+ }
+ function dirty(el){
+   var bs=el.querySelectorAll('bdi[dir="ltr"]');
+   for(var i=0;i<bs.length;i++){ var t=(bs[i].textContent||'').trim(); if(t && (POSTC.test(t)||PREC.test(t))) return true; }
+   return false;
+ }
+ function fix(el){
+   try{
+     for(var k=0;k<6 && dirty(el);k++){ var before=el.innerHTML; fixOnce(el); if(el.innerHTML===before) break; }
+     gluePunct(el);
+   }catch(e){}
+ }
+ function run(){ try{ document.querySelectorAll(SEL).forEach(fix); }catch(e){} }
+ run();
+ try{ new MutationObserver(function(){ run(); }).observe(document.body,{childList:true,subtree:true}); }catch(e){}
+ document.addEventListener('click',function(){setTimeout(run,80);},true);
+})();
+</script>
+
+
+
 </body>
 </html>
