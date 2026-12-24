@@ -1,0 +1,1709 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d1117">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>كمّل — من غير ما ترجع من الأول</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230d1117'/%3E%3Cpath d='M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z' fill='none' stroke='%2363c39b' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0d1117;
+    --bg2:#11161e;
+    --card:#161d27;
+    --card2:#1b2430;
+    --line:#243040;
+    --text:#e9eef5;
+    --muted:#93a1b3;
+    --soft:#71808f;
+    --accent:#63c39b;
+    --violet:#8b7fd4;
+    --amber:#d8b26a;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  [hidden]{display:none !important}
+  html,body{margin:0;padding:0;height:100%}
+  body{
+    background:
+      radial-gradient(1100px 600px at 85% -10%, rgba(99,195,155,.06), transparent 60%),
+      radial-gradient(900px 520px at 10% 0%, rgba(139,127,212,.07), transparent 60%),
+      var(--bg);
+    color:var(--text);
+    font-family:'Cairo','Segoe UI',Tahoma,'Noto Naskh Arabic',sans-serif;
+    font-size:15px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    height:100dvh;
+    overflow:hidden;
+  }
+  .app{display:flex;flex-direction:column;height:100dvh;min-height:0}
+  .topbar{flex:0 0 auto;z-index:40;background:rgba(13,17,23,.96);border-bottom:1px solid var(--line)}
+  .topbar-in{max-width:680px;margin:0 auto;padding:12px 16px 10px}
+  main{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
+  .wrap{max-width:680px;margin:0 auto;padding:16px 16px 120px}
+  .en{font-size:11.5px;color:var(--soft);font-weight:600;letter-spacing:.2px;unicode-bidi:isolate}
+  .ic{width:18px;height:18px;display:block;flex:0 0 auto}
+  header.brand{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;margin:0}
+  header.brand h1{font-size:22px;margin:0;font-weight:700;letter-spacing:-.2px}
+  .tag{color:var(--soft);font-size:11.5px;margin:0;margin-inline-start:auto}
+  .h-name,.sect-top .t,.why-line,.why-text,.mini-text,.log-line,.pcard p,.pcard h4,.ex-top h3,
+  .step-body,.step-title,.q,.culture-row,.map-row .v,.hint,.remind,.note-two,.ex-sub{overflow-wrap:anywhere;word-break:break-word}
+
+  .note-two{
+    background:rgba(139,127,212,.10);border:1px solid rgba(139,127,212,.26);
+    color:#cfc8ff;border-radius:14px;padding:12px 14px;font-size:13.5px;
+    line-height:1.75;margin:0 0 16px
+  }
+  .remind{
+    display:flex;gap:10px;align-items:center;flex-wrap:wrap;
+    background:rgba(106,169,224,.10);border:1px solid rgba(106,169,224,.28);
+    color:#cfe3f7;border-radius:14px;padding:12px 14px;font-size:13.5px;margin:0 0 16px
+  }
+  .remind .grow{flex:1;min-width:160px}
+  .remind button{
+    background:rgba(106,169,224,.16);border:1px solid rgba(106,169,224,.4);
+    color:#dbeaf9;border-radius:10px;padding:6px 12px;font-family:inherit;font-size:12.5px;cursor:pointer
+  }
+  .remind button.ghost{background:none;border-color:var(--line);color:var(--muted)}
+
+  /* ---------- habit cards ---------- */
+  .habit{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-bottom:12px;overflow:hidden}
+  .h-top{
+    display:grid;grid-template-columns:auto minmax(0,1fr) auto;
+    grid-template-areas:"ico name chev" "ico meta chev";
+    align-items:center;column-gap:10px;width:100%;text-align:start;
+    background:none;border:0;color:inherit;font-family:inherit;font-size:15px;
+    padding:13px 15px;cursor:pointer
+  }
+  .h-ico{grid-area:ico;width:36px;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center}
+  .h-name{grid-area:name;font-weight:700;font-size:16px;min-width:0;line-height:1.35;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+  .since{grid-area:meta;font-size:11.5px;color:var(--muted);white-space:nowrap}
+  .since b{color:var(--text);font-weight:700;margin-inline-start:2px}
+  .state{font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:rgba(99,195,155,.14);border:1px solid rgba(99,195,155,.3);color:#bfe6d5}
+  .chev{grid-area:chev;color:var(--soft);font-size:12px}
+  .habit.open .chev{transform:rotate(180deg)}
+  .h-body{display:none;padding:0 15px 15px}
+  .habit.open .h-body{display:block}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:2px 0 12px}
+  .mini{background:var(--bg2);border:1px solid var(--line);border-radius:13px;padding:10px 11px}
+  .mini.floor{border-color:rgba(99,195,155,.26);background:#121c19}
+  .mini-head{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:11.5px;color:var(--muted)}
+  .mini-head .lbl{display:flex;align-items:baseline;gap:5px}
+  .edit{background:none;border:0;color:var(--soft);font-family:inherit;font-size:11px;cursor:pointer;padding:2px 3px;border-radius:6px}
+  .edit:hover{color:var(--text)}
+  .mini-text{margin:6px 0 0;font-size:13.5px;line-height:1.65;color:var(--text)}
+  .edit-input{width:100%;margin-top:6px;background:#0f141b;border:1px solid var(--line);border-radius:9px;color:var(--text);font-family:inherit;font-size:13px;line-height:1.6;padding:8px;resize:vertical}
+  .edit-row{display:flex;gap:6px;margin-top:6px}
+  .mini-save,.mini-cancel{flex:1;font-family:inherit;font-size:12px;font-weight:600;padding:7px;border-radius:8px;cursor:pointer}
+  .mini-save{background:rgba(99,195,155,.16);border:1px solid rgba(99,195,155,.35);color:#cfeee1}
+  .mini-cancel{background:transparent;border:1px solid var(--line);color:var(--muted)}
+  .hint{margin:0 0 12px;font-size:12.5px;line-height:1.7;color:var(--amber);background:rgba(216,178,106,.08);border:1px solid rgba(216,178,106,.18);border-radius:10px;padding:8px 10px}
+  .mark{width:100%;padding:14px;border-radius:14px;cursor:pointer;font-family:inherit;font-size:15px;font-weight:700;background:rgba(99,195,155,.12);border:1px solid rgba(99,195,155,.34);color:#cfeee1;transition:background .15s}
+  .mark:hover{background:rgba(99,195,155,.17)}
+  .mark.on{background:rgba(99,195,155,.20);border-color:rgba(99,195,155,.5)}
+  .undo{display:block;margin:9px auto 0;background:none;border:0;color:var(--soft);font-family:inherit;font-size:12px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+  .undo:hover{color:var(--text)}
+  .h-foot{display:flex;gap:14px;justify-content:center;margin-top:12px}
+  .h-foot button{background:none;border:0;color:var(--soft);font-family:inherit;font-size:11.5px;cursor:pointer;padding:2px;text-decoration:underline;text-underline-offset:3px}
+  .h-foot button:hover{color:var(--text)}
+  .rename-row{display:flex;gap:6px;margin-top:8px;width:100%}
+  .add-habit{width:100%;padding:13px;border-radius:14px;cursor:pointer;font-family:inherit;font-size:14px;font-weight:600;background:transparent;border:1px dashed #2f3d51;color:var(--muted);margin:2px 0 20px}
+  .add-habit:hover{color:var(--text);border-color:#3d4f68}
+
+  /* ---------- collapsible secondary cards ---------- */
+  .sect{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-bottom:12px;overflow:hidden}
+  .sect-top{
+    display:flex;align-items:center;gap:10px;width:100%;text-align:start;background:none;border:0;
+    color:inherit;font-family:inherit;padding:13px 15px;cursor:pointer
+  }
+  .sect-top .t{flex:1;min-width:0;font-weight:700;font-size:15px;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+  .sect-top .s{font-size:11.5px;color:var(--muted);font-weight:400}
+  .sect-body{display:none;padding:0 15px 15px}
+  .sect.open .sect-body{display:block}
+  .sect.open .chev{transform:rotate(180deg)}
+  .q{font-size:13.5px;color:var(--muted);margin:0 0 10px;line-height:1.7}
+  .field{margin:0 0 10px}
+  .field label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}
+  .field label .en{margin-inline-start:4px}
+  .field input[type=text],.field textarea,.field input[type=url],.field input[type=time]{
+    width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:11px;
+    padding:10px 11px;color:var(--text);font-family:inherit;font-size:14px;line-height:1.7
+  }
+  .field textarea{min-height:58px;resize:vertical}
+  .field input:focus,.field textarea:focus,.dayline textarea:focus,.edit-input:focus,.step-input:focus{
+    outline:none;border-color:#3f5877;box-shadow:0 0 0 3px rgba(106,169,224,.12)
+  }
+  .chips-pick{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 12px}
+  .pick-chip{
+    font-family:inherit;font-size:13px;padding:7px 13px;border-radius:999px;cursor:pointer;
+    background:var(--bg2);border:1px solid var(--line);color:var(--muted)
+  }
+  .pick-chip[aria-pressed="true"]{background:rgba(99,195,155,.16);border-color:rgba(99,195,155,.42);color:#cfeee1}
+  .sect-note{font-size:11.5px;color:var(--soft);margin:8px 0 0;min-height:14px}
+  .link-out{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#9fc4e8;text-decoration:none;margin-top:8px}
+  .link-out:hover{text-decoration:underline}
+
+  .dayline{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:4px}
+  .dayline h2{font-size:15px;margin:0 0 10px;font-weight:700}
+  .dayline textarea{width:100%;min-height:88px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px;color:var(--text);font-family:inherit;font-size:14px;line-height:1.75;resize:vertical}
+  .saved{font-size:11.5px;color:var(--soft);margin:8px 0 0;min-height:16px}
+</style>
+<style>
+  /* ---------- training ---------- */
+  .ex{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px;margin-bottom:12px}
+  .ex-top{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+  .ex-top h3{font-size:16px;margin:0;font-weight:700}
+  .ex-sub{font-size:11.5px;color:var(--soft);margin:0 0 10px}
+  .steps{margin:0 0 12px;padding:0;list-style:none;counter-reset:st}
+  .steps li{
+    counter-increment:st;position:relative;padding-inline-start:26px;
+    font-size:13px;line-height:1.7;color:#c8d2de;margin-bottom:4px
+  }
+  .steps li::before{
+    content:counter(st);position:absolute;inset-inline-start:0;top:2px;
+    width:18px;height:18px;border-radius:50%;background:var(--card2);border:1px solid var(--line);
+    font-size:10.5px;color:var(--muted);display:flex;align-items:center;justify-content:center
+  }
+  .start-btn{
+    width:100%;padding:12px;border-radius:13px;cursor:pointer;font-family:inherit;
+    font-size:14.5px;font-weight:700;background:rgba(139,127,212,.14);
+    border:1px solid rgba(139,127,212,.38);color:#dcd6ff
+  }
+  .start-btn:hover{background:rgba(139,127,212,.2)}
+  .pcards{display:grid;grid-template-columns:1fr;gap:10px}
+  .pcard{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:12px 13px}
+  .pcard h4{margin:0 0 6px;font-size:13.5px;font-weight:700;color:#dfe7f0;line-height:1.5}
+  .pcard p{margin:0;font-size:13px;line-height:1.8;color:#b9c5d3}
+  .sect-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:22px 0 10px}
+  .sect-head h2{font-size:16px;margin:0;font-weight:700}
+  .sect-head span{font-size:11.5px;color:var(--soft)}
+
+  /* ---------- log ---------- */
+  .log-head{font-size:13px;color:var(--muted);margin:0 0 4px}
+  .log-day{border-bottom:1px solid var(--line);padding:15px 0}
+  .log-day:last-child{border-bottom:0}
+  .log-date{font-size:12.5px;color:var(--muted)}
+  .log-date .today-mark{color:var(--accent);font-weight:600}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0 0}
+  .chip{font-size:12px;padding:4px 10px;border-radius:999px;background:rgba(99,195,155,.12);border:1px solid rgba(99,195,155,.24);color:#bfe6d5}
+  .chip.none{background:none;border:0;color:var(--soft);padding-inline:0}
+  .log-line{margin:9px 0 0;font-size:13.5px;line-height:1.75;color:var(--text);background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:9px 11px;white-space:pre-wrap}
+  .log-rescue{margin:8px 0 0;font-size:12px;color:var(--soft)}
+  .log-day.empty{opacity:.5}
+  .map-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:18px}
+  .map-card h2{font-size:15px;margin:0 0 4px;font-weight:700}
+  .map-card p.lead{font-size:12.5px;color:var(--muted);margin:0 0 12px;line-height:1.7}
+  .map-row{display:flex;gap:8px;padding:9px 0;border-top:1px solid var(--line);font-size:13px;line-height:1.7}
+  .map-row .k{color:var(--soft);flex:0 0 auto;font-size:12px;padding-top:2px}
+  .map-row .v{color:var(--text);flex:1;min-width:0}
+  .map-row .n{color:var(--muted);font-size:11.5px;flex:0 0 auto;padding-top:3px}
+  .culture-row{padding:11px 0;border-top:1px solid var(--line);font-size:13px;line-height:1.75}
+  .culture-row .d{font-size:11.5px;color:var(--soft);margin-bottom:3px}
+  .culture-row .w{color:var(--text)}
+  .culture-row .i{color:var(--muted);margin-top:3px}
+
+  /* ---------- settings ---------- */
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
+  .panel h2{font-size:15px;margin:0 0 6px;font-weight:700}
+  .panel p{font-size:13px;color:var(--muted);line-height:1.75;margin:0 0 12px}
+  .row{display:flex;gap:10px;flex-wrap:wrap}
+  .btn{flex:1;min-width:140px;padding:12px;border-radius:12px;cursor:pointer;font-family:inherit;font-size:14px;font-weight:600;background:var(--card2);border:1px solid var(--line);color:var(--text)}
+  .btn:hover{border-color:#32415a}
+  .btn.danger{background:rgba(180,120,90,.10);border-color:rgba(180,120,90,.32);color:#e2c0ac}
+  .btn.danger:hover{background:rgba(180,120,90,.16)}
+  .switch{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0}
+  .switch .lbl{font-size:14px}
+  .switch .sub{font-size:11.5px;color:var(--soft);margin-top:2px}
+  .sw{width:46px;height:27px;border-radius:999px;background:#26313f;border:1px solid var(--line);position:relative;cursor:pointer;flex:0 0 auto}
+  .sw::after{content:"";position:absolute;top:2px;inset-inline-start:2px;width:21px;height:21px;border-radius:50%;background:#8fa0b4}
+  .sw[aria-pressed="true"]{background:rgba(99,195,155,.24);border-color:rgba(99,195,155,.45)}
+  .sw[aria-pressed="true"]::after{transform:translateX(-19px);background:#cfeee1}
+  .foot{text-align:center;font-size:11.5px;color:var(--soft);margin-top:22px;line-height:1.8}
+
+  /* ---------- why blocks ---------- */
+  .why{margin:2px 0 12px;border-top:1px dashed #22303f;padding-top:9px}
+  .why-line{font-size:12.5px;line-height:1.8;color:#b9c5d3;margin:0}
+  .why-line b{color:#dfe7f0;font-weight:600}
+  .why-line .en{font-size:11px}
+  .why-btn{background:none;border:0;color:var(--soft);font-family:inherit;font-size:11.5px;cursor:pointer;padding:5px 0 2px;text-decoration:underline;text-underline-offset:3px}
+  .why-btn:hover{color:var(--text)}
+  .why-text{font-size:12.5px;line-height:1.9;color:#a9b6c5;margin:6px 0 0;display:none}
+  .why.open .why-text{display:block}
+
+  /* ---------- overlays ---------- */
+  .overlay{position:fixed;inset:0;z-index:60;background:#0b0f14;display:flex;flex-direction:column;padding:18px 16px calc(18px + env(safe-area-inset-bottom));overflow-y:auto}
+  .overlay[hidden]{display:none}
+  .ov-head{display:flex;justify-content:space-between;align-items:center;gap:10px;max-width:680px;width:100%;margin:0 auto}
+  .ov-head .who{font-size:13px;color:var(--muted)}
+  .close-btn{background:none;border:1px solid var(--line);color:var(--muted);border-radius:11px;padding:7px 14px;font-family:inherit;font-size:13px;cursor:pointer}
+  .ov-body{max-width:680px;width:100%;margin:0 auto;flex:1;display:flex;flex-direction:column;justify-content:center;padding:14px 0}
+  .dots{display:flex;gap:6px;margin-bottom:18px}
+  .dot{width:6px;height:6px;border-radius:50%;background:#26313f}
+  .dot.on{background:var(--violet)}
+  .step-title{font-size:23px;font-weight:700;margin:0}
+  .step-en{font-size:12px;color:var(--soft);margin:2px 0 0}
+  .step-body{font-size:15px;line-height:1.9;color:#cfd8e3;margin:12px 0 16px}
+  .step-input{width:100%;min-height:104px;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:12px;color:var(--text);font-family:inherit;font-size:14.5px;line-height:1.75;resize:vertical;margin-bottom:10px}
+  .ov-actions{display:flex;gap:10px;margin-top:8px;flex-wrap:wrap}
+  .next{flex:1;min-width:150px;padding:15px;border-radius:14px;cursor:pointer;font-family:inherit;font-size:15px;font-weight:700;background:rgba(139,127,212,.18);border:1px solid rgba(139,127,212,.44);color:#dcd6ff}
+  .next:hover{background:rgba(139,127,212,.25)}
+  .ghost-btn{flex:0 0 auto;padding:15px 18px;border-radius:14px;cursor:pointer;font-family:inherit;font-size:14px;background:transparent;border:1px solid var(--line);color:var(--muted)}
+  .step-note{font-size:12px;color:var(--soft);margin:0 0 14px}
+  .quiet-timer{font-size:13px;color:var(--soft);letter-spacing:1px;margin:0 0 12px;font-variant-numeric:tabular-nums}
+  .breath{width:72px;height:72px;border-radius:50%;border:1px solid rgba(139,127,212,.35);margin:0 auto 16px;background:radial-gradient(circle,rgba(139,127,212,.14),transparent 70%)}
+
+  /* add-habit sheet */
+  .sheet-top{max-width:680px;width:100%;margin:0 auto;display:flex;justify-content:space-between;align-items:center}
+  .sheet-title{font-size:19px;font-weight:700;margin:0}
+  .form{max-width:680px;width:100%;margin:0 auto}
+  .form .field{margin:14px 0}
+  .form .field label{font-size:12.5px}
+  .form .field input[type=text],.form .field textarea{background:var(--card);border-radius:12px;padding:11px 12px;font-size:14.5px}
+  .picks{display:flex;flex-wrap:wrap;gap:8px}
+  .pick{width:40px;height:40px;border-radius:12px;background:var(--card);border:1px solid var(--line);cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--muted)}
+  .pick[aria-pressed="true"]{border-color:#4a5f7d;background:var(--card2);box-shadow:0 0 0 1px #3a4d66 inset}
+  .pick[aria-pressed="true"] .ic{color:var(--text)}
+  .swatch{width:34px;height:34px;border-radius:50%;cursor:pointer;border:2px solid transparent}
+  .swatch[aria-pressed="true"]{border-color:#e9eef5}
+  .form-actions{display:flex;gap:10px;margin:20px 0 10px}
+  .primary{flex:1;padding:14px;border-radius:14px;cursor:pointer;font-family:inherit;font-size:15px;font-weight:700;background:rgba(99,195,155,.16);border:1px solid rgba(99,195,155,.4);color:#cfeee1}
+  .ghost{padding:14px 18px;border-radius:14px;cursor:pointer;font-family:inherit;font-size:14px;background:transparent;border:1px solid var(--line);color:var(--muted)}
+  .form-err{color:var(--amber);font-size:12.5px;min-height:18px;margin-top:4px}
+
+  .sum-row{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+  .sum-btn{
+    background:var(--card);border:1px solid var(--line);border-radius:999px;
+    color:var(--text);font-family:inherit;font-size:12.5px;font-weight:600;
+    padding:7px 14px;cursor:pointer
+  }
+  .sum-btn:hover{border-color:#3a4d66}
+  .sum-note{font-size:11.5px;color:var(--accent)}
+
+  /* ---------- tabs + rescue ---------- */
+  .fab-wrap{position:fixed;inset-inline:0;bottom:calc(16px + env(safe-area-inset-bottom));z-index:30;display:flex;justify-content:center;padding:0 16px;pointer-events:none}
+  .rescue-btn{pointer-events:auto;width:100%;max-width:440px;padding:13px;border-radius:15px;cursor:pointer;font-family:inherit;font-size:15.5px;font-weight:700;background:rgba(139,127,212,.22);border:1px solid rgba(139,127,212,.5);color:#dcd6ff;box-shadow:0 8px 24px rgba(0,0,0,.45);backdrop-filter:blur(6px)}
+  .rescue-btn:hover{background:rgba(139,127,212,.3)}
+  .nav{display:flex;gap:6px;margin-top:10px}
+  .nav button{
+    flex:1;display:flex;align-items:center;justify-content:center;gap:5px;
+    background:var(--card);border:1px solid var(--line);border-radius:12px;
+    color:var(--muted);font-family:inherit;font-size:12.5px;font-weight:600;
+    padding:8px 3px;cursor:pointer;min-width:0
+  }
+  .nav .ic{width:15px;height:15px}
+  .nav button[data-tab="today"][aria-selected="true"]{background:rgba(99,195,155,.14);border-color:rgba(99,195,155,.34);color:#cfeee1}
+  .nav button[data-tab="train"][aria-selected="true"]{background:rgba(139,127,212,.16);border-color:rgba(139,127,212,.38);color:#dcd6ff}
+  .nav button[data-tab="log"][aria-selected="true"]{background:rgba(106,169,224,.14);border-color:rgba(106,169,224,.34);color:#cfe3f7}
+  .nav button[data-tab="settings"][aria-selected="true"]{background:rgba(216,178,106,.14);border-color:rgba(216,178,106,.34);color:#f0dcb4}
+  #view-train .ex{border-color:rgba(139,127,212,.24)}
+  #view-train .sect-head h2{color:#d7d0ff}
+  #view-log .map-card{border-color:rgba(106,169,224,.24)}
+  #view-log .sect-head h2{color:#cfe3f7}
+  #view-today .sect-head h2{color:#cfeee1}
+  #view-settings .panel{border-color:rgba(216,178,106,.18)}
+
+  @media (max-width:400px){
+    .pair{grid-template-columns:1fr}
+    .h-name{font-size:15px}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="topbar">
+    <div class="topbar-in">
+      <header class="brand">
+        <h1>كمّل</h1>
+        <span class="tag">من غير ما ترجع من الأول</span>
+      </header>
+      <nav class="nav" role="tablist">
+        <button role="tab" data-tab="today" aria-selected="true" id="nav-today"><span id="nav-ic-today"></span>اليوم</button>
+        <button role="tab" data-tab="train" aria-selected="false" id="nav-train"><span id="nav-ic-train"></span>تدريب</button>
+        <button role="tab" data-tab="log" aria-selected="false" id="nav-log"><span id="nav-ic-log"></span>السجل</button>
+        <button role="tab" data-tab="settings" aria-selected="false" id="nav-settings"><span id="nav-ic-settings"></span>إعدادات</button>
+      </nav>
+    </div>
+  </div>
+  <main id="main">
+  <div class="wrap">
+    <section id="view-today">
+      <div class="sum-row">
+        <button class="sum-btn" id="sum-btn">ملخصي</button>
+        <span class="sum-note" id="sum-note"></span>
+      </div>
+      <div id="remind" class="remind" hidden></div>
+      <div id="note-two" class="note-two" hidden></div>
+      <div id="habits"></div>
+      <button class="add-habit" id="add-open">+ عادة جديدة</button>
+
+      <div class="sect" id="sect-checkin">
+        <button class="sect-top" data-sect="checkin" aria-expanded="false">
+          <span class="t">رصد سريع <span class="s en" dir="ltr">Check-in</span> <span class="s" data-role="status">٣٠ ثانية</span></span>
+          <span class="chev">▾</span>
+        </button>
+        <div class="sect-body">
+          <p class="q">إيه اللي لاحظته في نفسك النهاردة؟</p>
+          <div class="field"><label>الموقف <span class="en" dir="ltr">Trigger</span></label><input type="text" data-ci="trigger" maxlength="140" placeholder="حصل إيه؟"></div>
+          <div class="field"><label>الفكرة اللي جات <span class="en" dir="ltr">Automatic thought</span></label><input type="text" data-ci="thought" maxlength="140" placeholder="الفكرة كانت…"></div>
+          <div class="field"><label>الإحساس في جسمك</label><input type="text" data-ci="body" maxlength="140" placeholder="في صدري… / في بطني…"></div>
+          <div class="field"><label>اللي عملته</label><input type="text" data-ci="action" maxlength="140" placeholder="عملت إيه؟"></div>
+          <p class="sect-note" data-role="saved"></p>
+        </div>
+      </div>
+
+      <div class="sect" id="sect-state">
+        <button class="sect-top" data-sect="state" aria-expanded="false">
+          <span class="t">حالتك النهاردة <span class="s en" dir="ltr">Mood</span> <span class="s" data-role="status"></span></span>
+          <span class="chev">▾</span>
+        </button>
+        <div class="sect-body">
+          <p class="q">اختار واحد أو اتنين.</p>
+          <div class="chips-pick" id="state-chips"></div>
+          <div class="field"><label>إيه أكتر حاجة أثّرت في حالتك النهاردة؟ (اختياري)</label><input type="text" data-state-note maxlength="140" placeholder="اكتبها بكلامك."></div>
+          <p class="sect-note" data-role="saved"></p>
+        </div>
+      </div>
+
+      <div class="sect" id="sect-reading">
+        <button class="sect-top" data-sect="reading" aria-expanded="false">
+          <span class="t">قراءة اليوم <span class="s en" dir="ltr">Reading</span> <span class="s" data-role="status"></span></span>
+          <span class="chev">▾</span>
+        </button>
+        <div class="sect-body">
+          <div class="field"><label>قريت إيه النهاردة؟</label><input type="text" data-rd="what" maxlength="140" placeholder="اسم الكتاب أو الفصل."></div>
+          <div class="field"><label>فكرة واحدة خدتها (اختياري)</label><textarea data-rd="idea" maxlength="400" placeholder="بكلامك إنت."></textarea></div>
+          <a class="link-out" id="lib-link" href="#" target="_blank" rel="noopener" hidden>مكتبتي على درايف ↖</a>
+          <p class="sect-note" data-role="saved"></p>
+        </div>
+      </div>
+
+      <div class="dayline">
+        <h2>اكتب سطر عن اليوم</h2>
+        <textarea id="dayline" maxlength="600" placeholder="سطر واحد… أي حاجة."></textarea>
+        <p class="saved" id="dayline-saved"></p>
+      </div>
+    </section>
+
+    <section id="view-train" hidden>
+      <div id="exercises"></div>
+      <div class="sect-head"><h2>كروت الجيب</h2><span>اقراها في ثانيتين</span></div>
+      <div class="pcards" id="pcards"></div>
+    </section>
+
+    <section id="view-log" hidden>
+      <div id="map"></div>
+      <p class="log-head">آخر ٣٠ يوم</p>
+      <div id="log"></div>
+      <div class="sect-head"><h2>ثقافة</h2><span>آخر ٣٠ يوم</span></div>
+      <div id="culture"></div>
+    </section>
+
+    <section id="view-settings" hidden>
+      <div class="panel">
+        <h2>تنبيه الوعي</h2>
+        <p>تنبيه واحد في اليوم بس، في الوقت اللي تختاره. بيقف من هنا في أي وقت.</p>
+        <div class="switch">
+          <div>
+            <div class="lbl">شغّل التنبيه</div>
+            <div class="sub">سؤال الوعي في وقته.</div>
+          </div>
+          <button class="sw" id="remind-sw" aria-pressed="false" aria-label="تشغيل تنبيه الوعي"></button>
+        </div>
+        <div class="field"><label>الوقت</label><input type="time" id="remind-time" value="21:00"></div>
+        <p class="sect-note" id="remind-note"></p>
+      </div>
+      <div class="panel">
+        <h2>مكتبتك</h2>
+        <p>لو حابب تحط لينك مكتبتك على درايف، هيظهر كزرار في «قراءة اليوم». مفيش محتوى بيتجاب لوحده.</p>
+        <div class="field"><input type="url" id="lib-input" placeholder="https://drive.google.com/…"></div>
+      </div>
+      <div class="panel">
+        <h2>نسخة احتياطية</h2>
+        <p>اللي بتسجله بيتخزن على الجهاز ده لوحده. صدّر نسخة لو عايز تنقلها لجهاز تاني.</p>
+        <div class="row">
+          <button class="btn" id="export">تصدير JSON</button>
+          <button class="btn" id="import-btn">استيراد JSON</button>
+        </div>
+        <input type="file" id="import-file" accept="application/json,.json" hidden>
+      </div>
+      <div class="panel">
+        <h2>مسح البيانات</h2>
+        <p>هيمسح كل الأيام والكتابة والعادات اللي على الجهاز ده. مفيش رجعة بعدها.</p>
+        <div class="row"><button class="btn danger" id="clear">مسح البيانات</button></div>
+      </div>
+      <p class="foot">كمّل · بياناتك على جهازك بس.</p>
+    </section>
+  </div>
+  </main>
+</div>
+
+<div class="fab-wrap" id="fab"><button class="rescue-btn" id="rescue-open">أنا في اللحظة دي</button></div>
+
+<div class="overlay" id="runner" hidden>
+  <div class="ov-head">
+    <span class="who" id="runner-who">أنا في اللحظة دي</span>
+    <button class="close-btn" id="runner-close">أقفل</button>
+  </div>
+  <div class="ov-body" id="runner-body"></div>
+</div>
+
+<div class="overlay" id="add" hidden>
+  <div class="sheet-top">
+    <h2 class="sheet-title">عادة جديدة</h2>
+    <button class="close-btn" id="add-close">أقفل</button>
+  </div>
+  <div class="form">
+    <div class="field"><label for="f-name">الاسم</label><input type="text" id="f-name" maxlength="40" placeholder="مثلاً: المشي"></div>
+    <div class="field"><label for="f-ideal">النسخة المثالية <span class="en" dir="ltr">Ideal</span></label><textarea id="f-ideal" maxlength="160" placeholder="اللي بتعمله لما كل حاجة ماشية"></textarea></div>
+    <div class="field"><label for="f-floor">الحد الأدنى <span class="en" dir="ltr">Floor</span></label><textarea id="f-floor" maxlength="160" placeholder="أصغر نسخة، تعدّي وإنت ميت"></textarea></div>
+    <div class="field"><label>أيقونة</label><div class="picks" id="pick-icon"></div></div>
+    <div class="field"><label>لون</label><div class="picks" id="pick-color"></div></div>
+    <p class="form-err" id="add-err"></p>
+    <div class="form-actions">
+      <button class="primary" id="add-save">ضيف</button>
+      <button class="ghost" id="add-cancel">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<noscript><p style="padding:20px">المحتاج جافاسكريبت شغّال عشان التطبيق يفتح.</p></noscript>
+<script>
+(function(){
+  'use strict';
+
+  var KEY = 'kammel.v1';
+  var LEGACY = ['steady.v2','steady.v1'];
+  var AR = '٠١٢٣٤٥٦٧٨٩';
+
+  var ICONS = {
+    moon:'M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z',
+    book:'M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM8 7h8M8 11h5',
+    mosque:'M3 21h18M5 21v-8a7 7 0 0 1 14 0v8M10 21v-4a2 2 0 0 1 4 0v4',
+    quran:'M12 6.5A3.5 3.5 0 0 0 8.5 3H3v15h5.5A3.5 3.5 0 0 1 12 21m0-14.5A3.5 3.5 0 0 1 15.5 3H21v15h-5.5A3.5 3.5 0 0 0 12 21',
+    phone:'M2 2l20 20M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.4-1.2a2 2 0 0 1 2.1-.5c.9.4 1.8.6 2.7.7a2 2 0 0 1 1.7 2z',
+    pages:'M4 4h7v16H4zM13 4h7v16h-7z',
+    leaf:'M11 20A7 7 0 0 1 4 13c0-5 5-9 16-9 0 11-4 16-9 16zM4 21c2-6 6-9 10-11',
+    pulse:'M22 12h-4l-3 9L9 3l-3 9H2',
+    drop:'M12 2.7 6.6 8.1a7.6 7.6 0 1 0 10.8 0z',
+    pen:'M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z',
+    heart:'M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z',
+    star:'M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5L2.6 9.3l6.5-.9z',
+    home:'M3 10.5 12 3l9 7.5V21H3z',
+    spark:'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z',
+    list:'M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01',
+    gear:'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z'
+  };
+  var ICON_ORDER = ['moon','book','mosque','quran','phone','pages','leaf','pulse','drop','pen','heart','star'];
+  var COLORS = ['#63c39b','#5fb9b0','#6aa9e0','#8b7fd4','#c98fc4','#d8b26a'];
+
+  var HABIT_DEFAULTS = [
+    { id:'sleep',  name:'النوم',    en:'Sleep',  icon:'moon',   color:'#6aa9e0',
+      ideal:'نم قبل ١٢ ونمت ٧ ساعات', floor:'قفلت الموبايل ونمت قبل ٢',
+      mech:'التعزيز السلبي <span class="en" dir="ltr">Negative reinforcement</span>',
+      why:'السهر بيشيل عنك ضغط النهاردة في اللحظة، وبيأجّل بكرة. والمخ بيعتبر آخر الليل «وقت ليا» — فأول ما تنام بدري بيحس إنه خسر حاجة. النوم قبل ٢ بيقفل الحلقة دي من غير ما يطلب منك ليلة كاملة.' },
+    { id:'study',  name:'المذاكرة', en:'Study',  icon:'book',   color:'#8b7fd4',
+      ideal:'ساعة مذاكرة مركّزة', floor:'صفحة واحدة',
+      mech:'التدمير الذاتي الوقائي <span class="en" dir="ltr">Self-handicapping</span> + تفكير ما بعد النجاح <span class="en" dir="ltr">Post-success dread</span>',
+      why:'لما المذاكرة تبقى «كل حاجة أو مفيش حاجة»، أي جلسة قصيرة بتبان فاشلة — فبتأجّلها. ولما تقرب من إنجاز، بيطلع خوف إنك هتتحاسب عليه. صفحة واحدة بتكسر الاتنين: مفيش حجم يحاسبك عليه، ومفيش إنجاز كبير يخوّفك.' },
+    { id:'prayer', name:'الصلاة',   en:'Prayer', icon:'mosque', color:'#63c39b',
+      ideal:'الخمس في وقتها', floor:'صليت الفرض ولو متأخر',
+      mech:'التفكير الثنائي <span class="en" dir="ltr">All-or-nothing thinking</span> + الأب المطالب الداخلي <span class="en" dir="ltr">Demanding inner parent</span>',
+      why:'«الخمس في وقتها» معيار صعب، وأول ما تفوّت واحدة بيحس إن اليوم كله راح. الفرض الواحد بيرجّع اليوم للمسار من غير ما تحتاج خمسة كاملة.' },
+    { id:'quran',  name:'القرآن',   en:'Quran',  icon:'quran',  color:'#5fb9b0',
+      ideal:'ورد يومي كامل', floor:'صفحة واحدة',
+      mech:'انتهاك الامتناع <span class="en" dir="ltr">Abstinence violation effect</span>',
+      why:'الورد بيربطك بهدف واحد كبير، وأول ما ينقطع إحساس «أنا فشلت» بيمسح اللي قبله. صفحة واحدة بتحفظ الصلة من غير شرط حجم.' },
+    { id:'scroll', name:'مفيش سكرول بعد نص الليل', en:'No late scrolling', icon:'phone', color:'#c98fc4',
+      ideal:'قفلت الموبايل قبل ١٢', floor:'قفلته قبل ١',
+      mech:'سلوكيات الأمان القهرية <span class="en" dir="ltr">Compulsive safety behaviours</span> + التعزيز السلبي <span class="en" dir="ltr">Negative reinforcement</span>',
+      why:'السكرول بيهدّي القلق في اللحظة، فبيبقى سلوك أمان بتعمله أول ما تحس بضغط. قفله قبل ١ بيكسر الحلقة قبل ما تبدأ، من غير ما يطلب منك تسيب الموبايل خالص.' },
+    { id:'culture', name:'ثقافة — قراءة', en:'Reading', icon:'pages', color:'#d8b26a',
+      ideal:'٢٠ دقيقة قراءة', floor:'صفحة واحدة',
+      mech:'مخطط النقص <span class="en" dir="ltr">Defectiveness / shame schema</span> + إحساس المحتال <span class="en" dir="ltr">Impostor phenomenon</span>',
+      why:'القراية بتبان «لازم تخلص كتاب» عشان تحس إنك بتتقدم، وأي قراية ناقصة بتلمس إحساس إنك مش كفاية. صفحة واحدة بتخلي القراية عادة مش امتحان.' }
+  ];
+
+  var MOODS = ['هادي','متوتر','تعبان','نشيط','مشتت','زهقان','مرتاح'];
+
+  var RESCUE = [
+    { k:'pause', title:'وقفة', en:'Pause',
+      body:'سمّي اللي حاسه في سطر. مفيش تحليل، مفيش حكم — اسمه بس.',
+      ph:'حاسس بـ…' },
+    { k:'board', title:'الشطرنج', en:'Chessboard',
+      body:'إنت مش القطع البيضا ولا السودا، إنت اللي شايف اللوح. اكتب الفكرة اللي بتحكمك دلوقتي.',
+      ph:'الفكرة اللي بتحكم فيّ دلوقتي…' },
+    { k:'shortfall', title:'نقص مخطط', en:'Planned shortfall',
+      body:'بدل ما النقص يحصل لوحده في آخر لحظة، اختاره إنت: صغير، في حاجة مباحة، وقوله لنفسك قبلها. اكتب إيه هو.',
+      ph:'الناقص اللي اخترته…' },
+    { k:'chairs', title:'الكراسي', en:'Chairs',
+      body:'الأب المطالب بيقول إيه؟ والراجل الناضج يرد بإيه؟',
+      two:true, phA:'الأب المطالب بيقول…', phB:'الراجل الناضج يرد…' },
+    { k:'system', title:'نظام', en:'System',
+      body:'إيه أصغر خطوة تعملها دلوقتي؟',
+      ph:'أصغر خطوة دلوقتي…', last:true }
+  ];
+
+  var EXERCISES = [
+    { k:'chess', title:'الشطرنج', en:'Cognitive Defusion',
+      sub:'دقيقة تقريبًا',
+      mech:'التدمير الذاتي الوقائي <span class="en" dir="ltr">Self-handicapping</span> + التفكير الثنائي <span class="en" dir="ltr">All-or-nothing thinking</span>',
+      why:'لما الكمال يبقى شرط، أي نقص بيبقى كارثة. لما تختار نقص صغير بنفسك في حاجة مباحة، بتتأكد بالتجربة إن النقص مش نهاية — وده بيشيل من الفكرة سلطتها.',
+      mech:'الأب المطالب الداخلي <span class="en" dir="ltr">Demanding inner parent</span> + مخطط النقص <span class="en" dir="ltr">Defectiveness / shame schema</span>',
+      why:'الكلام اللي بتسمعه في دماغك مش صوتك — ده صوت قديم بيتكلم بيه خوفك. لما تفصل الكرسيين وتخلي الراجل الناضج يرد، بتدي لنفسك صوت تاني غير النقد.',
+      mech:'الاندماج المعرفي الإيجابي <span class="en" dir="ltr">Positive cognitive fusion</span>',
+      why:'الفكرة بتبقى إنت، مش حاجة إنت شايفها — وده الاندماج. لما تسمّيها وتشوفها قطعة على اللوح، بيرجع مسافة بينك وبينها، والمسافة دي هي اللي بتخليك تختار الحركة الجاية بدل ما الفكرة تختارها.',
+      steps:[
+        { t:'سمّي الفكرة في سطر.', field:true, ph:'الفكرة…' },
+        { t:'شوفها قطعة على اللوح. مش إنت — قطعة.' },
+        { t:'ارجع للحركة اللي بعدها.', field:true, ph:'الحركة اللي بعدها…' }
+      ],
+      close:'الفكرة قطعة. إنت اللي شايف اللوح.' },
+    { k:'leaves', title:'ورق الشجر', en:'Leaves on a Stream',
+      sub:'دقيقة تقريبًا',
+      mech:'الاندماج المعرفي الإيجابي <span class="en" dir="ltr">Positive cognitive fusion</span>',
+      why:'الورقة بتخلي الفكرة تعدي قدامك بدل ما تبقى إنت. مش محتاج تقاومها ولا تصدّقها — بس تسيبها تمشي. واللي بيمشي مش بيتنفّذ.',
+      steps:[
+        { t:'اكتب الفكرة.', field:true, ph:'الفكرة…' },
+        { t:'حطها على ورقة، وسيب الورقة تعدي قدامك.' },
+        { t:'سيبها تمشي. مش محتاج تمسكها.' }
+      ],
+      close:'الورقة مشيت. إنت لسه هنا.' },
+    { k:'cartoon', title:'الصوت الكرتوني', en:'Cartoon Voice',
+      sub:'٣٠ ثانية',
+      mech:'الاندماج المعرفي الإيجابي <span class="en" dir="ltr">Positive cognitive fusion</span>',
+      why:'الصوت المضحك بيكسر هيبة الفكرة. الفكرة اللي بتبان حكم نهائي، لما تتقال بصوت كرتوني، بتبان حاجة عابرة — وده معناه إنها مش إنت.',
+      steps:[
+        { t:'خد الفكرة.', field:true, ph:'الفكرة…' },
+        { t:'قولها بصوت مضحك ٣ مرات. بصوت عالي أو في سرك.' },
+        { t:'لاحظ إيه اللي حصل.', field:true, ph:'لاحظت…' }
+      ],
+      close:'الفكرة بقت صوت، مش حكم.' },
+    { k:'chairs', title:'الكراسي', en:'Chairwork',
+      sub:'دقيقتين',
+      steps:[
+        { t:'الأب المطالب بيقول إيه؟', field:true, ph:'بيقول…' },
+        { t:'الراجل الناضج يرد بإيه؟', field:true, ph:'يرد…' },
+        { t:'إيه اللي هعمله؟', field:true, ph:'هعمل…' }
+      ],
+      close:'الرد مش عصيان. الرد حدود.' },
+    { k:'shortfall', title:'النقص المخطط', en:'Planned Shortfall',
+      sub:'دقيقتين',
+      steps:[
+        { t:'توقّع: إيه اللي متوقع يحصل؟', field:true, ph:'أتوقع…' },
+        { t:'جرّب: ناقص صغير، في حاجة مباحة.', field:true, ph:'هجرّب…' },
+        { t:'لاحظ: إيه اللي حصل فعلاً؟', field:true, ph:'حصل…' },
+        { t:'النتيجة: عدّت؟', field:true, ph:'النتيجة…' },
+        { t:'الفكرة الجديدة: إيه اللي بقى صحيح؟', field:true, ph:'بقيت شايف إن…' }
+      ],
+      close:'ده اللي بيكسر الراحة اللي بعد الكسر.' },
+    { k:'twice', title:'ممنوع تفوّت مرتين', en:'Never Miss Twice',
+      sub:'مراجعة سريعة',
+      mech:'انتهاك الامتناع <span class="en" dir="ltr">Abstinence violation effect</span> + الراحة في البؤس المألوف <span class="en" dir="ltr">Familiarity of the known</span>',
+      why:'أول كسرة بتحوّل «أنا ملتزم» لـ«أنا فشلت» — والراحة اللي بتحسها بعدها هي راحة الإعفاء، مش راحة الفشل. المراجعة السريعة بتوقف الانهيار ده عند يوم واحد.',
+      steps:[
+        { t:'فوّتت إيه؟', field:true, ph:'فوّتت…' },
+        { t:'إيه اللي حصل قبلها؟', field:true, ph:'قبلها…' },
+        { t:'النهاردة محتاج الحد الأدنى بس. مفيش بداية من الأول.' },
+        { t:'إيه أصغر حاجة تعملها دلوقتي؟', field:true, ph:'أصغر حاجة…' }
+      ],
+      close:'يوم واحد مش ريست. النهاردة الحد الأدنى.' },
+    { k:'notice', title:'لاحظ', en:'Notice', timer:true,
+      sub:'٣ دقايق',
+      mech:'سلوكيات الأمان القهرية <span class="en" dir="ltr">Compulsive safety behaviours</span> + الاندماج المعرفي الإيجابي <span class="en" dir="ltr">Positive cognitive fusion</span>',
+      why:'أغلب اليوم بتمشيه على الطيار الآلي: الفكرة بتيجي وإنت بتمشي وراها من غير ما تلاحظ. ٣ دقايق ملاحظة بيرجّعوك للمقعد اللي بتشوف منه — وده اللي بيخليك تختار بدل ما تتفاعل.',
+      steps:[
+        { t:'اقعد. سيب ظهرك مستند، وسيب إيديك على رجلك.' },
+        { t:'لاحظ النفس — من غير ما تغيّره. عدّ ٤ شهيق و٦ زفير.' },
+        { t:'لاحظ جسمك — من فوق لتحت، من غير ما تصلّح حاجة.' },
+        { t:'لاحظ الأفكار من غير ما تحكم عليها. سيبها تعدي.' },
+        { t:'ارجع. اتفرّج على اللي حواليك، وبطّأ قبل ما تقوم.' }
+      ],
+      close:'خلاص. رجعت.' }
+  ];
+
+  var CARDS = [
+    { when:'عند «عصر الليمونة» قبل الدرجة العالية',
+      text:'توتري الآن قفزة كورتيزول من الوالد المطالب وليست نقص ذكاء. التفوق لا يسحب حقي في أن أتعب أو أخطئ لاحقاً؛ سأذاكر 5 صفحات بهدوء كمتسابق ماراثون دون مقارنة بالأوائل.' },
+    { when:'عند إلحاح كسر التوبة بعد فترة التزام',
+      text:'أهلاً بفخ قصة الملاك المعصوم (The Angel Story)! أنا رقعة الشطرنج، بشر أمشاج أصيب وأخطئ. لن أرتكب ذنباً لأهرب من ضغط المثالية؛ سأترك الفكرة تمر كإعلان كرتوني وأكمل يومي بهدوء.' },
+    { when:'العادة زي «فرشاة السنان»!',
+      text:'العادات أدوات في يدي وليست آلهة أعبدها! لو نسيت أغسل أسناني يوماً مش هكسر الحوض وأرمي الفرشاة؛ هرجع تاني يوم بصفة البالغ الصحي.' },
+    { when:'استعارة «الجراح والنزيف»',
+      text:'الانضباط في الطب مش عملية بدون نقطة دم، بل معرفة البروتوكول والهدوء عند النزيف. الاستمرارية خط متعرج يتجه للأعلى وسرعة عودة بعد التعثر (Never Miss Twice).' },
+    { when:'خطة الأرضية في أيام النبطشية الصعبة',
+      text:'أداء قليل بانتظام (صفحة واحدة، 3 كيسات، ركعة وتر) يبني المسار العصبي ويحفظ هويتي كبالغ صحي أفضل مليون مرة من السقوط للصفر.' },
+    { when:'الفعل يسبق الدافعية + أقل القليل',
+      text:'لا أنتظر الحماس؛ سأبدأ بدقيقتين فقط الآن. أحب الأعمال إلى الله أدومها وإن قل، وإذا صار الله هو الأول انزوى الآخر تلقائياً.' }
+  ];
+
+  // ---------- helpers ----------
+  function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return AR[+d]; }); }
+  function esc(s){
+    return String(s == null ? '' : s)
+      .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+      .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  }
+  function iconSVG(k, cls){
+    var d = ICONS[k] || ICONS.star;
+    return '<svg class="ic' + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+      'stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>';
+  }
+  function pad(n){ return n < 10 ? '0' + n : String(n); }
+  function keyOf(d){ return d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate()); }
+  function todayKey(){ return keyOf(new Date()); }
+  function shift(d, n){ var x = new Date(d.getTime()); x.setDate(x.getDate() + n); return x; }
+  function keyShift(n){ return keyOf(shift(new Date(), n)); }
+  function daysBetween(a, b){
+    var A = a.split('-').map(Number), B = b.split('-').map(Number);
+    var da = Date.UTC(A[0], A[1]-1, A[2]), db = Date.UTC(B[0], B[1]-1, B[2]);
+    return Math.round((db - da) / 86400000);
+  }
+  function daysWord(n){
+    if (n === 1) return 'يوم واحد';
+    if (n === 2) return 'يومين';
+    if (n >= 3 && n <= 10) return ar(n) + ' أيام';
+    return ar(n) + ' يوم';
+  }
+  var DAY_NAMES = ['الأحد','الاتنين','التلات','الأربع','الخميس','الجمعة','السبت'];
+  var MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  function dateLabel(k){
+    var p = k.split('-').map(Number);
+    var d = new Date(p[0], p[1]-1, p[2]);
+    return DAY_NAMES[d.getDay()] + ' ' + ar(p[2]) + ' ' + MONTHS[p[1]-1];
+  }
+  function uid(){ return 'h' + Date.now().toString(36) + Math.random().toString(36).slice(2,5); }
+  function norm(s){
+    return String(s || '').replace(/[\u0640\u064B-\u0652]/g,'').replace(/\s+/g,' ').trim();
+  }
+
+  // ---------- state ----------
+  function fresh(){
+    var k = todayKey();
+    return {
+      v:2, start:k,
+      habits: HABIT_DEFAULTS.map(function(h){
+        return { id:h.id, name:h.name, en:h.en, icon:h.icon, color:h.color,
+                 ideal:h.ideal, floor:h.floor, created:k, mech:h.mech, why:h.why };
+      }),
+      open:{}, days:{}, retired:[],
+      settings:{ remindOn:false, remindTime:'21:00', lib:'' },
+      lastRemind:''
+    };
+  }
+  function migrate(s){
+    if (!s || typeof s !== 'object') return null;
+    if (!Array.isArray(s.habits) || !s.habits.length || !s.days || typeof s.days !== 'object') return null;
+    s.v = 2;
+    if (!s.start) s.start = todayKey();
+    if (!s.open || typeof s.open !== 'object') s.open = {};
+    if (!Array.isArray(s.retired)) s.retired = [];
+    if (!s.settings || typeof s.settings !== 'object') s.settings = { remindOn:false, remindTime:'21:00', lib:'' };
+    if (typeof s.settings.remindOn !== 'boolean') s.settings.remindOn = false;
+    if (!s.settings.remindTime) s.settings.remindTime = '21:00';
+    if (typeof s.settings.lib !== 'string') s.settings.lib = '';
+    if (typeof s.lastRemind !== 'string') s.lastRemind = '';
+    s.habits.forEach(function(h){
+      if (!h.icon || !ICONS[h.icon]) h.icon = 'star';
+      if (!h.color) h.color = '#63c39b';
+      if (!h.created) h.created = s.start;
+    });
+    Object.keys(s.days).forEach(function(k){
+      var d = s.days[k];
+      if (!d || typeof d !== 'object') { s.days[k] = { floor:{}, line:'', rescue:[] }; return; }
+      if (!d.floor || typeof d.floor !== 'object') d.floor = {};
+      if (typeof d.line !== 'string') d.line = '';
+      if (!Array.isArray(d.rescue)) d.rescue = [];
+      if (!Array.isArray(d.exercises)) d.exercises = [];
+      if (!d.checkin || typeof d.checkin !== 'object') d.checkin = { trigger:'', thought:'', body:'', action:'' };
+      if (!d.mood || typeof d.mood !== 'object') d.mood = { chips:[], note:'' };
+      if (!Array.isArray(d.mood.chips)) d.mood.chips = [];
+      if (typeof d.mood.note !== 'string') d.mood.note = '';
+      if (!d.reading || typeof d.reading !== 'object') d.reading = { what:'', idea:'' };
+      if (typeof d.reading.what !== 'string') d.reading.what = '';
+      if (typeof d.reading.idea !== 'string') d.reading.idea = '';
+    });
+    return s;
+  }
+  function load(){
+    try {
+      var raw = localStorage.getItem(KEY);
+      for (var li = 0; !raw && li < LEGACY.length; li++) raw = localStorage.getItem(LEGACY[li]);
+      if (raw){
+        var m = migrate(JSON.parse(raw));
+        if (m) return m;
+      }
+    } catch(e){}
+    return fresh();
+  }
+  var state = load();
+
+  function save(){
+    try { localStorage.setItem(KEY, JSON.stringify(state)); return true; }
+    catch(e){ return false; }
+  }
+  function dayRec(k, create){
+    var d = state.days[k];
+    if (!d){
+      if (!create) return null;
+      d = state.days[k] = { floor:{}, line:'', rescue:[], exercises:[], checkin:{trigger:'',thought:'',body:'',action:''}, mood:{chips:[],note:''}, reading:{what:'',idea:''} };
+    }
+    return d;
+  }
+  function isOpen(h, idx){
+    if (Object.prototype.hasOwnProperty.call(state.open, h.id)) return !!state.open[h.id];
+    return idx < 3;
+  }
+  function habitStats(id){
+    var tk = todayKey();
+    var h = state.habits.filter(function(x){ return x.id === id; })[0];
+    var start = state.start || tk;
+    if (h && h.created && h.created > start) start = h.created;
+    var trailing = 0, i, k, rec;
+    for (i = 1; i <= 400; i++){
+      k = keyShift(-i);
+      if (k < start) break;
+      rec = state.days[k];
+      if (!(rec && rec.floor && rec.floor[id])) trailing++; else break;
+    }
+    var lastMiss = null;
+    for (i = 1; i <= 400; i++){
+      k = keyShift(-i);
+      if (k < start) break;
+      rec = state.days[k];
+      if (!(rec && rec.floor && rec.floor[id])){ lastMiss = k; break; }
+    }
+    var span = daysBetween(start, tk);
+    var since = lastMiss ? daysBetween(lastMiss, tk) : span;
+    return { trailing: trailing, lastMiss: lastMiss, since: since, started: span > 0 };
+  }
+
+  // ---------- elements ----------
+  var $ = function(id){ return document.getElementById(id); };
+  var views = { today:$('view-today'), train:$('view-train'), log:$('view-log'), settings:$('view-settings') };
+  var habitsEl = $('habits'), noteTwo = $('note-two'), remindEl = $('remind');
+  var daylineEl = $('dayline'), daylineSaved = $('dayline-saved'), fab = $('fab');
+  var curTab = 'today';
+
+  function setTab(name){
+    curTab = name;
+    var tabs = document.querySelectorAll('.nav button');
+    for (var i = 0; i < tabs.length; i++){
+      tabs[i].setAttribute('aria-selected', tabs[i].dataset.tab === name ? 'true' : 'false');
+    }
+    Object.keys(views).forEach(function(k){ views[k].hidden = (k !== name); });
+    fab.style.display = name === 'today' ? 'flex' : 'none';
+    if (name === 'today') renderToday();
+    if (name === 'train') renderTrain();
+    if (name === 'log') renderLog();
+    if (name === 'settings') renderSettings();
+    window.scrollTo(0, 0);
+  }
+
+  // ---------- today: habits ----------
+  function miniHTML(h, kind){
+    var isIdeal = kind === 'ideal';
+    return '' +
+      '<div class="mini' + (isIdeal ? '' : ' floor') + '" data-kind="' + kind + '">' +
+        '<div class="mini-head">' +
+          '<span class="lbl">' + (isIdeal ? 'النسخة المثالية' : 'الحد الأدنى') +
+            ' <span class="en" dir="ltr">' + (isIdeal ? 'Ideal' : 'Floor') + '</span></span>' +
+          '<button class="edit" data-act="edit" data-kind="' + kind + '">تعديل</button>' +
+        '</div>' +
+        '<p class="mini-text">' + esc(isIdeal ? h.ideal : h.floor) + '</p>' +
+      '</div>';
+  }
+  function habitHTML(h, idx){
+    var tk = todayKey();
+    var rec = dayRec(tk, false);
+    var done = !!(rec && rec.floor && rec.floor[h.id]);
+    var st = habitStats(h.id);
+    var sinceTxt = st.started ? daysWord(Math.max(1, st.since)) : '—';
+    var hint = (!done && st.trailing >= 1) ? '<p class="hint">النهاردة محتاج الحد الأدنى بس</p>' : '';
+    var en = h.en ? ' <span class="en" dir="ltr">' + esc(h.en) + '</span>' : '';
+    var open = isOpen(h, idx);
+    var why = h.mech ? '' +
+      '<div class="why" data-why>' +
+        '<p class="why-line"><b>بتحل إيه:</b> ' + h.mech + '</p>' +
+        '<button type="button" class="why-btn" data-act="why">ليه دي بتشتغل؟</button>' +
+        '<p class="why-text">' + esc(h.why || '') + '</p>' +
+      '</div>' : '';
+    return '' +
+      '<article class="habit' + (open ? ' open' : '') + (done ? ' is-done' : '') + '" data-habit="' + h.id + '">' +
+        '<button class="h-top" data-act="toggle" aria-expanded="' + (open ? 'true' : 'false') + '">' +
+          '<span class="h-ico" style="color:' + esc(h.color) + ';background:' + esc(h.color) + '22;border:1px solid ' + esc(h.color) + '55">' + iconSVG(h.icon) + '</span>' +
+          '<span class="h-name">' + esc(h.name) + en + (done ? ' <span class="state">تم</span>' : '') + '</span>' +
+          '<span class="since">من آخر مرة فوّت <b>' + sinceTxt + '</b></span>' +
+          '<span class="chev">▾</span>' +
+        '</button>' +
+        '<div class="h-body">' +
+          '<div class="pair">' + miniHTML(h, 'ideal') + miniHTML(h, 'floor') + '</div>' +
+          why +
+          hint +
+          '<button class="mark' + (done ? ' on' : '') + '" data-act="mark">' + (done ? 'عملت الحد الأدنى ✓' : 'عملت الحد الأدنى') + '</button>' +
+          (done ? '<button class="undo" data-act="undo">تراجع</button>' : '') +
+          '<div class="h-foot">' +
+            '<button data-act="rename">تعديل الاسم</button>' +
+            '<button data-act="delete">مسح العادة</button>' +
+          '</div>' +
+        '</div>' +
+      '</article>';
+  }
+
+  function renderToday(){
+    var tk = todayKey();
+    var recToday = dayRec(tk, false);
+    var anyTwo = state.habits.some(function(h){
+      var dn = !!(recToday && recToday.floor && recToday.floor[h.id]);
+      return !dn && habitStats(h.id).trailing >= 2;
+    });
+    if (anyTwo){
+      noteTwo.innerHTML = 'ده اللي بيعمل الريست.<br>مش محتاج تبدأ من الأول — محتاج الحد الأدنى النهاردة.';
+      noteTwo.hidden = false;
+      noteTwo.style.display = 'block';
+    } else {
+      noteTwo.hidden = true;
+      noteTwo.style.display = 'none';
+    }
+    habitsEl.innerHTML = state.habits.map(habitHTML).join('');
+    if (document.activeElement !== daylineEl) daylineEl.value = (recToday && recToday.line) || '';
+    daylineSaved.textContent = (recToday && recToday.line) ? 'متسجل.' : '';
+    renderCheckin(recToday);
+    renderMood(recToday);
+    renderReading(recToday);
+    renderRemindBanner(recToday);
+  }
+
+  function startEdit(card, kind){
+    var h = state.habits.filter(function(x){ return x.id === card.dataset.habit; })[0];
+    if (!h) return;
+    var box = card.querySelector('.mini[data-kind="' + kind + '"]');
+    if (!box || box.querySelector('textarea')) return;
+    var p = box.querySelector('.mini-text');
+    var ed = box.querySelector('.edit');
+    ed.hidden = true; p.hidden = true;
+    var ta = document.createElement('textarea');
+    ta.className = 'edit-input'; ta.rows = 2; ta.value = kind === 'ideal' ? h.ideal : h.floor;
+    var row = document.createElement('div'); row.className = 'edit-row';
+    var ok = document.createElement('button'); ok.className = 'mini-save'; ok.textContent = 'حفظ';
+    var no = document.createElement('button'); no.className = 'mini-cancel'; no.textContent = 'إلغاء';
+    row.appendChild(ok); row.appendChild(no);
+    box.appendChild(ta); box.appendChild(row); ta.focus();
+    function close(){ renderToday(); }
+    ok.addEventListener('click', function(){
+      var val = ta.value.trim();
+      if (val){ if (kind === 'ideal') h.ideal = val; else h.floor = val; save(); }
+      close();
+    });
+    no.addEventListener('click', close);
+    ta.addEventListener('keydown', function(e){ if (e.key === 'Escape') close(); });
+  }
+
+  function startRename(card){
+    var h = state.habits.filter(function(x){ return x.id === card.dataset.habit; })[0];
+    if (!h) return;
+    var nameEl = card.querySelector('.h-name');
+    if (!nameEl || card.querySelector('.rename-row')) return;
+    nameEl.hidden = true;
+    var row = document.createElement('div'); row.className = 'rename-row';
+    var inp = document.createElement('input');
+    inp.type = 'text'; inp.className = 'edit-input'; inp.style.marginTop = '0'; inp.maxLength = 40; inp.value = h.name;
+    var ok = document.createElement('button');
+    ok.className = 'mini-save'; ok.style.flex = '0 0 auto'; ok.style.padding = '8px 14px'; ok.textContent = 'حفظ';
+    row.appendChild(inp); row.appendChild(ok);
+    card.querySelector('.h-body').insertBefore(row, card.querySelector('.pair'));
+    inp.focus(); inp.select();
+    function done(commit){
+      if (commit){ var v = inp.value.trim(); if (v){ h.name = v; save(); } }
+      renderToday();
+    }
+    ok.addEventListener('click', function(){ done(true); });
+    inp.addEventListener('keydown', function(e){
+      if (e.key === 'Enter') done(true);
+      if (e.key === 'Escape') done(false);
+    });
+  }
+
+  habitsEl.addEventListener('click', function(e){
+    var btn = e.target.closest('[data-act]');
+    if (!btn) return;
+    var card = e.target.closest('.habit');
+    if (!card) return;
+    var id = card.dataset.habit;
+    var act = btn.dataset.act;
+    var tk = todayKey();
+    if (act === 'toggle'){
+      var idx = state.habits.findIndex(function(x){ return x.id === id; });
+      state.open[id] = !isOpen({ id:id }, idx);
+      save(); renderToday(); return;
+    }
+    if (act === 'why'){
+      var w = card.querySelector('[data-why]');
+      if (w) w.classList.toggle('open');
+      return;
+    }
+    if (act === 'edit'){ startEdit(card, btn.dataset.kind); return; }
+    if (act === 'rename'){ startRename(card); return; }
+    if (act === 'delete'){
+      var h = state.habits.filter(function(x){ return x.id === id; })[0];
+      if (!h) return;
+      if (!confirm('هتمسح عادة «' + h.name + '» من القايمة. اللي اتسجل قبل كده في السجل بيفضل زي ما هو. أكمل؟')) return;
+      state.habits = state.habits.filter(function(x){ return x.id !== id; });
+      state.retired.push({ id:id, name:h.name });
+      delete state.open[id];
+      save(); renderToday(); return;
+    }
+    var rec = dayRec(tk, true);
+    if (act === 'mark'){ rec.floor[id] = true; }
+    if (act === 'undo'){ delete rec.floor[id]; }
+    if (!save()) daylineSaved.textContent = 'مش قادر أحفظ على الجهاز ده.';
+    renderToday();
+  });
+
+  // ---------- today: check-in / mood / reading ----------
+  function renderCheckin(rec){
+    var ci = (rec && rec.checkin) || { trigger:'', thought:'', body:'', action:'' };
+    document.querySelectorAll('[data-ci]').forEach(function(inp){
+      if (document.activeElement !== inp) inp.value = ci[inp.dataset.ci] || '';
+    });
+    var filled = ['trigger','thought','body','action'].filter(function(k){ return (ci[k]||'').trim(); }).length;
+    var st = $('sect-checkin').querySelector('[data-role="status"]');
+    st.textContent = filled ? 'اتسجل' : '٣٠ ثانية';
+  }
+  function renderMood(rec){
+    var mood = (rec && rec.mood) || { chips:[], note:'' };
+    var wrap = $('state-chips');
+    wrap.innerHTML = MOODS.map(function(m){
+      return '<button type="button" class="pick-chip" data-mood="' + esc(m) + '" aria-pressed="' + (mood.chips.indexOf(m) !== -1) + '">' + esc(m) + '</button>';
+    }).join('');
+    var note = document.querySelector('[data-state-note]');
+    if (document.activeElement !== note) note.value = mood.note || '';
+    var st = $('sect-state').querySelector('[data-role="status"]');
+    st.textContent = mood.chips.length ? mood.chips.join(' · ') : '';
+  }
+  function renderReading(rec){
+    var rd = (rec && rec.reading) || { what:'', idea:'' };
+    var w = document.querySelector('[data-rd="what"]'), i = document.querySelector('[data-rd="idea"]');
+    if (document.activeElement !== w) w.value = rd.what || '';
+    if (document.activeElement !== i) i.value = rd.idea || '';
+    var st = $('sect-reading').querySelector('[data-role="status"]');
+    st.textContent = (rd.what||'').trim() ? 'اتسجل' : '';
+    var link = $('lib-link');
+    if (state.settings.lib){
+      link.href = state.settings.lib;
+      link.hidden = false;
+    } else {
+      link.hidden = true;
+    }
+  }
+
+  // section open/close
+  document.querySelectorAll('[data-sect]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var sect = btn.closest('.sect');
+      var open = !sect.classList.contains('open');
+      sect.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  // debounced field saving
+  var saveTimer = null;
+  function scheduleSave(fn, note){
+    clearTimeout(saveTimer);
+    if (note) note.textContent = '…';
+    saveTimer = setTimeout(function(){
+      fn();
+      var ok = save();
+      if (note) note.textContent = ok ? 'متسجل.' : 'مش قادر أحفظ على الجهاز ده.';
+    }, 400);
+  }
+
+  document.querySelectorAll('[data-ci]').forEach(function(inp){
+    inp.addEventListener('input', function(){
+      var rec = dayRec(todayKey(), true);
+      rec.checkin[inp.dataset.ci] = inp.value;
+      var note = $('sect-checkin').querySelector('[data-role="saved"]');
+      scheduleSave(function(){}, note);
+      var filled = ['trigger','thought','body','action'].filter(function(k){ return (rec.checkin[k]||'').trim(); }).length;
+      $('sect-checkin').querySelector('[data-role="status"]').textContent = filled ? 'اتسجل' : '٣٠ ثانية';
+    });
+  });
+
+  $('state-chips').addEventListener('click', function(e){
+    var b = e.target.closest('[data-mood]');
+    if (!b) return;
+    var rec = dayRec(todayKey(), true);
+    var m = b.dataset.mood;
+    var arr = rec.mood.chips;
+    var at = arr.indexOf(m);
+    if (at === -1){
+      if (arr.length >= 2){ arr.shift(); }
+      arr.push(m);
+    } else {
+      arr.splice(at, 1);
+    }
+    save();
+    renderMood(rec);
+  });
+
+  var stateNoteEl = document.querySelector('[data-state-note]');
+  stateNoteEl.addEventListener('input', function(){
+    var rec = dayRec(todayKey(), true);
+    rec.mood.note = stateNoteEl.value;
+    scheduleSave(function(){}, $('sect-state').querySelector('[data-role="saved"]'));
+  });
+
+  ['what','idea'].forEach(function(k){
+    var el = document.querySelector('[data-rd="' + k + '"]');
+    el.addEventListener('input', function(){
+      var rec = dayRec(todayKey(), true);
+      rec.reading[k] = el.value;
+      scheduleSave(function(){}, $('sect-reading').querySelector('[data-role="saved"]'));
+      $('sect-reading').querySelector('[data-role="status"]').textContent = (rec.reading.what||'').trim() ? 'اتسجل' : '';
+    });
+  });
+
+  var lineTimer = null;
+  daylineEl.addEventListener('input', function(){
+    clearTimeout(lineTimer);
+    daylineSaved.textContent = '…';
+    lineTimer = setTimeout(function(){
+      var rec = dayRec(todayKey(), true);
+      rec.line = daylineEl.value;
+      daylineSaved.textContent = save() ? 'متسجل.' : 'مش قادر أحفظ على الجهاز ده.';
+    }, 400);
+  });
+
+  // ---------- reminder ----------
+  function checkinFilled(rec){
+    if (!rec || !rec.checkin) return false;
+    return ['trigger','thought','body','action'].some(function(k){ return (rec.checkin[k]||'').trim(); });
+  }
+  function renderRemindBanner(rec){
+    var s = state.settings;
+    if (!s.remindOn || state.lastRemind === todayKey() || checkinFilled(rec)){
+      remindEl.hidden = true;
+      remindEl.style.display = 'none';
+      return;
+    }
+    var now = new Date();
+    var hm = pad(now.getHours()) + ':' + pad(now.getMinutes());
+    if (hm < s.remindTime){ remindEl.hidden = true; remindEl.style.display = 'none'; return; }
+    remindEl.hidden = false;
+    remindEl.style.display = 'flex';
+    remindEl.innerHTML = '<span class="grow">سؤال الوعي مستنيك — «إيه اللي لاحظته في نفسك النهاردة؟»</span>' +
+      '<button id="remind-open">افتحه</button><button class="ghost" id="remind-later">بعدين</button>';
+    $('remind-open').addEventListener('click', function(){
+      var sect = $('sect-checkin');
+      sect.classList.add('open');
+      sect.querySelector('.sect-top').setAttribute('aria-expanded','true');
+      sect.scrollIntoView({ behavior:'smooth', block:'center' });
+      var f = sect.querySelector('[data-ci="trigger"]');
+      if (f) setTimeout(function(){ try{ f.focus({ preventScroll:true }); }catch(e){} }, 300);
+      remindEl.hidden = true; remindEl.style.display = 'none';
+    });
+    $('remind-later').addEventListener('click', function(){
+      state.lastRemind = todayKey();
+      save();
+      remindEl.hidden = true; remindEl.style.display = 'none';
+    });
+  }
+  function fireReminder(){
+    var s = state.settings;
+    if (!s.remindOn) return;
+    var tk = todayKey();
+    if (state.lastRemind === tk) return;
+    var rec = state.days[tk];
+    if (checkinFilled(rec)) return;
+    var now = new Date();
+    var hm = pad(now.getHours()) + ':' + pad(now.getMinutes());
+    if (hm < s.remindTime) return;
+    renderRemindBanner(rec);
+    try {
+      if (window.Notification && Notification.permission === 'granted'){
+        new Notification('كمّل', { body:'إيه اللي لاحظته في نفسك النهاردة؟' });
+      }
+    } catch(e){}
+  }
+
+  // ---------- training ----------
+  function renderTrain(){
+    $('exercises').innerHTML = EXERCISES.map(function(ex){
+      var steps = ex.steps.map(function(s){ return '<li>' + esc(s.t) + '</li>'; }).join('');
+      var why = ex.mech ? '' +
+        '<div class="why" data-why>' +
+          '<p class="why-line"><b>بتحل إيه:</b> ' + ex.mech + '</p>' +
+          '<button type="button" class="why-btn" data-why-btn>ليه دي بتشتغل؟</button>' +
+          '<p class="why-text">' + esc(ex.why || '') + '</p>' +
+        '</div>' : '';
+      return '<div class="ex">' +
+        '<div class="ex-top"><h3>' + esc(ex.title) + '</h3><span class="en" dir="ltr">' + esc(ex.en) + '</span></div>' +
+        '<p class="ex-sub">' + esc(ex.sub) + '</p>' +
+        '<ol class="steps">' + steps + '</ol>' +
+        why +
+        '<button class="start-btn" data-ex="' + ex.k + '">ابدأ</button>' +
+      '</div>';
+    }).join('');
+    $('pcards').innerHTML = CARDS.map(function(c){
+      return '<div class="pcard"><h4>متى تستخدمه: ' + esc(c.when) + '</h4><p>«' + esc(c.text) + '»</p></div>';
+    }).join('');
+  }
+  $('exercises').addEventListener('click', function(e){
+    var wb = e.target.closest('[data-why-btn]');
+    if (wb){
+      var box = wb.closest('[data-why]');
+      if (box) box.classList.toggle('open');
+      return;
+    }
+    var b = e.target.closest('[data-ex]');
+    if (b) openRunner('exercise', b.dataset.ex);
+  });
+
+  // ---------- runner ----------
+  var runnerEl = $('runner'), runnerBody = $('runner-body'), runnerWho = $('runner-who');
+  var run = null, tick = null;
+
+  function exByKey(k){ return EXERCISES.filter(function(x){ return x.k === k; })[0]; }
+  function openRunner(kind, key){
+    run = { kind:kind, key:key, i:0, items:{}, t:new Date().toISOString(), start:Date.now() };
+    runnerWho.textContent = kind === 'rescue' ? 'أنا في اللحظة دي' : (exByKey(key) || {}).title || '';
+    runnerEl.hidden = false;
+    document.body.style.overflow = 'hidden';
+    renderStep();
+  }
+  function closeRunner(){
+    persistRun();
+    stopTick();
+    runnerEl.hidden = true;
+    document.body.style.overflow = '';
+    run = null;
+    renderToday();
+  }
+  function stopTick(){ if (tick){ clearInterval(tick); tick = null; } }
+
+  function persistRun(){
+    if (!run) return;
+    var kept = [], i;
+    Object.keys(run.items).forEach(function(i){
+      var v = (run.items[i] || '').trim();
+      if (v) kept.push({ i: +i, text: v });
+    });
+    if (!kept.length) return;
+    var rec = dayRec(todayKey(), true);
+    if (run.kind === 'rescue'){
+      rec.rescue.push({ t: run.t, steps: kept.map(function(x){ return { k: RESCUE[x.i].k, text: x.text }; }) });
+    } else {
+      rec.exercises.push({ k: run.key, t: run.t, items: kept });
+    }
+  }
+
+  function dotsHTML(n, at){
+    var out = '';
+    for (var i = 0; i < n; i++) out += '<span class="dot' + (i <= at ? ' on' : '') + '"></span>';
+    return '<div class="dots">' + out + '</div>';
+  }
+
+  function renderStep(){
+    if (run.kind === 'rescue') return renderRescueStep();
+    return renderExerciseStep();
+  }
+
+  function renderRescueStep(){
+    var st = RESCUE[run.i];
+    var saved = run.items[run.i] || '';
+    var fields;
+    if (st.two){
+      var parts = saved.split('\n');
+      fields = '<textarea class="step-input" id="f-a" placeholder="' + esc(st.phA) + '">' + esc(parts[0] || '') + '</textarea>' +
+               '<textarea class="step-input" id="f-b" placeholder="' + esc(st.phB) + '">' + esc(parts[1] || '') + '</textarea>';
+    } else {
+      fields = '<textarea class="step-input" id="f-a" placeholder="' + esc(st.ph) + '">' + esc(saved) + '</textarea>';
+    }
+    runnerBody.innerHTML = dotsHTML(RESCUE.length, run.i) +
+      '<h2 class="step-title">' + esc(st.title) + '</h2>' +
+      '<p class="step-en"><span class="en" dir="ltr">' + esc(st.en) + '</span></p>' +
+      '<p class="step-body">' + esc(st.body) + '</p>' + fields +
+      '<p class="step-note">الكتابة اختيارية.</p>' +
+      '<div class="ov-actions"><button class="next" id="next-btn">اللي بعده</button></div>';
+    $('next-btn').addEventListener('click', function(){
+      captureRescue();
+      if (run.i < RESCUE.length - 1){ run.i++; renderStep(); return; }
+      renderRescueEnd();
+    });
+  }
+
+  function renderRescueEnd(){
+    runnerBody.innerHTML = '<h2 class="step-title">خلصت الخمس خطوات</h2>' +
+      '<p class="step-body">لو عايز تكمل دقيقة، خد التمرين. ولو مش قادر، الحد الأدنى يكفي.</p>' +
+      '<div class="ov-actions">' +
+        '<button class="next" id="to-ex">تمرين الشطرنج</button>' +
+        '<button class="ghost-btn" id="to-floor">الحد الأدنى</button>' +
+      '</div>';
+    $('to-ex').addEventListener('click', function(){
+      persistRun(); stopTick();
+      var t = run.t;
+      openRunner('exercise', 'chess');
+      run.t = t;
+    });
+    $('to-floor').addEventListener('click', function(){
+      persistRun(); stopTick();
+      runnerEl.hidden = true; document.body.style.overflow = '';
+      run = null;
+      setTab('today');
+      focusNextHabit();
+    });
+  }
+
+  function captureRescue(){
+    if (!run) return;
+    var st = RESCUE[run.i];
+    var a = $('f-a'), b = $('f-b'), text = '';
+    if (st.two){
+      text = [a ? a.value.trim() : '', b ? b.value.trim() : ''].join('\n').trim();
+    } else {
+      text = a ? a.value.trim() : '';
+    }
+    if (text) run.items[run.i] = text; else delete run.items[run.i];
+  }
+
+  function renderExerciseStep(){
+    var ex = exByKey(run.key);
+    var st = ex.steps[run.i];
+    var saved = run.items[run.i] || '';
+    var timer = ex.timer ? '<p class="quiet-timer" id="qtimer">٠:٠٠</p><div class="breath"></div>' : '';
+    runnerBody.innerHTML = dotsHTML(ex.steps.length, run.i) +
+      '<h2 class="step-title">' + esc(st.t) + '</h2>' +
+      '<p class="step-en"><span class="en" dir="ltr">' + esc(ex.en) + '</span></p>' +
+      timer +
+      (st.field ? '<textarea class="step-input" id="f-a" placeholder="' + esc(st.ph || '') + '">' + esc(saved) + '</textarea>' +
+        '<p class="step-note">الكتابة اختيارية.</p>' : '') +
+      '<div class="ov-actions"><button class="next" id="next-btn">' + (run.i === ex.steps.length - 1 ? 'خلصت' : 'اللي بعده') + '</button></div>';
+    if (ex.timer) startTick();
+    $('next-btn').addEventListener('click', function(){
+      captureExercise();
+      if (run.i < ex.steps.length - 1){ run.i++; renderStep(); return; }
+      renderExerciseEnd(ex);
+    });
+  }
+  function startTick(){
+    stopTick();
+    var t0 = run.start;
+    tick = setInterval(function(){
+      var el = $('qtimer');
+      if (!el) return;
+      var sec = Math.floor((Date.now() - t0) / 1000);
+      el.textContent = ar(Math.floor(sec / 60)) + ':' + ar(pad(sec % 60));
+    }, 1000);
+  }
+  function captureExercise(){
+    if (!run) return;
+    var a = $('f-a');
+    if (!a) return;
+    var v = a.value.trim();
+    if (v) run.items[run.i] = v; else delete run.items[run.i];
+  }
+  function renderExerciseEnd(ex){
+    stopTick();
+    persistRun();
+    var sec = Math.round((Date.now() - run.start) / 1000);
+    var line = ex.timer ? 'قعدت ' + ar(Math.floor(sec/60)) + ':' + ar(pad(sec%60)) + '. ' : '';
+    runnerBody.innerHTML = '<h2 class="step-title">' + esc(ex.title) + '</h2>' +
+      '<p class="step-body">' + line + esc(ex.close) + '</p>' +
+      '<div class="ov-actions">' +
+        '<button class="next" id="to-floor">الحد الأدنى</button>' +
+        '<button class="ghost-btn" id="done-close">أقفل</button>' +
+      '</div>';
+    $('to-floor').addEventListener('click', function(){
+      runnerEl.hidden = true; document.body.style.overflow = '';
+      run = null;
+      setTab('today');
+      focusNextHabit();
+    });
+    $('done-close').addEventListener('click', function(){
+      runnerEl.hidden = true; document.body.style.overflow = '';
+      run = null;
+      renderToday();
+    });
+  }
+
+  function focusNextHabit(){
+    var rec = dayRec(todayKey(), false);
+    var target = state.habits.filter(function(h){ return !(rec && rec.floor && rec.floor[h.id]); })[0];
+    if (!target) return;
+    state.open[target.id] = true;
+    save();
+    renderToday();
+    var el = habitsEl.querySelector('[data-habit="' + target.id + '"]');
+    if (el){
+      el.scrollIntoView({ behavior:'smooth', block:'center' });
+      var mk = el.querySelector('.mark');
+      if (mk){ try{ mk.focus({ preventScroll:true }); }catch(e){} }
+    }
+  }
+
+  $('rescue-open').addEventListener('click', function(){ openRunner('rescue', 'rescue'); });
+  $('runner-close').addEventListener('click', closeRunner);
+
+  // ---------- log ----------
+  function habitName(id){
+    var h = state.habits.filter(function(x){ return x.id === id; })[0];
+    if (h) return h.name;
+    var r = (state.retired || []).filter(function(x){ return x.id === id; })[0];
+    return r ? r.name : '';
+  }
+  function topCounts(list){
+    var map = {}, order = [];
+    list.forEach(function(v){
+      var k = norm(v);
+      if (!k) return;
+      if (!map[k]){ map[k] = { k:k, raw:String(v).trim(), n:0 }; order.push(k); }
+      map[k].n++;
+    });
+    return order.map(function(k){ return map[k]; }).sort(function(a,b){ return b.n - a.n; });
+  }
+  function renderMap(){
+    var el = $('map');
+    var span = daysBetween(state.start || todayKey(), todayKey());
+    if (span < 13){
+      el.innerHTML = '<div class="map-card"><h2>خريطة الأنماط <span class="en" dir="ltr">Patterns</span></h2>' +
+        '<p class="lead">بتفتح بعد أسبوعين. اللي بتكتبه في الرصد بيترتب هنا لوحده.</p></div>';
+      return;
+    }
+    var triggers = [], thoughts = [], actions = [], moods = [], impacts = [];
+    Object.keys(state.days).forEach(function(k){
+      var d = state.days[k];
+      if (!d) return;
+      if (d.checkin){
+        triggers.push(d.checkin.trigger);
+        thoughts.push(d.checkin.thought);
+        actions.push(d.checkin.action);
+      }
+      if (d.mood){
+        (d.mood.chips || []).forEach(function(c){ moods.push(c); });
+        impacts.push(d.mood.note);
+      }
+    });
+    var t = topCounts(triggers)[0], th = topCounts(thoughts)[0], a = topCounts(actions)[0];
+    var m = topCounts(moods)[0], im = topCounts(impacts)[0];
+    var rows = '';
+    function row(label, item){
+      if (!item || item.n < 2) return '';
+      return '<div class="map-row"><span class="k">' + label + '</span><span class="v">' + esc(item.raw) + '</span>' +
+        '<span class="n">' + ar(item.n) + ' مرات</span></div>';
+    }
+    rows += row('الموقف اللي اتكرر', t);
+    rows += row('الفكرة اللي اتكررت', th);
+    rows += row('اللي عملته واتكرر', a);
+    rows += row('أكتر حالة اتكررت', m);
+    rows += row('أكتر حاجة أثرت فيك', im);
+    el.innerHTML = '<div class="map-card"><h2>خريطة الأنماط <span class="en" dir="ltr">Patterns</span></h2>' +
+      '<p class="lead">اللي كتبته، من غير تقييم.</p>' +
+      (rows || '<div class="map-row"><span class="v">لسه مفيش حاجة اتكررت. الخريطة بتوضح لما يتكرر.</span></div>') +
+      '</div>';
+  }
+
+  function renderLog(){
+    renderMap();
+    var tk = todayKey();
+    var start = state.start || tk;
+    var out = [], i, k, rec, done, chips, lines, extra;
+
+    for (i = 0; i < 30; i++){
+      k = keyShift(-i);
+      if (k < start) break;
+      rec = state.days[k];
+      done = Object.keys((rec && rec.floor) || {}).filter(function(id){ return rec.floor[id] && habitName(id); });
+      chips = done.length
+        ? done.map(function(id){ return '<span class="chip">' + esc(habitName(id)) + '</span>'; }).join('')
+        : '<span class="chip none">—</span>';
+      lines = (rec && rec.line) ? '<p class="log-line">' + esc(rec.line) + '</p>' : '';
+      extra = '';
+      if (rec && rec.rescue && rec.rescue.length){
+        var titles = [];
+        rec.rescue.forEach(function(sess){
+          (sess.steps || []).forEach(function(st){
+            if (st.text && st.text.trim()){
+              var def = RESCUE.filter(function(s){ return s.k === st.k; })[0];
+              var t = def ? def.title : st.k;
+              if (titles.indexOf(t) === -1) titles.push(t);
+            }
+          });
+        });
+        extra += '<p class="log-rescue">نجدة: ' + (titles.length ? esc(titles.join(' · ')) : 'خطوات من غير كتابة') + '</p>';
+      }
+      if (rec && rec.exercises && rec.exercises.length){
+        var exs = [];
+        rec.exercises.forEach(function(x){
+          var d = exByKey(x.k);
+          var t = d ? d.title : x.k;
+          if (exs.indexOf(t) === -1) exs.push(t);
+        });
+        extra += '<p class="log-rescue">تمارين: ' + esc(exs.join(' · ')) + '</p>';
+      }
+      var hasAny = done.length || (rec && (rec.line || (rec.rescue && rec.rescue.length) || (rec.exercises && rec.exercises.length)));
+      out.push('<div class="log-day' + (hasAny ? '' : ' empty') + '">' +
+        '<div class="log-date">' + dateLabel(k) + (k === tk ? ' <span class="today-mark">· النهاردة</span>' : '') + '</div>' +
+        '<div class="chips">' + chips + '</div>' + lines + extra + '</div>');
+    }
+    $('log').innerHTML = out.join('');
+
+    var cult = [], n, d2;
+    for (n = 0; n < 30; n++){
+      var kk = keyShift(-n);
+      if (kk < start) break;
+      d2 = state.days[kk];
+      if (!d2 || !d2.reading) continue;
+      var what = (d2.reading.what || '').trim(), idea = (d2.reading.idea || '').trim();
+      if (!what && !idea) continue;
+      cult.push('<div class="culture-row"><div class="d">' + dateLabel(kk) + '</div>' +
+        (what ? '<div class="w">' + esc(what) + '</div>' : '') +
+        (idea ? '<div class="i">' + esc(idea) + '</div>' : '') + '</div>');
+    }
+    $('culture').innerHTML = cult.length ? cult.join('') :
+      '<p class="log-head">لسه مفيش قراءة متسجلة.</p>';
+  }
+
+  // ---------- settings ----------
+  function renderSettings(){
+    var s = state.settings;
+    var sw = $('remind-sw');
+    sw.setAttribute('aria-pressed', s.remindOn ? 'true' : 'false');
+    $('remind-time').value = s.remindTime || '21:00';
+    var lib = $('lib-input');
+    if (document.activeElement !== lib) lib.value = s.lib || '';
+    var note = $('remind-note');
+    if (!s.remindOn) note.textContent = 'التنبيه مقفول.';
+    else if (window.Notification && Notification.permission === 'denied') note.textContent = 'الإشعارات مقفولة من إعدادات المتصفح — التنبيه هيظهر جوه التطبيق بس.';
+    else note.textContent = 'شغال. تنبيه واحد في اليوم.';
+  }
+  $('remind-sw').addEventListener('click', function(){
+    var s = state.settings;
+    s.remindOn = !s.remindOn;
+    if (s.remindOn){
+      try {
+        if (window.Notification && Notification.permission === 'default'){
+          Notification.requestPermission();
+        }
+      } catch(e){}
+    }
+    save();
+    renderSettings();
+  });
+  $('remind-time').addEventListener('change', function(){
+    state.settings.remindTime = $('remind-time').value || '21:00';
+    save();
+    renderSettings();
+  });
+  $('lib-input').addEventListener('input', function(){
+    state.settings.lib = $('lib-input').value.trim();
+    save();
+  });
+
+  // ---------- add habit ----------
+  var addEl = $('add'), pickIcon = $('pick-icon'), pickColor = $('pick-color');
+  var newIcon = 'star', newColor = '#6aa9e0';
+  function buildPicks(){
+    pickIcon.innerHTML = ICON_ORDER.map(function(ic){
+      return '<button type="button" class="pick" data-icon="' + ic + '" aria-pressed="' + (ic === newIcon) + '">' + iconSVG(ic) + '</button>';
+    }).join('');
+    pickColor.innerHTML = COLORS.map(function(c){
+      return '<button type="button" class="swatch" data-color="' + c + '" aria-pressed="' + (c === newColor) + '" style="background:' + c + '"></button>';
+    }).join('');
+  }
+  pickIcon.addEventListener('click', function(e){
+    var b = e.target.closest('[data-icon]');
+    if (!b) return;
+    newIcon = b.dataset.icon; buildPicks();
+  });
+  pickColor.addEventListener('click', function(e){
+    var b = e.target.closest('[data-color]');
+    if (!b) return;
+    newColor = b.dataset.color; buildPicks();
+  });
+  function openAdd(){
+    $('f-name').value = ''; $('f-ideal').value = ''; $('f-floor').value = '';
+    $('add-err').textContent = '';
+    newIcon = ICON_ORDER[Math.floor(Math.random() * ICON_ORDER.length)];
+    newColor = COLORS[Math.floor(Math.random() * COLORS.length)];
+    buildPicks();
+    addEl.hidden = false;
+    document.body.style.overflow = 'hidden';
+    $('f-name').focus();
+  }
+  function closeAdd(){ addEl.hidden = true; document.body.style.overflow = ''; }
+  $('add-open').addEventListener('click', openAdd);
+  $('add-close').addEventListener('click', closeAdd);
+  $('add-cancel').addEventListener('click', closeAdd);
+  $('add-save').addEventListener('click', function(){
+    var name = $('f-name').value.trim();
+    var ideal = $('f-ideal').value.trim();
+    var floor = $('f-floor').value.trim();
+    var err = $('add-err');
+    if (!name){ err.textContent = 'محتاج اسم للعادة.'; $('f-name').focus(); return; }
+    if (!floor){ err.textContent = 'محتاج الحد الأدنى — ده اللي التطبيق كله مبني عليه.'; $('f-floor').focus(); return; }
+    var id = uid();
+    state.habits.push({ id:id, name:name, en:'', icon:newIcon, color:newColor, ideal: ideal || floor, floor: floor, created: todayKey() });
+    state.open[id] = true;
+    save(); closeAdd();
+    setTab('today');
+    var el = habitsEl.querySelector('[data-habit="' + id + '"]');
+    if (el) el.scrollIntoView({ behavior:'smooth', block:'center' });
+  });
+
+  // ---------- data ----------
+  $('export').addEventListener('click', function(){
+    var blob = new Blob([JSON.stringify(state, null, 2)], { type:'application/json' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = 'kammel-' + todayKey() + '.json';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1500);
+  });
+  $('import-btn').addEventListener('click', function(){ $('import-file').click(); });
+  $('import-file').addEventListener('change', function(e){
+    var f = e.target.files && e.target.files[0];
+    if (!f) return;
+    var reader = new FileReader();
+    reader.onload = function(){
+      try {
+        var s = migrate(JSON.parse(String(reader.result)));
+        if (!s) throw new Error('bad');
+        if (!confirm('هيستبدل اللي على الجهاز ده بالنسخة اللي في الملف. أكمل؟')) return;
+        state = s;
+        save();
+        setTab('today');
+        alert('اتحمّلت.');
+      } catch(err){
+        alert('الملف مش مقروء كنسخة من التطبيق.');
+      } finally { e.target.value = ''; }
+    };
+    reader.readAsText(f);
+  });
+  $('clear').addEventListener('click', function(){
+    if (!confirm('هيمسح كل حاجة على الجهاز ده. متأكد؟')) return;
+    if (!confirm('آخر تأكيد — المسح مش بيرجع.')) return;
+    try { localStorage.removeItem(KEY); LEGACY.forEach(function(k){ localStorage.removeItem(k); }); } catch(e){}
+    state = fresh();
+    save();
+    setTab('today');
+  });
+
+  // ---------- summary ----------
+  function summaryText(){
+    var days = [], i, k;
+    for (i = 0; i < 7; i++){
+      k = keyShift(-i);
+      if (k < (state.start || todayKey())) break;
+      days.push(k);
+    }
+    var total = days.length || 1;
+    var habits = state.habits.map(function(h){
+      var n = days.filter(function(kk){
+        var d = state.days[kk];
+        return d && d.floor && d.floor[h.id];
+      }).length;
+      return h.name + ' ' + ar(n) + '/' + ar(total);
+    }).join(' · ');
+
+    var moods = [];
+    days.forEach(function(kk){
+      var d = state.days[kk];
+      if (d && d.mood && d.mood.chips) d.mood.chips.forEach(function(c){ moods.push(c); });
+    });
+    var counts = {};
+    moods.forEach(function(m){ counts[m] = (counts[m] || 0) + 1; });
+    var top = Object.keys(counts).sort(function(a,b){ return counts[b] - counts[a]; }).slice(0,2)
+      .map(function(m){ return m + ' ' + ar(counts[m]); }).join(' · ');
+
+    var line = '', lineDay = '';
+    for (i = 0; i < days.length; i++){
+      var d2 = state.days[days[i]];
+      if (d2 && (d2.line || '').trim()){ line = d2.line.trim(); lineDay = dateLabel(days[i]); break; }
+    }
+    if (line.length > 90) line = line.slice(0, 90) + '…';
+
+    var noticed = 0;
+    days.forEach(function(kk){
+      var d = state.days[kk];
+      if (d && d.exercises && d.exercises.some(function(x){ return x.k === 'notice'; })) noticed++;
+    });
+
+    var lastEx = '';
+    for (i = 0; i < 60; i++){
+      var kk = keyShift(-i);
+      var d3 = state.days[kk];
+      if (d3 && d3.exercises && d3.exercises.length){
+        var ex = exByKey(d3.exercises[d3.exercises.length - 1].k);
+        lastEx = ex ? ex.title : '';
+        break;
+      }
+    }
+
+    var out = 'كمّل | آخر ' + ar(total) + ' أيام';
+    out += '\nالعادات: ' + habits;
+    if (top) out += '\nالحالة: ' + top;
+    if (line) out += '\nالسطر: «' + line + '» (' + lineDay + ')';
+    out += '\nالوعي: لاحظ ' + ar(noticed);
+    if (lastEx) out += ' · تدريب: ' + lastEx;
+    return out;
+  }
+  function copyText(t){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(t);
+    }
+    return new Promise(function(res, rej){
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        res();
+      } catch(e){ rej(e); }
+    });
+  }
+  $('sum-btn').addEventListener('click', function(){
+    var note = $('sum-note');
+    copyText(summaryText()).then(function(){
+      note.textContent = 'اتنسخ';
+      setTimeout(function(){ note.textContent = ''; }, 2500);
+    }).catch(function(){
+      note.textContent = 'مش قادر أنسخ — جرّب تاني.';
+    });
+  });
+
+  // ---------- nav + init ----------
+  $('nav-ic-today').outerHTML = iconSVG('home');
+  $('nav-ic-train').outerHTML = iconSVG('spark');
+  $('nav-ic-log').outerHTML = iconSVG('list');
+  $('nav-ic-settings').outerHTML = iconSVG('gear');
+
+  document.querySelector('.nav').addEventListener('click', function(e){
+    var b = e.target.closest('button[data-tab]');
+    if (b) setTab(b.dataset.tab);
+  });
+
+  document.addEventListener('visibilitychange', function(){
+    if (!document.hidden){
+      renderToday();
+      fireReminder();
+    }
+  });
+  var lastDay = todayKey();
+  setInterval(function(){
+    var k = todayKey();
+    if (k !== lastDay){ lastDay = k; renderToday(); }
+    fireReminder();
+  }, 60000);
+
+  setTab('today');
+  setTimeout(fireReminder, 800);
+})();
+</script>
+</body>
+</html>
