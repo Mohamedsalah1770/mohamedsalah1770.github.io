@@ -152,8 +152,6 @@
   .dayline h2{font-size:15px;margin:0 0 10px;font-weight:700}
   .dayline textarea{width:100%;min-height:88px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px;color:var(--text);font-family:inherit;font-size:14px;line-height:1.75;resize:vertical}
   .saved{font-size:11.5px;color:var(--soft);margin:8px 0 0;min-height:16px}
-  input[type=url],input[type=time],#lib-input{direction:ltr;text-align:left;unicode-bidi:plaintext}
-  .sync-note{font-size:11px;color:var(--soft);margin:4px 0 0;min-height:14px}
 </style>
 <style>
   /* ---------- training ---------- */
@@ -277,6 +275,27 @@
   .ghost{padding:14px 18px;border-radius:14px;cursor:pointer;font-family:inherit;font-size:14px;background:transparent;border:1px solid var(--line);color:var(--muted)}
   .form-err{color:var(--amber);font-size:12.5px;min-height:18px;margin-top:4px}
 
+  /* ---------- awareness tab ---------- */
+  .edu-card{background:var(--card);border:1px solid rgba(95,185,176,.3);border-radius:18px;padding:15px;margin:0 0 14px}
+  .edu-card h3{margin:0 0 10px;font-size:16px;font-weight:700;color:#c9efe9}
+  .edu-sec{border-top:1px dashed #22303f;padding-top:9px;margin-top:9px}
+  .edu-sec:first-of-type{border-top:0;padding-top:0;margin-top:0}
+  .edu-lbl{font-size:11.5px;color:var(--soft);margin:0 0 3px}
+  .edu-txt{font-size:13px;line-height:1.85;color:#c3cdda;margin:0}
+  .edu-go{
+    margin-top:11px;width:100%;padding:11px;border-radius:12px;cursor:pointer;font-family:inherit;
+    font-size:13.5px;font-weight:700;background:rgba(95,185,176,.14);border:1px solid rgba(95,185,176,.4);color:#c9efe9
+  }
+  .mech{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:9px;overflow:hidden}
+  .mech-top{display:flex;align-items:baseline;gap:7px;width:100%;text-align:start;background:none;border:0;color:inherit;font-family:inherit;padding:12px 13px;cursor:pointer;flex-wrap:wrap}
+  .mech-top b{font-size:14px;font-weight:700}
+  .mech-top .chev{margin-inline-start:auto}
+  .mech-body{display:none;padding:0 13px 13px}
+  .mech.open .mech-body{display:block}
+  .mech.open .chev{transform:rotate(180deg)}
+  .rep-row{display:flex;gap:8px;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line);font-size:13px}
+  .rep-row .n{color:var(--muted);font-size:11.5px;flex:0 0 auto}
+
   .sum-row{display:flex;align-items:center;gap:10px;margin:0 0 12px}
   .sum-btn{
     background:var(--card);border:1px solid var(--line);border-radius:999px;
@@ -309,6 +328,10 @@
   #view-today .sect-head h2{color:#cfeee1}
   #view-settings .panel{border-color:rgba(216,178,106,.18)}
 
+  @media (max-width:430px){
+    .nav .ic{display:none}
+    .nav button{font-size:12px;padding:9px 2px}
+  }
   @media (max-width:400px){
     .pair{grid-template-columns:1fr}
     .h-name{font-size:15px}
@@ -327,6 +350,7 @@
         <button role="tab" data-tab="today" aria-selected="true" id="nav-today"><span id="nav-ic-today"></span>اليوم</button>
         <button role="tab" data-tab="train" aria-selected="false" id="nav-train"><span id="nav-ic-train"></span>تدريب</button>
         <button role="tab" data-tab="log" aria-selected="false" id="nav-log"><span id="nav-ic-log"></span>السجل</button>
+        <button role="tab" data-tab="edu" aria-selected="false" id="nav-edu"><span id="nav-ic-edu"></span>توعية</button>
         <button role="tab" data-tab="settings" aria-selected="false" id="nav-settings"><span id="nav-ic-settings"></span>إعدادات</button>
       </nav>
     </div>
@@ -388,7 +412,6 @@
         <h2>اكتب سطر عن اليوم</h2>
         <textarea id="dayline" maxlength="600" placeholder="سطر واحد… أي حاجة."></textarea>
         <p class="saved" id="dayline-saved"></p>
-        <p class="sync-note" id="sync-note"></p>
       </div>
     </section>
 
@@ -406,6 +429,16 @@
       <div id="culture"></div>
     </section>
 
+    <section id="view-edu" hidden>
+      <p class="q">اختار حالتك دلوقتي، ويطلعلك اللي بيحصل وليه.</p>
+      <div class="chips-pick" id="edu-chips"></div>
+      <div id="edu-card"></div>
+      <div class="sect-head"><h2>مكتبة الميكانيزمات</h2><span>١١ ميكانيزم</span></div>
+      <div id="edu-lib"></div>
+      <div class="sect-head"><h2>اللي بيتكرر عندك</h2><span>آخر ٣٠ يوم</span></div>
+      <div id="edu-rep"></div>
+    </section>
+
     <section id="view-settings" hidden>
       <div class="panel">
         <h2>تنبيه الوعي</h2>
@@ -417,13 +450,13 @@
           </div>
           <button class="sw" id="remind-sw" aria-pressed="false" aria-label="تشغيل تنبيه الوعي"></button>
         </div>
-        <div class="field"><label>الوقت</label><input type="time" id="remind-time" dir="ltr" value="21:00"></div>
+        <div class="field"><label>الوقت</label><input type="time" id="remind-time" value="21:00"></div>
         <p class="sect-note" id="remind-note"></p>
       </div>
       <div class="panel">
         <h2>مكتبتك</h2>
         <p>لو حابب تحط لينك مكتبتك على درايف، هيظهر كزرار في «قراءة اليوم». مفيش محتوى بيتجاب لوحده.</p>
-        <div class="field"><input type="url" id="lib-input" dir="ltr" placeholder="https://drive.google.com/…"></div>
+        <div class="field"><input type="url" id="lib-input" placeholder="https://drive.google.com/…"></div>
       </div>
       <div class="panel">
         <h2>نسخة احتياطية</h2>
@@ -499,6 +532,7 @@
     home:'M3 10.5 12 3l9 7.5V21H3z',
     spark:'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z',
     list:'M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01',
+    eye:'M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
     gear:'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z'
   };
   var ICON_ORDER = ['moon','book','mosque','quran','phone','pages','leaf','pulse','drop','pen','heart','star'];
@@ -512,7 +546,7 @@
     { id:'study',  name:'المذاكرة', en:'Study',  icon:'book',   color:'#8b7fd4',
       ideal:'ساعة مذاكرة مركّزة', floor:'صفحة واحدة',
       mech:'التدمير الذاتي الوقائي <span class="en" dir="ltr">Self-handicapping</span> + تفكير ما بعد النجاح <span class="en" dir="ltr">Post-success dread</span>',
-      why:'لما المذاكرة تبقى «كل حاجة أو مفيش حاجة»، أي جلسة قصيرة بتبان فاشلة — فبتأجّلها. ولما تقرب من إنجاز، بيطلع خوف إنك هتتحاسب عليه. صفحة واحدة بتكسر الاتنين: مفيش حجم يحاسبك عليه، ومفيش إنجاز كبير يخوّفك.' },
+      why:'لما المذاكرة تبقى «كل حاجة أو مفيش حاجة»، أي جلسة قصيرة بتبان ناقصة — فبتأجّلها. ولما تقرب من إنجاز، بيطلع خوف إنك هتتحاسب عليه. صفحة واحدة بتكسر الاتنين: مفيش حجم يحاسبك عليه، ومفيش إنجاز كبير يخوّفك.' },
     { id:'prayer', name:'الصلاة',   en:'Prayer', icon:'mosque', color:'#63c39b',
       ideal:'الخمس في وقتها', floor:'صليت الفرض ولو متأخر',
       mech:'التفكير الثنائي <span class="en" dir="ltr">All-or-nothing thinking</span> + الأب المطالب الداخلي <span class="en" dir="ltr">Demanding inner parent</span>',
@@ -520,7 +554,7 @@
     { id:'quran',  name:'القرآن',   en:'Quran',  icon:'quran',  color:'#5fb9b0',
       ideal:'ورد يومي كامل', floor:'صفحة واحدة',
       mech:'انتهاك الامتناع <span class="en" dir="ltr">Abstinence violation effect</span>',
-      why:'الورد بيربطك بهدف واحد كبير، وأول ما ينقطع إحساس «أنا فشلت» بيمسح اللي قبله. صفحة واحدة بتحفظ الصلة من غير شرط حجم.' },
+      why:'الورد بيربطك بهدف واحد كبير، وأول ما ينقطع، إحساس إن اللي قبله راح بيمسحه. صفحة واحدة بتحفظ الصلة من غير شرط حجم.' },
     { id:'scroll', name:'مفيش سكرول بعد نص الليل', en:'No late scrolling', icon:'phone', color:'#c98fc4',
       ideal:'قفلت الموبايل قبل ١٢', floor:'قفلته قبل ١',
       mech:'سلوكيات الأمان القهرية <span class="en" dir="ltr">Compulsive safety behaviours</span> + التعزيز السلبي <span class="en" dir="ltr">Negative reinforcement</span>',
@@ -607,7 +641,7 @@
     { k:'twice', title:'ممنوع تفوّت مرتين', en:'Never Miss Twice',
       sub:'مراجعة سريعة',
       mech:'انتهاك الامتناع <span class="en" dir="ltr">Abstinence violation effect</span> + الراحة في البؤس المألوف <span class="en" dir="ltr">Familiarity of the known</span>',
-      why:'أول كسرة بتحوّل «أنا ملتزم» لـ«أنا فشلت» — والراحة اللي بتحسها بعدها هي راحة الإعفاء، مش راحة الفشل. المراجعة السريعة بتوقف الانهيار ده عند يوم واحد.',
+      why:'أول كسرة بتحوّل «أنا ملتزم» لـ«أنا خلاص مش هكمل» — والراحة اللي بتحسها بعدها هي راحة الإعفاء، مش راحة الفشل. المراجعة السريعة بتوقف الانهيار ده عند يوم واحد.',
       steps:[
         { t:'فوّتت إيه؟', field:true, ph:'فوّتت…' },
         { t:'إيه اللي حصل قبلها؟', field:true, ph:'قبلها…' },
@@ -627,6 +661,82 @@
         { t:'ارجع. اتفرّج على اللي حواليك، وبطّأ قبل ما تقوم.' }
       ],
       close:'خلاص. رجعت.' }
+  ];
+
+
+  var MECHS = [
+    { k:'sabotage', ar:'التدمير الذاتي الوقائي', en:'Self-handicapping',
+      how:'قبل ما توصل لحاجة مهمة، بتعمل حاجة تعطّلك: تسهر، تفتح الموبايل، تأجّل. السبب مش الكسل — لو النتيجة طلعت ضعيفة، يبقى السبب الحاجة اللي عملتها مش قدرتك. ده بيحمي صورتك عن نفسك، وبياخد التمن من نتيجتك.',
+      daily:'امتحان بكرة، فتقعد تظبط الملفات وتعمل خطة مثالية لحد ٣ الصبح، وتصحى مش قادر تذاكر.',
+      opposite:'اختار النقص بنفسك قبل ما يحصل: قول «هذاكر ساعة واحدة بس» وخلّص.',
+      counter:'تمرين النقص المخطط', go:'exercise:shortfall' },
+    { k:'dread', ar:'تفكير ما بعد النجاح', en:'Post-success dread',
+      how:'لما تقرب من إنجاز، الدماغ بيترجمه لتهديد: «بكرة هيتوقعوا مني أكتر». الفرح بيقل والقلق بيزيد، فبتعمل حاجة تهدّي التوقع ده — غالبًا تعطيل.',
+      daily:'خلصت ورد أو جلسة مذاكرة حقيقية، وأول حاجة تيجي في دماغك: «وأنا هعمل إيه بكرة؟».',
+      opposite:'بعد أي إنجاز صغير، سجّله في سطر واحد قبل ما تفكر في اللي بعده.',
+      counter:'الكراسي', go:'exercise:chairs' },
+    { k:'parent', ar:'الأب المطالب الداخلي', en:'Demanding inner parent',
+      how:'صوت جواك بيحاسبك بمعيار أعلى من أي حد حقيقي. مش بيقول «غلطت»، بيقول «إنت كده». الصوت ده مش صوتك — ده صوت قديم اتعلمته، وبيشتغل أسرع منك.',
+      daily:'صليت متأخر، فيقوم الصوت: «شوفت، إنت مش بتلتزم في حاجة».',
+      opposite:'لما تسمعه، رد بصوت الراجل الناضج: «ده تقصير في حاجة، مش حكم عليّا».',
+      counter:'الكراسي', go:'exercise:chairs' },
+    { k:'defect', ar:'مخطط النقص', en:'Defectiveness / shame schema',
+      how:'إحساس قديم إن فيه حاجة أساسية غلط فيك. مش مرتبط بإنجاز — ممكن تنجح ويفضل موجود. عشان كده أي نقد صغير بيوصل كأنه تأكيد.',
+      daily:'دكتور يقولك «راجع الحالة دي تاني»، فتحس إنه قال «إنت مش كفء».',
+      opposite:'افصل الحادثة عن الحكم: «الملاحظة عن الحالة، مش عني».',
+      counter:'الكراسي', go:'exercise:chairs' },
+    { k:'impostor', ar:'إحساس المحتال', en:'Impostor phenomenon',
+      how:'بتفكر إن نجاحك حظ أو تمويه، وإن حد قريب هيكتشف الحقيقة. المعيار الداخلي عالي لدرجة إن أي حاجة أقل من كمال بتبان دليل.',
+      daily:'جبت درجة عالية، فأول فكرة: «الامتحان كان سهل».',
+      opposite:'اكتب الدليل الواقعي إنك اتعلمت الحاجة: حالة شفتها، سؤال حليته.',
+      counter:'المذاكرة', go:'habit:study' },
+    { k:'fusion', ar:'الاندماج المعرفي الإيجابي', en:'Positive cognitive fusion',
+      how:'الفكرة بتبقى إنت. مش بتبان فكرة تقدر تشوفها — بتبان حقيقة عن نفسك أو عن بكرة. وأخطر أنواعها لما تكون فكرة إيجابية عن نفسك المثالية: «أنا لازم أكون الأفضل».',
+      daily:'«أنا مش هعرف أعملها» — وبتتعامل معاها كتقرير، مش كفكرة.',
+      opposite:'قدّم للفكرة كلمة: «عندي فكرة إن…» بدل «أنا…».',
+      counter:'الشطرنج', go:'exercise:chess' },
+    { k:'familiar', ar:'الراحة في البؤس المألوف', en:'Familiarity of the known',
+      how:'المخ بيفضّل المعروف حتى لو مؤلم. الحالة القديمة مألوفة، فبيحس إنها أأمن من حالة جديدة لسه مش متجربة — حتى لو الجديدة أحسن.',
+      daily:'بعد أيام كويسة، بترجع ليلة سيئة وتحس براحة غريبة إنك رجعت «لطبيعتك».',
+      opposite:'لما تحس بالراحة دي، سمّيها: «ده رجوع للمألوف، مش رجوع للحقيقة».',
+      counter:'ممنوع تفوّت مرتين', go:'exercise:twice' },
+    { k:'safety', ar:'سلوكيات الأمان القهرية', en:'Compulsive safety behaviours',
+      how:'بتعمل حاجة بتقلل القلق فورًا: سكرول، أكل، ترتيب، تأجيل. بتحل القلق دقيقة وتقوّي الفكرة إنك مش قادر من غيرها.',
+      daily:'قبل ما تفتح الكتاب، تفتح الموبايل «دقيقة» وتقوم بعد ساعة.',
+      opposite:'استبدلها بحركة صغيرة مختلفة: دقيقة تنفّس، وبعدها افتح الكتاب.',
+      counter:'مفيش سكرول بعد نص الليل', go:'habit:scroll' },
+    { k:'negrein', ar:'التعزيز السلبي', en:'Negative reinforcement',
+      how:'أي سلوك بيشيل إحساس مزعج بيتقوّى — مش لأنك عايزه، لأنك بترتاح بعده. الراحة دي هي اللي بتثبّت العادة، مش المتعة.',
+      daily:'بتأجل المذاكرة فبيخف الضغط، فتأجيل المذاكرة بقى هو الحل اللي دماغك اتعلمه.',
+      opposite:'اختار حاجة صغيرة بتزعجك واعملها دقيقتين من غير ما تهرّب.',
+      counter:'النوم', go:'habit:sleep' },
+    { k:'ave', ar:'انتهاك الامتناع', en:'Abstinence violation effect',
+      how:'أول كسرة بتحوّل «أنا ملتزم» لـ«أنا خلاص مش هكمل». الإحساس ده بيخلي الكسرة الواحدة تبقى انهيار كامل، لأن الهوية اتكسرت مش اليوم.',
+      daily:'فوّت ورد يوم، فتقول «خلاص، أنا مش بتاع ورد».',
+      opposite:'قول الجملة الصح: «ده يوم، مش أنا».',
+      counter:'ممنوع تفوّت مرتين', go:'exercise:twice' },
+    { k:'binary', ar:'التفكير الثنائي', en:'All-or-nothing thinking',
+      how:'يا كامل يا صفر. مفيش درجة وسط في المعادلة، فأي نقص بيساوي فشل. وده بيخلي البدء نفسه مخيف، لأن أي محاولة أقل من كاملة بتبان خسارة.',
+      daily:'«مش هقدر أذاكر ساعة، يبقى مش هفتح الكتاب خالص».',
+      opposite:'حدّد النسخة الصغيرة قبل ما تبدأ: «صفحة واحدة».',
+      counter:'الحد الأدنى في كل عادة', go:'habit:study' }
+  ];
+
+  var MOOD_CARDS = [
+    { mood:'هادي', what:'جسمك ساكن ودماغك مش مشدودة. دي لحظة كويسة، بس مش شرط تفضل. الحالة الهادية مش مكافأة — هي إن الجهاز العصبي مش مضغوط دلوقتي.', mech:null,
+      step:'سجّل سطر عن اليوم وإنت هادي', go:'line' },
+    { mood:'متوتر', what:'قلبك أسرع وعضلاتك مشدودة ودماغك بتلف على نفس الفكرة. ده استنفار، والجسم بيستعد — مش دليل إن فيه خطر حقيقي.', mech:'parent',
+      step:'تمرين الشطرنج — دقيقة', go:'exercise:chess' },
+    { mood:'تعبان', what:'جسمك تقيل ودماغك بتبطّأ. ده نقص طاقة، مش نقص إرادة.', mech:'negrein',
+      step:'الحد الأدنى بتاع النوم', go:'habit:sleep' },
+    { mood:'نشيط', what:'الطاقة عالية والدماغ شغال. دي أفضل لحظة تعمل فيها الحاجة اللي بتأجلها.', mech:'dread',
+      step:'النقص المخطط — اختار نقص صغير بنفسك', go:'exercise:shortfall' },
+    { mood:'مشتت', what:'انتباهك بينط من حاجة لحاجة. المخ بيهرب من حاجة واحدة محددة — غالبًا حاجة مضايقاك.', mech:'safety',
+      step:'لاحظ — ٣ دقايق', go:'exercise:notice' },
+    { mood:'زهقان', what:'مفيش حاجة بتشدك، وده بيعمل إحساس بالفراغ. الزهق غالبًا مش نقص حاجات — ده نقص معنى في اللحظة.', mech:'familiar',
+      step:'صفحة واحدة من كتاب', go:'habit:culture' },
+    { mood:'مرتاح', what:'حاسس إنك في مكانك. الحالة دي بتيجي بعد حاجة عدّت — سجّلها عشان تعرف إيه اللي بيجيبها.', mech:null,
+      step:'سطر عن اليوم', go:'line' }
   ];
 
   var CARDS = [
@@ -695,7 +805,7 @@
       }),
       open:{}, days:{}, retired:[],
       settings:{ remindOn:false, remindTime:'21:00', lib:'' },
-      lastRemind:'', synced:{}, queue:[]
+      lastRemind:''
     };
   }
   function migrate(s){
@@ -710,8 +820,6 @@
     if (!s.settings.remindTime) s.settings.remindTime = '21:00';
     if (typeof s.settings.lib !== 'string') s.settings.lib = '';
     if (typeof s.lastRemind !== 'string') s.lastRemind = '';
-    if (!s.synced || typeof s.synced !== 'object') s.synced = {};
-    if (!Array.isArray(s.queue)) s.queue = [];
     s.habits.forEach(function(h){
       if (!h.icon || !ICONS[h.icon]) h.icon = 'star';
       if (!h.color) h.color = '#63c39b';
@@ -789,7 +897,7 @@
 
   // ---------- elements ----------
   var $ = function(id){ return document.getElementById(id); };
-  var views = { today:$('view-today'), train:$('view-train'), log:$('view-log'), settings:$('view-settings') };
+  var views = { today:$('view-today'), train:$('view-train'), log:$('view-log'), edu:$('view-edu'), settings:$('view-settings') };
   var habitsEl = $('habits'), noteTwo = $('note-two'), remindEl = $('remind');
   var daylineEl = $('dayline'), daylineSaved = $('dayline-saved'), fab = $('fab');
   var curTab = 'today';
@@ -805,6 +913,7 @@
     if (name === 'today') renderToday();
     if (name === 'train') renderTrain();
     if (name === 'log') renderLog();
+    if (name === 'edu') renderEdu();
     if (name === 'settings') renderSettings();
     window.scrollTo(0, 0);
   }
@@ -869,10 +978,8 @@
     if (anyTwo){
       noteTwo.innerHTML = 'ده اللي بيعمل الريست.<br>مش محتاج تبدأ من الأول — محتاج الحد الأدنى النهاردة.';
       noteTwo.hidden = false;
-      noteTwo.style.display = 'block';
     } else {
       noteTwo.hidden = true;
-      noteTwo.style.display = 'none';
     }
     habitsEl.innerHTML = state.habits.map(habitHTML).join('');
     if (document.activeElement !== daylineEl) daylineEl.value = (recToday && recToday.line) || '';
@@ -1081,7 +1188,6 @@
       var rec = dayRec(todayKey(), true);
       rec.line = daylineEl.value;
       daylineSaved.textContent = save() ? 'متسجل.' : 'مش قادر أحفظ على الجهاز ده.';
-      syncDay();
     }, 400);
   });
 
@@ -1094,14 +1200,12 @@
     var s = state.settings;
     if (!s.remindOn || state.lastRemind === todayKey() || checkinFilled(rec)){
       remindEl.hidden = true;
-      remindEl.style.display = 'none';
       return;
     }
     var now = new Date();
     var hm = pad(now.getHours()) + ':' + pad(now.getMinutes());
-    if (hm < s.remindTime){ remindEl.hidden = true; remindEl.style.display = 'none'; return; }
+    if (hm < s.remindTime){ remindEl.hidden = true; return; }
     remindEl.hidden = false;
-    remindEl.style.display = 'flex';
     remindEl.innerHTML = '<span class="grow">سؤال الوعي مستنيك — «إيه اللي لاحظته في نفسك النهاردة؟»</span>' +
       '<button id="remind-open">افتحه</button><button class="ghost" id="remind-later">بعدين</button>';
     $('remind-open').addEventListener('click', function(){
@@ -1111,12 +1215,12 @@
       sect.scrollIntoView({ behavior:'smooth', block:'center' });
       var f = sect.querySelector('[data-ci="trigger"]');
       if (f) setTimeout(function(){ try{ f.focus({ preventScroll:true }); }catch(e){} }, 300);
-      remindEl.hidden = true; remindEl.style.display = 'none';
+      remindEl.hidden = true;
     });
     $('remind-later').addEventListener('click', function(){
       state.lastRemind = todayKey();
       save();
-      remindEl.hidden = true; remindEl.style.display = 'none';
+      remindEl.hidden = true;
     });
   }
   function fireReminder(){
@@ -1599,6 +1703,134 @@
     setTab('today');
   });
 
+  // ---------- awareness tab ----------
+  var eduMood = '';
+  function mechByKey(k){
+    return MECHS.filter(function(m){ return m.k === k; })[0];
+  }
+  function goTo(t){
+    if (!t) return;
+    if (t === 'line'){
+      setTab('today');
+      setTimeout(function(){
+        var el = $('dayline');
+        if (el){ el.scrollIntoView({ block:'center' }); try { el.focus({ preventScroll:true }); } catch(e){} }
+      }, 90);
+      return;
+    }
+    var p = t.split(':');
+    if (p[0] === 'exercise'){
+      setTab('train');
+      setTimeout(function(){ openRunner('exercise', p[1]); }, 80);
+      return;
+    }
+    if (p[0] === 'habit'){
+      setTab('today');
+      setTimeout(function(){
+        var el = habitsEl.querySelector('[data-habit="' + p[1] + '"]');
+        if (el) el.scrollIntoView({ block:'center' });
+      }, 90);
+    }
+  }
+
+  function renderEdu(){
+    var rec = dayRec(todayKey(), false);
+    if (!eduMood && rec && rec.mood && rec.mood.chips.length) eduMood = rec.mood.chips[0];
+    $('edu-chips').innerHTML = MOODS.map(function(m){
+      return '<button type="button" class="pick-chip" data-edu-mood="' + esc(m) + '" aria-pressed="' + (m === eduMood) + '">' + esc(m) + '</button>';
+    }).join('');
+
+    var card = MOOD_CARDS.filter(function(c){ return c.mood === eduMood; })[0];
+    if (!card){
+      $('edu-card').innerHTML = '<div class="edu-card"><h3>اختار حالتك فوق</h3>' +
+        '<p class="edu-txt">لما تختار، هيطلعلك إيه اللي بيحصل، وليه، وأول خطوة.</p></div>';
+    } else {
+      var m = card.mech ? mechByKey(card.mech) : null;
+      $('edu-card').innerHTML = '<div class="edu-card">' +
+        '<h3>' + esc(card.mood) + '</h3>' +
+        '<div class="edu-sec"><p class="edu-lbl">إيه اللي بيحصل دلوقتي</p><p class="edu-txt">' + esc(card.what) + '</p></div>' +
+        '<div class="edu-sec"><p class="edu-lbl">ليه</p><p class="edu-txt">' +
+          (m ? '<b>' + esc(m.ar) + '</b> <span class="en" dir="ltr">' + esc(m.en) + '</span>' : 'مفيش ميكانيزم شغال بقوة دلوقتي.') +
+        '</p></div>' +
+        '<div class="edu-sec"><p class="edu-lbl">أول خطوة</p>' +
+          '<button class="edu-go" data-go="' + esc(card.go) + '">' + esc(card.step) + ' ←</button>' +
+        '</div>' +
+      '</div>';
+    }
+
+    $('edu-lib').innerHTML = MECHS.map(function(m){
+      return '<div class="mech" data-mech="' + m.k + '">' +
+        '<button class="mech-top" data-mech-btn>' +
+          '<b>' + esc(m.ar) + '</b> <span class="en" dir="ltr">' + esc(m.en) + '</span>' +
+          '<span class="chev">▾</span>' +
+        '</button>' +
+        '<div class="mech-body">' +
+          '<div class="edu-sec"><p class="edu-lbl">إزاي بيشتغل</p><p class="edu-txt">' + esc(m.how) + '</p></div>' +
+          '<div class="edu-sec"><p class="edu-lbl">بيظهر إزاي في يومك</p><p class="edu-txt">' + esc(m.daily) + '</p></div>' +
+          '<div class="edu-sec"><p class="edu-lbl">الضد العملي</p><p class="edu-txt">' + esc(m.opposite) + '</p></div>' +
+          '<div class="edu-sec"><p class="edu-lbl">اللي بيضربه في التطبيق</p>' +
+            '<button class="edu-go" data-go="' + esc(m.go) + '">' + esc(m.counter) + ' ←</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+
+    renderEduRepeats();
+  }
+
+  function renderEduRepeats(){
+    var counts = {}, i, k, d;
+    function bump(key){
+      if (!key) return;
+      counts[key] = (counts[key] || 0) + 1;
+    }
+    var exMech = { chess:'fusion', leaves:'fusion', cartoon:'fusion', chairs:'parent',
+                   shortfall:'sabotage', twice:'ave', notice:'safety' };
+    for (i = 0; i < 30; i++){
+      k = keyShift(-i);
+      d = state.days[k];
+      if (!d) continue;
+      if (d.mood && d.mood.chips){
+        d.mood.chips.forEach(function(c){
+          var mc = MOOD_CARDS.filter(function(x){ return x.mood === c; })[0];
+          if (mc && mc.mech) bump(mc.mech);
+        });
+      }
+      if (d.exercises){
+        d.exercises.forEach(function(x){ bump(exMech[x.k]); });
+      }
+    }
+    var keys = Object.keys(counts).sort(function(a,b){ return counts[b] - counts[a]; }).slice(0,2);
+    if (!keys.length){
+      $('edu-rep').innerHTML = '<p class="log-head">لسه مفيش حاجة اتكررت. بيتحسب من حالتك وتمارينك في آخر ٣٠ يوم.</p>';
+      return;
+    }
+    $('edu-rep').innerHTML = keys.map(function(kk){
+      var m = mechByKey(kk);
+      if (!m) return '';
+      var n = counts[kk];
+      var times = n === 1 ? 'مرة واحدة' : (n === 2 ? 'مرتين' : (n <= 10 ? ar(n) + ' مرات' : ar(n) + ' مرة'));
+      return '<div class="rep-row"><span>' + esc(m.ar) + ' <span class="en" dir="ltr">' + esc(m.en) + '</span></span>' +
+        '<span class="n">' + times + '</span></div>';
+    }).join('');
+  }
+
+  $('edu-chips').addEventListener('click', function(e){
+    var b = e.target.closest('[data-edu-mood]');
+    if (!b) return;
+    eduMood = b.dataset.eduMood;
+    renderEdu();
+  });
+  $('view-edu').addEventListener('click', function(e){
+    var g = e.target.closest('[data-go]');
+    if (g){ goTo(g.dataset.go); return; }
+    var mb = e.target.closest('[data-mech-btn]');
+    if (mb){
+      var box = mb.closest('[data-mech]');
+      if (box) box.classList.toggle('open');
+    }
+  });
+
   // ---------- summary ----------
   function summaryText(){
     var days = [], i, k;
@@ -1674,7 +1906,6 @@
     });
   }
   $('sum-btn').addEventListener('click', function(){
-    syncDay();
     var note = $('sum-note');
     copyText(summaryText()).then(function(){
       note.textContent = 'اتنسخ';
@@ -1684,76 +1915,11 @@
     });
   });
 
-  // ---------- sync to sheet ----------
-  var SYNC_URL = 'https://script.google.com/macros/s/AKfycbzv4ksiac2CG7N_IkkFoSGgOCATt-M9lxpVXaLKMVTrA0qLV-lBxARdYcWwtKWpYXaWSA/exec';
-
-  function sentAt(){
-    var d = new Date();
-    return keyOf(d) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
-  }
-  function buildPayload(k){
-    var d = state.days[k] || {};
-    var habits = state.habits.map(function(h){
-      var ok = !!(d.floor && d.floor[h.id]);
-      return h.name + ' ' + (ok ? '✓' : '✗');
-    }).join(' · ');
-    var st = (d.mood && d.mood.chips && d.mood.chips.length) ? d.mood.chips.join(' · ') : '';
-    var noticed = 0, i;
-    for (i = 0; i < 7; i++){
-      var dd = state.days[keyShift(-i)];
-      if (dd && dd.exercises && dd.exercises.some(function(x){ return x.k === 'notice'; })) noticed++;
-    }
-    var last = null;
-    for (i = 0; i < 7 && !last; i++){
-      var d2 = state.days[keyShift(-i)];
-      if (d2 && d2.exercises && d2.exercises.length) last = d2.exercises[d2.exercises.length - 1];
-    }
-    var card = '';
-    if (last){ var ex = exByKey(last.k); card = ex ? ex.title : last.k; }
-    return { date:k, habits:habits, state:st, line:(d.line || '').trim(), noticed:noticed, card:card, sent_at:sentAt() };
-  }
-  function markSent(payload){
-    state.synced[payload.date] = true;
-    state.queue = (state.queue || []).filter(function(q){ return q.date !== payload.date; });
-    save();
-    var n = $('sync-note');
-    if (n && payload.date === todayKey()) n.textContent = '';
-  }
-  function queueRow(payload){
-    if (state.synced[payload.date]) return;
-    state.queue = (state.queue || []).filter(function(q){ return q.date !== payload.date; });
-    state.queue.push(payload);
-    save();
-    var n = $('sync-note');
-    if (n && payload.date === todayKey()) n.textContent = 'مش متزامن';
-  }
-  function postRow(payload){
-    try {
-      fetch(SYNC_URL, {
-        method:'POST',
-        headers:{ 'Content-Type':'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload)
-      }).then(function(r){ return r.text(); })
-        .then(function(){ markSent(payload); })
-        .catch(function(){ queueRow(payload); });
-    } catch(e){ queueRow(payload); }
-  }
-  function syncDay(){
-    var k = todayKey();
-    if (state.synced[k]) return;
-    postRow(buildPayload(k));
-  }
-  function flushQueue(){
-    if (!state.queue || !state.queue.length) return;
-    state.queue.slice().forEach(function(payload){
-      if (!state.synced[payload.date]) postRow(payload);
-    });
-  }
-
   // ---------- nav + init ----------
   $('nav-ic-today').outerHTML = iconSVG('home');
   $('nav-ic-train').outerHTML = iconSVG('spark');
   $('nav-ic-log').outerHTML = iconSVG('list');
+  $('nav-ic-edu').outerHTML = iconSVG('eye');
   $('nav-ic-settings').outerHTML = iconSVG('gear');
 
   document.querySelector('.nav').addEventListener('click', function(e){
@@ -1776,7 +1942,6 @@
 
   setTab('today');
   setTimeout(fireReminder, 800);
-  setTimeout(flushQueue, 1200);
 })();
 </script>
 </body>
