@@ -1176,6 +1176,83 @@
  padding:5px 10px;border-radius:10px;border:1px solid var(--border-strong,#3b4a48);
  background:var(--bg-elevated,#1b2422);color:inherit;cursor:pointer;line-height:1.4}
 .mini-btn:hover,.chip-btn:hover{border-color:var(--primary,#2fbd8e)}
+
+    /* ===== 💡 بوكسات النيمونيك — بنود فنون النيمونيك §٦ §٧ ===== */
+    .mn-box{
+      margin: 12px 0 6px;
+      border: 1px solid rgba(245,158,11,.45);
+      border-right: 4px solid var(--warning, #f59e0b);
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(245,158,11,.10), rgba(14,165,233,.06));
+      overflow: hidden;
+    }
+    .mn-box > summary{
+      cursor: pointer; list-style: none; display: flex; align-items: center;
+      gap: .5rem; flex-wrap: wrap; padding: .55rem .8rem;
+      font-weight: 900; font-size: .9rem; color: var(--warning, #f59e0b); text-align: right;
+    }
+    .mn-box > summary::-webkit-details-marker{ display: none; }
+    .mn-box > summary .mn-arrow{ font-size: .8rem; transition: transform .2s ease; opacity: .8; }
+    .mn-box[open] > summary .mn-arrow{ transform: rotate(90deg); }
+    .mn-box > summary .mn-title{ font-weight: 700; font-size: .78rem; opacity: .9; }
+    .mn-box > summary .mn-count{
+      font-size: .74rem; font-weight: 800; opacity: .9;
+      border: 1px solid rgba(245,158,11,.45); border-radius: 999px; padding: 0 .45rem;
+    }
+    .mn-body{
+      direction: rtl; padding: 0 .9rem .85rem; font-size: .9rem; line-height: 1.95;
+      text-align: right; overflow-wrap: anywhere; word-break: break-word;
+    }
+    .mn-mn{ font-size: 1.05rem; font-weight: 900; line-height: 2.05; margin: .1rem 0 .55rem; color: var(--text-primary, #e2e8f0); }
+    .mn-map{ margin: .1rem 0 .55rem; padding: 0; list-style: none; }
+    .mn-map li{ margin: .18rem 0; font-size: .88rem; line-height: 1.85; }
+    .mn-map li .en-term{ vertical-align: middle; }
+    .mn-map li + li{ margin-top: .35rem; }
+    .mn-sub{ font-size: .85rem; line-height: 1.85; padding-right: .15rem; }
+    .mn-nw{ white-space: nowrap; }
+    .mn-rhythm{ margin:.45rem 0 .2rem; padding:.4rem .6rem; border-radius:10px; background:rgba(245,158,11,.10); font-size:.86rem; font-weight:700; line-height:1.9; }
+    .mn-line{ margin: .28rem 0; font-size: .85rem; color: var(--text-secondary, #cbd5e1); }
+    .mn-line[dir="ltr"]{ direction: ltr; text-align: left; }
+    .mn-lab{ font-weight: 900; color: var(--warning, #f59e0b); }
+    .mn-trap .mn-lab{ color: var(--danger, #ef4444); }
+    .mn-foot{ margin-top: .5rem; font-size: .72rem; color: var(--text-muted, #94a3b8); }
+    .mn-own-wrap{ margin-top: .65rem; padding-top: .6rem; border-top: 1px dashed rgba(148,163,184,.35); }
+    .mn-own-lab{ display: block; font-size: .8rem; font-weight: 900; color: var(--primary, #38bdf8); margin-bottom: .3rem; }
+    .mn-own{
+      width: 100%; box-sizing: border-box; min-height: 2.7rem; resize: vertical;
+      border-radius: 10px; border: 1px solid var(--border-strong, #334155);
+      background: var(--bg-surface, #0f172a); color: var(--text-primary, #e2e8f0);
+      padding: .45rem .6rem; font: inherit; font-size: .85rem; line-height: 1.7;
+    }
+    .mn-own.is-filled{ border-color: #22c55e; box-shadow: 0 0 0 1px rgba(34,197,94,.35); }
+    .mn-btns{ display: flex; gap: .4rem; flex-wrap: wrap; margin-top: .35rem; }
+    .mn-btn{
+      font: inherit; font-size: .74rem; font-weight: 800; cursor: pointer; border-radius: 8px;
+      padding: .18rem .55rem; border: 1px solid var(--border-strong, #334155);
+      background: transparent; color: var(--text-secondary, #cbd5e1);
+    }
+    .mn-btn:hover{ border-color: var(--primary, #38bdf8); color: var(--primary, #38bdf8); }
+    .mn-recall{
+      margin-top: .7rem; padding: .55rem .65rem; border-radius: 12px;
+      border: 1px dashed rgba(56,189,248,.45); background: rgba(56,189,248,.06); display: none;
+    }
+    .mn-recall.is-live{ display: block; }
+    .mn-recall-q{ font-size: .84rem; font-weight: 900; margin: 0 0 .35rem; }
+    .mn-recall textarea{
+      width: 100%; box-sizing: border-box; min-height: 2.6rem; resize: vertical;
+      border-radius: 10px; border: 1px solid var(--border-strong, #334155);
+      background: var(--bg-surface, #0f172a); color: var(--text-primary, #e2e8f0);
+      padding: .45rem .6rem; font: inherit; font-size: .84rem; line-height: 1.7;
+    }
+    .mn-score{ font-size: .78rem; font-weight: 900; margin-top: .3rem; }
+    .mn-score.ok{ color: #22c55e; }
+    .mn-score.mid{ color: #f59e0b; }
+    .mn-score.bad{ color: #ef4444; }
+    @media (max-width: 430px){
+      .mn-body{ padding: 0 .7rem .8rem; font-size: .88rem; }
+      .mn-mn{ font-size: 1rem; }
+      .mn-box > summary{ font-size: .86rem; }
+    }
 </style>
  
 <style>
@@ -1739,6 +1816,40 @@ function giBlock(num,i){
 
  <!-- ==================== TAB 1: MASTER CURRICULUM (12 MICRO-SECTIONS FROM BOTH FILES) ==================== -->
  <section id="tab-curriculum" class="tab-panel active">
+    
+      <details class="mn-box" open data-mn-id="up5" data-mn-items="intake,تشخيصي|opening,افتتاحي,مزاج|homework,واجب|core,تعرض|closing,ختامي,واجب" data-mn-date="2026-12-25">
+        <summary><span class="mn-arrow">▸</span> <span class="mn-key">🗣️</span> نيمونيك <span class="mn-count">٥ مراحل</span> <span class="mn-title"><bdi dir="ltr">Standardized CBT/UP Session Structure</bdi></span></summary>
+        <div class="mn-body">
+          <p class="mn-mn"><bdi dir="ltr">Intake → Opening → Homework pivot → Core exposure → Closing</bdi></p>
+          <ul class="mn-map">
+            <li><b><bdi dir="ltr">1 · First Encounter Intake</bdi></b> · الجلسة الأولى: الفحص التشخيصي، استبعاد المحاكيات، وأهداف SMART</li>
+            <li><b><bdi dir="ltr">2 · Opening · 0–10 min</bdi></b> · قياس المزاج + الفحص الدوائي + التجسير والأجندة</li>
+            <li><b><bdi dir="ltr">3 · Homework Pivot · 10–20 min</bdi></b> · مراجعة الواجب المنزلي وتحليل انتهاك التوقعات</li>
+            <li><b><bdi dir="ltr">4 · Core Exposure · 20–35 min</bdi></b> · العمل الجوهري وإدارة نوبات الهلع داخل الجلسة</li>
+            <li><b><bdi dir="ltr">5 · Closing · 35–45 min</bdi></b> · تصميم الواجب بالأسئلة الأربعة + استخلاص الرسالة المحورية</li>
+          </ul>
+          <p class="mn-rhythm">أول عشر دقايق بتبص وتقيس، وتاني عشر بتراجع الواجب، والنص الجوهري بتشتغل، وآخر عشر بتقفل بواجب ورسالة.</p>
+
+          <p class="mn-line"><span class="mn-lab">القاعدة — إطار منشور باسمه:</span> الاسم من الدرس نفسه: <bdi dir="ltr">Standardized CBT/UP Session Structure</bdi> (هيكل جلسات الـUnified Protocol لـBarlow)، والمراحل الخمس بأسمائها وتوقيتاتها زي ما هي في الدرس.</p>
+          <p class="mn-line mn-trap"><span class="mn-lab">الفخ:</span> التوقيتات دليل مش قيد — لو ظهرت أزمة في الجلسة (استرسال سردي أو عدم تنفيذ الواجب) بتتعامل في مكانها وبعدها ترجع للمرحلة. والمرحلة الرابعة هي اللي فيها التعرض، مش الواجب.</p>
+          <div class="mn-foot">المصدر: Barlow Unified Protocol · Doing CBT (Tolin) · Maudsley 15e · آخر مراجعة: ديسمبر ٢٠٢٦ — يتحدّث أو يتمسح لو الجايدلاين اتغيّر.</div>
+          <div class="mn-own-wrap">
+            <label class="mn-own-lab">✍️ نيمونيك بتاعك انت</label>
+            <textarea class="mn-own" rows="2" placeholder="اكتب نيمونيكك انت… هيتحفظ على جهازك"></textarea>
+            <div class="mn-btns">
+              <button type="button" class="mn-btn mn-clear">امسح</button>
+              <button type="button" class="mn-btn mn-export">صدّر كل نيمونيكاتك</button>
+            </div>
+          </div>
+          <div class="mn-recall">
+            <p class="mn-recall-q">🔁 استدعاء حر: اكتب العناصر اللي فاكرها من غير ما تبص فوق.</p>
+            <textarea rows="2" placeholder="اكتب من الذاكرة…"></textarea>
+            <div class="mn-btns"><button type="button" class="mn-btn mn-check">صحّح</button></div>
+            <div class="mn-score"></div>
+          </div>
+        </div>
+      </details>
+<!--MNE:tab-curriculum-->
  <div class="study-path" id="study-path">
  <div class="sp-head">🧭 خطة المذاكرة: اقرأ إيه الأول، وتدرّب على إيه، وتختبر نفسك بإيه</div>
  <p class="sp-sub">التابات مرتّبة بنفس ترتيب باقي الدروس، والمسار اللي تحت ده هو الترتيب اللي تمشي بيه من أول مرة.</p>
@@ -10766,5 +10877,98 @@ html body .ltr-iso[dir="ltr"]:not(#x){unicode-bidi:isolate!important;direction:l
 
 
 
+
+<script>
+/* ===== 💡 محرك بوكسات النيمونيك — localStorage فقط، مفيش أي إرسال لسيرفر ===== */
+(function () {
+  var PREFIX = 'mn:11:';
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.mn-box'));
+  if (!boxes.length) return;
+
+  function safeGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function safeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function safeDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+
+  function norm(s) {
+    return (s || '')
+      .replace(/[\u064B-\u0652\u0670\u0640]/g, '')
+      .replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه')
+      .toLowerCase();
+  }
+
+  boxes.forEach(function (box) {
+    var id = box.getAttribute('data-mn-id');
+    var own = box.querySelector('.mn-own');
+    var clearBtn = box.querySelector('.mn-clear');
+    var expBtn = box.querySelector('.mn-export');
+    var recallWrap = box.querySelector('.mn-recall');
+    var recallTa = box.querySelector('.mn-recall textarea');
+    var checkBtn = box.querySelector('.mn-check');
+    var scoreEl = box.querySelector('.mn-score');
+    var key = PREFIX + id;
+    var opened = false;
+
+    /* منع اختصارات الدرس العامة (التظليل وغيره) وهي بتكتب جوه البوكس */
+    [own, recallTa].forEach(function (el) {
+      if (!el) return;
+      ['keydown', 'keyup', 'keypress'].forEach(function (ev) {
+        el.addEventListener(ev, function (e) { e.stopPropagation(); });
+      });
+    });
+
+    if (own) {
+      var saved = safeGet(key);
+      if (saved) { own.value = saved; own.classList.add('is-filled'); }
+      own.addEventListener('input', function () {
+        if (own.value.trim()) { safeSet(key, own.value); own.classList.add('is-filled'); }
+        else { safeDel(key); own.classList.remove('is-filled'); }
+      });
+    }
+    if (clearBtn) clearBtn.addEventListener('click', function () {
+      if (own) { own.value = ''; own.classList.remove('is-filled'); }
+      safeDel(key); safeDel(key + ':score');
+      if (scoreEl) { scoreEl.textContent = ''; scoreEl.className = 'mn-score'; }
+    });
+    if (expBtn) expBtn.addEventListener('click', function () {
+      var out = {};
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && k.indexOf(PREFIX) === 0) out[k.slice(PREFIX.length)] = localStorage.getItem(k);
+      }
+      var blob = new Blob([JSON.stringify(out, null, 2)], { type: 'application/json' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'mnemonics-lesson-11.json';
+      document.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1200);
+    });
+
+    /* سؤال الاستدعاء يظهر بعد ما البوكس يتفتح ويتقفل — مش قبلها */
+    box.addEventListener('toggle', function () {
+      if (box.open) { opened = true; }
+      else if (opened && recallWrap) { recallWrap.classList.add('is-live'); }
+    });
+
+    if (checkBtn && recallTa) checkBtn.addEventListener('click', function () {
+      var items = (box.getAttribute('data-mn-items') || '').split('|').filter(Boolean);
+      var ans = norm(recallTa.value);
+      var hit = 0;
+      items.forEach(function (group) {
+        var alts = group.split(',');
+        for (var i = 0; i < alts.length; i++) {
+          if (alts[i] && ans.indexOf(norm(alts[i])) !== -1) { hit++; return; }
+        }
+      });
+      var pct = items.length ? Math.round(hit * 100 / items.length) : 0;
+      var prev = parseInt(safeGet(key + ':score') || '0', 10) || 0;
+      if (pct > prev) safeSet(key + ':score', String(pct));
+      if (scoreEl) {
+        scoreEl.textContent = 'استرجعت ' + hit + ' من ' + items.length + ' (' + pct + '%) — أحسن نتيجة: ' + Math.max(pct, prev) + '%';
+        scoreEl.className = 'mn-score ' + (pct >= 80 ? 'ok' : (pct >= 50 ? 'mid' : 'bad'));
+      }
+    });
+  });
+})();
+</script>
 </body>
  </html>
