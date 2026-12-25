@@ -1137,6 +1137,7 @@ html[data-mode="dark"][data-mode="dark"][data-mode="dark"][data-mode="dark"] th 
 .mn-btn.mn-primary:hover{opacity:.9;color:#fff}
 .mn-mine-saved{margin-top:.4rem;font-size:.88rem;line-height:1.8;color:var(--accent);font-weight:700;word-break:break-word}
 .mn-mine-saved:empty{display:none}
+.mn-src{font-size:.76rem;color:var(--text-muted,#64748b);text-align:center;margin-top:.5rem;word-break:break-word}
 .mn-foot{font-size:.74rem;color:var(--text-muted);text-align:center;border-top:1px dashed var(--border-color);padding-top:.45rem}
 .mn-recall{border:1px dashed var(--accent);border-radius:var(--radius-md);background:var(--bg-surface);padding:.75rem .85rem;margin:.4rem 0 1.1rem}
 .mn-recall[hidden]{display:none}
@@ -1366,7 +1367,15 @@ html[data-mode="dark"][data-mode="dark"][data-mode="dark"][data-mode="dark"] th 
       <!-- 100% PRESERVED ORIGINAL 10 MICRO-SECTIONS -->
       <div id="protocol-accordions-container">
 <!-- Micro-section 1 -->
-        <article class="clinical-accordion open" data-sub="sub-a" id="sec-micro-1">
+        <details class="mn-removed" style="margin:1rem 0;padding:.6rem .85rem;border:1px dashed #b45309;border-radius:10px;background:#fffbeb;color:#78350f">
+  <summary style="cursor:pointer;font-weight:800;color:#92400e">🗂️ نيمونيكات اتشالت من الدرس — وما اتحطش بدالها</summary>
+  <div style="font-size:.86rem;line-height:2;margin-top:.5rem">
+    <div>• <b>CAPP</b> — كلمة عشوائية</div>
+    <div>• <b>نافذة المقطعية 6–10</b> — رقم مجرد، فضل نص عادي في المحطة</div>
+  </div>
+  <div style="font-size:.78rem;margin-top:.4rem;color:#92400e">القاعدة: النيمونيك لازم يكون اسم الحاجة نفسها أو كلمة المادة بتقولها، مش كلمة إنجليزية اتختارت عشان حروفها. أي حاجة اتشالت مكتوبة هنا بالاسم عشان اللي حفظها ميتلخبطش.</div>
+</details>
+<article class="clinical-accordion open" data-sub="sub-a" id="sec-micro-1">
           <button type="button" class="accordion-header">
             <div class="acc-title-wrap"><input type="checkbox" class="micro-complete-cb" data-micro-id="sec-micro-1" title="تحديد المحطة كمكتملة" />
               <span class="micro-badge">Micro-section 1</span>
@@ -1623,7 +1632,7 @@ html[data-mode="dark"][data-mode="dark"][data-mode="dark"][data-mode="dark"] th 
         <summary>💡 نيمونيك (عنصر واحد) — The Age x 10 rule <span class="mn-sum-key">ورقة تحليل مكتوب عليها سن وصفر بحبر أحمر</span><span class="mn-due" data-mn-due="two-numbers" hidden>مستحق النهارده</span></summary>
         <div class="mn-body">
           <div class="mn-core">الدكتور واقف في المعمل بيكتب سن المريض على ورقة التحليل وبيزوّد صفر جنبها قبل ما يقرا الرقم.</div>
-          <div class="mn-rhythm">الإيقاع: سنك في ورقة، وحطّ صفر — تعرف الدي-دايمر قبل ما تنتظر</div>
+          <div class="mn-rhythm">الإيقاع: سنك في ورقة وحطّ صفر — تعرف الدي-دايمر قبل ما تنتظر</div>
           <div class="mn-map">
           <span class="mn-chip"><b>D-dimer = age × 10</b> = الـ <bdi dir="ltr">D-dimer</bdi> المعدّل بالسن فوق ٥٠ سنة: الحد الطبيعي = العمر × ١٠ <bdi dir="ltr">ng/mL</bdi> — يعني ٧٥ سنة = <bdi dir="ltr">0.75 µg/mL</bdi></span>
           </div>
@@ -1638,6 +1647,7 @@ html[data-mode="dark"][data-mode="dark"][data-mode="dark"][data-mode="dark"] th 
             </div>
             <div class="mn-mine-saved" data-mn-mine-show="two-numbers"></div>
           </div>
+          <div class="mn-src">المصدر: app micro-section 4 (Age-Adjusted D-dimer &amp; HRCT Timing Window)</div>
           <div class="mn-foot">آخر مراجعة: ديسمبر ٢٠٢٦ · المراجعة القادمة: ديسمبر ٢٠٢٧</div>
         </div>
       </details>
@@ -4669,7 +4679,7 @@ html[data-mode="dark"][data-mode="dark"][data-mode="dark"][data-mode="dark"] th 
   var LESSON = "s10-bronchitis-covid";
   var PREFIX = "mn:" + LESSON + ":";
   var INTERVALS = [1, 3, 7, 21];
-  var MN = [{"id": "two-numbers", "title": "The Age x 10 rule", "key": "ورقة تحليل مكتوب عليها سن وصفر بحبر أحمر", "core": "الدكتور واقف في المعمل بيكتب سن المريض على ورقة التحليل وبيزوّد صفر جنبها قبل ما يقرا الرقم.", "rhythm": "سنك في ورقة، وحطّ صفر — تعرف الدي-دايمر قبل ما تنتظر", "rule": "٣ و٤ — رقمين كل واحد بيحمي من ضرر مختلف (نزيف من سيولة زيادة، وإشعاع من صورة بدري)، والترتيب مش مهم لكن الرقم هو المعلومة.", "trap": "الرقمين دول سقف مش هدف: D-dimer طبيعي بالعمر مش بيلغي الشك السريري، ومقطعية بدري مش معناها إنك تكرّرها كل يوم.", "ordered": false, "elements": [{"short": "D-dimer = age × 10", "html": "الـ <bdi dir=\"ltr\">D-dimer</bdi> المعدّل بالسن فوق ٥٠ سنة: الحد الطبيعي = العمر × ١٠ <bdi dir=\"ltr\">ng/mL</bdi> — يعني ٧٥ سنة = <bdi dir=\"ltr\">0.75 µg/mL</bdi>", "kw": ["dimer", "العمر", "75", "0.75", "سن"]}]}];
+  var MN = [{"id": "two-numbers", "title": "The Age x 10 rule", "key": "ورقة تحليل مكتوب عليها سن وصفر بحبر أحمر", "core": "الدكتور واقف في المعمل بيكتب سن المريض على ورقة التحليل وبيزوّد صفر جنبها قبل ما يقرا الرقم.", "rhythm": "سنك في ورقة وحطّ صفر — تعرف الدي-دايمر قبل ما تنتظر", "rule": "٣ و٤ — رقمين كل واحد بيحمي من ضرر مختلف (نزيف من سيولة زيادة، وإشعاع من صورة بدري)، والترتيب مش مهم لكن الرقم هو المعلومة.", "trap": "الرقمين دول سقف مش هدف: D-dimer طبيعي بالعمر مش بيلغي الشك السريري، ومقطعية بدري مش معناها إنك تكرّرها كل يوم.", "ordered": false, "elements": [{"short": "D-dimer = age × 10", "html": "الـ <bdi dir=\"ltr\">D-dimer</bdi> المعدّل بالسن فوق ٥٠ سنة: الحد الطبيعي = العمر × ١٠ <bdi dir=\"ltr\">ng/mL</bdi> — يعني ٧٥ سنة = <bdi dir=\"ltr\">0.75 µg/mL</bdi>", "kw": ["dimer", "العمر", "75", "0.75", "سن"]}]}];
 
   function store(k, v){ try{ localStorage.setItem(PREFIX + k, JSON.stringify(v)); }catch(e){} }
   function load(k, fb){ try{ var v = localStorage.getItem(PREFIX + k); return v ? JSON.parse(v) : fb; }catch(e){ return fb; } }
