@@ -1487,6 +1487,11 @@
       padding: 0.9rem 1.15rem; margin-bottom: 1rem;
     }
     .qbank-card { background: var(--bg-surface); border: 2px solid var(--primary); border-radius: 18px; padding: 1.4rem 1.6rem; box-shadow: var(--shadow-md); margin-bottom: 1.1rem; }
+    /* Mobile fit: long option labels give the filter selects a wide intrinsic min-width that pushes them out of the toolbar card */
+    @media (max-width: 600px) {
+      .qbank-toolbar > div, .fc-toolbar > div { min-width: 0; }
+      .qbank-toolbar select.form-control, .fc-toolbar select.form-control { width: 100% !important; min-width: 0 !important; max-width: 100%; }
+    }
     .qbank-opt-btn {
       width: 100%; text-align: left; direction: ltr; padding: 0.78rem 1rem; border-radius: 12px;
       border: 1.5px solid var(--border); background: var(--bg-elevated); color: var(--text-primary);
