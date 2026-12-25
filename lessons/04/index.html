@@ -4574,7 +4574,7 @@ function renderCurrentFlashcard() {
         { const ct = document.getElementById("fcCounterText"); if (ct) ct.textContent = "بطاقة ٠ من ٠"; }
         if (bar) bar.style.width = "0%";
         if (pctEl) pctEl.textContent = "0%";
-        if (front) front.innerHTML = `<div style="margin:auto; text-align:center; color:var(--text-muted);">لا توجد بطاقات مطابقة لهذا الفلتر حالياً. جرّب إيقاف وضع «الصعبة فقط» أو تغيير المحور.</div>`;
+        if (front) front.innerHTML = `<div style="margin:auto; text-align:center; color:var(--text-muted);">مفيش بطاقات مطابقة للفلتر ده. جرّب إيقاف وضع «الصعبة فقط» أو تغيير المحور.</div>`;
         if (back) back.innerHTML = front ? front.innerHTML : "";
         return;
       }
@@ -4858,7 +4858,7 @@ function renderAggregatedHighlights() {
       if (!listEl) return;
       const filtered = savedHighlights.filter(h => activeHlFilter === "all" || h.color === activeHlFilter);
       if (filtered.length === 0) {
-        listEl.innerHTML = `<p style="color:var(--text-muted); font-size:0.87rem;">${savedHighlights.length === 0 ? "لم تقم بتظليل أي جمل بعد. حدد أي نص في أي تبويب بالماوس أو باللمس وستتجمع هنا تلقائياً للمراجعة والطباعة." : "لا توجد نصوص مظللة في هذا التصنيف حالياً."}</p>`;
+        listEl.innerHTML = `<p style="color:var(--text-muted); font-size:0.87rem;">${savedHighlights.length === 0 ? "لسه ما ظلّلتش أي جملة. حدد أي نص في أي تاب بالماوس أو باللمس، والتظليل هيتجمع هنا تلقائياً للمراجعة والطباعة." : "مفيش نصوص مظللة في التصنيف ده."}</p>`;
         return;
       }
       const bgMap = { yellow: "#fef9c3", green: "#dcfce7", red: "#fee2e2", purple: "#f3e8ff" };
@@ -5119,7 +5119,7 @@ function setupFlattenHighlightsButton() {
       btn.addEventListener("click", () => {
         const marks = document.querySelectorAll("mark.user-hl");
         if (!marks.length) {
-          showToast("لا توجد تظليلات تفاعلية لتثبيتها حالياً");
+          showToast("مفيش تظليلات تفاعلية لتثبيتها");
           return;
         }
         if (!flattenPending) {
@@ -5214,7 +5214,7 @@ function renderCurriculum(filter) {
         '<button type="button" class="micro-done-btn' + (done ? " done" : "") + '" onclick="toggleMicroComplete(\'' + u.id + '\')" title="تحديد كمنتهية">' + (done ? "✅" : "☐") + ' إتقان</button></div>' +
       '</header>' +
       '<div class="subtabs">' + tabs + '</div>' + panels + '</article>';
-  }).join("") || '<div class="empty-note">لا توجد وحدات في هذا القسم.</div>';
+  }).join("") || '<div class="empty-note">مفيش وحدات في القسم ده.</div>';
   restoreHighlightsFromStorage();
   updateProgressUI();
 }
