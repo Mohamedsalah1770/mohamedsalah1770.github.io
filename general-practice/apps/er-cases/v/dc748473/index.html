@@ -3421,6 +3421,7 @@ function recJump(i){
   if(el) el.scrollIntoView({behavior:"smooth", block:"start"});
 }
 function recInit(){ var el=document.getElementById("recList"); if(el && el.dataset.ready!=="1"){ el.innerHTML=recRows(); el.dataset.ready="1"; } var ix=document.getElementById("recIndex"); if(ix && ix.dataset.ready!=="1"){ ix.innerHTML=recIndexRows(); ix.dataset.ready="1"; } if(ix && !ix.dataset.sel){ recSelect(0); ix.dataset.sel="1"; } }
+function recRefresh(){ var el=document.getElementById("recList"); if(el){ el.innerHTML=recRows(); el.dataset.ready="1"; } var ix=document.getElementById("recIndex"); if(ix){ ix.innerHTML=recIndexRows(); ix.dataset.ready="1"; } var n=Object.keys(ER_AUDIO).length; var t=document.querySelector('#tabbtn-records .tab-count'); if(t) t.textContent=n; var pills=document.querySelectorAll('#tab-cases .stat-pill .num'); if(pills[1]) pills[1].textContent=n; recSelect(recIdx>=0?recIdx:0); ix && (ix.dataset.sel="1"); }
 function recMark(i,on,paused){ var b=document.getElementById("recbtn-"+i); if(b) b.textContent=on?(paused?"\u25b6":"\u23f8"):"\u25b6"; var r=document.getElementById("recblock-"+i); if(r){ if(on) r.classList.add("playing"); else r.classList.remove("playing"); } var n=document.getElementById("recnow-"+i); if(n) n.textContent=on?(paused?"\u0645\u062a\u0648\u0642\u0641 \u0645\u0624\u0642\u062a\u064b\u0627":"\u0628\u064a\u062a\u0634\u063a\u0644 \u0627\u0644\u0622\u0646"):"\u0627\u0636\u063a\u0637 \u062a\u0634\u063a\u064a\u0644"; }function recBack(i){
   if(typeof recAudio === "undefined" || !recAudio || recIdx!==i) return;
   try{
@@ -3853,6 +3854,7 @@ document.addEventListener("DOMContentLoaded", qbankCount);
     if(added && typeof erCurrent!=='undefined' && erCurrent){
       try{ erOpen(erCurrent); }catch(e){}
     }
+    if(typeof recRefresh==='function'){ try{ recRefresh(); }catch(e){} }
   }
   try{
     fetch('audio/manifest.json',{cache:'no-store'})
