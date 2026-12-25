@@ -6,7 +6,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>مضاد الذهان ومثبتات المزاج — ٢٥ دواء</title>
-<script id="ad-version">window.AD_VERSION='v2';</script>
+<script id="ad-version">window.AD_VERSION='v3';</script>
 <style>
 
         /* ==========================================================================
@@ -3202,17 +3202,78 @@ function cardOf(id, path, c){
   if (c.tbl) o.tbl = c.tbl;
   if (c.rows) o.rows = c.rows;
   if (c.rows2) o.rows2 = c.rows2;
+  if (c.packs) o.packs = c.packs;
   return o;
+}
+/* كارت صور العلب — بيتحط بعد كارت أسماء البراندات على طول */
+const FC_BRAND_CATS = ['السوق المصري'];
+function brandOrderOf(id){
+  var cards = (DATA.FCARDS || {})[id] || [], card = null;
+  for (var i = 0; i < cards.length; i++){ if (FC_BRAND_CATS.indexOf(String(cards[i].cat || '')) >= 0){ card = cards[i]; break; } }
+  if (!card) return [];
+  var names = [];
+  if (card.rows) card.rows.forEach(function(r){ names.push(String(r.name || '')); });
+  else if (card.tbl && card.tbl.rows) card.tbl.rows.forEach(function(r){ names.push(String(r[0] || '')); });
+  return names.map(function(n){ return n.toLowerCase().trim(); });
+}
+function packRowsOf(id){
+  var rows;
+  try { rows = (PKG && PKG[id]) ? PKG[id].filter(function(x){ return x && x.src; }) : []; } catch (e) { return []; }
+  var order = brandOrderOf(id);
+  if (order.length && rows.length > 1){
+    rows = rows.map(function(r, i){
+      var b = String(r.b || '').toLowerCase().trim(), pos = -1;
+      for (var k = 0; k < order.length; k++){
+        var o = order[k];
+        if (!o) continue;
+        if (o.indexOf(b) === 0 || b.indexOf(o.split(' ')[0]) === 0){ pos = k; break; }
+      }
+      return { r: r, i: i, pos: pos < 0 ? 9999 : pos };
+    }).sort(function(a, b){ return a.pos - b.pos || a.i - b.i; }).map(function(x){ return x.r; });
+  }
+  return rows;
+}
+function packGridHTML(id){
+  var rows = packRowsOf(id);
+  if (!rows.length) return '';
+  var items = rows.map(function(x){
+    var cap = x.n ? '<div class="pack-cap"><b>' + esc(x.n) + '</b></div>' : '';
+    return '<div class="pack-item"><img loading="lazy" alt="' + esc(x.b + ' ' + x.s) + '" src="' + x.src + '" onclick="pkgOpen(this)">' +
+      '<div class="pack-name"><span class="pn-brand">' + esc(x.b) + '</span><span class="pn-line2">' + esc(x.s) + '</span></div>' + cap + '</div>';
+  }).join('');
+  return '<div class="fc-packs"><div class="fc-packs-h">صور العلب <span class="fc-packs-n">(' + arNum(rows.length) + ')</span><span class="fc-packs-hint">دوس على الصورة تكبّرها</span></div>' +
+    '<div class="pack-grid' + (rows.length === 1 ? ' single' : '') + '">' + items + '</div></div>';
+}
+function packCardOf(id, sec, cls, d){
+  var rows = packRowsOf(id);
+  if (!rows.length) return null;
+  var c = {
+    cat: 'صور العلب',
+    q: 'صور علب ' + d.name + ' المتاحة في السوق المصري (Egyptian market)',
+    a: 'صور علب براندات ' + d.name + ' في السوق المصري، بنفس ترتيب الأسماء. دوس على أي صورة تكبّرها.',
+    src: 'صور العلب من مكتبة صور علب الأدوية المصرية',
+    packs: id
+  };
+  return cardOf('d|' + id + '|p|صور العلب', [{t: 'بطاقات المراجعة'},
+    {t: SEC_AR[sec] || sec, nav: {flash: 1, sec: sec, cls: 'all', drug: 'all'}},
+    {t: CLS_AR[cls] || cls, nav: {flash: 1, sec: sec, cls: cls, drug: 'all'}},
+    {t: d.name, nav: {flash: 1, sec: sec, cls: cls, drug: id}}, {t: 'صور العلب'}], c);
 }
 function drugCards(){
   const F = DATA.FCARDS || {};
   const out = [];
   Object.keys(F).forEach(id => {
     const d = drugById(id), sec = SEC_OF(id), cls = CLASS_OF[id] || '';
-    (F[id] || []).forEach((c, i) => out.push(cardOf('d|' + id + '|' + i + '|' + c.cat, [{t: 'بطاقات المراجعة'},
-      {t: SEC_AR[sec] || sec, nav: {flash: 1, sec: sec, cls: 'all', drug: 'all'}},
-      {t: CLS_AR[cls] || cls, nav: {flash: 1, sec: sec, cls: cls, drug: 'all'}},
-      {t: d.name, nav: {flash: 1, sec: sec, cls: cls, drug: id}}, {t: c.cat}], c)));
+    (F[id] || []).forEach((c, i) => {
+      out.push(cardOf('d|' + id + '|' + i + '|' + c.cat, [{t: 'بطاقات المراجعة'},
+        {t: SEC_AR[sec] || sec, nav: {flash: 1, sec: sec, cls: 'all', drug: 'all'}},
+        {t: CLS_AR[cls] || cls, nav: {flash: 1, sec: sec, cls: cls, drug: 'all'}},
+        {t: d.name, nav: {flash: 1, sec: sec, cls: cls, drug: id}}, {t: c.cat}], c));
+      if (FC_BRAND_CATS.indexOf(String(c.cat || '')) >= 0){
+        var pc = packCardOf(id, sec, cls, d);
+        if (pc) out.push(pc);
+      }
+    });
   });
   return out;
 }
@@ -3325,7 +3386,7 @@ function flashStage(){
     <div class="fc-one card"${FLASH_REV ? '' : ' onclick="fcFlip()"'}>
       <p class="fcq">${hl(c.q)}</p>
       ${FLASH_REV
-        ? `${c.tbl ? tblHTML(c) : `<div class="fc-ans">${cmpTblHTML(c)}${brandTblHTML(c.a) || `<p class="fca ${/الأسماء والأسعار|البراند والسعر/.test(c.cat) ? 'quiet' : ''}">${hl(c.a)}</p>`}<div class="refs"><strong>المصادر:</strong> ${esc(c.src)}</div></div>`}
+        ? `${c.tbl ? tblHTML(c) : `<div class="fc-ans">${cmpTblHTML(c)}${brandTblHTML(c.a) || `<p class="fca ${/الأسماء والأسعار|البراند والسعر/.test(c.cat) ? 'quiet' : ''}">${hl(c.a)}</p>`}${c.packs ? packGridHTML(c.packs) : ''}<div class="refs"><strong>المصادر:</strong> ${esc(c.src)}</div></div>`}
            <div class="fc-rate">
              <button class="fc-btn ok" onclick="event.stopPropagation(); fcRate('known')">أعرفها</button>
              <button class="fc-btn mid" onclick="event.stopPropagation(); fcRate('unsure')">مش متأكد</button>
@@ -7999,6 +8060,28 @@ details.pack-disc .pack-name .pn-line2{display:block}
 details.pack-disc .pack-name .pn-seg{display:inline-block;white-space:nowrap}
 details.pack-disc .pack-cap{font-size:11.5px;line-height:1.45;font-weight:500;color:var(--text-secondary);direction:rtl;text-align:right;margin-top:.1rem;word-break:break-word}
 details.pack-disc .pack-cap b{color:#c2410c}
+/* بطاقات المراجعة — الشريط العلوي: خلفية صلبة عشان كلام الكارت ميبانش من وراه */
+.fc-stats{background-color:var(--bg-surface,#101828) !important;background-image:none !important;background-clip:padding-box !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important;opacity:1 !important;z-index:80;box-shadow:0 8px 22px rgba(0,0,0,.5)}
+.fc-one,.fc-stage,.fc-filter-bar{scroll-margin-top:172px}
+html{scroll-padding-top:164px}
+#fcstats{z-index:90 !important;background-color:var(--bg-surface,#101828) !important}
+/* بطاقات المراجعة — كارت صور العلب */
+.fc-packs{margin:.35rem 0 .55rem;border:1px solid var(--border-color);border-radius:12px;background:var(--bg-elevated);padding:.5rem .55rem .6rem}
+.fc-packs-h{display:flex;align-items:baseline;gap:.45rem;flex-wrap:wrap;font-size:13.5px;font-weight:800;color:var(--text-primary);margin-bottom:.45rem}
+.fc-packs-h .fc-packs-n{color:var(--trade-text)}
+.fc-packs-hint{font-size:11.5px;font-weight:500;color:var(--text-secondary)}
+.fc-packs .pack-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+@media (min-width:560px){.fc-packs .pack-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.fc-packs .pack-grid.single{grid-template-columns:minmax(0,1fr);justify-items:center}
+.fc-packs .pack-grid.single .pack-item{width:100%;max-width:320px;margin:0}
+.fc-packs .pack-item{margin:0;padding:.3rem;border:1px solid var(--border-color);border-radius:10px;background:var(--bg-surface);min-width:0}
+.fc-packs img{display:block;width:100%;height:150px;object-fit:contain;object-position:center;cursor:zoom-in;filter:drop-shadow(0 1px 2px rgba(15,23,42,.35))}
+@media (min-width:560px){.fc-packs img{height:175px}}
+.fc-packs .pack-name{font-size:12.5px;line-height:1.45;font-weight:800;color:var(--success,#15803d);direction:rtl;text-align:right;margin-top:.3rem}
+.fc-packs .pack-name .pn-brand{direction:ltr;unicode-bidi:isolate;display:block;white-space:nowrap}
+.fc-packs .pack-name .pn-line2{display:block;direction:ltr;text-align:right;font-weight:700;color:var(--text-secondary)}
+.fc-packs .pack-cap{font-size:11.5px;line-height:1.45;font-weight:500;color:var(--text-secondary);direction:rtl;text-align:right;margin-top:.1rem;word-break:break-word}
+.fc-packs .pack-cap b{color:#c2410c}
 dialog.pkgv{width:100vw;height:100vh;max-width:100vw;max-height:100vh;margin:0;padding:0;border:0;background:rgba(8,10,14,.96);color:#fff;display:none;flex-direction:column}
 dialog.pkgv[open]{display:flex}
 dialog.pkgv::backdrop{background:rgba(8,10,14,.9)}

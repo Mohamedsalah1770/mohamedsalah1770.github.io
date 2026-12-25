@@ -1,6 +1,6 @@
 // Service worker for /apps/antipsychotics/. Cache salah-antipsychotics-v5.
-const CACHE = 'salah-antipsychotics-v5';
-const PREV = 'salah-antipsychotics-v4';
+const CACHE = 'salah-antipsychotics-v6';
+const PREV = 'salah-antipsychotics-v5';
 const START = '/apps/antipsychotics/';
 const SHELL = ['/apps/antipsychotics/', '/apps/antipsychotics/manifest.webmanifest', '/apps/antipsychotics/icons/icon-192.png', '/apps/antipsychotics/icons/icon-512.png'];
 self.addEventListener('install', e => {
