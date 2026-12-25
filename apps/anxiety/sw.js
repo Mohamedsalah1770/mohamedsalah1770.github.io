@@ -1,6 +1,6 @@
-// Service worker for /apps/anxiety/. Cache salah-anxiety-v7.
-const CACHE = 'salah-anxiety-v7';
-const PREV = 'salah-anxiety-v6';
+// Service worker for /apps/anxiety/. Cache salah-anxiety-v8.
+const CACHE = 'salah-anxiety-v8';
+const PREV = 'salah-anxiety-v7';
 const START = '/apps/anxiety/';
 const SHELL = ['/apps/anxiety/', '/apps/anxiety/manifest.webmanifest', '/apps/anxiety/icons/icon-192.png', '/apps/anxiety/icons/icon-512.png'];
 self.addEventListener('install', e => {
