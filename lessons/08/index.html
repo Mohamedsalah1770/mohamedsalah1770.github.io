@@ -1511,7 +1511,7 @@ th,td{overflow-wrap:break-word}
   color:var(--text-primary);cursor:pointer;line-height:1}
 .alg-zbtn:active{transform:scale(.96)}
 .alg-zlvl{font-size:12.5px;font-weight:800;color:var(--text-muted);letter-spacing:.3px}
-#tab-alg .figcard{padding:10px}
+#tab-algorithm .figcard{padding:10px}
 :root{--term-bg:var(--primary-soft);--term-fg:var(--primary);--abbr-bg:var(--accent-soft);--abbr-fg:var(--accent)}
 .tag-abbr{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.72rem;font-weight:800;white-space:nowrap;direction:ltr;unicode-bidi:isolate;background:var(--abbr-bg,var(--accent-soft));color:var(--abbr-fg,var(--accent));vertical-align:middle}
 .tag-term{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.75rem;font-weight:800;white-space:nowrap;direction:ltr;unicode-bidi:isolate;background:var(--term-bg,var(--primary-soft));color:var(--term-fg,var(--primary));vertical-align:middle}
@@ -1678,8 +1678,8 @@ html[data-mode="light"] body .btn-outline{color:#b91c1c!important}
       <button type="button" class="nav-tab active" onclick="switchTab('tab-curriculum', this)">1. المنهج والـ Cheat Sheet (9 وحدات)</button>
       <button type="button" class="nav-tab" onclick="switchTab('tab-diagnosis', this)">2. التشخيص — المعايير والتفريق</button>
       <button type="button" class="nav-tab" onclick="switchTab('tab-dx', this)">3. أداة التشخيص</button>
-      <button type="button" class="nav-tab" onclick="switchTab('tab-meds', this)">4. بطاقات الأدوية والسوق المصري 12 Meds + EGP</button>
-      <button type="button" class="nav-tab" onclick="switchTab('tab-stepwise', this)">5. الـ Stepwise Approach</button>
+      <button type="button" class="nav-tab" onclick="switchTab('tab-meds', this)">4.  بطاقات الأدوية والسوق المصري</button>
+      <button type="button" class="nav-tab" onclick="switchTab('tab-stepwise', this)">5.  سلّم التدرج الدوائي</button>
       <button type="button" class="nav-tab" onclick="switchTab('tab-flashcards', this)">6. البطاقات 150</button>
       <button type="button" class="nav-tab" onclick="switchTab('tab-quiz', this)">7. كويز الثلاث مستويات 20</button>
       <button type="button" class="nav-tab" onclick="switchTab('tab-notes', this)">8. المحفوظات وملاحظاتي</button>
@@ -1781,7 +1781,7 @@ html[data-mode="light"] body .btn-outline{color:#b91c1c!important}
             <span class="tag tag-purple">Master One-Page Cheat Sheet</span>
             <div class="card-title" style="margin-top:4px; font-size:1.18rem;">⚡ الورقة الذهبية المختصرة + البطاقات البصرية الست عالية العائد (6 High-Yield Summary Cards)</div>
           </div>
-          <button class="btn-outline" onclick="switchTab('tab-meds', document.querySelectorAll('.nav-tab')[1])">🇪🇬 تصفح الأدوية بالسوق المصري</button>
+          <button class="btn-outline" onclick="switchTab('tab-meds', document.querySelectorAll('.nav-tab')[1])">بطاقات الأدوية والسوق المصري</button>
         </div>
 
         <div class="grid-3">
@@ -6483,12 +6483,38 @@ html[data-mode="light"] body .btn-outline{color:#b91c1c!important}
     }
 
     function switchTab(tabId, btn) {
+      try{ if(tabId){ var _dxwH='#'+tabId; if(location.hash!==_dxwH){ history.replaceState(null,'',_dxwH); } } }catch(e){}
       document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
       document.querySelectorAll(".nav-tab").forEach(b => b.classList.remove("active"));
       const target = document.getElementById(tabId);
       if (target) target.classList.add("active");
       if (btn) btn.classList.add("active");
     }
+
+/* dxw-hash-tab: فتح تاب من اللينك + تحديث الهاش مع الكليك */
+(function(){
+  function openHash(){
+    var h=(location.hash||'').replace(/^#/,'');
+    if(!h) return false;
+    var panel=document.getElementById(h);
+    if(!panel){ var alt=document.getElementById('tab-'+h); if(alt){ h='tab-'+h; panel=alt; } }
+    if(!panel) return false;
+    var tabs=[].slice.call(document.querySelectorAll('.nav-tab')), btn=null, i;
+    for(i=0;i<tabs.length;i++){
+      var oc=tabs[i].getAttribute('onclick')||'';
+      if(oc.indexOf("'"+h+"'")>=0){ btn=tabs[i]; break; }
+    }
+    if(panel.classList.contains('active') && btn && btn.classList.contains('active')) return true;
+    if(btn){ btn.click(); }
+    else if(typeof switchTab==='function'){ switchTab(h,null); }
+    return true;
+  }
+  window.__dxwOpenHashTab=openHash;
+  function boot(){ try{ openHash(); }catch(e){} setTimeout(function(){ try{ openHash(); }catch(e){} },400); }
+  if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded',boot); } else { boot(); }
+  window.addEventListener('hashchange',function(){ try{ openHash(); }catch(e){} });
+})();
+
 
     function handleGlobalSearch(val) {
       const firstTabBtn = document.querySelector(".nav-tab");
