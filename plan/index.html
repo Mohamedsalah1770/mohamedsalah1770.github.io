@@ -130,6 +130,12 @@ input[type=date]{font-family:inherit;font-size:14px;font-weight:700;color:var(--
 .dgoal .gbtn{font-family:inherit;font-size:13px;font-weight:900;min-width:38px;padding:6px 10px;border-radius:10px;
   border:1px solid var(--bd2);background:#0b1626;color:var(--mut);cursor:pointer}
 .dgoal .gbtn[aria-pressed="true"]{background:var(--acc-soft);border-color:rgba(34,211,238,.5);color:#bff5ff}
+.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:9px;margin-top:10px}
+.tool{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:12px;border:1px solid var(--bd2);
+  background:#0b1626;text-decoration:none;color:var(--tx);min-height:56px;justify-content:center}
+.tool .tn{font-size:13.5px;font-weight:800;line-height:1.35}
+.tool .te{font-size:11.5px;color:var(--mut);font-weight:700;letter-spacing:.2px}
+.tool:hover{border-color:rgba(34,211,238,.45)}
 
 /* ---------- tracks ---------- */
 .trackhead{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;margin:26px 2px 4px}
@@ -202,10 +208,10 @@ footer.f .note{width:100%;line-height:1.9}
     <h1>خطة المذاكرة<span class="en">Study Plan</span></h1>
     <p class="sub">المادة كلها متقسمة وحدات صغيرة: مسار سايكتري (١٣ سيكشن × ١٢ درس) ومسار GP. كل يوم ٣ وحدات بالاسم واللينك، تعلّم عليها، والباقي بكره يبدأ من المكان اللي وقفت عنده.</p>
     <div class="stats">
-      <span class="stat"><b id="stTotal">224</b> وحدة</span>
+      <span class="stat"><b id="stTotal">223</b> وحدة</span>
       <span class="stat"><b id="stPsy">157</b> سايكتري</span>
-      <span class="stat"><b id="stGp">67</b> GP</span>
-      <span class="stat"><b id="stLessons">12</b> درس متاح · 156 في المنهج</span>
+      <span class="stat"><b id="stGp">66</b> GP</span>
+      <span class="stat"><b id="stLessons">11</b> درس متاح · 156 في المنهج</span>
     </div>
   </header>
 
@@ -275,6 +281,23 @@ footer.f .note{width:100%;line-height:1.9}
 
   <div id="tracks"></div>
 
+  <section class="card" id="toolsCard">
+    <h2>أدواتك <span class="en2">Your tools</span></h2>
+    <p class="hint">الأدوات دي مش دروس — بتفتح على طول لو احتجتها.</p>
+    <div class="tools">
+      <a class="tool" href="/general-practice/apps/dose-calc/" target="_blank" rel="noopener"><span class="tn">حاسبة الجرعات</span><span class="te">DoseCalc</span></a>
+      <a class="tool" href="/general-practice/apps/case-desk/" target="_blank" rel="noopener"><span class="tn">مكتب الحالات</span><span class="te">CaseDesk</span></a>
+      <a class="tool" href="/general-practice/apps/er-cases/index.html" target="_blank" rel="noopener"><span class="tn">حالات وريكوردات الاستقبال</span><span class="te">ER Cases &amp; Records</span></a>
+      <a class="tool" href="/general-practice/apps/pharma/index.html" target="_blank" rel="noopener"><span class="tn">الفارما — الأدوية</span><span class="te">Pharmacology</span></a>
+      <a class="tool" href="/general-practice/apps/others/references-toolkit/stepwise-algorithms.html" target="_blank" rel="noopener"><span class="tn">الخوارزميات خطوة بخطوة</span><span class="te">Stepwise Algorithms</span></a>
+      <a class="tool" href="/general-practice/apps/others/references-toolkit/pharmacology-companion.html" target="_blank" rel="noopener"><span class="tn">مرافق الفارماكولوجي</span><span class="te">Pharmacology Companion</span></a>
+      <a class="tool" href="/general-practice/apps/pediatrics/er/logbook-part-1.html" target="_blank" rel="noopener"><span class="tn">لوج بوك الأطفال ١</span><span class="te">Pediatric Logbook 1</span></a>
+      <a class="tool" href="/general-practice/apps/pediatrics/er/logbook-part-2.html" target="_blank" rel="noopener"><span class="tn">لوج بوك الأطفال ٢</span><span class="te">Pediatric Logbook 2</span></a>
+      <a class="tool" href="/general-practice/apps/pediatrics/p1/p1-assessment.html" target="_blank" rel="noopener"><span class="tn">طوارئ الأطفال P1</span><span class="te">Pediatric ER P1</span></a>
+      <a class="tool" href="/general-practice/apps/pediatrics/p3/p3-stations.html" target="_blank" rel="noopener"><span class="tn">طوارئ الأطفال P3</span><span class="te">Pediatric ER P3</span></a>
+    </div>
+  </section>
+
   <footer class="f">
     <button class="btn" id="expBtn" type="button">تصدير JSON</button>
     <button class="btn" id="impBtn" type="button">استيراد JSON</button>
@@ -311,6 +334,7 @@ const PSY_LESSONS = SECTIONS.flatMap(s => s.lessons);
 const PSY_UNITS = PSY_LESSONS.flatMap(L => L.units);
 const LESSONS_TOTAL = 156;                 // 13 سيكشن × 12 درس (من محمد)
 const LESSONS_WITH_APP = PSY_LESSONS.filter(L => L.hasApp).length;
+const LESSONS_AVAILABLE = LESSONS_WITH_APP;
 
 const GP_GROUPS = DATA.gp.map(G => ({
   key:G.key, ar:G.ar, en:G.en,
@@ -517,13 +541,12 @@ function counts(){
 function renderProgress(){
   const c = counts();
   const pct = (a,b) => b ? Math.round(a/b*100) : 0;
-  $('pPsyNum').textContent = c.psyLessons + ' / ' + PSY_LESSONS.length + '  ·  ' + pct(c.psyLessons,PSY_LESSONS.length) + '%';
-  $('pPsyDet').textContent = c.psyLessons + ' من ' + PSY_LESSONS.length + ' درس متاح · ' + LESSONS_TOTAL + ' في المنهج · ' +
-    LESSONS_WITH_APP + ' منهم ليهم تطبيق';
+  $('pPsyNum').textContent = c.psyLessons + ' / ' + LESSONS_AVAILABLE + '  ·  ' + pct(c.psyLessons,LESSONS_AVAILABLE) + '%';
+  $('pPsyDet').textContent = c.psyLessons + ' من ' + LESSONS_AVAILABLE + ' درس متاح · ' + LESSONS_TOTAL + ' في المنهج';
   $('pGpNum').textContent  = c.gpUnits + ' / ' + c.gpUnitsT + '  ·  ' + pct(c.gpUnits,c.gpUnitsT) + '%';
   $('pGpDet').textContent  = c.gpUnits + ' من ' + GP.length + ' درس ليه تطبيق · ' + c.gpUnits + ' من ' + GP_LESSONS_TOTAL + ' درس في الملف';
   $('pAllNum').textContent = c.allUnits + ' / ' + c.allUnitsT + '  ·  ' + pct(c.allUnits,c.allUnitsT) + '%';
-  $('pPsyBar').style.width = pct(c.psyLessons,PSY_LESSONS.length) + '%';
+  $('pPsyBar').style.width = pct(c.psyLessons,LESSONS_AVAILABLE) + '%';
   $('pGpBar').style.width  = pct(c.gpUnits,c.gpUnitsT) + '%';
   $('pAllBar').style.width = pct(c.allUnits,c.allUnitsT) + '%';
   const last = S.lastId ? findUnit(S.lastId) : null;
@@ -546,7 +569,7 @@ function renderTracks(){
   if(filt === 'all' || filt === 'psy'){
     const c = counts();
     html += '<div class="trackhead"><h2>مسار سايكتري</h2><span class="en2">Psychiatry track</span>' +
-            '<span class="cnt">' + c.psyLessons + '/' + PSY_LESSONS.length + ' متاح</span></div>';
+            '<span class="cnt">' + c.psyLessons + '/' + LESSONS_AVAILABLE + ' متاح</span></div>';
     let any = false;
     SECTIONS.forEach(sec => {
       const secName = sec.ar || sec.en;
@@ -557,7 +580,7 @@ function renderTracks(){
       if(hasLessons && !lessonsToShow.length) return;
       any = true;
       const doneLessons = sec.lessons.filter(lessonDone).length;
-      const totalLessons = hasLessons ? sec.lessons.length : 0;
+      const totalLessons = hasLessons ? sec.lessons.filter(L => L.hasApp).length : 0;
       let body = '';
       if(!hasLessons){
         body = '<div class="sect-empty">الدروس لسه — مستنيين أسماء الدروس.</div>';
@@ -766,7 +789,7 @@ flushQueue();
 $('stTotal').textContent = TOTAL;
 $('stPsy').textContent = PSY_UNITS.length;
 $('stGp').textContent = GP.length;
-$('stLessons').textContent = PSY_LESSONS.length;
+$('stLessons').textContent = LESSONS_AVAILABLE;
 renderAll();
 </script>
 </body>
