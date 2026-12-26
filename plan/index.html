@@ -365,15 +365,26 @@ function nextUnits(n, skip){
   }
   return out.slice(0, n);
 }
+function unitsLeft(){
+  return TOTAL - Object.keys(S.done).filter(id => S.done[id]).length;
+}
 function ensureBatch(){
   const t = todayKey();
+  const want = Math.max(3, S.todayN || 3);
   if(S.batch.date !== t){
-    S.batch = {date:t, ids: nextUnits(S.todayN).map(u => u.id)};
-    if(S.lastDate !== t) S.todayN = Math.max(3, S.todayN);
+    S.batch = {date:t, ids: nextUnits(want).map(u => u.id)};
+    if(S.lastDate !== t) S.todayN = want;
     S.lastDate = t;
     save();
   }
+  // ids من نسخة قديمة من البيانات أو من مسار اتغير: تشيل اللي مش موجود
   S.batch.ids = S.batch.ids.filter(id => [...PSY_UNITS, ...GP].some(u => u.id === id));
+  // لو الدفعة بقت فاضية أو ناقصة وفيه وحدات لسه، نكمّلها — مش نعتبرها خلصت
+  const need = want - S.batch.ids.length;
+  if(need > 0 && unitsLeft() > 0){
+    const add = nextUnits(need, S.batch.ids).map(u => u.id);
+    if(add.length){ S.batch.ids = S.batch.ids.concat(add); save(); }
+  }
 }
 const findUnit = id => PSY_UNITS.find(u => u.id === id) || GP.find(u => u.id === id);
 
@@ -410,13 +421,15 @@ function renderToday(){
   ensureBatch();
   const box = $('todayList');
   const units = S.batch.ids.map(findUnit).filter(Boolean);
+  const left = unitsLeft();
   if(!units.length){
-    box.innerHTML = '<div class="empty">خلصت كل الوحدات 🎉 — مفيش حاجة فاضلة في المسارين.</div>';
+    box.innerHTML = left > 0
+      ? '<div class="empty">مفيش وحدات متاحة دلوقتي — اضغط «+ ٣ وحدات كمان».</div>'
+      : '<div class="empty">خلصت كل الوحدات 🎉 — مفيش حاجة فاضلة في المسارين.</div>';
   }else{
     box.innerHTML = units.map(u => rowHTML(u, {showTrack:true, showGroup:true})).join('');
   }
   const doneN = units.filter(u => S.done[u.id]).length;
-  const left = TOTAL - Object.keys(S.done).filter(id => S.done[id]).length;
   $('todayNote').textContent = doneN + ' من ' + units.length + ' خلصوا · باقي ' + left + ' وحدة في المسارين';
   $('todayNote').className = 'note' + (doneN === units.length && units.length ? ' ok' : '');
   $('moreBtn').disabled = left <= 0;
@@ -468,7 +481,7 @@ function renderTracks(){
   if(filt === 'all' || filt === 'psy'){
     const c = counts();
     html += '<div class="trackhead"><h2>مسار سايكتري</h2><span class="en2">Psychiatry track</span>' +
-            '<span class="cnt">' + c.psyLessons + '/' + LESSONS_WITH_APP + ' lessons</span></div>';
+            '<span class="cnt">' + c.psyLessons + '/' + PSY_LESSONS.length + ' متاح</span></div>';
     let any = false;
     SECTIONS.forEach(sec => {
       const secName = sec.ar || sec.en;
