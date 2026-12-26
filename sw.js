@@ -1,10 +1,10 @@
-// Service worker للهَب على /. نسخة الكاش salah-hub-v16-today-batch.
+// Service worker للهَب على /. نسخة الكاش salah-hub-v17-goal-core.
 // القواعد:
 // - أي صفحة (navigation): نت بس، ومفيش رجوع للكاش خالص — عشان ما تفتحش نسخة قديمة أبدًا.
 // - أي ملف بيانات (links.json / changelog.json / content-updates.json / reports/*.json): نت الأول، والكاش بس لو النت وقع.
 // - الأيقونات والملفات الثابتة: كاش الأول مع تحديث في الخلفية.
 // - التثبيت بيكاش كل ملف لوحده: أي 404 في ملف واحد ما يوقفش تفعيل الـ worker الجديد.
-const BUILD = 'v16-today-batch';
+const BUILD = 'v17-goal-core';
 const CACHE = 'salah-hub-' + BUILD;
 const SHELL = [
   '/links/links.json',
