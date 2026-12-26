@@ -125,6 +125,11 @@ input[type=date]{font-family:inherit;font-size:14px;font-weight:700;color:var(--
 .fchip{font-family:inherit;font-size:12.5px;font-weight:800;border-radius:999px;padding:6px 12px;cursor:pointer;
   border:1px solid var(--bd2);background:#0b1626;color:var(--mut)}
 .fchip[aria-pressed="true"]{background:var(--acc-soft);border-color:rgba(34,211,238,.5);color:#bff5ff}
+.dgoal{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 4px}
+.dgoal .gl{font-size:12.5px;font-weight:800;color:var(--mut)}
+.dgoal .gbtn{font-family:inherit;font-size:13px;font-weight:900;min-width:38px;padding:6px 10px;border-radius:10px;
+  border:1px solid var(--bd2);background:#0b1626;color:var(--mut);cursor:pointer}
+.dgoal .gbtn[aria-pressed="true"]{background:var(--acc-soft);border-color:rgba(34,211,238,.5);color:#bff5ff}
 
 /* ---------- tracks ---------- */
 .trackhead{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;margin:26px 2px 4px}
@@ -206,6 +211,13 @@ footer.f .note{width:100%;line-height:1.9}
 
   <section class="card today" id="todayCard">
     <h2>النهاردة <span class="en2">Today</span></h2>
+    <div class="dgoal" id="dgoal">
+      <span class="gl">هدف النهاردة</span>
+      <button class="gbtn" type="button" data-goal="1" aria-pressed="false">١</button>
+      <button class="gbtn" type="button" data-goal="3" aria-pressed="true">٣</button>
+      <button class="gbtn" type="button" data-goal="5" aria-pressed="false">٥</button>
+      <span class="gl" style="opacity:.8">وحدة صغيرة · مش درس كامل</span>
+    </div>
     <div class="dline" id="dline"></div>
     <div class="tlist" id="todayList"></div>
     <div class="tfoot">
@@ -365,15 +377,16 @@ function nextUnits(n, skip){
   }
   return out.slice(0, n);
 }
+const goalN = () => { const n = Number(S.todayN); return (n===1||n===3||n===5) ? n : 3; };
 function unitsLeft(){
   return TOTAL - Object.keys(S.done).filter(id => S.done[id]).length;
 }
 function ensureBatch(){
   const t = todayKey();
-  const want = Math.max(3, S.todayN || 3);
+  const want = goalN();
   if(S.batch.date !== t){
     S.batch = {date:t, ids: nextUnits(want).map(u => u.id)};
-    if(S.lastDate !== t) S.todayN = want;
+    if(S.lastDate !== t) S.todayN = goalN();
     S.lastDate = t;
     save();
   }
@@ -429,9 +442,14 @@ function renderToday(){
   }else{
     box.innerHTML = units.map(u => rowHTML(u, {showTrack:true, showGroup:true})).join('');
   }
+  const g = goalN();
   const doneN = units.filter(u => S.done[u.id]).length;
-  $('todayNote').textContent = doneN + ' من ' + units.length + ' خلصوا · باقي ' + left + ' وحدة في المسارين';
-  $('todayNote').className = 'note' + (doneN === units.length && units.length ? ' ok' : '');
+  const hitGoal = doneN >= g;
+  $('todayNote').textContent = doneN + ' من ' + g + ' النهاردة' +
+    (hitGoal ? ' · تمام ✅ خلّصت هدف النهاردة' : '') +
+    ' · باقي ' + left + ' وحدة في المسارين';
+  $('todayNote').className = 'note' + (hitGoal ? ' ok' : '');
+  document.querySelectorAll('#dgoal .gbtn').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.goal) === g)));
   $('moreBtn').disabled = left <= 0;
   const d = new Date();
   let dateStr = '';
@@ -610,6 +628,17 @@ function renderAll(){
 document.addEventListener('click', e => {
   const t = e.target.closest('[data-toggle]');
   if(t){ e.preventDefault(); toggle(t.getAttribute('data-toggle')); return; }
+  const gb = e.target.closest('#dgoal .gbtn');
+  if(gb){
+    const n = Number(gb.getAttribute('data-goal'));
+    S.todayN = n;
+    const kept = S.batch.ids.filter(id => S.done[id]).slice(0, n);
+    S.batch.ids = kept;
+    save();
+    ensureBatch();
+    renderAll();
+    return;
+  }
   const chip = e.target.closest('.fchip');
   if(chip){
     state.track = chip.getAttribute('data-track');
