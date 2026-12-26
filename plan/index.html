@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <title>خطة المذاكرة | Salah Psych</title>
-<meta name="description" content="خطة مذاكرة محمد: مسار سايكتري ومسار GP مقسومين وحدات صغيرة، كل يوم ٣ وحدات بالاسم واللينك، وتقدم محفوظ على المتصفح.">
+<meta name="description" content="خطة مذاكرة محمد: ١٣ سيكشن سايكتري (١٥٦ درس) ومسار GP، مقسومة وحدات صغيرة، كل يوم ٣ وحدات بالاسم واللينك، وتقدم محفوظ على المتصفح.">
 <meta name="theme-color" content="#060c16">
 <link rel="icon" href="/icons/icon.svg">
 <link rel="apple-touch-icon" href="/icons/icon.svg">
@@ -61,6 +61,8 @@ h1 .en{display:block;color:var(--acc);font-size:.5em;font-weight:800;letter-spac
 .tbody{flex:1;min-width:0}
 .un{display:block;color:var(--tx-hi);font-size:14.5px;font-weight:700;line-height:1.65;word-break:break-word}
 .uen{display:block;color:var(--mut);font-size:12.5px;font-weight:700;line-height:1.6;direction:ltr;text-align:right;margin-top:2px;word-break:break-word}
+.crumb{display:block;font-size:11.5px;color:var(--mut2);font-weight:700;line-height:1.8;margin-top:4px}
+.crumb b{color:#9db3d1;font-weight:800}
 .um{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px;font-size:11.5px;color:var(--mut2);font-weight:700;align-items:center}
 .um:empty{display:none}
 .chip{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:2px 8px;font-size:11px;
@@ -68,13 +70,14 @@ h1 .en{display:block;color:var(--acc);font-size:.5em;font-weight:800;letter-spac
 .chip.psy{color:#a5b4fc;border-color:rgba(165,180,252,.3);background:rgba(99,102,241,.12)}
 .chip.gp{color:#5eead4;border-color:rgba(94,234,212,.3);background:rgba(20,184,166,.12)}
 .chip.pr{color:#fcd34d;border-color:rgba(252,211,77,.28);background:rgba(251,191,36,.1)}
+.chip.later{color:#f0a6a6;border-color:rgba(240,166,166,.3);background:rgba(239,68,68,.1)}
 .cb{flex:0 0 auto;width:26px;height:26px;border-radius:9px;border:1.5px solid var(--bd2);background:#0a1420;
   color:transparent;font-size:14px;font-weight:900;cursor:pointer;display:grid;place-items:center;padding:0;
   line-height:1;transition:all .15s;margin-top:1px}
 .cb:hover{border-color:var(--acc)}
 .cb[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#04231a}
 .go{flex:0 0 auto;width:30px;height:30px;border-radius:9px;border:1px solid var(--bd2);background:#0a1420;
-  color:var(--acc);display:grid;place-items:center;text-decoration:none;font-size:14px;font-weight:900;margin-top:0}
+  color:var(--acc);display:grid;place-items:center;text-decoration:none;font-size:14px;font-weight:900}
 .go:hover{background:var(--acc-soft);border-color:var(--acc)}
 .tfoot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:12px}
 .btn{font-family:inherit;font-size:13px;font-weight:800;border-radius:10px;padding:8px 13px;cursor:pointer;
@@ -91,6 +94,7 @@ h1 .en{display:block;color:var(--acc);font-size:.5em;font-weight:800;letter-spac
 .prow:first-of-type{margin-top:6px}
 .plabel{font-size:13px;font-weight:800;color:var(--tx);display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 .pnum{font-family:var(--mono);font-size:12px;color:var(--mut);direction:ltr;unicode-bidi:isolate}
+.pdet{grid-column:1/-1;font-size:11.5px;color:var(--mut2);font-weight:700}
 .track{grid-column:1/-1;height:8px;border-radius:999px;background:#0a1420;border:1px solid var(--bd);overflow:hidden}
 .track>i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--acc),#4ade80);transition:width .35s}
 .track.psy>i{background:linear-gradient(90deg,#818cf8,#22d3ee)}
@@ -138,15 +142,36 @@ input[type=date]{font-family:inherit;font-size:14px;font-weight:700;color:var(--
 .gsum::-webkit-details-marker{display:none}
 .gno{min-width:34px;height:34px;padding:0 6px;border-radius:10px;display:grid;place-items:center;font-family:var(--mono);
   font-size:13px;font-weight:900;color:#bff5ff;background:rgba(34,211,238,.12);border:1px solid rgba(34,211,238,.28);direction:ltr}
+.gno.gpno{font-size:10.5px;letter-spacing:-.2px}
 .gtt{min-width:0}
 .gt{display:block;font-size:14.5px;font-weight:800;color:var(--tx-hi);line-height:1.5}
 .ge{display:block;font-size:11.5px;color:var(--mut2);font-weight:700;direction:ltr;text-align:right;margin-top:1px}
-.gno.gpno{font-size:10.5px;letter-spacing:-.2px}
 .gmeta{font-size:11.5px;color:var(--mut);font-weight:800;font-family:var(--mono);direction:ltr;unicode-bidi:isolate;white-space:nowrap}
 .gbar{grid-column:1/-1;height:5px;border-radius:999px;background:#0a1420;overflow:hidden;border:1px solid var(--bd)}
 .gbar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),#4ade80);transition:width .3s}
 .gbody{padding:0 10px 10px;border-top:1px solid var(--bd)}
-.gbody .tlist{margin-top:9px}
+
+/* ---------- lessons inside a section ---------- */
+details.les{background:#0b1626;border:1px solid var(--bd2);border-radius:var(--r2);margin-top:8px;overflow:hidden}
+details.les>summary{list-style:none;cursor:pointer;padding:9px 10px;display:grid;grid-template-columns:auto 1fr auto;
+  gap:3px 9px;align-items:center}
+details.les>summary::-webkit-details-marker{display:none}
+.lno{font-family:var(--mono);font-size:11px;font-weight:900;color:#bff5ff;background:rgba(34,211,238,.12);
+  border:1px solid rgba(34,211,238,.28);border-radius:8px;padding:2px 7px;direction:ltr;white-space:nowrap}
+.lnm{font-size:13.5px;font-weight:800;color:var(--tx-hi);line-height:1.5;min-width:0}
+.lmeta{font-family:var(--mono);font-size:11px;color:var(--mut);direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.lbar{grid-column:1/-1;height:4px;border-radius:999px;background:#0a1420;overflow:hidden}
+.lbar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#818cf8,#22d3ee)}
+.les .tlist{padding:0 8px 8px}
+.les .trow{padding:8px 9px}
+.les .un{font-size:13.6px}
+.les.later{display:flex;align-items:center;gap:9px;padding:9px 10px;opacity:.75;border-style:dashed;flex-wrap:wrap}
+.les.later .lnm{font-size:13px;color:var(--mut)}
+.un.ltr{direction:ltr;text-align:right;unicode-bidi:isolate}
+.les.later .lnm.ltr{direction:ltr;text-align:right;unicode-bidi:isolate}
+.uar{display:block;color:var(--mut);font-size:12.5px;font-weight:700;line-height:1.7;margin-top:2px}
+.lar{font-size:11.5px;color:var(--mut2);font-weight:700}
+.sect-empty{padding:11px 10px;font-size:12.5px;color:var(--mut2);line-height:1.8}
 .empty{padding:14px 4px;color:var(--mut2);font-size:13px;text-align:center}
 
 footer.f{display:flex;flex-wrap:wrap;gap:9px;margin-top:30px;padding-top:16px;border-top:1px solid var(--bd)}
@@ -157,6 +182,8 @@ footer.f .note{width:100%;line-height:1.9}
   .gsum{padding:11px;grid-template-columns:auto 1fr}
   .gmeta{grid-column:2;justify-self:start}
   .un{font-size:13.8px}
+  details.les>summary{grid-template-columns:auto 1fr}
+  .lmeta{grid-column:2;justify-self:start}
 }
 </style>
 </head>
@@ -168,12 +195,12 @@ footer.f .note{width:100%;line-height:1.9}
   <header class="top">
     <span class="eyebrow"><span class="d"></span>PLAN · خطة المذاكرة</span>
     <h1>خطة المذاكرة<span class="en">Study Plan</span></h1>
-    <p class="sub">المادة كلها متقسمة وحدات صغيرة: مسار سايكتري (١١ درس) ومسار GP. كل يوم ٣ وحدات بالاسم واللينك، تعلّم عليها، والباقي بكره يبدأ من المكان اللي وقفت عنده.</p>
+    <p class="sub">المادة كلها متقسمة وحدات صغيرة: مسار سايكتري (١٣ سيكشن × ١٢ درس) ومسار GP. كل يوم ٣ وحدات بالاسم واللينك، تعلّم عليها، والباقي بكره يبدأ من المكان اللي وقفت عنده.</p>
     <div class="stats">
       <span class="stat"><b id="stTotal">224</b> وحدة</span>
       <span class="stat"><b id="stPsy">157</b> سايكتري</span>
       <span class="stat"><b id="stGp">67</b> GP</span>
-      <span class="stat">محفوظ على المتصفح</span>
+      <span class="stat"><b id="stLessons">12</b> درس متاح · 156 في المنهج</span>
     </div>
   </header>
 
@@ -185,7 +212,7 @@ footer.f .note{width:100%;line-height:1.9}
       <button class="btn primary" id="moreBtn" type="button">+ ٣ وحدات كمان</button>
       <span class="note" id="todayNote"></span>
     </div>
-    <p class="hint" style="margin-top:9px">دوس على المربع لما تخلّص الوحدة · ↗ تفتح الدرس أو التطبيق في تاب جديد.</p>
+    <p class="hint" style="margin-top:9px">دوس على المربع لما تخلّص الوحدة · ↗ تفتح تاب الدرس على الموقع.</p>
   </section>
 
   <section class="card" id="progCard">
@@ -193,11 +220,13 @@ footer.f .note{width:100%;line-height:1.9}
     <div class="prow">
       <span class="plabel"><span class="chip psy">سايكتري</span> Psychiatry</span>
       <span class="pnum" id="pPsyNum">0 / 157</span>
+      <span class="pdet" id="pPsyDet"></span>
       <span class="track psy"><i id="pPsyBar"></i></span>
     </div>
     <div class="prow">
       <span class="plabel"><span class="chip gp">GP</span> General Practice</span>
       <span class="pnum" id="pGpNum">0 / 67</span>
+      <span class="pdet" id="pGpDet"></span>
       <span class="track gp"><i id="pGpBar"></i></span>
     </div>
     <div class="prow">
@@ -245,29 +274,45 @@ footer.f .note{width:100%;line-height:1.9}
 </div>
 
 <script>
-const DATA = {"lessons":[{"no":"01","ar":"التشريح البيولوجي وكيمياء القلق","en":"Neurobiology & Neurochemistry of Anxiety","url":"/lessons/01/index.html","units":[{"t":"التشريح الوظيفي والتخصص النوي للوزة الدماغية (Functional Neuroanatomy & Nuclei Specialization)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"نموذج المسار المزدوج لمعالجة إشارة الخطر (The Dual-Pathway Model in Anxiety)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"التخصص الإقليمي والخلل الوظيفي لقشرة الفص الجبهي (Regional PFC Functional Specialization)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"انهيار الاتصال العصبي الهيكلي والوظيفي (Structural & Functional Connectivity Breakdown)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"مستقبلات GABA-A والتعديل التزامني وتثبيط النغمة الغاباوية (GABA-A Subtypes & Allosteric Modulation)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"فرط النشاط النورأدريناليني واشتعال النواة الزرقاء (Noradrenergic Hyperactivity & Locus Coeruleus Overdrive)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"تعديل المسارات السيروتونينية وديناميكيات المستقبلات (Serotonergic Modulation & 5-HT Receptor Dynamics)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"التوصيل الدوباميني في قشرة الفص الجبهي وكثافة DAT المنخفضة (Dopaminergic Neurotransmission in PFC)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"فرط استثارة محور الغدة النخامية والكورتيزول واللدونة العصبية المتأثرة (HPA Axis Hyper-reactivity & Impaired Neuroplasticity)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"دائرة الخوف ومسار جذع الدماغ في الهلع: المثبت والمفترض (Fear Circuit & Brainstem Cascade)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"الحلقة القشرية-المخططية-المهادية-القشرية ونموذج التجنب المعرفي للقلق (CSTC Loop & Cognitive Avoidance Model)","tab":1,"a":"tab-curriculum","an":"المنهج"}],"practice":[{"t":"البطاقات Flashcards — 60 بطاقة","tab":8,"p":1,"a":"tab-flashcards","an":"البطاقات"},{"t":"كويز الثلاث المستويات Quiz — 34 سؤال","tab":9,"p":1,"a":"tab-quiz","an":"الكويز"},{"t":"جدول المراجعة Spaced Review","tab":11,"p":1,"a":"tab-review","an":"جدول المراجعة"}]},{"no":"02","ar":"الترسانة الدوائية لاضطرابات القلق","en":"Anxiety Pharmacotherapy","url":"/lessons/02/index.html","units":[{"t":"تأخر الأثر Response Timing","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"مقارنة الاختيارات SSRI Selection","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"ناقلان، أدوية مختلفة SNRI Comparison","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"تنشيط البداية Early Activation","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"التجربة والمتابعة Acute Trial and Maintenance","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"تعديل جابا-أ GABA-A Modulation","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"دور المهدئات Benzodiazepines in Treatment","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"سلوكيات الأمان والتعرض Safety Behaviors and Exposure","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"السحب المرن Benzodiazepine Taper","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"روابط ألفا-اتنين دلتا Alpha-2-Delta Ligands","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"البوسبيرون Buspirone","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"الأدوية اللي بتأثر على الإشارات الأدرينالينية Adrenergic Drugs","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"القلق المقاوم ومراجعة الخيارات Treatment-Refractory Anxiety","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"اختلاف المسار حسب التشخيص Disorder-Specific Stepped Care","tab":1,"a":"tab-curriculum","an":"المنهج"}],"practice":[{"t":"البطاقات Flashcards — 60 بطاقة","tab":8,"p":1,"a":"tab-flashcards","an":"البطاقات"},{"t":"كويز الثلاث المستويات Quiz — 36 سؤال","tab":9,"p":1,"a":"tab-quiz","an":"الكويز"},{"t":"جدول المراجعة Spaced Review","tab":11,"p":1,"a":"tab-review","an":"جدول المراجعة"}]},{"no":"03","ar":"المحرك النفسي المشترك والتجنب التجريبي","en":"Transdiagnostic UP & ACT","url":"/lessons/03/index.html","units":[{"t":"فرط نشاط اللوزة والعاصفة الأدرينالينية (Amygdala Hyperreactivity & Adrenergic Storms)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"القصور الوظيفي للفص الجبهي والتجمد التنفيذي (Prefrontal Functional Impairment)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"خلل التمييز السياقي في الحُصين وتعميم الخوف (Hippocampal Pattern Separation)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"التجنب السلوكي الصريح ودائرة التعزيز السلبي (Overt Avoidance & Negative Reinforcement)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"التجنب المعرفي والانفعالي وأثر قمع الأفكار (Cognitive Avoidance, Worry & Blunting)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"سلوكيات الأمان الخفية والتقليص التدريجي التعاوني (Safety Behaviors & Gradual Fading)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"المبالغة في تقدير الخطر وانحراف الاحتمالية والتكلفة (Probability & Cost Overestimation)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"تقليل القدرة على المواجهة وبناء الكفاءة الذاتية (Underestimation of Coping Ability)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"توقع الكارثة والحساسية للقلق والتعرض الحشوي (Anxiety Sensitivity & UP Mod 6)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"الوعي الحاضر (UP Mod 3) وإسقاط المرساة (ACT Drop Anchor - ACE)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"فك الاندماج المعرفي والاستعداد الموجه بالقيم (ACT Defusion & Values)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"مواجهة السلوكيات الانفعالية بالأفعال البديلة (UP Mod 5: Alternative Actions)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"التعرض للانفعال والتعلم التثبيطي وسحب البنزوديازيبينات (UP Mod 7 & Inhibitory Learning)","tab":1,"a":"tab-curriculum","an":"المنهج"}],"practice":[{"t":"البطاقات Flashcards — 100 بطاقة","tab":8,"p":1,"a":"tab-flashcards","an":"البطاقات"},{"t":"كويز الثلاث المستويات Quiz — 28 سؤال","tab":9,"p":1,"a":"tab-quiz","an":"الكويز"},{"t":"جدول المراجعة Spaced Review","tab":11,"p":1,"a":"tab-review","an":"جدول المراجعة"}]},{"no":"04","ar":"الخريطة التشخيصية والتشخيص التفريقي","en":"Diagnostic Cartography","url":"/lessons/04/index.html","units":[{"t":"تفكيك الحدود الفئوية التقليدية والنماذج البعدية العصبية (Deconstruction of Categorical Boundaries: DSM-5-TR vs. NIMH RDoC)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"ميكانيكيات قاعدة الاستبعاد الهرمي الإكلينيكي (The Hierarchical Exclusion Rule Mechanics)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"بروتوكول الفلترة الطبية لاضطرابات الغدد الصماء والأيض (Endocrine & Metabolic Disorders Filtering)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"بروتوكول تصفية المحاكيات القلبية والتنفسية (Cardiovascular & Respiratory Pathology Filtering)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"التشخيص التفريقي العصبي للمحاكيات المركزية والدهليزية (Neurological Mapping & Central/Vestibular Mimics)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"القلق المحدث بسمية وسحب المواد (Substance-Induced Intoxication & Withdrawal Anxiety)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"القلق المحدث بالأدوية الطبية والتشريح الفسيولوجي لمحفزات بيتا (Iatrogenic & Medication-Induced Anxiety)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"فصل القلق عن اضطرابات المزاج والذهان ومتلازمة التبلد الدوائي (Affective/Psychotic Borderline & NIDS)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"التداخل مع اضطرابات الشخصية (Personality Disorders Overlaps: Avoidant PD & Borderline PD)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"العلاج الدوائي الرشيد ومنع التعدد الدوائي وتعديل الجرعات العضوية (Rational Pharmacotherapy & Organ Dosing)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"التوقع الكارثي القابل للاختبار والتعرض الموجه للتعلم التثبيطي (Testable Prediction & Inhibitory Learning Exposure)","tab":1,"a":"tab-curriculum","an":"المنهج"}],"practice":[{"t":"البطاقات Flashcards — 100 بطاقة","tab":8,"p":1,"a":"tab-flashcards","an":"البطاقات"},{"t":"كويز الثلاث المستويات Quiz — 28 سؤال","tab":9,"p":1,"a":"tab-quiz","an":"الكويز"},{"t":"جدول المراجعة Spaced Review","tab":11,"p":1,"a":"tab-review","an":"جدول المراجعة"}]},{"no":"05","ar":"اضطراب الهلع ورهاب الساحة","en":"Panic Disorder & Agoraphobia","url":"/lessons/05/index.html","units":[{"t":"ثالوث الهلع المعرفي والجسدي (Cognitive-Somatosensory Cascade)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"توسع التجنب الميداني وشبكة سلوكيات الأمان (Agoraphobic Expansion & Safety Behavior Network)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"الهندسة التشريحية والكيميائية لدائرة الخوف المركزية (The Amygdala-Centered Fear Circuit)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"تسرع القلب فوق البطيني الاشتدادي (Paroxysmal Supraventricular Tachycardia - SVT)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"ارتخاء الصمام الميترالي والتداخل الهيموديناميكي (Mitral Valve Prolapse - MVP)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"فرط نشاط الغدة الدرقية والتسمم الدرقي (Hyperthyroidism & Thyrotoxicosis)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"ورم القواتم (فيوكروماسيتوما) ونوبات هبوط السكر (Pheochromocytoma & Hypoglycemia)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"بروتوكول البداية المنخفضة والتدرج البطيء في الهلع (The 'Low & Slow' Titration Protocol)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"مفاضلة الـ SSRIs في مرضى الهلع واستراتيجية الخروج من الباروكستين (SSRI Profile Matrix in Panic)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"جسر المهدئات السريع عبر مستقبلات غابا-أ (The 'GABA-A Allosteric Bridge')","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"فخ سلوك الأمان الكيميائي والسحب الميكروي الصارم (Safety Behavior Trap & Micro-Tapering)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"بروتوكول تحفيز الأعراض الجسدية للحواس الداخلية (Interoceptive Symptom Induction Protocol)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"إطار انتهاك التوقع الكارثي مقابل الاعتياد التقليدي (Expectancy Violation Framework)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"بناء هرم التعرض الميداني المدرج لرهاب الساحة (Agoraphobic Hierarchy Building)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"السحب الصارم والتسلسلي لإشارات وسلوكيات الأمان (Systematic Safety Signal Fading)","tab":1,"a":"tab-curriculum","an":"المنهج"}],"practice":[{"t":"البطاقات Flashcards — 100 بطاقة","tab":8,"p":1,"a":"tab-flashcards","an":"البطاقات"},{"t":"كويز الثلاث المستويات Quiz — 20 سؤال","tab":9,"p":1,"a":"tab-quiz","an":"الكويز"},{"t":"جدول المراجعة Spaced Review","tab":11,"p":1,"a":"tab-review","an":"جدول المراجعة"}]},{"no":"06","ar":"اضطراب الرهاب الاجتماعي","en":"Social Anxiety Disorder (SAD)","url":"/lessons/06/index.html","units":[{"t":"الانتباه المتمركز حول الذات والجمهور الداخلي (Self-Focused Attention & The Internal Audience)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"معالجة الذات كموضوع اجتماعي وانحياز تقييم الجمهور (Observer Perspective & Audience Evaluation Bias)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"الفيزيولوجيا العصبية والسمبثاوية: دوائر الخوف والأعراض الجسدية (Fear Circuits & Sympathetic Physiology)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"الرهاب الاجتماعي واضطراب الشخصية التجنبية (SAD vs. Avoidant Personality Disorder - AvPD)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"الرهاب الاجتماعي وطيف التوحد والترافق المرضي واختبار العيون (SAD, ASD Comorbidity & RMET)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"الفلترة الطبية للمحاكيات العضوية والدوائية (Organic, Endocrine & Substance Mimics)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"مصفوفة الـ SSRIs/SNRIs في الرهاب الاجتماعي (SSRIs/SNRIs Selection Matrix in SAD)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"بروتوكول البروبرانولول لرهاب الأداء المقتصر (Off-Label Propranolol Protocol)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"التدريب على الانتباه الخارجي المرن بالمهمة (External Focus Training — Clark & Wells / Bögels)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"التجارب السلوكية وبروتوكول التغذية الراجعة بالفيديو (Behavioral Experiments & Video Feedback)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"الإسقاط التدريجي التعاوني لسلوكيات الأمان (Collaborative Gradual Fading of Safety Behaviors)","tab":1,"a":"tab-curriculum","an":"المنهج"}],"practice":[{"t":"البطاقات Flashcards — 96 بطاقة","tab":8,"p":1,"a":"tab-flashcards","an":"البطاقات"},{"t":"كويز الثلاث المستويات Quiz — 28 سؤال","tab":9,"p":1,"a":"tab-quiz","an":"الكويز"},{"t":"جدول المراجعة Spaced Review","tab":11,"p":1,"a":"tab-review","an":"جدول المراجعة"}]},{"no":"07","ar":"اضطراب القلق العام","en":"Generalized Anxiety Disorder (GAD)","url":"/lessons/07/index.html","units":[{"t":"عدم تحمل اللايقين والنماذج المعرفية للقلق العام (Intolerance of Uncertainty, Borkovec & Newman Models)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"نموذج ما وراء المعرفة لأدريان ويلز (Adrian Wells' Metacognitive Model — MCT)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"الأسس العصبية المفترضة، معايير DSM-5-TR، والتقييم السريري الأولي لـ GAD","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"الفلترة الطبية للمحاكيات العضوية والدوائية والسمية (Organic, Pharmacological & Toxic Mimics)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"التشخيص التفريقي النفسي الشامل لـ GAD (Psychiatric Differential Diagnosis)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"بروتوكول البريجابالين كخيار ثانٍ أو بديل (Pregabalin — Presynaptic α2δ VGCC Ligand)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"بروتوكول البوسبيرون كخيار ثانٍ (Buspirone — 5-HT1A Partial Agonist)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"أدوية الخط الأول القياسية (SSRIs/SNRIs) وتقييد وسحب البنزوديازيبينات","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"الفك المعرفي (ACT Defusion) وطيف العلاجات النفسية المبنية على الدليل في GAD","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"التعرض المتدرج للايقين وبروتوكول دوغاس التعاوني (Graded Uncertainty Exposure & Expectancy Violation)","tab":1,"a":"tab-curriculum","an":"المنهج"}],"practice":[{"t":"البطاقات Flashcards — 96 بطاقة","tab":8,"p":1,"a":"tab-flashcards","an":"البطاقات"},{"t":"كويز الثلاث المستويات Quiz — 28 سؤال","tab":9,"p":1,"a":"tab-quiz","an":"الكويز"},{"t":"جدول المراجعة Spaced Review","tab":11,"p":1,"a":"tab-review","an":"جدول المراجعة"}]},{"no":"08","ar":"المخاوف المحددة","en":"Specific Phobias","url":"/lessons/08/index.html","units":[{"t":"الارتباط الشرطي الكلاسيكي، الإعداد التطوري، وفشل الانطفاء (Classical Conditioning, Evolutionary Preparedness & Extinction Failure)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"الفسيولوجيا ثنائية الطور لفوبيا الدم والحقن والإصابات (The BII Subtype & Biphasic Vasovagal Syncope Mechanics)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"الهندسة التشريحية للخوف الطوري السريع مقابل القلق الترقبي ودور قشرة الجزيرة (Phasic Fear Circuitry: LeDoux Low Road vs. High Road & Insular Disgust)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"الفلترة الطبية والقلبية والدهليزية للمحاكيات العضوية (Cardiovascular, Vestibular & Neurological Mimics Filtering)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"الخريطة التفريقية النفسية والأنماط الخمسة في DSM-5-TR (The 5 DSM-5-TR Specifiers & Psychiatric Borderlines: Agoraphobia, OCD, PTSD & SAD)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"لماذا لا نستخدم الأدوية روتينياً في المخاوف المحددة؟ وفخ التعلم المعتمد على الحالة الدوائية (Why Pharmacotherapy is NOT First-Line & State-Dependent Learning Trap)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"بروتوكولات الطوارئ الظرفية الحادة والتعزيز الجزيئي للانطفاء (Acute Unavoidable Situational Bridge [Flight / MRI] & D-Cycloserine Augmentation)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"بروتوكول لارس-غونار أوست للشد العضلي التطبيقي في فوبيا الدم والحقن (Lars-Gunnar Öst’s Applied Tension Protocol for BII Phobia)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"هندسة هرم التعرض الميداني، جلسة أوست الواحدة المكثفة (OST)، ونموذج كراسكي للتعلم التثبيطي (Exposure Hierarchy, 3-Hour OST & Craske Inhibitory Learning)","tab":1,"a":"tab-curriculum","an":"المنهج"}],"practice":[{"t":"البطاقات Flashcards — 150 بطاقة","tab":6,"p":1,"a":"tab-flashcards","an":"البطاقات"},{"t":"كويز الثلاث المستويات Quiz — 20 سؤال","tab":7,"p":1,"a":"tab-quiz","an":"الكويز"},{"t":"جدول المراجعة Spaced Review","tab":9,"p":1,"a":"tab-review","an":"جدول المراجعة"}]},{"no":"10","ar":"الحالات المستعصية وعلاج المخططات","en":"Schema Therapy & Refractory Anxiety","url":"/lessons/10/index.html","units":[{"t":"تكون المخططات اللاتكيفية المبكرة والمراجعة التشخيصية لعدم الاستجابة (Early Maladaptive Schemas [EMS] & Diagnostic Audit)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"ديناميكيات أنماط المخططات في القلق المزمن (Schema Mode Dynamics & Mode Differentiation)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"مخطط التخلي وعدم الاستقرار والتشخيص التفريقي العلاقاتي (Abandonment / Instability Schema)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"مخطط الاستهداف للخطر أو المرض ودمج التعرض الداخلي (Vulnerability to Harm or Illness Schema)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"التخيل للتقييم / التخيل التشخيصي (Imagery for Assessment) والجسر الوجداني (Affect Bridge)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"إعادة الصياغة الخيالية النشطة (Active Imagery Rescripting — ImRs)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"إعادة الوالدية المحدودة والمواجهة المتعاطفة وحدود الإنهاء (Limited Reparenting, Empathic Confrontation & Limit Setting)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"حوارات الكراسي الثلاثة وتمايز التعامل مع الأنماط (Chair Work & Mode Differentiation)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"تحسين جرعات SSRI/SNRI ضمن المدى المرخّص والتبديل وBuspirone وتدعيم Pregabalin","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"مضادات الذهان غير النمطية كخط ثالث للحالات شديدة المقاومة فقط وقواعد الأمان (3rd-Line SGAs & Safety)","tab":1,"a":"tab-curriculum","an":"المنهج"}],"practice":[{"t":"البطاقات Flashcards — 96 بطاقة","tab":6,"p":1,"a":"tab-flashcards","an":"البطاقات"},{"t":"كويز الثلاث المستويات Quiz — 30 سؤال","tab":7,"p":1,"a":"tab-quiz","an":"الكويز"},{"t":"جدول المراجعة Spaced Review","tab":9,"p":1,"a":"tab-review","an":"جدول المراجعة"}]},{"no":"11","ar":"بروتوكول الاستقبال وإدارة الجلسات","en":"The First Encounter & Sessions","url":"/lessons/11/index.html","units":[{"t":"الفحص التشخيصي المبدئي وتقييم الأمان والمحاكيات العضوية Diagnostic Cartography & Safety Screening","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"صياغة الحالة العابرة للاضطرابات Transdiagnostic CBT Case Formulation","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"التثقيف النفسي وتحديد إطار العلاج وقاعدة التعرض Psychoeducation & The Treatment Frame","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"بروتوكول تحويل الشكاوى العاطفية المبهمة إلى أهداف سلوكية SMART Complaint-to-Goal Transformation Protocol","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"المرحلة الافتتاحية (الدقائق 0–5): قياس المزاج ومراجعة الأعراض الأسبوعية Mood Check & Symptom Tracking","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"المرحلة الافتتاحية (الدقائق 5–10): التجسير وتحديد الأجندة التشاركية Bridge Building & Agenda Setting","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"المرحلة الوسطى أ (الدقائق 10–20): مراجعة الواجب المنزلي — المحور الحاسم Homework Review — The Critical Pivot","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"المرحلة الوسطى ب (الدقائق 20–35): العمل الإكلينيكي الجوهري وإدارة نوبات الاستثارة In-Session Core Clinical Work","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"المرحلة الختامية (الدقائق 35–40): تصميم الواجب المنزلي الجديد بالأسئلة الأربعة Homework Assignment Setup","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"المرحلة الختامية (الدقائق 40–45): استخلاص التقييم الملخص والرسالة المحورية Session Elicitation & Summary Extraction","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"تقييم الالتزام الدوائي في 3 دقائق⁠، تأطير أعراض التنشيط الأولي⁠، وسحب البنزوديازيبينات وتجريد حبة الجيب Medication Adherence, 3-Min Med-Check & BZD Tapering","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"التعامل مع التردد والمقاومة⁠، المقابلة الدافعية OARS، وإصلاح تصدعات التحالف العلاجي (Ambivalence Resolution, Sustain Talk & Discord Management & Alliance Rupture Repair)","tab":1,"a":"tab-curriculum","an":"المنهج"}],"practice":[{"t":"البطاقات Flashcards — 100 سؤال","tab":7,"p":1,"a":"tab-flashcards","an":"البطاقات"},{"t":"الكويز Quiz — 24 سؤال","tab":8,"p":1,"a":"tab-quiz","an":"الكويز"},{"t":"جدول المراجعة Spaced Review","tab":10,"p":1,"a":"tab-review","an":"جدول المراجعة"}]},{"no":"12","ar":"الوقاية من الانتكاسة والسحب الزائدي","en":"Relapse Prevention & Tapering","url":"/lessons/12/index.html","units":[{"t":"تجميع المهارات وتخصيصها — الهندسة الهيكلية لصندوق الأدوات (Skill Mapping & Personalization)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"بروتوكول التحول لمعالج ذاتي وسحب دور المعالج (The 'Self-Therapist' Transition Protocol)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"تحديد مواقف الخطر المرتفع وإشارات الإنذار المبكر (High-Risk Situation [HRS] Mapping & Early Warning Signs [EWS])","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"التعامل مع التعثر، التفرقة بين الكبوة والانتكاسة، ومحو تأثير خرق الامتناع (The Abstinence Violation Effect — AVE)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"صياغة خطة عمل الطوارئ المكتوبة وبطاقة طوارئ الانتكاسة الخماسية (Emergency Action Plan Formulation & 5-Step Action Card)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"بروتوكول المباعدة بين الجلسات وجدولة جلسات التعزيز (Space-out Schedule Setup & Booster Sessions Protocol)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"بروتوكول السحب الزائدي البطيء جداً للـ SSRIs/SNRIs والتمييز بين الانسحاب والانتكاسة (Standardized Antidepressant Hyperbolic Discontinuation Protocol)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"المعالجة الانفعالية للإنهاء، ضائقة الإنهاء، وسياسة الباب المفتوح بضوابط واضحة (Termination Distress & Attachment Interventions)","tab":1,"a":"tab-curriculum","an":"المنهج"}],"practice":[{"t":"البطاقات Flashcards — 101 بطاقة","tab":6,"p":1,"a":"tab-flashcards","an":"البطاقات"},{"t":"كويز الثلاث المستويات Quiz — 26 سؤال","tab":7,"p":1,"a":"tab-quiz","an":"الكويز"},{"t":"جدول المراجعة Spaced Review","tab":9,"p":1,"a":"tab-review","an":"جدول المراجعة"}]}],"gp":[{"key":"treat-discharge","ar":"علاج وصرف","en":"Treat & Discharge","systems":[{"key":"respiratory-ent","ar":"التنفسي والأنف والأذن","en":"Respiratory & ENT","apps":[{"en":"Common Cold & Flu","ar":"المنصة الإكلينيكية المتكاملة لنزلات البرد","url":"/general-practice/apps/treat-discharge/respiratory-ent/s1-cold-flu.html"},{"en":"Acute Tonsillitis & Pharyngitis","ar":"المنظومة الإكلينيكية لالتهاب اللوزتين","url":"/general-practice/apps/treat-discharge/respiratory-ent/s3-tonsillitis.html"},{"en":"Cough Management","ar":"المنظومة الإكلينيكية لإدارة الكحة الحادة","url":"/general-practice/apps/treat-discharge/respiratory-ent/s9-cough.html"},{"en":"Acute Bronchitis & COVID-19","ar":"المنصة الإكلينيكية المتكاملة للالتهاب الشعبي","url":"/general-practice/apps/treat-discharge/respiratory-ent/s10-bronchitis-covid.html"},{"en":"Otitis Media & Externa","ar":"التهاب الأذن الوسطى والخارجية","url":"/general-practice/apps/treat-discharge/respiratory-ent/s17-otitis.html"}]},{"key":"gastrointestinal","ar":"الهضمي","en":"Gastrointestinal","apps":[{"en":"Gastroenteritis","ar":"المنظومة الإكلينيكية الشاملة للنزلات المعوية","url":"/general-practice/apps/treat-discharge/gastrointestinal/s2-gastroenteritis.html"},{"en":"GERD, Gastritis & H. pylori","ar":"المنظومة الإكلينيكية الشاملة لارتجاع المريء","url":"/general-practice/apps/treat-discharge/gastrointestinal/s13-gerd-gastritis.html"},{"en":"Helicobacter Pylori","ar":"المنظومة الإكلينيكية الشاملة لجرثومة المعدة","url":"/general-practice/apps/treat-discharge/gastrointestinal/s14-h-pylori.html"},{"en":"IBS & Spastic Colon","ar":"المنظومة الإكلينيكية الشاملة لمتلازمة القولون","url":"/general-practice/apps/treat-discharge/gastrointestinal/s15-ibs.html"},{"en":"Parasitic Infection & Stool Analysis","ar":"المنظومة الإكلينيكية الشاملة لفك شفرات تحليل","url":"/general-practice/apps/treat-discharge/gastrointestinal/s16-parasites.html"}]},{"key":"nephro-urological","ar":"الكلى والمسالك","en":"Nephro-Urological","apps":[{"en":"Urinary Tract Infection (UTI) & Nephro-Urological System","ar":"المنظومة الإكلينيكية الشاملة لعدوى المسالك","url":"/general-practice/apps/treat-discharge/nephro-urological/s5-uti.html"},{"en":"Renal Colic & Obstructive Uropathy","ar":"المنظومة الإكلينيكية الشاملة للمغص الكلوي","url":"/general-practice/apps/treat-discharge/nephro-urological/s6-renal-colic.html"},{"en":"Acute Retention of Urine (AUR)","ar":"المنظومة الإكلينيكية الشاملة لاحتباس البول","url":"/general-practice/apps/treat-discharge/nephro-urological/s7-aur.html"}]},{"key":"musculoskeletal","ar":"العظام والروماتزم","en":"Musculoskeletal","apps":[{"en":"Low Back Pain & Sciatica","ar":"موسوعة العظام والأعصاب الإكلينيكية","url":"/general-practice/apps/treat-discharge/musculoskeletal/s6-low-back.html"},{"en":"Osteoarthritis (OA)","ar":"موسوعة خشونة المفاصل والحقن الزلالي","url":"/general-practice/apps/treat-discharge/musculoskeletal/s7-oa.html"},{"en":"Gout & Hyperuricemia","ar":"موسوعة النقرس وفرط حمض يوريك الدم وبروتوكولات","url":"/general-practice/apps/treat-discharge/musculoskeletal/s8-gout.html"}]},{"key":"endocrine-metabolic","ar":"الغدد الصماء والتمثيل الغذائي","en":"Endocrine & Metabolic","apps":[{"en":"Diabetes Mellitus (Outpatient Care)","ar":"موسوعة السكري وحوكمة الأنسولين والدروع","url":"/general-practice/apps/treat-discharge/endocrine-metabolic/s24-diabetes.html"},{"en":"Thyroid Disorders","ar":"موسوعة اضطرابات الغدة الدرقية","url":"/general-practice/apps/treat-discharge/endocrine-metabolic/s25-thyroid.html"},{"en":"Lipid Profile Assessment & Statin Stewardship","ar":"موسوعة تقييم دهنيات الدم","url":"/general-practice/apps/treat-discharge/endocrine-metabolic/s26-lipids.html"}]},{"key":"neuro-psych-derm-eye","ar":"الأعصاب والنفسي والجلدية والعيون","en":"Neuro-Psychiatric, Derm & Ophthalmic","apps":[{"en":"Dizziness & Vertigo","ar":"موسوعة الدوار والدوخة","url":"/general-practice/apps/treat-discharge/neuro-psych-derm-eye/s18-dizziness.html"},{"en":"Common Dermatological Conditions","ar":"موسوعة الأمراض الجلدية الشائعة","url":"/general-practice/apps/treat-discharge/neuro-psych-derm-eye/s19-derm.html"},{"en":"Eye Emergencies & Red Eye","ar":"موسوعة طوارئ العيون والعين الحمراء","url":"/general-practice/apps/treat-discharge/neuro-psych-derm-eye/s20-eye.html"},{"en":"Hypotension & Orthostatic Intolerance","ar":"موسوعة هبوط ضغط الدم","url":"/general-practice/apps/treat-discharge/neuro-psych-derm-eye/s28-hypotension.html"},{"en":"Peripheral Neuropathy","ar":"موسوعة اعتلال الأعصاب الطرفية","url":"/general-practice/apps/treat-discharge/neuro-psych-derm-eye/s29-neuropathy.html"},{"en":"Major Depressive Disorder (MDD)","ar":"موسوعة الاكتئاب الجسيم وحوكمة الانتحار","url":"/general-practice/apps/treat-discharge/neuro-psych-derm-eye/s30-mdd.html"},{"en":"Somatic Symptom Disorder & Insomnia","ar":"موسوعة اضطراب الجسدنة","url":"/general-practice/apps/treat-discharge/neuro-psych-derm-eye/s32-somatic-insomnia.html"}]},{"key":"gp-toolkit-minor-surgery","ar":"أدوات الـ GP والجراحة الصغرى","en":"GP Toolkit & Minor Surgery","apps":[{"en":"Analgesics & Pain Management Physics","ar":"حوكمة المسكنات وسلّم الألم وفيزيولوجيا","url":"/general-practice/apps/treat-discharge/gp-toolkit-minor-surgery/s9-analgesics.html"},{"en":"Antibiotics & Antimicrobial Stewardship","ar":"موسوعة المضادات الحيوية وحوكمة الميكروبات","url":"/general-practice/apps/treat-discharge/gp-toolkit-minor-surgery/s4-antibiotics.html"},{"en":"Infusion Therapy & Fluids","ar":"موسوعة المحاليل الوريدية","url":"/general-practice/apps/treat-discharge/gp-toolkit-minor-surgery/s5-fluids.html"},{"en":"Pediatric Dose Calculations & EgyDose Stewardship","ar":"موسوعة حساب جرعات الأطفال وحوكمة تطبيق","url":"/general-practice/apps/treat-discharge/gp-toolkit-minor-surgery/s21-pediatric-doses.html"},{"en":"Mumps, Varicella & Viral Exanthems","ar":"موسوعة الحميات والطفح الفيروسي للأطفال","url":"/general-practice/apps/treat-discharge/gp-toolkit-minor-surgery/s22-pediatric-infections.html"},{"en":"Drugs during Pregnancy & Lactation","ar":"موسوعة أدوية الحمل والرضاعة والعبور المشيمي","url":"/general-practice/apps/treat-discharge/gp-toolkit-minor-surgery/s23-pregnancy-drugs.html"},{"en":"Nephrology, Minor Surgery, & Master References","ar":"موسوعة الكلى والجراحة الصغرى والمراجع الحاكمة","url":"/general-practice/apps/treat-discharge/gp-toolkit-minor-surgery/s33-nephrology-references.html"}]}]},{"key":"stabilize-refer","ar":"تثبيت وتحويل","en":"Stabilize & Refer","systems":[{"key":"cardiovascular-ecg","ar":"القلب والأوعية ورسم القلب","en":"Cardiovascular & ECG","apps":[{"en":"Hypertension (Stabilize & Refer + Outpatient Clinic Master)","ar":"منظومة طوارئ وعيادة الضغط الشاملة","url":"/general-practice/apps/stabilize-refer/cardiovascular-ecg/s12-hypertension.html"},{"en":"Myocardial Infarction (MI & IHD) & ACS","ar":"موسوعة احتشاء عضلة القلب والقصور التاجي الحاد","url":"/general-practice/apps/stabilize-refer/cardiovascular-ecg/s19-mi-acs.html"},{"en":"Basic ECG Interpretation","ar":"موسوعة رسم القلب الكهربائي والطوارئ التاجية","url":"/general-practice/apps/stabilize-refer/cardiovascular-ecg/s27-ecg.html"}]},{"key":"gi-toxicology","ar":"الهضمي والسموم واللدغات","en":"GI, Toxicology & Envenomation","apps":[{"en":"Animal Bites & Scorpion Stings","ar":"موسوعة عضات الحيوانات ولدغات العقارب","url":"/general-practice/apps/stabilize-refer/gi-toxicology/s16-bites-stings.html"},{"en":"Acute Poisoning & Overdose","ar":"موسوعة التسمم الحاد والجرعات الزائدة ومراكز","url":"/general-practice/apps/stabilize-refer/gi-toxicology/s17-poisoning.html"}]},{"key":"endocrine-metabolic","ar":"الغدد الصماء والتمثيل الغذائي","en":"Endocrine & Metabolic","apps":[{"en":"Hypoglycemia (Acute Neuroenergetic Crisis)","ar":"موسوعة طوارئ هبوط السكر وإنعاش الدماغ بالسوق","url":"/general-practice/apps/stabilize-refer/endocrine-metabolic/s10-hypoglycemia.html"},{"en":"Diabetic Ketoacidosis (DKA)","ar":"بروتوكول الطوارئ والعناية المركزة للحماض","url":"/general-practice/apps/stabilize-refer/endocrine-metabolic/s11-dka.html"}]},{"key":"neuro-psych-ent","ar":"الأعصاب والنفسي والأنف والأذن الحاد","en":"Acute Neuro-Psychiatric & ENT","apps":[{"en":"Acute Headache & Migraine","ar":"موسوعة الصداع الحاد والشقيقة وطوارئ المخ","url":"/general-practice/apps/stabilize-refer/neuro-psych-ent/s4-headache.html"},{"en":"Convulsions & Status Epilepticus","ar":"موسوعة طوارئ التشنجات والعاصفة الكهربائية","url":"/general-practice/apps/stabilize-refer/neuro-psych-ent/s13-convulsions.html"},{"en":"Epistaxis (Acute Nasal Bleeding)","ar":"موسوعة طوارئ نزيف الأنف وبروتوكولات الحشو","url":"/general-practice/apps/stabilize-refer/neuro-psych-ent/s14-epistaxis.html"},{"en":"Panic Attacks & Hyperventilation","ar":"موسوعة نوبات الهلع وفرط التنفس بطوارئ وعيادات","url":"/general-practice/apps/stabilize-refer/neuro-psych-ent/s31-panic-attacks.html"}]},{"key":"nephro-surgical-burns","ar":"الكلى والجراحة والحروق","en":"Acute Nephro-Surgical & Burns","apps":[{"en":"Acute Burns & Resuscitation","ar":"موسوعة الحروق الحادة وإنعاش السوائل","url":"/general-practice/apps/stabilize-refer/nephro-surgical-burns/s15-burns.html"}]},{"key":"respiratory-allergic","ar":"التنفسي والتحسس الحاد","en":"Acute Respiratory & Allergic","apps":[{"en":"Acute Asthma Exacerbation","ar":"موسوعة الربو الشعبي الحاد وبروتوكولات الطوارئ","url":"/general-practice/apps/stabilize-refer/respiratory-allergic/s8-asthma.html"},{"en":"Anaphylaxis & Severe Hypersensitivity","ar":"موسوعة طوارئ الحساسية المفرطة والصدمة","url":"/general-practice/apps/stabilize-refer/respiratory-allergic/s9-anaphylaxis.html"},{"en":"Pneumonia (CAP, HAP & VAP)","ar":"موسوعة الالتهاب الرئوي الحاد والعناية المركزة","url":"/general-practice/apps/stabilize-refer/respiratory-allergic/s11-pneumonia.html"},{"en":"ABG Interpretation & Respiratory ER","ar":"موسوعة غازات الدم الشرياني وطوارئ التنفس","url":"/general-practice/apps/stabilize-refer/respiratory-allergic/s12-abg.html"}]}]},{"key":"surgical-refer","ar":"تحويل جراحي مباشر","en":"Direct Surgical Refer","systems":[{"key":"vascular-cardiac-pulmonary","ar":"الأوعية والقلب والرئة","en":"Vascular, Cardiac & Pulmonary","apps":[{"en":"Myocardial Infarction (MI & IHD) & ACS","ar":"موسوعة احتشاء عضلة القلب والقصور التاجي الحاد","url":"/general-practice/apps/surgical-refer/vascular-cardiac-pulmonary/s19-mi-acs.html"},{"en":"Pulmonary Embolism (PE)","ar":"موسوعة الانسداد الرئوي الحاد","url":"/general-practice/apps/surgical-refer/vascular-cardiac-pulmonary/s20-pe.html"}]},{"key":"neuro-vascular","ar":"المخ والأعصاب الوعائي","en":"Neuro-Vascular","apps":[{"en":"Acute Stroke (Ischemic & Hemorrhagic)","ar":"موسوعة السكتة الدماغية الإقفارية والنزفية","url":"/general-practice/apps/surgical-refer/neuro-vascular/s18-stroke.html"}]},{"key":"acute-abdomen","ar":"البطن الجراحية الحادة","en":"Surgical Acute Abdomen","apps":[{"en":"Acute Appendicitis","ar":"موسوعة التهاب الزائدة الدودية الحاد والبطن","url":"/general-practice/apps/surgical-refer/acute-abdomen/s21-appendicitis.html"},{"en":"Acute Cholecystitis & Biliary Emergencies (TG26)","ar":"موسوعة التهاب المرارة الحاد وطوارئ القنوات","url":"/general-practice/apps/surgical-refer/acute-abdomen/s22-cholecystitis.html"}]}]},{"key":"pediatrics","ar":"أطفال","en":"Pediatrics","systems":[{"key":"er","ar":"لوج بوك الطوارئ","en":"ER — Logbook","apps":[{"en":"Pediatric Logbook Part 1 (19 Cases)","ar":"لوج بوك الأطفال — الجزء الأول (١٩ حالة)","url":"/general-practice/apps/pediatrics/er/logbook-part-1.html"},{"en":"Pediatric Logbook Part 2 (Cases #20–#39) + Extra Ward & ER Master Cases (#40–#51)","ar":"لوج بوك الأطفال — الجزء الثاني (٢٠–٣٩ + حالات العنابر والطوارئ)","url":"/general-practice/apps/pediatrics/er/logbook-part-2.html"}]},{"key":"p1","ar":"الطوارئ ١","en":"ER — P1","apps":[{"en":"Pediatric ER & Inpatient Ward Assessment Master","ar":"موسوعة طوارئ وعنابر الأطفال والامتحان","url":"/general-practice/apps/pediatrics/p1/p1-assessment.html"}]},{"key":"p2","ar":"الطوارئ ٢","en":"ER — P2","apps":[{"en":"Pediatric ER, PICU & Ward Master — PART 2 (Deep Edition: Stations 0–16)","ar":"منظومة الطفل الحرج والإنعاش والجراحة والمخ","url":"/general-practice/apps/pediatrics/p2/p2-critical.html"}]},{"key":"p3","ar":"الطوارئ ٣","en":"ER — P3","apps":[{"en":"Pediatric ER, PICU & Ward Master — PART 3 (Deep Edition: Stations 17–30)","ar":"الحروق والسموم والكلى والقلب والأورام وكاواساكي","url":"/general-practice/apps/pediatrics/p3/p3-stations.html"}]}]},{"key":"apps","ar":"أدوات ومراجع","en":"Apps & References","systems":[{"key":"drug-algorithm-apps","ar":"تطبيقات الأدوية والخوارزميات","en":"Drug & Algorithm Apps","apps":[{"en":"ER Cases & Records","ar":"حالات الاستقبال — ٧٧ حالة و١٤ ريكورد","url":"/general-practice/apps/er-cases/index.html"},{"en":"GP & ER Pharmacology","ar":"أدوية الممارس العام والطوارئ — مصر","url":"/general-practice/apps/gp-er-pharmacology/index.html"},{"en":"Stepwise Algorithms & ER Cases","ar":"الخوارزميات وحالات الطوارئ","url":"https://drive.google.com/file/d/1gpBv8ox5-KvbW8aIfilAO92oZXQ1hn9T/view"},{"en":"DoseCalc — Dosing Calculator","ar":"حاسبة الجرعات — ٢١١٨ منتج مصري و٤٤٥ قاعدة جرعة بمصدرها","url":"/general-practice/apps/dose-calc/"},{"en":"CaseDesk — Clinical Cases","ar":"مكتب الحالات — ١٢٥ حالة إكلينيكية خطوة بخطوة","url":"/general-practice/apps/case-desk/"},{"en":"Pharmacology","ar":"فارماكولوجي — الأدوية","url":"/general-practice/apps/pharma/index.html"}]}]},{"key":"others","ar":"مراجع إضافية","en":"Other References","systems":[{"key":"references-toolkit","ar":"مراجع وأدوات","en":"References & Toolkit","apps":[{"en":"Stepwise Clinical Algorithms","ar":"منظومة الخوارزميات الإكلينيكية المتدرجة","url":"/general-practice/apps/others/references-toolkit/stepwise-algorithms.html"},{"en":"Pharmacology Master Companion","ar":"المنظومة الشاملة لأدوية الممارس العام والطوارئ","url":"/general-practice/apps/others/references-toolkit/pharmacology-companion.html"}]}]}]};
+const DATA = {"sections":[{"n":1,"ar":"سكشن القلق","en":"Anxiety Disorders","sub":"(Panic, GAD, Social Anxiety, Phobias)","lessons":[{"n":1,"name":"التشريح البيولوجي وكيمياء القلق","hasApp":true,"units":[{"t":"التشريح الوظيفي والتخصص النوي للوزة الدماغية (Functional Neuroanatomy & Nuclei Specialization)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"نموذج المسار المزدوج لمعالجة إشارة الخطر (The Dual-Pathway Model in Anxiety)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"التخصص الإقليمي والخلل الوظيفي لقشرة الفص الجبهي (Regional PFC Functional Specialization)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"انهيار الاتصال العصبي الهيكلي والوظيفي (Structural & Functional Connectivity Breakdown)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"مستقبلات GABA-A والتعديل التزامني وتثبيط النغمة الغاباوية (GABA-A Subtypes & Allosteric Modulation)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"فرط النشاط النورأدريناليني واشتعال النواة الزرقاء (Noradrenergic Hyperactivity & Locus Coeruleus Overdrive)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"تعديل المسارات السيروتونينية وديناميكيات المستقبلات (Serotonergic Modulation & 5-HT Receptor Dynamics)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"التوصيل الدوباميني في قشرة الفص الجبهي وكثافة DAT المنخفضة (Dopaminergic Neurotransmission in PFC)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"فرط استثارة محور الغدة النخامية والكورتيزول واللدونة العصبية المتأثرة (HPA Axis Hyper-reactivity & Impaired Neuroplasticity)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"دائرة الخوف ومسار جذع الدماغ في الهلع: المثبت والمفترض (Fear Circuit & Brainstem Cascade)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"الحلقة القشرية-المخططية-المهادية-القشرية ونموذج التجنب المعرفي للقلق (CSTC Loop & Cognitive Avoidance Model)","tab":1,"a":"tab-curriculum","an":"المنهج"}],"practice":[{"t":"البطاقات Flashcards — 60 بطاقة","tab":8,"a":"tab-flashcards","an":"البطاقات"},{"t":"كويز الثلاث المستويات Quiz — 34 سؤال","tab":9,"a":"tab-quiz","an":"الكويز"},{"t":"جدول المراجعة Spaced Review","tab":11,"a":"tab-review","an":"جدول المراجعة"}],"url":"/lessons/01/index.html"},{"n":2,"name":"الترسانة الدوائية","hasApp":true,"units":[{"t":"تأخر الأثر Response Timing","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"مقارنة الاختيارات SSRI Selection","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"ناقلان، أدوية مختلفة SNRI Comparison","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"تنشيط البداية Early Activation","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"التجربة والمتابعة Acute Trial and Maintenance","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"تعديل جابا-أ GABA-A Modulation","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"دور المهدئات Benzodiazepines in Treatment","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"سلوكيات الأمان والتعرض Safety Behaviors and Exposure","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"السحب المرن Benzodiazepine Taper","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"روابط ألفا-اتنين دلتا Alpha-2-Delta Ligands","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"البوسبيرون Buspirone","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"الأدوية اللي بتأثر على الإشارات الأدرينالينية Adrenergic Drugs","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"القلق المقاوم ومراجعة الخيارات Treatment-Refractory Anxiety","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"اختلاف المسار حسب التشخيص Disorder-Specific Stepped Care","tab":1,"a":"tab-curriculum","an":"المنهج"}],"practice":[{"t":"البطاقات Flashcards — 60 بطاقة","tab":8,"a":"tab-flashcards","an":"البطاقات"},{"t":"كويز الثلاث المستويات Quiz — 36 سؤال","tab":9,"a":"tab-quiz","an":"الكويز"},{"t":"جدول المراجعة Spaced Review","tab":11,"a":"tab-review","an":"جدول المراجعة"}],"url":"/lessons/02/index.html"},{"n":3,"name":"المحرك النفسي المشترك","hasApp":true,"units":[{"t":"فرط نشاط اللوزة والعاصفة الأدرينالينية (Amygdala Hyperreactivity & Adrenergic Storms)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"القصور الوظيفي للفص الجبهي والتجمد التنفيذي (Prefrontal Functional Impairment)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"خلل التمييز السياقي في الحُصين وتعميم الخوف (Hippocampal Pattern Separation)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"التجنب السلوكي الصريح ودائرة التعزيز السلبي (Overt Avoidance & Negative Reinforcement)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"التجنب المعرفي والانفعالي وأثر قمع الأفكار (Cognitive Avoidance, Worry & Blunting)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"سلوكيات الأمان الخفية والتقليص التدريجي التعاوني (Safety Behaviors & Gradual Fading)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"المبالغة في تقدير الخطر وانحراف الاحتمالية والتكلفة (Probability & Cost Overestimation)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"تقليل القدرة على المواجهة وبناء الكفاءة الذاتية (Underestimation of Coping Ability)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"توقع الكارثة والحساسية للقلق والتعرض الحشوي (Anxiety Sensitivity & UP Mod 6)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"الوعي الحاضر (UP Mod 3) وإسقاط المرساة (ACT Drop Anchor - ACE)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"فك الاندماج المعرفي والاستعداد الموجه بالقيم (ACT Defusion & Values)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"مواجهة السلوكيات الانفعالية بالأفعال البديلة (UP Mod 5: Alternative Actions)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"التعرض للانفعال والتعلم التثبيطي وسحب البنزوديازيبينات (UP Mod 7 & Inhibitory Learning)","tab":1,"a":"tab-curriculum","an":"المنهج"}],"practice":[{"t":"البطاقات Flashcards — 100 بطاقة","tab":8,"a":"tab-flashcards","an":"البطاقات"},{"t":"كويز الثلاث المستويات Quiz — 28 سؤال","tab":9,"a":"tab-quiz","an":"الكويز"},{"t":"جدول المراجعة Spaced Review","tab":11,"a":"tab-review","an":"جدول المراجعة"}],"url":"/lessons/03/index.html"},{"n":4,"name":"الخريطة التشخيصية","hasApp":true,"units":[{"t":"تفكيك الحدود الفئوية التقليدية والنماذج البعدية العصبية (Deconstruction of Categorical Boundaries: DSM-5-TR vs. NIMH RDoC)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"ميكانيكيات قاعدة الاستبعاد الهرمي الإكلينيكي (The Hierarchical Exclusion Rule Mechanics)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"بروتوكول الفلترة الطبية لاضطرابات الغدد الصماء والأيض (Endocrine & Metabolic Disorders Filtering)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"بروتوكول تصفية المحاكيات القلبية والتنفسية (Cardiovascular & Respiratory Pathology Filtering)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"التشخيص التفريقي العصبي للمحاكيات المركزية والدهليزية (Neurological Mapping & Central/Vestibular Mimics)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"القلق المحدث بسمية وسحب المواد (Substance-Induced Intoxication & Withdrawal Anxiety)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"القلق المحدث بالأدوية الطبية والتشريح الفسيولوجي لمحفزات بيتا (Iatrogenic & Medication-Induced Anxiety)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"فصل القلق عن اضطرابات المزاج والذهان ومتلازمة التبلد الدوائي (Affective/Psychotic Borderline & NIDS)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"التداخل مع اضطرابات الشخصية (Personality Disorders Overlaps: Avoidant PD & Borderline PD)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"العلاج الدوائي الرشيد ومنع التعدد الدوائي وتعديل الجرعات العضوية (Rational Pharmacotherapy & Organ Dosing)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"التوقع الكارثي القابل للاختبار والتعرض الموجه للتعلم التثبيطي (Testable Prediction & Inhibitory Learning Exposure)","tab":1,"a":"tab-curriculum","an":"المنهج"}],"practice":[{"t":"البطاقات Flashcards — 100 بطاقة","tab":8,"a":"tab-flashcards","an":"البطاقات"},{"t":"كويز الثلاث المستويات Quiz — 28 سؤال","tab":9,"a":"tab-quiz","an":"الكويز"},{"t":"جدول المراجعة Spaced Review","tab":11,"a":"tab-review","an":"جدول المراجعة"}],"url":"/lessons/04/index.html"},{"n":5,"name":"اضطراب الهلع ورهاب الساحة","hasApp":true,"units":[{"t":"ثالوث الهلع المعرفي والجسدي (Cognitive-Somatosensory Cascade)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"توسع التجنب الميداني وشبكة سلوكيات الأمان (Agoraphobic Expansion & Safety Behavior Network)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"الهندسة التشريحية والكيميائية لدائرة الخوف المركزية (The Amygdala-Centered Fear Circuit)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"تسرع القلب فوق البطيني الاشتدادي (Paroxysmal Supraventricular Tachycardia - SVT)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"ارتخاء الصمام الميترالي والتداخل الهيموديناميكي (Mitral Valve Prolapse - MVP)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"فرط نشاط الغدة الدرقية والتسمم الدرقي (Hyperthyroidism & Thyrotoxicosis)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"ورم القواتم (فيوكروماسيتوما) ونوبات هبوط السكر (Pheochromocytoma & Hypoglycemia)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"بروتوكول البداية المنخفضة والتدرج البطيء في الهلع (The 'Low & Slow' Titration Protocol)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"مفاضلة الـ SSRIs في مرضى الهلع واستراتيجية الخروج من الباروكستين (SSRI Profile Matrix in Panic)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"جسر المهدئات السريع عبر مستقبلات غابا-أ (The 'GABA-A Allosteric Bridge')","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"فخ سلوك الأمان الكيميائي والسحب الميكروي الصارم (Safety Behavior Trap & Micro-Tapering)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"بروتوكول تحفيز الأعراض الجسدية للحواس الداخلية (Interoceptive Symptom Induction Protocol)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"إطار انتهاك التوقع الكارثي مقابل الاعتياد التقليدي (Expectancy Violation Framework)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"بناء هرم التعرض الميداني المدرج لرهاب الساحة (Agoraphobic Hierarchy Building)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"السحب الصارم والتسلسلي لإشارات وسلوكيات الأمان (Systematic Safety Signal Fading)","tab":1,"a":"tab-curriculum","an":"المنهج"}],"practice":[{"t":"البطاقات Flashcards — 100 بطاقة","tab":8,"a":"tab-flashcards","an":"البطاقات"},{"t":"كويز الثلاث المستويات Quiz — 20 سؤال","tab":9,"a":"tab-quiz","an":"الكويز"},{"t":"جدول المراجعة Spaced Review","tab":11,"a":"tab-review","an":"جدول المراجعة"}],"url":"/lessons/05/index.html"},{"n":6,"name":"الرهاب الاجتماعي","hasApp":true,"units":[{"t":"الانتباه المتمركز حول الذات والجمهور الداخلي (Self-Focused Attention & The Internal Audience)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"معالجة الذات كموضوع اجتماعي وانحياز تقييم الجمهور (Observer Perspective & Audience Evaluation Bias)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"الفيزيولوجيا العصبية والسمبثاوية: دوائر الخوف والأعراض الجسدية (Fear Circuits & Sympathetic Physiology)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"الرهاب الاجتماعي واضطراب الشخصية التجنبية (SAD vs. Avoidant Personality Disorder - AvPD)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"الرهاب الاجتماعي وطيف التوحد والترافق المرضي واختبار العيون (SAD, ASD Comorbidity & RMET)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"الفلترة الطبية للمحاكيات العضوية والدوائية (Organic, Endocrine & Substance Mimics)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"مصفوفة الـ SSRIs/SNRIs في الرهاب الاجتماعي (SSRIs/SNRIs Selection Matrix in SAD)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"بروتوكول البروبرانولول لرهاب الأداء المقتصر (Off-Label Propranolol Protocol)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"التدريب على الانتباه الخارجي المرن بالمهمة (External Focus Training — Clark & Wells / Bögels)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"التجارب السلوكية وبروتوكول التغذية الراجعة بالفيديو (Behavioral Experiments & Video Feedback)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"الإسقاط التدريجي التعاوني لسلوكيات الأمان (Collaborative Gradual Fading of Safety Behaviors)","tab":1,"a":"tab-curriculum","an":"المنهج"}],"practice":[{"t":"البطاقات Flashcards — 96 بطاقة","tab":8,"a":"tab-flashcards","an":"البطاقات"},{"t":"كويز الثلاث المستويات Quiz — 28 سؤال","tab":9,"a":"tab-quiz","an":"الكويز"},{"t":"جدول المراجعة Spaced Review","tab":11,"a":"tab-review","an":"جدول المراجعة"}],"url":"/lessons/06/index.html"},{"n":7,"name":"اضطراب القلق العام","hasApp":true,"units":[{"t":"عدم تحمل اللايقين والنماذج المعرفية للقلق العام (Intolerance of Uncertainty, Borkovec & Newman Models)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"نموذج ما وراء المعرفة لأدريان ويلز (Adrian Wells' Metacognitive Model — MCT)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"الأسس العصبية المفترضة، معايير DSM-5-TR، والتقييم السريري الأولي لـ GAD","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"الفلترة الطبية للمحاكيات العضوية والدوائية والسمية (Organic, Pharmacological & Toxic Mimics)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"التشخيص التفريقي النفسي الشامل لـ GAD (Psychiatric Differential Diagnosis)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"بروتوكول البريجابالين كخيار ثانٍ أو بديل (Pregabalin — Presynaptic α2δ VGCC Ligand)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"بروتوكول البوسبيرون كخيار ثانٍ (Buspirone — 5-HT1A Partial Agonist)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"أدوية الخط الأول القياسية (SSRIs/SNRIs) وتقييد وسحب البنزوديازيبينات","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"الفك المعرفي (ACT Defusion) وطيف العلاجات النفسية المبنية على الدليل في GAD","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"التعرض المتدرج للايقين وبروتوكول دوغاس التعاوني (Graded Uncertainty Exposure & Expectancy Violation)","tab":1,"a":"tab-curriculum","an":"المنهج"}],"practice":[{"t":"البطاقات Flashcards — 96 بطاقة","tab":8,"a":"tab-flashcards","an":"البطاقات"},{"t":"كويز الثلاث المستويات Quiz — 28 سؤال","tab":9,"a":"tab-quiz","an":"الكويز"},{"t":"جدول المراجعة Spaced Review","tab":11,"a":"tab-review","an":"جدول المراجعة"}],"url":"/lessons/07/index.html"},{"n":8,"name":"المخاوف المحددة","hasApp":true,"units":[{"t":"الارتباط الشرطي الكلاسيكي، الإعداد التطوري، وفشل الانطفاء (Classical Conditioning, Evolutionary Preparedness & Extinction Failure)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"الفسيولوجيا ثنائية الطور لفوبيا الدم والحقن والإصابات (The BII Subtype & Biphasic Vasovagal Syncope Mechanics)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"الهندسة التشريحية للخوف الطوري السريع مقابل القلق الترقبي ودور قشرة الجزيرة (Phasic Fear Circuitry: LeDoux Low Road vs. High Road & Insular Disgust)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"الفلترة الطبية والقلبية والدهليزية للمحاكيات العضوية (Cardiovascular, Vestibular & Neurological Mimics Filtering)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"الخريطة التفريقية النفسية والأنماط الخمسة في DSM-5-TR (The 5 DSM-5-TR Specifiers & Psychiatric Borderlines: Agoraphobia, OCD, PTSD & SAD)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"لماذا لا نستخدم الأدوية روتينياً في المخاوف المحددة؟ وفخ التعلم المعتمد على الحالة الدوائية (Why Pharmacotherapy is NOT First-Line & State-Dependent Learning Trap)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"بروتوكولات الطوارئ الظرفية الحادة والتعزيز الجزيئي للانطفاء (Acute Unavoidable Situational Bridge [Flight / MRI] & D-Cycloserine Augmentation)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"بروتوكول لارس-غونار أوست للشد العضلي التطبيقي في فوبيا الدم والحقن (Lars-Gunnar Öst’s Applied Tension Protocol for BII Phobia)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"هندسة هرم التعرض الميداني، جلسة أوست الواحدة المكثفة (OST)، ونموذج كراسكي للتعلم التثبيطي (Exposure Hierarchy, 3-Hour OST & Craske Inhibitory Learning)","tab":1,"a":"tab-curriculum","an":"المنهج"}],"practice":[{"t":"البطاقات Flashcards — 150 بطاقة","tab":6,"a":"tab-flashcards","an":"البطاقات"},{"t":"كويز الثلاث المستويات Quiz — 20 سؤال","tab":7,"a":"tab-quiz","an":"الكويز"},{"t":"جدول المراجعة Spaced Review","tab":9,"a":"tab-review","an":"جدول المراجعة"}],"url":"/lessons/08/index.html"},{"n":9,"name":"","hasApp":false,"units":[],"practice":[]},{"n":10,"name":"الحالات المستعصية وعلاج المخطط","hasApp":true,"units":[{"t":"تكون المخططات اللاتكيفية المبكرة والمراجعة التشخيصية لعدم الاستجابة (Early Maladaptive Schemas [EMS] & Diagnostic Audit)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"ديناميكيات أنماط المخططات في القلق المزمن (Schema Mode Dynamics & Mode Differentiation)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"مخطط التخلي وعدم الاستقرار والتشخيص التفريقي العلاقاتي (Abandonment / Instability Schema)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"مخطط الاستهداف للخطر أو المرض ودمج التعرض الداخلي (Vulnerability to Harm or Illness Schema)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"التخيل للتقييم / التخيل التشخيصي (Imagery for Assessment) والجسر الوجداني (Affect Bridge)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"إعادة الصياغة الخيالية النشطة (Active Imagery Rescripting — ImRs)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"إعادة الوالدية المحدودة والمواجهة المتعاطفة وحدود الإنهاء (Limited Reparenting, Empathic Confrontation & Limit Setting)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"حوارات الكراسي الثلاثة وتمايز التعامل مع الأنماط (Chair Work & Mode Differentiation)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"تحسين جرعات SSRI/SNRI ضمن المدى المرخّص والتبديل وBuspirone وتدعيم Pregabalin","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"مضادات الذهان غير النمطية كخط ثالث للحالات شديدة المقاومة فقط وقواعد الأمان (3rd-Line SGAs & Safety)","tab":1,"a":"tab-curriculum","an":"المنهج"}],"practice":[{"t":"البطاقات Flashcards — 96 بطاقة","tab":6,"a":"tab-flashcards","an":"البطاقات"},{"t":"كويز الثلاث المستويات Quiz — 30 سؤال","tab":7,"a":"tab-quiz","an":"الكويز"},{"t":"جدول المراجعة Spaced Review","tab":9,"a":"tab-review","an":"جدول المراجعة"}],"url":"/lessons/10/index.html"},{"n":11,"name":"بروتوكول الاستقبال وإدارة الجلسة","hasApp":true,"units":[{"t":"الفحص التشخيصي المبدئي وتقييم الأمان والمحاكيات العضوية Diagnostic Cartography & Safety Screening","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"صياغة الحالة العابرة للاضطرابات Transdiagnostic CBT Case Formulation","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"التثقيف النفسي وتحديد إطار العلاج وقاعدة التعرض Psychoeducation & The Treatment Frame","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"بروتوكول تحويل الشكاوى العاطفية المبهمة إلى أهداف سلوكية SMART Complaint-to-Goal Transformation Protocol","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"المرحلة الافتتاحية (الدقائق 0–5): قياس المزاج ومراجعة الأعراض الأسبوعية Mood Check & Symptom Tracking","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"المرحلة الافتتاحية (الدقائق 5–10): التجسير وتحديد الأجندة التشاركية Bridge Building & Agenda Setting","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"المرحلة الوسطى أ (الدقائق 10–20): مراجعة الواجب المنزلي — المحور الحاسم Homework Review — The Critical Pivot","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"المرحلة الوسطى ب (الدقائق 20–35): العمل الإكلينيكي الجوهري وإدارة نوبات الاستثارة In-Session Core Clinical Work","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"المرحلة الختامية (الدقائق 35–40): تصميم الواجب المنزلي الجديد بالأسئلة الأربعة Homework Assignment Setup","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"المرحلة الختامية (الدقائق 40–45): استخلاص التقييم الملخص والرسالة المحورية Session Elicitation & Summary Extraction","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"تقييم الالتزام الدوائي في 3 دقائق⁠، تأطير أعراض التنشيط الأولي⁠، وسحب البنزوديازيبينات وتجريد حبة الجيب Medication Adherence, 3-Min Med-Check & BZD Tapering","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"التعامل مع التردد والمقاومة⁠، المقابلة الدافعية OARS، وإصلاح تصدعات التحالف العلاجي (Ambivalence Resolution, Sustain Talk & Discord Management & Alliance Rupture Repair)","tab":1,"a":"tab-curriculum","an":"المنهج"}],"practice":[{"t":"البطاقات Flashcards — 100 سؤال","tab":7,"a":"tab-flashcards","an":"البطاقات"},{"t":"الكويز Quiz — 24 سؤال","tab":8,"a":"tab-quiz","an":"الكويز"},{"t":"جدول المراجعة Spaced Review","tab":10,"a":"tab-review","an":"جدول المراجعة"}],"url":"/lessons/11/index.html"},{"n":12,"name":"الوقاية من الانتكاسة والاستقرار","hasApp":true,"units":[{"t":"تجميع المهارات وتخصيصها — الهندسة الهيكلية لصندوق الأدوات (Skill Mapping & Personalization)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"بروتوكول التحول لمعالج ذاتي وسحب دور المعالج (The 'Self-Therapist' Transition Protocol)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"تحديد مواقف الخطر المرتفع وإشارات الإنذار المبكر (High-Risk Situation [HRS] Mapping & Early Warning Signs [EWS])","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"التعامل مع التعثر، التفرقة بين الكبوة والانتكاسة، ومحو تأثير خرق الامتناع (The Abstinence Violation Effect — AVE)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"صياغة خطة عمل الطوارئ المكتوبة وبطاقة طوارئ الانتكاسة الخماسية (Emergency Action Plan Formulation & 5-Step Action Card)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"بروتوكول المباعدة بين الجلسات وجدولة جلسات التعزيز (Space-out Schedule Setup & Booster Sessions Protocol)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"بروتوكول السحب الزائدي البطيء جداً للـ SSRIs/SNRIs والتمييز بين الانسحاب والانتكاسة (Standardized Antidepressant Hyperbolic Discontinuation Protocol)","tab":1,"a":"tab-curriculum","an":"المنهج"},{"t":"المعالجة الانفعالية للإنهاء، ضائقة الإنهاء، وسياسة الباب المفتوح بضوابط واضحة (Termination Distress & Attachment Interventions)","tab":1,"a":"tab-curriculum","an":"المنهج"}],"practice":[{"t":"البطاقات Flashcards — 101 بطاقة","tab":6,"a":"tab-flashcards","an":"البطاقات"},{"t":"كويز الثلاث المستويات Quiz — 26 سؤال","tab":7,"a":"tab-quiz","an":"الكويز"},{"t":"جدول المراجعة Spaced Review","tab":9,"a":"tab-review","an":"جدول المراجعة"}],"url":"/lessons/12/index.html"}]},{"n":2,"ar":"","en":"Depressive Disorders","sub":"(MDD, PDD/Dysthymia)","lessons":[]},{"n":3,"ar":"","en":"Bipolar & Mood Disorders","sub":"(Bipolar I, II, Cyclothymia)","lessons":[]},{"n":4,"ar":"","en":"OCD & Related Disorders","sub":"(OCD, Body Dysmorphic Disorder)","lessons":[]},{"n":5,"ar":"","en":"Trauma & Stressor Related","sub":"(PTSD, Acute Stress)","lessons":[]},{"n":6,"ar":"","en":"Personality Disorders","sub":"(BPD, OCPD, Narcissistic)","lessons":[]},{"n":7,"ar":"","en":"Psychotic Disorders","sub":"(Schizophrenia, Schizoaffective)","lessons":[]},{"n":8,"ar":"","en":"Substance Use Disorders","sub":"(SUD, Alcoholism)","lessons":[]},{"n":9,"ar":"","en":"Somatic Symptom Disorders","sub":"(Illness Anxiety, Somatic Symptom Disorder)","lessons":[]},{"n":10,"ar":"","en":"Neurodevelopmental","sub":"(ADHD, ASD)","lessons":[]},{"n":11,"ar":"","en":"Eating Disorders","sub":"(Anorexia, Bulimia, Binge Eating)","lessons":[]},{"n":12,"ar":"","en":"Sleep-Wake Disorders","sub":"(Insomnia, Narcolepsy)","lessons":[]},{"n":13,"ar":"","en":"Sexual Disorders","sub":"","lessons":[]}],"gp":[{"key":"p1-treat","ar":"المرحلة الأولى · علاج وصرف","en":"Phase 1 — Treat & Discharge","lessons":[{"n":1,"en":"Common Cold & Flu","ar":"نزلات البرد والإنفلونزا","url":"/general-practice/apps/treat-discharge/respiratory-ent/s1-cold-flu.html"},{"n":2,"en":"Gastroenteritis \"GE\"","ar":"النزلة المعوية للكبار والأطفال","url":"/general-practice/apps/treat-discharge/gastrointestinal/s2-gastroenteritis.html"},{"n":3,"en":"Acute Tonsillitis & Pharyngitis","ar":"التهاب اللوز والحلق الحاد","url":"/general-practice/apps/treat-discharge/respiratory-ent/s3-tonsillitis.html"},{"n":4,"en":"Acute Headache & Migraine","ar":"الصداع الحاد والشقيقة بعد استبعاد الـ Red Flags","url":"/general-practice/apps/stabilize-refer/neuro-psych-ent/s4-headache.html"},{"n":5,"en":"Urinary Tract Infection \"UTI\"","ar":"التهاب مجرى البول","url":"/general-practice/apps/treat-discharge/nephro-urological/s5-uti.html"},{"n":6,"en":"Renal Colic","ar":"المغص الكلوي غير المصحوب بمضاعفات","url":"/general-practice/apps/treat-discharge/nephro-urological/s6-renal-colic.html"},{"n":7,"en":"Acute Retention of Urine","ar":"احتباس البول الحاد — تركيب قسطرة وعلاج دوائي","url":"/general-practice/apps/treat-discharge/nephro-urological/s7-aur.html"}]},{"key":"p1-stabilize","ar":"المرحلة الأولى · تثبيت وإحالة","en":"Phase 1 — Stabilize & Refer","lessons":[{"n":1,"en":"Acute Asthma","ar":"نوبات الربو الحادة — جلسات وأكسجين ثم تقييم الإحالة","url":"/general-practice/apps/stabilize-refer/respiratory-allergic/s8-asthma.html"},{"n":2,"en":"Anaphylaxis & Allergies","ar":"الصدمة التحسسية الحادة — الأدرينالين الفوري وتثبيت العيان","url":"/general-practice/apps/stabilize-refer/respiratory-allergic/s9-anaphylaxis.html"},{"n":3,"en":"Hypoglycemia","ar":"غيبوبة هبوط السكر — تصحيح السكر IV وتثبيت الحالة","url":"/general-practice/apps/stabilize-refer/endocrine-metabolic/s10-hypoglycemia.html"},{"n":4,"en":"DKA — Diabetic Ketoacidosis","ar":"الأسيتون وارتفاع السكر — بدء المحاليل والإنسولين والإحالة","url":"/general-practice/apps/stabilize-refer/endocrine-metabolic/s11-dka.html"},{"n":5,"en":"Hypertensive Urgency / Emergency","ar":"طوارئ ارتفاع ضغط الدم والتعامل الحذر","url":"/general-practice/apps/stabilize-refer/cardiovascular-ecg/s12-hypertension.html"},{"n":6,"en":"Convulsions & Status Epilepticus","ar":"التشنجات المستمرة — إيقاف التشنج فوراً بالـ Benzodiazepines ثم الإحالة","url":"/general-practice/apps/stabilize-refer/neuro-psych-ent/s13-convulsions.html"},{"n":7,"en":"Epistaxis","ar":"نزيف الأنف الحاد — إيقاف النزيف بالضغط أو الحشو المبدئي ثم ENT","url":"/general-practice/apps/stabilize-refer/neuro-psych-ent/s14-epistaxis.html"},{"n":8,"en":"Acute Burns","ar":"الحروق الحادة — حساب المحاليل Parkland Formula والغيار الأول ثم مركز الحروق","url":"/general-practice/apps/stabilize-refer/nephro-surgical-burns/s15-burns.html"},{"n":9,"en":"Animal Bites & Scorpion Stings","ar":"عضات الحيوانات ولدغات العقارب — المصل واللقاح وتنظيف الجرح","url":"/general-practice/apps/stabilize-refer/gi-toxicology/s16-bites-stings.html"},{"n":10,"en":"Acute Poisoning & Overdose","ar":"حالات التسمم الحاد — إعطاء الـ Antidoting المبدئي كالأتروبين ثم مركز السموم","url":"/general-practice/apps/stabilize-refer/gi-toxicology/s17-poisoning.html"}]},{"key":"p1-surgical","ar":"المرحلة الأولى · إحالة جراحية مباشرة","en":"Phase 1 — Direct Surgical Refer","lessons":[{"n":1,"en":"Stroke — Ischemic & Hemorrhagic","ar":"السكتة الدماغية — إحالة فورية لأقرب مستشفى بها رعاية مركزة وأشعة مقطعية","url":"/general-practice/apps/surgical-refer/neuro-vascular/s18-stroke.html"},{"n":2,"en":"Myocardial Infarction — MI & IHD","ar":"الجلطة القلبية والقصور التاجي الحاد — رسم قلب، رسم إسعافي، وإحالة فورية لرعاية القلب","url":"/general-practice/apps/surgical-refer/vascular-cardiac-pulmonary/s19-mi-acs.html"},{"n":3,"en":"Pulmonary Embolism \"PE\"","ar":"الجلطة الرئوية — إحالة فورية لرعاية باطنة/صدر","url":"/general-practice/apps/surgical-refer/vascular-cardiac-pulmonary/s20-pe.html"},{"n":4,"en":"Acute Appendicitis","ar":"التهاب الزائدة الدودية الحاد","url":"/general-practice/apps/surgical-refer/acute-abdomen/s21-appendicitis.html"},{"n":5,"en":"Acute Cholecystitis","ar":"التهاب المرارة الحاد","url":"/general-practice/apps/surgical-refer/acute-abdomen/s22-cholecystitis.html"},{"n":6,"en":"Surgical Acute Abdomen","ar":"انسداد الأمعاء، انفجار قرحة المعدة، والتهاب البريتون","url":null},{"n":7,"en":"Critical Pediatric Emergencies","ar":"شرقة الأطفال وجسم غريب، والانغلاف المعوي","url":"/general-practice/apps/pediatrics/p2/p2-critical.html"}]},{"key":"m1","ar":"Module 1 · The GP Toolkit","en":"أدوات التأسيس والروشتة","lessons":[{"n":1,"en":"ABCDE Approach","ar":"الإنعاش الأولي والتقييم السريع","url":null},{"n":2,"en":"Dose Shape & Roschetta","ar":"الأشكال الدوائية وقواعد كتابة الروشتة","url":"/general-practice/apps/gp-er-pharmacology/index.html"},{"n":3,"en":"Analgesics","ar":"سلم مسكنات الألم ومضادات الالتهاب — السلاح الأول للـ GP","url":"/general-practice/apps/treat-discharge/gp-toolkit-minor-surgery/s9-analgesics.html"},{"n":4,"en":"Antibiotics","ar":"القواعد العامة لاختيار وتصنيف المضادات الحيوية","url":"/general-practice/apps/treat-discharge/gp-toolkit-minor-surgery/s4-antibiotics.html"},{"n":5,"en":"Infusion Therapy & Fluids","ar":"العلاج بالسوائل والمحاليل الوريدية","url":"/general-practice/apps/treat-discharge/gp-toolkit-minor-surgery/s5-fluids.html"},{"n":6,"en":"Adult & Pediatric Drugs Overview","ar":"نظرة شاملة على الأدوية والأشربة","url":"/general-practice/apps/gp-er-pharmacology/index.html"}]},{"key":"m2","ar":"Module 2 · Musculoskeletal & Rheumatology","en":"العظام والروماتيزم","lessons":[{"n":1,"en":"Low Back Pain & Sciatica","ar":"آلام أسفل الظهر وعرق النسا والتشخيص التفريقي","url":"/general-practice/apps/treat-discharge/musculoskeletal/s6-low-back.html"},{"n":2,"en":"Osteoarthritis","ar":"خشونة المفاصل وإدارتها المبدئية","url":"/general-practice/apps/treat-discharge/musculoskeletal/s7-oa.html"},{"n":3,"en":"Gout & Hyperuricemia","ar":"النقرس الحاد والمزمن وروشتة الفوارات والأدوية","url":"/general-practice/apps/treat-discharge/musculoskeletal/s8-gout.html"}]},{"key":"m3","ar":"Module 3 · Respiratory System","en":"الجهاز التنفسي","lessons":[{"n":1,"en":"Cough Management","ar":"التشخيص التفريقي للكحة وروشتة الكحة الجافة والرطبة","url":"/general-practice/apps/treat-discharge/respiratory-ent/s9-cough.html"},{"n":2,"en":"Acute Bronchitis & COVID-19","ar":"التهاب الشعب الهوائية الحاد وبروتوكولات العزل","url":"/general-practice/apps/treat-discharge/respiratory-ent/s10-bronchitis-covid.html"},{"n":3,"en":"Pneumonia","ar":"الالتهاب الرئوي المجتمعي وروشتة المضادات الحيوية","url":"/general-practice/apps/stabilize-refer/respiratory-allergic/s11-pneumonia.html"},{"n":4,"en":"Arterial Blood Gases \"ABG\" Interpretation","ar":"قراءة غازات الدم","url":"/general-practice/apps/stabilize-refer/respiratory-allergic/s12-abg.html"},{"n":5,"en":"Respiratory ER","ar":"التعامل المبدئي مع الفشل التنفسي الحاد","url":"/general-practice/apps/stabilize-refer/respiratory-allergic/s12-abg.html"}]},{"key":"m4","ar":"Module 4 · Gastrointestinal & General Abdominal","en":"الجهاز الهضمي والبطن","lessons":[{"n":1,"en":"GERD & Gastritis","ar":"ارتجاع المريء والتهاب المعدة الحاد والمزمن","url":"/general-practice/apps/treat-discharge/gastrointestinal/s13-gerd-gastritis.html"},{"n":2,"en":"Helicobacter Pylori \"H.Pylori\"","ar":"بروتوكولات علاج جرثومة المعدة","url":"/general-practice/apps/treat-discharge/gastrointestinal/s14-h-pylori.html"},{"n":3,"en":"Constipation","ar":"الإمساك الوظيفي والعضوي وكيفية تدبيره","url":null},{"n":4,"en":"Irritable Bowel Syndrome \"IBS\" & Spastic Colon","ar":"القولون العصبي وتقلصات البطن","url":"/general-practice/apps/treat-discharge/gastrointestinal/s15-ibs.html"},{"n":5,"en":"Parasitic Infection","ar":"الديدان والأميبا والجيارديا وعلاجاتها","url":"/general-practice/apps/treat-discharge/gastrointestinal/s16-parasites.html"},{"n":6,"en":"Stool Analysis Interpretation","ar":"تفسير تحليل البراز بالكامل","url":"/general-practice/apps/treat-discharge/gastrointestinal/s16-parasites.html"},{"n":7,"en":"Jaundice & Hepatic Patient Care","ar":"التعامل مع مريض الكبد والصفراء كـ GP","url":null}]},{"key":"m5","ar":"Module 5 · ENT, Ophthalmology & Dermatology","en":"الأنف والأذن، العيون، والجلدية","lessons":[{"n":1,"en":"ENT Overview & Otoscope","ar":"أساسيات فحص الأذن والحنجرة","url":null},{"n":2,"en":"Otitis Media & Externa","ar":"التهابات الأذن الوسطى والخارجية","url":"/general-practice/apps/treat-discharge/respiratory-ent/s17-otitis.html"},{"n":3,"en":"Dizziness & Vertigo","ar":"الدوخة والدوار الحركي وروشتة الـ Betaserc","url":"/general-practice/apps/treat-discharge/neuro-psych-derm-eye/s18-dizziness.html"},{"n":4,"en":"Common Dermatological Conditions","ar":"حساسية الجلد، الجرب، التينيا، الحصف","url":"/general-practice/apps/treat-discharge/neuro-psych-derm-eye/s19-derm.html"},{"n":5,"en":"Eye Emergencies & Red Eye","ar":"العين الحمراء، والتهابات الملتحمة","url":"/general-practice/apps/treat-discharge/neuro-psych-derm-eye/s20-eye.html"}]},{"key":"m6","ar":"Module 6 · Special Pediatrics & Women's Health","en":"الأطفال وصحة المرأة","lessons":[{"n":1,"en":"Pediatric Dose Calculations","ar":"المعادلات الذهبية لحساب جرعات الأطفال","url":"/general-practice/apps/treat-discharge/gp-toolkit-minor-surgery/s21-pediatric-doses.html"},{"n":2,"en":"Pediatric Diseases & Doses","ar":"النكاف، الجديري المائي، القوباء","url":"/general-practice/apps/treat-discharge/gp-toolkit-minor-surgery/s22-pediatric-infections.html"},{"n":3,"en":"Drugs during Pregnancy & Lactation","ar":"الأدوية الآمنة للحامل والمرضع","url":"/general-practice/apps/treat-discharge/gp-toolkit-minor-surgery/s23-pregnancy-drugs.html"}]},{"key":"m7","ar":"Module 7 · Endocrine & Metabolic Disorders","en":"الغدد الصماء والتمثيل الغذائي","lessons":[{"n":1,"en":"Diabetes Mellitus \"DM\"","ar":"إدارة مريض السكر المزمن في العيادة وضبط الأقراص والإنسولين","url":"/general-practice/apps/treat-discharge/endocrine-metabolic/s24-diabetes.html"},{"n":2,"en":"Thyroid Disorders: Hypo & Hyperthyroidism","ar":"تشخيص وعلاج خمول ونشاط الغدة","url":"/general-practice/apps/treat-discharge/endocrine-metabolic/s25-thyroid.html"},{"n":3,"en":"Lipid Profile Assessment","ar":"تفسير تحليل الدهون ومتى نبدأ الـ Statins","url":"/general-practice/apps/treat-discharge/endocrine-metabolic/s26-lipids.html"}]},{"key":"m8","ar":"Module 8 · Cardiovascular & Neurological Care","en":"القلب والأعصاب","lessons":[{"n":1,"en":"Hypotension & Orthostatic Hypotension","ar":"هبوط الضغط والدوخة عند الوقوف","url":"/general-practice/apps/treat-discharge/neuro-psych-derm-eye/s28-hypotension.html"},{"n":2,"en":"Peripheral Neuropathy","ar":"التهاب الأعصاب الطرفية لمرضى السكر","url":"/general-practice/apps/treat-discharge/neuro-psych-derm-eye/s29-neuropathy.html"},{"n":3,"en":"Ischemic Stroke Rehabilitation & Chronic Care","ar":"المتابعة المزمنة لمريض السكتة","url":null},{"n":4,"en":"Basic ECG Interpretation","ar":"التعرف على الـ Arrhythmias الشائعة","url":"/general-practice/apps/stabilize-refer/cardiovascular-ecg/s27-ecg.html"}]},{"key":"m9","ar":"Module 9 · Psychiatry for the GP","en":"الطب النفسي للممارس العام","lessons":[{"n":1,"en":"Major Depressive Disorder \"MDD\"","ar":"تشخيص الاكتئاب الجسيم وروشتة الـ SSRIs المبدئية الآمنة","url":"/general-practice/apps/treat-discharge/neuro-psych-derm-eye/s30-mdd.html"},{"n":2,"en":"Generalized Anxiety Disorder \"GAD\"","ar":"القلق العام والتعامل مع التوتر المزمن في العيادة","url":null},{"n":3,"en":"Insomnia Management","ar":"الأرق وصعوبات النوم: متى نكتب منومات ومتى نتجنبها","url":"/general-practice/apps/treat-discharge/neuro-psych-derm-eye/s32-somatic-insomnia.html"},{"n":4,"en":"Somatic Symptom Disorder","ar":"المرضى متعددي الشكاوى الجسدية وكيفية إدارتهم بذكاء","url":"/general-practice/apps/treat-discharge/neuro-psych-derm-eye/s32-somatic-insomnia.html"},{"n":5,"en":"Acute Agitation & Psychosis","ar":"التعامل المبدئي مع المريض الهياج أو الذهاني في الاستقبال قبل الإحالة","url":null},{"n":6,"en":"Basic Psychopharmacology for GPs","ar":"أدوية النفسية المسموح للممارس العام وصفها وتداخلاتها الدوائية","url":"/general-practice/apps/gp-er-pharmacology/index.html"}]},{"key":"m10","ar":"Module 10 · Nephrology & Urology","en":"الكلى والمسالك","lessons":[{"n":1,"en":"Urine Analysis & Culture Interpretation","ar":"قراءة فحص البول والمزرعة","url":"/general-practice/apps/treat-discharge/gp-toolkit-minor-surgery/s33-nephrology-references.html"},{"n":2,"en":"Chronic Kidney Disease \"CKD\" Basics","ar":"متابعة مريض القصور الكلوي وتعديل الجرعات","url":"/general-practice/apps/treat-discharge/gp-toolkit-minor-surgery/s33-nephrology-references.html"}]},{"key":"m11","ar":"Module 11 · Minor Surgery, Trauma & Psychiatric ER","en":"الطوارئ الصغرى","lessons":[{"n":1,"en":"Wounds & Sutures","ar":"أنواع الجروح، التعقيم، الخياطة وفك الغرز","url":"/general-practice/apps/treat-discharge/gp-toolkit-minor-surgery/s33-nephrology-references.html"},{"n":2,"en":"ER Drugs & Trauma Patient Management","ar":"أدوية الطوارئ ومبادئ الـ ATLS","url":"/general-practice/apps/gp-er-pharmacology/index.html"},{"n":3,"en":"Syncope, Coma & Shock","ar":"الإغماء والصدمة والإنعاش الأولي","url":null},{"n":4,"en":"Panic Attacks & Hyperventilation","ar":"نوبات الهلع والطوارئ النفسية التنفسية في الاستقبال","url":"/general-practice/apps/stabilize-refer/neuro-psych-ent/s31-panic-attacks.html"},{"n":5,"en":"Death","ar":"العلامات الطبية للوفاة وإجراءات استخراج الشهادة","url":null}]},{"key":"m12","ar":"Module 12 · Master References","en":"المراجع الشاملة","lessons":[{"n":1,"en":"CBC Interpretation","ar":"قراءة صورة الدم الكاملة","url":null},{"n":2,"en":"Imaging & Scans","ar":"الأساسيات العملية للـ X-ray والـ US","url":null},{"n":3,"en":"All Drugs Masterclass","ar":"تجميعة شاملة لكل المجموعات الدوائية","url":"/general-practice/apps/gp-er-pharmacology/index.html"},{"n":4,"en":"Labs & Drug Gallery","ar":"المعدلات الطبيعية ومعرض صور الأدوية","url":null}]}]};
 
-/* ================= build unit list ================= */
-const UNITS = [];
-DATA.lessons.forEach(L => {
-  const base = {track:'psy', g:L.no, gname:L.ar, gnameEn:L.en, lessonNo:L.no};
-  L.units.forEach((u,i) => UNITS.push(Object.assign({}, base, {
-    id:'p'+L.no+'-'+i, name:u.t, tab:u.tab, kind:'lesson',
-    url: L.url + (u.a ? '#' + u.a : ''), anchor:u.a, anchorName:u.an || ''
-  })));
-  L.practice.forEach((u,i) => UNITS.push(Object.assign({}, base, {
-    id:'p'+L.no+'-x'+i, name:u.t, tab:u.tab, kind:'practice',
-    url: L.url + (u.a ? '#' + u.a : ''), anchor:u.a, anchorName:u.an || ''
-  })));
+/* ================= build model ================= */
+const SECTIONS = DATA.sections.map(s => {
+  const secLabel = s.ar || s.en;
+  const lessons = (s.lessons || []).map(L => {
+    const units = [];
+    const base = {secN:s.n, secLabel:secLabel, lessonN:L.n, lessonName:L.name || ''};
+    (L.units || []).forEach((u,i) => units.push(Object.assign({}, base, {
+      id:'s'+s.n+'l'+L.n+'u'+i, name:u.t, tab:u.tab, anchor:u.a, anchorName:u.an,
+      url:(L.url || '') + '#' + u.a, kind:'lesson'
+    })));
+    (L.practice || []).forEach((u,i) => units.push(Object.assign({}, base, {
+      id:'s'+s.n+'l'+L.n+'p'+i, name:u.t, tab:u.tab, anchor:u.a, anchorName:u.an,
+      url:(L.url || '') + '#' + u.a, kind:'practice'
+    })));
+    return {id:'s'+s.n+'l'+L.n, n:L.n, name:L.name || '', url:L.url || '', hasApp:!!L.hasApp, units:units};
+  });
+  return {n:s.n, ar:s.ar || '', en:s.en || '', sub:s.sub || '', lessons:lessons};
 });
-DATA.gp.forEach(G => G.systems.forEach(S => S.apps.forEach((a,i) => UNITS.push({
-  id:'g-'+G.key+'-'+S.key+'-'+i, track:'gp', g:G.key+'/'+S.key, gname:S.ar, gnameEn:S.en,
-  name:a.ar, nameEn:a.en, url:a.url, kind:'app', cat:G.key, catAr:G.ar
-}))));
 
-const PSY = UNITS.filter(u => u.track === 'psy');
-const GP  = UNITS.filter(u => u.track === 'gp');
-const TOTAL = UNITS.length;
+const PSY_LESSONS = SECTIONS.flatMap(s => s.lessons);
+const PSY_UNITS = PSY_LESSONS.flatMap(L => L.units);
+const LESSONS_TOTAL = 156;                 // 13 سيكشن × 12 درس (من محمد)
+const LESSONS_WITH_APP = PSY_LESSONS.filter(L => L.hasApp).length;
+
+const GP_GROUPS = DATA.gp.map(G => ({
+  key:G.key, ar:G.ar, en:G.en,
+  lessons:(G.lessons || []).map(L => ({
+    id:'g-'+G.key+'-'+L.n, n:L.n, name:L.en, arName:L.ar || '', url:L.url || '',
+    hasApp:!!L.url, gkey:G.key, gname:G.ar, gnameEn:G.en, track:'gp', kind:'gp'
+  }))
+}));
+const GP_LESSONS = GP_GROUPS.flatMap(G => G.lessons);
+const GP = GP_LESSONS.filter(L => L.hasApp);
+PSY_UNITS.forEach(u => { u.track = 'psy'; });
+
+const TOTAL = PSY_UNITS.length + GP.length;
+const GP_LESSONS_TOTAL = GP_LESSONS.length;
 
 /* ================= state ================= */
 const KEY = 'salah_plan_v1';
@@ -293,10 +338,25 @@ const todayKey = () => {
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const nb = s => esc(s).replace(/-/g, '&#8209;');
 
+function splitName(name){
+  const full = String(name || '');
+  let m = /^(.*?)\s*\(([^()]*)\)\s*$/.exec(full);
+  if(m && /[A-Za-z]/.test(m[2]) && m[1].trim().length > 2) return {ar:m[1].trim(), en:m[2].trim()};
+  m = /^(.*[\u0600-\u06FF])\s+([A-Za-z][A-Za-z0-9 &,'’\-–\/:.()+]{7,})$/.exec(full);
+  if(m && m[1].trim().length > 2) return {ar:m[1].trim(), en:m[2].trim()};
+  return {ar:full, en:''};
+}
+function crumbHTML(u){
+  const parts = ['<b>' + esc(u.secLabel) + '</b>'];
+  parts.push('درس ' + u.lessonN + (u.lessonName ? ': ' + esc(u.lessonName) : ''));
+  if(u.anchorName) parts.push(esc(u.anchorName));
+  return '<span class="crumb">' + parts.join(' ← ') + '</span>';
+}
+
 /* ================= today batch ================= */
 function nextUnits(n, skip){
   const taken = new Set(skip || []);
-  const qp = PSY.filter(u => !S.done[u.id] && !taken.has(u.id));
+  const qp = PSY_UNITS.filter(u => !S.done[u.id] && !taken.has(u.id));
   const qg = GP.filter(u => !S.done[u.id] && !taken.has(u.id));
   const out = [];
   for(let i = 0; out.length < n && (i < qp.length || i < qg.length); i++){
@@ -313,25 +373,12 @@ function ensureBatch(){
     S.lastDate = t;
     save();
   }
-  // drop ids that no longer exist
-  S.batch.ids = S.batch.ids.filter(id => UNITS.some(u => u.id === id));
+  S.batch.ids = S.batch.ids.filter(id => [...PSY_UNITS, ...GP].some(u => u.id === id));
 }
+const findUnit = id => PSY_UNITS.find(u => u.id === id) || GP.find(u => u.id === id);
 
-/* ================= render: today ================= */
+/* ================= render rows ================= */
 const $ = id => document.getElementById(id);
-
-function splitName(name){
-  const full = String(name || '');
-  let m = /^(.*?)\s*\(([^()]*)\)\s*$/.exec(full);
-  if(m && /[A-Za-z]/.test(m[2]) && m[1].trim().length > 2){
-    return {ar:m[1].trim(), en:m[2].trim()};
-  }
-  m = /^(.*[\u0600-\u06FF])\s+([A-Za-z][A-Za-z0-9 &,'’\-–\/:.()+]{7,})$/.exec(full);
-  if(m && m[1].trim().length > 2){
-    return {ar:m[1].trim(), en:m[2].trim()};
-  }
-  return {ar:full, en:''};
-}
 
 function rowHTML(u, opts){
   opts = opts || {};
@@ -340,29 +387,33 @@ function rowHTML(u, opts){
   const meta = [];
   if(opts.showTrack) meta.push(u.track === 'psy' ? '<span class="chip psy">سايكتري</span>' : '<span class="chip gp">GP</span>');
   if(u.kind === 'practice') meta.push('<span class="chip pr">تثبيت</span>');
-  if(opts.showGroup){
-    meta.push('<span>' + esc(u.track === 'psy' ? 'الدرس ' + u.lessonNo + ' · ' + u.gname : u.gname) + '</span>');
+  let arLine = '';
+  let crumb = '';
+  if(u.track === 'psy'){
+    crumb = crumbHTML(u);
+  }else{
+    if(u.arName) arLine = '<span class="uar">' + esc(u.arName) + '</span>';
+    if(opts.showGroup) crumb = '<span class="crumb"><b>' + esc(u.gname) + '</b></span>';
   }
-  if(u.kind === 'practice' && u.tab) meta.push('<span>تاب ' + u.tab + '</span>');
-  if(u.nameEn) meta.push('<span style="direction:ltr">' + nb(u.nameEn) + '</span>');
   return '<div class="trow' + (done ? ' done' : '') + '" data-id="' + esc(u.id) + '">' +
     '<button class="cb" type="button" data-toggle="' + esc(u.id) + '" aria-pressed="' + (done ? 'true' : 'false') + '" aria-label="' + (done ? 'ألغِ الإنجاز' : 'علّم كمنجزة') + '">✓</button>' +
-    '<div class="tbody"><span class="un">' + esc(nm.ar) + '</span>' +
-      (nm.en ? '<span class="uen">' + nb(nm.en) + '</span>' : '') +
+    '<div class="tbody"><span class="un' + (u.track === 'gp' ? ' ltr' : '') + '">' + (u.track === 'gp' ? nb(u.name) : esc(nm.ar)) + '</span>' +
+      (u.track === 'gp' ? arLine : (nm.en ? '<span class="uen">' + nb(nm.en) + '</span>' : '')) +
+      crumb +
       '<span class="um">' + meta.join('') + '</span></div>' +
     '<a class="go" href="' + esc(u.url) + '" target="_blank" rel="noopener" aria-label="افتح" title="' + esc(u.anchorName ? ('يفتح تاب: ' + u.anchorName) : 'افتح') + '">↗</a>' +
   '</div>';
 }
 
+/* ================= today ================= */
 function renderToday(){
   ensureBatch();
   const box = $('todayList');
-  const ids = S.batch.ids;
-  const units = ids.map(id => UNITS.find(u => u.id === id)).filter(Boolean);
+  const units = S.batch.ids.map(findUnit).filter(Boolean);
   if(!units.length){
     box.innerHTML = '<div class="empty">خلصت كل الوحدات 🎉 — مفيش حاجة فاضلة في المسارين.</div>';
   }else{
-    box.innerHTML = units.map(u => rowHTML(u, {showTrack:true})).join('');
+    box.innerHTML = units.map(u => rowHTML(u, {showTrack:true, showGroup:true})).join('');
   }
   const doneN = units.filter(u => S.done[u.id]).length;
   const left = TOTAL - Object.keys(S.done).filter(id => S.done[id]).length;
@@ -371,94 +422,132 @@ function renderToday(){
   $('moreBtn').disabled = left <= 0;
   const d = new Date();
   let dateStr = '';
-  try{
-    dateStr = new Intl.DateTimeFormat('ar-EG', {weekday:'long', day:'numeric', month:'long', year:'numeric'}).format(d);
-  }catch(e){ dateStr = d.toDateString(); }
+  try{ dateStr = new Intl.DateTimeFormat('ar-EG', {weekday:'long', day:'numeric', month:'long', year:'numeric'}).format(d); }
+  catch(e){ dateStr = d.toDateString(); }
   $('dline').textContent = dateStr;
 }
 
-/* ================= render: progress ================= */
+/* ================= progress ================= */
 function counts(){
   const d = S.done;
-  const psy = PSY.filter(u => d[u.id]).length;
-  const gp  = GP.filter(u => d[u.id]).length;
-  return {psy, gp, all: psy + gp, psyT: PSY.length, gpT: GP.length, allT: TOTAL};
+  const psyUnits = PSY_UNITS.filter(u => d[u.id]).length;
+  const gpUnits  = GP.filter(u => d[u.id]).length;
+  const psyLessons = PSY_LESSONS.filter(L => L.units.length && L.units.every(u => d[u.id])).length;
+  return {psyUnits, gpUnits, psyLessons,
+    psyUnitsT:PSY_UNITS.length, gpUnitsT:GP.length, allUnits:psyUnits+gpUnits, allUnitsT:TOTAL};
 }
 function renderProgress(){
   const c = counts();
   const pct = (a,b) => b ? Math.round(a/b*100) : 0;
-  $('pPsyNum').textContent = c.psy + ' / ' + c.psyT + '  ·  ' + pct(c.psy,c.psyT) + '%';
-  $('pGpNum').textContent  = c.gp  + ' / ' + c.gpT  + '  ·  ' + pct(c.gp,c.gpT) + '%';
-  $('pAllNum').textContent = c.all + ' / ' + c.allT + '  ·  ' + pct(c.all,c.allT) + '%';
-  $('pPsyBar').style.width = pct(c.psy,c.psyT) + '%';
-  $('pGpBar').style.width  = pct(c.gp,c.gpT) + '%';
-  $('pAllBar').style.width = pct(c.all,c.allT) + '%';
-  const last = S.lastId ? UNITS.find(u => u.id === S.lastId) : null;
+  $('pPsyNum').textContent = c.psyLessons + ' / ' + PSY_LESSONS.length + '  ·  ' + pct(c.psyLessons,PSY_LESSONS.length) + '%';
+  $('pPsyDet').textContent = c.psyLessons + ' من ' + PSY_LESSONS.length + ' درس متاح · ' + LESSONS_TOTAL + ' في المنهج · ' +
+    LESSONS_WITH_APP + ' منهم ليهم تطبيق';
+  $('pGpNum').textContent  = c.gpUnits + ' / ' + c.gpUnitsT + '  ·  ' + pct(c.gpUnits,c.gpUnitsT) + '%';
+  $('pGpDet').textContent  = c.gpUnits + ' من ' + GP.length + ' درس ليه تطبيق · ' + c.gpUnits + ' من ' + GP_LESSONS_TOTAL + ' درس في الملف';
+  $('pAllNum').textContent = c.allUnits + ' / ' + c.allUnitsT + '  ·  ' + pct(c.allUnits,c.allUnitsT) + '%';
+  $('pPsyBar').style.width = pct(c.psyLessons,PSY_LESSONS.length) + '%';
+  $('pGpBar').style.width  = pct(c.gpUnits,c.gpUnitsT) + '%';
+  $('pAllBar').style.width = pct(c.allUnits,c.allUnitsT) + '%';
+  const last = S.lastId ? findUnit(S.lastId) : null;
   $('lastDone').textContent = last ? ('آخر وحدة علّمتها: ' + last.name) : 'لسه مفيش وحدات متعلّمة — ابدأ بوحدة واحدة من النهاردة.';
 }
 
-/* ================= render: tracks ================= */
-function grpProgress(units){
-  const done = units.filter(u => S.done[u.id]).length;
-  return {done, total: units.length, pct: units.length ? Math.round(done/units.length*100) : 0};
+/* ================= tracks ================= */
+function lessonDone(L){ return L.units.length > 0 && L.units.every(u => S.done[u.id]); }
+function lessonPct(L){
+  if(!L.units.length) return 0;
+  return Math.round(L.units.filter(u => S.done[u.id]).length / L.units.length * 100);
 }
 
 function renderTracks(){
   const q = ($('q').value || '').trim().toLowerCase();
   const filt = state.track;
-  const match = u => !q || (u.name + ' ' + (u.nameEn||'') + ' ' + u.gname + ' ' + (u.gnameEn||'') + ' ' + (u.catAr||'')).toLowerCase().includes(q);
-
+  const hit = u => !q || (u.name + ' ' + (u.nameEn||'') + ' ' + (u.gname||'') + ' ' + (u.gnameEn||'') + ' ' + (u.catAr||'')).toLowerCase().includes(q);
   let html = '';
 
-  /* ---- psychiatry ---- */
   if(filt === 'all' || filt === 'psy'){
-    const cp = grpProgress(PSY);
+    const c = counts();
     html += '<div class="trackhead"><h2>مسار سايكتري</h2><span class="en2">Psychiatry track</span>' +
-            '<span class="cnt">' + cp.done + '/' + cp.total + '</span></div>';
+            '<span class="cnt">' + c.psyLessons + '/' + LESSONS_WITH_APP + ' lessons</span></div>';
     let any = false;
-    DATA.lessons.forEach(L => {
-      const units = UNITS.filter(u => u.track === 'psy' && u.lessonNo === L.no);
-      const shown = units.filter(match);
-      if(!shown.length) return;
+    SECTIONS.forEach(sec => {
+      const secName = sec.ar || sec.en;
+      const secMatches = q && (secName + ' ' + sec.en + ' ' + sec.sub).toLowerCase().includes(q);
+      const lessonsToShow = sec.lessons.filter(L => !q || secMatches || (L.name && L.name.toLowerCase().includes(q)) || L.units.some(hit));
+      const hasLessons = sec.lessons.length > 0;
+      if(!hasLessons && q && !secMatches) return;
+      if(hasLessons && !lessonsToShow.length) return;
       any = true;
-      const p = grpProgress(units);
-      html += '<details class="grp" data-g="psy-' + L.no + '"' + (q ? ' open' : '') + '>' +
+      const doneLessons = sec.lessons.filter(lessonDone).length;
+      const totalLessons = hasLessons ? sec.lessons.length : 0;
+      let body = '';
+      if(!hasLessons){
+        body = '<div class="sect-empty">الدروس لسه — مستنيين أسماء الدروس.</div>';
+      }else{
+        lessonsToShow.forEach(L => {
+          if(!L.hasApp){
+            body += '<div class="les later">' +
+              '<span class="lno">' + String(L.n).padStart(2,'0') + '</span>' +
+              '<span class="lnm">' + esc(L.name || ('الدرس ' + String(L.n).padStart(2,'0'))) + '</span>' +
+              '<span class="chip later">لسه</span></div>';
+          }else{
+            const shown = L.units.filter(hit);
+            const p = lessonPct(L);
+            const doneU = L.units.filter(u => S.done[u.id]).length;
+            body += '<details class="les"' + (q ? ' open' : '') + '>' +
+              '<summary>' +
+                '<span class="lno">' + String(L.n).padStart(2,'0') + '</span>' +
+                '<span class="lnm">' + esc(L.name || ('الدرس ' + String(L.n).padStart(2,'0'))) + '</span>' +
+                '<span class="lmeta">' + doneU + '/' + L.units.length + '</span>' +
+                '<span class="lbar"><i style="width:' + p + '%"></i></span>' +
+              '</summary>' +
+              '<div class="tlist">' + shown.map(u => rowHTML(u, {showGroup:false})).join('') + '</div>' +
+            '</details>';
+          }
+        });
+      }
+      html += '<details class="grp" data-g="psy-' + sec.n + '"' + (q ? ' open' : '') + '>' +
         '<summary class="gsum">' +
-          '<span class="gno">' + L.no + '</span>' +
-          '<span class="gtt"><span class="gt">' + esc(L.ar) + '</span><span class="ge">' + esc(L.en) + '</span></span>' +
-          '<span class="gmeta">' + p.done + '/' + p.total + '</span>' +
-          '<span class="gbar"><i style="width:' + p.pct + '%"></i></span>' +
+          '<span class="gno">' + sec.n + '</span>' +
+          '<span class="gtt"><span class="gt">' + esc(secName) + '</span>' +
+            '<span class="ge">' + esc(sec.ar ? (sec.en + (sec.sub ? ' ' + sec.sub : '')) : sec.sub) + '</span></span>' +
+          '<span class="gmeta">' + (hasLessons ? doneLessons + '/' + totalLessons : '—') + '</span>' +
         '</summary>' +
-        '<div class="gbody"><div class="tlist">' + shown.map(u => rowHTML(u, {showGroup:false})).join('') + '</div></div>' +
+        '<div class="gbody">' + body + '</div>' +
       '</details>';
     });
     if(!any) html += '<div class="empty">مفيش نتايج في السايكتري.</div>';
   }
 
-  /* ---- GP ---- */
   if(filt === 'all' || filt === 'gp'){
-    const cg = grpProgress(GP);
+    const c = counts();
     html += '<div class="trackhead"><h2>مسار GP</h2><span class="en2">General Practice track</span>' +
-            '<span class="cnt">' + cg.done + '/' + cg.total + '</span></div>';
-    DATA.gp.forEach(G => {
-      let catHTML = '';
-      G.systems.forEach(S2 => {
-        const units = UNITS.filter(u => u.track === 'gp' && u.g === G.key + '/' + S2.key);
-        const shown = units.filter(match);
-        if(!shown.length) return;
-        const p = grpProgress(units);
-        catHTML += '<details class="grp" data-g="gp-' + esc(G.key + '-' + S2.key) + '"' + (q ? ' open' : '') + '>' +
-          '<summary class="gsum">' +
-            '<span class="gno gpno">' + p.done + '/' + p.total + '</span>' +
-            '<span class="gtt"><span class="gt">' + esc(S2.ar) + '</span><span class="ge">' + esc(S2.en) + '</span></span>' +
-            '<span class="gbar"><i style="width:' + p.pct + '%"></i></span>' +
-          '</summary>' +
-          '<div class="gbody"><div class="tlist">' + shown.map(u => rowHTML(u, {showGroup:false})).join('') + '</div></div>' +
-        '</details>';
+            '<span class="cnt">' + c.gpUnits + '/' + GP.length + ' lessons</span></div>';
+    GP_GROUPS.forEach(G => {
+      const shown = G.lessons.filter(L => !q || (L.name + ' ' + L.arName + ' ' + G.ar + ' ' + G.en).toLowerCase().includes(q));
+      if(!shown.length) return;
+      const doneLessons = G.lessons.filter(L => L.hasApp && S.done[L.id]).length;
+      const withApp = G.lessons.filter(L => L.hasApp).length;
+      let body = '';
+      shown.forEach(L => {
+        if(!L.hasApp){
+          body += '<div class="les later">' +
+            '<span class="lno">' + String(L.n).padStart(2,'0') + '</span>' +
+            '<span class="lnm ltr">' + nb(L.name) + '</span>' +
+            (L.arName ? '<span class="lar">' + esc(L.arName) + '</span>' : '') +
+            '<span class="chip later">لسه</span></div>';
+        }else{
+          body += rowHTML(L, {showGroup:false});
+        }
       });
-      if(catHTML){
-        html += '<h3 class="cath"><span>' + esc(G.ar) + '</span><span class="cen">' + nb(G.en) + '</span></h3>' + catHTML;
-      }
+      html += '<details class="grp" data-g="gp-' + esc(G.key) + '"' + (q ? ' open' : '') + '>' +
+        '<summary class="gsum">' +
+          '<span class="gno gpno">' + doneLessons + '/' + withApp + '</span>' +
+          '<span class="gtt"><span class="gt">' + esc(G.ar) + '</span><span class="ge">' + nb(G.en) + '</span></span>' +
+          '<span class="gmeta">' + G.lessons.length + ' درس</span>' +
+        '</summary>' +
+        '<div class="gbody"><div class="tlist" style="margin-top:9px">' + body + '</div></div>' +
+      '</details>';
     });
   }
 
@@ -477,10 +566,9 @@ function renderGoal(){
   const t1 = Date.UTC(parts[0], parts[1]-1, parts[2]);
   const days = Math.round((t1 - t0) / 86400000);
   const c = counts();
-  const remaining = c.allT - c.all;
+  const remaining = c.allUnitsT - c.allUnits;
   if(days < 0){ out.innerHTML = '<span class="note">التاريخ ده عدّى.</span>'; return; }
-  const d = Math.max(1, days);
-  const need = Math.ceil(remaining / d);
+  const need = Math.ceil(remaining / Math.max(1, days));
   let cls = 'good', verdict = 'مريح — تقدر تخلص قبله';
   if(need > 3 && need <= 5){ cls = 'mid'; verdict = 'محتاج انتظام يومي'; }
   if(need > 5){ cls = 'bad'; verdict = 'الهدف ده صعب بالسرعة دي'; }
@@ -491,14 +579,14 @@ function renderGoal(){
 }
 
 /* ================= interactions ================= */
+let state = {track:'all'};
+
 function toggle(id){
   if(S.done[id]){ delete S.done[id]; }
   else { S.done[id] = true; S.lastId = id; }
   save();
   renderAll();
 }
-let state = {track:'all'};
-
 function renderAll(){
   renderToday();
   renderProgress();
@@ -538,7 +626,7 @@ document.querySelectorAll('[data-days]').forEach(b => b.addEventListener('click'
 }));
 
 $('expBtn').addEventListener('click', () => {
-  const payload = {app:'salah-plan', v:1, exportedAt:new Date().toISOString(),
+  const payload = {app:'salah-plan', v:2, exportedAt:new Date().toISOString(),
     done:S.done, goal:S.goal, todayN:S.todayN, lastId:S.lastId || ''};
   const blob = new Blob([JSON.stringify(payload, null, 1)], {type:'application/json'});
   const a = document.createElement('a');
@@ -578,8 +666,9 @@ $('resetBtn').addEventListener('click', () => {
 
 /* ================= init ================= */
 $('stTotal').textContent = TOTAL;
-$('stPsy').textContent = PSY.length;
+$('stPsy').textContent = PSY_UNITS.length;
 $('stGp').textContent = GP.length;
+$('stLessons').textContent = PSY_LESSONS.length;
 renderAll();
 </script>
 </body>
