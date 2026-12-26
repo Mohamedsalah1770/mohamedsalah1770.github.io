@@ -224,6 +224,7 @@ footer.f .note{width:100%;line-height:1.9}
       <span class="note" id="todayNote"></span>
     </div>
     <p class="hint" style="margin-top:9px">دوس على المربع لما تخلّص الوحدة · ↗ تفتح تاب الدرس على الموقع.</p>
+    <p class="hint" style="margin-top:4px">كل وحدة تعلّمها بتتسجل في شيت «تقدم خطة المذاكرة» · <a id="sheetLink" href="#">افتح الشيت</a> · <span class="note" id="syncNote"></span></p>
   </section>
 
   <section class="card" id="progCard">
@@ -327,7 +328,9 @@ const GP_LESSONS_TOTAL = GP_LESSONS.length;
 
 /* ================= state ================= */
 const KEY = 'salah_plan_v1';
-const DEF = {done:{}, goal:'', todayN:3, goalCore:3, batch:{date:'', ids:[]}, lastDate:''};
+const SYNC_URL = 'https://script.google.com/macros/s/AKfycbynga3d8_F-j108sF0HhYJDPRtOWjWtG0OPgnLR8b_eu1V5VeAgPkhqCzarxN4hElgWpg/exec';
+const SHEET_URL = 'https://docs.google.com/spreadsheets/d/1lnZafOdCqaMtmLmXWTMumqv5oKbJr73CW5gzZa_NqM4/edit';;
+const DEF = {done:{}, goal:'', todayN:3, goalCore:3, batch:{date:'', ids:[]}, lastDate:'', queue:[]};
 let S = load();
 
 function load(){
@@ -338,6 +341,7 @@ function load(){
     if(!s.done || typeof s.done !== 'object') s.done = {};
     if(!s.batch || typeof s.batch !== 'object') s.batch = {date:'', ids:[]};
     if(!(s.goalCore === 3 || s.goalCore === 5)) s.goalCore = 3;
+    if(!Array.isArray(s.queue)) s.queue = [];
     return s;
   }catch(e){ return JSON.parse(JSON.stringify(DEF)); }
 }
@@ -400,6 +404,45 @@ function ensureBatch(){
   }
 }
 const findUnit = id => PSY_UNITS.find(u => u.id === id) || GP.find(u => u.id === id);
+
+/* ================= Google Sheet sync ================= */
+function stamp(){
+  const d = new Date();
+  const p = n => String(n).padStart(2,'0');
+  return d.getFullYear() + '-' + p(d.getMonth()+1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+}
+function rowFor(u){
+  return {
+    when: stamp(),
+    track: u.track === 'psy' ? 'سايكتري' : 'GP',
+    section: u.track === 'psy' ? (u.secLabel || '') : (u.gname || ''),
+    lesson: u.track === 'psy' ? ('درس ' + u.lessonN + (u.lessonName ? ': ' + u.lessonName : '')) : u.name,
+    unit: u.name,
+    id: u.id
+  };
+}
+function syncState(){
+  const el = $('syncNote');
+  if(!el) return;
+  const n = S.queue.length;
+  el.textContent = n ? ('مستني ' + n + ' للتزامن') : 'متزامن مع الشيت ✓';
+  el.className = 'note' + (n ? '' : ' ok');
+}
+function flushQueue(){
+  if(!S.queue.length){ syncState(); return; }
+  const rows = S.queue.slice();
+  fetch(SYNC_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({rows})})
+    .then(r => r.json())
+    .then(j => {
+      if(j && j.ok){
+        S.queue = S.queue.slice(rows.length);
+        save();
+      }
+      syncState();
+    })
+    .catch(() => { syncState(); });
+}
+addEventListener('online', () => flushQueue());
 
 /* ================= render rows ================= */
 const $ = id => document.getElementById(id);
@@ -618,8 +661,13 @@ let state = {track:'all'};
 
 function toggle(id){
   if(S.done[id]){ delete S.done[id]; }
-  else { S.done[id] = true; S.lastId = id; }
+  else {
+    S.done[id] = true; S.lastId = id;
+    const u = findUnit(id);
+    if(u){ S.queue.push(rowFor(u)); }
+  }
   save();
+  flushQueue();
   renderAll();
 }
 function renderAll(){
@@ -710,6 +758,11 @@ $('resetBtn').addEventListener('click', () => {
 });
 
 /* ================= init ================= */
+$('sheetLink').href = SHEET_URL;
+$('sheetLink').target = '_blank';
+$('sheetLink').rel = 'noopener';
+syncState();
+flushQueue();
 $('stTotal').textContent = TOTAL;
 $('stPsy').textContent = PSY_UNITS.length;
 $('stGp').textContent = GP.length;
