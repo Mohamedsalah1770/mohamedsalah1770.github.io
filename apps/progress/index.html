@@ -304,7 +304,8 @@ h1 .en{font-size:14px;font-weight:700;color:var(--mut);font-family:var(--mono);d
         gPct = Math.round(g.count.done / g.count.total * 100);
       }
       if (typeof g.pct === "number" && isFinite(g.pct)) gPct = Math.max(0, Math.min(100, g.pct));
-      if (!gNoTotal) { overallSum += gPct; overallCount += 1; } else { excludedTitles.push(g.title || g.id); }
+      var gExcluded = (g.overall_exclude === true);
+      if (!gNoTotal && !gExcluded) { overallSum += gPct; overallCount += 1; } else { excludedTitles.push(g.title || g.id); }
 
       if (!gHidden) jumpHtml += '<li><a href="#' + gid + '">' + esc(g.title || g.id || "") +
         ' <span class="n">' + (gNoTotal ? '—' : num(gPct) + PCT) + '</span></a></li>';
@@ -387,7 +388,7 @@ h1 .en{font-size:14px;font-weight:700;color:var(--mut);font-family:var(--mono);d
     var nInc = overallCount, nTot = groups.length;
     var exc = excludedTitles.join(' · ');
     ov.innerHTML = 'محسوب من <b>' + num(nInc) + '</b> من <b>' + num(nTot) + '</b> بلوك · كل بلوك وزنه واحد' +
-      (exc ? ' · مستثنى: ' + esc(exc) + ' (إجماليه مش معروف)' : '') +
+      (exc ? ' · مستثنى من المتوسط: ' + esc(exc) : '') +
       (data.overall_note ? '<br><span class="ov-calc">' + esc(data.overall_note) + '</span>' : '');
 
     el("upd").textContent = lat(fmtUpdated(data.updated_at));
