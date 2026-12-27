@@ -217,6 +217,31 @@ h1 .en{font-size:14px;font-weight:700;color:var(--mut);font-family:var(--mono);d
     return out;
   }
 
+  function hasMeasure(t, c){
+    if (Array.isArray(t.steps) && t.steps.length) return true;
+    if (t.count && typeof t.count.done === "number" && typeof t.count.total === "number" && t.count.total > 0) return true;
+    if (typeof t.pct === "number" && isFinite(t.pct)) return true;
+    return false;
+  }
+  function isTaskVisible(x){
+    var t = x.t;
+    if (t.display_hidden === true) return false;
+    if (String(t.status || "").trim() === "مكتمل") return false;
+    if (Array.isArray(t.steps) && t.steps.length && t.steps.every(function(s){ return stepState(s) === "done"; })) return false;
+    if (x.pct >= 100) return false;
+    return true;
+  }
+  function noMeasureBadge(t){
+    var s = String(t.status || "").trim();
+    if (s === "شغال" || s === "مستني") return s;
+    var st = Array.isArray(t.steps) ? t.steps : [];
+    return st.some(function(x){ return stepState(x) === "active"; }) ? "شغال" : "مستني";
+  }
+  function isSalemGroup(g){
+    return /سالم/.test(String(g.title || "")) || /salem/i.test(String(g.id || ""));
+  }
+  var SALEM_URL = "https://files.instinct.com/56k5hvk3fwy7";
+
   function esc(s){
     return lat(s).replace(/[&<>"']/g, function(c){
       return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
@@ -255,6 +280,9 @@ h1 .en{font-size:14px;font-weight:700;color:var(--mut);font-family:var(--mono);d
         return { t: t, c: c, pct: taskPct(t, g) };
       });
       scored.sort(function(a, b){ return b.pct - a.pct; });
+      /* فلتر العرض بس — الأرقام فوق بتتحسب من scored قبل الفلتر */
+      var visible = scored.filter(isTaskVisible);
+      var gHidden = (g.display_hidden === true) || (tasks.length > 0 && visible.length === 0);
 
       var gTotal = 0, gWeighted = 0, gDone = 0, gActive = 0, gWeight = 0, gScore = 0;
       scored.forEach(function(x){
@@ -278,11 +306,11 @@ h1 .en{font-size:14px;font-weight:700;color:var(--mut);font-family:var(--mono);d
       if (typeof g.pct === "number" && isFinite(g.pct)) gPct = Math.max(0, Math.min(100, g.pct));
       if (!gNoTotal) { overallSum += gPct; overallCount += 1; } else { excludedTitles.push(g.title || g.id); }
 
-      jumpHtml += '<li><a href="#' + gid + '">' + esc(g.title || g.id || "") +
+      if (!gHidden) jumpHtml += '<li><a href="#' + gid + '">' + esc(g.title || g.id || "") +
         ' <span class="n">' + (gNoTotal ? '—' : num(gPct) + PCT) + '</span></a></li>';
 
       var tasksHtml = "";
-      scored.forEach(function(x){
+      visible.forEach(function(x){
         var t = x.t, c = x.c;
         var stepsHtml = "";
         c.items.forEach(function(it){
@@ -296,41 +324,49 @@ h1 .en{font-size:14px;font-weight:700;color:var(--mut);font-family:var(--mono);d
           if (t.note) tasksHtml += '<div class="task"><p class="note">' + esc(t.note) + '</p></div>';
           return;
         }
+        var measured = hasMeasure(t, c);
         tasksHtml +=
           '<div class="task">' +
-            '<div class="t-h">' + (sameName ? '<span></span>' : '<span class="t-name">' + esc(t.name) +
+            '<div class="t-h">' + '<span class="t-name">' + (sameName ? '' : esc(t.name)) +
               (t.closed ? ' <span class="badge closed">مقفول</span>' : '') +
               (t.returned ? ' <span class="badge returned">رجع للمراجعة</span>' : '') +
               (t.awaiting ? ' <span class="badge awaiting">عدّى · مستني الرفع</span>' : '') +
               (t.fixing ? ' <span class="badge returned">منشور · تصليح في المراجعة</span>' : '') +
-              (t.status ? ' <span class="badge state' + (t.status === "مش متبدأ" ? " idle" : "") + '">' + esc(t.status) + '</span>' : '') + '</span>') +
-            '<span class="t-pct' + (x.pct === 0 ? " zero" : "") + '">' + pctText(x.pct) + '</span></div>' +
-            '<div class="bar sm" role="progressbar" aria-valuenow="' + Math.round(x.pct) +
-              '" aria-valuemin="0" aria-valuemax="100" aria-label="' + esc(t.name) + '"><i style="width:' + x.pct + '%"></i></div>' +
+              (t.status ? ' <span class="badge state' + (t.status === "مش متبدأ" ? " idle" : "") + '">' + esc(t.status) + '</span>' : '') +
+              (!measured && !String(t.status || "").trim() ? ' <span class="badge state">' + esc(noMeasureBadge(t)) + '</span>' : '') + '</span>' +
+            (measured ? '<span class="t-pct' + (x.pct === 0 ? " zero" : "") + '">' + pctText(x.pct) + '</span>' : '') + '</div>' +
+            (measured ? '<div class="bar sm" role="progressbar" aria-valuenow="' + Math.round(x.pct) +
+              '" aria-valuemin="0" aria-valuemax="100" aria-label="' + esc(t.name) + '"><i style="width:' + x.pct + '%"></i></div>' : '') +
             (stepsHtml ? '<ul class="steps">' + stepsHtml + '</ul>' : '') +
             (t.count ? '<p class="cnt">' + num(t.count.done) + ' من ' + num(t.count.total) + '</p>' : '') +
             (t.note ? '<p class="note">' + esc(t.note) + '</p>' : '') +
           '</div>';
       });
 
+      if (gHidden) return;
+      var gMeta;
+      if (g.count && typeof g.count.done === "number") {
+        gMeta = gNoTotal
+          ? (g.count.status
+              ? esc(g.count.status) + (g.count.total ? ' · ' + num(g.count.total) + ' ' + esc(g.count.label || '') : '')
+              : num(g.count.done) + ' ' + esc(g.count.label || '') + ' خلص · الإجمالي مش معروف')
+          : num(g.count.done) + ' من ' + num(g.count.total) + ' ' + esc(g.count.label || '');
+      } else if (g.count && g.count.status) {
+        gMeta = esc(g.count.status) + (g.count.total ? ' · ' + num(g.count.total) + ' ' + esc(g.count.label || '') : '');
+      } else if (gTotal) {
+        gMeta = num(gDone) + ' خطوة خلصت' + (gActive ? ' · ' + num(gActive) + ' شغالة فيهم' : '') + ' · من ' + num(gTotal) + ' · الشغالة بنص';
+      } else { gMeta = ''; }
+      gMeta += g.status_summary ? ' · ' + esc(g.status_summary)
+        : (gClosedCount ? ' · ' + num(gClosedCount) + ' من ' + num(tasks.length) + ' مقفول' : '');
       mainHtml +=
         '<section class="card grp" id="' + gid + '" aria-label="' + esc(g.title || "") + '">' +
           '<div class="grp-h"><h2>' + esc(g.title || g.id || "") +
             (g.title_en && String(g.title_en).trim().toLowerCase() !== String(g.title || "").trim().toLowerCase()
               ? '<span class="en">' + esc(g.title_en) + '</span>' : '') + '</h2>' +
             '<div class="grp-pct"><span class="p">' + (gNoTotal ? '—' : pctText(gPct)) + '</span>' +
-            '<span>' + (g.count && typeof g.count.done === 'number'
-              ? (gNoTotal
-                  ? (g.count.status
-                      ? esc(g.count.status) + (g.count.total ? ' · ' + num(g.count.total) + ' ' + esc(g.count.label || '') : '')
-                      : num(g.count.done) + ' ' + esc(g.count.label || '') + ' خلص · الإجمالي مش معروف')
-                  : num(g.count.done) + ' من ' + num(g.count.total) + ' ' + esc(g.count.label || ''))
-              : (gTotal ? num(gDone) + ' خطوة خلصت' +
-              (gActive ? ' · ' + num(gActive) + ' شغالة فيهم' : '') + ' · من ' + num(gTotal) + ' · الشغالة بنص' : '')) +
-              (g.status_summary ? ' · ' + esc(g.status_summary)
-                : (gClosedCount ? ' · ' + num(gClosedCount) + ' من ' + num(tasks.length) + ' مقفول' : '')) +
-            '</span></div>' +
+            '<span>' + gMeta + '</span></div>' +
           '</div>' +
+          (isSalemGroup(g) ? '<ul class="jump"><li><a href="' + SALEM_URL + '" target="_blank" rel="noopener">متابعة سالم</a></li></ul>' : '') +
           (gNoTotal ? '' :
           '<div class="bar" role="progressbar" aria-valuenow="' + gPct + '" aria-valuemin="0" aria-valuemax="100" aria-label="' +
             esc(g.title || "") + '"><i style="width:' + gPct + '%"></i></div>') +
