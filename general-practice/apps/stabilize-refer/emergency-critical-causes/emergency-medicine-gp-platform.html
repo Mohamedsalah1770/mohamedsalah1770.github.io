@@ -738,6 +738,7 @@
 
   .cond-body { display: none; padding: 0 18px 16px; border-top: 1px solid var(--border); }
   .cond-card.open .cond-body { display: block; }
+  .nowrap-wrap { white-space: nowrap; }
   .instinct-added {
     display: inline-block; flex: 0 0 auto; white-space: nowrap;
     padding: 2px 8px; border-radius: 6px; line-height: 1.5;
@@ -1908,7 +1909,13 @@ details[open] > .fcx-summary { margin-bottom: 6px; padding-bottom: 6px; border-b
     return "Standard";
   }
 
-  function renderConditions() {
+  function glueBadge(title, label){
+          var parts = String(title).trim().split(' ');
+          var last = parts.pop();
+          var rest = parts.join(' ');
+          return (rest ? rest + ' ' : '') + '<span class="nowrap-wrap">' + last + ' <span class="instinct-added">' + label + '</span></span>';
+        }
+        function renderConditions() {
     const container = document.getElementById("conditionsContainer");
     const q = state.refSearch;
     let shownCount = 0;
@@ -1942,7 +1949,7 @@ details[open] > .fcx-summary { margin-bottom: 6px; padding-bottom: 6px; border-b
             <div class="cond-title-wrap">
               <input type="checkbox" class="study-chk" data-study-id="${c.id}" ${isStudied ? "checked" : ""} aria-label="Mark studied" />
               <span class="sev-badge ${c.severity}">${sevLabel(c.severity)}</span>
-              <span class="cond-title">${c.title}${c.added_label ? ` <span class="instinct-added">${c.added_label}</span>` : ""}</span>
+              <span class="cond-title">${c.title}${c.added_label ? ' ' + glueBadge(c.title, c.added_label) : ''}</span>
               ${c.nb.length ? '<span class="sev-badge" style="background:var(--nb-bg);color:var(--nb-text);border:1px solid var(--nb-border);">🇪🇬 NB</span>' : ''}
             </div>
             <div class="cond-tools">
