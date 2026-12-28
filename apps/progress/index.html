@@ -266,7 +266,9 @@ h1 .en{font-size:14px;font-weight:700;color:var(--mut);font-family:var(--mono);d
 
   function render(data){
     if (!data || !Array.isArray(data.groups)) return;
-    var groups = data.groups;
+    /* مجموعات مش بتتعرض على الصفحة العامة — بياناتها بتفضل في progress.json زي ما هي */
+    var PUBLIC_HIDDEN = ["salem", "salem-sessions"];
+    var groups = data.groups.filter(function(g){ return PUBLIC_HIDDEN.indexOf(g.id) < 0; });
     var totalSteps = 0, doneSteps = 0, activeSteps = 0, overallSum = 0, overallCount = 0, excludedTitles = [];
 
     var jumpHtml = "";
