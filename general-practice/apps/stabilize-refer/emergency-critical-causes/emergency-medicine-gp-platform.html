@@ -739,11 +739,15 @@
   .cond-body { display: none; padding: 0 18px 16px; border-top: 1px solid var(--border); }
   .cond-card.open .cond-body { display: block; }
   .instinct-added {
-    display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
-    margin: 0 16px 10px; padding: 6px 10px; border-radius: 8px;
-    background: var(--generic-bg); border: 1px dashed var(--generic);
-    color: var(--generic); font-size: 0.7rem; font-weight: 800; line-height: 1.6;
-    word-break: break-word;
+    display: inline-block; flex: 0 0 auto; white-space: nowrap;
+    padding: 2px 8px; border-radius: 6px; line-height: 1.5;
+    background: var(--generic-bg); border: 1px solid var(--generic);
+    color: var(--generic); font-size: 0.66rem; font-weight: 800; letter-spacing: 0.01em;
+  }
+  .cond-title { min-width: 0; }
+  @media (max-width: 700px) {
+    .cond-title-wrap:has(.instinct-added) { flex-wrap: wrap; }
+    .cond-title:has(.instinct-added) { flex: 1 1 100%; }
   }
 
   .sub-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 14px; }
@@ -1760,7 +1764,7 @@ h3{font-size:clamp(.98rem,1.4vw,1.15rem)!important;line-height:1.32!important;}
             <div class="cond-title-wrap">
               <input type="checkbox" class="study-chk" data-study-id="${c.id}" ${isStudied ? "checked" : ""} aria-label="Mark studied" />
               <span class="sev-badge ${c.severity}">${sevLabel(c.severity)}</span>
-              <span class="cond-title">${c.title}</span>
+              <span class="cond-title">${c.title}${c.added_label ? ` <span class="instinct-added">${c.added_label}</span>` : ""}</span>
               ${c.nb.length ? '<span class="sev-badge" style="background:var(--nb-bg);color:var(--nb-text);border:1px solid var(--nb-border);">🇪🇬 NB</span>' : ''}
             </div>
             <div class="cond-tools">
@@ -1770,7 +1774,6 @@ h3{font-size:clamp(.98rem,1.4vw,1.15rem)!important;line-height:1.32!important;}
               <span class="chevron">▼</span>
             </div>
           </div>
-          ${c.added_label ? `<div class="instinct-added">${c.added_label}</div>` : ""}
           <div class="cond-body" data-hl-zone="${c.id}">
             <div class="sub-grid">
               <div class="sub-block sub-kw">
