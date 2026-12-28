@@ -641,6 +641,12 @@
   .btn-danger { background: var(--accent); border: 1px solid var(--accent); color: #fff; padding: 8px 14px; border-radius: 9px; font-size: 0.82rem; font-weight: 700; }
 
   .chip-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 10px; }
+  .filter-groups { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  .filter-group { border: 1px solid var(--border); border-radius: 12px; padding: 8px 10px 10px; background: var(--bg); min-width: 0; }
+  .filter-group-title { font-size: 0.66rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 7px; }
+  .filter-group .chip-row { margin-bottom: 0; }
+  .filter-group .pres-pills { padding-top: 0; border-top: 0; }
+  @media (min-width: 900px) { .filter-groups { grid-template-columns: 1fr 1fr; align-items: start; } }
   .chip { background: var(--bg); border: 1px solid var(--border); color: var(--text-muted); padding: 5px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; transition: var(--transition); }
   .chip:hover { border-color: var(--primary); color: var(--text); }
   .chip.active { background: var(--primary); border-color: var(--primary); color: #fff; }
@@ -1167,16 +1173,23 @@ details[open] > .fcx-summary { margin-bottom: 6px; padding-bottom: 6px; border-b
         <button id="clearHighlightsBtn" class="btn-soft" type="button">Clear My Highlights</button>
       </div>
 
-      <div class="chip-row" id="sevChips">
-        <button class="chip active" data-sev="all" type="button">All (61)</button>
-        <button class="chip chip-std" data-sev="standard" type="button">🩺 Core Cold Cases (40)</button>
-        <button class="chip chip-crit" data-sev="critical" type="button">🚨 Critical Referrals (12)</button>
-        <button class="chip chip-uncommon" data-sev="critical-uncommon" type="button">⚠️ Uncommon Red-Flags (9)</button>
-        <button class="chip" data-sev="bookmarked" type="button">⭐ Bookmarked</button>
-        <button class="chip" data-sev="unstudied" type="button">⬜ Unstudied</button>
+      <div class="filter-groups">
+        <div class="filter-group">
+          <div class="filter-group-title">🎯 Status</div>
+          <div class="chip-row" id="sevChips">
+            <button class="chip active" data-sev="all" type="button">All (66)</button>
+            <button class="chip chip-std" data-sev="standard" type="button">🩺 Core Cold Cases (42)</button>
+            <button class="chip chip-crit" data-sev="critical" type="button">🚨 Critical Referrals (14)</button>
+            <button class="chip chip-uncommon" data-sev="critical-uncommon" type="button">⚠️ Uncommon Red-Flags (10)</button>
+            <button class="chip" data-sev="bookmarked" type="button">⭐ Bookmarked</button>
+            <button class="chip" data-sev="unstudied" type="button">⬜ Unstudied</button>
+          </div>
+        </div>
+        <div class="filter-group">
+          <div class="filter-group-title">🩺 Specialty</div>
+          <div class="pres-pills" id="specPills"></div>
+        </div>
       </div>
-
-      <div class="pres-pills" id="specPills"></div>
     </div>
 
     <div id="refResultsMeta" style="font-size:0.82rem;color:var(--text-muted);margin-bottom:10px;font-weight:600;"></div>
@@ -1396,7 +1409,7 @@ details[open] > .fcx-summary { margin-bottom: 6px; padding-bottom: 6px; border-b
           <option value="3">Level 3: Uncommon Red-Flag</option>
         </select>
         <select id="quizSpecFilter" style="padding:8px 11px;border:1.5px solid var(--border);border-radius:9px;background:var(--bg);font-weight:600;font-size:0.84rem;">
-          <option value="all">All 12 Specialties</option>
+          <option value="all">All 13 Specialties</option>
         </select>
         <button id="quizShuffleBtn" class="btn-soft" type="button">🔀 Shuffle &amp; Restart</button>
         <button id="quizWrongOnlyBtn" class="btn-soft" type="button">🎯 Retry Missed</button>
@@ -1673,7 +1686,7 @@ details[open] > .fcx-summary { margin-bottom: 6px; padding-bottom: 6px; border-b
 
   function renderSpecPills() {
     const wrap = document.getElementById("specPills");
-    let html = `<button class="pres-pill ${state.refSpec === "all" ? "active" : ""}" data-spec="all" type="button">All 12 Specialties</button>`;
+    let html = `<button class="pres-pill ${state.refSpec === "all" ? "active" : ""}" data-spec="all" type="button">All 13 Specialties</button>`;
     DATA.specialties.forEach(s => {
       const cnt = s.symptoms.reduce((a, sy) => a + sy.conditions.length, 0);
       html += `<button class="pres-pill ${state.refSpec === s.id ? "active" : ""}" data-spec="${s.id}" type="button">${shortSpecName(s.title)} (${cnt})</button>`;
