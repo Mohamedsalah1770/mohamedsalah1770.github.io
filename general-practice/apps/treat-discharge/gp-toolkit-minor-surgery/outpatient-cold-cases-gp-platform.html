@@ -685,8 +685,9 @@
   .sev-badge.critical-uncommon { background: var(--uncommon-soft); color: var(--uncommon); border: 1px solid var(--uncommon); }
   .sev-badge.standard { background: var(--standard-soft); color: var(--standard); border: 1px solid var(--standard); }
   .cond-title { font-size: 0.98rem; font-weight: 800; color: var(--text); }
-.instinct-added { display: inline-block; white-space: nowrap; padding: 2px 8px; border-radius: 6px; font-size: 0.66rem; font-weight: 800; background: var(--generic-bg); border: 1px solid var(--generic); color: var(--generic); vertical-align: middle; }
-@media (max-width: 700px) { .cond-title-wrap:has(.instinct-added) { flex-wrap: wrap; } .cond-title:has(.instinct-added) { flex: 1 1 100%; } }
+.nowrap-wrap { white-space: nowrap; }
+  .instinct-added { display: inline-block; white-space: nowrap; padding: 2px 8px; border-radius: 6px; font-size: 0.66rem; font-weight: 800; background: var(--generic-bg); border: 1px solid var(--generic); color: var(--generic); vertical-align: middle; }
+@media (max-width: 700px) { .instinct-added { font-size: 0.58rem; padding: 1px 6px; } .cond-title-wrap:has(.instinct-added) { flex-wrap: wrap; } .cond-title:has(.instinct-added) { flex: 1 1 100%; } }
   .cond-tools { display: flex; align-items: center; gap: 6px; }
   .icon-btn { background: var(--bg); border: 1px solid var(--border); color: var(--text-muted); border-radius: 7px; padding: 5px 8px; font-size: 0.78rem; font-weight: 600; transition: var(--transition); }
   .icon-btn:hover { border-color: var(--primary); color: var(--primary); }
@@ -1757,7 +1758,13 @@ details[open] > .fcx-summary { margin-bottom: 6px; padding-bottom: 6px; border-b
     return "Cold Case";
   }
 
-  function renderConditions() {
+  function glueBadge(title, label){
+          var parts = String(title).trim().split(' ');
+          var last = parts.pop();
+          var rest = parts.join(' ');
+          return (rest ? rest + ' ' : '') + '<span class="nowrap-wrap">' + last + ' <span class="instinct-added">' + label + '</span></span>';
+        }
+        function renderConditions() {
     const container = document.getElementById("conditionsContainer");
     const q = state.refSearch;
     let shownCount = 0;
@@ -1791,7 +1798,7 @@ details[open] > .fcx-summary { margin-bottom: 6px; padding-bottom: 6px; border-b
               <div class="cond-title-wrap">
                 <input type="checkbox" class="study-chk" data-study-id="${c.id}" ${isStudied ? "checked" : ""} aria-label="Mark studied" />
                 <span class="sev-badge ${c.severity}">${sevLabel(c.severity)}</span>
-                <span class="cond-title">${c.title}${c.added_label ? ' <span class="instinct-added">' + c.added_label + '</span>' : ''}</span>
+                <span class="cond-title">${c.title}${c.added_label ? ' ' + glueBadge(c.title, c.added_label) : ''}</span>
               </div>
               <div class="cond-tools">
                 <button type="button" class="icon-btn ${isBm ? "active" : ""}" data-bm-id="${c.id}" title="Bookmark">⭐</button>
