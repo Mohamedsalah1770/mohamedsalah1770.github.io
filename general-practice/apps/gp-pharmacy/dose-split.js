@@ -953,10 +953,18 @@
       for (var u = 0; u < unknown.length; u++) seq.push(unknown[u]);
       if (maxd && seq.indexOf(maxd) < 0) seq.push(maxd);
       var parent = head.parentNode;
-      for (var q = 0; q < seq.length; q++) {
-        if (seq[q] === head) continue;
-        parent.insertBefore(seq[q], head);
+      /* the card order Mohamed asked for: General overview -> INDICATIONS ->
+         Maximum daily dose -> the clinical sections -> notes. Anchor right
+         after the overview block so the data order is respected. */
+      var ovb = card.querySelector('.ovb');
+      var ref = ovb ? ovb.nextSibling : head.nextSibling;
+      var seq2 = [head];
+      if (maxd) seq2.push(maxd);
+      for (var q2 = 0; q2 < seq.length; q2++) {
+        if (seq[q2] === head || seq[q2] === maxd) continue;
+        seq2.push(seq[q2]);
       }
+      for (var q3 = 0; q3 < seq2.length; q3++) parent.insertBefore(seq2[q3], ref);
     }
   }
 
