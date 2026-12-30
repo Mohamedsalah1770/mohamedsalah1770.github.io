@@ -1596,6 +1596,25 @@ html[data-mode="dark"] .tab-btn:not(.active){color:#CBD5E1!important}
   }
 }
 </style>
+<style id="gp-sba-css">
+.gp-sba-wrap{max-width:1180px;margin:0 auto;padding:1rem .9rem 2rem}
+.gp-sba-head{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between;margin-bottom:.9rem}
+.gp-sba-title{font-weight:800;font-size:1.05rem;color:var(--primary)}
+.gp-sba-score{font-weight:800;font-size:.9rem;background:var(--primary-soft,#e0f2fe);color:var(--primary);padding:.35rem .7rem;border-radius:10px}
+.gp-sba-card{background:var(--bg-surface);border:1px solid var(--border);border-radius:14px;padding:1rem;box-shadow:var(--shadow-sm)}
+.gp-sba-meta{font-size:.78rem;color:var(--text-muted);margin-bottom:.5rem}
+.gp-sba-stem{font-size:.98rem;font-weight:700;line-height:1.9;margin-bottom:.8rem;color:var(--text-primary)}
+.gp-sba-opt{display:block;width:100%;text-align:right;background:var(--bg-elevated,#f8fafc);border:1.5px solid var(--border);border-radius:10px;padding:.6rem .8rem;margin-bottom:.5rem;font-family:inherit;font-size:.9rem;line-height:1.8;color:var(--text-primary);cursor:pointer}
+.gp-sba-opt:hover{border-color:var(--primary)}
+.gp-sba-opt.ok{border-color:#12843C;background:#ECFDF5;color:#0F5132}
+.gp-sba-opt.bad{border-color:#B91C1C;background:#FEF2F2;color:#7F1D1D}
+.gp-sba-fb{margin-top:.7rem;padding:.7rem .85rem;border-radius:10px;background:var(--bg-elevated,#f8fafc);border-right:4px solid var(--primary);font-size:.88rem;line-height:1.9}
+.gp-sba-fb b{color:var(--primary)}
+.gp-sba-nav{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.9rem}
+.gp-fc-card{background:var(--bg-surface);border:1px solid var(--border);border-radius:16px;padding:1.4rem 1.1rem;min-height:190px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:1rem;line-height:2;cursor:pointer;box-shadow:var(--shadow-sm)}
+.gp-fc-card .gp-fc-side{font-weight:700}
+.gp-fc-tag{font-size:.72rem;color:var(--text-muted);margin-top:.6rem;display:block}
+</style>
 </head>
 <body>
   <!-- Top Clinical Header -->
@@ -1661,6 +1680,9 @@ html[data-mode="dark"] .tab-btn:not(.active){color:#CBD5E1!important}
       <button type="button" class="tab-btn" role="tab" data-tab="panel-hub">
         🔖 7. المفضلة والطباعة <span class="tab-badge" id="badge-saved-count">0</span>
       </button>
+        <button type="button" class="tab-btn" role="tab" data-tab="panel-sba"> 🎯 8. بنك الأسئلة الإكلينيكي <span class="tab-badge">٢٤ سؤال</span> </button>
+        <button type="button" class="tab-btn" role="tab" data-tab="panel-flashcards"> 🧠 9. الفلاش كاردز <span class="tab-badge">٤٥ كارت</span> </button>
+        
     </nav>
   </div>
 
@@ -2776,7 +2798,37 @@ html[data-mode="dark"] .tab-btn:not(.active){color:#CBD5E1!important}
         </div>
       </div>
     </section>
-  </main>
+  <section id="panel-sba" class="tab-panel" role="tabpanel">
+  <div class="gp-sba-wrap">
+    <div class="gp-sba-head">
+      <div class="gp-sba-title">🎯 بنك الأسئلة الإكلينيكي (SBA) — ٢٤ سؤال</div>
+      <div class="gp-sba-score" id="gp-sba-score">٠ / ٢٤ صحيح</div>
+    </div>
+    <div class="gp-sba-card" id="gp-sba-stage"></div>
+    <div class="gp-sba-nav">
+      <button type="button" class="btn btn-primary" id="gp-sba-next">السؤال التالي</button>
+      <button type="button" class="btn" id="gp-sba-reset">إعادة من الأول</button>
+      <button type="button" class="btn" id="gp-sba-wrong">راجع اللي غلطت فيه</button>
+    </div>
+  </div>
+</section>
+<section id="panel-flashcards" class="tab-panel" role="tabpanel">
+  <div class="gp-sba-wrap">
+    <div class="gp-sba-head">
+      <div class="gp-sba-title">🧠 الفلاش كاردز — ٤٥ كارت</div>
+      <div class="gp-sba-score" id="gp-fc-count">١ / ٤٥</div>
+    </div>
+    <div class="gp-fc-card" id="gp-fc-card"><div><div class="gp-fc-side" id="gp-fc-text">اضغط لبدء المراجعة</div><span class="gp-fc-tag" id="gp-fc-tag"></span></div></div>
+    <div class="gp-sba-nav">
+      <button type="button" class="btn btn-primary" id="gp-fc-flip">اقلب الكارت</button>
+      <button type="button" class="btn" id="gp-fc-prev">السابق</button>
+      <button type="button" class="btn" id="gp-fc-next">التالي</button>
+      <button type="button" class="btn" id="gp-fc-known">أعرفها ✓</button>
+      <button type="button" class="btn" id="gp-fc-again">راجعها ↻</button>
+    </div>
+  </div>
+</section>
+</main>
 
   <div class="toast-container" id="toast-container" aria-live="polite"></div>
   <script>
@@ -5637,6 +5689,71 @@ html[data-mode="dark"] .tab-btn:not(.active){color:#CBD5E1!important}
   },true);
  }
  if(document.readyState!=="loading") boot(); else window.addEventListener("load",boot);
+})();
+</script>
+<script id="gp-tab-arabic-numerals">
+(function(){
+ var AR=["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"];
+ function toAr(t){return t.replace(/[0-9]/g,function(d){return AR[+d];});}
+ function fix(){
+  document.querySelectorAll(".tab-badge, .nav-tab .badge-new, .nav-tab .badge-rx, .nav-tab .badge, .tab-btn .tab-badge").forEach(function(b){
+    var t=b.textContent;
+    if(/[0-9]/.test(t)) b.textContent=toAr(t);
+  });
+ }
+ function boot(){ fix(); try{ new MutationObserver(fix).observe(document.body,{childList:true,subtree:true}); }catch(e){} }
+ if(document.readyState!=="loading") setTimeout(boot,300); else window.addEventListener("load",function(){setTimeout(boot,300);});
+})();
+</script>
+<script id="gp-sba-panel">
+(function(){
+ var AR=["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"];
+ function ar(n){return String(n).replace(/[0-9]/g,function(d){return AR[+d];});}
+ var Q=[{"lvl": 1, "topic": "الفرز", "q": "مريض ٢٥ سنة، حرارة ٣٨.٥°، ألم في الحلق، لوزتين متضخمتين بصديد، عقد رقبية أمامية مؤلمة، ومفيش كحة. مجموع Modified Centor (McIsaac) بتاعه كام؟", "o": ["٢ — حرارة وصديد فقط", "٣ — حرارة وصديد وغياب الكحة", "٤ — حرارة وصديد وعقد رقبية أمامية وغياب الكحة", "٥ — كل المعاملات مع تعديل عمر +١"], "c": 2, "pr": "Centor ٤ معاملات + تعديل العمر (١٥–٤٤ سنة = ٠)", "ex": "حرارة +١، صديد +١، عقد أمامية مؤلمة +١، غياب الكحة +١ = ٤، وتعديل العمر في ١٥–٤٤ سنة = ٠. المجموع ٤.", "src": "Modified Centor / McIsaac · NICE NG84 · CDC GAS (داخل التطبيق)"}, {"lvl": 1, "topic": "الفرز", "q": "تعديل العمر في Modified Centor بيكون كام لمريض عنده ٤٥ سنة أو أكتر؟", "o": ["+١ نقطة", "٠ نقطة", "−١ نقطة", "−٢ نقطتين"], "c": 2, "pr": "McIsaac Age Modifier", "ex": "٣–١٤ سنة +١، ١٥–٤٤ سنة ٠، ٤٥ سنة أو أكتر −١.", "src": "McIsaac Age Modifier (داخل التطبيق)"}, {"lvl": 1, "topic": "الفرز", "q": "حرف الـ N في FeverPAIN معناه إيه؟", "o": ["Nausea", "No Cough or Coryza", "Night Fever", "Neck Stiffness"], "c": 1, "pr": "FeverPAIN = Fever, Purulence, Attend rapidly, Inflamed tonsils, No cough/coryza", "ex": "الـ N تعني غياب الكحة والرشح الأنفي — وده مؤشر إيجابي للعدوى السبحية.", "src": "FeverPAIN (داخل التطبيق)"}, {"lvl": 1, "topic": "الفرز", "q": "في FeverPAIN، معنى «Attend Rapidly» إن المريض جه خلال كام يوم من بداية الأعراض؟", "o": ["≤ ٣ أيام", "≤ ٧ أيام", "≤ ١٠ أيام", "≤ ١٤ يوم"], "c": 0, "pr": "A = Attend Rapidly (+1)", "ex": "الحضور السريع خلال ٣ أيام أو أقل من بداية الأعراض بياخد نقطة.", "src": "FeverPAIN (داخل التطبيق)"}, {"lvl": 1, "topic": "الفحوصات", "q": "مريض خد جرعتين أموكسيسيلين وجالك بعدها بيومين — إيه حكم مسحة الحلق (Throat Swab)؟", "o": ["اعملها فورًا واعتبرها قطعية", "ممكن تطلع سالبة كاذبة بسبب المضاد", "مش بتتأثر بالمضاد", "ممنوعة تمامًا في كل الحالات"], "c": 1, "pr": "Post-Antibiotic False Negative Trap", "ex": "المضاد بيقلل الحمولة البكتيرية فتطلع المسحة سالبة كاذبة؛ متعتمدش عليها بعد المضاد.", "src": "Diagnostic Traps (داخل التطبيق)"}, {"lvl": 2, "topic": "الفحوصات", "q": "متى بيرتفع ASO Titer بعد التهاب اللوز السبحي؟", "o": ["خلال ٢٤ ساعة", "بعد ١–٣ أسابيع وذروته ٣–٥ أسابيع", "بعد ٦ شهور", "مش بيرتفع أبدًا"], "c": 1, "pr": "ASO Timing", "ex": "الـ ASO مش بيظهر في الأسبوع الأول؛ بيرتفع بعد ١–٣ أسابيع وذروته ٣–٥ أسابيع، فمش أداة تشخيص للحالة الحادة.", "src": "Diagnostic Traps (داخل التطبيق)"}, {"lvl": 2, "topic": "الفحوصات", "q": "شاب عنده التهاب حلق صديدي واتوصف له أموكسيسيلين، وبعد يومين ظهر طفح ماكولوبابولار. الأنسب تفكر في إيه؟", "o": ["حساسية بنسلين مؤكدة لازم تتسجل للأبد", "عدوى EBV (Infectious Mononucleosis) وطفح الأموكسيسيلين المرتبط بها", "حصبة ألمانية", "فشل كلوي حاد"], "c": 1, "pr": "EBV + Amoxicillin Maculopapular Rash", "ex": "الطفح الماكولوبابولار بعد أموكسيسيلين في مراهق/شاب بيوجّه بقوة لـ EBV، ومش بالضرورة حساسية بنسلين حقيقية.", "src": "Diagnostic Traps (داخل التطبيق)"}, {"lvl": 2, "topic": "Red flags", "q": "مريض التهاب لوزتين عنده صعوبة فتح الفم بمسافة بين الأسنان أقل من ٢٥ مم. ده بيوجّه لإيه؟", "o": ["التهاب فيروسي بسيط", "خراج حول اللوزة (Quinsy) مع Trismus من تشنج العضلة الجناحية الإنسية", "ارتجاع مريئي", "التهاب لثة فقط"], "c": 1, "pr": "Trismus < 25 mm", "ex": "المسافة بين الأسنان أقل من ٢٥ مم علامة إنذار لخراج حول اللوزة بسبب تشنج العضلة الجناحية الإنسية.", "src": "Airway Red Flags & Deep Neck (داخل التطبيق)"}, {"lvl": 2, "topic": "Red flags", "q": "«Hot Potato Voice» في التهاب اللوز معناها إيه؟", "o": ["بحة صوت مزمنة", "تغير نبرة الصوت كأن في فم المريض بطاطس ساخنة بسبب وذمة الحنك الرخو والبلعوم", "فقدان صوت كامل", "صعوبة بلع السوائل فقط"], "c": 1, "pr": "Muffled Voice = soft palate & oropharyngeal oedema", "ex": "الصوت بيتغير بسبب وذمة الحنك الرخو والبلعوم الفموي، وده من علامات الخراج حول اللوزة.", "src": "Airway Red Flags (داخل التطبيق)"}, {"lvl": 2, "topic": "Red flags", "q": "انحراف اللهاة (Uvula) للجهة المقابلة في التهاب لوزة واحدة معناه إيه؟", "o": ["تهاب فيروسي", "انتفاخ أحادي الجانب من جيب صديد (Unilateral Soft Palate Bulging) — خراج حول اللوزة", "شلل بلعومي", "نزيف"], "c": 1, "pr": "Contralateral Uvula Deviation", "ex": "انحراف اللهاة للجهة السليمة بيحصل بسبب ضغط جيب الصديد الأحادي — علامة كلاسيكية للـ Quinsy.", "src": "Airway Red Flags (داخل التطبيق)"}, {"lvl": 3, "topic": "Airway", "q": "مريض التهاب لوزتين عنده Inspiratory Stridor وإفراز لعاب شديد ودرجة وعي أقل من ١٥. تعمل إيه؟", "o": ["اعمل اختبار البلع ٣ مل الأول", "ممنوع اختبار البلع — ده مجرى هواء مهدد، تعامل كطوارئ", "اعمله غرغرة وابعتله بيته", "ابدأ مضاد فموي ومراجعة بعد ٤٨ ساعة"], "c": 1, "pr": "لا اختبار بلع مع Stridor أو Severe Drooling أو GCS < 15", "ex": "الشرط المسبق الحاسم: اختبار البلع ممنوع تمامًا في وجود صرير شهيقي أو لعاب شديد أو اضطراب وعي؛ المريض ده مجرى هواء مهدد.", "src": "Swallow Screen Protocol (داخل التطبيق)"}, {"lvl": 3, "topic": "Airway", "q": "اختبار البلع السريري بيتعمل بكام مل ماء وفي أي وضع؟", "o": ["١ مل في وضع الاستلقاء", "٣ مل والمريض قاعد upright 90°", "١٠ مل واقف", "٥ مل نايم على جنبه"], "c": 1, "pr": "3 mL Swallow Screen in upright seated position", "ex": "٣ مل ماء بملعقة صغيرة والمريض قاعد بزاوية ٩٠ درجة، وبس في مريض واعٍ مستقر تنفسيًا.", "src": "Swallow Screen Protocol (داخل التطبيق)"}, {"lvl": 3, "topic": "Airway", "q": "متى تبدأ محاليل وريدية في مريض التهاب اللوز؟", "o": ["كل مريض عنده حرارة", "فور فشل اختبار البلع (NPO) أو ظهور علامات جفاف سريعة", "لو الألم زاد عن ٣ أيام", "لو المريض رافض الغرغرة"], "c": 1, "pr": "IV crystalloids when swallow fails or dehydration", "ex": "فور فشل اختبار البلع أو ظهور علامات الجفاف السريعة، بتبدأ محاليل وريدية (نورمال سالين ٠.٩٪ أو رينجر).", "src": "Swallow Screen Protocol (داخل التطبيق)"}, {"lvl": 2, "topic": "Adult Rx", "q": "الخط الأول المرجعي عالميًا لالتهاب الحلق السبحي في البالغ؟", "o": ["أزيثرومايسين ٥٠٠ يوميًا", "بنسلين V أو أموكسيسيلين ٥٠٠ مجم كل ٨ ساعات", "سيبروفلوكساسين", "ميترونيدازول"], "c": 1, "pr": "Penicillin V أو Amoxicillin 500 mg TDS", "ex": "الدليل بيقول بنسلين V أو أموكسيسيلين ٥٠٠ مجم كل ٨ ساعات — والأموكسيسيلين-كلافولانيك بيجي كخيار تطبيقي في مصر.", "src": "Adult Prescription Protocol · Pocket Medicine / Oxford EM (داخل التطبيق)"}, {"lvl": 2, "topic": "Adult Rx", "q": "إتمام كورس ١٠ أيام في التهاب الحلق السبحي مهم ليه تحديدًا؟", "o": ["عشان الطعم", "للقضاء التام على GAS ومنع حمى روماتيزم", "عشان يقلل الكحة", "مفيش فرق بين ٥ و١٠ أيام"], "c": 1, "pr": "10-day course to eradicate GAS and prevent Rheumatic Fever", "ex": "الكورس الكامل (١٠ أيام) ضروري للقضاء التام على الـ GAS في البلعوم ومنع حمى الروماتيزم.", "src": "Adult Prescription Protocol (داخل التطبيق)"}, {"lvl": 2, "topic": "Adult Rx", "q": "الخيار التطبيقي الأول في السوق المصري لالتهاب اللوز المتكرر (بسبب بكتيريا مشاركة منتجة للبيتا-لاكتاماز)؟", "o": ["أموكسيسيلين ٥٠٠ مجم", "أموكسيسيلين-كلافولانيك ٦٢٥ مجم أو ١ جم كل ١٢ ساعة ٧–١٠ أيام", "سيبروفلوكساسين", "كلاريثرومايسين"], "c": 1, "pr": "Amoxicillin-Clavulanate 625 mg or 1 g BID × 7–10 days", "ex": "في مصر الخيار التطبيقي الأول أموكسيسيلين-كلافولانيك ٦٢٥ مجم أو ١ جم كل ١٢ ساعة لمدة ٧–١٠ أيام بسبب الـ beta-lactamase producing co-pathogens.", "src": "Adult Prescription Protocol (داخل التطبيق)"}, {"lvl": 2, "topic": "Adult Rx", "q": "مريض عنده حساسية بنسلين (مش تأقية) — البديل الفموي الأنسب من القائمة؟", "o": ["أموكسيسيلين بجرعة أعلى", "كلاريثرومايسين ٥٠٠ مجم كل ١٢ ساعة", "بنسلين V", "أموكسيسيلين-كلافولانيك"], "c": 1, "pr": "Penicillin-Allergic Regimens", "ex": "البدائل: كلاريثرومايسين ٥٠٠ مجم كل ١٢ ساعة ٥–١٠ أيام، أو أزيثرومايسين ٥٠٠ يوميًا ٥ أيام، أو سيفيكسيم ٤٠٠ يوميًا، أو كليندامايسين ٣٠٠ مجم كل ٨ ساعات ٥–٧ أيام.", "src": "Adult Prescription Protocol (داخل التطبيق)"}, {"lvl": 3, "topic": "Adult Rx", "q": "مدة الأزيثرومايسين في بروتوكول الحساسية البنسلينية داخل التطبيق؟", "o": ["٣ أيام", "٥ أيام", "٧ أيام", "١٠ أيام"], "c": 1, "pr": "Azithromycin 500 mg daily × 5 days", "ex": "زيثروماكس قرص ٥٠٠ مجم يوميًا لمدة ٥ أيام.", "src": "Adult Prescription Protocol (داخل التطبيق)"}, {"lvl": 3, "topic": "Adult Rx", "q": "الكليندامايسين (Dalacin C 300 mg) بيفضل في أنهي حالة؟", "o": ["التهاب فيروسي", "التهاب لوز متكرر مقاوم أو خراج مبدئي لتغطية اللاهوائيات", "حساسية بنسلين تأقية فقط", "أطفال أقل من سنة"], "c": 1, "pr": "Clindamycin covers anaerobes", "ex": "الكليندامايسين ممتاز في التهاب اللوز المتكرر المقاوم أو الخراج المبدئي لتغطية اللاهوائيات، بجرعة كبسولة كل ٨ ساعات ٥–٧ أيام.", "src": "Adult Prescription Protocol (داخل التطبيق)"}, {"lvl": 2, "topic": "المسكنات", "q": "أقصى جرعة يومية للباراسيتامول في البروتوكول؟", "o": ["٢ جم/يوم", "٣ جم/يوم", "٤ جم/يوم", "٦ جم/يوم"], "c": 2, "pr": "Paracetamol max 4 g/day", "ex": "٥٠٠–١٠٠٠ مجم كل ٦–٨ ساعات بحد أقصى ٤ جم في اليوم.", "src": "Adult Prescription Protocol (داخل التطبيق)"}, {"lvl": 2, "topic": "المسكنات", "q": "مضادات الالتهاب غير الستيرويدية (NSAIDs) ممنوعة في أي مجموعة؟", "o": ["مرضى الضغط بس", "قرحة المعدة، الربو الشعبي، الجفاف، والحمل", "مرضى السكر", "كبار السن فوق ٦٥"], "c": 1, "pr": "NSAIDs contraindicated in PUD, asthma, dehydration, pregnancy", "ex": "محظورة تمامًا في قرحة المعدة والربو الشعبي والجفاف والحمل، وبتستخدم ٣–٥ أيام فقط عند اللزوم لتقليل وذمة البلعوم.", "src": "Adult Prescription Protocol (داخل التطبيق)"}, {"lvl": 3, "topic": "Pediatric", "q": "في كود جرعات الأطفال، تركيز ٢٢٨ مجم/٥ مل مخصص لمين؟", "o": ["الأطفال فوق ١٢ سنة", "الرضع والأوزان الخفيفة جدًا (أقل من ٦ كجم)", "البالغين", "الحوامل"], "c": 1, "pr": "228 mg/5 mL للرضع < 6 kg", "ex": "تركيز ٢٢٨ مجم/٥ مل للرضع والأوزان الخفيفة جدًا (أقل من ٦ كجم)، و٤٥٧ مجم/٥ مل للأوزان المتوسطة/الأكبر.", "src": "Pediatric Dosing Code (داخل التطبيق)"}, {"lvl": 3, "topic": "Pediatric", "q": "فورميلا أموكسيسيلين-كلافولانيك ٤٥٧ مجم/٥ مل بتتاخد كل كام ساعة في النظام المفضل للالتزام (BD)؟", "o": ["كل ٦ ساعات", "كل ٨ ساعات", "كل ١٢ ساعة", "مرة واحدة يوميًا"], "c": 2, "pr": "457 mg/5 mL → BD (every 12 h)", "ex": "فورميلا كل ١٢ ساعة هي الأفضل للالتزام (Compliance)، وتركيز ٢٢٨ مجم/٥ مل للرضع، وفي نظام TDS بيستخدم ١٥٦ و٣١٢ مجم/٥ مل.", "src": "Pediatric Dosing Code (داخل التطبيق)"}, {"lvl": 2, "topic": "المسكنات", "q": "مريض عنده قرحة معدة سابقة وربو — إيه المسكن الأنسب في التهاب اللوز؟", "o": ["إيبوبروفين ٤٠٠ مجم", "ديكلوفيناك ٥٠ مجم", "باراسيتامول ٥٠٠–١٠٠٠ مجم كل ٦–٨ ساعات", "أسبرين ٣٠٠ مجم"], "c": 2, "pr": "Paracetamol is the always-safe first line", "ex": "الباراسيتامول هو الخط الأول الآمن دائمًا لمرضى قرحة المعدة والربو والكلى والحوامل، بحد أقصى ٤ جم/يوم.", "src": "Adult Prescription Protocol (داخل التطبيق)"}], C=[{"f": "Centor: أربع معاملات إيه؟", "b": "حرارة موثقة > ٣٨° (+١) · صديد على اللوزتين (+١) · عقد رقبية أمامية مؤلمة (+١) · غياب الكحة (+١).", "t": "فرز"}, {"f": "تعديل العمر في McIsaac", "b": "٣–١٤ سنة +١ · ١٥–٤٤ سنة ٠ · ٤٥ سنة أو أكثر −١.", "t": "فرز"}, {"f": "FeverPAIN = ؟", "b": "Fever · Purulence · Attend rapidly (≤ ٣ أيام) · Inflamed tonsils · No cough or coryza.", "t": "فرز"}, {"f": "أقوى مؤشر إيجابي للعدوى البكتيرية في Centor", "b": "غياب الكحة (Absence of Cough).", "t": "فرز"}, {"f": "مسحة الحلق بعد جرعتين مضاد", "b": "ممكن تطلع سالبة كاذبة — Post-Antibiotic False Negative Trap.", "t": "فحوصات"}, {"f": "ASO Titer: متى يرتفع؟", "b": "بعد ١–٣ أسابيع، ذروته ٣–٥ أسابيع — مش أداة تشخيص في الحالة الحادة.", "t": "فحوصات"}, {"f": "طفح أموكسيسيلين في شاب", "b": "فكّر في EBV (Infectious Mononucleosis) قبل ما تسجل حساسية بنسلين.", "t": "فحوصات"}, {"f": "Trismus في التهاب اللوز", "b": "المسافة بين الأسنان أقل من ٢٥ مم = علامة خراج حول اللوزة (Quinsy).", "t": "Red flags"}, {"f": "Hot Potato Voice", "b": "تغير نبرة الصوت من وذمة الحنك الرخو والبلعوم الفموي — علامة خراج.", "t": "Red flags"}, {"f": "انحراف اللهاة", "b": "للجهة المقابلة للجيبة الصديدية — Unilateral Soft Palate Bulging.", "t": "Red flags"}, {"f": "ممنوعات اختبار البلع", "b": "Inspiratory Stridor · Severe Drooling · GCS < 15 — مجرى هواء مهدد، مش اختبار.", "t": "Airway"}, {"f": "اختبار البلع السريري", "b": "٣ مل ماء بملعقة صغيرة، والمريض قاعد upright 90°.", "t": "Airway"}, {"f": "متى محاليل وريدية؟", "b": "فور فشل اختبار البلع (NPO) أو ظهور علامات جفاف سريعة.", "t": "Airway"}, {"f": "الخط الأول عالميًا لـ GAS", "b": "بنسلين V أو أموكسيسيلين ٥٠٠ مجم كل ٨ ساعات.", "t": "Adult Rx"}, {"f": "مدة كورس GAS وليه", "b": "١٠ أيام — للقضاء التام على GAS ومنع حمى الروماتيزم.", "t": "Adult Rx"}, {"f": "الخيار التطبيقي في مصر", "b": "أموكسيسيلين-كلافولانيك ٦٢٥ مجم أو ١ جم كل ١٢ ساعة لمدة ٧–١٠ أيام.", "t": "Adult Rx"}, {"f": "ليه كلافولانيك في مصر؟", "b": "بكتيريا مشاركة منتجة للبيتا-لاكتاماز في اللوز المتكررة (S. aureus و H. influenzae).", "t": "Adult Rx"}, {"f": "حساسية بنسلين غير تأقية — البدائل", "b": "كلاريثرومايسين ٥٠٠ كل ١٢ ساعة · أزيثرومايسين ٥٠٠ يوميًا · سيفيكسيم ٤٠٠ يوميًا · كليندامايسين ٣٠٠ كل ٨ ساعات.", "t": "Adult Rx"}, {"f": "مدة الأزيثرومايسين", "b": "٥ أيام — قرص ٥٠٠ مجم يوميًا.", "t": "Adult Rx"}, {"f": "مدة الكليندامايسين", "b": "٥–٧ أيام — كبسولة ٣٠٠ مجم كل ٨ ساعات.", "t": "Adult Rx"}, {"f": "الكليندامايسين بيفضل فين؟", "b": "التهاب اللوز المتكرر المقاوم والخراج المبدئي — تغطية اللاهوائيات (Anaerobes).", "t": "Adult Rx"}, {"f": "باراسيتامول: الجرعة والحد الأقصى", "b": "٥٠٠–١٠٠٠ مجم كل ٦–٨ ساعات، بحد أقصى ٤ جم/يوم.", "t": "المسكنات"}, {"f": "مين آمن له الباراسيتامول دائمًا؟", "b": "قرحة المعدة · الربو · الكلى · الحوامل — الخط الأول الآمن.", "t": "المسكنات"}, {"f": "NSAIDs: ممنوعة فين؟", "b": "قرحة المعدة (PUD) · الربو الشعبي · الجفاف · الحمل.", "t": "المسكنات"}, {"f": "مدة NSAIDs في التهاب اللوز", "b": "٣–٥ أيام بعد الأكل — لتقليل وذمة البلعوم وألم البلع (Odynophagia).", "t": "المسكنات"}, {"f": "تركيز أموكسيسيلين-كلافولانيك ٢٢٨ مجم/٥ مل", "b": "للرضع والأوزان الخفيفة جدًا (أقل من ٦ كجم).", "t": "Pediatric"}, {"f": "تركيز ٤٥٧ مجم/٥ مل", "b": "للأوزان المتوسطة والأكبر — نظام BD كل ١٢ ساعة هو الأفضل للالتزام.", "t": "Pediatric"}, {"f": "نظام TDS في الأطفال", "b": "تركيز ١٥٦ مجم/٥ مل للأوزان الصغيرة و٣١٢ مجم/٥ مل للأوزان المتوسطة، كل ٨ ساعات.", "t": "Pediatric"}, {"f": "حساسية البنسلين في الأطفال", "b": "نفس بدائل البالغين بجرعات وزن الجسم — كلاريثرومايسين أو أزيثرومايسين حسب العمر.", "t": "Pediatric"}, {"f": "علامات الخطر الداهم في التهاب اللوز", "b": "Stridor · Drooling · Trismus < 25 mm · Hot potato voice · انحراف اللهاة · تورم رقبي.", "t": "Red flags"}, {"f": "الخراج حول اللوزة (Quinsy)", "b": "ألم أحادي الجانب + انحراف لهاة + Trismus + صوت مكتوم — تحويل عاجل.", "t": "Red flags"}, {"f": "عدوى الرقبة العميقة المصاحبة", "b": "Lemierre's · Ludwig's · Retropharyngeal abscess — تفريق تشريحي مهم.", "t": "Red flags"}, {"f": "التهاب اللوز الفيروسي", "b": "كحة ورشح مع ألم حلق = فيروسي غالبًا، ومفيش داعي لمضاد.", "t": "فرز"}, {"f": "متى نطلب مسحة الحلق", "b": "قبل المضاد وبس — وبعد المضاد النتيجة مش موثوقة.", "t": "فحوصات"}, {"f": "فخ الـ ASO", "b": "مش بيفرق في الحالة الحادة؛ بيستخدم لتقييم ما بعد العدوى.", "t": "فحوصات"}, {"f": "ماكولوبابولار rash + أموكسيسيلين", "b": "فكّر EBV؛ متسجلش حساسية بنسلين على طول.", "t": "فحوصات"}, {"f": "الحقنة الثلاثية", "b": "فخ وصف شائع في السوق المصري — البروتوكول بيمشي على مضاد فموي + مسكن.", "t": "Adult Rx"}, {"f": "دور السيفوتاكس", "b": "حقن سيفوتاكس في التهاب اللوز ليها موضع محدد في البروتوكول، مش الخيار الافتراضي.", "t": "Adult Rx"}, {"f": "الرعاية الداعمة", "b": "غرغرة · استحلاب · سوائل · تبريد (Ice-Cream Therapy) — مع تجنب المهيجات.", "t": "داعم"}, {"f": "اختبار البلع: وضع المريض", "b": "قاعد upright 90° — وممنوع في الاستلقاء.", "t": "Airway"}, {"f": "فشل اختبار البلع =", "b": "NPO + محاليل وريدية + تقييم مجرى الهواء.", "t": "Airway"}, {"f": "علامات العودة للطوارئ", "b": "صعوبة تنفس · رفض البلع تمامًا · لعاب شديد · حرارة مستمرة · تورم رقبي.", "t": "داعم"}, {"f": "حلقة الرصد بعد السبحي", "b": "متابعة المضاعفات المناعية: حمى روماتيزم والتهاب كلى بعد سبحي.", "t": "متابعة"}, {"f": "التوثيق الطبي القانوني", "b": "وثّق العلامات الحيوية · علامات مجرى الهواء · سبب القرار · ومتابعة الرفض (AMA).", "t": "قانوني"}, {"f": "الغرغرة والاستحلاب", "b": "دورها داعم لتخفيف الألم فقط — مش بديل عن مضاد في العدوى السبحية.", "t": "داعم"}];
+ var idx=0, answered=false, score=0, wrong=[];
+ function el(id){return document.getElementById(id);}
+ function render(){
+   var q=Q[idx], st=el("gp-sba-stage"); if(!st) return;
+   var h='<div class="gp-sba-meta">سؤال '+ar(idx+1)+' من '+ar(Q.length)+' · المستوى '+ar(q.lvl)+' · '+q.topic+'</div>';
+   h+='<div class="gp-sba-stem">'+q.q+'</div>';
+   q.o.forEach(function(o,i){h+='<button type="button" class="gp-sba-opt" data-i="'+i+'">'+o+'</button>';});
+   h+='<div class="gp-sba-fb" id="gp-sba-fb" hidden></div>';
+   st.innerHTML=h; answered=false;
+   st.querySelectorAll(".gp-sba-opt").forEach(function(b){
+     b.addEventListener("click",function(){
+       if(answered) return; answered=true;
+       var i=+b.dataset.i, ok=(i===q.c);
+       if(ok){b.classList.add("ok"); score++;} else {b.classList.add("bad"); wrong.push(idx);
+         var right=st.querySelector('.gp-sba-opt[data-i="'+q.c+'"]'); if(right) right.classList.add("ok");}
+       var fb=el("gp-sba-fb"); fb.hidden=false;
+       fb.innerHTML="<b>المبدأ:</b> "+q.pr+"<br><b>الشرح:</b> "+q.ex+"<br><span style='font-size:.8rem;color:var(--text-muted)'>"+q.src+"</span>";
+       el("gp-sba-score").textContent=ar(score)+" / "+ar(Q.length)+" صحيح";
+     });
+   });
+ }
+ function next(){ idx=(idx+1)%Q.length; render(); }
+ var n=el("gp-sba-next"), r=el("gp-sba-reset"), w=el("gp-sba-wrong");
+ if(n) n.addEventListener("click",next);
+ if(r) r.addEventListener("click",function(){idx=0;score=0;wrong=[];el("gp-sba-score").textContent=ar(0)+" / "+ar(Q.length)+" صحيح";render();});
+ if(w) w.addEventListener("click",function(){ if(wrong.length){idx=wrong[wrong.length-1];render();} });
+ if(el("gp-sba-stage")) render();
+
+ var ci=0, flipped=false;
+ function fc(){
+   var c=C[ci]; if(!c) return;
+   el("gp-fc-text").textContent=flipped?("الإجابة: "+c.b):c.f;
+   el("gp-fc-tag").textContent=flipped?"":"التصنيف: "+c.t;
+   el("gp-fc-count").textContent=ar(ci+1)+" / "+ar(C.length);
+ }
+ var fcCard=el("gp-fc-card");
+ if(fcCard){ fcCard.addEventListener("click",function(){flipped=!flipped;fc();});
+   el("gp-fc-flip").addEventListener("click",function(){flipped=!flipped;fc();});
+   el("gp-fc-prev").addEventListener("click",function(){ci=(ci-1+C.length)%C.length;flipped=false;fc();});
+   el("gp-fc-next").addEventListener("click",function(){ci=(ci+1)%C.length;flipped=false;fc();});
+   el("gp-fc-known").addEventListener("click",function(){ci=(ci+1)%C.length;flipped=false;fc();});
+   el("gp-fc-again").addEventListener("click",function(){flipped=false;fc();});
+   fc();
+ }
 })();
 </script>
 </body>
