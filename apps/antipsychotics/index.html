@@ -8139,5 +8139,194 @@ function pkgClose(e){var v=document.getElementById('pkgv');if(e&&e.target&&e.tar
 function pkgZoom(d,e){if(e)e.stopPropagation();pkgSet(PKGZ+(d>0?0.5:-0.5));}
 function pkgTap(e){e.stopPropagation();pkgSet(PKGZ>1?1:2);}
 </script>
+
+<style id="dx2-style">
+/* dx2: محتوى أداة التشخيص مفكوك */
+.dx2-topline{display:flex;justify-content:flex-start;margin:0 0 8px}
+.dxw-line{border:1.5px solid rgba(255,255,255,.14);border-radius:14px;padding:10px 12px;margin:0 0 8px;background:rgba(255,255,255,.03)}
+.dxw-line-txt{display:flex;gap:8px;align-items:flex-start;font-size:.95rem;line-height:1.6}
+.dxw-line-txt .criterion-number{flex:0 0 auto}
+.dxw-line-btns{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.dxw-line-note{font-size:.78rem;opacity:.7;margin-top:6px}
+.dx3{flex:1 1 0;min-width:0;padding:8px 6px;border-radius:10px;border:1.5px solid rgba(255,255,255,.18);background:transparent;color:inherit;font:inherit;font-size:.82rem;cursor:pointer}
+.dx3.y.sel{background:#1f6b3a;border-color:#3ecf8e;color:#eafff4}
+.dx3.n.sel{background:#6b1f2a;border-color:#e46a6a;color:#ffeaea}
+.dx3.u.sel{background:#6b5a1f;border-color:#e0c05a;color:#fff8e1}
+.dx2-how,.dx2-why{border-radius:12px;padding:9px 11px;margin-top:8px;font-size:.9rem;line-height:1.6}
+.dx2-how{background:rgba(36,69,107,.35);border:1.5px solid rgba(70,120,180,.45)}
+.dx2-why{background:rgba(56,69,95,.30);border:1.5px solid rgba(110,130,165,.40)}
+.dx2-how b,.dx2-why b{display:block;font-size:.8rem;opacity:.85;margin-bottom:3px}
+.dx2-how p,.dx2-why p{margin:0}
+.dx2-unsure{background:rgba(224,192,90,.14);border:1.5px solid #e0c05a;border-radius:12px;padding:9px 11px;margin-top:8px;font-size:.9rem;line-height:1.6}
+.dx2-unsure.rf{background:rgba(228,106,106,.14);border-color:#e46a6a}
+.dx2-src{margin-top:10px;font-size:.75rem;opacity:.7;line-height:1.5}
+.dx2-picks{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
+.dx2-pick{text-align:right;padding:12px 14px;border-radius:14px;border:1.5px solid rgba(255,255,255,.16);background:rgba(255,255,255,.03);color:inherit;font:inherit;cursor:pointer}
+.dx2-pick-ar{display:block;font-weight:800;font-size:16px;line-height:1.7}
+.dx2-pick-en{display:block;font-size:12px;opacity:.7;margin-top:2px}
+.dx2-pick-n{display:block;font-size:12px;margin-top:5px;opacity:.8}
+.dx2-pick-diff{margin:6px 0 0;padding:0 16px 0 0;font-size:.8rem;line-height:1.6;text-align:right}
+.dx2-pick-diff li{margin:0 0 3px}
+.dx2-verdict{border-radius:16px;padding:14px;margin-top:12px;border:1.5px solid rgba(255,255,255,.16)}
+.dx2-verdict.ok{border-color:#3ecf8e}
+.dx2-verdict.miss{border-color:rgba(228,106,106,.6)}
+.dx2-vtitle{font-weight:800;font-size:1.05rem;margin-bottom:6px}
+.dx2-vsub{margin:0 0 10px;opacity:.9;line-height:1.6}
+.dx2-vblock{border-radius:12px;padding:9px 11px;margin-top:8px;background:rgba(255,255,255,.04);border:1.5px solid rgba(255,255,255,.12)}
+.dx2-vblock.bad{border-color:rgba(228,106,106,.5)}
+.dx2-vblock.unk{border-color:#e0c05a}
+.dx2-vh{font-size:.8rem;opacity:.85;margin-bottom:4px;font-weight:700}
+.dx2-vblock ul{margin:0;padding:0 16px 0 0}
+@media(max-width:360px){.dx3{font-size:.76rem;padding:7px 3px}}
+
+</style>
+<script id="dx2-data">window.DX2C = {"schizophrenia": {"scale": "PANSS (شدة الأعراض) · تقييم وظيفي (PSP)", "redflag": "أفكار إيذاء للنفس أو الآخرين، أو ذهان أول مرة، أو ارتباك حاد = تحويل عاجل.", "diff": ["بيفرّق عن الفصامي الوجداني: لو النوبات المزاجية الكبرى موجودة معظم مدة المرض → فصامي وجداني.", "بيفرّق عن اضطراب المزاج الذهاني: الذهان هنا موجود بره النوبات المزاجية.", "بيفرّق عن اضطراب ذهاني بسبب مادة أو مرض: البداية والتوقيت والفحوصات.", "بيفرّق عن الذهان الحاد العابر: المدة أقل من شهر مع عودة كاملة للوظيفة."], "crit": {"0": {"rule": "min", "min": 2, "how": "اسأل عن الخمسة: ضلالات، هلاوس، كلام مفكك، سلوك مفكك أو كتاتوني، أعراض سلبية. ولازم واحد منهم على الأقل من أول ثلاثة.", "why": "٢ من ٥ لمدة شهر بيدعموا الفصام؛ ومن غير واحد من (ضلالات/هلاوس/كلام مفكك) التشخيص بيضعف.", "unsure": "لو الأعراض مش واضحة: اسأل شخص مقرب عن تغير الكلام والسلوك، وراجع أي تقرير سابق.", "src": "DSM-5-TR — معايير الفصام · دليل التفريق DSM-5 ص.175"}, "1": {"rule": "all", "lines": [{"t": "تدهور واضح في الشغل أو العلاقات أو رعاية الذات مقارنة بما قبل المرض"}], "how": "«قبل المرض كنت بتعمل إيه؟ دلوقتي بتعمل إيه؟» واسأل أهل البيت عن مستوى الرعاية الذاتية والشغل.", "why": "التدهور بيفرّق الفصام عن تجربة ذهانية عابرة أو اضطراب شخصية.", "unsure": "لو المستوى الوظيفي مش واضح: اسأل عن آخر شغل أو دراسة ومواعيد الالتزام.", "src": "DSM-5-TR — معايير الفصام · دليل التفريق DSM-5 ص.175"}, "2": {"rule": "all", "lines": [{"t": "علامات مستمرة ٦ شهور على الأقل، فيها شهر طور نشط"}], "how": "حدد تاريخ أول عرض وتاريخ آخر عرض نشط، واحسب الشهور.", "why": "المدة بتفصل الفصام عن الذهان الحاد العابر (أقل من شهر) والاضطراب الفصامي الشكل (شهر–٦ شهور).", "unsure": "لو المدة قريبة من ٦ شهور: اكتب التواريخ بدقة من كلام العيان والأهل.", "src": "DSM-5-TR — معايير الفصام"}, "3": {"rule": "all", "lines": [{"t": "مفيش نوبات مزاجية كبرى متزامنة مع الأعراض النشطة"}], "how": "اسأل عن فترات اكتئاب أو هوس: كانت متزامنة مع الذهان؟ وكام من مدة المرض؟", "why": "لو النوبات المزاجية موجودة معظم المدة → فصامي وجداني مش فصام.", "unsure": "لو النوبات موجودة جزئيًا: احسب نسبتها من المدة الكلية.", "src": "DSM-5-TR — معايير الفصام · دليل التفريق DSM-5 ص.175–177"}, "4": {"rule": "all", "lines": [{"t": "مش ناتج عن مادة أو دواء أو حالة طبية أخرى"}], "how": "راجع المواد والمنشطات والأدوية، والأمراض الطبية (صرع، اضطراب مناعي، أعراض عصبية)، واطلب فحوصات أساسية.", "why": "لو السبب مادة أو مرض → اضطراب ذهاني بسبب مادة أو حالة طبية.", "unsure": "لو البداية مفاجئة أو مع أعراض عصبية: اطلب تقييم طبي وتصوير قبل ما تحكم.", "src": "DSM-5-TR — معايير الفصام"}, "5": {"rule": "all", "lines": [{"t": "مع تاريخ طيف توحد أو اضطراب تواصل: لازم ضلالات أو هلاوس بارزة"}], "how": "اسأل عن تاريخ توحد أو مشاكل تواصل من الطفولة.", "why": "من غير ضلالات أو هلاوس بارزة، الأعراض أقرب لطيف التوحد مش فصام.", "unsure": "لو التاريخ غير واضح: اسأل الأهل عن النمو والكلام في الطفولة.", "src": "DSM-5-TR — معايير الفصام"}}}, "schizoaffective": {"scale": "PANSS + تقييم المزاج (YMRS/PHQ-9) في نفس الفترة", "redflag": "خطر إيذاء أو ذهان حاد = تحويل عاجل.", "diff": ["بيفرّق عن الفصام: النوبات المزاجية الكبرى هنا موجودة أغلبية مدة المرض.", "بيفرّق عن اضطراب مزاج ذهاني: لازم أسبوعين على الأقل من ذهان بدون نوبة مزاجية.", "بيفرّق عن اضطراب ذهاني بسبب مادة أو مرض: التوقيت والفحوصات."], "crit": {"0": {"rule": "all", "lines": [{"t": "نوبة مزاجية كبرى (اكتئاب أو هوس) متزامنة مع معيار A للفصام"}], "how": "حدد فترات النوبات المزاجية وفترات الذهان، وشوف التداخل الزمني.", "why": "التزامن هو أساس التشخيص.", "unsure": "لو التواريخ مش واضحة: ارسم خط زمني مع العيان والأهل.", "src": "DSM-5-TR — معايير الاضطراب الفصامي الوجداني · دليل التفريق DSM-5 ص.177"}, "1": {"rule": "all", "lines": [{"t": "ضلالات أو هلاوس لمدة أسبوعين أو أكتر بدون نوبة مزاجية كبرى"}], "how": "«كان فيه فترة الهلاوس أو الضلالات موجودة وانت مزاجك عادي؟ استمرت قد إيه؟»", "why": "من غير أسبوعين ذهان مستقل → اضطراب مزاج ذهاني مش فصامي وجداني.", "unsure": "لو العيان مش فاكر: اسأل الأهل عن الفترات اللي كان فيها كويس مزاجيًا مع وجود الأعراض.", "src": "DSM-5-TR — معايير الفصامي الوجداني"}, "2": {"rule": "all", "lines": [{"t": "أعراض النوبة المزاجية موجودة أغلبية المدة الكلية للمرض"}], "how": "احسب نسبة المدة المزاجية من إجمالي مدة المرض النشط.", "why": "لو المزاج أقل من الأغلبية → فصام مش فصامي وجداني.", "unsure": "لو النسبة قريبة من النص: راجع الخط الزمني مع مصدر تاني.", "src": "DSM-5-TR — معايير الفصامي الوجداني"}, "3": {"rule": "all", "lines": [{"t": "مش ناتج عن مادة أو دواء أو حالة طبية أخرى"}], "how": "راجع المواد والأدوية والأمراض الطبية والفحوصات.", "why": "لو السبب مادة أو مرض → تشخيص مختلف.", "unsure": "لو فيه تعاطي: اسأل عن التوقيت وهل الأعراض استمرت بعد الإقلاع.", "src": "DSM-5-TR — معايير الفصامي الوجداني"}}}, "acute-transient-psychosis": {"scale": "PANSS (أول تقييم) · متابعة أسبوعية للتحسن", "redflag": "خطر إيذاء أو ارتباك حاد = تحويل عاجل.", "diff": ["بيفرّق عن الفصام: المدة أقل من شهر مع عودة كاملة للوظيفة.", "بيفرّق عن الفصامي الوجداني: مفيش نوبات مزاجية كبرى متزامنة.", "بيفرّق عن اضطراب ذهاني بسبب مادة أو مرض: الفحوصات والتوقيت."], "crit": {"0": {"rule": "min", "min": 1, "how": "اسأل عن الضلالات والهلاوس والكلام المفكك والسلوك المفكك؛ ولازم واحد من أول ثلاثة.", "why": "عرض واحد على الأقل من النوع المطلوب، ومش استجابة مقبولة ثقافيًا.", "unsure": "لو السلوك غريب بس: اتأكد إنه مش تفسير ثقافي أو ديني مقبول.", "src": "DSM-5-TR — معايير الاضطراب الذهاني الحاد · دليل التفريق DSM-5 ص.180"}, "1": {"rule": "all", "lines": [{"t": "المدة من يوم لأقل من شهر، مع عودة كاملة للوظيفة"}], "how": "حدد تاريخ البداية والتعافي، واسأل هل رجع لمستواه الوظيفي السابق.", "why": "العودة الكاملة هي اللي بتفرّقه عن الفصام.", "unsure": "لو التحسن جزئي: أعد التقييم بعد شهر قبل التشخيص.", "src": "DSM-5-TR — معايير الاضطراب الذهاني الحاد"}, "2": {"rule": "all", "lines": [{"t": "مش مفسر أفضل باكتئاب أو ثنائي قطب مع ذهان، أو اضطراب ذهاني آخر"}], "how": "اسأل عن أعراض المزاج المتزامنة، وعن استخدام مواد، وعن تاريخ اضطراب ذهاني سابق.", "why": "لو فيه اضطراب مزاج أو ذهان سابق → التشخيص الأساسي هو ده.", "unsure": "لو فيه اكتئاب: اسأل هل الذهان حصل في نفس وقت الاكتئاب.", "src": "DSM-5-TR — معايير الاضطراب الذهاني الحاد · دليل التفريق DSM-5 ص.180"}}}, "delusional": {"scale": "تقييم مخاطر + PSYRATS للضلالات", "redflag": "ضلالة فيها خطر على الغير أو إيذاء للنفس = تحويل عاجل.", "diff": ["بيفرّق عن الفصام: الأداء والسلوك مش متدهورين بوضوح، ومفيش هلاوس بارزة.", "بيفرّق عن الفصامي الوجداني: النوبات المزاجية قصيرة مقارنة بمدة الضلالة.", "بيفرّق عن اضطراب ذهاني بسبب مادة أو مرض: الفحوصات والتوقيت.", "بيفرّق عن الوسواس: الاعتقاد هنا بدرجة ضلالية مش فكرة دخيلة بيحاربها."], "crit": {"0": {"rule": "all", "lines": [{"t": "ضلالة واحدة أو أكتر لمدة شهر أو أطول"}], "how": "اسأل عن الاعتقاد: إيه هو؟ من إمتى؟ بدرجة يقين قد إيه؟ هل ممكن يتغير بالكلام؟", "why": "لازم ضلالة راسخة (مش فكرة قابلة للتشكيك) لمدة شهر.", "unsure": "لو الاعتقاد مش راسخ: فكّر في اضطراب وسواسي أو شخصية مش اضطراب ضلالات.", "src": "DSM-5-TR — معايير اضطراب الضلالات · دليل التفريق DSM-5 ص.178"}, "1": {"rule": "all", "lines": [{"t": "معيار A للفصام لم يتحقق أبدًا"}], "how": "راجع أعراض الفصام: هلاوس بارزة، كلام مفكك، سلوك كتاتوني، أعراض سلبية.", "why": "لو معيار الفصام اتحقق → التشخيص فصام مش اضطراب ضلالات.", "unsure": "لو فيه هلاوس: اسأل هل هي بارزة ومستمرة ولا عابرة مرتبطة بالضلالة.", "src": "DSM-5-TR — معايير اضطراب الضلالات"}, "2": {"rule": "all", "lines": [{"t": "بعيدًا عن أثر الضلالة، الأداء مش متدهور والسلوك مش غريب بوضوح"}], "how": "«الشغل والبيت ماشيين إزاي؟ الناس لاحظوا عليك حاجة غريبة؟»", "why": "الأداء المحفوظ بيفرّق الضلالات عن الفصام.", "unsure": "لو الأداء متدهور: اسأل هل التدهور بسبب الضلالة نفسها ولا أعراض تانية.", "src": "DSM-5-TR — معايير اضطراب الضلالات"}, "3": {"rule": "all", "lines": [{"t": "نوبات المزاج (لو موجودة) قصيرة مقارنة بمدة الضلالة"}], "how": "قارن مدة النوبات المزاجية بمدة الضلالة.", "why": "لو المزاج بيشغل معظم المدة → فصامي وجداني أو اضطراب مزاج ذهاني.", "unsure": "لو النسب غير واضحة: ارسم خط زمني.", "src": "DSM-5-TR — معايير اضطراب الضلالات · دليل التفريق DSM-5 ص.178"}, "4": {"rule": "all", "lines": [{"t": "مش ناتج عن مادة أو دواء أو حالة طبية، ومش مفسر أفضل باضطراب نفسي آخر"}], "how": "راجع المواد والأدوية والأمراض، والوسواس وتشوه الجسم.", "why": "لو السبب مادة أو مرض أو اضطراب نفسي تاني → تشخيص مختلف.", "unsure": "لو فيه وسواس: اسأل هل بيعرف إن الفكرة غلط (وسواس) ولا مقتنع بيها (ضلالة).", "src": "DSM-5-TR — معايير اضطراب الضلالات"}}}, "bipolar-i": {"scale": "YMRS (شدة الهوس) · PHQ-9 للاكتئاب · مراجعة تاريخ النوبات", "redflag": "هوس مع ذهان أو خطر إيذاء أو عدم نوم لأيام = تحويل عاجل.", "diff": ["بيفرّق عن الفصام: النوبات المزاجية الكبرى هي المحور، والذهان بيحصل جوّه النوبات.", "بيفرّق عن الفصامي الوجداني: الذهان هنا مش مستقل أسبوعين بدون نوبة مزاجية.", "بيفرّق عن الاكتئاب الكبير: أي هوس/هوس خفيف في التاريخ يغيّر التشخيص لثنائي القطب.", "بيفرّق عن اضطراب ذهاني بسبب مادة أو مرض: التوقيت والفحوصات."], "crit": {"0": {"rule": "all", "lines": [{"t": "نوبة هوس واحدة على الأقل في العمر"}], "how": "اسأل عن أي فترة مزاج مرتفع أو متهيج مع طاقة زايدة، حتى لو من سنين، وأي علاج سابق بمضاد اكتئاب سبب تحول (switch).", "why": "نوبة هوس واحدة كافية لتشخيص النوع الأول؛ من غيرها مفيش ثنائي القطب I.", "unsure": "لو العيان مش فاكر: اسأل شخص مقرب عن فترات النشاط الزايد والسهر بدون تعب.", "src": "DSM-5-TR — معايير ثنائي القطب I · دليل التفريق DSM-5 ص.182"}, "1": {"rule": "all", "lines": [{"t": "نوبة الهوس مش مفسرة أفضل بالفصامي الوجداني ومش متراكبة على الفصام"}], "how": "راجع أعراض الذهان بره النوبات المزاجية، وتاريخ الفصام.", "why": "لو الذهان مستقل عن المزاج → فصام أو فصامي وجداني.", "unsure": "لو الذهان موجود: حدد هل هو جوّه النوبات بس ولا برّاها كمان.", "src": "DSM-5-TR — معايير ثنائي القطب I · دليل التفريق DSM-5 ص.182"}, "2": {"rule": "all", "lines": [{"t": "مزاج مرتفع أو منبسط أو متهيج غير طبيعي ومستمر، مع زيادة النشاط أو الطاقة"}], "how": "«كان مزاجك عالي زيادة؟ ولا متهيج؟ وطاقتك زايدة؟ استمر قد إيه؟»", "why": "المزاج + الطاقة هما بوابة نوبة الهوس؛ من غيرهم الأعراض التانية مش كافية.", "unsure": "لو العيان بيقول مزاج عادي: اسأل عن الطاقة والنوم والكلام السريع.", "src": "DSM-5-TR — معايير نوبة الهوس"}, "3": {"rule": "min", "min": 3, "how": "اسأل عن السبعة: تضخم الذات، قلة نوم، كلام كتير، طيران أفكار، تشتت، نشاط موجّه، اندفاع مؤذٍ. لو المزاج متهيج بس لازم ٤.", "why": "٣ من ٧ (أو ٤ لو تهيج) مع تغير واضح بيدعموا نوبة الهوس.", "unsure": "لو الأعراض قريبة من ٣: اسأل عن أمثلة محددة والأثر على الشغل والفلوس.", "src": "DSM-5-TR — معايير نوبة الهوس"}, "4": {"rule": "any", "lines": [{"t": "تعطيل ملحوظ اجتماعي/مهني"}, {"t": "أو حاجة لدخول مستشفى لمنع الأذى"}, {"t": "أو ذهان"}], "how": "«الأسبوع ده أثر على شغلك أو فلوسك أو علاقاتك إزاي؟ حد دخّلك مستشفى؟ كان فيه هلاوس أو ضلالات؟»", "why": "التعطيل أو المستشفى أو الذهان بيفرّق الهوس الكامل عن الهوس الخفيف.", "unsure": "لو الأثر مش واضح: اسأل عن مشتريات كبيرة أو قرارات متهورة أو خلافات.", "src": "DSM-5-TR — معايير نوبة الهوس"}, "5": {"rule": "all", "lines": [{"t": "مش ناتج عن مادة أو دواء أو حالة طبية أخرى"}], "how": "راجع المنشطات والكورتيزون ومضادات الاكتئاب والكحول، وفرط نشاط الغدة.", "why": "لو السبب مادة أو مرض → اضطراب مزاج بسبب مادة أو حالة طبية.", "unsure": "لو بدأ بعد دواء: اسأل عن التوقيت والجرعة.", "src": "DSM-5-TR — معايير نوبة الهوس"}}}, "bipolar-ii": {"scale": "PHQ-9 للاكتئاب · YMRS/تقييم الهوس الخفيف · مراجعة تاريخ النوبات", "redflag": "اكتئاب مع أفكار انتحار أو هوس خفيف مع اندفاع خطير = تحويل عاجل.", "diff": ["بيفرّق عن ثنائي القطب I: مفيش نوبة هوس كاملة في العمر.", "بيفرّق عن الاكتئاب الكبير: وجود هوس خفيف (hypomania) ≥٤ أيام يغيّر التشخيص.", "بيفرّق عن اضطراب المزاج الدوري (cyclothymia): النوبات هنا كاملة بمدة كافية.", "بيفرّق عن اضطراب ذهاني بسبب مادة أو مرض: التوقيت والفحوصات."], "crit": {"0": {"rule": "all", "lines": [{"t": "نوبة هوس خفيف واحدة على الأقل"}, {"t": "ونوبة اكتئاب كبير واحدة على الأقل"}], "how": "اسأل عن فترات اكتئاب كاملة وفترات ارتفاع خفيف، وحدد مدة كل واحدة.", "why": "الاتنين مطلوبين لتشخيص النوع الثاني.", "unsure": "لو فيه ارتفاع بسيط بس: اسأل هل كان فيه تغير واضح في الأداء وملحوظ للآخرين.", "src": "DSM-5-TR — معايير ثنائي القطب II · دليل التفريق DSM-5 ص.185"}, "1": {"rule": "all", "lines": [{"t": "لم تحدث أبدًا نوبة هوس كاملة"}], "how": "راجع كل فترات الارتفاع: هل وصلت لدرجة تعطيل أو مستشفى أو ذهان؟", "why": "أي نوبة هوس كاملة تنقل التشخيص للنوع الأول.", "unsure": "لو فيه شك: اسأل عن أي دخول مستشفى أو ذهان في فترة ارتفاع.", "src": "DSM-5-TR — معايير ثنائي القطب II"}, "2": {"rule": "all", "lines": [{"t": "نوبة الهوس الخفيف والاكتئاب مش مفسرين أفضل باضطراب آخر"}], "how": "راجع الفصامي الوجداني واضطراب الضلالات واضطراب المزاج بسبب مادة.", "why": "لو أي واحد منهم يفسر الأعراض → التشخيص هو ده.", "unsure": "لو فيه ذهان: حدد علاقته بالنوبات.", "src": "DSM-5-TR — معايير ثنائي القطب II · دليل التفريق DSM-5 ص.185"}, "3": {"rule": "all", "lines": [{"t": "الاكتئاب أو التبدل بين الحالتين يسبب ضيقًا أو تعطيلًا مهمًا"}], "how": "«الأعراض مأثرة على شغلك أو علاقاتك إزاي؟»", "why": "الضيق أو التعطيل بيفرّق النوع الثاني عن تقلبات مزاج عادية.", "unsure": "لو الأثر مش واضح: اسأل عن أيام الغياب وقرارات اتأجلت.", "src": "DSM-5-TR — معايير ثنائي القطب II"}, "4": {"rule": "all", "lines": [{"t": "مزاج مرتفع أو متهيج مع طاقة زايدة معظم اليوم، لمدة ٤ أيام متتالية على الأقل"}], "how": "«كان مزاجك عالي؟ استمر كام يوم؟ كنت محتاج نوم أقل؟»", "why": "٤ أيام هي الحد الفاصل بين الهوس الخفيف والنشاط الطبيعي.", "unsure": "لو العيان بيقول يومين: اسأل عن النشاط والنوم في الأيام التالية.", "src": "DSM-5-TR — معايير نوبة الهوس الخفيف"}, "5": {"rule": "min", "min": 3, "how": "اسأل عن السبعة زي الهوس: تضخم الذات، قلة نوم، كلام كتير، طيران أفكار، تشتت، نشاط، اندفاع.", "why": "٣ من ٧ (أو ٤ لو تهيج) بتدعم الهوس الخفيف.", "unsure": "لو الأعراض قريبة من ٣: اسأل عن أمثلة والأثر على الأداء.", "src": "DSM-5-TR — معايير نوبة الهوس الخفيف"}, "6": {"rule": "all", "lines": [{"t": "تغير مؤكد في الأداء غير معتاد وقت غياب الأعراض"}], "how": "«أهلك أو زمايلك لاحظوا عليك تغير في الفترة دي؟ كنت بتعمل حاجات مش بتعملها عادة؟»", "why": "التغير الملحوظ بيفرّق الهوس الخفيف عن تحسن مزاج عادي.", "unsure": "لو مفيش تغير واضح: مش هيبقى هوس خفيف.", "src": "DSM-5-TR — معايير نوبة الهوس الخفيف"}, "7": {"rule": "all", "lines": [{"t": "تغير المزاج والأداء ملحوظ للآخرين"}], "how": "اسأل شخص مقرب: لاحظت عليه تغير؟ إيه اللي اتغير؟", "why": "الملاحظة من الآخرين معيار أساسي في الهوس الخفيف.", "unsure": "لو محدش لاحظ: التشخيص بيتضعف.", "src": "DSM-5-TR — معايير نوبة الهوس الخفيف"}, "8": {"rule": "all", "lines": [{"t": "مش شديد لدرجة تعطيل ملحوظ أو دخول مستشفى، ومفيش ذهان"}], "how": "«الشغل والبيت كانوا متأثرين بشكل كبير؟ دخلت مستشفى؟ كان فيه هلاوس؟»", "why": "التعطيل أو المستشفى أو الذهان بيحوّله لهوس كامل (نوع أول).", "unsure": "لو فيه تعطيل كبير: أعد التقييم لنوبة هوس كاملة.", "src": "DSM-5-TR — معايير نوبة الهوس الخفيف"}, "9": {"rule": "all", "lines": [{"t": "مش ناتج عن مادة أو دواء أو حالة طبية أخرى"}], "how": "راجع المنشطات ومضادات الاكتئاب والكورتيزون وفرط نشاط الغدة.", "why": "لو السبب مادة أو مرض → تشخيص مختلف.", "unsure": "لو بدأ بعد مضاد اكتئاب: اسأل عن التوقيت.", "src": "DSM-5-TR — معايير نوبة الهوس الخفيف"}, "10": {"rule": "min", "min": 5, "how": "اسأل عن التسعة في نفس الأسبوعين: مزاج، استمتاع، شهية، نوم، حركة، طاقة، قيمة/ذنب، تركيز، موت/انتحار.", "why": "٥ من ٩ مع واحد منهم على الأقل مزاج منخفض أو فقدان استمتاع = نوبة اكتئاب كاملة.", "unsure": "لو الأعراض قريبة من ٥: اسأل عن التغير عن الأداء السابق.", "src": "DSM-5-TR — معايير النوبة الاكتئابية الكبرى"}, "11": {"rule": "any", "lines": [{"t": "ضيق مهم إكلينيكيًا"}, {"t": "أو تعطيل في الأداء"}], "how": "«الاكتئاب مأثر على شغلك أو بيتك إزاي؟»", "why": "بيفرّق النوبة الكاملة عن مزاج منخفض دون العتبة.", "unsure": "لو الأثر مش واضح: اسأل عن أيام الغياب والانسحاب.", "src": "DSM-5-TR — معايير النوبة الاكتئابية"}, "12": {"rule": "all", "lines": [{"t": "مش ناتج عن مادة أو دواء أو حالة طبية أخرى"}], "how": "راجع الأدوية والمواد والأمراض (قصور الغدة، فقر الدم، B12).", "why": "لو السبب مادة أو مرض → تشخيص مختلف.", "unsure": "لو التوقيت مش واضح: اطلب TSH وCBC وB12.", "src": "DSM-5-TR — معايير النوبة الاكتئابية"}}}};</script>
+<script id="dx2-overlay">
+/* ===== dxw2: نفس هيكل أداة التشخيص، محتوى مفكوك ===== */
+(function(){
+  if (typeof VIEWS === 'undefined' || typeof DIAG === 'undefined') return;
+  var ORIG = (typeof dxwHTML === 'function') ? dxwHTML : null;
+  var C = window.DX2C || {};
+  function cx(id){ return C[id] || {crit:{}, diff:[], scale:'', redflag:''}; }
+  function entry(dis, idx){
+    var m = cx(dis.id).crit || {}, c = dis.dsm.criteria[idx] || {};
+    if (m[String(idx)]) return m[String(idx)];
+    var used = {}, i;
+    for (i = 0; i < idx; i++){ var l0 = dis.dsm.criteria[i].letter; if (!m[String(i)]) used[l0] = (used[l0] || 0) + 1; }
+    if (m[c.letter]) return m[c.letter];
+    return {};
+  }
+  function linesOf(dis, idx){
+    var e = entry(dis, idx), c = dis.dsm.criteria[idx] || {};
+    if (e.lines && e.lines.length) return e.lines.map(function(l, k){ return {key:String(k), n:l.n || String(k + 1), t:l.t, info:!!l.info}; });
+    return (c.items || []).map(function(it, k){ return {key:String(k), n:String(it.number || (k + 1)), t:it.ar, info:false}; });
+  }
+  function st(dis){
+    var s = dxwSt();
+    if (!s.x) s.x = {};
+    if (!s.a) s.a = {};
+    return s;
+  }
+  function val(dis, idx, key){ var v = st(dis).x[idx + ':' + key]; return (v === 1 || v === 0 || v === 2) ? v : null; }
+  function setV(dis, idx, key, v){
+    var s = st(dis);
+    var cur = s.x[idx + ':' + key];
+    s.x[idx + ':' + key] = (cur === v) ? null : v;
+    dxwSave();
+  }
+  function ruleOf(dis, idx){
+    var e = entry(dis, idx), cfg = dxwCfg(dis.id);
+    if (e.rule) return {rule:e.rule, min:e.min || 0};
+    if (cfg.min && cfg.min[idx]) return {rule:'min', min:cfg.min[idx][0]};
+    return {rule:'all', min:0};
+  }
+  function stat(dis, idx){
+    var lines = linesOf(dis, idx).filter(function(l){ return !l.info; });
+    var r = ruleOf(dis, idx), s = st(dis), y = 0, n = 0, u = 0;
+    lines.forEach(function(l){ var v = s.x[idx + ':' + l.key]; if (v === 1) y++; else if (v === 0) n++; else if (v === 2) u++; });
+    var met = false;
+    if (r.rule === 'all') met = lines.length > 0 && y === lines.length;
+    else if (r.rule === 'any') met = y > 0;
+    else if (r.rule === 'min') met = y >= (r.min || 1);
+    return {y:y, n:n, u:u, met:met, status: met ? 'met' : (u > 0 ? 'unk' : 'unmet'), total:lines.length, min:r.min, rule:r.rule};
+  }
+  window.dx2Set = function(idx, key, v){
+    var dis = dxwDis(); if (!dis) return;
+    setV(dis, idx, key, v);
+    var box = document.getElementById('dx2crit');
+    if (box) box.innerHTML = critBody(dis, idx);
+  };
+  function threeRow(dis, idx, l){
+    var v = val(dis, idx, l.key);
+    function b(vv, txt, cls){
+      return '<button type="button" class="dx3 ' + cls + (v === vv ? ' sel' : '') + '" onclick="dx2Set(' + idx + ',\'' + esc(l.key) + '\',' + vv + ')">' + txt + '</button>';
+    }
+    return '<div class="dxw-line">'
+      + '<div class="dxw-line-txt"><span class="criterion-number" dir="ltr">' + esc(l.n) + '.</span><span>' + arInline(l.t) + '</span></div>'
+      + (l.info ? '<div class="dxw-line-note">بند للأطفال بس</div>'
+        : '<div class="dxw-line-btns">' + b(1,'متطبق','y') + b(0,'مش متطبق','n') + b(2,'مش متأكد','u') + '</div>')
+      + '</div>';
+  }
+  function critBody(dis, idx){
+    var c = dis.dsm.criteria[idx] || {}, e = entry(dis, idx), lines = linesOf(dis, idx), r = stat(dis, idx);
+    var cfg = dxwCfg(dis.id), inv = (cfg.inv || []).indexOf(idx) >= 0;
+    var group = '';
+    if ((idx === 0 || dis.dsm.criteria[idx-1].group !== c.group) && c.group) group = '<div class="dxw-group" dir="ltr">' + esc(c.group) + '</div>';
+    var chip = '<span class="dxw-count' + (r.met ? ' ok' : '') + '">' + arN(r.y) + ' من ' + arN(r.total) + (r.rule === 'min' ? ' · المطلوب ' + arN(r.min) : '') + '</span>';
+    var scid = (c.scid && c.scid.questions && c.scid.questions.length)
+      ? '<details class="dxw-scid"><summary>اللي بتقوله للمريض (' + esc(c.scid.source || 'SCID-5-CV') + ')</summary><ul>' + c.scid.questions.map(function(q){ return '<li><span class="dxw-qline">' + esc(q.ar) + '</span></li>'; }).join('') + '</ul></details>' : '';
+    var unsure = (r.u > 0 && e.unsure) ? '<div class="dx2-unsure"><b>مش متأكد ليه؟</b> ' + arInline(e.unsure) + '</div>' : '';
+    return '<div class="dxw-crit"><span class="criterion-letter dxw-letter" dir="ltr">' + esc(c.letter) + '</span><div class="dxw-crit-body">'
+      + group + '<div class="dx2-topline">' + chip + '</div>'
+      + (inv ? '<div class="dxw-inv">معيار استبعاد: «متطبق» معناها إن الاستبعاد اتحقق فعلًا عند المريض.</div>' : '')
+      + '<div class="dxw-items">' + lines.map(function(l){ return threeRow(dis, idx, l); }).join('') + '</div>'
+      + (e.how ? '<div class="dx2-how"><b>إزاي تتحقق</b><p>' + arInline(e.how) + '</p></div>' : '')
+      + (e.why ? '<div class="dx2-why"><b>لو متحقق بيفرّق إيه</b><p>' + arInline(e.why) + '</p></div>' : '')
+      + unsure + scid
+      + (e.src ? '<div class="dx2-src">' + arInline(e.src) + '</div>' : '')
+      + '</div></div>';
+  }
+  function picker(){
+    var cards = (DIAG.disorders || []).map(function(d){
+      var n = (d.dsm.criteria || []).length, e = cx(d.id);
+      var diff = (e.diff || []).map(function(t){ return '<li>' + arInline(t) + '</li>'; }).join('');
+      return '<button class="dx2-pick" onclick="dxwPick(\'' + esc(d.id) + '\')">'
+        + '<span class="dx2-pick-ar">' + arInline(d.ar) + '</span>'
+        + '<span class="dx2-pick-en" dir="ltr">' + esc(d.en || '') + '</span>'
+        + '<span class="dx2-pick-n">' + arN(n) + ' معايير</span>'
+        + (diff ? '<ul class="dx2-pick-diff">' + diff + '</ul>' : '')
+        + '</button>';
+    }).join('');
+    return '<div class="card"><div class="card-title">أداة التشخيص</div>'
+      + '<div class="card-subtitle">اختار التشخيص. كل معيار مفكوك لأسئلة قصيرة، وجنبه إزاي تتحقق ولو متحقق بيفرّق إيه.</div>'
+      + '<div class="dx2-picks">' + cards + '</div></div>';
+  }
+  function verdict(dis){
+    var crits = dis.dsm.criteria || [], met = [], unmet = [], unk = [], s = st(dis);
+    crits.forEach(function(c, idx){
+      var r = stat(dis, idx);
+      if (r.status === 'met') met.push(c.letter);
+      else if (r.status === 'unk') unk.push({l:c.letter, e:entry(dis, idx)});
+      else unmet.push({l:c.letter, why: r.rule === 'min' ? ('متحقق ' + arN(r.y) + ' من ' + arN(r.min) + ' على الأقل') : 'معيار مش متحقق'});
+    });
+    var durOk = dis.dsm.duration ? (s.dur && s.dur.met === true) : true;
+    var specs = (dis.dsm.specifiers || []).filter(function(_, i){ return s.spec && s.spec[i]; });
+    var e = cx(dis.id), all = met.length === crits.length && durOk;
+    var unkBox = unk.length ? '<div class="dx2-vblock unk"><div class="dx2-vh">أسئلة لسه محتاجة إجابة</div><ul>' + unk.map(function(u){ return '<li><strong>' + esc(u.l) + '</strong> — ' + arInline(u.e.unsure || 'لسه محتاج توضيح') + '</li>'; }).join('') + '</ul></div>' : '';
+    var unmetBox = unmet.length ? '<div class="dx2-vblock bad"><div class="dx2-vh">ناقص</div><ul>' + unmet.map(function(u){ return '<li><strong>' + esc(u.l) + '</strong> — ' + esc(u.why) + '</li>'; }).join('') + '</ul></div>' : '';
+    var specBox = specs.length ? '<div class="dx2-vblock"><div class="dx2-vh">المحددات اللي تنطبق</div><ul>' + specs.map(function(p){ return '<li>' + arInline(p) + '</li>'; }).join('') + '</ul></div>' : '';
+    return '<div class="dx2-verdict ' + (all ? 'ok' : 'miss') + '">'
+      + '<div class="dx2-vtitle">' + (all ? 'المعايير اتحققت' : 'لسه محتاج بيانات') + '</div>'
+      + '<p class="dx2-vsub">' + (all ? 'المعايير كلها متحققة. الأداة بترتّب مش بتشخّص: قارن بالاضطرابات الأقرب قبل ما تثبّت التشخيص.' : ('متحقق ' + arN(met.length) + ' من ' + arN(crits.length) + (crits.length === 1 ? ' معيار' : ' معايير') + (unk.length ? '، و' + arN(unk.length) + ' محتاج توضيح' : '') + '.')) + '</p>'
+      + unmetBox + unkBox + (durOk ? '' : '<div class="dx2-vblock bad"><div class="dx2-vh">المدة</div><p>المدة المطلوبة لسه مش متأكدة.</p></div>')
+      + specBox
+      + (e.scale ? '<div class="dx2-vblock"><div class="dx2-vh">اللي بعده</div><p>المقياس المناسب: ' + arInline(e.scale) + '</p></div>' : '')
+      + (e.redflag ? '<div class="dx2-unsure rf"><b>علامات خطر</b> ' + arInline(e.redflag) + '</div>' : '')
+      + '<p class="dx2-src">الأداة للترتيب والمراجعة، مش تشخيص نهائي. القرار للطبيب.</p></div>';
+  }
+  function view(){
+    var dis = dxwDis();
+    if (!dis) return picker();
+    var steps = dxwSteps(dis), s = steps[DXW.step];
+    if (s.type === 'crit'){
+      var live = stat(dis, s.i).met;
+      return '<div class="dxw-bar"><button class="btn dxw-ghost" onclick="dxwBack()">كل التشخيصات</button><button class="btn dxw-ghost dxw-reset" onclick="dxwReset()">مسح وابدأ من الأول</button></div>'
+        + '<div class="dxw-progress">' + esc(dis.ar) + ' — خطوة ' + arN(DXW.step + 1) + '\u200F من ' + arN(steps.length) + '</div>'
+        + '<div id="dxw-live" class="dxw-step-live' + (live ? ' ok' : '') + '">' + (live ? 'متحقق' : 'لسه') + '</div>'
+        + '<div id="dx2crit">' + critBody(dis, s.i) + '</div>'
+        + '<div class="dxw-nav"><button class="btn" onclick="dxwGo(1)">التالي</button><button class="btn dxw-ghost" onclick="dxwGo(-1)"' + (DXW.step === 0 ? ' disabled' : '') + '>السابق</button></div>';
+    }
+    if (s.type === 'verdict'){
+      return '<div class="dxw-bar"><button class="btn dxw-ghost" onclick="dxwBack()">كل التشخيصات</button><button class="btn dxw-ghost dxw-reset" onclick="dxwReset()">مسح وابدأ من الأول</button></div>'
+        + '<div class="dxw-progress">' + esc(dis.ar) + ' — النتيجة</div>'
+        + verdict(dis)
+        + '<div class="dxw-nav"><button class="btn dxw-ghost" onclick="dxwGo(-1)">السابق</button><button class="btn dxw-ghost dxw-reset" onclick="dxwReset()">مسح وابدأ من الأول</button></div>';
+    }
+    return ORIG ? ORIG() : '';
+  }
+  VIEWS.dxw = view;
+})();
+
+</script>
 </body>
 </html>
