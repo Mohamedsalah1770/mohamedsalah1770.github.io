@@ -1558,6 +1558,44 @@ html[data-mode="dark"] .tab-btn:not(.active){color:#CBD5E1!important}
 .mn-flip-front{font-weight:800;color:var(--text-primary,#0f172a);text-align:center;font-size:.98rem}
 .mn-flip-tag{font-size:.74rem;color:var(--text-muted,#64748b);text-align:center;margin-top:.5rem}
 </style>
+<style id="gp-tabs-mobile">
+@media (max-width: 720px){
+  .tabs-bar .tabs-inner,
+  nav.tabs-nav,
+  .tabs-nav-wrapper .nav-tabs{
+    display:flex !important;
+    flex-wrap:nowrap !important;
+    overflow-x:auto !important;
+    overflow-y:hidden !important;
+    gap:.4rem !important;
+    padding-inline:.7rem !important;
+    padding-block:.45rem !important;
+    -webkit-overflow-scrolling:touch;
+    scroll-snap-type:x proximity;
+    scroll-padding-inline:.7rem;
+    scrollbar-width:thin;
+    -webkit-mask-image:linear-gradient(to right, transparent 0, #000 12px, #000 calc(100% - 12px), transparent 100%);
+    mask-image:linear-gradient(to right, transparent 0, #000 12px, #000 calc(100% - 12px), transparent 100%);
+  }
+  .tabs-bar .tabs-inner > .tab-btn,
+  nav.tabs-nav > .tab-btn,
+  .tabs-nav-wrapper .nav-tabs > .nav-tab{
+    flex:0 0 auto !important;
+    white-space:nowrap !important;
+    min-width:0 !important;
+    margin:0 !important;
+    scroll-snap-align:start;
+  }
+}
+@media (max-width: 480px){
+  .tabs-bar .tabs-inner > .tab-btn,
+  nav.tabs-nav > .tab-btn,
+  .tabs-nav-wrapper .nav-tabs > .nav-tab{
+    font-size:.76rem !important;
+    padding:.42rem .6rem !important;
+  }
+}
+</style>
 </head>
 <body>
   <!-- Top Clinical Header -->
@@ -5539,6 +5577,66 @@ html[data-mode="dark"] .tab-btn:not(.active){color:#CBD5E1!important}
     });
   });
   render();
+})();
+</script>
+<script id="gp-pack-label">
+(function(){
+ var AR=["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"];
+ function toAr(n){return String(n).replace(/[0-9]/g,function(d){return AR[+d];});}
+ function cardOf(dt){
+  var p=dt.parentElement,n=0;
+  while(p&&n<12){
+   var discs=p.querySelectorAll("details.pack-disc").length;
+   var chips=p.querySelectorAll(".trade-pill").length;
+   if(discs===1&&chips>0) return p;
+   if(discs>1) return null;
+   p=p.parentElement;n++;
+  }
+  return null;
+ }
+ function fix(){
+  document.querySelectorAll("details.pack-disc").forEach(function(dt){
+   var card=cardOf(dt); if(!card) return;
+   var chips=[];
+   card.querySelectorAll(".trade-pill").forEach(function(c){
+     if(dt.contains(c)) return;
+     var t=c.textContent.replace(/\s+/g," ").trim();
+     if(t) chips.push(t);
+   });
+   if(!chips.length) return;
+   var photos=dt.querySelectorAll("img").length;
+   var sum=dt.querySelector("summary"); if(!sum) return;
+   var txt="صور العلب — "+toAr(chips.length)+" براند";
+   if(chips.length>photos) txt+=" ("+toAr(chips.length-photos)+" من غير صورة)";
+   if(sum.dataset.gpLabel!==txt){ sum.dataset.gpLabel=txt; sum.textContent=txt; }
+  });
+ }
+ function boot(){
+  fix();
+  try{ new MutationObserver(fix).observe(document.body,{childList:true,subtree:true}); }catch(e){}
+  var n=0,iv=setInterval(function(){ fix(); if(++n>25) clearInterval(iv); },700);
+  ["click","scroll","change","keyup"].forEach(function(ev){document.addEventListener(ev,function(){setTimeout(fix,120);},true);});
+ }
+ if(document.readyState!=="loading") setTimeout(boot,200); else window.addEventListener("load",function(){setTimeout(boot,200);});
+})();
+</script>
+<script id="gp-tabs-mobile-js">
+(function(){
+ function ensure(){
+  document.querySelectorAll(".tabs-inner, .tabs-nav, .nav-tabs").forEach(function(nav){
+   if(nav.scrollWidth<=nav.clientWidth+2) return;
+   var a=nav.querySelector(".tab-btn.active, .nav-tab.active");
+   if(!a) return;
+   try{ a.scrollIntoView({block:"nearest", inline:"nearest"}); }catch(e){}
+  });
+ }
+ function boot(){
+  setTimeout(ensure,400);
+  document.addEventListener("click",function(e){
+   if(e.target.closest && e.target.closest(".tab-btn, .nav-tab")) setTimeout(ensure,120);
+  },true);
+ }
+ if(document.readyState!=="loading") boot(); else window.addEventListener("load",boot);
 })();
 </script>
 </body>
